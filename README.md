@@ -285,3 +285,8 @@ For visual checks while working you can serve the source pages and the `dist/` p
 - `seo.js` always builds canonical and schema URLs as absolute URLs from `LP.config.siteUrl`. That way subdirectories and preview environments don't break them.
 - During the build JSDOM doesn't have a real `localStorage`. Language and theme fall back to English and dark. That matches what people see first in a real browser.
 - The search page calls the Flathub API. If it can't reach it, it shows the offline result view after a 9 second timeout.
+
+## License
+
+- Source code (build scripts, JavaScript, CSS, HTML templates and tooling) is licensed under the **GNU General Public License v2.0** — see [LICENSE](LICENSE).
+- Website content (guides, articles, descriptions, translations and data) is licensed under **Creative Commons Attribution-ShareAlike 4.0 International** — see [LICENSE-CONTENT](LICENSE-CONTENT).

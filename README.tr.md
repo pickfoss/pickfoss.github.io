@@ -285,3 +285,8 @@ Geliştirme sırasında görsel kontrol için kaynak sayfaları ve `dist/` sayfa
 - `seo.js` canonical ve şema URL'lerini her zaman `LP.config.siteUrl` üzerinden mutlak üretir. Böylece alt dizinlerde ve önizleme ortamlarında bozulmuyor.
 - Build sırasında JSDOM'un gerçek bir `localStorage`'ı olmuyor. Dil ve tema varsayılan olarak İngilizce ve koyuya düşüyor. Gerçek tarayıcıda ilk açılışta görünen de bu.
 - Arama sayfası Flathub API'sine istek atıyor. Ulaşamazsa 9 saniye sonra çevrimdışı sonuç görünümünü gösteriyor.
+
+## Lisans
+
+- Kaynak kodu (build betikleri, JavaScript, CSS, HTML şablonları ve araçlar) **GNU Genel Kamu Lisansı v2.0** ile lisanslanmıştır — bkz. [LICENSE](LICENSE).
+- Site içeriği (rehberler, makaleler, açıklamalar, çeviriler ve veriler) **Creative Commons Attribution-ShareAlike 4.0 International** ile lisanslanmıştır — bkz. [LICENSE-CONTENT](LICENSE-CONTENT).
