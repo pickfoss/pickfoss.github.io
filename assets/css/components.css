@@ -6082,6 +6082,12 @@ input[type="search"]::-webkit-search-cancel-button {
   justify-content: center;
 }
 
+.chooser-side {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
 .chooser-share-mini {
   background: linear-gradient(150deg, var(--accent-2-soft), var(--surface) 70%);
 }
