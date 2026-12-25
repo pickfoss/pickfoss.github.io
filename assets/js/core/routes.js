@@ -327,6 +327,12 @@ LP.routes = (function () {
       }
     } catch (_) {}
 
+    try {
+      if (typeof sessionStorage !== "undefined" && cur.page === "chooser") {
+        sessionStorage.setItem("lp-chooser-keep", "1");
+      }
+    } catch (_) {}
+
     var next = href(cur.page, cur.id || null, target);
     var query = "";
     try {

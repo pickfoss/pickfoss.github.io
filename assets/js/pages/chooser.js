@@ -92,6 +92,76 @@ LP.pages.chooser = (function () {
     xfce: 1
   };
 
+  var CHOOSER_STATE_KEY = "lp-chooser-state";
+  var CHOOSER_KEEP_KEY = "lp-chooser-keep";
+
+  function saveChooserState() {
+    try {
+      if (typeof sessionStorage === "undefined") return;
+      sessionStorage.setItem(
+        CHOOSER_STATE_KEY,
+        JSON.stringify({
+          v: 1,
+          mode: state.mode,
+          stage: state.stage,
+          index: state.index,
+          answers: state.answers || {}
+        })
+      );
+    } catch (_) {}
+  }
+
+  function clearChooserState() {
+    try {
+      if (typeof sessionStorage === "undefined") return;
+      sessionStorage.removeItem(CHOOSER_STATE_KEY);
+      sessionStorage.removeItem(CHOOSER_KEEP_KEY);
+    } catch (_) {}
+  }
+
+  function restoreChooserState() {
+    try {
+      if (typeof sessionStorage === "undefined") return false;
+      if (sessionStorage.getItem(CHOOSER_KEEP_KEY) !== "1") return false;
+      sessionStorage.removeItem(CHOOSER_KEEP_KEY);
+      if (window.location && window.location.search && window.location.search.length > 1) {
+        return false;
+      }
+      var raw = sessionStorage.getItem(CHOOSER_STATE_KEY);
+      if (!raw) return false;
+      var data = JSON.parse(raw);
+      if (!data || data.v !== 1) return false;
+      if (data.mode !== "simple" && data.mode !== "detailed") return false;
+      if (data.stage !== "quiz" && data.stage !== "results") return false;
+      var mode = data.mode;
+      var total = questionsForMode(mode).length;
+      if (!total) return false;
+      var answers = sanitizeAnswers(mode, data.answers);
+      var index = parseInt(data.index, 10);
+      if (!(index >= 0)) index = 0;
+      if (index >= total) index = total - 1;
+      state.mode = mode;
+      state.answers = answers;
+      state.index = index;
+      if (data.stage === "results") {
+        var results = computeResults();
+        if (results.length) {
+          state.results = results;
+          state.stage = "results";
+          state.sharedLoaded = false;
+          state.focusPending = true;
+          return true;
+        }
+      }
+      state.stage = "quiz";
+      state.results = null;
+      state.focusPending = true;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   function allQuestions() {
     var list = LP.i18n.t("chooser.questions");
     return Array.isArray(list) ? list : [];
@@ -1621,7 +1691,7 @@ LP.pages.chooser = (function () {
   function render() {
     if (!state.initialized) {
       state.initialized = true;
-      loadFromUrl();
+      if (!loadFromUrl()) restoreChooserState();
     }
     if (state.stage === "results" && state.mode) {
       var fresh = computeResults();
@@ -1685,6 +1755,7 @@ LP.pages.chooser = (function () {
 
     state.error = false;
     state.errorMessage = "";
+    saveChooserState();
     var errorEl = document.getElementById("quiz-error");
     if (errorEl) errorEl.hidden = true;
   }
@@ -1736,6 +1807,7 @@ LP.pages.chooser = (function () {
     state.shareFocus = null;
     state.focusPending = true;
     clearUrl();
+    saveChooserState();
     LP.boot.render("chooser");
   }
 
@@ -1754,6 +1826,7 @@ LP.pages.chooser = (function () {
     state.shareBusy = false;
     state.sharedLoaded = false;
     clearUrl();
+    clearChooserState();
     LP.boot.render("chooser");
   }
 
@@ -1857,6 +1930,7 @@ LP.pages.chooser = (function () {
             state.index += 1;
             state.focusPending = true;
           }
+          saveChooserState();
           LP.boot.render("chooser");
         });
       }
@@ -1867,6 +1941,7 @@ LP.pages.chooser = (function () {
           state.error = false;
           state.errorMessage = "";
           state.focusPending = true;
+          saveChooserState();
           LP.boot.render("chooser");
         });
       }
