@@ -22,10 +22,10 @@ Site GitHub Pages'te tamamen statik olarak yayınlanıyor. `main` dalına gelen 
 | Açık kaynak uygulama | 660 |
 | Linux dağıtımı | 60 |
 | Yazılım kategorisi | 18 |
-| Linux seçici sorusu | 8 hızlı veya 18 detaylı |
+| Linux seçici sorusu | 10 hızlı veya 20 detaylı |
 | Dil | 2 (İngilizce `/` altında, Türkçe `/tr/` altında) |
-| İndekslenebilir prerender URL | 1.522 (761 rota × 2 dil) |
-| Üretilen HTML sayfası | 1.523 (1.522 indekslenebilir sayfa ve `/404.html`) |
+| İndekslenebilir prerender URL | 1.530 (765 rota × 2 dil) |
+| Üretilen HTML sayfası | 1.531 (1.530 indekslenebilir sayfa ve `/404.html`) |
 | Eski URL yönlendirme sayfası | 12 |
 
 ## Site turu
@@ -91,7 +91,7 @@ Rehberler İngilizce ve Türkçe olarak yayınlanıyor ve zamanla yenileri eklen
 
 - **Prerender:** her URL build sırasında tam HTML olarak yazılıyor. Arama motorları JavaScript çalıştırmadan içeriğin tamamını görüyor. Tarayıcıda görünüm aynı. CSS, fontlar, tema ve işaretleme değişmiyor.
 - **Temiz URL'ler:** normal sayfalarda sorgu dizesi yok (`/apps/firefox/`, `/categories/`). İngilizce kökte, Türkçe `/tr/` altında. Tüm yol parçaları ve slug'lar iki dilde de İngilizce.
-- **SEO:** benzersiz başlık ve meta açıklamalar, kendine referans veren canonical URL'ler, `hreflang` (`en`, `tr`, `x-default`), Open Graph ve Twitter kartları, `article:*` meta etiketleri, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, offers içeren SoftwareApplication ve Article), `robots.txt`, 1.522 URL'lik `sitemap.xml`, iki dilli RSS akışları ve `llms.txt`.
+- **SEO:** benzersiz başlık ve meta açıklamalar, kendine referans veren canonical URL'ler, `hreflang` (`en`, `tr`, `x-default`), Open Graph ve Twitter kartları, `article:*` meta etiketleri, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, offers içeren SoftwareApplication ve Article), `robots.txt`, 1.530 URL'lik `sitemap.xml`, iki dilli RSS akışları ve `llms.txt`.
 - **Eski URL desteği:** `app.html?id=...`, `category.html?k=...` ve `index.html?lang=tr` gibi eski adresler hâlâ çalışıyor. `noindex, follow` bir sayfaya düşüyor oradan temiz adrese gidiyorsun. GitHub Pages sunucu tarafında 301 gönderemediği için yönlendirme tarayıcıda oluyor.
 - **Sürekli teslim:** `main` dalına her push'ta GitHub Actions build alıyor, doğruluyor ve yayınlıyor.
 - **Statik varlıklar yerinde kalıyor:** `assets/` altındaki dosyalar `dist/` içine bayt bayt kopyalanıyor. Doğrulama betiği her build'de SHA-256 kontrolü yapıyor.
@@ -135,7 +135,7 @@ Türkçe `/tr/` altında ve tüm parçalar İngilizce:
 | Rehberler | `/tr/articles/` |
 | Rehber | `/tr/articles/{article-id}/` |
 
-Her sayfa iki dilde de var. 761 rota çarpı 2 eşittir 1.522 indekslenebilir URL. Üstüne `/404.html` ve 12 eski URL yönlendirme sayfası ekleniyor.
+Her sayfa iki dilde de var. 765 rota çarpı 2 eşittir 1.530 indekslenebilir URL. Üstüne `/404.html` ve 12 eski URL yönlendirme sayfası ekleniyor.
 
 ### Yönlendirmeler ve dil davranışı
 
@@ -209,7 +209,7 @@ Her sayfa iki dilde de var. 761 rota çarpı 2 eşittir 1.522 indekslenebilir UR
 1. **Site verisini yükleme.** `build.mjs` içeride JSDOM çalıştırıp `config.js`, `routes.js`, `store.js` ve `data/` dosyalarını okur. Sonra uygulamaları, dağıtımları, kategorileri ve rehberleri toplar.
 2. **Prerender.** Her sayfa türü ve dil için bir JSDOM penceresi açılır. Bu pencerede `history.replaceState` ve `LP.boot.render(page)` her kayıt için gerçek sayfa kodunu çalıştırır. Sonuç `document.documentElement.outerHTML` ile yazılır. Tarayıcının gördüğü işaretlemenin aynısı çıkar.
 3. **Son işlem.** Sayfa içindeki varlık yolları köke göre mutlak hale gelir (`/assets/...`). Script'lere `defer` eklenir. Eski URL yönlendirme betiği `<head>` içine konur. RSS autodiscovery bağlantıları eklenir. Artık gereksiz olan "JavaScript gerekli" `<noscript>` notu kaldırılır.
-4. **Dosyaları yazma.** `dist/` içine tüm HTML sayfaları, 1.522 URL'lik `sitemap.xml` ve `hreflang` alternatifleriyle `lastmod` değerleri, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, gerekiyorsa `CNAME`, `.nojekyll`, eski URL yönlendirme sayfaları, `legacy-redirect.js` ve `assets/` kopyası yazılır.
+4. **Dosyaları yazma.** `dist/` içine tüm HTML sayfaları, 1.530 URL'lik `sitemap.xml` ve `hreflang` alternatifleriyle `lastmod` değerleri, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, gerekiyorsa `CNAME`, `.nojekyll`, eski URL yönlendirme sayfaları, `legacy-redirect.js` ve `assets/` kopyası yazılır.
 5. **Doğrulama.** `verify.mjs` sitemap dosyalarının varlığını, canonical, hreflang, Open Graph, robots ve JSON-LD değerlerinin tutarlılığını, kırık iç bağlantı olup olmadığını, RSS ve sitemap XML'inin geçerliliğini ve statik varlıkların kaynak dosyalarla bayt bayt aynı olduğunu kontrol eder.
 
 ## Yerel geliştirme
@@ -230,7 +230,7 @@ npm run preview
 
 Birkaç not:
 
-- Build yaklaşık 17-20 saniye sürüyor ve 1.523 HTML sayfası üretiyor.
+- Build yaklaşık 17-20 saniye sürüyor ve 1.531 HTML sayfası üretiyor.
 - Kökteki `*.html` dosyaları geliştirme şablonu. Depo kökünü sunmak yerine `dist/` çıktısını önizle.
 - Build `CNAME` dosyasını `assets/js/core/config.js` içindeki `LP.config.siteUrl` değerinden alıyor. Şu an `https://pickfoss.github.io`. Host `.github.io` ise `CNAME` dosyası hiç yazılmıyor. Başka bir alan adına geçersen bu değeri değiştir.
 - Sitemap `lastmod` değerleri rehberlerde `published` ve `updated` tarihlerinden, diğer sayfalarda git geçmişinden geliyor. `fetch-depth: 0` olmadan yapılan shallow clone build tarihine düşer. Workflow tam geçmişi çekiyor.
@@ -273,7 +273,7 @@ GitHub Actions gerisini hallediyor:
 
 `npm run verify` her build'den sonra şunlara bakıyor:
 
-- 1.523 HTML sayfası (1.522 sitemap URL'si ve 404), 52.169 iç bağlantı, 123 statik varlık ve 1.523 JSON-LD bloğu.
+- 1.531 HTML sayfası (1.530 sitemap URL'si ve 404), 52.451 iç bağlantı, 123 statik varlık ve 1.531 JSON-LD bloğu.
 - Her sayfada doğru `lang`, `<title>`, meta açıklama, `robots`, canonical, `hreflang` (`en`, `tr`, `x-default`), `og:url`, `og:title`, `og:description`, `og:image` ve `twitter:card`.
 - Sayfaya özel JSON-LD: `SoftwareApplication`, `Article`, `CollectionPage` ve `SearchResultsPage` gibi.
 - Sitemap `loc`, `lastmod` ve alternatif değerlerinin tutarlılığı ve dosya eşleşmesi. RSS geçerliliği. `robots.txt`. Yönlendirme sayfalarında `noindex, follow`.

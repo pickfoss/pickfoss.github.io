@@ -21119,5 +21119,5674 @@ LP.data.addArticles([
         ]
       }
     ]
+  },
+  {
+    "id": "linux-firewall-and-networking-basics",
+    "order": 15,
+    "icon": "shield-check",
+    "tone": "teal",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 43,
+    "level": {
+      "tr": "Orta",
+      "en": "Intermediate"
+    },
+    "title": {
+      "tr": "Linux'ta Güvenlik Duvarı ve Ağ Temelleri: nftables, UFW, firewalld ve Ağ Tanılama",
+      "en": "Linux Firewall and Networking Basics: nftables, UFW, firewalld and Network Diagnostics"
+    },
+    "summary": {
+      "tr": "Paketlerin ağda nasıl ilerlediğinden nftables, UFW ve firewalld ile güvenli kural yazımına, IP/alt ağ/port mantığından NAT, Docker uyarılarına ve SSH kilidini önleyen uygulamalı bir güvenlik duvarı kurulumuna kadar eksiksiz bir Linux ağ ve güvenlik rehberi.",
+      "en": "A complete Linux networking and security guide: how packets move, how to write safe rules with nftables, UFW and firewalld, IP/subnet/port fundamentals, NAT, Docker caveats, and a practical firewall setup that prevents SSH lockouts."
+    },
+    "highlights": {
+      "tr": [
+        "TCP/IP, port, yönlendirme ve DNS kavramlarını ip, ss, dig ve tcpdump ile okuma",
+        "nftables tablo/zincir/kural yapısı; UFW ve firewalld karşılıkları",
+        "SSH kilidini önleyen varsayılan reddet profili, NAT ve Docker güvenlik duvarı uyarıları",
+        "Günlükleme, sorun giderme ve uygulama öncesi/sonrası kontrol listesi"
+      ],
+      "en": [
+        "Reading TCP/IP, ports, routing and DNS with ip, ss, dig and tcpdump",
+        "nftables tables, chains and rules; UFW and firewalld equivalents",
+        "A default-deny profile that avoids SSH lockouts, plus NAT and Docker firewall caveats",
+        "Logging, troubleshooting, and a pre/post-change checklist"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Güvenlik Duvarı",
+        "Ağ",
+        "nftables",
+        "UFW",
+        "firewalld",
+        "Güvenlik"
+      ],
+      "en": [
+        "Linux",
+        "Firewall",
+        "Networking",
+        "nftables",
+        "UFW",
+        "firewalld",
+        "Security"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-networking",
+        "icon": "network",
+        "title": {
+          "tr": "Güvenlik duvarından önce ağı anlamak",
+          "en": "Understand the network before touching the firewall"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir güvenlik duvarı sihirli bir kalkan değil, hangi trafiğin geçeceğine karar veren bir kural motorudur. Bu kararları doğru verebilmek için paketin hangi arayüze geldiğini, hedef adresin ve portun ne olduğunu, bağlantının hangi aşamada olduğunu okuyabilmeniz gerekir. Yanlış yazılmış bir kural ya hizmetinizi erişilemez yapar ya da farkında olmadığınız bir portu tüm internete açar.",
+              "en": "A firewall is not a magic shield; it is a rule engine that decides which traffic may pass. Making those decisions correctly requires reading which interface a packet arrived on, its destination address and port, and the connection state. A poorly written rule either makes your service unreachable or exposes a port you did not know was listening."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Kavram",
+                "Ne işe yarar",
+                "Bu rehberdeki karşılığı"
+              ],
+              "en": [
+                "Concept",
+                "What it does",
+                "Where you use it here"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Arayüz",
+                  "Bilgisayarın ağ kapısı: eth0, enp3s0, wlan0, wg0",
+                  "Kuralı hangi girişe uygulayacağınızı seçersiniz"
+                ],
+                [
+                  "IP adresi ve alt ağ",
+                  "Cihazı ve aynı ağdaki komşularını tanımlar (ör. 192.168.1.0/24)",
+                  "Kaynak/hedef eşleştirmesi ve yönlendirme"
+                ],
+                [
+                  "Port ve protokol",
+                  "Aynı makinedeki hizmeti seçer: TCP 443, UDP 51820 gibi",
+                  "Servis izinleri ve NAT yönlendirmesi"
+                ],
+                [
+                  "Yönlendirme (routing)",
+                  "Paketin hangi arayüzden çıkacağına karar verir",
+                  "Gateway, VPS ve VPN senaryoları"
+                ],
+                [
+                  "DNS",
+                  "Alan adını IP adresine çevirir; erişim sorunlarının sık kaynağıdır",
+                  "Ağ arızalarını ayırmak için ilk test"
+                ]
+              ],
+              "en": [
+                [
+                  "Interface",
+                  "A network gate on the machine: eth0, enp3s0, wlan0, wg0",
+                  "Choose which ingress a rule applies to"
+                ],
+                [
+                  "IP address and subnet",
+                  "Identifies a host and its local neighbours (e.g. 192.168.1.0/24)",
+                  "Source/destination matching and routing"
+                ],
+                [
+                  "Port and protocol",
+                  "Selects a service on the host: TCP 443, UDP 51820, etc.",
+                  "Service allowances and NAT forwarding"
+                ],
+                [
+                  "Routing",
+                  "Decides which interface a packet leaves through",
+                  "Gateways, VPS and VPN scenarios"
+                ],
+                [
+                  "DNS",
+                  "Resolves names to IP addresses; a frequent cause of access failures",
+                  "First check when isolating outages"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Önce gözlem, sonra kural",
+              "en": "Observe first, then write rules"
+            },
+            "text": {
+              "tr": "Herhangi bir kuralı değiştirmeden önce `ip -br address`, `ip route` ve `sudo ss -tulpn` çıktılarını kaydedin. Böylece hangi arayüzün ve hangi dinleyen portların gerçekten açık olduğunu bilir, değişikliğin etkisini karşılaştırabilirsiniz.",
+              "en": "Before changing any rule, save the output of `ip -br address`, `ip route` and `sudo ss -tulpn`. You will then know which interfaces and listening ports actually exist and can compare the effect of your change."
+            }
+          }
+        ]
+      },
+      {
+        "id": "packet-flow",
+        "icon": "layers",
+        "title": {
+          "tr": "Paket yolculuğu, katmanlar ve netfilter kancaları",
+          "en": "Packet flow, layers and netfilter hooks"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Linux çekirdeğindeki netfilter çerçevesi, paketi birden fazla kancada (hook) yakalayabilir: gelen paket yönlendirilmeden önce `prerouting`, yerel makineye gidiyorsa `input`, başka bir ağa aktarılacaksa `forward`, yerel uygulamadan çıkıyorsa `output` ve arayüzden çıkmadan önce `postrouting`. nftables, iptables ve onların ön yüzleri UFW ile firewalld bu kancalara kural yerleştirir.",
+              "en": "The netfilter framework inside the Linux kernel can intercept packets at several hooks: `prerouting` before a routing decision, `input` for the local machine, `forward` for traffic passing through, `output` for locally generated packets, and `postrouting` just before a packet leaves an interface. nftables, iptables, and their front-ends UFW and firewalld install rules at these hooks."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Katman / kanca",
+                "Tipik örnek",
+                "Güvenlik açısından önemi"
+              ],
+              "en": [
+                "Layer / hook",
+                "Typical example",
+                "Security relevance"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Uygulama",
+                  "HTTPS, SSH, DNS istemcisi",
+                  "Zayıf servis yapılandırması kuralı aşabilir"
+                ],
+                [
+                  "Taşıma",
+                  "TCP el sıkışması, UDP datagramı",
+                  "Port ve bağlantı durumu burada okunur"
+                ],
+                [
+                  "Ağ",
+                  "IPv4/IPv6 adresleri ve yönlendirme",
+                  "Gerçek kaynak/hedef adresine dikkat"
+                ],
+                [
+                  "Kanca: input",
+                  "Sunucuya gelen SSH isteği",
+                  "Yerel hizmetlere erişimi kısıtlar"
+                ],
+                [
+                  "Kanca: forward",
+                  "VPN istemcisinden internete trafik",
+                  "Yönlendirme ve NAT güvenliği"
+                ],
+                [
+                  "Kanca: postrouting",
+                  "Çıkış arayüzünde kaynak adresi değiştirme",
+                  "Masquerade/SNAT burada yapılır"
+                ]
+              ],
+              "en": [
+                [
+                  "Application",
+                  "HTTPS, SSH, a DNS client",
+                  "A misconfigured service can bypass your intent"
+                ],
+                [
+                  "Transport",
+                  "TCP handshake, UDP datagram",
+                  "Ports and connection state are evaluated here"
+                ],
+                [
+                  "Network",
+                  "IPv4/IPv6 addresses and routing",
+                  "Check the real source/destination address"
+                ],
+                [
+                  "Hook: input",
+                  "An SSH request to the server",
+                  "Restricts access to local services"
+                ],
+                [
+                  "Hook: forward",
+                  "Traffic from a VPN client to the internet",
+                  "Routing and NAT security"
+                ],
+                [
+                  "Hook: postrouting",
+                  "Rewriting the source address on egress",
+                  "Masquerade/SNAT happens here"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Durum bilinçli (stateful) bir güvenlik duvarı yalnızca ilk pakete bakar; `established,related` olarak işaretlenmiş yanıt paketleri ayrı kural gerektirmez. Bu yüzden giden bağlantıların dönüşünü engellememek için `ct state established,related accept` kuralı neredeyse her profilde bulunur. `invalid` paketleri ise sessizce düşürmek gürültüyü ve olası tarama girişimlerini azaltır.",
+              "en": "A stateful firewall evaluates only the first packet of a flow; replies marked `established,related` need no separate rule. That is why almost every profile includes `ct state established,related accept`. Dropping `invalid` packets quietly reduces noise and likely scanning attempts."
+            }
+          }
+        ]
+      },
+      {
+        "id": "addressing-ports",
+        "icon": "globe",
+        "title": {
+          "tr": "IP, alt ağ, port ve temel tanılama komutları",
+          "en": "IP, subnet, ports and essential diagnostic commands"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "`192.168.1.10/24` ifadesindeki `/24`, ilk 24 bitin ağ adresini, kalan 8 bitin cihaz adresini belirttiğini söyler. `10.0.0.0/8`, `172.16.0.0/12` ve `192.168.0.0/16` özel ağlardır; bu adresler internette doğrudan yönlendirilmez. `127.0.0.1/8` yalnızca yerel makinedir; `::1` ise IPv6'daki karşılığıdır. Varsayılan ağ geçidi (gateway) yerel ağın dışına çıkış kapısıdır.",
+              "en": "In `192.168.1.10/24`, `/24` says the first 24 bits identify the network and the remaining 8 bits identify the host. `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16` are private ranges that are not routed directly on the internet. `127.0.0.1/8` is the local host and `::1` is its IPv6 equivalent. The default gateway is the exit point from the local network."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Ağ bilgisini okuma",
+              "en": "Reading network state"
+            },
+            "text": "# Show interfaces, addresses (brief) and the routing table\nip -br address\nip route\nip -6 route\n\n# Show every listening TCP/UDP socket and the owning process\nsudo ss -tulpn\n\n# Resolve a name, check the DNS configuration and test the path\ndig example.com +short\nresolvectl status\ncurl -I --max-time 10 https://example.com\nsudo traceroute -T -p 443 example.com",
+            "note": {
+              "tr": "Komutları önce masum bir hedefte çalıştırın; `ss -tulpn` yalnızca dinleyen bağlantıları gösterir, tüm trafiği değil.",
+              "en": "Run these against a harmless target first; `ss -tulpn` shows only listening sockets, not all traffic."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Önce kontrol edin",
+                "Olası neden"
+              ],
+              "en": [
+                "Symptom",
+                "Check first",
+                "Likely cause"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Alan adı açılmıyor",
+                  "`dig` ve `resolvectl status`",
+                  "DNS sunucusu, arama alanı veya güvenlik duvarında UDP/TCP 53 engeli"
+                ],
+                [
+                  "IP adresi açılmıyor",
+                  "`ip route`, `ping` ve `curl -v`",
+                  "Yanlış gateway, rota eksikliği veya uzak servis kapalı"
+                ],
+                [
+                  "Yerel servis erişilemiyor",
+                  "`ss -tulpn` ile servisin dinlediği adres",
+                  "Servis yalnızca 127.0.0.1'e bağlı veya güvenlik duvarı kapalı"
+                ],
+                [
+                  "Bazı siteler yavaş/kesik",
+                  "MTU ve DNS; `mtr` çıktısı",
+                  "PMTU sorunu, IPv6 yolu veya aşırı katı ICMP engeli"
+                ]
+              ],
+              "en": [
+                [
+                  "Hostname fails",
+                  "`dig` and `resolvectl status`",
+                  "DNS server, search domain, or UDP/TCP 53 blocked by a firewall"
+                ],
+                [
+                  "IP address fails",
+                  "`ip route`, `ping` and `curl -v`",
+                  "Wrong gateway, missing route, or remote service down"
+                ],
+                [
+                  "Local service unreachable",
+                  "`ss -tulpn` for the listen address",
+                  "Service bound only to 127.0.0.1 or blocked by the firewall"
+                ],
+                [
+                  "Some sites slow/stalled",
+                  "MTU and DNS; `mtr` output",
+                  "PMTU issue, broken IPv6 path, or overly strict ICMP blocking"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Açık port, açık davetiyedir",
+              "en": "An open port is an invitation"
+            },
+            "text": {
+              "tr": "Güvenlik duvarı yalnızca erişimi sınırlar; yamalanmamış servisi güvenli hale getirmez. Dinlemeye ihtiyaç duymadığınız servisleri kapatın, kalanları da yalnızca gereken arayüz ve kaynak ağdan erişilebilir yapın.",
+              "en": "A firewall only limits reachability; it does not make an unpatched service secure. Stop services you do not need, and restrict what remains to the required interface and source network."
+            }
+          }
+        ]
+      },
+      {
+        "id": "firewall-engines",
+        "icon": "shield-check",
+        "title": {
+          "tr": "nftables, iptables, UFW ve firewalld: hangisi ne yapar?",
+          "en": "nftables, iptables, UFW and firewalld: which one does what?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Modern Linux çekirdeği paket süzgeci olarak nftables'ı kullanır. iptables komutları geriye dönük uyumluluk için çoğu dağıtımda hâlâ bulunur ve genellikle nftables üzerinden çalışır. UFW (Uncomplicated Firewall) iptables/nftables üzerine basit bir komut satırı; firewalld ise bölge (zone) ve servis kavramlarıyla dinamik kural yönetimi sunar. Aynı makinede iki farklı ön yüzü aynı anda yönetmek kural çatışmalarına yol açabilir.",
+              "en": "Modern Linux kernels use nftables as the packet-filtering engine. iptables commands still exist on most distributions for compatibility and usually operate through nftables. UFW (Uncomplicated Firewall) is a simple command-line front-end over iptables/nftables, while firewalld offers dynamic rule management with zones and services. Managing two front-ends on the same host at once can create conflicting rules."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Araç",
+                "En uygun olduğu durum",
+                "Öne çıkan özellik"
+              ],
+              "en": [
+                "Tool",
+                "Best for",
+                "Key feature"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "nftables",
+                  "Ayrıntılı kural, NAT, set, sayaç ve günlükleme",
+                  "Tek çekirdek motoru; atomik kural yükleme"
+                ],
+                [
+                  "iptables",
+                  "Eski belge ve betiklerle uyumluluk",
+                  "Çok yaygın ama kademeli olarak yerini nftables'a bırakıyor"
+                ],
+                [
+                  "UFW",
+                  "Ubuntu/Debian masaüstü ve basit sunucular",
+                  "Kısa komutlar, uygulama profilleri, limit kuralı"
+                ],
+                [
+                  "firewalld",
+                  "Fedora/RHEL ailesi ve dinamik bölge senaryoları",
+                  "Zone, service, rich rule ve runtime/permanent ayrımı"
+                ]
+              ],
+              "en": [
+                [
+                  "nftables",
+                  "Granular rules, NAT, sets, counters and logging",
+                  "Single kernel engine; atomic ruleset loads"
+                ],
+                [
+                  "iptables",
+                  "Compatibility with legacy docs and scripts",
+                  "Widely known, but gradually superseded by nftables"
+                ],
+                [
+                  "UFW",
+                  "Ubuntu/Debian desktops and simple servers",
+                  "Short commands, application profiles, rate limiting"
+                ],
+                [
+                  "firewalld",
+                  "Fedora/RHEL family and dynamic zone scenarios",
+                  "Zones, services, rich rules, runtime/permanent split"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Kural önce test edilir, sonra kalıcı yapılır",
+              "en": "Test rules first, persist them later"
+            },
+            "text": {
+              "tr": "Uzak bir sunucuda SSH oturumu açıkken güvenlik duvarını etkinleştirmek sizi dışarıda bırakabilir. Değişiklikten önce ikinci bir SSH oturumu ve gerekirse sağlayıcınızın web konsolunu açık tutun. `ufw enable`, `firewall-cmd --reload` veya `nft -f` sonrası erişimi hemen doğrulayın.",
+              "en": "Enabling a firewall while connected over SSH to a remote server can lock you out. Keep a second SSH session open and know how to reach your provider's web console. After `ufw enable`, `firewall-cmd --reload` or `nft -f`, verify access immediately."
+            }
+          }
+        ]
+      },
+      {
+        "id": "nftables-basics",
+        "icon": "terminal",
+        "title": {
+          "tr": "nftables ile okunabilir ve güvenli kural yazımı",
+          "en": "Writing readable, safe nftables rules"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir nftables yapılandırması tablolar (table), zincirler (chain) ve kurallardan oluşur. Tablo bir aileye (`inet`, `ip`, `ip6`) aittir; `inet` hem IPv4 hem IPv6 için tek yerde kural yazmayı sağlar. Zincir bir kancaya ve önceliğe bağlanır, politikası `accept` veya `drop` olur. Kurallar yukarıdan aşağıya değerlendirilir; bu yüzden `accept` kuralları en spesifik olandan başlar.",
+              "en": "An nftables ruleset consists of tables, chains and rules. A table belongs to a family (`inet`, `ip`, `ip6`); `inet` lets one ruleset cover both IPv4 and IPv6. A chain is attached to a hook and priority with an `accept` or `drop` policy. Rules are evaluated top to bottom, so specific `accept` rules come first."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Yapı",
+                "Görev",
+                "Örnek"
+              ],
+              "en": [
+                "Object",
+                "Role",
+                "Example"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "table",
+                  "Kuralları mantıksal olarak gruplar",
+                  "`table inet filter`"
+                ],
+                [
+                  "chain",
+                  "Kanca, öncelik ve politika tanımlar",
+                  "`chain input { type filter hook input priority filter; policy drop; }`"
+                ],
+                [
+                  "rule",
+                  "Eşleşme + eylem (accept/drop/log/counter)",
+                  "`tcp dport 443 accept`"
+                ],
+                [
+                  "set",
+                  "Adres/port listelerini verimli tutar",
+                  "`set allowed_ports { type inet_service; elements = { 22, 443 }; }`"
+                ],
+                [
+                  "handle",
+                  "Tek kuralı numarasıyla silmek/değiştirmek için",
+                  "`nft -a list ruleset`"
+                ]
+              ],
+              "en": [
+                [
+                  "table",
+                  "Groups rules logically",
+                  "`table inet filter`"
+                ],
+                [
+                  "chain",
+                  "Defines hook, priority and policy",
+                  "`chain input { type filter hook input priority filter; policy drop; }`"
+                ],
+                [
+                  "rule",
+                  "Match + action (accept/drop/log/counter)",
+                  "`tcp dport 443 accept`"
+                ],
+                [
+                  "set",
+                  "Stores address/port lists efficiently",
+                  "`set allowed_ports { type inet_service; elements = { 22, 443 }; }`"
+                ],
+                [
+                  "handle",
+                  "Delete/modify one rule by number",
+                  "`nft -a list ruleset`"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Minimal durum bilinçli nftables dosyası",
+              "en": "Minimal stateful nftables file"
+            },
+            "text": "#!/usr/sbin/nft -f\n# /etc/nftables.conf - default-deny host firewall example\n\nflush ruleset\n\ntable inet filter {\n  chain input {\n    type filter hook input priority filter; policy drop;\n\n    # Replies to connections initiated by this host\n    ct state established,related accept\n    ct state invalid drop\n    iif \"lo\" accept\n\n    # ICMP/ICMPv6 are useful for diagnostics and path MTU discovery\n    ip protocol icmp accept\n    ip6 nexthdr icmpv6 accept\n\n    # Rate-limited SSH and public HTTPS\n    tcp dport 22 limit rate 10/minute burst 5 packets accept\n    tcp dport 443 accept\n\n    # Count and log what is dropped (enable rate limiting if logs get noisy)\n    counter log prefix \"nft-input-drop: \" level info drop\n  }\n\n  chain forward {\n    type filter hook forward priority filter; policy drop;\n  }\n\n  chain output {\n    type filter hook output priority filter; policy accept;\n  }\n}",
+            "note": {
+              "tr": "Bu dosyayı doğrudan uygulamadan önce `sudo nft -c -f /etc/nftables.conf` ile sözdizimini kontrol edin. Uzak sunucuda değişikliği uygularken mevcut SSH oturumunuzu kapatmayın.",
+              "en": "Check syntax with `sudo nft -c -f /etc/nftables.conf` before applying it. On a remote server, keep your current SSH session open while loading the change."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Geçici denemeler için `sudo nft list ruleset` ve `sudo nft -a list ruleset` çıktılarını inceleyin. Tek kuralı silmek için `sudo nft delete rule inet filter input handle 12` gibi bir komut kullanılabilir. Kalıcılık dağıtıma göre `nftables.service`, `/etc/nftables.conf` veya ayrı bir dosya olan `/etc/nftables.d/` yapılandırmasıyla sağlanır; servisi etkinleştirmeden önce dosyanın açılışta hatasız yüklendiğini test edin.",
+              "en": "For temporary experiments inspect `sudo nft list ruleset` and `sudo nft -a list ruleset`. Delete one rule with a command such as `sudo nft delete rule inet filter input handle 12`. Persistence depends on your distribution: `nftables.service`, `/etc/nftables.conf` or an included file under `/etc/nftables.d/`. Test that the file loads cleanly before enabling the service."
+            }
+          }
+        ]
+      },
+      {
+        "id": "ufw",
+        "icon": "lock",
+        "title": {
+          "tr": "UFW: Ubuntu ve Debian'da hızlı, okunabilir güvenlik duvarı",
+          "en": "UFW: a fast, readable firewall on Ubuntu and Debian"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "UFW, arka planda netfilter kuralları üretir ve yeni başlayanlar için anlaşılır bir arayüz sunar. Temel mantık üç adımdan oluşur: gelen trafiği varsayılan olarak reddet, giden trafiğe izin ver ve yalnızca gereken servisleri aç. `OpenSSH` gibi uygulama profilleri port numarası ezberlemekten daha okunabilirdir; `sudo ufw app list` ile mevcut profilleri görebilirsiniz.",
+              "en": "UFW generates netfilter rules underneath and offers an approachable interface. The model is three steps: deny incoming by default, allow outgoing, and open only the services you need. Application profiles such as `OpenSSH` are more readable than memorising port numbers; list them with `sudo ufw app list`."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "UFW ile temel sunucu profili",
+              "en": "Basic server profile with UFW"
+            },
+            "text": "# Install UFW on Debian/Ubuntu if it is not present\nsudo apt update && sudo apt install -y ufw\n\n# Default policy: deny unsolicited inbound traffic, allow outbound\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\n\n# CRITICAL: allow SSH before enabling UFW\nsudo ufw allow OpenSSH\n# Alternative for SSH rate limiting (use one of the two rules):\n# sudo ufw limit OpenSSH\n\n# Open only the services this server actually provides\nsudo ufw allow 443/tcp\nsudo ufw allow 80/tcp\n\n# Turn it on and verify every rule and its order\nsudo ufw enable\nsudo ufw status verbose\nsudo ufw status numbered",
+            "note": {
+              "tr": "`allow OpenSSH` ve `limit OpenSSH` aynı anda eklenirse yinelenen kural oluşur; birini seçin. Kural silmek için numarayı `status numbered` çıktısından alıp `sudo ufw delete 3` yazın.",
+              "en": "Adding both `allow OpenSSH` and `limit OpenSSH` creates duplicate rules; pick one. To remove a rule, take its number from `status numbered` and run `sudo ufw delete 3`."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Komut",
+                "Etkisi",
+                "Ne zaman kullanılır?"
+              ],
+              "en": [
+                "Command",
+                "Effect",
+                "When to use it"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "`sudo ufw status verbose`",
+                  "Etkinlik, varsayılan politikalar ve kurallar",
+                  "Her değişiklikten sonra"
+                ],
+                [
+                  "`sudo ufw allow 443/tcp`",
+                  "TCP 443'e izin verir",
+                  "Web sunucusu yayına alınırken"
+                ],
+                [
+                  "`sudo ufw limit 22/tcp`",
+                  "Bağlantı denemesini sınırlar",
+                  "SSH kaba kuvvet denemelerine karşı ek katman"
+                ],
+                [
+                  "`sudo ufw delete <numara>`",
+                  "Numaralı kuralı siler",
+                  "Yanlışlıkla açılan portu kapatırken"
+                ],
+                [
+                  "`sudo ufw disable`",
+                  "Güvenlik duvarını kapatır",
+                  "Yalnızca konsol erişimi varken"
+                ],
+                [
+                  "`journalctl -k | grep UFW`",
+                  "Çekirdek günlüğünde UFW bloklarını gösterir",
+                  "Erişim sorununu ayırırken"
+                ]
+              ],
+              "en": [
+                [
+                  "`sudo ufw status verbose`",
+                  "State, default policies and rules",
+                  "After every change"
+                ],
+                [
+                  "`sudo ufw allow 443/tcp`",
+                  "Allows TCP 443",
+                  "When publishing a web server"
+                ],
+                [
+                  "`sudo ufw limit 22/tcp`",
+                  "Rate-limits connection attempts",
+                  "Extra layer against SSH brute force"
+                ],
+                [
+                  "`sudo ufw delete <number>`",
+                  "Deletes the numbered rule",
+                  "When closing an accidentally opened port"
+                ],
+                [
+                  "`sudo ufw disable`",
+                  "Turns the firewall off",
+                  "Only when you have console access"
+                ],
+                [
+                  "`journalctl -k | grep UFW`",
+                  "Shows UFW blocks in the kernel log",
+                  "When isolating connectivity issues"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Uygulama profillerini tercih edin",
+              "en": "Prefer application profiles"
+            },
+            "text": {
+              "tr": "`80`, `443` gibi portlar servis taşındığında unutulur. `sudo ufw app list` ve `sudo ufw app info 'Nginx Full'` ile profil adlarını kontrol edin; profil kullanmak kuralın amacını belgeler niteliğindedir.",
+              "en": "Ports such as `80` and `443` get forgotten when services move. Inspect profile names with `sudo ufw app list` and `sudo ufw app info 'Nginx Full'`; profiles document the intent of a rule."
+            }
+          }
+        ]
+      },
+      {
+        "id": "firewalld",
+        "icon": "server",
+        "title": {
+          "tr": "firewalld: bölgeler, servisler ve rich rule mantığı",
+          "en": "firewalld: zones, services and rich rules"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "firewalld ağ arayüzlerini bölgelere ayırır. Varsayılan bölge genellikle `public`'tir ve yalnızca açıkça izin verilen servislere izin verir. Kurallar varsayılan olarak çalışma zamanına (runtime) uygulanır; kalıcı olması için `--permanent` kullanıp `--reload` ile yeniden yüklemek gerekir. Fedora, RHEL, Rocky Linux, AlmaLinux ve openSUSE'de bu yaklaşım standarttır.",
+              "en": "firewalld assigns network interfaces to zones. The default zone is usually `public`, which permits only explicitly allowed services. Rules apply to runtime by default; to persist them, add `--permanent` and reload with `--reload`. This model is standard on Fedora, RHEL, Rocky Linux, AlmaLinux and openSUSE."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "firewalld ile servis ve rich rule",
+              "en": "Services and a rich rule with firewalld"
+            },
+            "text": "# Inspect the current state and default zone\nsudo firewall-cmd --state\nsudo firewall-cmd --get-default-zone\nsudo firewall-cmd --list-all\n\n# Permanently allow SSH and HTTPS, then reload the configuration\nsudo firewall-cmd --permanent --add-service=ssh\nsudo firewall-cmd --permanent --add-service=https\nsudo firewall-cmd --reload\n\n# Rate-limit SSH with a rich rule (10 connections per minute)\nsudo firewall-cmd --permanent --add-rich-rule='rule service name=\"ssh\" limit value=\"10/m\" accept'\nsudo firewall-cmd --reload\nsudo firewall-cmd --list-all",
+            "note": {
+              "tr": "`--permanent` olmadan eklenen kurallar yeniden başlatmada kaybolur. Panik modu `sudo firewall-cmd --panic-on` tüm ağ trafiğini keser; uzaktan bağlıyken kullanmayın.",
+              "en": "Rules added without `--permanent` disappear on reboot. Panic mode (`sudo firewall-cmd --panic-on`) drops all networking; do not use it while connected remotely."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bölge ataması yaparken hangi arayüzün hangi güven seviyesine girdiğini kontrol edin: `sudo firewall-cmd --get-active-zones`. Sunucu üzerinde yalnızca internetten gelen arayüz `public` bölgesinde kalmalı, güvenilir iç ağ arayüzü gerekirse daha sınırlı bir bölgeye atanmalıdır. Yönetim erişimini bir VPN veya yönetim VLAN'ı üzerinden alıyorsanız SSH'ı yalnızca o kaynak alt ağa açmak daha güvenlidir.",
+              "en": "When assigning zones, check which interface belongs to which trust level: `sudo firewall-cmd --get-active-zones`. On a server, only the internet-facing interface should remain in `public`; a trusted internal interface can be placed in a more restricted zone if appropriate. If administrative access comes through a VPN or management VLAN, restrict SSH to that source subnet."
+            }
+          }
+        ]
+      },
+      {
+        "id": "nat-forwarding",
+        "icon": "git-branch",
+        "title": {
+          "tr": "NAT, yönlendirme ve port yönlendirme: paket nereye gider?",
+          "en": "NAT, forwarding and port forwarding: where does the packet go?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir Linux makinesi router ya da VPN sunucusu olarak kullanıldığında paketler `forward` zincirinden geçer. Kaynak adresini çıkış arayüzünün adresiyle değiştirmeye masquerade (SNAT) denir; dışarıdan gelen bir bağlantıyı içerideki sunucuya yönlendirmeye DNAT/port forwarding denir. Her ikisi de yalnızca `net.ipv4.ip_forward=1` etkinleştirildiğinde çalışır.",
+              "en": "When a Linux machine acts as a router or VPN server, packets traverse the `forward` chain. Rewriting the source address to the egress interface address is masquerade (SNAT); redirecting an inbound connection to an internal host is DNAT/port forwarding. Both require `net.ipv4.ip_forward=1`."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Tür",
+                "Yön",
+                "Tipik kullanım"
+              ],
+              "en": [
+                "Type",
+                "Direction",
+                "Typical use"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "SNAT / masquerade",
+                  "Çıkış (postrouting)",
+                  "İç ağdaki cihazların tek genel IP üzerinden internete çıkması"
+                ],
+                [
+                  "DNAT / port forwarding",
+                  "Giriş (prerouting)",
+                  "Dış portu iç sunucudaki bir porta yönlendirme"
+                ],
+                [
+                  "Forward policy",
+                  "Giriş/çıkış arası",
+                  "Yönlendirilen trafiğin ayrıca filtrelenmesi"
+                ]
+              ],
+              "en": [
+                [
+                  "SNAT / masquerade",
+                  "Egress (postrouting)",
+                  "Letting LAN devices share one public IP to reach the internet"
+                ],
+                [
+                  "DNAT / port forwarding",
+                  "Ingress (prerouting)",
+                  "Mapping an external port to an internal server port"
+                ],
+                [
+                  "Forward policy",
+                  "Between interfaces",
+                  "Filtering forwarded traffic separately"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "nftables ile NAT ve yönlendirme",
+              "en": "NAT and forwarding with nftables"
+            },
+            "text": "# Persist IPv4 forwarding\necho 'net.ipv4.ip_forward=1' | sudo tee /etc/sysctl.d/99-routing.conf\nsudo sysctl --system\n\n# Example: WAN interface eth0, LAN subnet 192.168.10.0/24\n# Add this table to /etc/nftables.conf and reload with: sudo nft -f /etc/nftables.conf\ntable ip nat {\n  chain postrouting {\n    type nat hook postrouting priority srcnat; policy accept;\n    oifname \"eth0\" ip saddr 192.168.10.0/24 masquerade\n  }\n\n  chain prerouting {\n    type nat hook prerouting priority dstnat; policy accept;\n    # Forward external HTTPS to an internal web server\n    iifname \"eth0\" tcp dport 443 dnat to 192.168.10.20:443\n  }\n}",
+            "note": {
+              "tr": "DNAT hedefini dışarıya açmadan önce `inet filter forward` zincirinde yalnızca gerekli kaynak/hedefe izin verin. Geniş `forward accept` politikası iç ağı tehlikeye atar.",
+              "en": "Before exposing a DNAT target, allow only the required source/destination in the `inet filter forward` chain. A broad `forward accept` policy endangers the internal network."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Masquerade tek başına güvenlik sağlamaz",
+              "en": "Masquerade alone is not security"
+            },
+            "text": {
+              "tr": "NAT bir filtre değil, adres çevirimidir. Yönlendirilen trafiği `forward` zincirinde ayrıca sınırlamazsanız iç ağdaki cihazlar birbirine ve dışarıya beklediğinizden açık olabilir. Önce `forward` politikasını `drop` yapın, sonra gerekli akışları tek tek açın.",
+              "en": "NAT is address translation, not filtering. If you do not also restrict traffic in the `forward` chain, internal hosts may be more exposed than expected. Set `forward` policy to `drop` first, then allow required flows one by one."
+            }
+          }
+        ]
+      },
+      {
+        "id": "docker-containers",
+        "icon": "box",
+        "title": {
+          "tr": "Docker ve konteynerlerin güvenlik duvarını atlatma tuzağı",
+          "en": "The Docker and container firewall bypass trap"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Docker, yayınladığı portlar için kendi NAT ve filtre kurallarını ekler ve birçok kurulumda bu kurallar UFW kurallarından önce değerlendirilir. Sonuç: `sudo ufw deny 8080/tcp` yazsanız bile `-p 8080:80` ile başlatılan bir konteyner internete açık olabilir. Podman ve rootless Docker bu davranışı farklı yönetir; ancak her ortamda yayınlanan portları ayrıca doğrulamak gerekir.",
+              "en": "Docker inserts its own NAT and filter rules for published ports, and on many hosts those rules are evaluated before UFW rules. As a result, a container started with `-p 8080:80` can be reachable from the internet even after `sudo ufw deny 8080/tcp`. Podman and rootless Docker handle this differently, but you should still verify published ports in every environment."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Yayınlanan portları denetleme",
+              "en": "Auditing published ports"
+            },
+            "text": "# See published ports on running containers\ndocker ps --format 'table {{.Names}}\t{{.Ports}}'\n\n# Bind a container to localhost only; expose it through a reverse proxy if needed\ndocker run -d --name demo -p 127.0.0.1:8080:80 nginx:stable\n\n# Inspect host sockets and Docker's firewall chains\nsudo ss -tulpn | grep -E ':(80|443|8080)\b'\nsudo nft list ruleset | grep -i docker\nsudo iptables -L DOCKER-USER -n -v",
+            "note": {
+              "tr": "`127.0.0.1:8080:80` yalnızca yerel makineden erişim sağlar. Dışarıya açılması gereken servisleri bilinçli olarak bir ters vekil (Caddy, Nginx) arkasına alın.",
+              "en": "`127.0.0.1:8080:80` binds only on localhost. Put services that must be public behind a reverse proxy (Caddy, Nginx) deliberately."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Durum",
+                "Risk",
+                "Öneri"
+              ],
+              "en": [
+                "Situation",
+                "Risk",
+                "Recommendation"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "`-p 8080:80`",
+                  "Tüm arayüzlerde yayınlanır; güvenlik duvarı kuralı atlanabilir",
+                  "`127.0.0.1:8080:80` kullanıp ters vekil ile yayınlayın"
+                ],
+                [
+                  "`network_mode: host`",
+                  "Konteyner ana makine ağını kullanır",
+                  "Gerekli değilse kullanmayın; gerekliyse ayrı firewall profili düşünün"
+                ],
+                [
+                  "Rootless Docker / Podman",
+                  "Kural yönetimi farklıdır; yine test gerekir",
+                  "Yerel kullanıcı yetkileriyle çalıştırın ve portları denetleyin"
+                ]
+              ],
+              "en": [
+                [
+                  "`-p 8080:80`",
+                  "Published on all interfaces; host firewall rules may be bypassed",
+                  "Use `127.0.0.1:8080:80` and publish through a reverse proxy"
+                ],
+                [
+                  "`network_mode: host`",
+                  "Container shares the host network",
+                  "Avoid unless required; consider a dedicated firewall profile if needed"
+                ],
+                [
+                  "Rootless Docker / Podman",
+                  "Rule handling differs; testing is still required",
+                  "Run with user privileges and audit published ports"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Konteyner yayını = güvenlik duvarı kuralı değildir",
+              "en": "Publishing a container is not a firewall rule"
+            },
+            "text": {
+              "tr": "Docker port yayınlaması güvenlik duvarından bağımsız çalışabilir. Her yeni `docker compose up` sonrasında `ss -tulpn` ve dışarıdan bir tarama ile gerçek erişilebilirliği doğrulayın.",
+              "en": "Docker port publishing can operate independently of the host firewall. After every `docker compose up`, verify actual reachability with `ss -tulpn` and an external check."
+            }
+          }
+        ]
+      },
+      {
+        "id": "logging-monitoring",
+        "icon": "activity",
+        "title": {
+          "tr": "Günlükleme, sayaçlar ve izleme",
+          "en": "Logging, counters and monitoring"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kuralların çalıştığını kanıtlamak için engellenen paketleri görünür kılmak gerekir; ancak her paketi günlüğe yazmak disk ve CPU tüketir. nftables'da `limit rate 5/minute` ile günlük üretimini sınırlayabilir, `counter` ile kaç paketin eşleştiğini okuyabilirsiniz. UFW bloklarını `journalctl -k | grep UFW`, firewalld olaylarını `journalctl -u firewalld` üzerinden inceleyebilirsiniz.",
+              "en": "To prove rules work, make dropped packets visible; however, logging every packet consumes disk and CPU. In nftables you can rate-limit logs with `limit rate 5/minute` and read match counts with `counter`. Review UFW blocks with `journalctl -k | grep UFW` and firewalld events with `journalctl -u firewalld`."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sayaç ve günlük inceleme",
+              "en": "Inspecting counters and logs"
+            },
+            "text": "# Show rules together with packet/byte counters and handles\nsudo nft -a list ruleset\n\n# Follow kernel log lines related to dropped packets\nsudo journalctl -k -f | grep -Ei 'nft|ufw|drop'\n\n# firewalld service logs\nsudo journalctl -u firewalld --since \"1 hour ago\"\n\n# Check current conntrack table size (read-only diagnostic)\nsudo conntrack -C 2>/dev/null || cat /proc/sys/net/netfilter/nf_conntrack_count",
+            "note": {
+              "tr": "Günlükte kişisel veri veya iç ağ adresleri görünebilir; günlük saklama süresini ve erişimini kurum politikasına göre sınırlayın.",
+              "en": "Logs may contain personal data or internal addresses; limit retention and access according to your policy."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Tekrarlanan tarama veya kaba kuvvet denemeleri için `fail2ban` ya da `crowdsec` gibi araçlar günlükleri okuyup geçici yasaklar uygulayabilir. Bunlar güvenlik duvarının yerine geçmez; yalnızca yükü azaltır. Özellikle SSH için parola girişini kapatmak, anahtar tabanlı giriş ve `PermitRootLogin no` ayarları en etkili ilk adımlardır.",
+              "en": "Tools such as `fail2ban` or `crowdsec` can read logs and apply temporary bans for repeated scans or brute-force attempts. They do not replace the firewall; they reduce noise. Disabling SSH password login, requiring keys and setting `PermitRootLogin no` are still the highest-value first steps."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme: kilitlenme, DNS ve kural çatışmaları",
+          "en": "Troubleshooting: lockouts, DNS and rule conflicts"
+        },
+        "blocks": [
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Sorun",
+                "Belirti",
+                "Çözüm yolu"
+              ],
+              "en": [
+                "Problem",
+                "Symptom",
+                "Resolution path"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "SSH kilidi",
+                  "Bağlantı zaman aşımına uğruyor",
+                  "Sağlayıcı konsolundan oturum açıp 22/tcp kuralını ekleyin; sonra ikinci oturumla test edin"
+                ],
+                [
+                  "DNS çalışmıyor",
+                  "Ping IP'ye çalışıyor, alan adı çalışmıyor",
+                  "`resolvectl status` ve `dig`; gerekiyorsa UDP/TCP 53'e yerel ağdan izin verin"
+                ],
+                [
+                  "Kural çatışması",
+                  "Kural var ama trafik geçmiyor",
+                  "`nft list ruleset`, `ufw status numbered`, `firewall-cmd --list-all` çıktılarını karşılaştırın; tek yönetici kullanın"
+                ],
+                [
+                  "Docker erişimi",
+                  "UFW kapalı diyor ama port açık",
+                  "`docker ps` portlarını ve `DOCKER-USER`/nftables kurallarını kontrol edin; `127.0.0.1` bağlayın"
+                ],
+                [
+                  "IPv6 sürprizi",
+                  "IPv4 kapalı, IPv6 açık",
+                  "`ip -6` adreslerini ve `inet` tablosunu kontrol edin; IPv6 kurallarını ayrı ayrı doğrulayın"
+                ]
+              ],
+              "en": [
+                [
+                  "SSH lockout",
+                  "Connection times out",
+                  "Log in from the provider console, add the 22/tcp rule, then test from a second session"
+                ],
+                [
+                  "DNS failing",
+                  "Ping to IP works, name does not",
+                  "`resolvectl status` and `dig`; if required, allow UDP/TCP 53 locally"
+                ],
+                [
+                  "Rule conflict",
+                  "Rule exists but traffic fails",
+                  "Compare `nft list ruleset`, `ufw status numbered`, `firewall-cmd --list-all`; use one manager at a time"
+                ],
+                [
+                  "Docker exposure",
+                  "UFW says denied but port is open",
+                  "Check `docker ps` ports and `DOCKER-USER`/nftables rules; bind to `127.0.0.1`"
+                ],
+                [
+                  "IPv6 surprise",
+                  "IPv4 is blocked, IPv6 is open",
+                  "Check `ip -6` addresses and the `inet` table; verify IPv6 rules explicitly"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "İkinci bir SSH oturumu açın ve mevcut oturumu kapatmayın.",
+                "en": "Open a second SSH session and keep the current one alive."
+              },
+              {
+                "tr": "Değişiklikten önce kuralları dosyaya yedekleyin: `sudo nft list ruleset > ~/ruleset.backup` veya `sudo cp /etc/ufw/user.rules ~/ufw.backup`.",
+                "en": "Back up rules before the change: `sudo nft list ruleset > ~/ruleset.backup` or `sudo cp /etc/ufw/user.rules ~/ufw.backup`."
+              },
+              {
+                "tr": "Yeni kuralı uygulayın, ardından `ss -tulpn`, `curl` ve dışarıdan bir test ile erişimi doğrulayın.",
+                "en": "Apply the new rule, then verify with `ss -tulpn`, `curl` and an external test."
+              },
+              {
+                "tr": "Hata varsa yedekten geri dönün; sorun tekrar ediyorsa günlükleri inceleyin.",
+                "en": "If something breaks, restore from backup; if the issue persists, inspect the logs."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Sunucu sağlayıcınızın kurtarma konsolunu önceden bulun",
+              "en": "Know your provider's recovery console in advance"
+            },
+            "text": {
+              "tr": "Bulut VPS'lerde VNC/web konsolu olmadan yanlış bir kural sunucuyu erişilemez bırakabilir. Üretim sunucusunda değişiklikten önce kurtarma konsolunun nerede olduğunu doğrulayın.",
+              "en": "On cloud VPS instances, a wrong rule can make the server unreachable without a VNC/web console. Confirm where the recovery console is before changing rules on a production host."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist",
+        "icon": "list",
+        "title": {
+          "tr": "Uygulama öncesi ve sonrası kontrol listesi",
+          "en": "Pre- and post-deployment checklist"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Dinleyen tüm portları `sudo ss -tulpn` ile listeledim ve gereksiz servisleri kapattım.",
+                "en": "I listed every listening port with `sudo ss -tulpn` and stopped unnecessary services."
+              },
+              {
+                "tr": "SSH için anahtar tabanlı girişi test ettim; ikinci bir oturum açık duruyor.",
+                "en": "I tested key-based SSH access and kept a second session open."
+              },
+              {
+                "tr": "Varsayılan politikayı önce `deny` yaptım, yalnızca gerekli portları açtım.",
+                "en": "I set the default policy to `deny` first and opened only required ports."
+              },
+              {
+                "tr": "IPv6 kurallarını ayrıca kontrol ettim (`inet` tablosu veya ayrı kurallar).",
+                "en": "I checked IPv6 rules separately (`inet` table or dedicated rules)."
+              },
+              {
+                "tr": "Docker/Podman yayınlanan portlarını ve `127.0.0.1` bağlamayı kontrol ettim.",
+                "en": "I reviewed Docker/Podman published ports and localhost bindings."
+              },
+              {
+                "tr": "Yönlendirme yapıyorsam `forward` politikası `drop` ve NAT kuralları ayrı test edildi.",
+                "en": "If forwarding, I set `forward` policy to `drop` and tested NAT rules separately."
+              },
+              {
+                "tr": "Kural dosyası sözdizimini `nft -c -f` veya dağıtım aracıyla doğruladım.",
+                "en": "I validated the ruleset syntax with `nft -c -f` or the distribution tool."
+              },
+              {
+                "tr": "Günlükleme ve sayaç minimum gürültüyle çalışıyor; saklama süresi belirli.",
+                "en": "Logging and counters run with minimal noise and a defined retention period."
+              },
+              {
+                "tr": "Değişiklikten sonra erişimi hem içeriden hem dışarıdan doğruladım.",
+                "en": "After the change I verified access from inside and outside."
+              },
+              {
+                "tr": "Yedek kural dosyasını ve geri dönüş adımını belgeledim.",
+                "en": "I documented the backup ruleset and rollback step."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu rehberdeki temelleri bir sonraki adıma taşımak için ev sunucusu, VPN ve gizlilik rehberlerine göz atabilirsiniz: güvenlik duvarı kuralları VPN trafiğini ve sunucu servislerini yönetmenin ortak dilidir.",
+              "en": "To take these fundamentals further, see the home server, VPN and privacy guides: firewall rules are the shared language for managing VPN traffic and server services."
+            }
+          },
+          {
+            "type": "links",
+            "title": {
+              "tr": "İlgili PickFOSS rehberleri",
+              "en": "Related PickFOSS guides"
+            },
+            "items": [
+              {
+                "href": "article.html?id=build-your-own-vpn-server",
+                "external": false,
+                "label": {
+                  "tr": "Kendi VPN'ini Kur",
+                  "en": "Build Your Own VPN"
+                },
+                "text": {
+                  "tr": "WireGuard sunucusu, NAT, yönlendirme ve istemci güvenliği",
+                  "en": "WireGuard server, NAT, forwarding and client security"
+                }
+              },
+              {
+                "href": "article.html?id=build-your-own-home-server",
+                "external": false,
+                "label": {
+                  "tr": "Kendi ev sunucunu kur",
+                  "en": "Build your own home server"
+                },
+                "text": {
+                  "tr": "Docker servisleri, ters vekil ve sunucu sertleştirme",
+                  "en": "Docker services, reverse proxy and server hardening"
+                }
+              },
+              {
+                "href": "article.html?id=privacy-and-security-guide",
+                "external": false,
+                "label": {
+                  "tr": "Gizlilik ve güvenlik rehberi",
+                  "en": "Privacy and security guide"
+                },
+                "text": {
+                  "tr": "Ağ izolasyonu, DNS, VPN ve cihaz güvenliği",
+                  "en": "Network isolation, DNS, VPN and device security"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak UFW'nin temellerini ve gerçek kullanım senaryolarını anlatır; ikinci video Türkçe olarak Linux yöneticiliğinde ufw ve firewalld güvenlik duvarlarını karşılaştırmalı gösterir.",
+              "en": "Use the two videos below to follow the written steps visually. The first explains UFW fundamentals and practical usage in English; the second compares ufw and firewalld for Linux administration in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "F-ubkT1WNFk",
+                "url": "https://www.youtube.com/watch?v=F-ubkT1WNFk",
+                "title": {
+                  "tr": "UFW Made Easy: Complete Getting Started Guide",
+                  "en": "UFW Made Easy: Complete Getting Started Guide"
+                },
+                "source": {
+                  "tr": "Learn Linux TV (İngilizce)",
+                  "en": "Learn Linux TV (English)"
+                },
+                "description": {
+                  "tr": "UFW'nin kurulumu, varsayılan politikaları, uygulama profilleri ve günlük kullanımını adım adım gösterir.",
+                  "en": "Walks through installing UFW, default policies, application profiles and everyday usage step by step."
+                }
+              },
+              {
+                "id": "09iOsF7Pkv0",
+                "url": "https://www.youtube.com/watch?v=09iOsF7Pkv0",
+                "title": {
+                  "tr": "Linux Administrator (Yöneticilik) Eğitimi - Firewall (Güvenlik Duvarı) ufw ve firewalld",
+                  "en": "Linux Administrator (Yöneticilik) Eğitimi - Firewall (Güvenlik Duvarı) ufw ve firewalld"
+                },
+                "source": {
+                  "tr": "Koddunyam (Türkçe)",
+                  "en": "Koddunyam (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe anlatımla ufw ve firewalld güvenlik duvarlarının temel kavramlarını ve yapılandırmasını ele alır.",
+                  "en": "A Turkish walkthrough of the basic concepts and configuration of ufw and firewalld."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak Red Hat Enterprise Linux üzerinde firewalld ve nftables ile güvenlik duvarı kurmayı anlatır; ikincisi Türkçe olarak OSI, TCP/IP, TCP ve UDP kavramlarını temel ağ eğitimi formatında açıklar.",
+              "en": "Two extras: the first covers implementing a firewall with firewalld and nftables on Red Hat Enterprise Linux in English; the second explains OSI, TCP/IP, TCP and UDP fundamentals in Turkish."
+            },
+            "items": [
+              {
+                "id": "YJZV79C-rNU",
+                "url": "https://www.youtube.com/watch?v=YJZV79C-rNU",
+                "title": {
+                  "tr": "Implementing a Linux firewall with firewalld and nftables | Into the Terminal 165",
+                  "en": "Implementing a Linux firewall with firewalld and nftables | Into the Terminal 165"
+                },
+                "source": {
+                  "tr": "Red Hat Enterprise Linux (İngilizce)",
+                  "en": "Red Hat Enterprise Linux (English)"
+                },
+                "description": {
+                  "tr": "Red Hat'in resmî yayınında firewalld bölgeleri, servisler ve nftables arka ucu uygulamalı gösterilir.",
+                  "en": "Red Hat's official stream demonstrates firewalld zones, services and the nftables backend hands-on."
+                }
+              },
+              {
+                "id": "LsNTlAMUBTs",
+                "url": "https://www.youtube.com/watch?v=LsNTlAMUBTs",
+                "title": {
+                  "tr": "OSI - TCP/IP Model - TCP UDP | Temel Ağ Eğitimi | 3. Ders | linuxdersleri.net",
+                  "en": "OSI - TCP/IP Model - TCP UDP | Temel Ağ Eğitimi | 3. Ders | linuxdersleri.net"
+                },
+                "source": {
+                  "tr": "Taylan Bildik (Türkçe)",
+                  "en": "Taylan Bildik (Turkish)"
+                },
+                "description": {
+                  "tr": "Ağ katmanları, TCP/IP modeli ve taşıma protokollerini temel düzeyde anlatan Türkçe ders.",
+                  "en": "A Turkish lesson explaining network layers, the TCP/IP model and transport protocols at a foundational level."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kural yazımını ve ağ tanılamayı resmî belgelerden derinleştirmek için aşağıdaki sekiz güvenilir kaynağı kullanabilirsiniz. Sürüm ve dağıtım farkları için önce kendi sisteminizin belgelerini ve `man` sayfalarını doğrulayın.",
+              "en": "Use the eight trusted sources below to deepen your ruleset and network diagnostics from official documentation. For version and distribution differences, verify your own system's docs and `man` pages first."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://wiki.archlinux.org/title/Nftables",
+                "external": true,
+                "label": "Arch Wiki — nftables",
+                "text": {
+                  "tr": "nftables tabloları, zincirleri, NAT ve örnek yapılandırmalar için kapsamlı topluluk belgesi.",
+                  "en": "Comprehensive community documentation for nftables tables, chains, NAT and example configurations."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/Uncomplicated_Firewall",
+                "external": true,
+                "label": "Arch Wiki — Uncomplicated Firewall",
+                "text": {
+                  "tr": "UFW komutları, uygulama profilleri, günlükleme ve ileri düzey kurallar.",
+                  "en": "UFW commands, application profiles, logging and advanced rules."
+                }
+              },
+              {
+                "href": "https://documentation.ubuntu.com/server/how-to/security/firewalls/",
+                "external": true,
+                "label": "Ubuntu Server — Firewalls",
+                "text": {
+                  "tr": "Ubuntu Server için UFW kullanımı ve güvenlik duvarı yapılandırması.",
+                  "en": "UFW usage and firewall configuration for Ubuntu Server."
+                }
+              },
+              {
+                "href": "https://wiki.nftables.org/wiki-nftables/index.php/Main_Page",
+                "external": true,
+                "label": "nftables Wiki",
+                "text": {
+                  "tr": "nftables projesinin resmî wiki'si: sözdizimi, set'ler, haritalar ve örnekler.",
+                  "en": "The nftables project's official wiki: syntax, sets, maps and examples."
+                }
+              },
+              {
+                "href": "https://firewalld.org/documentation/",
+                "external": true,
+                "label": "firewalld Documentation",
+                "text": {
+                  "tr": "Bölgeler, servisler, rich rule'lar ve kalıcı yapılandırma için resmî firewalld belgeleri.",
+                  "en": "Official firewalld documentation for zones, services, rich rules and persistent configuration."
+                }
+              },
+              {
+                "href": "https://www.netfilter.org/documentation/",
+                "external": true,
+                "label": "Netfilter Documentation",
+                "text": {
+                  "tr": "Çekirdek paket süzgeci, conntrack ve netfilter kancaları için resmî belge dizini.",
+                  "en": "Official documentation index for the kernel packet filter, conntrack and netfilter hooks."
+                }
+              },
+              {
+                "href": "https://netfilter.org/projects/nftables/manpage.html",
+                "external": true,
+                "label": "nftables Man Page",
+                "text": {
+                  "tr": "nft komutunun tüm ifadeleri ve sözdizimi için başvuru kılavuzu.",
+                  "en": "Reference manual for every nft statement and syntax detail."
+                }
+              },
+              {
+                "href": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_firewalls_and_packet_filters/index",
+                "external": true,
+                "label": "Red Hat — Configuring firewalls and packet filters",
+                "text": {
+                  "tr": "Kurumsal ortamda firewalld, nftables, NAT ve güvenlik duvarı senaryoları.",
+                  "en": "Enterprise scenarios for firewalld, nftables, NAT and firewall configuration."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "microsoft-office-to-libreoffice-migration",
+    "order": 16,
+    "icon": "file-text",
+    "tone": "amber",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 28,
+    "level": {
+      "tr": "Başlangıç",
+      "en": "Beginner"
+    },
+    "title": {
+      "tr": "Microsoft Office'ten LibreOffice'ye Geçiş: Biçim Uyumluluğu, Eğitim ve Kurulum Planı",
+      "en": "Migrating from Microsoft Office to LibreOffice: Format Compatibility, Training and Rollout Plan"
+    },
+    "summary": {
+      "tr": "Word, Excel ve PowerPoint alışkanlıklarınızı LibreOffice Writer, Calc ve Impress'e taşımak için uygulamalı bir geçiş rehberi: dosya biçimleri, yazı tipleri, formüller, makrolar, toplu dönüştürme betikleri, ekip eğitimi ve kurumsal geçiş planı.",
+      "en": "A practical migration guide for moving Word, Excel and PowerPoint habits to LibreOffice Writer, Calc and Impress: file formats, fonts, formulas, macros, batch conversion scripts, team training and an organisational rollout plan."
+    },
+    "highlights": {
+      "tr": [
+        "Office uygulamalarının LibreOffice karşılıkları ve dürüst sınırlar",
+        "ODF/OOXML biçimleri, yazı tipi eşlemesi ve toplu dönüştürme betikleri",
+        "Calc formülleri, VBA makroları ve Impress sunumlarında dikkat edilecekler",
+        "Pilot ekip, şablon standardı ve 4 haftalık kurumsal geçiş planı"
+      ],
+      "en": [
+        "LibreOffice equivalents for Office apps and an honest look at the limits",
+        "ODF/OOXML formats, font mapping and batch conversion scripts",
+        "Things to watch in Calc formulas, VBA macros and Impress presentations",
+        "Pilot team, template standard and a four-week organisational rollout plan"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "LibreOffice",
+        "Microsoft Office",
+        "Ofis",
+        "ODF",
+        "Geçiş",
+        "Açık Kaynak"
+      ],
+      "en": [
+        "LibreOffice",
+        "Microsoft Office",
+        "Office",
+        "ODF",
+        "Migration",
+        "Open Source"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-switch",
+        "icon": "circle-help",
+        "title": {
+          "tr": "Neden LibreOffice ve neleri beklemelisiniz?",
+          "en": "Why LibreOffice, and what should you expect?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "LibreOffice, The Document Foundation tarafından geliştirilen özgür ve açık kaynaklı bir ofis paketidir; Writer (kelime işlemci), Calc (hesap tablosu), Impress (sunum), Draw (çizim), Base (veritabanı) ve Math (formül) bileşenlerini içerir. Windows, Linux ve macOS'ta çalışır, temel kullanımda ücretsizdir ve belgeleri sizin makinenizde işler. Microsoft 365 aboneliğine göre maliyet, lisans bağımsızlığı ve çevrimdışı çalışma en güçlü yanlarıdır.",
+              "en": "LibreOffice is a free and open-source office suite developed by The Document Foundation; it includes Writer (word processing), Calc (spreadsheets), Impress (presentations), Draw (drawing), Base (databases) and Math (formulas). It runs on Windows, Linux and macOS, is free for core use, and works on documents on your own machine. Its strongest advantages over a Microsoft 365 subscription are cost, licence independence and offline use."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Dürüst olmak gerekirse birebir kopya değildir. Karmaşık Excel çalışma kitapları, Power Query, bazı gelişmiş Office 365 işlevleri, VBA makroları, özel yazı tipleri ve hassas sayfa düzeni olan Word belgeleri sorun çıkarabilir. Bu rehber bu farkları görmezden gelmek yerine test edilebilir bir geçiş yolu sunar.",
+              "en": "To be honest, it is not a one-to-one clone. Complex Excel workbooks, Power Query, some advanced Microsoft 365 features, VBA macros, custom fonts and Word documents with delicate page layouts can cause problems. Rather than ignoring those differences, this guide provides a testable migration path."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Microsoft Office",
+                "LibreOffice karşılığı",
+                "Geçiş notu"
+              ],
+              "en": [
+                "Microsoft Office",
+                "LibreOffice equivalent",
+                "Migration note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Word",
+                  "Writer",
+                  "Temel belgeler, stiller, izlenen değişiklikler ve PDF dışa aktarma iyi çalışır; karmaşık şablonları test edin"
+                ],
+                [
+                  "Excel",
+                  "Calc",
+                  "Çoğu formül ve grafik desteklenir; Power Query, bazı dinamik diziler ve gelişmiş özellikler sınırlıdır"
+                ],
+                [
+                  "PowerPoint",
+                  "Impress",
+                  "Sunumlar açılır ve düzenlenir; animasyon, yazı tipi ve master slaytlarda görsel kayma olabilir"
+                ],
+                [
+                  "Visio / Publisher",
+                  "Draw",
+                  "Çizim ve basit masaüstü yayıncılığı için temel araç; karmaşık şablonlar taşınmaz"
+                ],
+                [
+                  "Access",
+                  "Base",
+                  "Veritabanı formları ve sorguları için başlangıç; karmaşık Access uygulamaları yeniden tasarlanmalıdır"
+                ],
+                [
+                  "Outlook",
+                  "Thunderbird / Nextcloud",
+                  "E-posta için Thunderbird; ortak takvim ve kişiler için Nextcloud gibi çözümler gerekir"
+                ]
+              ],
+              "en": [
+                [
+                  "Word",
+                  "Writer",
+                  "Basic documents, styles, tracked changes and PDF export work well; test complex templates"
+                ],
+                [
+                  "Excel",
+                  "Calc",
+                  "Most formulas and charts are supported; Power Query, some dynamic arrays and advanced features are limited"
+                ],
+                [
+                  "PowerPoint",
+                  "Impress",
+                  "Presentations open and edit; animations, fonts and slide masters may shift visually"
+                ],
+                [
+                  "Visio / Publisher",
+                  "Draw",
+                  "Basic drawing and desktop publishing; complex templates do not transfer directly"
+                ],
+                [
+                  "Access",
+                  "Base",
+                  "A starting point for database forms and queries; complex Access apps need redesign"
+                ],
+                [
+                  "Outlook",
+                  "Thunderbird / Nextcloud",
+                  "Thunderbird for email; shared calendars and contacts require something like Nextcloud"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Hangi kullanıcı için uygun?",
+              "en": "Who is it suitable for?"
+            },
+            "text": {
+              "tr": "Günlük yazışma, rapor, tablo, form doldurma ve sunum hazırlayan kullanıcıların büyük bölümü LibreOffice'e kolayca alışır. Günde saatlerce özel Excel modelleri veya karmaşık makrolarla çalışan ekipler için ise önce pilot test ve gerekirse karma iş akışı gerekir.",
+              "en": "Most people who write letters, reports, tables, forms and presentations adapt to LibreOffice easily. Teams that spend hours in custom Excel models or complex macros need a pilot test first and possibly a hybrid workflow."
+            }
+          }
+        ]
+      },
+      {
+        "id": "before-migrate",
+        "icon": "list",
+        "title": {
+          "tr": "Geçişten önce envanter ve risk analizi",
+          "en": "Inventory and risk assessment before the migration"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Geçişin en yaygın hatası, tüm dosyaları topluca dönüştürmeye çalışmaktır. Önce hangi dosya türlerinin, şablonların, makroların ve eklentilerin gerçekten kullanıldığını çıkarın. Az sayıda ama kritik dosya, binlerce sıradan belgeden daha önemlidir.",
+              "en": "The most common migration mistake is trying to convert every file at once. First identify which file types, templates, macros and add-ins are actually used. A small number of critical files matters more than thousands of ordinary documents."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Sık kullanılan .docx, .xlsx, .pptx dosyalarını ve şablonlarını listeledim.",
+                "en": "I listed frequently used .docx, .xlsx, .pptx files and templates."
+              },
+              {
+                "tr": "Makro içeren dosyalar ve bunların kimler için kritik olduğu belirlendi.",
+                "en": "Files containing macros and who depends on them are identified."
+              },
+              {
+                "tr": "Özel yazı tipleri, kurumsal şablonlar ve köprü/mektup birleştirme iş akışları not edildi.",
+                "en": "Custom fonts, corporate templates and mail-merge workflows are noted."
+              },
+              {
+                "tr": "Dış paylaşım yapılan tarafların hangi biçimi beklediği biliniyor (özellikle .docx/.xlsx/.pptx zorunluluğu).",
+                "en": "I know which format external parties expect (especially mandatory .docx/.xlsx/.pptx)."
+              },
+              {
+                "tr": "Pilot için 10–20 kullanıcı ve 30–50 gerçek belge seçildi.",
+                "en": "A pilot group of 10–20 users and 30–50 real documents is selected."
+              },
+              {
+                "tr": "Geri dönüş planı ve dosya yedekleri hazır.",
+                "en": "A rollback plan and file backups are ready."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Risk alanı",
+                "Neden önemli?",
+                "İlk aksiyon"
+              ],
+              "en": [
+                "Risk area",
+                "Why it matters",
+                "First action"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Karmaşık Excel",
+                  "Formül, pivot, dış veri bağlantısı ve makrolar farklı davranabilir",
+                  "Kritik çalışma kitaplarını Calc'ta açıp hücre hücre karşılaştırın"
+                ],
+                [
+                  "VBA makroları",
+                  "LibreOffice Basic ile tam uyumlu değildir",
+                  "Makroları envanterleyin; kritik olanları yeniden yazın veya test edin"
+                ],
+                [
+                  "Yazı tipleri",
+                  "Calibri/Arial yoksa satır sonları ve sayfa düzeni kayar",
+                  "Carlito, Caladea ve Liberation yazı tiplerini kurun"
+                ],
+                [
+                  "Dış paylaşım",
+                  "Karşı taraf yalnızca Microsoft biçimi açabiliyor olabilir",
+                  "Varsayılan biçimi ODF yapın; dış gönderimde gerektiğinde OOXML seçin"
+                ]
+              ],
+              "en": [
+                [
+                  "Complex Excel",
+                  "Formulas, pivots, external data links and macros may behave differently",
+                  "Open critical workbooks in Calc and compare cell by cell"
+                ],
+                [
+                  "VBA macros",
+                  "Not fully compatible with LibreOffice Basic",
+                  "Inventory macros; rewrite or test the critical ones"
+                ],
+                [
+                  "Fonts",
+                  "Without Calibri/Arial, line breaks and page layout shift",
+                  "Install Carlito, Caladea and Liberation fonts"
+                ],
+                [
+                  "External sharing",
+                  "The recipient may only open Microsoft formats",
+                  "Default to ODF; choose OOXML for outbound files when required"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Toplu dönüştürme geri alınamaz",
+              "en": "Bulk conversion is not easily reversible"
+            },
+            "text": {
+              "tr": "Orijinal dosyaların üzerine yazmayın. Dönüştürülmüş kopyaları ayrı bir klasöre yazın, orijinalleri salt okunur bir arşivde saklayın ve pilot sonuçlarını gözden geçirmeden tüm kullanıcılara yaymayın.",
+              "en": "Never overwrite original files. Write converted copies to a separate folder, keep originals in a read-only archive, and do not roll out to all users before reviewing pilot results."
+            }
+          }
+        ]
+      },
+      {
+        "id": "install",
+        "icon": "download",
+        "title": {
+          "tr": "LibreOffice kurulumu, dil ve yazı tipi desteği",
+          "en": "Installing LibreOffice, language and font support"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "LibreOffice'i dağıtımın paket yöneticisinden veya Flathub'dan kurabilirsiniz. Masaüstünde güncel sürümü tercih edin; kurumsal ortamda ise test edilmiş sürümü sabitleyin. Türkçe arayüz, yazım denetimi ve Office belgeleriyle uyumlu yazı tipleri ayrı paketler halinde gelebilir.",
+              "en": "Install LibreOffice from your distribution's package manager or Flathub. On a desktop, prefer a current release; in an organisation, pin a tested version. The Turkish interface, spell-checking and Office-compatible fonts may come as separate packages."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Kurulum ve dil paketleri (örnekler)",
+              "en": "Installation and language packs (examples)"
+            },
+            "text": "# Debian / Ubuntu / Linux Mint\nsudo apt install libreoffice libreoffice-l10n-tr hunspell-tr\nsudo apt install fonts-crosextra-carlito fonts-crosextra-caladea fonts-liberation\n\n# Fedora / RHEL-compatible desktops\nsudo dnf install libreoffice libreoffice-langpack-tr hunspell-tr\n# Search for compatible metric fonts if they are not already installed\nsudo dnf search carlito caladea liberation\n\n# Arch Linux: choose one branch\nsudo pacman -S libreoffice-fresh hunspell-tr\n# sudo pacman -S libreoffice-still hunspell-tr\n\n# Flatpak (sandboxed, cross-distribution)\nflatpak install flathub org.libreoffice.LibreOffice\n\n# Verify the command-line launcher and version\nsoffice --version",
+            "note": {
+              "tr": "Paket adları dağıtımdan dağıtıma değişebilir. Flatpak sürümünde belgelerinize erişim için dosya sistemi izinlerini kontrol edin; kurumsal merkezi dağıtım için paket deponuzu veya yapılandırma yönetiminizi kullanın.",
+              "en": "Package names vary by distribution. With the Flatpak build, check filesystem permissions for your documents; for managed fleets use your package repository or configuration management."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Türkçe kullanıcılar için Araçlar → Seçenekler → Dil Ayarları bölümünden arayüz, yerel ayar ve yazım denetimi dillerini doğrulayın. Ekran görüntüleri ve kısayollar İngilizce belgelerle farklı görünebilir; eğitim notlarınızda hem Türkçe hem İngilizce menü adlarını yazmak destek yükünü azaltır.",
+              "en": "Turkish users should verify interface, locale and spell-check languages under Tools → Options → Language Settings. Screenshots and shortcuts can differ from English documentation; including both Turkish and English menu names in training notes reduces support load."
+            }
+          }
+        ]
+      },
+      {
+        "id": "file-formats",
+        "icon": "file-text",
+        "title": {
+          "tr": "ODF, OOXML ve varsayılan kayıt biçimi",
+          "en": "ODF, OOXML and the default save format"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "LibreOffice yerel olarak OpenDocument Format (ODF) kullanır: `.odt`, `.ods`, `.odp`. ODF, OASIS tarafından standartlaştırılmış açık bir biçimdir; uzun vadeli arşivleme ve satıcı bağımsızlığı için idealdir. Microsoft Office ise `.docx`, `.xlsx` ve `.pptx` gibi Office Open XML (OOXML) biçimlerini kullanır. LibreOffice bu dosyaları açıp kaydedebilir; ancak her iki yönde de karmaşık biçimlendirme birebir korunmayabilir.",
+              "en": "LibreOffice uses OpenDocument Format (ODF) natively: `.odt`, `.ods`, `.odp`. ODF is an open standard published by OASIS and is preferable for long-term archiving and vendor independence. Microsoft Office uses Office Open XML (OOXML) formats such as `.docx`, `.xlsx` and `.pptx`. LibreOffice opens and saves these files, but complex formatting may not survive perfectly in either direction."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Biçim",
+                "Ne zaman kullanılır?",
+                "Dikkat"
+              ],
+              "en": [
+                "Format",
+                "When to use it",
+                "Caveat"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "ODF (.odt/.ods/.odp)",
+                  "Kurum içi ana çalışma ve uzun süreli arşiv",
+                  "Dışarıdan gelen Office dosyalarını açarken biçim farkını kontrol edin"
+                ],
+                [
+                  "OOXML (.docx/.xlsx/.pptx)",
+                  "Microsoft Office kullanan dış paylaşımlar",
+                  "Her kayıtta uyumluluk uyarısı çıkabilir; dönüşte test edin"
+                ],
+                [
+                  "PDF / PDF-A",
+                  "Değiştirilemeyen nihai belge ve arşiv",
+                  "Düzenlenebilir kaynak dosyayı ayrı saklayın"
+                ],
+                [
+                  "CSV",
+                  "Veri alışverişi ve basit tablolar",
+                  "Biçim, yerel ayar ve karakter kodlaması (UTF-8) seçin"
+                ]
+              ],
+              "en": [
+                [
+                  "ODF (.odt/.ods/.odp)",
+                  "Primary internal work and long-term archive",
+                  "Check visual differences when opening incoming Office files"
+                ],
+                [
+                  "OOXML (.docx/.xlsx/.pptx)",
+                  "Outbound sharing with Microsoft Office users",
+                  "Compatibility prompts may appear on save; test round trips"
+                ],
+                [
+                  "PDF / PDF-A",
+                  "Final, non-editable documents and archives",
+                  "Keep the editable source file separately"
+                ],
+                [
+                  "CSV",
+                  "Data exchange and simple tables",
+                  "Choose encoding (UTF-8) and locale delimiters carefully"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurumsal ortamda önerilen yol: ana çalışma biçimi ODF, dış paylaşım için gerektiğinde OOXML, arşiv için PDF/A ve kaynak dosyadır. Varsayılan kayıt biçimini Araçlar → Seçenekler → Yükleme/Kaydetme → Genel ekranından değiştirebilir, dışarı gönderilecek dosyalarda ise Farklı Kaydet ile Word/Excel/PowerPoint biçimini seçebilirsiniz.",
+              "en": "The recommended organisational approach is: ODF for primary work, OOXML only when external sharing requires it, PDF/A plus the source file for archives. Change the default save format under Tools → Options → Load/Save → General, and use Save As with the Word/Excel/PowerPoint format for outbound files."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Başsız toplu dönüştürme ve arşiv betiği",
+              "en": "Headless batch conversion and archive script"
+            },
+            "text": "#!/usr/bin/env bash\n# convert-office.sh - convert incoming Office files without opening the GUI\n\nset -euo pipefail\n\nINPUT_DIR=\"${1:-incoming}\"\nOUTPUT_ODF=\"converted/odf\"\nOUTPUT_PDF=\"converted/pdf\"\n\nmkdir -p \"$OUTPUT_ODF\" \"$OUTPUT_PDF\"\n\n# Use a temporary profile so an open LibreOffice window is not affected\nPROFILE=\"file:///tmp/lo-convert-profile\"\n\nfor file in \"$INPUT_DIR\"/*.{doc,docx,xls,xlsx,ppt,pptx}; do\n  [ -e \"$file\" ] || continue\n  echo \"Converting: $file\"\n  # Save an editable ODF copy and a read-only PDF for review\n  soffice -env:UserInstallation=\"$PROFILE\" --headless \\\n    --convert-to odt --outdir \"$OUTPUT_ODF\" \"$file\" 2>/dev/null || true\n  soffice -env:UserInstallation=\"$PROFILE\" --headless \\\n    --convert-to pdf --outdir \"$OUTPUT_PDF\" \"$file\" 2>/dev/null || true\ndone\n\necho \"Review the converted files before replacing any originals.\" ",
+            "note": {
+              "tr": "Betikte tüm dosyalar `odt` hedefine dönüştürülür; Excel/PowerPoint dosyaları için hedefi `ods` veya `odp` yapın ya da dosya uzantısına göre ayırın. Orijinalleri asla yerinde değiştirmeyin; dönüşüm sonrası rastgele örnekleri elle kontrol edin.",
+              "en": "The script targets `odt` for every input; use `ods` or `odp` for spreadsheets and presentations, or branch by extension. Never overwrite originals; manually inspect a sample of converted files."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Yazı tiplerini eşleyerek düzeni koruyun",
+              "en": "Preserve layout by mapping fonts"
+            },
+            "text": {
+              "tr": "Calibri yerine Carlito, Cambria yerine Caladea, Arial/Times New Roman/Courier New yerine Liberation yazı tipleri metrik olarak uyumludur. Bu paketler kuruluysa Word belgelerindeki satır sonları ve sayfa sayısı çoğu zaman korunur.",
+              "en": "Carlito is metric-compatible with Calibri, Caladea with Cambria, and the Liberation family with Arial, Times New Roman and Courier New. With these packages installed, line breaks and page counts in Word documents are often preserved."
+            }
+          }
+        ]
+      },
+      {
+        "id": "writer",
+        "icon": "file-text",
+        "title": {
+          "tr": "Writer: Word belgelerini güvenle taşımak",
+          "en": "Writer: safely moving Word documents"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Writer günlük yazışma, rapor, tez ve mektup birleştirme işlerinde Word'e çok yakın bir deneyim sunar. Farklar genellikle stiller, bölüm sonları, içindekiler tablosu, alan kodları, eşzamanlı düzenleme ve özel yazı tiplerinde ortaya çıkar. En iyi yaklaşım, belgeyi açıp yalnızca görsel değil yapısal olarak da kontrol etmektir: paragraf stilleri, başlık hiyerarşisi ve sayfa düzeni.",
+              "en": "Writer offers a very close Word experience for everyday letters, reports, theses and mail merge. Differences usually appear in styles, section breaks, tables of contents, field codes, co-editing and custom fonts. The best approach is to inspect a document not only visually but structurally: paragraph styles, heading hierarchy and page layout."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Word'de alışkanlık",
+                "Writer'da karşılığı",
+                "İpucu"
+              ],
+              "en": [
+                "Word habit",
+                "Writer equivalent",
+                "Tip"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Stiller (Styles)",
+                  "Stillere ve Biçimlendirme paneli (F11)",
+                  "Elle biçimlendirme yerine paragraf stilleri kullanın"
+                ],
+                [
+                  "İzlenen değişiklikler",
+                  "Düzenle → İzlenen Değişiklikler",
+                  "Kaydetmeden önce değişiklikleri kabul/red edin veya temiz kopya dışa aktarın"
+                ],
+                [
+                  "Mektup birleştirme",
+                  "Araçlar → Mektup Birleştirme Sihirbazı",
+                  "Veri kaynağını CSV olarak test edin; alan eşlemesini kontrol edin"
+                ],
+                [
+                  "İçindekiler",
+                  "Ekle → İçindekiler ve Dizin",
+                  "Başlık stillerini güncelleyip tabloyu yenileyin"
+                ],
+                [
+                  "PDF dışa aktarma",
+                  "Dosya → Dışa Aktar → PDF olarak",
+                  "Form alanları, yer imleri ve PDF/A seçeneklerini kontrol edin"
+                ]
+              ],
+              "en": [
+                [
+                  "Styles",
+                  "Styles and Formatting panel (F11)",
+                  "Use paragraph styles instead of manual formatting"
+                ],
+                [
+                  "Track Changes",
+                  "Edit → Track Changes",
+                  "Accept/reject changes or export a clean copy before sending"
+                ],
+                [
+                  "Mail Merge",
+                  "Tools → Mail Merge Wizard",
+                  "Test the data source as CSV and check field mapping"
+                ],
+                [
+                  "Table of Contents",
+                  "Insert → Table of Contents and Index",
+                  "Update heading styles and refresh the table"
+                ],
+                [
+                  "PDF export",
+                  "File → Export As → Export as PDF",
+                  "Check form fields, bookmarks and PDF/A options"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurumsal belgelerde en sık sorun çıkaran şey, Microsoft'tan gelen `.dotx` şablonlarındaki karmaşık iç içe tablolardır. Bu şablonları olduğu gibi kullanmak yerine Writer'da `.ott` şablonuna dönüştürüp stilleri yeniden adlandırmak, ileride bakımı kolaylaştırır. Toplu yazışmalarda alıcı adı, tarih ve imza alanlarını sabit metin yerine alan olarak tanımlayın.",
+              "en": "In organisational documents, the most troublesome items are often complex nested tables inside `.dotx` templates from Microsoft. Rather than using them unchanged, convert them to `.ott` templates in Writer and rename styles for easier maintenance. In mass correspondence, define recipient, date and signature placeholders as fields rather than fixed text."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Varsayılan yazı tipini kurumsal olarak sabitleyin",
+              "en": "Set a corporate default font"
+            },
+            "text": {
+              "tr": "Araçlar → Seçenekler → LibreOffice Writer → Temel Yazı Tipleri bölümünden kurumun onaylı yazı tipini ve boyutunu belirleyin. Böylece dışarıdan gelen belgelerde yazı tipi değişse bile yeni belgeler tutarlı görünür.",
+              "en": "Set the approved corporate font and size under Tools → Options → LibreOffice Writer → Basic Fonts. New documents then stay consistent even if incoming documents use other fonts."
+            }
+          }
+        ]
+      },
+      {
+        "id": "calc",
+        "icon": "grid-2x2",
+        "title": {
+          "tr": "Calc: Excel formülleri, biçimler ve sınırlar",
+          "en": "Calc: Excel formulas, formatting and limits"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Calc günlük tablolar, bütçeler, filtreler, pivot tablolar ve grafikler için güçlü bir araçtır; ancak formül ayırıcıları ve bazı ileri işlevler Excel'den farklıdır. Türkçe yerel ayarda ondalık ayırıcı virgül, işlev bağımsız değişkeni ayırıcı noktalı virgül olabilir. Formülleri test ederken hem görünen değeri hem de bağımlı hücreleri kontrol edin.",
+              "en": "Calc is a strong tool for everyday tables, budgets, filters, pivot tables and charts, but formula separators and some advanced features differ from Excel. In a Turkish locale the decimal separator may be a comma and the function argument separator a semicolon. When testing formulas, check both the visible value and the dependent cells."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Excel işlevi",
+                "Calc karşılığı",
+                "Not"
+              ],
+              "en": [
+                "Excel function",
+                "Calc equivalent",
+                "Note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "SUM, AVERAGE, IF",
+                  "SUM, AVERAGE, IF",
+                  "Temel işlevler aynı adla çalışır"
+                ],
+                [
+                  "VLOOKUP / HLOOKUP",
+                  "VLOOKUP / HLOOKUP veya INDEX+MATCH",
+                  "INDEX+MATCH daha esnek ve sürüm bağımsızdır"
+                ],
+                [
+                  "SUMIFS, COUNTIFS",
+                  "SUMIFS, COUNTIFS",
+                  "Ölçüt aralıklarının boyutlarını kontrol edin"
+                ],
+                [
+                  "XLOOKUP",
+                  "XLOOKUP (yeni sürümler) veya INDEX+MATCH",
+                  "Sürümünüzde yoksa INDEX+MATCH kullanın"
+                ],
+                [
+                  "Power Query",
+                  "Doğrudan karşılığı yok",
+                  "CSV içe aktarma, veritabanı aralığı veya Python/UNO betikleri"
+                ],
+                [
+                  "Dinamik diziler",
+                  "Kısmi destek; sürüm ve işleve göre değişir",
+                  "Kritik modelleri test edin; yardımcı sütunlarla sadeleştirin"
+                ]
+              ],
+              "en": [
+                [
+                  "SUM, AVERAGE, IF",
+                  "SUM, AVERAGE, IF",
+                  "Core functions work with the same names"
+                ],
+                [
+                  "VLOOKUP / HLOOKUP",
+                  "VLOOKUP / HLOOKUP or INDEX+MATCH",
+                  "INDEX+MATCH is more flexible and version-independent"
+                ],
+                [
+                  "SUMIFS, COUNTIFS",
+                  "SUMIFS, COUNTIFS",
+                  "Check criteria range sizes"
+                ],
+                [
+                  "XLOOKUP",
+                  "XLOOKUP (recent versions) or INDEX+MATCH",
+                  "Use INDEX+MATCH if your version lacks it"
+                ],
+                [
+                  "Power Query",
+                  "No direct equivalent",
+                  "Use CSV import, database ranges or Python/UNO scripts"
+                ],
+                [
+                  "Dynamic arrays",
+                  "Partial support; varies by version and function",
+                  "Test critical models; simplify with helper columns"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Ayırıcı ayarlarını Araçlar → Seçenekler → LibreOffice Calc → Formül bölümünden görebilirsiniz. Dışa aktarımda `.xlsx` yerine `.ods` kullanmak veri türlerini ve formülleri daha güvenli korur; ancak karşı taraf Excel istiyorsa `Farklı Kaydet` ile `.xlsx` seçin ve kaydettikten sonra dosyayı yeniden açıp sonuçları doğrulayın.",
+              "en": "View separator settings under Tools → Options → LibreOffice Calc → Formula. Using `.ods` instead of `.xlsx` for internal saving protects data types and formulas better; if the recipient requires Excel, choose `.xlsx` with Save As and reopen the file to verify results."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Pivot tablo ve dış bağlantıları yeniden kontrol edin",
+              "en": "Recheck pivot tables and external links"
+            },
+            "text": {
+              "tr": "Excel'den gelen pivot tablolar, dış veri bağlantıları ve koşullu biçimlendirme kuralları Calc'ta farklı görünebilir. Salt okunur bir kopyada pivotları yenileyin, bağlantı yollarını güncelleyin ve orijinal dosyayla toplamları karşılaştırın.",
+              "en": "Pivot tables, external data connections and conditional formatting from Excel may look different in Calc. Refresh pivots in a read-only copy, update connection paths and compare totals with the original."
+            }
+          }
+        ]
+      },
+      {
+        "id": "impress",
+        "icon": "monitor",
+        "title": {
+          "tr": "Impress: sunumları görsel kayıp olmadan taşımak",
+          "en": "Impress: moving presentations without visual loss"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Impress `.pptx` dosyalarını açıp düzenleyebilir ve `.odp` sağlayıcıdan bağımsız sunumlar oluşturabilir. En sık sorunlar yazı tipi değişimi, animasyon ve geçişlerin farklı çalışması, video/gömülü nesneler ve slayt ustalarıdır. Sunumu paylaşmadan önce hedef makinede açıp yazı tiplerini ve slayt sonlarını kontrol edin.",
+              "en": "Impress opens and edits `.pptx` files and creates `.odp` presentations independent of a vendor. Typical problems are font substitution, animations and transitions behaving differently, embedded media and slide masters. Before sharing, open the presentation on the target machine and check fonts and slide endings."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Öğe",
+                "Taşıma durumu",
+                "Öneri"
+              ],
+              "en": [
+                "Element",
+                "Transfer status",
+                "Recommendation"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Metin, resim, temel şekiller",
+                  "Genellikle sorunsuz",
+                  "Yine de düzen ve satır sonlarını kontrol edin"
+                ],
+                [
+                  "Master slaytlar / temalar",
+                  "Kısmi uyumluluk",
+                  "Kurumsal `.otp` şablonu oluşturup yeniden uygulayın"
+                ],
+                [
+                  "Animasyon ve geçişler",
+                  "Farklı hız/efekt olabilir",
+                  "Kritik sunumlarda sade geçişler kullanın, PDF yedeği alın"
+                ],
+                [
+                  "Gömülü video/ses",
+                  "Kodlama ve bağlantı sorunları",
+                  "Video dosyasını yanında taşıyın veya PDF/bağlantı kullanın"
+                ],
+                [
+                  "Yazı tipleri",
+                  "Değişirse taşma olur",
+                  "Carlito/Caladea/Liberation kullanın veya PDF dışa aktarın"
+                ]
+              ],
+              "en": [
+                [
+                  "Text, images, basic shapes",
+                  "Usually fine",
+                  "Still check layout and line breaks"
+                ],
+                [
+                  "Slide masters / themes",
+                  "Partial compatibility",
+                  "Create a corporate `.otp` template and reapply it"
+                ],
+                [
+                  "Animations and transitions",
+                  "Timing/effect may differ",
+                  "Use simple transitions for critical decks and keep a PDF backup"
+                ],
+                [
+                  "Embedded video/audio",
+                  "Codec and link issues",
+                  "Ship the media alongside or use a link/PDF fallback"
+                ],
+                [
+                  "Fonts",
+                  "Substitution can cause overflow",
+                  "Use Carlito/Caladea/Liberation or export a PDF"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Sunumu PDF ile yedekleyin",
+              "en": "Back up the presentation as PDF"
+            },
+            "text": {
+              "tr": "Dosya → Dışa Aktar → PDF olarak seçeneğiyle her slaytı doğru görünen bir PDF elde edin. Düzenlenebilir `.odp` veya `.pptx` dosyasını ayrıca saklayın; böylece sunum salon bilgisayarında bozulsa bile içerik güvende olur.",
+              "en": "Use File → Export As → PDF to produce a PDF in which every slide renders correctly. Keep the editable `.odp` or `.pptx` separately so the content is safe even if the venue computer misbehaves."
+            }
+          }
+        ]
+      },
+      {
+        "id": "macros",
+        "icon": "code",
+        "title": {
+          "tr": "VBA makroları, güvenlik ve otomasyon",
+          "en": "VBA macros, security and automation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "LibreOffice, birçok VBA makrosunu çalıştırabilir ancak bu destek eksiksiz değildir. Windows API çağrıları, ActiveX denetimleri, Outlook otomasyonu ve karmaşık Excel nesne modeli kullanan makrolar genellikle yeniden yazılmalıdır. Kurumsal geçişte makroları tek tek envanterleyip 'çalışıyor / düzeltme gerekli / yeniden yazılacak' olarak sınıflandırın.",
+              "en": "LibreOffice can run many VBA macros, but support is not complete. Macros using Windows API calls, ActiveX controls, Outlook automation or the complex Excel object model usually need to be rewritten. In an organisational migration, inventory macros one by one and classify them as 'works / needs a fix / rewrite'."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Makro türü",
+                "Beklenti",
+                "Yaklaşım"
+              ],
+              "en": [
+                "Macro type",
+                "Expectation",
+                "Approach"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Basit döngü ve hücre işlemleri",
+                  "Çoğu çalışabilir",
+                  "VBA uyumluluğunu açıp test edin"
+                ],
+                [
+                  "Dosya/dialog işlemleri",
+                  "Kısmi uyumluluk",
+                  "LibreOffice Basic veya Python/UNO ile yeniden yazın"
+                ],
+                [
+                  "Outlook/Windows API",
+                  "Genellikle çalışmaz",
+                  "Harici araç veya platform bağımsız alternatif tasarlayın"
+                ],
+                [
+                  "Güvenilmeyen belge makroları",
+                  "Güvenlik riski",
+                  "Makro güvenliğini 'Yüksek' yapın; yalnızca imzalı kaynaklara izin verin"
+                ]
+              ],
+              "en": [
+                [
+                  "Simple loops and cell operations",
+                  "Most may work",
+                  "Enable VBA compatibility and test"
+                ],
+                [
+                  "File/dialog operations",
+                  "Partial compatibility",
+                  "Rewrite in LibreOffice Basic or Python/UNO"
+                ],
+                [
+                  "Outlook/Windows API",
+                  "Often fails",
+                  "Design an external or cross-platform alternative"
+                ],
+                [
+                  "Untrusted document macros",
+                  "Security risk",
+                  "Set macro security to High; allow trusted signed sources only"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Makro güvenliği ayarları Araçlar → Seçenekler → Güvenlik → Makro Güvenliği bölümündedir. İnternetten gelen ofis belgelerinde makroları etkinleştirmeyin; e-posta ekleri en yaygın zararlı yazılım vektörlerinden biridir. LibreOffice, makro çalıştırmadan önce uyarı gösterse bile kullanıcıyı eğitmek kurumsal savunmanın parçasıdır.",
+              "en": "Macro security settings live under Tools → Options → Security → Macro Security. Do not enable macros in Office documents from the internet; email attachments remain a common malware vector. Even when LibreOffice warns before running macros, training users is part of organisational defence."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Makroları geçişten sonra sessizce kaybetmeyin",
+              "en": "Do not silently lose macros during migration"
+            },
+            "text": {
+              "tr": "Dosya dönüştürme sırasında makrolar kaybolabilir veya imzaları geçersiz olabilir. Makro içeren kritik dosyaları ayrı bir test listesine alın ve iş sahipleriyle birlikte doğrulayın.",
+              "en": "Macros can be lost or their signatures invalidated during conversion. Put macro-bearing critical files on a separate test list and validate them with the business owners."
+            }
+          }
+        ]
+      },
+      {
+        "id": "collaboration",
+        "icon": "users",
+        "title": {
+          "tr": "Ortak düzenleme, bulut ve ekip çalışması",
+          "en": "Co-editing, cloud and team collaboration"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Masaüstü LibreOffice dosyaları yerel olarak saklar. Birden fazla kişinin aynı belgeyi eşzamanlı düzenlemesi gerekiyorsa Nextcloud gibi kendi sunucunuzda barındırdığınız bir platform üzerine Collabora Online veya ONLYOFFICE Docs entegrasyonu gerekir. Bu çözümler LibreOffice/ODF ya da OOXML uyumluluğu sunar; kurulum ve yönetim maliyeti masaüstü sürümden fazladır.",
+              "en": "Desktop LibreOffice stores files locally. If several people must edit the same document at the same time, you need a self-hosted platform such as Nextcloud with Collabora Online or ONLYOFFICE Docs. These offer LibreOffice/ODF or OOXML compatibility; installation and administration cost more than the desktop suite."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Seçenek",
+                "En uygun kullanım",
+                "Dikkat"
+              ],
+              "en": [
+                "Option",
+                "Best for",
+                "Caveat"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Paylaşılan klasör + masaüstü LibreOffice",
+                  "Küçük ekipler, sıralı düzenleme",
+                  "Eşzamanlı düzenlemede kilit ve çakışma yönetimi"
+                ],
+                [
+                  "Nextcloud + Collabora Online",
+                  "Tarayıcıdan ortak belge düzenleme",
+                  "TLS, kaynak planlaması, düzenli yedekleme"
+                ],
+                [
+                  "Nextcloud + ONLYOFFICE Docs",
+                  "Microsoft biçimlerine yakın görünüm",
+                  "JWT güvenliği, sürüm uyumluluğu, ters vekil"
+                ],
+                [
+                  "Sadece e-posta eki",
+                  "Küçük ve dış paylaşımlar",
+                  "Sürüm karmaşası; dosya kilitleme yok"
+                ]
+              ],
+              "en": [
+                [
+                  "Shared folder + desktop LibreOffice",
+                  "Small teams, sequential editing",
+                  "Locking and conflict handling under concurrent edits"
+                ],
+                [
+                  "Nextcloud + Collabora Online",
+                  "Browser-based collaborative editing",
+                  "TLS, capacity planning, regular backups"
+                ],
+                [
+                  "Nextcloud + ONLYOFFICE Docs",
+                  "Closer Microsoft-format appearance",
+                  "JWT security, version compatibility, reverse proxy"
+                ],
+                [
+                  "Email attachments only",
+                  "Small and external exchanges",
+                  "Version chaos; no file locking"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kamu kurumları veya büyük ekipler için bu bileşenlerin birlikte nasıl kurulacağını, belge yönetimi ve güvenlik adımlarını ayrı bir rehberde ele aldık. Kamu sektöründe ofis ve belge yönetimi kurulumu için ilgili rehberi okumanızı öneririz.",
+              "en": "We cover how to combine these components, along with document management and security steps, in a separate guide for public institutions and larger teams. If you are planning an office and document management deployment, read that guide next."
+            }
+          },
+          {
+            "type": "links",
+            "title": {
+              "tr": "İlgili rehberler",
+              "en": "Related guides"
+            },
+            "items": [
+              {
+                "href": "article.html?id=public-sector-open-source-office-document-management",
+                "external": false,
+                "label": {
+                  "tr": "Kamu kurumları için açık kaynak ofis ve belge yönetimi",
+                  "en": "Open-source office and document management for public institutions"
+                },
+                "text": {
+                  "tr": "LibreOffice, Nextcloud, ONLYOFFICE/Collabora ve belge yönetimi mimarisi",
+                  "en": "LibreOffice, Nextcloud, ONLYOFFICE/Collabora and document management architecture"
+                }
+              },
+              {
+                "href": "article.html?id=public-sector-open-source-migration",
+                "external": false,
+                "label": {
+                  "tr": "Kamu kurumları açık kaynak geçiş rehberi",
+                  "en": "Public-sector open-source migration guide"
+                },
+                "text": {
+                  "tr": "Kurumsal dönüşüm, pilot, eğitim ve 12 aylık yol haritası",
+                  "en": "Organisational transformation, pilot, training and a 12-month roadmap"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "training",
+        "icon": "book-open",
+        "title": {
+          "tr": "Eğitim, şablonlar ve değişim yönetimi",
+          "en": "Training, templates and change management"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kullanıcılar LibreOffice'e yalnızca kurulumla geçmez; menüler, kısayollar ve alışkanlıklar değişir. En etkili yöntem, kısa bir başlangıç eğitimi, iki sayfalık bir 'Office → LibreOffice' kılavuzu ve haftalık soru-cevap oturumlarıdır. Eğitimi tıklama ezberi yerine stiller, şablonlar, biçim uyumluluğu ve güvenli makro kullanımı etrafında kurun.",
+              "en": "Users do not migrate to LibreOffice by installation alone; menus, shortcuts and habits change. The most effective approach is a short induction, a two-page 'Office → LibreOffice' cheat sheet and weekly office hours. Base training on styles, templates, format compatibility and safe macro use rather than click memorisation."
+            }
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "Pilot grubunu seçin: farklı departmanlardan 10–20 gönüllü ve gerçek iş dosyaları.",
+                "en": "Select a pilot group: 10–20 volunteers from different departments with real work files."
+              },
+              {
+                "tr": "Ortak bir test belgesi seti oluşturun: 10 Word, 10 Excel, 5 PowerPoint ve 2 makrolu dosya.",
+                "en": "Build a shared test corpus: 10 Word, 10 Excel, 5 PowerPoint files and 2 macro-enabled files."
+              },
+              {
+                "tr": "Sorunları tek bir listede toplayın: görsel kayma, kaybolan formül, çalışmayan makro, eksik yazı tipi.",
+                "en": "Track issues in one list: visual shift, lost formula, broken macro, missing font."
+              },
+              {
+                "tr": "Kurumsal `.ott`, `.ots`, `.otp` şablonlarını ve onaylı yazı tiplerini yayınlayın.",
+                "en": "Publish corporate `.ott`, `.ots`, `.otp` templates and approved fonts."
+              },
+              {
+                "tr": "Su hazırlık ekibini belirleyin: 1–2 gönüllü 'şampiyon' kullanıcı ilk soruları yanıtlar.",
+                "en": "Nominate internal champions: 1–2 volunteer users answer first-line questions."
+              },
+              {
+                "tr": "Dört haftalık pilot sonunda ölçün ve yaygınlaştırma kararını verin.",
+                "en": "After the four-week pilot, measure results and decide on wider rollout."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Hafta",
+                "Hedef",
+                "Çıktı"
+              ],
+              "en": [
+                "Week",
+                "Goal",
+                "Deliverable"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "1. hafta",
+                  "Kurulum, yazı tipleri ve risk envanteri",
+                  "Test ortamı ve sorun listesi"
+                ],
+                [
+                  "2. hafta",
+                  "Gerçek belgelerle pilot testi ve eğitim",
+                  "Düzeltilen şablonlar, ilk geri bildirim"
+                ],
+                [
+                  "3. hafta",
+                  "Makrolar, dış paylaşım ve destek akışı",
+                  "Makro kararları ve destek rehberi"
+                ],
+                [
+                  "4. hafta",
+                  "Ölçüm, rapor ve yaygınlaştırma planı",
+                  "Geçiş kararı ve iletişim planı"
+                ]
+              ],
+              "en": [
+                [
+                  "Week 1",
+                  "Installation, fonts and risk inventory",
+                  "Test environment and issue list"
+                ],
+                [
+                  "Week 2",
+                  "Pilot testing with real documents and training",
+                  "Fixed templates, first feedback"
+                ],
+                [
+                  "Week 3",
+                  "Macros, external sharing and support flow",
+                  "Macro decisions and support guide"
+                ],
+                [
+                  "Week 4",
+                  "Measurement, report and rollout plan",
+                  "Go/no-go decision and communication plan"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Kısayol ve menü farklarını görünür kılın",
+              "en": "Make shortcut and menu differences visible"
+            },
+            "text": {
+              "tr": "Ctrl+Shift+V yapıştırma, F5 gezinme, F11 stiller gibi birkaç temel farkı gösteren bir kart hazırlayın. Kullanıcıların en çok zorlandığı yer küçük kısayol farklarıdır; bunları önceden belgelemek destek taleplerini azaltır.",
+              "en": "Create a card showing a few key differences such as paste special, F5 navigator and F11 styles. Small shortcut differences are where users struggle most; documenting them upfront reduces support tickets."
+            }
+          }
+        ]
+      },
+      {
+        "id": "rollout",
+        "icon": "calendar",
+        "title": {
+          "tr": "Kurumsal geçiş planı ve geri dönüş",
+          "en": "Organisational rollout plan and rollback"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurumsal geçişte başarı, teknik dönüştürmeden çok planlama ve iletişimle ilgilidir. Tek seferlik 'büyük patlama' yerine dalga dalga geçiş yapın: önce dosya biçimi standardı ve şablonlar, sonra gönüllü ekipler, ardından departmanlar. Her dalgada geri dönüş için orijinal dosyalar ve gerekirse Microsoft lisansları bir süre daha erişilebilir kalmalıdır.",
+              "en": "Success in organisational migration depends more on planning and communication than on technical conversion. Roll out in waves instead of a single big bang: first file-format standards and templates, then volunteer teams, then departments. Keep original files and, if needed, existing Microsoft licences available for a while for rollback in each wave."
+            }
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "tr": "Dalga 0 — Hazırlık: envanter, yazı tipi paketi, test belgeleri, güvenlik politikası ve destek kanalı.",
+                "en": "Wave 0 — Preparation: inventory, font packages, test documents, security policy and support channel."
+              },
+              {
+                "tr": "Dalga 1 — Pilot: 10–20 kullanıcı, 4 hafta, haftalık sorun incelemesi ve düzeltme.",
+                "en": "Wave 1 — Pilot: 10–20 users, 4 weeks, weekly issue review and fixes."
+              },
+              {
+                "tr": "Dalga 2 — Departman pilotları: iki farklı birim, ölçüm ve eğitim materyallerinin güncellenmesi.",
+                "en": "Wave 2 — Department pilots: two different units, measurement and updated training material."
+              },
+              {
+                "tr": "Dalga 3 — Yaygınlaştırma: kalan kullanıcılar, yardım masası, şablon kütüphanesi ve düzenli geri bildirim.",
+                "en": "Wave 3 — Rollout: remaining users, service desk, template library and regular feedback."
+              },
+              {
+                "tr": "Dalga 4 — Değerlendirme: maliyet, memnuniyet, destek yükü ve kalan risklerin gözden geçirilmesi.",
+                "en": "Wave 4 — Review: cost, satisfaction, support load and remaining risks."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kamu kurumlarındaki daha kapsamlı dönüşüm, tedarik ve mevzuat boyutu için Kamu Kurumları İçin Açık Kaynak Ofis ve Belge Yönetimi rehberine, genel dönüşüm yöntemi için Kamu Kurumları Açık Kaynak Geçiş rehberine başvurabilirsiniz.",
+              "en": "For the wider transformation, procurement and regulatory side in public institutions, see the Open-Source Office and Document Management for Public Institutions guide; for the overall transformation method, see the Public-Sector Open-Source Migration guide."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Lisans ve dosya sahipliğini kontrol edin",
+              "en": "Check licences and file ownership"
+            },
+            "text": {
+              "tr": "Microsoft lisanslarınızı erken iptal etmeyin; bazı kritik iş dosyaları için geçiş süresi gerekebilir. Öte yandan LibreOffice'in MPL 2.0 lisansı ve ODF'nin açık standardı, uzun vadede dosyalarınız üzerindeki denetimi artırır. Kurumsal politika ve hukuk birimiyle yazılı bir geçiş kararı alın.",
+              "en": "Do not cancel Microsoft licences early; some critical business files may need a transition period. At the same time, LibreOffice's MPL 2.0 licence and the open ODF standard increase long-term control over your files. Agree a written migration decision with policy and legal teams."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist",
+        "icon": "list",
+        "title": {
+          "tr": "Geçiş kontrol listesi ve sonraki adımlar",
+          "en": "Migration checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Kritik dosya ve şablon envanteri çıkarıldı; orijinaller yedeklendi.",
+                "en": "A critical file and template inventory is done; originals are backed up."
+              },
+              {
+                "tr": "LibreOffice, Türkçe dil paketi ve uyumlu yazı tipleri kuruldu.",
+                "en": "LibreOffice, the Turkish language pack and compatible fonts are installed."
+              },
+              {
+                "tr": "Varsayılan kayıt biçimi kurum kararına göre ayarlandı (iç kullanım ODF, dış paylaşımda gerektiğinde OOXML).",
+                "en": "The default save format matches policy (ODF internally, OOXML for external sharing when needed)."
+              },
+              {
+                "tr": "30–50 gerçek belgeyle pilot test yapıldı ve görsel/formül karşılaştırmaları kaydedildi.",
+                "en": "A pilot test with 30–50 real documents is complete and visual/formula comparisons are recorded."
+              },
+              {
+                "tr": "Makro içeren dosyalar sınıflandırıldı; güvenilmeyen makrolar için güvenlik ayarı yükseltildi.",
+                "en": "Macro-bearing files are classified; macro security is raised for untrusted files."
+              },
+              {
+                "tr": "Kurumsal şablonlar (.ott/.ots/.otp) ve iki dilli kısayol kartı hazırlandı.",
+                "en": "Corporate templates (.ott/.ots/.otp) and a bilingual shortcut card are ready."
+              },
+              {
+                "tr": "Toplu dönüştürme betiği ayrı bir klasörde denendi; orijinaller değiştirilmedi.",
+                "en": "The batch conversion script was tested in a separate folder; originals were untouched."
+              },
+              {
+                "tr": "Ekip eğitimi ve destek kanalı planlandı; geri dönüş yolu belgelendi.",
+                "en": "Team training and a support channel are planned; the rollback path is documented."
+              }
+            ]
+          },
+          {
+            "type": "cta",
+            "title": {
+              "tr": "Kurumsal ofis ve belge yönetimine devam edin",
+              "en": "Continue to organisational office and document management"
+            },
+            "text": {
+              "tr": "Bireysel geçişi tamamladıysanız kurum içinde Nextcloud, ONLYOFFICE/Collabora ve belge yönetimi bileşenleriyle nasıl bir mimari kuracağınızı okuyun.",
+              "en": "Once the individual migration is done, read how to design an architecture with Nextcloud, ONLYOFFICE/Collabora and document management components in your organisation."
+            },
+            "actions": [
+              {
+                "href": "article.html?id=public-sector-open-source-office-document-management",
+                "icon": "briefcase",
+                "label": {
+                  "tr": "Ofis ve belge yönetimi rehberini aç",
+                  "en": "Open the office and document management guide"
+                }
+              },
+              {
+                "href": "article.html?id=public-sector-open-source-migration",
+                "kind": "secondary",
+                "icon": "layers",
+                "label": {
+                  "tr": "Kamu geçiş rehberini aç",
+                  "en": "Open the public-sector migration guide"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak Microsoft Office'ten LibreOffice'e geçişte karşılaşılan farkları ve pratik önerileri anlatır; ikinci video Türkçe olarak MS Office'ten LibreOffice'e geçiş sürecini ele alır.",
+              "en": "Use the two videos below to follow the written steps visually. The first discusses the differences and practical advice for moving from Microsoft Office to LibreOffice in English; the second covers the migration process from MS Office to LibreOffice in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "I0jeYe8iNWo",
+                "url": "https://www.youtube.com/watch?v=I0jeYe8iNWo",
+                "title": {
+                  "tr": "Microsoft Office vs LibreOffice | How to Make the Change",
+                  "en": "Microsoft Office vs LibreOffice | How to Make the Change"
+                },
+                "source": {
+                  "tr": "Chris Titus Tech (İngilizce)",
+                  "en": "Chris Titus Tech (English)"
+                },
+                "description": {
+                  "tr": "Office ve LibreOffice arasındaki farkları ve geçişte dikkat edilmesi gerekenleri pratik örneklerle anlatır.",
+                  "en": "Explains the differences between Office and LibreOffice and practical points to consider when switching."
+                }
+              },
+              {
+                "id": "GHEUkAgEHTs",
+                "url": "https://www.youtube.com/watch?v=GHEUkAgEHTs",
+                "title": {
+                  "tr": "MS Office'ten Libre Office'e Geçiş",
+                  "en": "MS Office'ten Libre Office'e Geçiş"
+                },
+                "source": {
+                  "tr": "Linux Öğrenirken (Türkçe)",
+                  "en": "Linux Öğrenirken (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe anlatımla MS Office'ten LibreOffice'e geçişte karşılaşılan temel farkları gösterir.",
+                  "en": "A Turkish walkthrough of the main differences encountered when moving from MS Office to LibreOffice."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak LibreOffice'i Microsoft Office ve Microsoft 365 dosyalarıyla daha uyumlu hale getiren ayarları paylaşır; ikincisi Türkçe olarak LibreOffice Calc'ta tablo, formül ve ipuçlarını uygulamalı gösterir.",
+              "en": "Two extras: the first shares settings that make LibreOffice more compatible with Microsoft Office and Microsoft 365 files in English; the second demonstrates tables, formulas and tips in LibreOffice Calc in Turkish."
+            },
+            "items": [
+              {
+                "id": "G0che2Az9hw",
+                "url": "https://www.youtube.com/watch?v=G0che2Az9hw",
+                "title": {
+                  "tr": "Make LIBREOFFICE more compatible with MICROSOFT OFFICE & 365",
+                  "en": "Make LIBREOFFICE more compatible with MICROSOFT OFFICE & 365"
+                },
+                "source": {
+                  "tr": "The Linux Experiment (İngilizce)",
+                  "en": "The Linux Experiment (English)"
+                },
+                "description": {
+                  "tr": "Yazı tipleri, kayıt biçimi ve uyumluluk ayarlarıyla Office dosyalarının daha iyi açılmasını sağlayan ipuçları.",
+                  "en": "Tips on fonts, save formats and compatibility settings that help Office files open more faithfully."
+                }
+              },
+              {
+                "id": "PJtX-XTsArU",
+                "url": "https://www.youtube.com/watch?v=PJtX-XTsArU",
+                "title": {
+                  "tr": "LibreOffice Calc Türkçe Kullanımı | Tablolar, Formüller ve İpuçları- 750.video | Ömer BAĞCI",
+                  "en": "LibreOffice Calc Türkçe Kullanımı | Tablolar, Formüller ve İpuçları- 750.video | Ömer BAĞCI"
+                },
+                "source": {
+                  "tr": "Ömer Bağcı – Excel ve Yapay Zekâ Eğitmeni (Türkçe)",
+                  "en": "Ömer Bağcı – Excel ve Yapay Zekâ Eğitmeni (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe olarak LibreOffice Calc'ta tablo oluşturma, formüller ve günlük kullanım ipuçlarını anlatır.",
+                  "en": "A Turkish tutorial on creating tables, using formulas and everyday productivity tips in LibreOffice Calc."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "LibreOffice belgelerini, resmî kitapları, ODF standardını ve topluluk desteğini güvenilir kaynaklardan incelemek için aşağıdaki sekiz bağlantıyı kullanabilirsiniz. Sürüm farkı nedeniyle menü adları değişebilir; kendi sürümünüzün yardım sayfasını açın.",
+              "en": "Use the eight links below to study LibreOffice documentation, official books, the ODF standard and community support from trusted sources. Menu names can change between versions; open your own version's help page."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://books.libreoffice.org/en/",
+                "external": true,
+                "label": "LibreOffice Guides — Books",
+                "text": {
+                  "tr": "Writer, Calc, Impress ve Draw için resmî topluluk kılavuzlarının indirilebilir sürümleri.",
+                  "en": "Downloadable official community guides for Writer, Calc, Impress and Draw."
+                }
+              },
+              {
+                "href": "https://wiki.documentfoundation.org/Migration_Guide",
+                "external": true,
+                "label": "The Document Foundation — Migration Guide",
+                "text": {
+                  "tr": "Microsoft Office'ten LibreOffice'e geçiş için resmî topluluk geçiş rehberi.",
+                  "en": "Official community migration guide for moving from Microsoft Office to LibreOffice."
+                }
+              },
+              {
+                "href": "https://help.libreoffice.org/latest/en-US/text/swriter/main0000.html",
+                "external": true,
+                "label": "LibreOffice Writer Help",
+                "text": {
+                  "tr": "Writer menüleri, stiller, alanlar ve biçimlendirme için resmî çevrimiçi yardım.",
+                  "en": "Official online help for Writer menus, styles, fields and formatting."
+                }
+              },
+              {
+                "href": "https://www.oasis-open.org/standard/opendocumentv1-0/",
+                "external": true,
+                "label": "OASIS — OpenDocument Format",
+                "text": {
+                  "tr": "ODF standardının resmî tanımı ve belge biçimlerinin temeli.",
+                  "en": "The official specification of the ODF standard underlying LibreOffice document formats."
+                }
+              },
+              {
+                "href": "https://ask.libreoffice.org/",
+                "external": true,
+                "label": "Ask LibreOffice",
+                "text": {
+                  "tr": "Kullanıcıların soru sorduğu, gönüllülerin yanıtladığı resmî topluluk forumu.",
+                  "en": "The official community Q&A forum where volunteers answer user questions."
+                }
+              },
+              {
+                "href": "https://extensions.libreoffice.org/",
+                "external": true,
+                "label": "LibreOffice Extensions",
+                "text": {
+                  "tr": "Şablon, sözlük ve eklentilerin resmî dizini; kurumsal eklemelerden önce inceleyin.",
+                  "en": "Official directory of templates, dictionaries and extensions; review before deploying add-ons."
+                }
+              },
+              {
+                "href": "https://www.documentfoundation.org/",
+                "external": true,
+                "label": "The Document Foundation",
+                "text": {
+                  "tr": "LibreOffice'i geliştiren vakfın resmî sitesi; sürümler, duyurular ve proje bilgileri.",
+                  "en": "Official site of the foundation behind LibreOffice: releases, announcements and project information."
+                }
+              },
+              {
+                "href": "https://www.libreoffice.org/get-help/",
+                "external": true,
+                "label": "LibreOffice — Get Help",
+                "text": {
+                  "tr": "Resmî yardım kanalları, topluluk desteği ve sorun bildirme yolları.",
+                  "en": "Official help channels, community support and issue reporting paths."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "build-your-own-vpn-server",
+    "order": 17,
+    "icon": "lock",
+    "tone": "ink",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 49,
+    "level": {
+      "tr": "Orta",
+      "en": "Intermediate"
+    },
+    "title": {
+      "tr": "Kendi VPN'ini Kur: WireGuard ile Sunucu, İstemci, DNS ve Güvenlik Rehberi",
+      "en": "Build Your Own VPN: A WireGuard Server, Client, DNS and Security Guide"
+    },
+    "summary": {
+      "tr": "Kendi VPN sunucunuzu sıfırdan kurup yönetmek için eksiksiz bir uygulama rehberi: sunucu seçimi ve hazırlığı, WireGuard anahtarları, wg0 ve istemci yapılandırmaları, NAT/yönlendirme, DNS sızıntıları, bölünmüş tünel, wg-easy, OpenVPN/PiVPN/Headscale alternatifleri, sertleştirme ve sorun giderme.",
+      "en": "A complete hands-on guide to building and running your own VPN server: choosing and preparing a server, WireGuard keys, wg0 and client configurations, NAT/forwarding, DNS leaks, split tunnelling, wg-easy, OpenVPN/PiVPN/Headscale alternatives, hardening and troubleshooting."
+    },
+    "highlights": {
+      "tr": [
+        "VPS, ev sunucusu ve Raspberry Pi karşılaştırması; CGNAT ve yasal notlar",
+        "WireGuard anahtar üretimi, eksiksiz wg0.conf, istemci profili ve QR kod",
+        "Yönlendirme, NAT, güvenlik duvarı, DNS sızıntısı ve bölünmüş tünel",
+        "wg-easy, OpenVPN, PiVPN, Headscale alternatifleri ve sorun giderme"
+      ],
+      "en": [
+        "VPS, home server and Raspberry Pi compared; CGNAT and legal notes",
+        "WireGuard key generation, a complete wg0.conf, client profile and QR code",
+        "Forwarding, NAT, firewall, DNS leaks and split tunnelling",
+        "wg-easy, OpenVPN, PiVPN, Headscale alternatives and troubleshooting"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "VPN",
+        "WireGuard",
+        "Ağ",
+        "Gizlilik",
+        "Linux",
+        "Sunucu",
+        "Güvenlik"
+      ],
+      "en": [
+        "VPN",
+        "WireGuard",
+        "Networking",
+        "Privacy",
+        "Linux",
+        "Server",
+        "Security"
+      ]
+    },
+    "sections": [
+      {
+        "id": "what-vpn-can-do",
+        "icon": "circle-help",
+        "title": {
+          "tr": "Kendi VPN'inizi kurmadan önce: ne yapar, ne yapmaz?",
+          "en": "Before building your own VPN: what it does and does not do"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kendi VPN sunucunuz, cihazınız ile sizin yönettiğiniz bir sunucu arasında şifreli bir tünel açar. Halka açık Wi-Fi'de yerel ağdan gelen dinlemeyi zorlaştırır, internet servis sağlayıcınızın (ISS) hedef siteleri görmesini engeller ve ev ağınıza dışarıdan güvenli erişim sağlar. Ancak bu, anonimlik demek değildir: trafiğiniz sonunda VPS'inizin çıkışından internete gider ve sunucu sağlayıcınız ile siz (sunucu sahibi olarak) hedef trafiği ve zaman damgalarını görebilir.",
+              "en": "Your own VPN server creates an encrypted tunnel between your device and a server you control. It makes local-network snooping on public Wi-Fi harder, stops your ISP from seeing which sites you visit, and gives you secure remote access to your home network. But it is not anonymity: your traffic eventually exits from your VPS to the internet, and your hosting provider and you (as the server owner) can see destination traffic and timestamps."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Senaryo",
+                "Kendi WireGuard VPN'i",
+                "Daha uygun alternatif"
+              ],
+              "en": [
+                "Scenario",
+                "Self-hosted WireGuard VPN",
+                "Better alternative"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Halka açık Wi-Fi'de güvenli gezinme",
+                  "Uygundur; tek çıkış noktanız sizsiniz",
+                  "VPN + HTTPS her zaman birlikte kullanılmalı"
+                ],
+                [
+                  "Ev ağına dışarıdan erişim",
+                  "Çok uygundur (bölünmüş tünel)",
+                  "Tailscale/Headscale mesh ağı daha kolay olabilir"
+                ],
+                [
+                  "ISS'den hedef site gizleme",
+                  "Kısmen; VPS sağlayıcısı görür",
+                  "Güvenilir ticari VPN veya Tor farklı tehdit modeli sunar"
+                ],
+                [
+                  "Güçlü anonimlik / sansür aşma",
+                  "Tek başına yeterli değildir",
+                  "Tor veya kötüye kullanıma karşı dayanıklı araçlar gerekir"
+                ],
+                [
+                  "Kurumsal uzaktan çalışma",
+                  "Uygundur; erişim ve günlük yönetimi kontrol edilir",
+                  "Kimlik doğrulama, MFA ve cihaz yönetimi eklenmeli"
+                ]
+              ],
+              "en": [
+                [
+                  "Safer browsing on public Wi-Fi",
+                  "Suitable; you control the exit point",
+                  "Always combine with HTTPS"
+                ],
+                [
+                  "Remote access to home network",
+                  "Excellent fit (split tunnel)",
+                  "A Tailscale/Headscale mesh may be easier"
+                ],
+                [
+                  "Hiding destinations from ISP",
+                  "Partially; the VPS provider sees them",
+                  "A trusted commercial VPN or Tor addresses a different threat model"
+                ],
+                [
+                  "Strong anonymity / censorship circumvention",
+                  "Not sufficient alone",
+                  "Consider Tor or resilient tools based on your threat model"
+                ],
+                [
+                  "Corporate remote work",
+                  "Suitable; you control access and audit logs",
+                  "Add identity, MFA and device management"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Amaç ve hukuk çerçevesini netleştirin",
+              "en": "Clarify purpose and legal boundaries"
+            },
+            "text": {
+              "tr": "Kendi VPN'inizi yasa dışı erişim, başkalarının trafiğini gizleme veya kurum politikasını aşma amacıyla kullanmayın. Bulunduğunuz ülkenin ve sunucu sağlayıcınızın kurallarını, günlük saklama politikasını ve ödeme/abonelik kayıtlarını hesaba katın. VPN bir gizlilik aracıdır, dokunulmazlık kalkanı değildir.",
+              "en": "Do not use your VPN for unlawful access, hiding someone else's traffic or bypassing organisational policy. Account for local law, your provider's rules, logging policy and billing records. A VPN is a privacy tool, not a shield of immunity."
+            }
+          }
+        ]
+      },
+      {
+        "id": "choose-server",
+        "icon": "server",
+        "title": {
+          "tr": "Nerede barındırmalı? VPS, ev sunucusu veya Raspberry Pi",
+          "en": "Where should it run? VPS, home server or Raspberry Pi"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "VPN sunucusunun internete giden bir genel IP adresine veya ona ulaşan bir port yönlendirmesine ihtiyacı vardır. Ev bağlantınızda CGNAT (taşıyıcı düzeyi NAT) varsa dışarıdan gelen bağlantılar doğrudan evinize ulaşamaz; bu durumda ya sağlayıcıdan genel IP isteyin ya da dışarıda küçük bir VPS kullanın. Ev sunucusu aynı ağdaki cihazlara erişim için idealdir; VPS ise her yerden erişim ve gizli çıkış IP'si için daha uygundur.",
+              "en": "The VPN server needs a public IP address reachable from the internet or a forwarded port. If your home connection uses CGNAT (carrier-grade NAT), inbound connections cannot reach your home directly; ask your ISP for a public IP or use a small VPS outside. A home server is ideal for accessing devices on the same LAN; a VPS is better for access from anywhere and a private exit IP."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Seçenek",
+                "Avantaj",
+                "Dikkat etmeniz gerekenler"
+              ],
+              "en": [
+                "Option",
+                "Advantage",
+                "What to watch for"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Küçük VPS (Debian/Ubuntu)",
+                  "Her yerden erişim, genel IP, düşük başlangıç maliyeti",
+                  "Sağlayıcınız trafik metadatasını ve çıkış trafiğini görebilir; ödeme/kimlik izi kalır"
+                ],
+                [
+                  "Ev sunucusu / mini PC",
+                  "Aynı ağdaki cihazlara doğrudan erişim, tam kontrol",
+                  "Genel IP/CGNAT, elektrik, donanım arızası ve güvenlik güncellemeleri size ait"
+                ],
+                [
+                  "Raspberry Pi",
+                  "Düşük güç, sessiz, öğrenmeye uygun",
+                  "SD kart aşınması, sınırlı şifreleme hızı, yedek ve güncelleme disiplini"
+                ],
+                [
+                  "Kendi router'ınızda VPN",
+                  "Ayrı cihaz gerekmez",
+                  "Router yazılımı eskiyebilir; paravan arkasındaki tüm ağı açabilir"
+                ]
+              ],
+              "en": [
+                [
+                  "Small VPS (Debian/Ubuntu)",
+                  "Access anywhere, public IP, low entry cost",
+                  "Provider can see traffic metadata and egress; billing/identity trail exists"
+                ],
+                [
+                  "Home server / mini PC",
+                  "Direct access to LAN devices, full control",
+                  "Public IP/CGNAT, power, hardware failure and security updates are on you"
+                ],
+                [
+                  "Raspberry Pi",
+                  "Low power, quiet, good for learning",
+                  "SD card wear, limited crypto throughput, backup and update discipline"
+                ],
+                [
+                  "VPN on your own router",
+                  "No extra device needed",
+                  "Router firmware may age; can expose the whole LAN behind it"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Dağıtım olarak güncel Debian Stable veya Ubuntu LTS seçtim ve güncellemeleri açtım.",
+                "en": "I chose a current Debian Stable or Ubuntu LTS and enabled updates."
+              },
+              {
+                "tr": "Sunucu için SSH anahtarı oluşturup parola girişini kapatmaya hazırım.",
+                "en": "I created an SSH key for the server and am ready to disable password login."
+              },
+              {
+                "tr": "Sağlayıcının yedek, anlık görüntü ve kurtarma konsolu seçeneklerini biliyorum.",
+                "en": "I know the provider's backup, snapshot and console recovery options."
+              },
+              {
+                "tr": "VPN için ayrı bir DNS/çıkış politikası ve günlük saklama kararı verdim.",
+                "en": "I decided on a DNS/egress policy and log retention for the VPN."
+              },
+              {
+                "tr": "Sunucunun saat dilimi ve saat senkronizasyonunu (NTP) doğruladım.",
+                "en": "I verified the server's time zone and clock synchronisation (NTP)."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Küçük bir VPS çoğu kişiye yeter",
+              "en": "A small VPS is enough for most people"
+            },
+            "text": {
+              "tr": "1 vCPU ve 1 GB RAM, birkaç kullanıcılı WireGuard için fazlasıyla yeterlidir. Yüksek trafik veya video akışı düşünüyorsanız aylık veri aktarım kotasını ve çıkış bant genişliğini kontrol edin.",
+              "en": "1 vCPU and 1 GB RAM is more than enough for WireGuard with a few users. If you expect heavy traffic or video streaming, check the monthly transfer quota and egress bandwidth."
+            }
+          }
+        ]
+      },
+      {
+        "id": "prepare-server",
+        "icon": "terminal",
+        "title": {
+          "tr": "Sunucuyu ilk açılışta güvenli hale getirmek",
+          "en": "Securing the server on first boot"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bulut sunucusunu ilk açtığınızda genellikle root parolası veya root SSH anahtarı verilir. İlk işler: sistemi güncellemek, ayrıcalıklı olmayan bir yönetici kullanıcı oluşturmak, SSH anahtarını bu kullanıcıya kopyalamak ve parola ile root girişini kapatmaktır. Bu adımları mevcut oturumunuzu kapatmadan ve ikinci bir terminalden giriş yapmayı test etmeden uygulamayın.",
+              "en": "When you create a cloud server, you usually receive a root password or root SSH key. The first tasks are updating the system, creating a non-root administrator, copying your SSH key to that user, and disabling password and root login. Do not perform these steps without testing a second login session."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Debian/Ubuntu sunucu hazırlığı",
+              "en": "Debian/Ubuntu server preparation"
+            },
+            "text": "# Run as root on a fresh Debian 12 or Ubuntu 24.04 LTS server\napt update && apt full-upgrade -y\napt install -y sudo curl ca-certificates wireguard qrencode unattended-upgrades\n\n# Create an administrator account (interactive prompts ask for a password)\nadduser kullanici\nusermod -aG sudo kullanici\n\n# Copy the SSH public key from root to the new user\ninstall -d -m 700 -o kullanici -g kullanici /home/kullanici/.ssh\ncp /root/.ssh/authorized_keys /home/kullanici/.ssh/authorized_keys\nchown kullanici:kullanici /home/kullanici/.ssh/authorized_keys\nchmod 600 /home/kullanici/.ssh/authorized_keys\n\n# From your laptop, verify key-based login in a SECOND terminal:\n# ssh kullanici@SERVER_IP",
+            "note": {
+              "tr": "`adduser` etkileşimli çalışır; güçlü bir parola belirleyin. Yeni kullanıcıyla giriş yapabildiğinizi doğrulamadan `sshd_config` değişikliklerini kaydetmeyin.",
+              "en": "`adduser` is interactive; set a strong password. Do not commit `sshd_config` changes until you have confirmed login as the new user."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "SSH sertleştirme ve otomatik güncellemeler",
+              "en": "SSH hardening and automatic updates"
+            },
+            "text": "# Create a drop-in SSH hardening file (test with sshd -t first)\nsudo tee /etc/ssh/sshd_config.d/99-hardening.conf >/dev/null <<'EOF'\nPermitRootLogin no\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPubkeyAuthentication yes\nX11Forwarding no\nMaxAuthTries 3\nEOF\n\n# Validate the configuration before reloading the service\nsudo sshd -t\nsudo systemctl reload ssh\n\n# Enable unattended security updates (Debian/Ubuntu)\nsudo dpkg-reconfigure -plow unattended-upgrades",
+            "note": {
+              "tr": "`KbdInteractiveAuthentication` ve `PasswordAuthentication` kapatıldıktan sonra anahtarınız yoksa giriş yapamazsınız. Bulut konsolundan erişim yolunuzu açık tutun. Ubuntu'da servis adı `ssh`, bazı sistemlerde `sshd` olabilir.",
+              "en": "If you disable `PasswordAuthentication` and `KbdInteractiveAuthentication` without a working key, you will be locked out. Keep console access available. On Ubuntu the service is `ssh`; some systems use `sshd`."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Ayrıca kullanılmayan servisleri kapatın, disk alanını ve saati kontrol edin (`timedatectl`), günlüklerin dönmesini (`logrotate`) sağlayın. Sunucu sağlayıcınızın panelindeki güncelleme/reboot bildirimlerini takip edin. Bu temel adımlar VPN'e özel değildir; internete açık her sunucu için gereklidir.",
+              "en": "Also stop unused services, check disk space and time (`timedatectl`), and ensure logs rotate (`logrotate`). Watch your provider's update/reboot notices. These baseline steps are not VPN-specific; they are required for any internet-facing server."
+            }
+          }
+        ]
+      },
+      {
+        "id": "wireguard-concepts",
+        "icon": "key",
+        "title": {
+          "tr": "WireGuard kavramları: anahtar, peer, AllowedIPs ve el sıkışma",
+          "en": "WireGuard concepts: keys, peers, AllowedIPs and handshakes"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "WireGuard, çekirdek içinde çalışan modern ve küçük kod tabanlı bir VPN protokolüdür. Her cihaz bir özel/ortak anahtar çiftine sahiptir; taraflar birbirlerini bu ortak anahtarlarla tanır. Sunucu ve istemci yapılandırmalarında aynı kavramlar geçerlidir; tek fark `ListenPort` ve `Endpoint` alanlarının rolüdür.",
+              "en": "WireGuard is a modern, small-codebase VPN protocol that runs in the kernel. Every device has a private/public key pair; parties identify each other by these public keys. Server and client configurations share the same concepts; the difference is the role of `ListenPort` and `Endpoint`."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Alan",
+                "Anlamı",
+                "Güvenlik notu"
+              ],
+              "en": [
+                "Field",
+                "Meaning",
+                "Security note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "`PrivateKey`",
+                  "Cihazın gizli anahtarı; asla paylaşılmaz",
+                  "Dosya izinleri 600 olmalı; yedekleri şifreleyin"
+                ],
+                [
+                  "`PublicKey`",
+                  "Karşı tarafı tanımlayan anahtar",
+                  "Yanlış anahtar el sıkışmayı engeller"
+                ],
+                [
+                  "`AllowedIPs`",
+                  "Bu peer'ın hangi adreslere gidebileceği/alabileceği",
+                  "Çok geniş yazmak yönlendirme ve yalıtım hatalarına yol açar"
+                ],
+                [
+                  "`Endpoint`",
+                  "İstemcinin bağlanacağı sunucu IP/port bilgisi",
+                  "UDP 51820'nin açık olması gerekir"
+                ],
+                [
+                  "`PersistentKeepalive`",
+                  "NAT arkasındaki istemcinin bağlantıyı canlı tutması",
+                  "Genellikle 25 saniye; mobilde pil tüketimini etkiler"
+                ],
+                [
+                  "`PresharedKey`",
+                  "İsteğe bağlı ek simetrik katman",
+                  "Post-kuantum ek koruma için opsiyonel kullanılabilir"
+                ]
+              ],
+              "en": [
+                [
+                  "`PrivateKey`",
+                  "The device's secret key; never shared",
+                  "File permissions must be 600; encrypt backups"
+                ],
+                [
+                  "`PublicKey`",
+                  "Key identifying the other side",
+                  "A wrong key prevents the handshake"
+                ],
+                [
+                  "`AllowedIPs`",
+                  "Which addresses this peer may send to/receive from",
+                  "Overly broad values cause routing and isolation mistakes"
+                ],
+                [
+                  "`Endpoint`",
+                  "Server IP/port the client connects to",
+                  "UDP 51820 must be reachable"
+                ],
+                [
+                  "`PersistentKeepalive`",
+                  "Keeps a NATed client connection alive",
+                  "Usually 25 seconds; affects mobile battery"
+                ],
+                [
+                  "`PresharedKey`",
+                  "Optional extra symmetric layer",
+                  "Can be used for additional post-quantum protection"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "WireGuard'da her peer için `AllowedIPs` hem yönlendirme tablosu hem de kriptografik erişim listesi gibi çalışır (cryptokey routing). İstemcide `AllowedIPs = 0.0.0.0/0, ::/0` tüm internet trafiğini tünele sokar; `AllowedIPs = 10.8.0.0/24` yalnızca VPN ağına gider. Sunucuda ise her istemciye yalnızca kendi tünel IP'sini (`/32`) vermek en temiz yaklaşımdır.",
+              "en": "In WireGuard, `AllowedIPs` acts both as the routing table and a cryptographic access list (cryptokey routing). On a client, `AllowedIPs = 0.0.0.0/0, ::/0` sends all internet traffic through the tunnel; `AllowedIPs = 10.8.0.0/24` only reaches the VPN network. On the server, assigning each client only its own tunnel IP (`/32`) is the cleanest approach."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "WireGuard sizin için DNS veya kullanıcı yönetimi yapmaz",
+              "en": "WireGuard does not manage DNS or users for you"
+            },
+            "text": {
+              "tr": "DNS sunucusu, istemci ekleme/çıkarma, QR kod, izleme ve yedekleme ayrı işlerdir. Bu rehberde bunları ayrı ayrı ele alıyoruz; hazır yönetim paneli istiyorsanız wg-easy veya PiVPN bölümlerine bakın.",
+              "en": "DNS, adding/removing clients, QR codes, monitoring and backups are separate concerns. We cover them individually here; if you prefer a management UI, see the wg-easy or PiVPN sections."
+            }
+          }
+        ]
+      },
+      {
+        "id": "install-wireguard",
+        "icon": "download",
+        "title": {
+          "tr": "WireGuard kurulumu: sunucu ve istemciler",
+          "en": "Installing WireGuard: server and clients"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sunucuda `wireguard-tools` paketi `wg` ve `wg-quick` komutlarını sağlar; çekirdek modülü genellikle ana çekirdekle birlikte gelir. İstemcilerde resmî uygulamalar Android, iOS, Windows ve macOS'ta yapılandırmayı QR kod veya `.conf` dosyasıyla içe aktarmayı kolaylaştırır. Linux istemcilerinde aynı `wireguard-tools` paketi kullanılır.",
+              "en": "On the server, the `wireguard-tools` package provides `wg` and `wg-quick`; the kernel module is usually shipped with the kernel. Official clients on Android, iOS, Windows and macOS make importing a configuration via QR code or `.conf` file easy. Linux clients use the same `wireguard-tools` package."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sunucu ve Linux istemci kurulumu",
+              "en": "Server and Linux client installation"
+            },
+            "text": "# Debian / Ubuntu\nsudo apt update && sudo apt install -y wireguard qrencode\n\n# Fedora / RHEL family\nsudo dnf install -y wireguard-tools qrencode\n\n# Arch Linux\nsudo pacman -S --needed wireguard-tools qrencode\n\n# Verify tools and kernel module\nwg --version\nsudo modprobe wireguard\nlsmod | grep wireguard",
+            "note": {
+              "tr": "Eski veya kısıtlanmış çekirdeklerde `wireguard` modülü bulunmayabilir; bu durumda çekirdeği güncelleyin veya kullanıcı alanı `wireguard-go` seçeneğini değerlendirin.",
+              "en": "Older or restricted kernels may lack the `wireguard` module; update the kernel or consider the userspace `wireguard-go` fallback."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Platform",
+                "İstemci",
+                "İçe aktarma"
+              ],
+              "en": [
+                "Platform",
+                "Client",
+                "Import method"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Android",
+                  "Resmî WireGuard uygulaması (Play Store/F-Droid)",
+                  "QR kod tara veya `.conf` içe aktar"
+                ],
+                [
+                  "iOS / iPadOS",
+                  "Resmî WireGuard uygulaması (App Store)",
+                  "QR kod tara veya dosya içe aktar"
+                ],
+                [
+                  "Windows / macOS",
+                  "Resmî WireGuard istemcisi",
+                  "`.conf` dosyasını içe aktar"
+                ],
+                [
+                  "Linux masaüstü",
+                  "`wireguard-tools` + ağ yöneticisi",
+                  "`wg-quick up wg0` veya NetworkManager"
+                ]
+              ],
+              "en": [
+                [
+                  "Android",
+                  "Official WireGuard app (Play Store/F-Droid)",
+                  "Scan the QR code or import `.conf`"
+                ],
+                [
+                  "iOS / iPadOS",
+                  "Official WireGuard app (App Store)",
+                  "Scan the QR code or import a file"
+                ],
+                [
+                  "Windows / macOS",
+                  "Official WireGuard client",
+                  "Import the `.conf` file"
+                ],
+                [
+                  "Linux desktop",
+                  "`wireguard-tools` + network manager",
+                  "`wg-quick up wg0` or NetworkManager"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "keys",
+        "icon": "key",
+        "title": {
+          "tr": "Anahtarları güvenli biçimde üretmek",
+          "en": "Generating keys safely"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Her cihaz için ayrı bir anahtar çifti üretin. Aynı özel anahtarı telefon ve dizüstü bilgisayarda paylaşmak, bir cihaz kaybolduğunda diğerinin güvenliğini de riske atar ve tek tek erişim iptalini zorlaştırır. Özel anahtarları yalnızca root okuyabilmeli; `/etc/wireguard` dizini `700`, anahtar dosyaları `600` izinlerine sahip olmalıdır.",
+              "en": "Generate a separate key pair for every device. Reusing one private key on a phone and a laptop risks both when one device is lost and makes per-device revocation harder. Only root should read private keys; `/etc/wireguard` should be `700` and key files `600`."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sunucu ve istemci anahtarları",
+              "en": "Server and client keys"
+            },
+            "text": "# Run these commands as root in a private directory\nsudo -i\ninstall -d -m 700 /etc/wireguard/keys\ncd /etc/wireguard/keys\numask 077\n\n# Server key pair\nwg genkey > server.key\nwg pubkey < server.key > server.pub\n\n# One key pair per client (use a unique name per device)\nwg genkey > laptop.key\nwg pubkey < laptop.key > laptop.pub\n\n# Optional preshared key for extra protection\nwg genpsk > laptop.psk\n\n# Restrict permissions again and inspect\nchmod 600 ./*.key ./*.psk\nls -l\nexit",
+            "note": {
+              "tr": "Bu dosyaları sohbet, e-posta veya git deposuna koymayın. Yedek alacaksanız şifreli bir arşiv kullanın; sunucu ele geçirilirse tüm istemci anahtarlarını da yenileyin.",
+              "en": "Never put these files in chat, email or a git repository. If you back them up, use an encrypted archive; if the server is compromised, rotate all client keys too."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Anahtarları yapılandırmaya yazarken özel anahtarları dosya yolundan okumak yerine kopyalayabilirsiniz. Bir istemciyi kaldırmak için sunucudaki `[Peer]` bloğunu silip `wg syncconf` veya servis yeniden yüklemesi yeterlidir; istemcinin kopyası artık el sıkışamaz. Kayıp bir cihazda bu işlemi hemen yapın.",
+              "en": "When writing configurations you can paste private keys rather than reading from file paths. To remove a client, delete its `[Peer]` block on the server and reload with `wg syncconf` or a service restart; the client copy can no longer handshake. Do this immediately for a lost device."
+            }
+          }
+        ]
+      },
+      {
+        "id": "server-config",
+        "icon": "file-text",
+        "title": {
+          "tr": "Sunucu yapılandırması: /etc/wireguard/wg0.conf",
+          "en": "Server configuration: /etc/wireguard/wg0.conf"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Aşağıdaki örnek, tek bir istemci (dizüstü) ve tam tünel NAT'ı için tipik bir sunucu yapılandırmasıdır. `eth0` yerine kendi çıkış arayüzünüzün adını yazın (`ip route show default`). `PostUp` satırları IP yönlendirmeyi açar ve `wg0` üzerinden gelen trafiğin internete çıkması için masquerade kuralını ekler; `PostDown` kapanışta bunları temizler.",
+              "en": "The example below is a typical server configuration for one client (a laptop) with full-tunnel NAT. Replace `eth0` with your egress interface name (`ip route show default`). The `PostUp` lines enable IP forwarding and add a masquerade rule so traffic from `wg0` can exit to the internet; `PostDown` cleans them up on shutdown."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Tam örnek /etc/wireguard/wg0.conf",
+              "en": "Complete /etc/wireguard/wg0.conf example"
+            },
+            "text": "# /etc/wireguard/wg0.conf\n[Interface]\nAddress = 10.8.0.1/24\nListenPort = 51820\nPrivateKey = <SERVER_PRIVATE_KEY>\nSaveConfig = false\n\n# Enable forwarding and NAT for full-tunnel clients\nPostUp = sysctl -w net.ipv4.ip_forward=1\nPostUp = iptables -A FORWARD -i wg0 -j ACCEPT\nPostUp = iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE\nPostDown = iptables -D FORWARD -i wg0 -j ACCEPT\nPostDown = iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE\n\n[Peer]\n# Laptop\nPublicKey = <LAPTOP_PUBLIC_KEY>\nPresharedKey = <LAPTOP_PRESHARED_KEY>\nAllowedIPs = 10.8.0.2/32",
+            "note": {
+              "tr": "Bu örnek iptables komutlarını kullanır. Sisteminizde yalnızca nftables varsa `iptables-nft` paketini kullanın veya Güvenlik Duvarı rehberindeki nftables NAT tablosunu tercih edin. `SaveConfig = false` yapılandırmanın elle yönetilmesini sağlar.",
+              "en": "This example uses iptables commands. If your system only has nftables, use the `iptables-nft` package or prefer the nftables NAT table from the firewall guide. `SaveConfig = false` keeps the configuration managed manually."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Servisi etkinleştirme ve doğrulama",
+              "en": "Enable and verify the service"
+            },
+            "text": "# Protect the configuration file and start WireGuard at boot\nsudo chmod 600 /etc/wireguard/wg0.conf\nsudo systemctl enable --now wg-quick@wg0\n\n# Check status, interface address, peers and handshake\nsudo systemctl status wg-quick@wg0 --no-pager\nip -br address show wg0\nsudo wg show",
+            "note": {
+              "tr": "`wg show` çıktısında istemci bağlandığında `latest handshake` ve `transfer` satırları görünür. Hiç el sıkışma yoksa önce güvenlik duvarında UDP 51820'nin açık olduğundan ve istemci yapılandırmasının doğru olduğundan emin olun.",
+              "en": "When a client connects, `wg show` shows `latest handshake` and `transfer`. Without a handshake, first confirm UDP 51820 is open in the firewall and the client configuration is correct."
+            }
+          }
+        ]
+      },
+      {
+        "id": "client-config",
+        "icon": "smartphone",
+        "title": {
+          "tr": "İstemci yapılandırması, QR kod ve bölünmüş tünel",
+          "en": "Client configuration, QR codes and split tunnelling"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "İstemci yapılandırmasındaki `PrivateKey` cihaza ait özel anahtardır; `Peer` bölümündeki `PublicKey` ise sunucunun ortak anahtarıdır. `Endpoint` sunucunun genel IP'si ve UDP portudur. `AllowedIPs = 0.0.0.0/0, ::/0` tam tünel; yalnızca `10.8.0.0/24` veya ev alt ağınız ise bölünmüş tüneldir. `DNS` satırı yalnızca tünel içinden erişilebilen bir çözümleyiciye işaret ediyorsa anlamlıdır.",
+              "en": "The client configuration's `PrivateKey` is the device's private key; `PublicKey` under `Peer` is the server's public key. `Endpoint` is the server's public IP and UDP port. `AllowedIPs = 0.0.0.0/0, ::/0` is a full tunnel; only `10.8.0.0/24` or your home subnet is a split tunnel. The `DNS` line only makes sense if it points to a resolver reachable through the tunnel."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "İstemci profili: laptop veya telefon",
+              "en": "Client profile: laptop or phone"
+            },
+            "text": "# laptop.conf or phone.conf\n[Interface]\nPrivateKey = <LAPTOP_PRIVATE_KEY>\nAddress = 10.8.0.2/32\n\n# Only use 10.8.0.1 if you run a DNS resolver on the server;\n# otherwise use a trusted resolver such as 9.9.9.9.\nDNS = 10.8.0.1\n\n[Peer]\nPublicKey = <SERVER_PUBLIC_KEY>\nPresharedKey = <LAPTOP_PRESHARED_KEY>\nEndpoint = SERVER_PUBLIC_IP:51820\n\n# Full tunnel (all traffic). For split tunnel use only 10.8.0.0/24\nAllowedIPs = 0.0.0.0/0, ::/0\nPersistentKeepalive = 25",
+            "note": {
+              "tr": "`DNS = 10.8.0.1` yazıp sunucuda çözümleyici çalıştırmıyorsanız internet adları çözülmez. Sunucuda Unbound/AdGuard yoksa önce `9.9.9.9` veya `1.1.1.1` gibi bir DNS kullanın, sonra kendi çözümleyicinizi kurun.",
+              "en": "If you set `DNS = 10.8.0.1` without running a resolver on the server, names will not resolve. Without Unbound/AdGuard on the server, use a DNS such as `9.9.9.9` or `1.1.1.1` first, then deploy your own resolver."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "QR kodu üretme ve Linux istemciyi başlatma",
+              "en": "Generating a QR code and starting a Linux client"
+            },
+            "text": "# On the server: show a QR code for the WireGuard mobile app\nqrencode -t ansiutf8 < /etc/wireguard/clients/phone.conf\n\n# On a Linux laptop with NetworkManager or wg-quick:\nsudo install -d -m 700 /etc/wireguard\nsudo cp laptop.conf /etc/wireguard/wg0.conf\nsudo chmod 600 /etc/wireguard/wg0.conf\nsudo wg-quick up wg0\nsudo wg show",
+            "note": {
+              "tr": "QR kodu ekran görüntüsüne alıp paylaşmayın; içinde cihazın özel anahtarı vardır. Profil dosyasını da yalnızca güvenli kanaldan aktarın.",
+              "en": "Do not screenshot and share the QR code; it contains the device's private key. Transfer the profile file only over a secure channel."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "İhtiyaç",
+                "AllowedIPs",
+                "Sonuç"
+              ],
+              "en": [
+                "Need",
+                "AllowedIPs",
+                "Result"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Tüm internet trafiği sunucudan çıksın",
+                  "`0.0.0.0/0, ::/0`",
+                  "Tam tünel; yerel ağ erişimi kesilir"
+                ],
+                [
+                  "Yalnızca VPN ağına erişim",
+                  "`10.8.0.0/24`",
+                  "Bölünmüş tünel; normal internete doğrudan çıkış"
+                ],
+                [
+                  "VPN + ev ağı (192.168.1.0/24)",
+                  "`10.8.0.0/24, 192.168.1.0/24`",
+                  "Ev cihazlarına erişim; yalnızca bu ağlar tünelden geçer"
+                ]
+              ],
+              "en": [
+                [
+                  "Route all internet traffic through the server",
+                  "`0.0.0.0/0, ::/0`",
+                  "Full tunnel; local LAN access stops"
+                ],
+                [
+                  "Reach only the VPN subnet",
+                  "`10.8.0.0/24`",
+                  "Split tunnel; normal internet goes direct"
+                ],
+                [
+                  "VPN + home LAN (192.168.1.0/24)",
+                  "`10.8.0.0/24, 192.168.1.0/24`",
+                  "Access home devices; only these networks use the tunnel"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "firewall-nat",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Güvenlik duvarı, yönlendirme ve NAT ayarları",
+          "en": "Firewall, forwarding and NAT settings"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sunucuda yalnızca WireGuard UDP portu ve yönetim için SSH açık olmalıdır. Web paneli, veritabanı veya başka servisler doğrudan internete açılmamalıdır. Tam tünel istemcilerin internete çıkabilmesi için IP yönlendirme kalıcı olarak açılmalı ve `wg0` arayüzünden çıkan trafiğe NAT uygulanmalıdır. Bu ayarları yaptıktan sonra istemciyle `wg handshake` ve internet erişimini ayrı ayrı test edin.",
+              "en": "Only the WireGuard UDP port and SSH for administration should be open on the server. Web panels, databases and other services should not face the internet directly. Full-tunnel clients need persistent IP forwarding and NAT for traffic leaving `wg0`. After applying these settings, test the client handshake and internet access separately."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "UFW / firewalld ile port açma ve yönlendirme",
+              "en": "Opening the port and forwarding with UFW / firewalld"
+            },
+            "text": "# Persistent IPv4 forwarding\necho 'net.ipv4.ip_forward=1' | sudo tee /etc/sysctl.d/99-wireguard.conf\nsudo sysctl --system\n\n# UFW example: allow UDP 51820 and route wg0 clients to WAN\nsudo ufw allow 51820/udp\nsudo ufw route allow in on wg0 out on eth0\n# On UFW, also check /etc/default/ufw: DEFAULT_FORWARD_POLICY=\"ACCEPT\"\n# only if you rely on UFW for forwarding; review before changing it.\n\n# firewalld example: open WireGuard and enable masquerade\nsudo firewall-cmd --permanent --add-port=51820/udp\nsudo firewall-cmd --permanent --add-masquerade\nsudo firewall-cmd --reload\nsudo firewall-cmd --list-all",
+            "note": {
+              "tr": "`eth0` yerine gerçek çıkış arayüzünüzü yazın. UFW ve firewalld kuralları ile WireGuard `PostUp` satırlarındaki iptables kurallarını aynı anda karıştırmamaya çalışın; mevcut ayarları `ss -lunp` ve `nft list ruleset` ile doğrulayın.",
+              "en": "Replace `eth0` with your actual egress interface. Avoid mixing UFW/firewalld rules and the iptables rules in WireGuard `PostUp` blindly; verify with `ss -lunp` and `nft list ruleset`."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yalnızca nftables kullanan bir sistemde `wg0` için ayrı bir NAT tablosu tanımlayabilirsiniz: `table ip nat` içinde `postrouting` zinciri `oifname \"eth0\" ip saddr 10.8.0.0/24 masquerade` kuralıyla çalışır. Yönlendirme politikası için `inet filter forward` zincirinde `iifname \"wg0\" oifname \"eth0\" accept` ve dönüş trafiği için `ct state established,related accept` kullanın. Ayrıntılı sözdizimi için güvenlik duvarı rehberine bakın.",
+              "en": "On an nftables-only system you can define a separate NAT table for `wg0`: an `ip nat` `postrouting` chain with `oifname \"eth0\" ip saddr 10.8.0.0/24 masquerade`. For forwarding policy, use an `inet filter forward` chain with `iifname \"wg0\" oifname \"eth0\" accept` and `ct state established,related accept` for return traffic. See the firewall guide for detailed syntax."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Yönetim portlarını VPN'e taşıyın",
+              "en": "Move management ports behind the VPN"
+            },
+            "text": {
+              "tr": "Sunucuya SSH erişimini yalnızca güvenli bir yönetim ağından veya ikinci bir VPN üzerinden almak daha güvenlidir. En azından SSH için anahtar tabanlı giriş, root girişinin kapatılması ve gerekirse `fail2ban`/`crowdsec` gibi bir katman uygulayın.",
+              "en": "Restricting SSH to a management network or a second VPN is stronger. At minimum require SSH keys, disable root login and add a layer such as `fail2ban` or `crowdsec` if appropriate."
+            }
+          }
+        ]
+      },
+      {
+        "id": "dns-leaks",
+        "icon": "globe",
+        "title": {
+          "tr": "DNS sızıntıları, IPv6 ve çıkış güvenliği",
+          "en": "DNS leaks, IPv6 and egress security"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Birçok kullanıcı VPN bağladıktan sonra DNS isteklerinin hâlâ yerel ağa veya ISS'ye gittiğini fark etmez. WireGuard istemcisinde `DNS` satırı tünel içindeki bir çözümleyiciyi gösteriyorsa ve `AllowedIPs` tüm trafiği kapsıyorsa DNS de tünelden gider. Aksi halde işletim sisteminin DNS ayarlarını, tarayıcıdaki Güvenli DNS/DoH özelliğini ve IPv6 yönlendirmesini kontrol edin.",
+              "en": "Many users do not notice that DNS queries still go to the local network or ISP after connecting a VPN. If the WireGuard client's `DNS` line points to a resolver inside the tunnel and `AllowedIPs` covers all traffic, DNS also goes through the tunnel. Otherwise check the OS DNS settings, browser Secure DNS/DoH and IPv6 routing."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "DNS seçeneği",
+                "Avantaj",
+                "Dikkat"
+              ],
+              "en": [
+                "DNS option",
+                "Advantage",
+                "Caveat"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Sunucuda Unbound/AdGuard Home (10.8.0.1)",
+                  "Sorgular sizin kontrolünüzde; filtreleme/önbellek",
+                  "Sunucu günlükleri gizlilik riski olabilir; minimal log tutun"
+                ],
+                [
+                  "Genel çözümleyici (9.9.9.9, 1.1.1.1)",
+                  "Kurulumu kolay, genellikle hızlı",
+                  "Sağlayıcı sorgularınızı görebilir; politika ve güvenilirlik değerlendirin"
+                ],
+                [
+                  "Yerel ağ DNS'i",
+                  "Ev cihaz adlarını çözebilir",
+                  "VPN tam tünelde sızıntı yapabilir; bölünmüş tünelde bilinçli seçin"
+                ]
+              ],
+              "en": [
+                [
+                  "Unbound/AdGuard Home on the server (10.8.0.1)",
+                  "Queries under your control; filtering/caching",
+                  "Server logs can be a privacy risk; keep minimal logs"
+                ],
+                [
+                  "Public resolver (9.9.9.9, 1.1.1.1)",
+                  "Easy setup, usually fast",
+                  "The provider can see your queries; assess policy and trust"
+                ],
+                [
+                  "Local LAN DNS",
+                  "Can resolve home device names",
+                  "May leak in a full tunnel; choose deliberately in split tunnel"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sunucuda basit bir DNS çözümleyici (Unbound)",
+              "en": "A simple DNS resolver on the server (Unbound)"
+            },
+            "text": "# Install Unbound on Debian/Ubuntu\nsudo apt install -y unbound\n\n# Listen only on the WireGuard address and allow only VPN clients\nsudo tee /etc/unbound/unbound.conf.d/wireguard.conf >/dev/null <<'EOF'\nserver:\n    interface: 10.8.0.1\n    access-control: 10.8.0.0/24 allow\n    verbosity: 1\nEOF\n\nsudo systemctl restart unbound\n# Test from a connected client: dig example.com @10.8.0.1",
+            "note": {
+              "tr": "Sunucu üzerindeki DNS çözümleyici de düzenli güncellenmeli ve dışarıya açık olmamalıdır. Yalnızca `wg0` arayüzünde dinlediğini `ss -lunp` ile doğrulayın.",
+              "en": "The resolver on the server must also be updated and must not be exposed externally. Verify with `ss -lunp` that it listens only on the `wg0` address."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sızıntı testi için tarayıcıdan bir DNS sızıntı testi çalıştırın ve görünen DNS sunucusunun VPS'inizin adresi olduğunu doğrulayın. IPv6'da `AllowedIPs` içinde `::/0` yoksa IPv6 trafiği tünel dışına çıkabilir; ya IPv6'yı tünelden geçirin ya da istemcide bilinçli olarak kapatın. Ayrıca çıkış IP'nizin sağlayıcıya ait olduğunu `curl -s https://ifconfig.me` gibi bir servisle kontrol edin.",
+              "en": "To test for leaks, run a browser DNS leak test and confirm the visible DNS server is your VPS address. If `::/0` is missing from IPv6 `AllowedIPs`, IPv6 traffic may bypass the tunnel; either route IPv6 through it or disable IPv6 deliberately on the client. Also confirm the exit IP belongs to your provider with a service such as `curl -s https://ifconfig.me`."
+            }
+          }
+        ]
+      },
+      {
+        "id": "split-tunnel",
+        "icon": "git-branch",
+        "title": {
+          "tr": "Bölünmüş tünel, ev ağına erişim ve site-to-site",
+          "en": "Split tunnelling, home LAN access and site-to-site"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bölünmüş tünelde yalnızca belirli ağlar VPN üzerinden gider; diğer trafik doğrudan internete çıkar. Bu, ev sunucunuza veya ofis iç ağınıza erişirken internet hızınızı düşürmez. Ancak şirket ağınıza bağlanırken trafiğin bir kısmının VPN dışından çıkması politika ihlali olabilir; kurumsal kullanımda tam tünel tercih edin.",
+              "en": "In split tunnelling only selected networks go through the VPN; other traffic goes directly to the internet. This preserves your internet speed while accessing a home server or office LAN. However, for corporate access, part of the traffic exiting outside the VPN may violate policy; prefer a full tunnel for work."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Kullanım",
+                "Önerilen mod",
+                "Neden"
+              ],
+              "en": [
+                "Use case",
+                "Recommended mode",
+                "Why"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Halka açık Wi-Fi'de gezinme",
+                  "Tam tünel",
+                  "Tüm trafik sunucu üzerinden şifrelenir"
+                ],
+                [
+                  "Ev sunucusuna dosya erişimi",
+                  "Bölünmüş tünel",
+                  "Yalnızca ev alt ağı tünele girer, hız düşmez"
+                ],
+                [
+                  "Şirket içi kaynaklara erişim",
+                  "Kurum politikasına göre",
+                  "Kaynak erişimi ve cihaz uyumu birlikte değerlendirilmeli"
+                ],
+                [
+                  "İki şube ağı arasında bağlantı",
+                  "Site-to-site / routed",
+                  "Sunucu iki ağı yönlendirir; erişim kuralları merkezi yönetilir"
+                ]
+              ],
+              "en": [
+                [
+                  "Browsing on public Wi-Fi",
+                  "Full tunnel",
+                  "All traffic is encrypted through the server"
+                ],
+                [
+                  "Accessing a home server",
+                  "Split tunnel",
+                  "Only the home subnet uses the tunnel; speed stays high"
+                ],
+                [
+                  "Accessing internal company resources",
+                  "According to policy",
+                  "Weigh resource access and device compliance together"
+                ],
+                [
+                  "Linking two branch networks",
+                  "Site-to-site / routed",
+                  "The server routes between networks; access rules are centrally managed"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Ev ağına erişim için sunucunun ev alt ağına (`192.168.1.0/24`) rota bilmesi veya ev router'ının VPN sunucusuna giden trafiği yönlendirmesi gerekir. İki uçlu site-to-site kurulumda her iki tarafta `AllowedIPs` karşılıklı alt ağları içerir ve sunucuda `forward` zinciriyle yalnızca gerekli portlar açılır. Bu, ileri düzey bir ağ yapılandırmasıdır; önce laboratuvarda test edin.",
+              "en": "For home LAN access, the server must know a route to the home subnet (`192.168.1.0/24`) or the home router must route traffic toward the VPN server. In a two-site setup, both sides' `AllowedIPs` include the peer subnets and only required ports are allowed in the server's `forward` chain. This is advanced networking; test it in a lab first."
+            }
+          }
+        ]
+      },
+      {
+        "id": "wg-easy",
+        "icon": "layout-dashboard",
+        "title": {
+          "tr": "wg-easy: web arayüzüyle daha kolay yönetim",
+          "en": "wg-easy: easier management through a web UI"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Komut satırında birden fazla istemci yönetmek istemiyorsanız wg-easy, WireGuard'ı Docker konteyneri içinde web tabanlı bir yönetim paneliyle paketler. İstemci ekleme, QR kod üretme, süreli hesap ve istatistik gibi işleri kolaylaştırır. Karşılığında ek bir servis, panel güvenliği ve konteyner güncelleme yükü getirir; panel mutlaka bir ters vekil ve TLS arkasında tutulmalıdır.",
+              "en": "If you do not want to manage multiple clients from the command line, wg-easy packages WireGuard in a Docker container with a web-based admin panel. It simplifies adding clients, generating QR codes, expiring accounts and statistics. In return it adds another service, panel security and container update overhead; keep the panel behind a reverse proxy and TLS."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "wg-easy resmî Docker Compose kurulumu",
+              "en": "Official wg-easy Docker Compose installation"
+            },
+            "text": "# Create a directory for the compose file and configuration\nsudo mkdir -p /etc/docker/containers/wg-easy\n\n# Download the upstream example compose file (pin the image major version)\nsudo curl -o /etc/docker/containers/wg-easy/docker-compose.yml \\\n  https://raw.githubusercontent.com/wg-easy/wg-easy/master/docker-compose.yml\n\ncd /etc/docker/containers/wg-easy\nsudo docker compose up -d\n\n# Open only UDP 51820 to the internet; reach the web UI through a TLS proxy\nsudo ufw allow 51820/udp\nsudo docker compose ps",
+            "note": {
+              "tr": "Bu dosya `ghcr.io/wg-easy/wg-easy:15` imajını kullanır ve 51821/tcp yönetim panelini açar. Panel portunu internete doğrudan açmak yerine Caddy/Traefik/Nginx ile TLS arkasına alın; yönetim paneline güçlü parola ve mümkünse OIDC/2FA ekleyin.",
+              "en": "This file uses the `ghcr.io/wg-easy/wg-easy:15` image and publishes 51821/tcp for the admin UI. Do not expose the admin port directly; put it behind Caddy/Traefik/Nginx with TLS, a strong password and OIDC/2FA if possible."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "wg-easy verileri `/etc/wireguard` biriminde (named volume veya bağlı dizin) tutar. Bu birimi düzenli olarak şifreli yedekleyin; panelin açık olduğu sürece güncellemeleri takip edin. Kurumsal ortamda tek yönetici hesabının ele geçirilmesi tüm VPN erişimini açar; bu yüzden yönetim paneline erişimi IP kısıtı veya ek kimlik doğrulama ile sınırlayın.",
+              "en": "wg-easy stores data in a `/etc/wireguard` volume (named volume or bind mount). Back it up encrypted regularly and follow updates while the panel is exposed. In an organisation, compromise of the single admin account unlocks all VPN access; restrict panel access by IP or additional authentication."
+            }
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "icon": "layers",
+        "title": {
+          "tr": "Alternatifler: OpenVPN, PiVPN, Headscale ve AmneziaWG",
+          "en": "Alternatives: OpenVPN, PiVPN, Headscale and AmneziaWG"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "WireGuard çoğu kişisel ve küçük kurumsal senaryoda ilk tercihtir: hızlı, sade ve denetlenebilir kod. Ancak UDP engellenen ağlarda, merkezi yönetim gerektiren ekiplerde veya karmaşık kimlik doğrulama ihtiyaçlarında başka araçlar daha uygun olabilir. Seçimi yapmadan önce tehdit modelinizi ve ağ kısıtlarınızı yazılı hale getirin.",
+              "en": "WireGuard is the first choice for most personal and small organisational scenarios: fast, simple and auditable code. However, tools differ for networks blocking UDP, teams needing central management or complex authentication requirements. Write down your threat model and network constraints before choosing."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Araç",
+                "Güçlü yanı",
+                "Ne zaman tercih edilir?"
+              ],
+              "en": [
+                "Tool",
+                "Strength",
+                "When to choose it"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Elle WireGuard",
+                  "Tam kontrol, minimum bağımlılık, şeffaf yapılandırma",
+                  "Birkaç kullanıcı ve öğrenme/denetim isteyenler"
+                ],
+                [
+                  "wg-easy",
+                  "Web paneli, QR, kolay istemci yönetimi",
+                  "Küçük ekip veya kendi panelinden hızlı yönetim isteyenler"
+                ],
+                [
+                  "OpenVPN",
+                  "TCP 443 desteği, olgun ekosistem, sertifika tabanlı PKI",
+                  "UDP engelli ağlar veya eski istemci uyumluluğu"
+                ],
+                [
+                  "PiVPN",
+                  "WireGuard veya OpenVPN için etkileşimli kolay kurulum",
+                  "Raspberry Pi/ev sunucusunda hızlı başlangıç"
+                ],
+                [
+                  "Headscale / Tailscale",
+                  "Mesh ağ, cihazlar arası erişim, merkezi kimlik (self-hosted Headscale)",
+                  "Çok sayıda cihaz arasında esnek iç ağ"
+                ],
+                [
+                  "AmneziaWG",
+                  "WireGuard tabanlı gizleme (obfuscation)",
+                  "DPI/engelleme yoğun ağlarda ek araştırma gerektirir"
+                ]
+              ],
+              "en": [
+                [
+                  "Manual WireGuard",
+                  "Full control, minimal dependencies, transparent config",
+                  "A few users and those who want to learn/audit"
+                ],
+                [
+                  "wg-easy",
+                  "Web UI, QR codes, easy client management",
+                  "Small teams or those wanting quick UI management"
+                ],
+                [
+                  "OpenVPN",
+                  "TCP 443 support, mature ecosystem, certificate-based PKI",
+                  "UDP-blocked networks or legacy client compatibility"
+                ],
+                [
+                  "PiVPN",
+                  "Interactive easy setup for WireGuard or OpenVPN",
+                  "Quick start on a Raspberry Pi/home server"
+                ],
+                [
+                  "Headscale / Tailscale",
+                  "Mesh networking, device-to-device access, central identity (self-hosted Headscale)",
+                  "Flexible internal network across many devices"
+                ],
+                [
+                  "AmneziaWG",
+                  "WireGuard-based obfuscation",
+                  "Networks with heavy DPI/blocking; requires extra research"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "OpenVPN'i TCP 443 üzerinde deneyin",
+              "en": "Try OpenVPN on TCP 443"
+            },
+            "text": {
+              "tr": "UDP 51820 engellenen bir ağdaysanız OpenVPN TCP 443 birçok güvenlik duvarını aşabilir; ancak gecikme artar. Aynı sunucuda ikisini birlikte çalıştırmak port ve güvenlik karmaşası yaratacağından önce tek çözümü düzgün kurun.",
+              "en": "If UDP 51820 is blocked, OpenVPN over TCP 443 can pass many firewalls, at the cost of latency. Running both on the same host complicates ports and security; get one solution right first."
+            }
+          }
+        ]
+      },
+      {
+        "id": "hardening",
+        "icon": "activity",
+        "title": {
+          "tr": "Sunucu sertleştirme, izleme, yedek ve anahtar rotasyonu",
+          "en": "Server hardening, monitoring, backup and key rotation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "VPN sunucusu internete açık bir makinedir; güvenlik duvarı ve WireGuard tek başına yeterli değildir. İşletim sistemi güncellemelerini otomatikleştirin, yalnızca gerekli paketleri kurun, SSH erişimini kısıtlayın ve günlükleri düzenli inceleyin. Sunucunun ele geçirilmesi tüm VPN trafiğinizin ve istemci anahtarlarınızın açığa çıkması anlamına gelir; bu yüzden yedekleri şifreli tutun ve erişim yetkilerini sınırlayın.",
+              "en": "A VPN server is an internet-facing machine; a firewall and WireGuard alone are not enough. Automate OS updates, install only required packages, restrict SSH access and review logs regularly. Compromise of the server exposes all VPN traffic and client keys, so keep backups encrypted and limit access."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "İzleme, yedek ve istemci iptali",
+              "en": "Monitoring, backups and client revocation"
+            },
+            "text": "# Show connected peers, transfer counters and latest handshakes\nsudo wg show\n\n# Check the WireGuard service and recent logs\nsudo systemctl status wg-quick@wg0 --no-pager\nsudo journalctl -u wg-quick@wg0 -n 100 --no-pager\n\n# Encrypted backup of /etc/wireguard (includes private keys)\nsudo tar -C /etc -czf - wireguard | gpg -c -o /root/wireguard-backup-$(date +%F).tar.gz.gpg\n\n# Remove a lost client: delete its [Peer] block, then reload\nsudo wg syncconf wg0 <(sudo wg-quick strip wg0)",
+            "note": {
+              "tr": "`gpg -c` parola sorar; parolayı ayrı ve güvenli bir yerde saklayın. İstemci iptalinden sonra `sudo wg show` çıktısında peer'ın kalmadığını doğrulayın.",
+              "en": "`gpg -c` prompts for a passphrase; store it separately and safely. After revoking a client, confirm the peer is gone in `sudo wg show`."
+            }
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "tr": "Her istemci için ayrı anahtar kullanın; kullanılmayanları silin.",
+                "en": "Use a separate key per client and remove unused peers."
+              },
+              {
+                "tr": "SSH'ta parola girişini kapatın, sudo'yu sınırlayın ve yönetim erişimini VPN veya kısıtlı IP'lere daraltın.",
+                "en": "Disable SSH password login, limit sudo and restrict admin access to the VPN or allowlisted IPs."
+              },
+              {
+                "tr": "Sunucu saatini NTP ile senkronize tutun; WireGuard ve sertifika tabanlı sistemlerde saat kayması sorun çıkarır.",
+                "en": "Keep the clock synced via NTP; time skew breaks WireGuard handshakes and certificate-based systems."
+              },
+              {
+                "tr": "Günlüklerde kimlik bilgisi veya tam URL tutmayın; saklama süresini belirleyin.",
+                "en": "Do not log credentials or full URLs; define a retention period."
+              },
+              {
+                "tr": "Acil durumda VPS sağlayıcısı panelinden sunucuyu izole edebileceğiniz bir prosedür yazın.",
+                "en": "Write a procedure to isolate the server from the VPS control panel in an emergency."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme: el sıkışma, DNS, MTU ve engellenen UDP",
+          "en": "Troubleshooting: handshake, DNS, MTU and blocked UDP"
+        },
+        "blocks": [
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Kontrol edilecekler",
+                "Çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "What to check",
+                "Fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "`wg show` el sıkışma göstermiyor",
+                  "UDP 51820 açık mı, Endpoint doğru mu, anahtarlar eşleşiyor mu?",
+                  "Güvenlik duvarı, sağlayıcı güvenlik grubu ve `Endpoint` alanını düzeltin"
+                ],
+                [
+                  "El sıkışma var, internet yok",
+                  "IP forwarding, NAT, `AllowedIPs`, istemci routu",
+                  "`sysctl net.ipv4.ip_forward`, `PostUp` ve NAT kurallarını doğrulayın"
+                ],
+                [
+                  "Adlar çözülmüyor, IP çalışıyor",
+                  "`DNS` satırı, sunucuda çözümleyici, AllowedIPs",
+                  "Sunucuda Unbound/AdGuard kurun veya geçici olarak `9.9.9.9` kullanın"
+                ],
+                [
+                  "Bağlantı kuruluyor ama ağır/kesik",
+                  "MTU ve PMTU, ICMP engeli, IPv6",
+                  "WireGuard `[Interface]` altına `MTU = 1380` deneyin; IPv6 yönlendirmesini kontrol edin"
+                ],
+                [
+                  "Wi-Fi'de çalışıyor, mobilde çalışmıyor",
+                  "UDP engeli, operatör NAT'ı",
+                  "Farklı UDP portu veya OpenVPN TCP 443 deneyin"
+                ],
+                [
+                  "Yeni peer bağlanmıyor",
+                  "Sunucuda `[Peer]` var mı, istemci IP'si çakışıyor mu?",
+                  "Benzersiz `/32` adres atayıp servisi yeniden yükleyin"
+                ]
+              ],
+              "en": [
+                [
+                  "`wg show` shows no handshake",
+                  "Is UDP 51820 open, is Endpoint correct, do keys match?",
+                  "Fix the firewall, provider security group and `Endpoint`"
+                ],
+                [
+                  "Handshake works, no internet",
+                  "IP forwarding, NAT, `AllowedIPs`, client route",
+                  "Verify `sysctl net.ipv4.ip_forward`, `PostUp` and NAT rules"
+                ],
+                [
+                  "Names fail, IP works",
+                  "`DNS` line, resolver on server, AllowedIPs",
+                  "Run Unbound/AdGuard or temporarily use `9.9.9.9`"
+                ],
+                [
+                  "Connected but slow/stalling",
+                  "MTU/PMTU, ICMP blocking, IPv6",
+                  "Try `MTU = 1380` under WireGuard `[Interface]`; check IPv6 routing"
+                ],
+                [
+                  "Works on Wi-Fi, not on mobile",
+                  "UDP blocking, carrier NAT",
+                  "Try another UDP port or OpenVPN TCP 443"
+                ],
+                [
+                  "New peer cannot connect",
+                  "Is the `[Peer]` on the server, is the client IP unique?",
+                  "Assign a unique `/32` and reload the service"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Hızlı tanılama komutları",
+              "en": "Quick diagnostic commands"
+            },
+            "text": "# On the server: is WireGuard listening and are handshakes happening?\nsudo wg show\nsudo ss -lunp | grep 51820\nsudo tcpdump -ni any udp port 51820 -c 20\n\n# Check forwarding and kernel counters\nsysctl net.ipv4.ip_forward\nsudo nft list ruleset | grep -E 'wg0|masquerade' || sudo iptables -t nat -S\n\n# On the client: inspect routes, DNS and test the tunnel gateway\nip route\nresolvectl status\nping -c 3 10.8.0.1",
+            "note": {
+              "tr": "`tcpdump` çıktısında sunucuya hiç paket gelmiyorsa sorun ağ/güvenlik duvarındadır; paket gelip el sıkışma yoksa anahtarları ve `Endpoint` alanını kontrol edin.",
+              "en": "If `tcpdump` shows no packets arriving at the server, the problem is network/firewall; if packets arrive but no handshake completes, check keys and `Endpoint`."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Kurumsal ağlarda VPN kullanımı",
+              "en": "VPN use on corporate networks"
+            },
+            "text": {
+              "tr": "İşyeri veya okul ağlarında izinsiz VPN tünelleri politika ihlali sayılabilir ve güvenlik duvarı tarafından engellenebilir. Kurumsal cihazlarda yalnızca onaylı çözümleri kullanın; kişisel sunucunuzda şirket verisi taşıyacaksanız kurumunuzun güvenlik ekibiyle görüşün.",
+              "en": "Unauthorised VPN tunnels on work or school networks may violate policy and be blocked by the firewall. Use approved solutions on corporate devices; if you will carry company data through a personal server, consult your security team."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist",
+        "icon": "list",
+        "title": {
+          "tr": "Kurulum sonrası kontrol listesi ve sonraki adımlar",
+          "en": "Post-setup checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Sunucu güncellendi, root ve parola SSH girişi kapatıldı, ikinci oturumla test edildi.",
+                "en": "The server is updated, root and password SSH login are disabled, and a second session was tested."
+              },
+              {
+                "tr": "Her cihaz için ayrı anahtar üretildi; `/etc/wireguard` izinleri 700/600.",
+                "en": "Separate keys were generated per device; `/etc/wireguard` permissions are 700/600."
+              },
+              {
+                "tr": "`wg0.conf` içinde çıkış arayüzü doğru yazıldı; servis açılışta etkin.",
+                "en": "The egress interface is correct in `wg0.conf`; the service starts at boot."
+              },
+              {
+                "tr": "Güvenlik duvarında yalnızca UDP 51820 ve yönetim erişimi açık.",
+                "en": "Only UDP 51820 and administrative access are open in the firewall."
+              },
+              {
+                "tr": "IP yönlendirme kalıcı; NAT/forward kuralları istemcide test edildi.",
+                "en": "IP forwarding is persistent; NAT/forward rules were tested from a client."
+              },
+              {
+                "tr": "Tam tünel ve bölünmüş tünel profilleri ayrı ayrı denendi.",
+                "en": "Full-tunnel and split-tunnel profiles were tested separately."
+              },
+              {
+                "tr": "DNS sızıntısı testi yapıldı; `DNS` satırı çalışan bir çözümleyiciyi gösteriyor.",
+                "en": "A DNS leak test was performed; the `DNS` line points to a working resolver."
+              },
+              {
+                "tr": "İstemci QR kodu ve özel anahtarlar güvenli saklandı; yedek şifreli.",
+                "en": "Client QR codes and private keys are stored securely; backups are encrypted."
+              },
+              {
+                "tr": "Kayıp cihaz için peer silme adımı ve güncelleme rutini belirlendi.",
+                "en": "A peer-revocation step and update routine are defined for lost devices."
+              },
+              {
+                "tr": "Kullanım amacı, günlük politikası ve yasal sınırlar yazılı hale getirildi.",
+                "en": "Purpose, logging policy and legal boundaries are documented."
+              }
+            ]
+          },
+          {
+            "type": "cta",
+            "title": {
+              "tr": "Ağ ve sunucu güvenliğini derinleştirin",
+              "en": "Deepen your network and server security"
+            },
+            "text": {
+              "tr": "VPN sunucunuzu yayına aldıktan sonra güvenlik duvarı kurallarını sıkılaştırmak ve ev sunucusuyla birlikte çalıştırmak için ilgili rehberlere göz atın.",
+              "en": "After putting your VPN server online, review the related guides to tighten firewall rules and run it alongside a home server."
+            },
+            "actions": [
+              {
+                "href": "article.html?id=linux-firewall-and-networking-basics",
+                "icon": "shield-check",
+                "label": {
+                  "tr": "Güvenlik duvarı ve ağ temelleri",
+                  "en": "Firewall and networking basics"
+                }
+              },
+              {
+                "href": "article.html?id=privacy-and-security-guide",
+                "kind": "secondary",
+                "icon": "lock",
+                "label": {
+                  "tr": "Gizlilik ve güvenlik rehberi",
+                  "en": "Privacy and security guide"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak kendi WireGuard VPN sunucunuzu kurmayı ve neden VPN şirketlerine güvenmek yerine kendi sunucunuzu yönetebileceğinizi anlatır; ikinci video Türkçe olarak evde kendi VPN'inizi kurma sürecini 2025 itibarıyla güncel adımlarla gösterir.",
+              "en": "Use the two videos below to follow the written steps visually. The first explains how to host your own WireGuard VPN server and why you might own it rather than trust VPN companies, in English; the second is a 2025 Turkish walkthrough of building your own VPN at home."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "O2mxQSqvsaM",
+                "url": "https://www.youtube.com/watch?v=O2mxQSqvsaM",
+                "title": {
+                  "tr": "Is it time to Stop Trusting VPN Companies? Host Your Own (WireGuard getting started guide)",
+                  "en": "Is it time to Stop Trusting VPN Companies? Host Your Own (WireGuard getting started guide)"
+                },
+                "source": {
+                  "tr": "David Bombal (İngilizce)",
+                  "en": "David Bombal (English)"
+                },
+                "description": {
+                  "tr": "Kendi WireGuard VPN sunucunuzu kurmaya başlangıç rehberi; neden kendi sunucunuzu yönetebileceğinizi ve temel adımları ele alır.",
+                  "en": "A getting-started guide to hosting your own WireGuard VPN server, covering why self-hosting matters and the core setup steps."
+                }
+              },
+              {
+                "id": "YFIUYxDiIzE",
+                "url": "https://www.youtube.com/watch?v=YFIUYxDiIzE",
+                "title": {
+                  "tr": "Evde Kendi VPN'ini Yap! - 2025 Tam Rehber",
+                  "en": "Evde Kendi VPN'ini Yap! - 2025 Tam Rehber"
+                },
+                "source": {
+                  "tr": "Yusuf İpek (Türkçe)",
+                  "en": "Yusuf İpek (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe anlatımla evde kendi VPN sunucunuzu kurma ve kullanma sürecini adım adım gösterir.",
+                  "en": "A Turkish step-by-step walkthrough of building and using your own VPN server at home."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak WireGuard VPN'i kendi sunucunuzda kurmayı sade bir anlatımla gösterir; ikincisi Türkçe olarak 13 dakikada VPN sunucusu kurmayı anlatır.",
+              "en": "Two extras: the first shows building your own WireGuard VPN server in English in a concise walkthrough; the second explains setting up a VPN server in 13 minutes in Turkish."
+            },
+            "items": [
+              {
+                "id": "5NJ6V8i1Xd8",
+                "url": "https://www.youtube.com/watch?v=5NJ6V8i1Xd8",
+                "title": {
+                  "tr": "Build your OWN WireGuard VPN! Here's how",
+                  "en": "Build your OWN WireGuard VPN! Here's how"
+                },
+                "source": {
+                  "tr": "Jeff Geerling (İngilizce)",
+                  "en": "Jeff Geerling (English)"
+                },
+                "description": {
+                  "tr": "WireGuard sunucusu ve istemcisini kurup bağlantıyı test etmeyi uygulamalı gösterir.",
+                  "en": "A hands-on demonstration of setting up a WireGuard server and client and testing the connection."
+                }
+              },
+              {
+                "id": "X06u5AM_2F0",
+                "url": "https://www.youtube.com/watch?v=X06u5AM_2F0",
+                "title": {
+                  "tr": "13 Dakikada VPN Sunucusu Kur (tecrübeye gerek yok)",
+                  "en": "13 Dakikada VPN Sunucusu Kur (tecrübeye gerek yok)"
+                },
+                "source": {
+                  "tr": "Yusuf İpek (Türkçe)",
+                  "en": "Yusuf İpek (Turkish)"
+                },
+                "description": {
+                  "tr": "Sıfırdan VPN sunucusu kurulumunu kısa ve anlaşılır adımlarla anlatır.",
+                  "en": "Explains setting up a VPN server from scratch in short, clear steps."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "WireGuard ve alternatiflerini resmî belgelerden öğrenmek, kurulum adımlarını doğrulamak ve güvenlik kararlarınızı sağlam kaynaklara dayandırmak için aşağıdaki sekiz güvenilir bağlantıyı kullanabilirsiniz.",
+              "en": "Use the eight trusted links below to learn WireGuard and its alternatives from official documentation, verify installation steps and ground your security decisions in reliable sources."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://www.wireguard.com/quickstart/",
+                "external": true,
+                "label": "WireGuard — Quick Start",
+                "text": {
+                  "tr": "Resmî hızlı başlangıç: anahtar üretimi, sunucu ve istemci yapılandırması.",
+                  "en": "Official quick start: key generation, server and client configuration."
+                }
+              },
+              {
+                "href": "https://www.wireguard.com/protocol/",
+                "external": true,
+                "label": "WireGuard — Protocol",
+                "text": {
+                  "tr": "WireGuard protokolünün tasarımı, kriptografik yapı taşları ve teknik belgesi.",
+                  "en": "The design, cryptographic building blocks and technical documentation of the WireGuard protocol."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/WireGuard",
+                "external": true,
+                "label": "Arch Wiki — WireGuard",
+                "text": {
+                  "tr": "Linux üzerinde WireGuard kurulumu, yönlendirme, NAT ve sorun giderme örnekleri.",
+                  "en": "WireGuard setup, routing, NAT and troubleshooting examples on Linux."
+                }
+              },
+              {
+                "href": "https://github.com/wg-easy/wg-easy",
+                "external": true,
+                "label": "wg-easy (GitHub)",
+                "text": {
+                  "tr": "WireGuard için web arayüzlü açık kaynak yönetim aracı; Docker kurulumu ve belgeleri.",
+                  "en": "Open-source web UI management tool for WireGuard; Docker setup and documentation."
+                }
+              },
+              {
+                "href": "https://openvpn.net/community-docs/how-to/",
+                "external": true,
+                "label": "OpenVPN Community — How-To",
+                "text": {
+                  "tr": "OpenVPN Community Edition için resmî kurulum ve yapılandırma rehberi.",
+                  "en": "Official installation and configuration guide for OpenVPN Community Edition."
+                }
+              },
+              {
+                "href": "https://docs.pivpn.io/",
+                "external": true,
+                "label": "PiVPN Documentation",
+                "text": {
+                  "tr": "Raspberry Pi veya Linux sunucuda WireGuard/OpenVPN kurulumunu kolaylaştıran PiVPN belgeleri.",
+                  "en": "Documentation for PiVPN, which simplifies WireGuard/OpenVPN setup on Raspberry Pi or Linux servers."
+                }
+              },
+              {
+                "href": "https://headscale.net/stable/",
+                "external": true,
+                "label": "Headscale Documentation",
+                "text": {
+                  "tr": "Tailscale istemcileriyle kullanılan kendi sunucunuzda barındırılan mesh kontrol düzlemi.",
+                  "en": "Self-hosted mesh control plane for use with Tailscale clients."
+                }
+              },
+              {
+                "href": "https://ssd.eff.org/module/choosing-vpn-thats-right-you",
+                "external": true,
+                "label": "EFF — Choosing the VPN That's Right for You",
+                "text": {
+                  "tr": "VPN seçerken tehdit modeli, günlük politikası ve güvenilirlik sorularını değerlendiren rehber.",
+                  "en": "A guide to evaluating threat model, logging policy and trust when choosing a VPN."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "public-sector-open-source-office-document-management",
+    "order": 18,
+    "icon": "briefcase",
+    "tone": "plum",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 27,
+    "level": {
+      "tr": "Orta",
+      "en": "Intermediate"
+    },
+    "title": {
+      "tr": "Kamu Kurumları İçin Açık Kaynak Ofis ve Belge Yönetimi: LibreOffice, Nextcloud ve ONLYOFFICE",
+      "en": "Open-Source Office and Document Management for Public Institutions: LibreOffice, Nextcloud and ONLYOFFICE"
+    },
+    "summary": {
+      "tr": "Kamu kurumlarında Microsoft Office bağımlılığını azaltıp açık kaynak bir ofis ve belge yönetimi katmanı kurmak için mimari, geçiş ve güvenlik rehberi: LibreOffice geçişi, Nextcloud, Collabora Online/ONLYOFFICE Docs, Paperless-ngx, kimlik yönetimi, KVKK/gizlilik ve 90 günlük yol haritası.",
+      "en": "An architecture, migration and security guide for reducing Microsoft Office dependency and building an open-source office and document management layer in public institutions: LibreOffice migration, Nextcloud, Collabora Online/ONLYOFFICE Docs, Paperless-ngx, identity management, privacy and a 90-day roadmap."
+    },
+    "highlights": {
+      "tr": [
+        "Kamu kurumları için katmanlı açık kaynak ofis ve belge yönetimi mimarisi",
+        "Microsoft Office'ten LibreOffice'ye geçiş rehberine açık referans ve uygulama sırası",
+        "Nextcloud, Collabora Online/ONLYOFFICE Docs ve Paperless-ngx ile çalışma akışı",
+        "Kimlik/erişim, güvenlik, KVKK, eğitim ve 90 günlük pilot yol haritası"
+      ],
+      "en": [
+        "A layered open-source office and document management architecture for public institutions",
+        "An explicit reference to the Microsoft Office to LibreOffice migration guide and rollout order",
+        "Workflows with Nextcloud, Collabora Online/ONLYOFFICE Docs and Paperless-ngx",
+        "Identity/access, security, privacy, training and a 90-day pilot roadmap"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Kamu",
+        "Açık Kaynak",
+        "LibreOffice",
+        "Nextcloud",
+        "ONLYOFFICE",
+        "Belge Yönetimi",
+        "Dijital Egemenlik"
+      ],
+      "en": [
+        "Public Sector",
+        "Open Source",
+        "LibreOffice",
+        "Nextcloud",
+        "ONLYOFFICE",
+        "Document Management",
+        "Digital Sovereignty"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-public-sector",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Kamu kurumları neden açık kaynak ofis ve belge yönetimine yöneliyor?",
+          "en": "Why public institutions are moving to open-source office and document management"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kamu kurumları belgelerini uzun yıllar saklamak, farklı kurumlarla paylaşmak ve vatandaşın verisini kendi denetiminde tutmak zorundadır. Tek bir ticari sağlayıcının lisans modeline, dosya biçimlerine ve bulut altyapısına bağımlı kalmak; maliyet artışı, sürüm değişiklikleri, veri ikametgahı ve tedarik riski doğurur. Açık standartlar (ODF, PDF/A) ve açık kaynak bileşenler bu bağımlılığı azaltır.",
+              "en": "Public institutions must preserve documents for decades, exchange them with other bodies and keep citizen data under their own control. Dependence on a single vendor's licensing model, file formats and cloud infrastructure creates cost, versioning, data-residency and procurement risks. Open standards (ODF, PDF/A) and open-source components reduce that dependency."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu geçiş bir ideoloji meselesi değil, risk ve sürdürülebilirlik kararıdır. Doğru planlanmış bir dönüşümde ofis belgeleri açık biçimde saklanır, ortak çalışma kendi sunucunuzda yürür, denetim izleri kurumda kalır ve bütçe lisans ücretlerinden destek/eğitime kaydırılabilir. Yine de plansız ve eğitimsiz bir geçiş kullanıcı direnci ve veri kaybı üretir; bu yüzden aşamalı pilot şarttır.",
+              "en": "This transition is a risk and sustainability decision, not an ideological one. In a well-planned transformation, office documents are stored in open formats, collaboration runs on your own servers, audit trails stay in the institution, and budget shifts from licence fees to support and training. Still, an unplanned migration without training creates user resistance and data loss; a phased pilot is essential."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Dijital egemenlik ve kurumsal süreklilik",
+              "en": "Digital sovereignty and institutional continuity"
+            },
+            "text": {
+              "tr": "Açık kaynak, kaynak kodun denetlenebilmesi ve tedarikçi değiştirilebilmesi anlamına gelir. Kamu alımlarında açık standart zorunluluğu ve çıkış (exit) planı maddeleri, ileride yaşanacak fiyat veya destek değişimlerine karşı kurumu korur. Yerel destek ekosistemi ve iç kapasite geliştirmek de bu modelin parçasıdır.",
+              "en": "Open source means the code can be audited and the supplier can be changed. Open-standard requirements and exit-plan clauses in public procurement protect the institution against future price or support changes. Building local support capacity and in-house skills is part of the model too."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Hedef",
+                "Ölçülebilir gösterge",
+                "İlgili katman"
+              ],
+              "en": [
+                "Goal",
+                "Measurable indicator",
+                "Layer"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Lisans maliyetini azaltmak",
+                  "Ofis lisansı ve yenileme giderlerindeki düşüş",
+                  "LibreOffice masaüstü"
+                ],
+                [
+                  "Belge biçimlerinde bağımsızlık",
+                  "Kurumsal arşivde ODF/PDF-A oranı",
+                  "Dosya biçimi politikası"
+                ],
+                [
+                  "Veri ikametgahı ve denetim",
+                  "Verinin yurt içi/veri merkezinde kalması, erişim günlükleri",
+                  "Nextcloud / belge yönetimi"
+                ],
+                [
+                  "Kurumlar arası birlikte çalışabilirlik",
+                  "Açık standartlarla sorunsuz belge paylaşımı",
+                  "ODF, PDF/A, entegrasyon"
+                ],
+                [
+                  "Kullanıcı verimliliği",
+                  "Destek talepleri, eğitim tamamlama, memnuniyet",
+                  "Eğitim ve değişim yönetimi"
+                ]
+              ],
+              "en": [
+                [
+                  "Reduce licence cost",
+                  "Drop in office licence and renewal spending",
+                  "LibreOffice desktop"
+                ],
+                [
+                  "Format independence",
+                  "Share of ODF/PDF-A in the institutional archive",
+                  "File-format policy"
+                ],
+                [
+                  "Data residency and audit",
+                  "Data stays in-country/on-premises; access logs",
+                  "Nextcloud / document management"
+                ],
+                [
+                  "Interoperability",
+                  "Smooth document exchange using open standards",
+                  "ODF, PDF/A, integration"
+                ],
+                [
+                  "User productivity",
+                  "Support tickets, training completion, satisfaction",
+                  "Training and change management"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "components-map",
+        "icon": "layers",
+        "title": {
+          "tr": "Referans mimari: hangi katman hangi ihtiyacı karşılar?",
+          "en": "Reference architecture: which layer serves which need?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sağlıklı bir açık kaynak ofis ve belge yönetimi kurulumu tek bir uygulamadan oluşmaz. Masaüstü ofis paketi, dosya paylaşımı ve ortak düzenleme, taranmış belge arşivi, kimlik yönetimi ve yedekleme ayrı katmanlardır. Her katman için tek bir 'en iyi' ürün yoktur; kurumun ihtiyacı, mevcut altyapısı ve destek kapasitesi belirleyicidir.",
+              "en": "A healthy open-source office and document management deployment is not one application. The desktop office suite, file sharing and co-editing, scanned-record archive, identity management and backup are separate layers. There is no single 'best' product for every layer; the institution's needs, existing infrastructure and support capacity decide."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Katman",
+                "Açık kaynak seçenekler",
+                "Tipik kullanım"
+              ],
+              "en": [
+                "Layer",
+                "Open-source options",
+                "Typical use"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Masaüstü işletim sistemi",
+                  "Pardus, Ubuntu LTS, Debian",
+                  "Kamu istemcileri ve güvenli çalışma ortamı"
+                ],
+                [
+                  "Ofis paketi",
+                  "LibreOffice (Writer, Calc, Impress)",
+                  "Belge, tablo, sunum üretimi ve ODF/PDF"
+                ],
+                [
+                  "Dosya paylaşımı ve işbirliği",
+                  "Nextcloud",
+                  "Kurumsal dosya alanı, paylaşım, sürümleme, denetim"
+                ],
+                [
+                  "Çevrimiçi belge düzenleme",
+                  "Collabora Online, ONLYOFFICE Docs",
+                  "Tarayıcıdan ortak Writer/Calc/Impress benzeri düzenleme"
+                ],
+                [
+                  "Belge/arşiv yönetimi",
+                  "Paperless-ngx, Mayan EDMS, Alfresco",
+                  "Taranmış evrak, OCR, sınıflandırma, saklama"
+                ],
+                [
+                  "Kimlik ve erişim",
+                  "LDAP/Active Directory, Keycloak (OIDC/SAML)",
+                  "Tek oturum açma, rol tabanlı yetki, MFA"
+                ],
+                [
+                  "Yedek ve arşiv",
+                  "BorgBackup, Restic, Proxmox Backup Server",
+                  "3-2-1 yedekleme, şifreli arşiv, geri yükleme testi"
+                ]
+              ],
+              "en": [
+                [
+                  "Desktop OS",
+                  "Pardus, Ubuntu LTS, Debian",
+                  "Public-sector clients and managed workspaces"
+                ],
+                [
+                  "Office suite",
+                  "LibreOffice (Writer, Calc, Impress)",
+                  "Documents, spreadsheets, presentations and ODF/PDF"
+                ],
+                [
+                  "File sharing and collaboration",
+                  "Nextcloud",
+                  "Institutional file space, sharing, versioning, audit"
+                ],
+                [
+                  "Online document editing",
+                  "Collabora Online, ONLYOFFICE Docs",
+                  "Browser-based co-editing of documents, sheets and slides"
+                ],
+                [
+                  "Document/records management",
+                  "Paperless-ngx, Mayan EDMS, Alfresco",
+                  "Scanned records, OCR, classification, retention"
+                ],
+                [
+                  "Identity and access",
+                  "LDAP/Active Directory, Keycloak (OIDC/SAML)",
+                  "Single sign-on, role-based access, MFA"
+                ],
+                [
+                  "Backup and archive",
+                  "BorgBackup, Restic, Proxmox Backup Server",
+                  "3-2-1 backup, encrypted archive, restore drills"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Tek seferde her şeyi kurmayın",
+              "en": "Do not deploy everything at once"
+            },
+            "text": {
+              "tr": "Önce masaüstü ofis geçişini ve dosya paylaşımını pilotla deneyin; çevrimiçi düzenleme ve belge arşivini ikinci aşamada ekleyin. Her yeni servis saldırı yüzeyini, yedek ihtiyacını ve destek yükünü artırır. Kurumsal mimari kararlarını yazılı hale getirin.",
+              "en": "Pilot the desktop office migration and file sharing first; add online editing and the records archive in a second phase. Every new service adds attack surface, backup requirements and support load. Document architectural decisions."
+            }
+          }
+        ]
+      },
+      {
+        "id": "office-migration",
+        "icon": "file-text",
+        "title": {
+          "tr": "Microsoft Office'ten LibreOffice'ye geçiş: bu rehberin omurgası",
+          "en": "Migrating from Microsoft Office to LibreOffice: the backbone of this guide"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kamu kurumlarında açık kaynak ofis dönüşümünün merkezinde masaüstü ofis paketi vardır. Microsoft Office'ten LibreOffice'ye geçişin dosya biçimleri, yazı tipleri, formüller, makrolar, şablonlar, eğitim ve pilot sürecini ayrı ve ayrıntılı bir rehberde ele aldık: Office'ten LibreOffice'ye Geçiş rehberini bu makalenin temel referansı olarak kullanın.",
+              "en": "The desktop office suite sits at the centre of open-source office transformation in public institutions. We covered file formats, fonts, formulas, macros, templates, training and the pilot process for moving from Microsoft Office to LibreOffice in a separate, detailed guide: use the Microsoft Office to LibreOffice Migration guide as the primary reference for this article."
+            }
+          },
+          {
+            "type": "links",
+            "title": {
+              "tr": "Temel referans rehber",
+              "en": "Primary reference guide"
+            },
+            "items": [
+              {
+                "href": "article.html?id=microsoft-office-to-libreoffice-migration",
+                "external": false,
+                "label": {
+                  "tr": "Microsoft Office'ten LibreOffice'ye Geçiş",
+                  "en": "Migrating from Microsoft Office to LibreOffice"
+                },
+                "text": {
+                  "tr": "Biçim uyumluluğu, toplu dönüştürme betikleri, formüller, makrolar, eğitim ve 4 haftalık pilot planı.",
+                  "en": "Format compatibility, batch conversion scripts, formulas, macros, training and a four-week pilot plan."
+                }
+              },
+              {
+                "href": "article.html?id=public-sector-open-source-migration",
+                "external": false,
+                "label": {
+                  "tr": "Kamu Kurumları Açık Kaynak Geçiş Rehberi",
+                  "en": "Public-Sector Open-Source Migration Guide"
+                },
+                "text": {
+                  "tr": "Kurumsal dönüşümün envanter, önceliklendirme, tedarik ve 12 aylık yol haritası.",
+                  "en": "Inventory, prioritisation, procurement and the 12-month roadmap for institutional transformation."
+                }
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu makalede ise LibreOffice geçişini kurumsal ofis ve belge yönetimi mimarisinin bir parçası olarak ele alıyoruz. Kurum içinde önce dosya biçimi politikası (iç kullanımda ODF, dış paylaşımda gerektiğinde OOXML, arşivde PDF/A) yayımlanmalı, kurumsal şablonlar (.ott/.ots/.otp) hazırlanmalı, kritik makrolar envanterlenmeli ve kullanıcılar 4 haftalık pilotla geçişe hazırlanmalıdır. Ayrıntılı komutlar, betikler ve uyumluluk tabloları için yukarıdaki geçiş rehberine gidin.",
+              "en": "In this article, we treat the LibreOffice migration as a component of the institutional office and document management architecture. The institution should first publish a file-format policy (ODF internally, OOXML for external sharing when required, PDF/A for archives), prepare corporate templates (.ott/.ots/.otp), inventory critical macros and prepare users through a four-week pilot. Go to the migration guide linked above for detailed commands, scripts and compatibility tables."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Geçiş adımı",
+                "Sorumlu",
+                "Çıktı"
+              ],
+              "en": [
+                "Migration step",
+                "Owner",
+                "Deliverable"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Dosya ve makro envanteri",
+                  "Bilgi işlem + birimler",
+                  "Kritik belge listesi ve risk kaydı"
+                ],
+                [
+                  "Biçim ve şablon politikası",
+                  "Bilgi işlem + hukuk/arşiv",
+                  "Kurumsal biçim standardı ve şablonlar"
+                ],
+                [
+                  "Pilot ve eğitim",
+                  "Seçilen birim",
+                  "4 haftalık pilot raporu ve eğitim materyali"
+                ],
+                [
+                  "Yaygınlaştırma",
+                  "Bilgi işlem + destek masası",
+                  "Dönüşüm dalgaları ve destek akışı"
+                ],
+                [
+                  "Değerlendirme",
+                  "Yönetim + iç denetim",
+                  "Maliyet, memnuniyet ve risk değerlendirmesi"
+                ]
+              ],
+              "en": [
+                [
+                  "File and macro inventory",
+                  "IT + departments",
+                  "Critical document list and risk register"
+                ],
+                [
+                  "Format and template policy",
+                  "IT + legal/records",
+                  "Corporate format standard and templates"
+                ],
+                [
+                  "Pilot and training",
+                  "Selected unit",
+                  "Four-week pilot report and training material"
+                ],
+                [
+                  "Rollout",
+                  "IT + service desk",
+                  "Migration waves and support flow"
+                ],
+                [
+                  "Evaluation",
+                  "Management + internal audit",
+                  "Cost, satisfaction and risk assessment"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Büyük patlama değil dalga dalga geçiş",
+              "en": "Wave-based migration, not a big bang"
+            },
+            "text": {
+              "tr": "Tüm kurumu bir gecede taşımak yerine birim birim ilerleyin. Her dalgadan önce orijinal dosyaların yedeği alınmalı, geri dönüş yolu ve kullanıcı destek hattı hazır olmalıdır. Eski Microsoft lisanslarını kritik iş süreçleri güvenle taşınana kadar erken iptal etmeyin.",
+              "en": "Move unit by unit instead of migrating the whole institution overnight. Back up original files before each wave and have a rollback path and user support line ready. Do not cancel legacy Microsoft licences early before critical workflows are safely migrated."
+            }
+          }
+        ]
+      },
+      {
+        "id": "document-management",
+        "icon": "archive",
+        "title": {
+          "tr": "Belge yönetimi ilkeleri: dosya paylaşımından arşive",
+          "en": "Document management principles: from file shares to archives"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir klasör paylaşımı dosya saklar; belge yönetim sistemi ise belginin kim tarafından ne zaman oluşturulduğunu, hangi sınıflandırmaya girdiğini, ne kadar saklanacağını ve kimlerin erişebileceğini tanımlar. Kamu kurumlarında bu; resmî yazışma, evrak kayıt, arşiv mevzuatı ve kişisel verilerin korunması ile doğrudan ilişkilidir. Teknik kurulumdan önce süreç ve saklama kuralları netleştirilmelidir.",
+              "en": "A folder share stores files; a document management system defines who created a record and when, how it is classified, how long it must be kept and who may access it. In public institutions this is directly tied to official correspondence, records registration, archival rules and personal-data protection. Clarify processes and retention rules before the technical deployment."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "İhtiyaç",
+                "Dosya paylaşımı yeterli mi?",
+                "Belge yönetimi gerekli mi?"
+              ],
+              "en": [
+                "Need",
+                "Is file sharing enough?",
+                "Is document management needed?"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Günlük ortak dosyalar, taslaklar",
+                  "Evet; sürümleme ve paylaşım yeterli",
+                  "Genellikle hayır"
+                ],
+                [
+                  "Taranmış evrak ve OCR ile arama",
+                  "Sınırlı",
+                  "Evet; Paperless-ngx veya Mayan EDMS"
+                ],
+                [
+                  "Saklama süresi ve imha politikası",
+                  "Elle yönetilir, denetlenemez",
+                  "Evet; sınıflandırma, etiket ve saklama kuralları"
+                ],
+                [
+                  "Onay ve iş akışı (workflow)",
+                  "Yok",
+                  "Evet; Mayan EDMS/Alfresco gibi BPM destekli çözümler"
+                ],
+                [
+                  "Kurumlar arası resmî yazışma",
+                  "Uygun değil",
+                  "Evet; entegrasyonlu EBYS veya kayıt sistemi"
+                ]
+              ],
+              "en": [
+                [
+                  "Everyday shared files and drafts",
+                  "Yes; versioning and sharing suffice",
+                  "Usually no"
+                ],
+                [
+                  "Scanned records and OCR search",
+                  "Limited",
+                  "Yes; Paperless-ngx or Mayan EDMS"
+                ],
+                [
+                  "Retention and disposal policy",
+                  "Manual and hard to audit",
+                  "Yes; classification, tags and retention rules"
+                ],
+                [
+                  "Approval and workflow",
+                  "None",
+                  "Yes; BPM-capable tools such as Mayan EDMS/Alfresco"
+                ],
+                [
+                  "Official inter-institution correspondence",
+                  "Not suitable",
+                  "Yes; an integrated records/EDMS system"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Dosya adlandırma, klasör yapısı, meta veri ve erişim yetkileri için kurumsal bir şema belirleyin. Kişisel veriler içeren belgelerde erişim en az yetki ilkesine göre verilmeli, dışarıya link paylaşımı süreli ve parola korumalı olmalı, indirme ve paylaşım olayları günlüğe yazılmalıdır. Belge yönetimi sistemleri tek başına KVKK/GDPR uyumu sağlamaz; teknik ve idari tedbirler birlikte gerekir.",
+              "en": "Define an institutional schema for file naming, folder structure, metadata and access rights. Documents containing personal data must follow least privilege; external link sharing should be time-limited and password-protected, and download/share events logged. Document management systems alone do not provide privacy-law compliance; technical and organisational measures are both required."
+            }
+          }
+        ]
+      },
+      {
+        "id": "nextcloud",
+        "icon": "cloud",
+        "title": {
+          "tr": "Nextcloud: kurumsal dosya paylaşımı ve işbirliği katmanı",
+          "en": "Nextcloud: the institutional file sharing and collaboration layer"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Nextcloud, dosya senkronizasyonu, grup klasörleri, harici paylaşım, sürüm geçmişi, geri dönüşüm kutusu, takvim/kişiler ve uygulama eklentileri sunan kendi sunucunuzda barındırılan bir platformdur. Kamu kurumunda tek başına bulut sürücüsü değil, denetlenebilir dosya alanı ve belge işbirliği omurgası olarak konumlanır. Kurulum için topluluk destekli resmî yöntemler (AIO veya manuel LAMP/LEMP) vardır; üretim ortamında TLS, düzenli yedek ve sürüm sabitleme gerekir.",
+              "en": "Nextcloud is a self-hosted platform offering file sync, group folders, external sharing, version history, trash bin, calendars/contacts and app extensions. In a public institution it is not just cloud storage but an auditable file space and collaboration backbone. Community-supported official deployment options exist (AIO or manual LAMP/LEMP); production requires TLS, regular backups and version pinning."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Nextcloud yönetim komutları (manuel kurulum örneği)",
+              "en": "Nextcloud administration commands (manual install example)"
+            },
+            "text": "# Run occ as the web server user from the Nextcloud directory\ncd /var/www/nextcloud\n\n# Check installation status and installed apps\nsudo -u www-data php occ status\nsudo -u www-data php occ app:list\n\n# List users and groups (helpful for access reviews)\nsudo -u www-data php occ user:list\nsudo -u www-data php occ group:list\n\n# Rescan files after a restore or bulk migration\nsudo -u www-data php occ files:scan --all\n\n# Enable maintenance mode before upgrades or restore operations\nsudo -u www-data php occ maintenance:mode --on\n# Remember to turn it off afterwards:\n# sudo -u www-data php occ maintenance:mode --off",
+            "note": {
+              "tr": "Kurulumunuza göre `occ` yolu ve web sunucusu kullanıcısı değişebilir (`www-data`, `apache`, `nginx`). AIO kullanıyorsanız komutlar konteyner içinde çalıştırılır; resmî belgelerdeki güncel yöntemi izleyin.",
+              "en": "The `occ` path and web server user vary by installation (`www-data`, `apache`, `nginx`). With AIO, run commands inside the container; follow the current official documentation."
+            }
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "tr": "Kurumsal kimlik: LDAP/Active Directory veya OIDC ile tek oturum açma; yerel hesapları sınırlayın.",
+                "en": "Institutional identity: LDAP/Active Directory or OIDC single sign-on; limit local accounts."
+              },
+              {
+                "tr": "Grup klasörleri ve kotalar: birim bazlı alanlar, kişisel alanlardan ayrı yönetilir.",
+                "en": "Group folders and quotas: departmental spaces managed separately from personal space."
+              },
+              {
+                "tr": "Paylaşım politikası: dış linklerde süre, parola ve indirme sınırı; kurum dışı paylaşım günlüğü.",
+                "en": "Sharing policy: expiry, password and download limits for external links; audit external sharing."
+              },
+              {
+                "tr": "Sürümleme ve geri dönüşüm: yanlışlıkla silme ve fidye yazılımına karşı yedekle birlikte kullanın.",
+                "en": "Versioning and trash: use together with backups against accidental deletion and ransomware."
+              },
+              {
+                "tr": "Güncelleme ve yedek: uygulama, veritabanı ve veri dizinini tutarlı biçimde yedekleyin; geri yükleme testi yapın.",
+                "en": "Updates and backups: back up app, database and data directory consistently; test restores."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Nextcloud Office'u ayrı bir belge sunucusuyla eşleyin",
+              "en": "Pair Nextcloud with a separate document server"
+            },
+            "text": {
+              "tr": "Nextcloud'ın dosya paylaşımı güçlüdür; tarayıcıda ortak belge düzenleme için Collabora Online veya ONLYOFFICE Docs entegrasyonu gerekir. Belge sunucusunu aynı sunucuda veya ayrı bir iç ağ sunucusunda çalıştırıp yalnızca Nextcloud üzerinden erişilebilir yapın.",
+              "en": "Nextcloud's file sharing is strong; browser-based co-editing requires Collabora Online or ONLYOFFICE Docs integration. Run the document server on the same host or an internal network host and make it reachable only through Nextcloud."
+            }
+          }
+        ]
+      },
+      {
+        "id": "onlyoffice-collabora",
+        "icon": "file-text",
+        "title": {
+          "tr": "Collabora Online ve ONLYOFFICE Docs: tarayıcıdan ortak düzenleme",
+          "en": "Collabora Online and ONLYOFFICE Docs: browser-based co-editing"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Nextcloud üzerinde gerçek zamanlı belge düzenleme için iki olgun açık kaynak seçenek öne çıkar. Collabora Online, LibreOffice teknolojisini temel alır ve ODF ile OOXML uyumluluğu sunar; Nextcloud Office için varsayılan çözümlerden biridir. ONLYOFFICE Docs ise özellikle Microsoft Office biçimlerine yakın görünüm ve düzenleme deneyimi arayan kurumlarda tercih edilir. İkisi de kaynak kodu açık topluluk sürümleriyle gelir; kurumsal destek ve ölçekleme ihtiyacı ayrıca değerlendirilmelidir.",
+              "en": "Two mature open-source options stand out for real-time editing on Nextcloud. Collabora Online is based on LibreOffice technology and offers ODF and OOXML compatibility; it is one of the default choices for Nextcloud Office. ONLYOFFICE Docs is often preferred by institutions seeking an editing experience closer to Microsoft Office formats. Both have open-source community editions; enterprise support and scaling need separate evaluation."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Ölçüt",
+                "Collabora Online",
+                "ONLYOFFICE Docs"
+              ],
+              "en": [
+                "Criterion",
+                "Collabora Online",
+                "ONLYOFFICE Docs"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Temel teknoloji",
+                  "LibreOffice tabanlı",
+                  "Kendi belge motoru (açık kaynak)"
+                ],
+                [
+                  "Biçim vurgusu",
+                  "ODF güçlü, OOXML destekli",
+                  "OOXML uyumluluğuna güçlü vurgu"
+                ],
+                [
+                  "Nextcloud entegrasyonu",
+                  "Nextcloud Office ile doğal entegrasyon",
+                  "ONLYOFFICE connector uygulaması ile"
+                ],
+                [
+                  "Dağıtım",
+                  "Konteyner veya paket; ters vekil gerekir",
+                  "Konteyner; JWT ve ters vekil gerekir"
+                ],
+                [
+                  "Güvenlik",
+                  "Belge sunucusunu iç ağda tutun, TLS kullanın",
+                  "JWT sırrını güçlü tutun, dışarıya açmayın"
+                ]
+              ],
+              "en": [
+                [
+                  "Core technology",
+                  "Based on LibreOffice",
+                  "Own document engine (open source)"
+                ],
+                [
+                  "Format focus",
+                  "Strong ODF, supports OOXML",
+                  "Strong emphasis on OOXML compatibility"
+                ],
+                [
+                  "Nextcloud integration",
+                  "Native with Nextcloud Office",
+                  "Through the ONLYOFFICE connector app"
+                ],
+                [
+                  "Deployment",
+                  "Container or packages; reverse proxy required",
+                  "Container; JWT and reverse proxy required"
+                ],
+                [
+                  "Security",
+                  "Keep the document server internal and use TLS",
+                  "Use a strong JWT secret and do not expose it directly"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "ONLYOFFICE Docs için başlangıç compose dosyası",
+              "en": "Starter compose file for ONLYOFFICE Docs"
+            },
+            "text": "services:\n  onlyoffice:\n    image: onlyoffice/documentserver:latest\n    restart: unless-stopped\n    environment:\n      - JWT_ENABLED=true\n      - JWT_SECRET=CHANGE_ME_LONG_RANDOM_SECRET\n    volumes:\n      - onlyoffice_data:/var/www/onlyoffice/Data\n      - onlyoffice_logs:/var/log/onlyoffice\n    networks:\n      - office_internal\n    # Do not publish 80/443 directly; terminate TLS on a reverse proxy.\n\nvolumes:\n  onlyoffice_data:\n  onlyoffice_logs:\n\nnetworks:\n  office_internal:\n    driver: bridge",
+            "note": {
+              "tr": "Bu dosya yalnızca başlangıç iskeletidir; üretimde imaj sürümünü sabitleyin, TLS sonlandırmasını ters vekilde yapın ve `JWT_SECRET` değerini rastgele uzun bir dizeyle değiştirin. `internal: true` ağının ters vekil erişimi için ayrı bir ağ katmanıyla birlikte tasarlanması gerekir.",
+              "en": "This file is only a starter skeleton; pin the image version in production, terminate TLS at the reverse proxy and replace `JWT_SECRET` with a long random value. Restrict the document server ports with the host firewall so only Nextcloud and the reverse proxy can reach them."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Belge sunucusu internete açık olmamalı",
+              "en": "The document server should not face the internet"
+            },
+            "text": {
+              "tr": "Collabora ve ONLYOFFICE belge sunucuları Nextcloud ile iç ağ üzerinden konuşur; kullanıcı doğrudan bu sunuculara bağlanmaz. Güvenlik duvarında belge sunucusu portlarını yalnızca Nextcloud ve ters vekil IP'lerine açın. JWT imzası doğrulanmadan istek kabul etmeyin.",
+              "en": "Collabora and ONLYOFFICE document servers talk to Nextcloud over an internal network; users do not connect to them directly. In the firewall open document server ports only to Nextcloud and reverse-proxy IPs. Do not accept requests without JWT signature verification."
+            }
+          }
+        ]
+      },
+      {
+        "id": "paperless-archive",
+        "icon": "archive",
+        "title": {
+          "tr": "Paperless-ngx, Mayan EDMS ve taranmış belge arşivi",
+          "en": "Paperless-ngx, Mayan EDMS and the scanned-record archive"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurumlarda ofis belgelerinin yanı sıra taranmış faturalar, dilekçeler, tutanaklar ve resmî yazışmalar bulunur. Paperless-ngx, belgeleri OCR ile metne dönüştürüp etiket, muhataplık, belge türü ve tarih gibi meta verilerle aranabilir bir arşiv oluşturur. Mayan EDMS ise daha karmaşık iş akışı, sürümleme ve kurumsal belge yönetimi ihtiyaçları için daha kapsamlı bir platformdur.",
+              "en": "Besides office documents, institutions hold scanned invoices, petitions, minutes and official correspondence. Paperless-ngx uses OCR to convert documents to text and builds a searchable archive with metadata such as tags, correspondents, document types and dates. Mayan EDMS is a broader platform for more complex workflow, versioning and enterprise document management needs."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Ürün",
+                "Güçlü yanı",
+                "Sınır / dikkat"
+              ],
+              "en": [
+                "Product",
+                "Strength",
+                "Limit / caveat"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Paperless-ngx",
+                  "Hızlı kurulum, güçlü OCR/arama, etiket ve otomasyon kuralları",
+                  "Karmaşık onay iş akışları ve resmî kayıt süreçleri için sınırlı"
+                ],
+                [
+                  "Mayan EDMS",
+                  "Belge yaşam döngüsü, iş akışı, sürümleme, meta veri",
+                  "Daha fazla yönetim ve kaynak ihtiyacı"
+                ],
+                [
+                  "Alfresco",
+                  "Kurumsal içerik yönetimi, süreç ve entegrasyon ekosistemi",
+                  "Ağır kurulum; lisans/Modül kapsamı dikkatle incelenmeli"
+                ],
+                [
+                  "Nextcloud + grup klasörleri",
+                  "Dosya paylaşımı ve tarayıcıdan düzenleme",
+                  "OCR/arşiv süreçleri tek başına yok"
+                ]
+              ],
+              "en": [
+                [
+                  "Paperless-ngx",
+                  "Quick setup, strong OCR/search, tags and automation rules",
+                  "Limited for complex approval workflows and official records processes"
+                ],
+                [
+                  "Mayan EDMS",
+                  "Document lifecycle, workflow, versioning, metadata",
+                  "Requires more administration and resources"
+                ],
+                [
+                  "Alfresco",
+                  "Enterprise content management, process and integration ecosystem",
+                  "Heavy deployment; licence/module scope needs careful review"
+                ],
+                [
+                  "Nextcloud + group folders",
+                  "File sharing and browser editing",
+                  "No OCR/records process on its own"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Paperless-ngx Docker Compose ile temel kurulum",
+              "en": "Basic Paperless-ngx deployment with Docker Compose"
+            },
+            "text": "# Example starter compose file; pin image versions for production.\nservices:\n  broker:\n    image: docker.io/library/redis:7\n    restart: unless-stopped\n    volumes:\n      - redisdata:/data\n\n  db:\n    image: docker.io/library/postgres:16\n    restart: unless-stopped\n    environment:\n      POSTGRES_DB: paperless\n      POSTGRES_USER: paperless\n      POSTGRES_PASSWORD: CHANGE_ME_DB_PASSWORD\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n\n  webserver:\n    image: ghcr.io/paperless-ngx/paperless-ngx:latest\n    restart: unless-stopped\n    depends_on: [db, broker]\n    ports:\n      - \"127.0.0.1:8000:8000\"\n    volumes:\n      - data:/usr/src/paperless/data\n      - media:/usr/src/paperless/media\n      - ./consume:/usr/src/paperless/consume\n    environment:\n      PAPERLESS_REDIS: redis://broker:6379\n      PAPERLESS_DBHOST: db\n      PAPERLESS_DBUSER: paperless\n      PAPERLESS_DBPASS: CHANGE_ME_DB_PASSWORD\n      PAPERLESS_URL: https://paperless.example.gov.tr\n\nvolumes:\n  data:\n  media:\n  pgdata:\n  redisdata:",
+            "note": {
+              "tr": "Bu dosya resmî belgelerdeki temel bileşenleri gösterir; üretimde imaj sürümlerini sabitleyin, güçlü parolalar kullanın, `consume` klasörünü yalnızca yetkili tarayıcı/klasör bağlantısına açın ve yedeği ayrı bir konuma şifreli alın.",
+              "en": "This file shows the core components from the official docs; pin image versions in production, use strong passwords, restrict the `consume` folder to an authorised scanner/folder and store encrypted backups offsite."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Kişisel veri içeren belgelerde erişim ve saklama",
+              "en": "Access and retention for documents containing personal data"
+            },
+            "text": {
+              "tr": "Taranmış belgeler kimlik, sağlık, mali veya adli veri içerebilir. Belge türüne göre erişim yetkisi, saklama süresi ve imha prosedürü tanımlayın; OCR metinleri ve yedekler de aynı koruma seviyesine tabidir. Yetkisiz erişimleri düzenli olarak denetleyin.",
+              "en": "Scanned records may contain identity, health, financial or judicial data. Define access rights, retention periods and disposal procedures by document type; OCR text and backups are subject to the same protection level. Audit unauthorised access regularly."
+            }
+          }
+        ]
+      },
+      {
+        "id": "identity-access",
+        "icon": "users",
+        "title": {
+          "tr": "Kimlik, tek oturum açma ve en az yetki",
+          "en": "Identity, single sign-on and least privilege"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurumsal ortamda yerel kullanıcı hesaplarıyla çalışmak erişim kontrolünü zorlaştırır. Nextcloud, Paperless-ngx, Mayan EDMS ve belge sunucuları LDAP/Active Directory veya OIDC/SAML sağlayıcılarıyla entegre edilmelidir. Böylece personel çıkışında tek yerden hesap kapatılır, rol değişiklikleri merkezi yönetilir ve çok faktörlü kimlik doğrulama (MFA) politikanız tüm servislerde uygulanır.",
+              "en": "Local user accounts in an institutional environment make access control difficult. Integrate Nextcloud, Paperless-ngx, Mayan EDMS and document servers with LDAP/Active Directory or OIDC/SAML providers. Then staff departures close accounts in one place, role changes are centrally managed and multi-factor authentication policy applies across services."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Rol",
+                "Tipik yetki",
+                "Kontrol"
+              ],
+              "en": [
+                "Role",
+                "Typical permission",
+                "Control"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Son kullanıcı",
+                  "Kendi belgeleri, grup klasörlerinde katkı",
+                  "MFA, oturum süresi, dış paylaşım onayı"
+                ],
+                [
+                  "Birim yöneticisi",
+                  "Birim klasörü ve paylaşım yönetimi",
+                  "Rol ataması, düzenli erişim gözden geçirmesi"
+                ],
+                [
+                  "Belge/arşiv sorumlusu",
+                  "Sınıflandırma, saklama, imha iş akışı",
+                  "Denetim izi, çift onay"
+                ],
+                [
+                  "Sistem yöneticisi",
+                  "Altyapı, yedek, güncelleme",
+                  "Ayrı yönetici hesabı, en az ayrıcalık, break-glass prosedürü"
+                ]
+              ],
+              "en": [
+                [
+                  "End user",
+                  "Own documents, contributor in group folders",
+                  "MFA, session lifetime, external-sharing policy"
+                ],
+                [
+                  "Department manager",
+                  "Department folder and sharing management",
+                  "Role assignment, periodic access review"
+                ],
+                [
+                  "Records officer",
+                  "Classification, retention, disposal workflow",
+                  "Audit trail, dual approval"
+                ],
+                [
+                  "System administrator",
+                  "Infrastructure, backup, updates",
+                  "Separate admin account, least privilege, break-glass procedure"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Yönetici hesaplarını günlük iş için kullanmayın",
+              "en": "Do not use admin accounts for daily work"
+            },
+            "text": {
+              "tr": "Sistem yöneticisi hesapları yalnızca yönetim işleri için kullanılmalı, günlük e-posta ve belge işleri ayrı kullanıcı hesabından yürütülmelidir. Yönetici erişiminde MFA ve mümkünse yönetim ağı/VPN kısıtı uygulayın.",
+              "en": "System administrator accounts should be used only for administration, while daily email and document work runs from a separate user account. Apply MFA and, where possible, management-network/VPN restrictions to admin access."
+            }
+          }
+        ]
+      },
+      {
+        "id": "security-hardening",
+        "icon": "lock",
+        "title": {
+          "tr": "Güvenlik, güncelleme, yedekleme ve denetim",
+          "en": "Security, updates, backup and audit"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kamu verisi hedef olabilir; bu nedenle açık kaynak kurulumlar da en az ticari sistemler kadar sıkı sertleştirilmelidir. Tüm servislerde HTTPS zorunlu olmalı, HTTP otomatik yönlendirilmeli, yönetim panelleri internetten ayrılmalı ve güncellemeler planlı bir takvimle uygulanmalıdır. Yedekler 3-2-1 kuralına göre şifreli tutulmalı ve düzenli geri yükleme tatbikatı yapılmalıdır.",
+              "en": "Public data can be a target; open-source deployments must therefore be hardened at least as strictly as commercial systems. Require HTTPS on every service, redirect HTTP automatically, separate admin panels from the internet and apply updates on a planned schedule. Follow the 3-2-1 rule for encrypted backups and run regular restore drills."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Yedekleme, TLS ve denetim kontrol komutları",
+              "en": "Backup, TLS and audit check commands"
+            },
+            "text": "# Example: encrypted backup of Nextcloud data and database\n# (Run from a script with credentials supplied by a protected env file.)\nDATE=$(date +%F)\ntar -C /var/www -czf - nextcloud | gpg -c -o /backup/nextcloud-$DATE.tar.gz.gpg\n\n# Verify the backup decrypts and lists files (prompts for passphrase)\ngpg -d /backup/nextcloud-$DATE.tar.gz.gpg | tar -tzf - | head\n\n# Renew TLS certificates with Certbot and reload the reverse proxy\nsudo certbot renew --dry-run\nsudo systemctl reload nginx\n\n# Review recent authentication failures on the host\nsudo journalctl -u ssh --since \"24 hours ago\" | grep -i \"failed\" | tail -20",
+            "note": {
+              "tr": "Yedek dosyalarını aynı sunucuda tutmayın; en az biri çevrimdışı/immutable olmak üzere farklı konumlara kopyalayın. Geri yükleme testi yapmadan yedeği doğrulanmış saymayın.",
+              "en": "Do not keep backups on the same server; copy them to separate locations, with at least one offline/immutable copy. Do not consider a backup verified without a restore test."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Tüm kullanıcı erişimleri HTTPS ve geçerli sertifikayla sağlanıyor; yönetim panelleri halka kapalı.",
+                "en": "All user access uses HTTPS with valid certificates; admin panels are not public."
+              },
+              {
+                "tr": "Güvenlik duvarında yalnızca 80/443 ve yönetim erişimi açık; gereksiz portlar kapalı.",
+                "en": "Only 80/443 and administrative access are open in the firewall; unnecessary ports are closed."
+              },
+              {
+                "tr": "Nextcloud, belge sunucusu, Paperless ve işletim sistemi güncellemeleri izleniyor.",
+                "en": "Nextcloud, document server, Paperless and OS updates are monitored."
+              },
+              {
+                "tr": "Yedekler şifreli, farklı konumlarda ve geri yükleme testi yapılmış durumda.",
+                "en": "Backups are encrypted, in separate locations and restore-tested."
+              },
+              {
+                "tr": "Erişim günlükleri saklanıyor ve olağan dışı indirme/paylaşım olayları inceleniyor.",
+                "en": "Access logs are retained and unusual download/share events are reviewed."
+              },
+              {
+                "tr": "Makro güvenliği, güçlü parola politikası ve MFA tüm kritik hesaplarda etkin.",
+                "en": "Macro security, strong password policy and MFA are enabled on all critical accounts."
+              },
+              {
+                "tr": "KVKK/GDPR veri envanteri ve saklama süreleri belgelenmiş; aydınlatma metinleri güncel.",
+                "en": "Privacy data inventory and retention periods are documented; notices are current."
+              },
+              {
+                "tr": "Olay müdahale ve geri dönüş planı yazılı; sorumlular belirlenmiş.",
+                "en": "Incident response and rollback plans are written and owners are assigned."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "migration-roadmap",
+        "icon": "calendar",
+        "title": {
+          "tr": "90 günlük pilot ve kurumsal yol haritası",
+          "en": "90-day pilot and institutional roadmap"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu yol haritası tek bir kurumda ofis ve belge yönetimi dönüşümünü güvenli biçimde başlatmak için örnek bir çerçevedir. Daha kapsamlı kurumsal dönüşüm, mevzuat, tedarik ve tüm birimlere yayılma için Kamu Kurumları Açık Kaynak Geçiş rehberindeki envanter, öncelik matrisi ve 12 aylık planla birlikte kullanın.",
+              "en": "This roadmap is an example framework for safely starting an office and document management transformation in one institution. Use it together with the inventory, priority matrix and 12-month plan in the Public-Sector Open-Source Migration guide for a broader transformation, regulatory and procurement work and scaling to all departments."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Dönem",
+                "Odak",
+                "Çıktı"
+              ],
+              "en": [
+                "Period",
+                "Focus",
+                "Deliverable"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "1–30. gün",
+                  "Envanter, mimari kararlar, güvenlik politikası, pilot birim seçimi",
+                  "Mimari karar kaydı ve pilot planı"
+                ],
+                [
+                  "31–60. gün",
+                  "LibreOffice geçiş pilotu, Nextcloud ve belge sunucusu kurulumu",
+                  "Test ortamı, 30–50 gerçek belgeyle doğrulama, eğitim"
+                ],
+                [
+                  "61–90. gün",
+                  "Paperless/arşiv pilotu, erişim ve güvenlik testleri, ölçüm",
+                  "Pilot raporu, risk kaydı, yaygınlaştırma kararı"
+                ],
+                [
+                  "90+ gün",
+                  "Dalga dalga yaygınlaştırma, destek masası, şablon kütüphanesi",
+                  "Kurumsal standart ve sürekli iyileştirme"
+                ]
+              ],
+              "en": [
+                [
+                  "Days 1–30",
+                  "Inventory, architecture decisions, security policy, pilot unit selection",
+                  "Architecture decision record and pilot plan"
+                ],
+                [
+                  "Days 31–60",
+                  "LibreOffice migration pilot, Nextcloud and document server deployment",
+                  "Test environment, validation with 30–50 real documents, training"
+                ],
+                [
+                  "Days 61–90",
+                  "Paperless/archive pilot, access and security testing, measurement",
+                  "Pilot report, risk register, rollout decision"
+                ],
+                [
+                  "Days 90+",
+                  "Wave-based rollout, service desk, template library",
+                  "Institutional standard and continuous improvement"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "Paydaşları belirleyin: bilgi işlem, arşiv, hukuk, satın alma, pilot birim ve yönetim temsilcisi.",
+                "en": "Identify stakeholders: IT, records, legal, procurement, pilot unit and a management sponsor."
+              },
+              {
+                "tr": "Mevcut dosya, lisans, sunucu ve ağ envanterini çıkarın; veri ikametgahı gereksinimlerini netleştirin.",
+                "en": "Inventory current files, licences, servers and network; clarify data-residency requirements."
+              },
+              {
+                "tr": "Pilot kapsamını ve başarı ölçütlerini yazılı hale getirin (destek talebi, süre, memnuniyet).",
+                "en": "Write down pilot scope and success metrics (ticket count, time, satisfaction)."
+              },
+              {
+                "tr": "Güvenlik ve yedekleme testlerini canlıya almadan önce tamamlayın.",
+                "en": "Complete security and backup tests before going live."
+              },
+              {
+                "tr": "Pilot sonunda karar toplantısı yapın; kalan riskleri azaltma planıyla yaygınlaştırın.",
+                "en": "Hold a decision meeting after the pilot; roll out with a plan to reduce remaining risks."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "training-support",
+        "icon": "book-open",
+        "title": {
+          "tr": "Eğitim, destek ve değişim iletişimi",
+          "en": "Training, support and change communication"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kamu personeli için en kritik faktör güvendir: belgenin kaybolmayacağı, dış paylaşımın çalışacağı ve yardım alınabileceği bilinmelidir. Eğitim yalnızca tıklama anlatımıyla sınırlı kalmamalı; dosya biçimi politikası, güvenli paylaşım, makro riski, yedekten geri yükleme ve destek kanalı birlikte anlatılmalıdır. İç şampiyonlar ve kısa çözüm videoları destek yükünü belirgin biçimde azaltır.",
+              "en": "The most critical factor for public staff is trust: knowing that documents will not be lost, external sharing will work and help is available. Training should not be limited to click-throughs; cover the file-format policy, secure sharing, macro risk, restoring from backup and the support channel. Internal champions and short solution videos noticeably reduce support load."
+            }
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "tr": "İki dilli kısa kılavuzlar: Ofis uygulamaları, dosya kaydetme biçimi, dış paylaşım ve destek iletişimi.",
+                "en": "Bilingual quick guides: office apps, save formats, external sharing and support contacts."
+              },
+              {
+                "tr": "Rol bazlı eğitim: son kullanıcı, birim belge sorumlusu ve sistem yöneticisi için ayrı içerik.",
+                "en": "Role-based training: separate content for end users, department records officers and administrators."
+              },
+              {
+                "tr": "Haftalık soru-cevap saatleri ve ortak sorun kaydı; tekrarlayan sorunları kılavuza ekleyin.",
+                "en": "Weekly office hours and a shared issue log; add recurring questions to the guide."
+              },
+              {
+                "tr": "Geri bildirim ve ölçüm: destek talebi sayısı, çözüm süresi ve memnuniyet anketi.",
+                "en": "Feedback and measurement: ticket count, resolution time and satisfaction survey."
+              },
+              {
+                "tr": "Güvenlik farkındalığı: oltalama e-postası, makrolu belge, dış link paylaşımı konularında düzenli hatırlatma.",
+                "en": "Security awareness: regular reminders on phishing, macro documents and external link sharing."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Başarıyı görünür kılın",
+              "en": "Make success visible"
+            },
+            "text": {
+              "tr": "Pilot birimde tasarruf edilen lisans maliyetini, kapanan destek taleplerini ve kullanıcı memnuniyetini basit bir panoyla paylaşın. Yönetim desteği ve diğer birimlerin katılımı somut sonuçlarla artar.",
+              "en": "Share licence savings, closed support tickets and user satisfaction in the pilot unit on a simple dashboard. Management support and participation from other units grow with concrete results."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist",
+        "icon": "list",
+        "title": {
+          "tr": "Kurumsal uygulama kontrol listesi ve sonraki adımlar",
+          "en": "Institutional rollout checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Ofis ve belge yönetimi katmanları için yazılı mimari karar kaydı ve veri ikametgahı notu hazır.",
+                "en": "A written architecture decision record and data-residency note exist for the office and document management layers."
+              },
+              {
+                "tr": "Microsoft Office'ten LibreOffice'ye geçiş rehberi temel referans olarak kullanıldı; pilot ve biçim politikası uygulandı.",
+                "en": "The Microsoft Office to LibreOffice migration guide was used as the primary reference; pilot and format policy were applied."
+              },
+              {
+                "tr": "Nextcloud iletişim, belge sunucusu (Collabora/ONLYOFFICE) ise yalnızca iç ağdan erişilecek şekilde kuruldu.",
+                "en": "Nextcloud and the document server (Collabora/ONLYOFFICE) are deployed with the latter reachable only internally."
+              },
+              {
+                "tr": "Belge arşivi için Paperless-ngx veya Mayan EDMS pilotu yapıldı; OCR ve saklama kuralları test edildi.",
+                "en": "A Paperless-ngx or Mayan EDMS pilot for the records archive is complete; OCR and retention rules were tested."
+              },
+              {
+                "tr": "Kimlik doğrulama LDAP/AD veya OIDC/SAML ile merkezileştirildi; MFA açıldı.",
+                "en": "Authentication is centralised with LDAP/AD or OIDC/SAML; MFA is enabled."
+              },
+              {
+                "tr": "Yedekler şifreli, farklı konumlarda ve geri yükleme testi yapıldı.",
+                "en": "Backups are encrypted, in separate locations and restore-tested."
+              },
+              {
+                "tr": "KVKK/GDPR veri envanteri, erişim rolleri ve olay müdahale planı belgelendi.",
+                "en": "The privacy data inventory, access roles and incident response plan are documented."
+              },
+              {
+                "tr": "Eğitim, destek kanalı ve pilot ölçümleri tamamlandı; yaygınlaştırma kararı verildi.",
+                "en": "Training, support channel and pilot metrics are complete; a rollout decision was made."
+              }
+            ]
+          },
+          {
+            "type": "cta",
+            "title": {
+              "tr": "Geçiş rehberiyle devam edin",
+              "en": "Continue with the migration guide"
+            },
+            "text": {
+              "tr": "Bu kurumsal yapının masaüstü ayağı için Microsoft Office'ten LibreOffice'ye Geçiş rehberindeki biçim, formül, makro ve pilot adımlarını uygulayın.",
+              "en": "For the desktop side of this institutional architecture, apply the format, formula, macro and pilot steps in the Microsoft Office to LibreOffice Migration guide."
+            },
+            "actions": [
+              {
+                "href": "article.html?id=microsoft-office-to-libreoffice-migration",
+                "icon": "file-text",
+                "label": {
+                  "tr": "Office'ten LibreOffice'ye geçiş rehberi",
+                  "en": "Microsoft Office to LibreOffice migration guide"
+                }
+              },
+              {
+                "href": "article.html?id=public-sector-open-source-migration",
+                "kind": "secondary",
+                "icon": "layers",
+                "label": {
+                  "tr": "Kamu açık kaynak geçiş rehberi",
+                  "en": "Public-sector open-source migration guide"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak Nextcloud'a ONLYOFFICE entegrasyonunu gösterir; ikinci video Türkçe olarak adım adım Nextcloud kurulum rehberini anlatır.",
+              "en": "Use the two videos below to follow the written steps visually. The first demonstrates integrating ONLYOFFICE with Nextcloud in English; the second is a Turkish step-by-step Nextcloud installation guide."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "D5vSZntbso4",
+                "url": "https://www.youtube.com/watch?v=D5vSZntbso4",
+                "title": {
+                  "tr": "Upgrade Nextcloud with ONLYOFFICE",
+                  "en": "Upgrade Nextcloud with ONLYOFFICE"
+                },
+                "source": {
+                  "tr": "Pro Tech Show (İngilizce)",
+                  "en": "Pro Tech Show (English)"
+                },
+                "description": {
+                  "tr": "Nextcloud kurulumuna ONLYOFFICE Docs entegrasyonunu ve çevrimiçi belge düzenleme kurulumunu gösterir.",
+                  "en": "Shows integrating ONLYOFFICE Docs into a Nextcloud deployment for browser-based document editing."
+                }
+              },
+              {
+                "id": "LZ4BNB2pQjk",
+                "url": "https://www.youtube.com/watch?v=LZ4BNB2pQjk",
+                "title": {
+                  "tr": "Adım Adım Nextcloud Kurulum Rehberi",
+                  "en": "Adım Adım Nextcloud Kurulum Rehberi"
+                },
+                "source": {
+                  "tr": "Hosting Dünyam (Türkçe)",
+                  "en": "Hosting Dünyam (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe anlatımla Nextcloud kurulumunu ve temel yapılandırmayı adım adım gösterir.",
+                  "en": "A Turkish step-by-step guide to installing and configuring Nextcloud."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak Paperless-ngx belge arşivini ve isteğe bağlı yerel yapay zekâ destekli gelişmiş OCR kullanımını gösterir; ikincisi Türkçe olarak TÜBİTAK ULAKBİM'in Pardus ve LibreOffice Writer eğitimini sunar.",
+              "en": "Two extras: the first demonstrates the Paperless-ngx document archive and optional local-AI-assisted OCR in English; the second is TÜBİTAK ULAKBİM's Pardus and LibreOffice Writer training in Turkish."
+            },
+            "items": [
+              {
+                "id": "NMAwHjleqHg",
+                "url": "https://www.youtube.com/watch?v=NMAwHjleqHg",
+                "title": {
+                  "tr": "Paperless-ngx + Local AI (Optional): Better OCR, Self-Hosted, No Cloud",
+                  "en": "Paperless-ngx + Local AI (Optional): Better OCR, Self-Hosted, No Cloud"
+                },
+                "source": {
+                  "tr": "Techno Tim (İngilizce)",
+                  "en": "Techno Tim (English)"
+                },
+                "description": {
+                  "tr": "Kendi sunucunuzda Paperless-ngx kurulumunu, OCR ile aranabilir belge arşivini ve yerel yapay zekâ seçeneğini gösterir.",
+                  "en": "Demonstrates self-hosting Paperless-ngx, a searchable OCR archive and an optional local AI setup."
+                }
+              },
+              {
+                "id": "QX8s5k_Nfro",
+                "url": "https://www.youtube.com/watch?v=QX8s5k_Nfro",
+                "title": {
+                  "tr": "Pardus & LibreOffice Eğitimi Kelime İşlemci Writer - Şenol ALDIBAŞ",
+                  "en": "Pardus & LibreOffice Eğitimi Kelime İşlemci Writer - Şenol ALDIBAŞ"
+                },
+                "source": {
+                  "tr": "TUBITAK ULAKBIM TV (Türkçe)",
+                  "en": "TUBITAK ULAKBIM TV (Turkish)"
+                },
+                "description": {
+                  "tr": "TÜBİTAK ULAKBİM'in kamu personeline yönelik Pardus ve LibreOffice Writer eğitim kaydı.",
+                  "en": "TÜBİTAK ULAKBİM's Pardus and LibreOffice Writer training recording aimed at public-sector staff."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurumsal ofis ve belge yönetimi bileşenlerini resmî belgelerden doğrulamak için aşağıdaki sekiz güvenilir kaynağı kullanabilirsiniz. Her kurulum öncesinde kendi sürümünüzün belgelerini ve kurumunuzun bilgi güvenliği politikalarını esas alın.",
+              "en": "Use the eight trusted sources below to verify the office and document management components from official documentation. Before every deployment, follow your own version's docs and your institution's information security policies."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://docs.nextcloud.com/server/latest/admin_manual/office/index.html",
+                "external": true,
+                "label": "Nextcloud Admin Manual — Office",
+                "text": {
+                  "tr": "Nextcloud Office ve belge sunucusu entegrasyonu için resmî yönetici belgeleri.",
+                  "en": "Official administrator documentation for Nextcloud Office and document server integration."
+                }
+              },
+              {
+                "href": "https://docs.nextcloud.com/server/latest/user_manual/en/",
+                "external": true,
+                "label": "Nextcloud User Manual",
+                "text": {
+                  "tr": "Dosya paylaşımı, sürümleme, grup klasörleri ve günlük kullanım için resmî kullanıcı belgeleri.",
+                  "en": "Official user documentation for file sharing, versioning, group folders and daily use."
+                }
+              },
+              {
+                "href": "https://helpcenter.onlyoffice.com/docs/installation/community/linux/installing/install-ubuntu",
+                "external": true,
+                "label": "ONLYOFFICE Docs — Installation Guide",
+                "text": {
+                  "tr": "ONLYOFFICE Docs Community Edition'ın Linux üzerinde kurulumu ve yapılandırması.",
+                  "en": "Installation and configuration of ONLYOFFICE Docs Community Edition on Linux."
+                }
+              },
+              {
+                "href": "https://www.collaboraoffice.com/code/",
+                "external": true,
+                "label": "Collabora Online — CODE",
+                "text": {
+                  "tr": "Collabora Online Development Edition hakkında resmî bilgi ve indirme noktası.",
+                  "en": "Official information and download entry point for Collabora Online Development Edition."
+                }
+              },
+              {
+                "href": "https://docs.paperless-ngx.com/",
+                "external": true,
+                "label": "Paperless-ngx Documentation",
+                "text": {
+                  "tr": "Belge tarama, OCR, etiketleme, otomasyon ve Docker kurulumu için resmî belgeler.",
+                  "en": "Official documentation for document scanning, OCR, tagging, automation and Docker setup."
+                }
+              },
+              {
+                "href": "https://docs.mayan-edms.com/",
+                "external": true,
+                "label": "Mayan EDMS Documentation",
+                "text": {
+                  "tr": "Kurumsal belge yönetimi, iş akışı ve sürümleme için resmî Mayan EDMS belgeleri.",
+                  "en": "Official Mayan EDMS documentation for enterprise document management, workflow and versioning."
+                }
+              },
+              {
+                "href": "https://pardus.org.tr/",
+                "external": true,
+                "label": "Pardus — Resmî Site",
+                "text": {
+                  "tr": "TÜBİTAK ULAKBİM tarafından geliştirilen Pardus işletim sistemi ve kamu kurumlarına yönelik çözümler.",
+                  "en": "Pardus operating system developed by TÜBİTAK ULAKBİM and its solutions for public institutions."
+                }
+              },
+              {
+                "href": "https://www.oasis-open.org/standard/opendocumentv1-0/",
+                "external": true,
+                "label": "OASIS — OpenDocument Format",
+                "text": {
+                  "tr": "Kamu arşivlerinde uzun vadeli erişim için açık belge biçimi standardı.",
+                  "en": "The open document format standard for long-term access in public archives."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]);
