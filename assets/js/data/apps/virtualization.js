@@ -1336,62 +1336,6 @@ window.LP.data.addApps([
     }
   },
   {
-    "id": "home-assistant",
-    "categoryId": "virtualization",
-    "subcategoryId": "cloud",
-    "name": "Home Assistant",
-    "license": "Apache-2.0",
-    "url": "https://www.home-assistant.io/",
-    "tags": [
-      "Akıllı ev",
-      "Otomasyon",
-      "Kendi sunucun"
-    ],
-    "summary": {
-      "tr": "Akıllı ev cihazlarını yerel olarak birleştirip otomasyon kurmayı sağlayan platform.",
-      "en": "A platform for unifying smart-home devices locally and building automations."
-    },
-    "description": {
-      "tr": "Home Assistant; Zigbee, Z-Wave, MQTT ve birçok bulut entegrasyonunu tek arayüzde toplar; panolarla cihaz durumlarını gösterir ve zamanlama veya olay tabanlı otomasyonlar çalıştırır. Verileriniz kendi sunucunuzda kalır.",
-      "en": "Home Assistant brings Zigbee, Z-Wave, MQTT, and many cloud integrations into one interface, with dashboards for device states and time- or event-based automations. Your data stays on your own server."
-    },
-    "install": [
-      {
-        "label": "Docker",
-        "cmd": "docker run -d --name homeassistant --privileged --restart=unless-stopped -e TZ=Europe/Istanbul -v homeassistant:/config --network=host ghcr.io/home-assistant/home-assistant:stable",
-        "hint": "docker"
-      }
-    ],
-    "type": "Web",
-    "docsUrl": "https://www.home-assistant.io/",
-    "usage": {
-      "tr": {
-        "steps": [
-          "Home Assistant uygulamasını uygulama menüsünden veya `docker start homeassistant` komutuyla başlatın.",
-          "Ayarları kullanımınıza göre özelleştirin; güncellemeleri paket yöneticinizden veya uygulama içinden takip edin."
-        ],
-        "tips": [
-          {
-            "cmd": "docker start homeassistant",
-            "desc": "Home Assistant uygulamasını başlatır"
-          }
-        ]
-      },
-      "en": {
-        "steps": [
-          "Launch Home Assistant from your application menu or with the `docker start homeassistant` command.",
-          "Adjust the settings to match your workflow and keep updates coming through your package manager or the in-app updater."
-        ],
-        "tips": [
-          {
-            "cmd": "docker start homeassistant",
-            "desc": "Starts Home Assistant"
-          }
-        ]
-      }
-    }
-  },
-  {
     "id": "nginx-proxy-manager",
     "categoryId": "virtualization",
     "subcategoryId": "cloud",
@@ -1671,67 +1615,6 @@ window.LP.data.addApps([
           {
             "cmd": "docker start mailserver",
             "desc": "Starts Docker Mailserver"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "id": "mosquitto",
-    "categoryId": "virtualization",
-    "subcategoryId": "cloud",
-    "name": "Mosquitto",
-    "license": "EPL-2.0",
-    "url": "https://mosquitto.org/",
-    "tags": [
-      "MQTT",
-      "IoT",
-      "Mesajlaşma"
-    ],
-    "summary": {
-      "tr": "Nesnelerin interneti cihazları için hafif ve yaygın kullanılan MQTT mesaj aracısı.",
-      "en": "A lightweight, widely used MQTT message broker for Internet of Things devices."
-    },
-    "description": {
-      "tr": "Mosquitto; sensör ve cihazlardan gelen MQTT mesajlarını abonelere iletir, kullanıcı ve ACL tabanlı erişim denetimi sunar. Home Assistant ve akıllı ev otomasyonlarının temel iletişim katmanıdır.",
-      "en": "Mosquitto relays MQTT messages from sensors and devices to subscribers, with user and ACL-based access control. It is a core communication layer for Home Assistant and smart-home automation."
-    },
-    "install": [
-      {
-        "label": "APT (Debian/Ubuntu)",
-        "cmd": "sudo apt install mosquitto",
-        "hint": "apt"
-      },
-      {
-        "label": "Fedora",
-        "cmd": "sudo dnf install mosquitto",
-        "hint": "dnf"
-      }
-    ],
-    "type": "CLI",
-    "docsUrl": "https://mosquitto.org/",
-    "usage": {
-      "tr": {
-        "steps": [
-          "Mosquitto aracını uçbirimde `mosquitto -h` komutuyla başlatın.",
-          "Komut seçeneklerini `--help` çıktısından inceleyip gereken parametreleri kendi ortamınıza göre uyarlayın."
-        ],
-        "tips": [
-          {
-            "cmd": "mosquitto -h",
-            "desc": "Mosquitto uygulamasını başlatır"
-          }
-        ]
-      },
-      "en": {
-        "steps": [
-          "Run the Mosquitto tool in a terminal with the `mosquitto -h` command.",
-          "Review the available options with `--help` and adapt the parameters to your own environment."
-        ],
-        "tips": [
-          {
-            "cmd": "mosquitto -h",
-            "desc": "Starts Mosquitto"
           }
         ]
       }

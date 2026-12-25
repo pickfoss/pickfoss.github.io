@@ -1,16 +1,16 @@
 # PickFOSS
 
-> PickFOSS is an independent, bilingual (English and Turkish) guide to free and open-source software and Linux distributions. It covers 555 curated applications with verified install commands, 60 Linux distributions with comparison metadata, 15 software categories, 10 in-depth guides, and a 12-question Linux chooser.
+> PickFOSS is an independent, bilingual (English and Turkish) guide to free and open-source software and Linux distributions. It covers 660 curated applications with verified install commands, 60 Linux distributions with comparison metadata, 18 software categories, in-depth guides, and a Linux chooser with an 8-question quick quiz and an 18-question detailed quiz with shareable result cards.
 
 PickFOSS is a prerendered static site. Every page ships as complete HTML at a clean, trailing-slash URL with canonical tags, hreflang alternates, Open Graph and Twitter cards, RSS feeds, and schema.org JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication, Article). The canonical host is https://pickfoss.github.io/. English is the default and lives at the root; Turkish lives under `/tr/`; every path segment is English, only the `/tr/` prefix differs. Legacy `.html?query` URLs redirect to their clean equivalents.
 
 ## Main pages
 
 - [Home](https://pickfoss.github.io/) ([Türkçe](https://pickfoss.github.io/tr/)): Overview of the guide, categories, featured tools, and distro highlights.
-- [Categories](https://pickfoss.github.io/categories/) ([Türkçe](https://pickfoss.github.io/tr/categories/)): Fifteen software categories with subcategories and app counts.
+- [Categories](https://pickfoss.github.io/categories/) ([Türkçe](https://pickfoss.github.io/tr/categories/)): Eighteen software categories with subcategories and app counts.
 - [Why FOSS?](https://pickfoss.github.io/why/) ([Türkçe](https://pickfoss.github.io/tr/why/)): Explanation of free and open-source software, the four freedoms, public-sector independence, and Pardus.
 - [Linux Distributions](https://pickfoss.github.io/distros/) ([Türkçe](https://pickfoss.github.io/tr/distros/)): Sixty distributions with base, package manager, desktop, release model, ease, and best-for labels, plus filters for beginners, rolling releases, enterprise, privacy, and gaming.
-- [Choose Your Linux](https://pickfoss.github.io/chooser/) ([Türkçe](https://pickfoss.github.io/tr/chooser/)): Interactive 12-question quiz that ranks the five best matching distributions.
+- [Choose Your Linux](https://pickfoss.github.io/chooser/) ([Türkçe](https://pickfoss.github.io/tr/chooser/)): Interactive chooser with an 8-question quick quiz and an 18-question detailed quiz (including an accessibility question about visual impairment). Both rank the five best matching distributions with reasons and generate a PickFOSS-branded share card and a link that reproduces the same result.
 - [Find an App](https://pickfoss.github.io/search/) ([Türkçe](https://pickfoss.github.io/tr/search/)): Search tool that checks whether an application is available on Linux or Flathub and suggests open-source alternatives.
 - [Articles & Guides](https://pickfoss.github.io/articles/) ([Türkçe](https://pickfoss.github.io/tr/articles/)): Step-by-step guides on installing Linux, post-install setup, the Linux terminal, open-source migration for public institutions, running open-source AI locally, building a home server, gaming on Linux, BIOS/UEFI, privacy and security, and the best 40 open-source LLMs from phones to workstations and uncensored community builds. Pinned guides appear first.
 - [About](https://pickfoss.github.io/about/) ([Türkçe](https://pickfoss.github.io/tr/about/)): Purpose, methodology, sources, and credits.
@@ -55,10 +55,13 @@ PickFOSS is a prerendered static site. Every page ships as complete HTML at a cl
 - [Hacking & Pentest](https://pickfoss.github.io/categories/hacking/) ([Türkçe](https://pickfoss.github.io/tr/categories/hacking/))
 - [Education & Science](https://pickfoss.github.io/categories/education/) ([Türkçe](https://pickfoss.github.io/tr/categories/education/))
 - [Virtualization & Cloud](https://pickfoss.github.io/categories/virtualization/) ([Türkçe](https://pickfoss.github.io/tr/categories/virtualization/))
+- [Maps & Geospatial](https://pickfoss.github.io/categories/maps/) ([Türkçe](https://pickfoss.github.io/tr/categories/maps/))
+- [Smart Home & IoT](https://pickfoss.github.io/categories/smarthome/) ([Türkçe](https://pickfoss.github.io/tr/categories/smarthome/))
+- [Personal Health & Tracking](https://pickfoss.github.io/categories/health/) ([Türkçe](https://pickfoss.github.io/tr/categories/health/))
 
 ## Sitemaps, feeds, and policies
 
-- [Sitemap](https://pickfoss.github.io/sitemap.xml): 1,298 indexable URLs (649 routes in English and Turkish) with hreflang alternates.
+- [Sitemap](https://pickfoss.github.io/sitemap.xml): 1,514 indexable URLs (757 routes in English and Turkish) with hreflang alternates.
 - [RSS feed — English](https://pickfoss.github.io/feed.xml)
 - [RSS feed — Türkçe](https://pickfoss.github.io/tr/feed.xml)
 - [Robots policy](https://pickfoss.github.io/robots.txt)

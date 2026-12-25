@@ -8,7 +8,7 @@
 
 **Prefer Turkish?** Click the **Türkçe README** button above or open [README.tr.md](README.tr.md).
 
-PickFOSS is an independent guide to free and open source software and Linux. It speaks English and Turkish. Right now it covers 555 hand picked apps, 60 Linux distros, 15 software categories, a growing library of in-depth guides and a 12 question Linux chooser. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
+PickFOSS is an independent guide to free and open source software and Linux. It speaks English and Turkish. Right now it covers 660 hand picked apps, 60 Linux distros, 18 software categories, a growing library of in-depth guides and a Linux chooser with an 8 question quick quiz and an 18 question detailed one. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
 
 The site is hosted on GitHub Pages and it's fully static. Every push to `main` rebuilds it, checks the output and deploys. Add a guide, an app or a distro and it gets its own prerendered page, sitemap entry, RSS item and schema.org data on the next build.
 
@@ -19,13 +19,13 @@ The site is hosted on GitHub Pages and it's fully static. Every push to `main` r
 
 | Metric | Value |
 | --- | --- |
-| Open source applications | 555 |
+| Open source applications | 660 |
 | Linux distributions | 60 |
-| Software categories | 15 |
-| Linux chooser questions | 12 |
+| Software categories | 18 |
+| Linux chooser questions | 8 quick or 18 detailed |
 | Languages | 2 (English at `/` and Turkish under `/tr/`) |
-| Indexable prerendered URLs | 1.298 (649 routes × 2 languages) |
-| Generated HTML pages | 1.299 (1.298 indexable pages plus `/404.html`) |
+| Indexable prerendered URLs | 1.514 (757 routes × 2 languages) |
+| Generated HTML pages | 1.515 (1.514 indexable pages plus `/404.html`) |
 | Legacy redirect pages | 12 |
 
 ## Site tour
@@ -35,13 +35,13 @@ A quick look at what every page gives you. Every English URL has a Turkish twin 
 | Page | English | Türkçe | What visitors find |
 | --- | --- | --- | --- |
 | Home | [`/`](https://pickfoss.github.io/) | [`/tr/`](https://pickfoss.github.io/tr/) | A hero with live counters for categories, apps, distros and the open source promise. There is a terminal style install demo, a Pardus badge, three tool cards for distros, the chooser and app search, the category grid, a Why FOSS promo, featured apps, the guides panel and three core principles. |
-| Categories | [`/categories/`](https://pickfoss.github.io/categories/) | [`/tr/categories/`](https://pickfoss.github.io/tr/categories/) | All 15 software categories with short descriptions, subcategory breakdowns and app counts. Every card opens the matching category page. |
+| Categories | [`/categories/`](https://pickfoss.github.io/categories/) | [`/tr/categories/`](https://pickfoss.github.io/tr/categories/) | All 18 software categories with short descriptions, subcategory breakdowns and app counts. Every card opens the matching category page. |
 | Category detail | `/categories/{category-id}/` | `/tr/categories/{category-id}/` | Category intro, subcategory navigation and every app in that category. Each app shows its summary, licence, type label and a link to its detail page. There is also an empty state and breadcrumbs. |
 | Application detail | `/apps/{app-id}/` | `/tr/apps/{app-id}/` | App overview, licence and type, quick start steps and tips, install commands for the matching package managers (APT, DNF, Flatpak, snap, pip, Cargo, Docker, script or source), copy buttons, official site and docs links, similar apps and `SoftwareApplication` structured data. |
 | Search | [`/search/`](https://pickfoss.github.io/search/) | [`/tr/search/`](https://pickfoss.github.io/tr/search/) | Instant search across the catalogue and Flathub. It shows app metadata, verified and catalogue badges, developer and licence info, install commands, a link to the PickFOSS guide and open source alternatives for proprietary tools. If Flathub can't be reached it falls back to an offline view. `?q=` queries work. |
 | Distributions | [`/distros/`](https://pickfoss.github.io/distros/) | [`/tr/distros/`](https://pickfoss.github.io/tr/distros/) | All 60 distros with base, package manager, desktop, release model, ease rating and best for labels. Quick filters for all, beginner, rolling, enterprise, privacy and gaming. Plus search, a recommended distros carousel, a Pardus badge and a link to the chooser. |
 | Distribution detail | `/distros/{distro-id}/` | `/tr/distros/{distro-id}/` | Overview, who the distro is for, highlights, first step advice, technical specs, official website, similar distros and a chooser call to action. |
-| Choose Your Linux | [`/chooser/`](https://pickfoss.github.io/chooser/) | [`/tr/chooser/`](https://pickfoss.github.io/tr/chooser/) | A 12 question interactive quiz about experience, purpose, hardware, desktop preference, release model, package manager, customisation, privacy, long term support, image based systems, free software policy and new hardware. It ranks the top five matches with reasons and links to their pages. |
+| Choose Your Linux | [`/chooser/`](https://pickfoss.github.io/chooser/) | [`/tr/chooser/`](https://pickfoss.github.io/tr/chooser/) | Two ways in: an 8 question quick quiz or an 18 question detailed quiz. The detailed mode adds package manager, customisation, free software policy, modern hardware and accessibility questions, including visual impairment. Both rank the top five matches with reasons and links, and every result has a share button that builds a PickFOSS branded card and a link that reproduces the same result. |
 | Why FOSS? | [`/why/`](https://pickfoss.github.io/why/) | [`/tr/why/`](https://pickfoss.github.io/tr/why/) | Seven linked sections: `#open-source` (terms and definitions), `#why-it-matters` (the four freedoms, benefits and a proprietary vs open source comparison), `#linux`, `#public-sector` (independence and migration), `#pardus`, `#choosing` and `#getting-started`. |
 | Articles & Guides | [`/articles/`](https://pickfoss.github.io/articles/) | [`/tr/articles/`](https://pickfoss.github.io/tr/articles/) | The guide library with pinned guides first, level badges, reading times and a featured guide panel. Links out to apps and distros. |
 | Guide detail | `/articles/{article-id}/` | `/tr/articles/{article-id}/` | Breadcrumb, title, level, reading time, publish and update dates, key points, table of contents, the full text, copyable code blocks, tables, callouts, embedded videos, external resources, sources, related guides and `Article` plus `BreadcrumbList` structured data. |
@@ -81,6 +81,9 @@ Guides come in English and Turkish and new ones get added over time. Pinned guid
 | [Hacking & Pentest](https://pickfoss.github.io/categories/hacking/) | Recon and scanning, exploitation and password auditing, forensics and reverse engineering |
 | [Education & Science](https://pickfoss.github.io/categories/education/) | Learning and study, science and math, reference and dictionaries |
 | [Virtualization & Cloud](https://pickfoss.github.io/categories/virtualization/) | Hypervisors and VMs, containers and orchestration, cloud and self hosting |
+| [Maps & Geospatial](https://pickfoss.github.io/categories/maps/) | Navigation and map viewers, GIS and spatial analysis, OpenStreetMap and field mapping |
+| [Smart Home & IoT](https://pickfoss.github.io/categories/smarthome/) | Hubs and automation, device firmware and sensors, cameras, voice and security |
+| [Personal Health & Tracking](https://pickfoss.github.io/categories/health/) | Fitness and activity, health and habit tracking, medical records and imaging |
 
 Turkish category pages use the same English slug under `/tr/`, for example `/tr/categories/terminal/`.
 
@@ -88,7 +91,7 @@ Turkish category pages use the same English slug under `/tr/`, for example `/tr/
 
 - **Prerendering:** every URL is written as complete HTML at build time. Search engines see all the content without running JavaScript. It looks the same in the browser. CSS, fonts, theme and markup don't change.
 - **Clean URLs:** normal pages have no query strings (`/apps/firefox/`, `/categories/`). English lives at the root and Turkish under `/tr/`. Every path segment and slug stays English in both languages.
-- **SEO:** unique titles and meta descriptions, self referencing canonicals, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with offers and Article), `robots.txt`, a 1.298 URL `sitemap.xml`, bilingual RSS feeds and `llms.txt`.
+- **SEO:** unique titles and meta descriptions, self referencing canonicals, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with offers and Article), `robots.txt`, a 1.514 URL `sitemap.xml`, bilingual RSS feeds and `llms.txt`.
 - **Old URL support:** old links like `app.html?id=...`, `category.html?k=...` and `index.html?lang=tr` still work. They land on a `noindex, follow` page that sends you to the clean URL. GitHub Pages can't send server side 301s so the redirect happens in the browser.
 - **Continuous delivery:** every push to `main` runs build, verify and deploy through GitHub Actions.
 - **Static assets stay untouched:** files under `assets/` are copied into `dist/` byte for byte. The verify script checks SHA-256 hashes on every build.
@@ -132,7 +135,7 @@ Turkish sits under `/tr/` and every segment stays English:
 | Guides | `/tr/articles/` |
 | Guide | `/tr/articles/{article-id}/` |
 
-Every page exists in both languages. That's 649 routes times 2 which gives 1.298 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
+Every page exists in both languages. That's 757 routes times 2 which gives 1.514 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
 
 ### Redirects and language behavior
 
@@ -184,9 +187,9 @@ Every page exists in both languages. That's 649 routes times 2 which gives 1.298
 | `assets/js/core/layout.js` | Header, footer, navigation, language and theme controls. |
 | `assets/js/core/seo.js` | Meta tags, canonical, hreflang, Open Graph and JSON-LD. |
 | `assets/js/core/ui.js`, `store.js`, `theme.js`, `icons.js` | Shared UI helpers, storage, theme handling and SVG icons. |
-| `assets/js/data/apps/*.js` | App catalogue grouped by category. 555 apps in total. |
+| `assets/js/data/apps/*.js` | App catalogue grouped by category. 660 apps in total. |
 | `assets/js/data/distros.js` | Distro catalogue and comparison data. 60 distros. |
-| `assets/js/data/categories.js` | 15 categories with their subcategories. |
+| `assets/js/data/categories.js` | 18 categories with their subcategories. |
 | `assets/js/data/articles.js` | Bilingual content and metadata for the long guides. |
 | `assets/js/data/developers.js` | Project members. |
 | `assets/js/data/flatpak.js` | Flathub helper data for search. |
@@ -206,7 +209,7 @@ Every page exists in both languages. That's 649 routes times 2 which gives 1.298
 1. **Load the site data.** `build.mjs` runs `config.js`, `routes.js`, `store.js` and the `data/` files inside JSDOM. Then it reads the apps, distros, categories and guides.
 2. **Prerender.** It opens one JSDOM window per page type and language. Inside that window `history.replaceState` and `LP.boot.render(page)` run the real page code for every entry and the result is written with `document.documentElement.outerHTML`. That's the same markup the browser uses.
 3. **Post process.** Asset paths inside the page become root absolute (`/assets/...`), scripts get `defer`, the old URL redirect script goes into `<head>`, RSS autodiscovery links are added and the old "JavaScript required" `<noscript>` note is removed.
-4. **Write the files.** `dist/` gets every HTML page, `sitemap.xml` with 1.298 URLs and their `hreflang` alternates and `lastmod`, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME` when needed, `.nojekyll`, the legacy redirect pages, `legacy-redirect.js` and a copy of `assets/`.
+4. **Write the files.** `dist/` gets every HTML page, `sitemap.xml` with 1.514 URLs and their `hreflang` alternates and `lastmod`, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME` when needed, `.nojekyll`, the legacy redirect pages, `legacy-redirect.js` and a copy of `assets/`.
 5. **Verify.** `verify.mjs` checks that sitemap files exist, canonical, hreflang, Open Graph, robots and JSON-LD values line up, no internal link is broken, the RSS and sitemap XML are valid and the static assets match their source files byte for byte.
 
 ## Local development
@@ -227,7 +230,7 @@ npm run preview
 
 A few notes:
 
-- A build takes about 17 to 20 seconds and writes 1.299 HTML pages.
+- A build takes about 17 to 20 seconds and writes 1.515 HTML pages.
 - The `*.html` files at the repo root are development templates. Preview the generated `dist/` output instead of serving the repo root.
 - The build gets `CNAME` from `LP.config.siteUrl` in `assets/js/core/config.js`. Right now it's `https://pickfoss.github.io`. If that's a `.github.io` host no `CNAME` file is written. Update the value if you move to another domain.
 - Sitemap `lastmod` values come from `published` and `updated` for guides and from git history for everything else. A shallow clone without `fetch-depth: 0` falls back to the build date. The workflow fetches full history.
@@ -270,7 +273,7 @@ Just edit the matching data file and push. That's `assets/js/data/apps/*.js`, `a
 
 `npm run verify` runs after every build and checks:
 
-- 1.299 HTML pages (1.298 sitemap URLs plus 404), 47.145 internal links, 120 static assets and 1.299 JSON-LD blocks.
+- 1.515 HTML pages (1.514 sitemap URLs plus 404), 51.869 internal links, 123 static assets and 1.515 JSON-LD blocks.
 - The right `lang`, `<title>`, meta description, `robots`, canonical, `hreflang` (`en`, `tr`, `x-default`), `og:url`, `og:title`, `og:description`, `og:image` and `twitter:card` on every page.
 - Page specific JSON-LD like `SoftwareApplication`, `Article`, `CollectionPage` and `SearchResultsPage`.
 - Sitemap `loc`, `lastmod` and alternate values plus the file matches. RSS validity. `robots.txt`. `noindex, follow` on redirect pages.

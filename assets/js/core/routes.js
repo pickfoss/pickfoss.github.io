@@ -331,9 +331,13 @@ LP.routes = (function () {
     var query = "";
     try {
       var params = new URLSearchParams(window.location.search || "");
-      if (params.get("q")) {
-        query = "?q=" + encodeURIComponent(params.get("q"));
-      }
+      var kept = new URLSearchParams();
+      ["q", "m", "a"].forEach(function (key) {
+        var value = params.get(key);
+        if (value) kept.set(key, value);
+      });
+      var queryString = kept.toString();
+      if (queryString) query = "?" + queryString;
     } catch (_) {}
 
     var dest = next + query + currentHash();

@@ -371,5 +371,74 @@ window.LP.data.addCategories([
         title: { tr: "Bulut ve Kendi Sunucun", en: "Cloud & Self-Hosting" }
       }
     ]
+  },
+  {
+    id: "maps",
+    icon: "map",
+    title: { tr: "Haritalar ve Coğrafi Veri", en: "Maps & Geospatial" },
+    description: {
+      tr: "Navigasyon, harita görüntüleme, coğrafi bilgi sistemleri ve OpenStreetMap düzenleme araçları.",
+      en: "Navigation, map viewers, geographic information systems, and OpenStreetMap editing tools."
+    },
+    subcategories: [
+      {
+        id: "navigation",
+        title: { tr: "Navigasyon ve Harita Görüntüleyiciler", en: "Navigation & Map Viewers" }
+      },
+      {
+        id: "gis",
+        title: { tr: "CBS ve Mekânsal Analiz", en: "GIS & Spatial Analysis" }
+      },
+      {
+        id: "osm",
+        title: { tr: "OpenStreetMap ve Saha Haritacılığı", en: "OpenStreetMap & Field Mapping" }
+      }
+    ]
+  },
+  {
+    id: "smarthome",
+    icon: "house",
+    title: { tr: "Akıllı Ev ve IoT", en: "Smart Home & IoT" },
+    description: {
+      tr: "Ev otomasyonu, akıllı cihaz yazılımları, sensörler ve kamera güvenliği için açık kaynak araçlar.",
+      en: "Open-source tools for home automation, smart device firmware, sensors, and camera security."
+    },
+    subcategories: [
+      {
+        id: "hubs",
+        title: { tr: "Otomasyon ve Merkezler", en: "Hubs & Automation" }
+      },
+      {
+        id: "firmware",
+        title: { tr: "Cihaz Yazılımı ve Sensörler", en: "Device Firmware & Sensors" }
+      },
+      {
+        id: "security",
+        title: { tr: "Kamera, Ses ve Güvenlik", en: "Cameras, Voice & Security" }
+      }
+    ]
+  },
+  {
+    id: "health",
+    icon: "heart-pulse",
+    title: { tr: "Kişisel Sağlık ve Takip", en: "Personal Health & Tracking" },
+    description: {
+      tr: "Spor ve aktivite takibi, sağlık verileri, ilaç hatırlatıcıları, tıbbi kayıt ve görüntüleme yazılımları.",
+      en: "Fitness and activity tracking, health data, medication reminders, medical records, and imaging software."
+    },
+    subcategories: [
+      {
+        id: "fitness",
+        title: { tr: "Spor ve Aktivite", en: "Fitness & Activity" }
+      },
+      {
+        id: "tracking",
+        title: { tr: "Sağlık ve Alışkanlık Takibi", en: "Health & Habit Tracking" }
+      },
+      {
+        id: "records",
+        title: { tr: "Tıbbi Kayıt ve Görüntüleme", en: "Medical Records & Imaging" }
+      }
+    ]
   }
 ]);

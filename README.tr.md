@@ -8,7 +8,7 @@
 
 **İngilizce sürüm için** yukarıdaki **English README** düğmesine bas ya da [README.md](README.md) dosyasını aç.
 
-PickFOSS açık kaynak yazılım ve Linux için bağımsız bir rehber. İki dilli, Türkçe ve İngilizce. Şu an 555 uygulama, 60 dağıtım, 15 yazılım kategorisi, zamanla artan uzun rehberler ve 12 soruluk bir Linux seçici var. Bu depoda sitenin kaynağı ve build sırasında her sayfayı gerçek HTML'e çeviren statik site hattı duruyor.
+PickFOSS açık kaynak yazılım ve Linux için bağımsız bir rehber. İki dilli, Türkçe ve İngilizce. Şu an 660 uygulama, 60 dağıtım, 18 yazılım kategorisi, zamanla artan uzun rehberler ve 8 soruluk hızlı testiyle 18 soruluk detaylı testi olan bir Linux seçici var. Bu depoda sitenin kaynağı ve build sırasında her sayfayı gerçek HTML'e çeviren statik site hattı duruyor.
 
 Site GitHub Pages'te tamamen statik olarak yayınlanıyor. `main` dalına gelen her push'ta yeniden build alınıyor, çıktı kontrol ediliyor ve yayınlanıyor. Yeni bir rehber, uygulama ya da dağıtım eklediğinde sonraki build'de kendi prerender sayfası, sitemap kaydı, RSS öğesi ve schema.org verisi otomatik geliyor.
 
@@ -19,13 +19,13 @@ Site GitHub Pages'te tamamen statik olarak yayınlanıyor. `main` dalına gelen 
 
 | Ölçüt | Değer |
 | --- | --- |
-| Açık kaynak uygulama | 555 |
+| Açık kaynak uygulama | 660 |
 | Linux dağıtımı | 60 |
-| Yazılım kategorisi | 15 |
-| Linux seçici sorusu | 12 |
+| Yazılım kategorisi | 18 |
+| Linux seçici sorusu | 8 hızlı veya 18 detaylı |
 | Dil | 2 (İngilizce `/` altında, Türkçe `/tr/` altında) |
-| İndekslenebilir prerender URL | 1.298 (649 rota × 2 dil) |
-| Üretilen HTML sayfası | 1.299 (1.298 indekslenebilir sayfa ve `/404.html`) |
+| İndekslenebilir prerender URL | 1.514 (757 rota × 2 dil) |
+| Üretilen HTML sayfası | 1.515 (1.514 indekslenebilir sayfa ve `/404.html`) |
 | Eski URL yönlendirme sayfası | 12 |
 
 ## Site turu
@@ -35,13 +35,13 @@ Her sayfanın ne verdiğine kısa bir bakış. Her İngilizce URL'nin Türkçesi
 | Sayfa | İngilizce | Türkçe | Ziyaretçi ne buluyor? |
 | --- | --- | --- | --- |
 | Ana sayfa | [`/`](https://pickfoss.github.io/) | [`/tr/`](https://pickfoss.github.io/tr/) | Kategori, uygulama ve dağıtım sayılarıyla açık kaynak sözünü gösteren canlı sayaçlar. Terminal tarzı kurulum demosu, Pardus rozeti, dağıtımlar, seçici ve uygulama araması için üç araç kartı, kategori ızgarası, Neden FOSS tanıtımı, öne çıkan uygulamalar, rehber paneli ve üç temel ilke. |
-| Kategoriler | [`/categories/`](https://pickfoss.github.io/categories/) | [`/tr/categories/`](https://pickfoss.github.io/tr/categories/) | 15 yazılım kategorisinin hepsi. Kısa açıklamalar, alt kategori dağılımı ve uygulama sayıları var. Her kart ilgili kategori sayfasına gider. |
+| Kategoriler | [`/categories/`](https://pickfoss.github.io/categories/) | [`/tr/categories/`](https://pickfoss.github.io/tr/categories/) | 18 yazılım kategorisinin hepsi. Kısa açıklamalar, alt kategori dağılımı ve uygulama sayıları var. Her kart ilgili kategori sayfasına gider. |
 | Kategori detayı | `/categories/{category-id}/` | `/tr/categories/{category-id}/` | Kategori tanıtımı, alt kategori gezinmesi ve o kategorideki tüm uygulamalar. Her uygulamada özet, lisans, tür etiketi ve detay sayfasına bağlantı var. Ayrıca boş durum ve breadcrumb da var. |
 | Uygulama detayı | `/apps/{app-id}/` | `/tr/apps/{app-id}/` | Uygulama özeti, lisans ve tür bilgisi, hızlı başlangıç adımları ve ipuçları, uygun paketleme yöntemleri için doğrulanmış kurulum komutları (APT, DNF, Flatpak, snap, pip, Cargo, Docker, betik veya kaynak), kopyalama düğmeleri, resmi site ve doküman bağlantıları, benzer uygulamalar ve `SoftwareApplication` yapılandırılmış verisi. |
 | Arama | [`/search/`](https://pickfoss.github.io/search/) | [`/tr/search/`](https://pickfoss.github.io/tr/search/) | Katalog ve Flathub üzerinde anında arama. Uygulama bilgileri, doğrulanmış ve katalog rozetleri, geliştirici ve lisans bilgisi, kurulum komutları, PickFOSS rehber sayfasına bağlantı ve tescilli araçlar için açık kaynak alternatifleri gösterilir. Flathub'a ulaşılamazsa çevrimdışı görünüme düşer. `?q=` sorguları çalışır. |
 | Dağıtımlar | [`/distros/`](https://pickfoss.github.io/distros/) | [`/tr/distros/`](https://pickfoss.github.io/tr/distros/) | 60 dağıtımın hepsi. Taban, paket yöneticisi, masaüstü, sürüm modeli, kolaylık puanı ve kimler için uygun etiketleri var. Tümü, yeni başlayan, rolling, kurumsal, gizlilik ve oyun için hızlı filtreler. Ayrıca arama, önerilen dağıtımlar karuseli, Pardus rozeti ve seçici bağlantısı. |
 | Dağıtım detayı | `/distros/{distro-id}/` | `/tr/distros/{distro-id}/` | Genel bakış, dağıtımın kimler için uygun olduğu, öne çıkan özellikler, ilk adım tavsiyesi, teknik özellikler, resmi site, benzer dağıtımlar ve seçiciye yönlendirme. |
-| Linuxunu Seç | [`/chooser/`](https://pickfoss.github.io/chooser/) | [`/tr/chooser/`](https://pickfoss.github.io/tr/chooser/) | Deneyim, kullanım amacı, donanım, masaüstü tercihi, sürüm modeli, paket yöneticisi, özelleştirme, gizlilik, uzun süreli destek, imaj tabanlı sistemler, özgür yazılım politikası ve yeni donanım konularında 12 soruluk bir test. En uygun beş dağıtımı gerekçeleriyle sıralar ve sayfalarına bağlar. |
+| Linuxunu Seç | [`/chooser/`](https://pickfoss.github.io/chooser/) | [`/tr/chooser/`](https://pickfoss.github.io/tr/chooser/) | İki seçenek var: 8 soruluk hızlı test ya da 18 soruluk detaylı test. Detaylı mod paket yöneticisi, özelleştirme, özgür yazılım politikası, yeni donanım ve görme engeli dahil erişilebilirlik soruları ekler. İkisi de en uygun beş dağıtımı gerekçeleriyle sıralar; her sonucun bir paylaş düğmesi vardır ve bu düğme PickFOSS logolu kart ile aynı sonucu açan bağlantı üretir. |
 | Neden FOSS? | [`/why/`](https://pickfoss.github.io/why/) | [`/tr/why/`](https://pickfoss.github.io/tr/why/) | Yedi bağlantılı bölüm: `#open-source` (terimler ve tanımlar), `#why-it-matters` (dört özgürlük, faydalar ve tescilli ile açık kaynak karşılaştırması), `#linux`, `#public-sector` (bağımsızlık ve geçiş), `#pardus`, `#choosing` ve `#getting-started`. |
 | Rehberler | [`/articles/`](https://pickfoss.github.io/articles/) | [`/tr/articles/`](https://pickfoss.github.io/tr/articles/) | Rehber kütüphanesi. Sabitlenmiş rehberler en üstte. Seviye rozetleri, okuma süreleri ve öne çıkan rehber paneli var. Uygulama ve dağıtım sayfalarına bağlantı verir. |
 | Rehber detayı | `/articles/{article-id}/` | `/tr/articles/{article-id}/` | Breadcrumb, başlık, seviye, okuma süresi, yayın ve güncelleme tarihleri, öne çıkan maddeler, içindekiler, tam metin, kopyalanabilir kod blokları, tablolar, çağrı kutuları, gömülü videolar, dış kaynaklar, kaynakça, ilgili rehberler ve `Article` ile `BreadcrumbList` yapılandırılmış verisi. |
@@ -81,6 +81,9 @@ Rehberler İngilizce ve Türkçe olarak yayınlanıyor ve zamanla yenileri eklen
 | [Hacking ve Sızma Testi](https://pickfoss.github.io/tr/categories/hacking/) | Keşif ve tarama, sömürü ve parola denetimi, adli analiz ve tersine mühendislik |
 | [Eğitim ve Bilim](https://pickfoss.github.io/tr/categories/education/) | Öğrenme ve çalışma, bilim ve matematik, başvuru kaynakları ve sözlükler |
 | [Sanallaştırma ve Bulut](https://pickfoss.github.io/tr/categories/virtualization/) | Hipervizörler ve sanal makineler, konteynerler ve orkestrasyon, bulut ve kendi sunucunu barındırma |
+| [Haritalar ve Coğrafi Veri](https://pickfoss.github.io/tr/categories/maps/) | Navigasyon ve harita görüntüleyiciler, CBS ve mekânsal analiz, OpenStreetMap ve saha haritacılığı |
+| [Akıllı Ev ve IoT](https://pickfoss.github.io/tr/categories/smarthome/) | Otomasyon ve merkezler, cihaz yazılımı ve sensörler, kamera, ses ve güvenlik |
+| [Kişisel Sağlık ve Takip](https://pickfoss.github.io/tr/categories/health/) | Spor ve aktivite, sağlık ve alışkanlık takibi, tıbbi kayıt ve görüntüleme |
 
 İngilizce kategori sayfaları kökte aynı slug ile duruyor, örnek olarak `/categories/terminal/`. Tüm slug'lar iki dilde de İngilizce. Sadece `/tr/` öneki değişiyor.
 
@@ -88,7 +91,7 @@ Rehberler İngilizce ve Türkçe olarak yayınlanıyor ve zamanla yenileri eklen
 
 - **Prerender:** her URL build sırasında tam HTML olarak yazılıyor. Arama motorları JavaScript çalıştırmadan içeriğin tamamını görüyor. Tarayıcıda görünüm aynı. CSS, fontlar, tema ve işaretleme değişmiyor.
 - **Temiz URL'ler:** normal sayfalarda sorgu dizesi yok (`/apps/firefox/`, `/categories/`). İngilizce kökte, Türkçe `/tr/` altında. Tüm yol parçaları ve slug'lar iki dilde de İngilizce.
-- **SEO:** benzersiz başlık ve meta açıklamalar, kendine referans veren canonical URL'ler, `hreflang` (`en`, `tr`, `x-default`), Open Graph ve Twitter kartları, `article:*` meta etiketleri, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, offers içeren SoftwareApplication ve Article), `robots.txt`, 1.298 URL'lik `sitemap.xml`, iki dilli RSS akışları ve `llms.txt`.
+- **SEO:** benzersiz başlık ve meta açıklamalar, kendine referans veren canonical URL'ler, `hreflang` (`en`, `tr`, `x-default`), Open Graph ve Twitter kartları, `article:*` meta etiketleri, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, offers içeren SoftwareApplication ve Article), `robots.txt`, 1.514 URL'lik `sitemap.xml`, iki dilli RSS akışları ve `llms.txt`.
 - **Eski URL desteği:** `app.html?id=...`, `category.html?k=...` ve `index.html?lang=tr` gibi eski adresler hâlâ çalışıyor. `noindex, follow` bir sayfaya düşüyor oradan temiz adrese gidiyorsun. GitHub Pages sunucu tarafında 301 gönderemediği için yönlendirme tarayıcıda oluyor.
 - **Sürekli teslim:** `main` dalına her push'ta GitHub Actions build alıyor, doğruluyor ve yayınlıyor.
 - **Statik varlıklar yerinde kalıyor:** `assets/` altındaki dosyalar `dist/` içine bayt bayt kopyalanıyor. Doğrulama betiği her build'de SHA-256 kontrolü yapıyor.
@@ -132,7 +135,7 @@ Türkçe `/tr/` altında ve tüm parçalar İngilizce:
 | Rehberler | `/tr/articles/` |
 | Rehber | `/tr/articles/{article-id}/` |
 
-Her sayfa iki dilde de var. 649 rota çarpı 2 eşittir 1.298 indekslenebilir URL. Üstüne `/404.html` ve 12 eski URL yönlendirme sayfası ekleniyor.
+Her sayfa iki dilde de var. 757 rota çarpı 2 eşittir 1.514 indekslenebilir URL. Üstüne `/404.html` ve 12 eski URL yönlendirme sayfası ekleniyor.
 
 ### Yönlendirmeler ve dil davranışı
 
@@ -184,9 +187,9 @@ Her sayfa iki dilde de var. 649 rota çarpı 2 eşittir 1.298 indekslenebilir UR
 | `assets/js/core/layout.js` | Üst bilgi, alt bilgi, gezinme, dil ve tema kontrolleri. |
 | `assets/js/core/seo.js` | Meta etiketleri, canonical, hreflang, Open Graph ve JSON-LD. |
 | `assets/js/core/ui.js`, `store.js`, `theme.js`, `icons.js` | Ortak arayüz yardımcıları, depolama, tema yönetimi ve SVG simgeleri. |
-| `assets/js/data/apps/*.js` | Kategoriye göre gruplanmış uygulama kataloğu. Toplam 555 uygulama. |
+| `assets/js/data/apps/*.js` | Kategoriye göre gruplanmış uygulama kataloğu. Toplam 660 uygulama. |
 | `assets/js/data/distros.js` | Dağıtım kataloğu ve karşılaştırma verileri. 60 dağıtım. |
-| `assets/js/data/categories.js` | Alt kategorileriyle 15 kategori. |
+| `assets/js/data/categories.js` | Alt kategorileriyle 18 kategori. |
 | `assets/js/data/articles.js` | Uzun rehberlerin iki dilli içeriği ve meta verileri. |
 | `assets/js/data/developers.js` | Proje üyeleri. |
 | `assets/js/data/flatpak.js` | Arama için Flathub yardımcı verileri. |
@@ -206,7 +209,7 @@ Her sayfa iki dilde de var. 649 rota çarpı 2 eşittir 1.298 indekslenebilir UR
 1. **Site verisini yükleme.** `build.mjs` içeride JSDOM çalıştırıp `config.js`, `routes.js`, `store.js` ve `data/` dosyalarını okur. Sonra uygulamaları, dağıtımları, kategorileri ve rehberleri toplar.
 2. **Prerender.** Her sayfa türü ve dil için bir JSDOM penceresi açılır. Bu pencerede `history.replaceState` ve `LP.boot.render(page)` her kayıt için gerçek sayfa kodunu çalıştırır. Sonuç `document.documentElement.outerHTML` ile yazılır. Tarayıcının gördüğü işaretlemenin aynısı çıkar.
 3. **Son işlem.** Sayfa içindeki varlık yolları köke göre mutlak hale gelir (`/assets/...`). Script'lere `defer` eklenir. Eski URL yönlendirme betiği `<head>` içine konur. RSS autodiscovery bağlantıları eklenir. Artık gereksiz olan "JavaScript gerekli" `<noscript>` notu kaldırılır.
-4. **Dosyaları yazma.** `dist/` içine tüm HTML sayfaları, 1.298 URL'lik `sitemap.xml` ve `hreflang` alternatifleriyle `lastmod` değerleri, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, gerekiyorsa `CNAME`, `.nojekyll`, eski URL yönlendirme sayfaları, `legacy-redirect.js` ve `assets/` kopyası yazılır.
+4. **Dosyaları yazma.** `dist/` içine tüm HTML sayfaları, 1.514 URL'lik `sitemap.xml` ve `hreflang` alternatifleriyle `lastmod` değerleri, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, gerekiyorsa `CNAME`, `.nojekyll`, eski URL yönlendirme sayfaları, `legacy-redirect.js` ve `assets/` kopyası yazılır.
 5. **Doğrulama.** `verify.mjs` sitemap dosyalarının varlığını, canonical, hreflang, Open Graph, robots ve JSON-LD değerlerinin tutarlılığını, kırık iç bağlantı olup olmadığını, RSS ve sitemap XML'inin geçerliliğini ve statik varlıkların kaynak dosyalarla bayt bayt aynı olduğunu kontrol eder.
 
 ## Yerel geliştirme
@@ -227,7 +230,7 @@ npm run preview
 
 Birkaç not:
 
-- Build yaklaşık 17-20 saniye sürüyor ve 1.299 HTML sayfası üretiyor.
+- Build yaklaşık 17-20 saniye sürüyor ve 1.515 HTML sayfası üretiyor.
 - Kökteki `*.html` dosyaları geliştirme şablonu. Depo kökünü sunmak yerine `dist/` çıktısını önizle.
 - Build `CNAME` dosyasını `assets/js/core/config.js` içindeki `LP.config.siteUrl` değerinden alıyor. Şu an `https://pickfoss.github.io`. Host `.github.io` ise `CNAME` dosyası hiç yazılmıyor. Başka bir alan adına geçersen bu değeri değiştir.
 - Sitemap `lastmod` değerleri rehberlerde `published` ve `updated` tarihlerinden, diğer sayfalarda git geçmişinden geliyor. `fetch-depth: 0` olmadan yapılan shallow clone build tarihine düşer. Workflow tam geçmişi çekiyor.
@@ -270,7 +273,7 @@ GitHub Actions gerisini hallediyor:
 
 `npm run verify` her build'den sonra şunlara bakıyor:
 
-- 1.299 HTML sayfası (1.298 sitemap URL'si ve 404), 47.145 iç bağlantı, 120 statik varlık ve 1.299 JSON-LD bloğu.
+- 1.515 HTML sayfası (1.514 sitemap URL'si ve 404), 51.869 iç bağlantı, 123 statik varlık ve 1.515 JSON-LD bloğu.
 - Her sayfada doğru `lang`, `<title>`, meta açıklama, `robots`, canonical, `hreflang` (`en`, `tr`, `x-default`), `og:url`, `og:title`, `og:description`, `og:image` ve `twitter:card`.
 - Sayfaya özel JSON-LD: `SoftwareApplication`, `Article`, `CollectionPage` ve `SearchResultsPage` gibi.
 - Sitemap `loc`, `lastmod` ve alternatif değerlerinin tutarlılığı ve dosya eşleşmesi. RSS geçerliliği. `robots.txt`. Yönlendirme sayfalarında `noindex, follow`.

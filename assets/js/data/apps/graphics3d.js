@@ -1211,67 +1211,6 @@ window.LP.data.addApps([
     }
   },
   {
-    "id": "qgis",
-    "categoryId": "graphics3d",
-    "subcategoryId": "visualization",
-    "name": "QGIS",
-    "license": "GPL-2.0",
-    "url": "https://qgis.org/",
-    "tags": [
-      "Coğrafi",
-      "Harita",
-      "GIS"
-    ],
-    "summary": {
-      "tr": "Harita oluşturmak ve mekânsal verileri analiz etmek için kapsamlı coğrafi bilgi sistemi.",
-      "en": "A comprehensive geographic information system for creating maps and analysing spatial data."
-    },
-    "description": {
-      "tr": "QGIS; vektör ve raster verileri görüntüleyip düzenlemenize, katmanları sembolize etmenize ve mekânsal sorgular çalıştırmanıza olanak tanır. Eklentilerle hidroloji, ulaşım ve şehir planlama iş akışlarına genişletilebilir.",
-      "en": "QGIS views and edits vector and raster data, styles layers, and runs spatial queries. Plugins extend it to hydrology, transport, and urban planning workflows."
-    },
-    "install": [
-      {
-        "label": "APT (Debian/Ubuntu)",
-        "cmd": "sudo apt install qgis",
-        "hint": "apt"
-      },
-      {
-        "label": "Fedora",
-        "cmd": "sudo dnf install qgis",
-        "hint": "dnf"
-      }
-    ],
-    "type": "GUI",
-    "docsUrl": "https://qgis.org/",
-    "usage": {
-      "tr": {
-        "steps": [
-          "Uygulamayı uygulama menüsünden veya `qgis` komutuyla başlatın.",
-          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
-        ],
-        "tips": [
-          {
-            "cmd": "qgis",
-            "desc": "QGIS uygulamasını komut satırından başlatır"
-          }
-        ]
-      },
-      "en": {
-        "steps": [
-          "Launch the app from your application menu or with the `qgis` command.",
-          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
-        ],
-        "tips": [
-          {
-            "cmd": "qgis",
-            "desc": "Launch QGIS from the command line"
-          }
-        ]
-      }
-    }
-  },
-  {
     "id": "gnuplot",
     "categoryId": "graphics3d",
     "subcategoryId": "visualization",

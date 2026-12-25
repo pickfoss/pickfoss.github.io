@@ -124,13 +124,13 @@ LP.data.setUi({
       terminalName: "linux — zsh",
       terminalComment: "# Debian · resmî depo",
       terminalInstall: "sudo apt install libreoffice",
-      terminalNote: "# 15 kategori, tek bir düzenli rehber",
+      terminalNote: "# 18 kategori, tek bir düzenli rehber",
       statCategories: "kategori",
       statApps: "uygulama",
       statOpenSource: "açık kaynak",
       categoriesTitle: "Kategoriler",
       categoriesLead:
-        "Günlük iş akışınıza göre düzenlenmiş on beş başlık. Her kategori kendi alt başlıklarında uzmanlaşır.",
+        "Günlük iş akışınıza göre düzenlenmiş on sekiz başlık. Her kategori kendi alt başlıklarında uzmanlaşır.",
       allCategories: "Tüm kategoriler",
       featuredTitle: "Öne çıkan araçlar",
       featuredLead:
@@ -164,7 +164,7 @@ LP.data.setUi({
       toolDistrosText: "Masaüstü ve sunucu için 60 dağıtımın tanıtımı; tabanı, paket yöneticisi, masaüstü ortamı, kolaylık düzeyi ve kimler için uygun olduğu.",
       toolDistrosCta: "Dağıtımları incele",
       toolChooserTitle: "Linuxunu Seç",
-      toolChooserText: "Deneyiminiz, amacınız, donanımınız ve tercihleriniz için on iki kısa soru. Sonuçta en uygun beş dağıtım, uyum oranı ve gerekçeleriyle.",
+      toolChooserText: "8 soruluk hızlı test ya da 18 soruluk detaylı test. Sonuçta en uygun beş dağıtım, uyum oranı, gerekçeleri ve paylaşılabilir kartıyla.",
       toolChooserCta: "Testi başlat",
       toolSearchTitle: "Uygulama Ara",
       toolSearchText: "Bir uygulamanın adını yazın; Flathub dizininde olup olmadığını, kurulum komutunu ve varsa açık kaynak alternatiflerini görün.",
@@ -384,7 +384,7 @@ LP.data.setUi({
       chooseNote:
         "Ubuntu da geniş topluluğu ve zengin belgeleriyle güçlü bir seçenektir. Ancak Canonical bağlantısı nedeniyle PickFOSS önerilerinde ikinci planda tutulur; dağıtımlar listesinde yer almaya devam eder.",
       chooseCta: "Dağıtımları karşılaştır",
-      chooserCta: "12 soruda sana uygun olanı bul",
+      chooserCta: "8 ya da 18 soruda sana uygun olanı bul",
       chooseDistroCta: "İncele",
       startEyebrow: "İlk adımlar",
       startTitle: "Özgür yazılıma nasıl başlanır?",
@@ -400,7 +400,7 @@ LP.data.setUi({
         "Bir uygulamanın Linux'ta olup olmadığını merak ederseniz Uygulama Ara sayfasında arayın; yoksa özgür alternatiflerini görün.",
       ctaTitle: "Özgür yazılımı keşfetmeye hazır mısınız?",
       ctaText:
-        "Kategorilerden günlük işlerinize uygun uygulamaları bulun, dağıtımları karşılaştırın veya 12 soruluk seçiciyle size en yakın Linux'u öğrenin.",
+        "Kategorilerden günlük işlerinize uygun uygulamaları bulun, dağıtımları karşılaştırın veya 8 ya da 18 soruluk seçiciyle size en yakın Linux'u öğrenin.",
       ctaPrimary: "Kategorilere göz at",
       ctaSecondary: "Linuxunu Seç",
       ctaTertiary: "Uygulama Ara"
@@ -459,7 +459,7 @@ LP.data.setUi({
       introP1:
         "PickFOSS; Linux dağıtımlarında günlük işlerinizi görecek açık kaynak uygulamaları tek bir düzen içinde toplar. Her kayıt; kısa bir tanıtım, lisans bilgisi, resmî bağlantılar, dağıtıma göre kurulum komutları ve temel kullanım notları içerir.",
       introP2:
-        "Amaç yeni bir paket deposu ya da mağaza oluşturmak değil; var olan, bakımı süren ve lisansı açık projeleri anlaşılır biçimde karşılaştırmak. Rehber; uygulama kataloğunun yanında dağıtım karşılaştırması, 12 soruluk dağıtım seçici ve Flathub destekli uygulama araması da sunar. Çevrimdışı da çalışır; tüm içerik ve arayüz dosyaları yereldir.",
+        "Amaç yeni bir paket deposu ya da mağaza oluşturmak değil; var olan, bakımı süren ve lisansı açık projeleri anlaşılır biçimde karşılaştırmak. Rehber; uygulama kataloğunun yanında dağıtım karşılaştırması, 8 ya da 18 soruluk dağıtım seçici ve Flathub destekli uygulama araması da sunar. Çevrimdışı da çalışır; tüm içerik ve arayüz dosyaları yereldir.",
       fossTitle: "Özgür yazılımın dört özgürlüğü",
       fossP1:
         "Özgür yazılım bir fiyat değil, bir özgürlük meselesidir. Free Software Foundation'ın tanımına göre bir programın özgür sayılması için dört temel özgürlüğü sağlaması gerekir:",
@@ -495,13 +495,13 @@ LP.data.setUi({
         "Eksik bir uygulama, güncelliğini yitirmiş bir komut veya hatalı bir bağlantı fark ettiyseniz proje ekibiyle iletişime geçebilirsiniz. Düzeltmeler yayına alınmadan önce ilgili dağıtımın resmî belgeleriyle karşılaştırılır.",
       feature1Title: "Uygulama rehberi",
       feature1Text:
-        "On beş kategoride beş yüzden fazla açık kaynak uygulama; her biri için açıklama, lisans, resmî bağlantı, dağıtıma göre kurulum komutu ve kullanım notları.",
+        "On sekiz kategoride altı yüz altmış açık kaynak uygulama; her biri için açıklama, lisans, resmî bağlantı, dağıtıma göre kurulum komutu ve kullanım notları.",
       feature2Title: "Dağıtım karşılaştırması",
       feature2Text:
         "Altmış Linux dağıtımının tabanı, paket yöneticisi, masaüstü ortamı, kolaylık düzeyi ve kimlere uygun olduğu tek yerde.",
       feature3Title: "Linuxunu Seç",
       feature3Text:
-        "On iki kısa soruda deneyim, amaç, donanım ve tercihlere göre en uygun beş dağıtımı gerekçeleriyle sıralayan seçici.",
+        "8 soruluk hızlı ya da 18 soruluk detaylı testle en uygun beş dağıtımı gerekçeleriyle sıralayan, sonucu paylaşılabilir kartla sunan seçici.",
       feature4Title: "Uygulama Ara",
       feature4Text:
         "Flathub dizininde canlı arama; bulunamayan uygulamalar için açık kaynak alternatifler ve kopyalanabilir kurulum komutları.",
@@ -689,12 +689,52 @@ LP.data.setUi({
 
     chooser: {
       title: "Linuxunu Seç",
-      lead: "Kullanım alışkanlıklarınıza ve donanımınıza göre en uygun Linux dağıtımını bulun. On iki kısa soru sonunda en yüksek uyumu yakalayan beş dağıtım, gerekçeleriyle listelenir.",
+      lead: "Kullanım alışkanlıklarınıza ve donanımınıza göre size en uygun Linux dağıtımını bulun. İsterseniz 8 soruluk hızlı testi, isterseniz 18 soruluk detaylı testi çözün; sonunda en yüksek uyumu yakalayan beş dağıtım gerekçeleriyle listelenir.",
       introTitle: "Nasıl çalışır?",
-      introPoint1: "On iki kısa soru, yaklaşık iki dakika.",
-      introPoint2: "Yanıtlar yalnızca tarayıcınızda işlenir; hiçbir yere gönderilmez.",
-      introPoint3: "Sonuçta en uygun beş dağıtım, uyum yüzdesi ve gerekçeleriyle gösterilir.",
+      introPoint1: "Hızlı test 8 soru, detaylı test 18 soru.",
+      introPoint2: "Yanıtlar yalnızca tarayıcınızda işlenir; siz paylaşmadıkça hiçbir yere gönderilmez.",
+      introPoint3: "Sonunda en uygun beş dağıtımı uyum yüzdesi ve gerekçeleriyle görürsünüz; sonucu tek tıkla paylaşabilirsiniz.",
       start: "Testi başlat",
+      startSimple: "Teste başla",
+      startSimpleMeta: "8 soru · yaklaşık 1 dakika",
+      simpleTitle: "Hızlı test",
+      simpleDesc: "Birkaç temel soruyla hızlıca size en uygun beş dağıtımı görün.",
+      startDetailed: "Detaylı teste başla",
+      startDetailedMeta: "18 soru · yaklaşık 3 dakika",
+      detailedTitle: "Detaylı test",
+      detailedDesc: "Paket yöneticisi, özelleştirme, özgür yazılım, erişilebilirlik ve daha fazlasıyla daha isabetli bir sonuç alın.",
+      modeSimpleBadge: "Hızlı test · 8 soru",
+      modeDetailedBadge: "Detaylı test · 18 soru",
+      simpleLabel: "Hızlı test",
+      detailedLabel: "Detaylı test",
+      sharedLoaded: "Paylaşılan sonuç yüklendi.",
+      sharedBadge: "Paylaşılan sonuç",
+      changeMode: "Modu değiştir",
+      shareAll: "Sonucunu paylaş",
+      shareButton: "Sonucunu paylaş",
+      shareFor: "{name} sonucunu paylaş",
+      shareTitle: "Sonucunu paylaş",
+      shareLead: "PickFOSS logolu hazır kartı indirin ya da bu sonuçlara geri götüren bağlantıyı kopyalayın.",
+      sharePreparing: "Kart hazırlanıyor…",
+      shareCopyLink: "Bağlantıyı kopyala",
+      shareCopied: "Bağlantı kopyalandı",
+      shareCopyError: "Bağlantı kopyalanamadı. Adres çubuğundaki bağlantıyı elle kopyalayabilirsiniz.",
+      shareDownload: "Kartı indir (PNG)",
+      shareNative: "Paylaş",
+      shareClose: "Kapat",
+      shareLinkLabel: "Paylaşım bağlantısı",
+      shareNote: "Bağlantıyı açan kişi aynı yanıtlarla aynı sonucu görür. Yanıtlarınız sunucuya gönderilmez.",
+      shareCardAlt: "PickFOSS Linux seçici sonuç kartı",
+      shareCardHeadline: "Sana en uygun 5 Linux dağıtımı",
+      shareCardSubSimple: "8 soruluk hızlı test sonucu",
+      shareCardSubDetailed: "18 soruluk detaylı test sonucu",
+      shareCardFooter: "Sen de dene: pickfoss.github.io/chooser",
+      shareCardBrand: "PickFOSS — bağımsız açık kaynak ve Linux rehberi",
+      shareCardMatch: "uyum",
+      shareImageName: "pickfoss-linux-sonucum.png",
+      promoTitle: "PickFOSS'u keşfedin",
+      promoText: "Açık kaynak uygulamalar, Linux dağıtımları ve ayrıntılı rehberler tek yerde.",
+      promoLink: "Rehbere göz at",
       step: "Soru {n} / {total}",
       progressLabel: "İlerleme",
       back: "Geri",
@@ -733,8 +773,26 @@ LP.data.setUi({
       reasonFreedomStrict: "Yalnızca özgür yazılım ilkesine sıkı biçimde bağlıdır.",
       reasonFreedomImportant: "Özgür yazılımı önceler, donanım uyumluluğunu da gözetir.",
       reasonNewHardware: "Yeni donanımlar için güncel çekirdek ve sürücülerle gelir.",
+      reasonA11yScreenreader: "Ekran okuyucu Orca ve erişilebilirlik araçları kutudan gelir.",
+      reasonA11yLowVision: "Büyütme, yüksek kontrast ve okunaklı arayüz seçenekleri sunar.",
+      reasonWindows: "Windows uygulamaları ve oyunlar için hazır uyumluluk araçlarıyla gelir.",
+      reasonLocal: "Türkçe dil desteği ve yerel topluluk güçlüdür.",
+      reasonLight: "Sınırlı disk alanında hafif kalır.",
+      reasonTouch: "Dokunmatik ekran ve tablet kullanımına uygun masaüstü sunar.",
+      reasonPaidSupport: "Kurumsal destek ve uzun süreli bakım seçenekleri vardır.",
+      reasonFreeSoftware: "Özgür yazılım tercihinize uyar.",
       reasonMatureHardware: "Mevcut veya eski donanımda kararlı ve hafif çalışır.",
       computeError: "Sonuçlar şu anda hesaplanamadı. Lütfen testi baştan başlatıp yeniden deneyin.",
+      simpleQuestionIds: [
+        "experience",
+        "purpose",
+        "hardware",
+        "desktop",
+        "release",
+        "privacy",
+        "support",
+        "atomic"
+      ],
       questions: [
         {
           id: "experience",
@@ -1065,6 +1123,133 @@ LP.data.setUi({
             }
           ]
         }
+        ,
+        {
+          id: "accessibility",
+          title: "Görme engeliniz veya erişilebilirlik ihtiyacınız var mı?",
+          options: [
+            {
+              value: "none",
+              label: "Hayır",
+              desc: "Erişilebilirlikle ilgili özel bir ihtiyacım yok."
+            },
+            {
+              value: "screenreader",
+              label: "Evet, ekran okuyucu kullanıyorum",
+              desc: "Orca gibi ekran okuyucuların kutudan hazır gelmesini ve masaüstünün buna uygun olmasını istiyorum."
+            },
+            {
+              value: "lowvision",
+              label: "Evet, büyütme veya yüksek kontrast istiyorum",
+              desc: "Ekran büyütme, yüksek kontrast ve okunaklı arayüz benim için öncelikli."
+            }
+          ]
+        },
+        {
+          id: "windowsApps",
+          title: "Windows uygulamalarına veya oyunlarına ihtiyacınız var mı?",
+          options: [
+            {
+              value: "essential",
+              label: "Evet, olmazsa olmaz",
+              desc: "Office dosyaları, oyunlar veya alıştığım Windows programları için güçlü uyumluluk istiyorum."
+            },
+            {
+              value: "some",
+              label: "Bazen gerekebilir",
+              desc: "Çoğu işimi açık kaynak alternatiflerle yaparım ama ara sıra gerekebilir."
+            },
+            {
+              value: "no",
+              label: "Hayır, açık kaynak alternatifler yeterli",
+              desc: "Tamamen açık kaynak araçlarla çalışmak istiyorum."
+            }
+          ]
+        },
+        {
+          id: "localSupport",
+          title: "Türkçe dil desteği ve yerel topluluk sizin için önemli mi?",
+          options: [
+            {
+              value: "essential",
+              label: "Evet, önceliğim",
+              desc: "Türkçe belge, topluluk ve mümkünse resmî yerel destek istiyorum."
+            },
+            {
+              value: "nice",
+              label: "İyi olur ama şart değil",
+              desc: "Türkçe topluluk önemli, gerektiğinde İngilizce kaynaklarla da ilerlerim."
+            },
+            {
+              value: "no",
+              label: "Fark etmez",
+              desc: "İngilizce kaynaklarla rahatım."
+            }
+          ]
+        },
+        {
+          id: "diskSpace",
+          title: "Disk alanınız sınırlı mı?",
+          options: [
+            {
+              value: "tight",
+              label: "Evet, 32 GB civarı",
+              desc: "Kurulum ve güncellemeler için yerim dar; hafif bir sistem istiyorum."
+            },
+            {
+              value: "normal",
+              label: "64 GB ve üzeri yeterli",
+              desc: "Standart bir kurulum bana yeter."
+            },
+            {
+              value: "noLimit",
+              label: "Sorun değil",
+              desc: "Disk alanı benim için kısıt değil."
+            }
+          ]
+        },
+        {
+          id: "touchDevice",
+          title: "Dokunmatik ekranlı veya 2'si 1 arada bir cihaz mı kullanıyorsunuz?",
+          options: [
+            {
+              value: "yes",
+              label: "Evet",
+              desc: "Dokunmatik giriş ve tablet modu benim için önemli."
+            },
+            {
+              value: "no",
+              label: "Hayır",
+              desc: "Klasik fare ve klavye kullanacağım."
+            },
+            {
+              value: "unsure",
+              label: "Emin değilim",
+              desc: "İleride kullanabilirim."
+            }
+          ]
+        },
+        {
+          id: "paidSupport",
+          title: "Kurumsal veya ücretli destek gerekli mi?",
+          options: [
+            {
+              value: "essential",
+              label: "Evet, SLA'lı destek gerekli",
+              desc: "Sorumlu bir muhatap, güvenlik yaması taahhüdü ve kurumsal destek istiyorum."
+            },
+            {
+              value: "nice",
+              label: "Olursa iyi olur",
+              desc: "Topluluk desteği yeterli ama kurumsal seçenek de bulunsun."
+            },
+            {
+              value: "no",
+              label: "Gerekmez",
+              desc: "Topluluk desteğiyle idare ederim."
+            }
+          ]
+        }
       ]
     },
 
@@ -1245,13 +1430,13 @@ LP.data.setUi({
       terminalName: "linux — zsh",
       terminalComment: "# Debian · official repository",
       terminalInstall: "sudo apt install libreoffice",
-      terminalNote: "# 15 categories, one orderly guide",
+      terminalNote: "# 18 categories, one orderly guide",
       statCategories: "categories",
       statApps: "applications",
       statOpenSource: "open source",
       categoriesTitle: "Categories",
       categoriesLead:
-        "Fifteen headings organised around everyday work. Each category is split into focused subcategories.",
+        "Eighteen headings organised around everyday work. Each category is split into focused subcategories.",
       allCategories: "All categories",
       featuredTitle: "Featured tools",
       featuredLead:
@@ -1285,7 +1470,7 @@ LP.data.setUi({
       toolDistrosText: "Sixty distributions for desktop and server: their base, package manager, desktop environment, ease of use, and who they suit.",
       toolDistrosCta: "Browse distributions",
       toolChooserTitle: "Choose Your Linux",
-      toolChooserText: "Twelve short questions about experience, purpose, hardware, and preferences. The result lists your top five distros with match scores and reasons.",
+      toolChooserText: "An 8-question quick quiz or an 18-question detailed one. The result lists your top five distros with match scores, reasons, and a shareable card.",
       toolChooserCta: "Start the quiz",
       toolSearchTitle: "Find an App",
       toolSearchText: "Type an app name to check whether it is on the Flathub index, copy its install command, and see open-source alternatives when it is not.",
@@ -1503,7 +1688,7 @@ LP.data.setUi({
       chooseNote:
         "Ubuntu is also a strong option with a large community and extensive documentation. However, because of its Canonical ties it is kept in the background in PickFOSS suggestions; it remains available in the distributions list.",
       chooseCta: "Compare distributions",
-      chooserCta: "Find your match in 12 questions",
+      chooserCta: "Find your match in 8 or 18 questions",
       chooseDistroCta: "Explore",
       startEyebrow: "First steps",
       startTitle: "How do you get started with free software?",
@@ -1519,7 +1704,7 @@ LP.data.setUi({
         "If you wonder whether an app is available on Linux, search for it on the Find an App page; if it is not, see the free alternatives.",
       ctaTitle: "Ready to explore free software?",
       ctaText:
-        "Find applications for your daily work in the categories, compare distributions, or take the 12-question quiz to see which Linux fits you best.",
+        "Find applications for your daily work in the categories, compare distributions, or take the 8 or 18-question quiz to see which Linux fits you best.",
       ctaPrimary: "Browse categories",
       ctaSecondary: "Choose Your Linux",
       ctaTertiary: "Find an App"
@@ -1578,7 +1763,7 @@ LP.data.setUi({
       introP1:
         "PickFOSS brings together open-source applications that cover everyday work on Linux distributions. Every entry includes a short summary, licence information, official links, distribution-specific install commands, and basic usage notes.",
       introP2:
-        "The goal is not to build another package repository or store, but to compare existing, maintained, openly licensed projects in a readable format. Alongside the app catalogue, the guide also offers a distribution comparison, a 12-question distro chooser, and Flathub-powered app search. It works offline too: all content and interface files are local.",
+        "The goal is not to build another package repository or store, but to compare existing, maintained, openly licensed projects in a readable format. Alongside the app catalogue, the guide also offers a distribution comparison, an 8 or 18-question distro chooser, and Flathub-powered app search. It works offline too: all content and interface files are local.",
       fossTitle: "The four freedoms of free software",
       fossP1:
         "Free software is about liberty, not price. According to the Free Software Foundation, a program is free software if it grants four essential freedoms:",
@@ -1614,13 +1799,13 @@ LP.data.setUi({
         "If you notice a missing application, an outdated command, or a broken link, you can get in touch with the project team. Corrections are checked against the distribution's official documentation before publication.",
       feature1Title: "Application guide",
       feature1Text:
-        "More than five hundred open-source applications across fifteen categories, each with a summary, licence, official links, distribution-specific install commands, and usage notes.",
+        "660 open-source applications across eighteen categories, each with a summary, licence, official links, distribution-specific install commands, and usage notes.",
       feature2Title: "Distribution comparison",
       feature2Text:
         "Sixty Linux distributions with their base, package manager, desktop environment, ease of use, and who they suit in one place.",
       feature3Title: "Choose Your Linux",
       feature3Text:
-        "A twelve-question quiz that ranks your best five distributions with reasons, based on experience, purpose, hardware, and preferences.",
+        "A chooser with an 8-question quick quiz and an 18-question detailed quiz that ranks your best five distributions with reasons and offers a shareable result card.",
       feature4Title: "Find an App",
       feature4Text:
         "Live search across the Flathub index, with open-source alternatives for missing apps and copyable install commands.",
@@ -1808,12 +1993,52 @@ LP.data.setUi({
 
     chooser: {
       title: "Choose Your Linux",
-      lead: "Find the Linux distribution that fits your habits and hardware. After twelve short questions, the five closest matches are listed with the reasons behind them.",
+      lead: "Find the Linux distribution that fits your habits and hardware. Take the 8-question quick quiz or the 18-question detailed one and get your five closest matches with the reasons behind them.",
       introTitle: "How it works",
-      introPoint1: "Twelve short questions, about two minutes.",
-      introPoint2: "Answers are processed only in your browser and are never sent anywhere.",
-      introPoint3: "At the end, your top five distributions appear with a match score and reasons.",
+      introPoint1: "The quick quiz has 8 questions and the detailed one has 18.",
+      introPoint2: "Answers are processed only in your browser and are never sent anywhere unless you share them.",
+      introPoint3: "At the end you see your top five distributions with match scores and reasons, and you can share the result in one click.",
       start: "Start the quiz",
+      startSimple: "Start the quiz",
+      startSimpleMeta: "8 questions · about 1 minute",
+      simpleTitle: "Quick quiz",
+      simpleDesc: "Answer a few key questions and quickly see your five closest matches.",
+      startDetailed: "Start the detailed quiz",
+      startDetailedMeta: "18 questions · about 3 minutes",
+      detailedTitle: "Detailed quiz",
+      detailedDesc: "Get a more accurate result with package manager, customisation, free software, accessibility and more.",
+      modeSimpleBadge: "Quick quiz · 8 questions",
+      modeDetailedBadge: "Detailed quiz · 18 questions",
+      simpleLabel: "Quick quiz",
+      detailedLabel: "Detailed quiz",
+      sharedLoaded: "Shared result loaded.",
+      sharedBadge: "Shared result",
+      changeMode: "Change mode",
+      shareAll: "Share your result",
+      shareButton: "Share your result",
+      shareFor: "Share {name} result",
+      shareTitle: "Share your result",
+      shareLead: "Download a ready-made card with PickFOSS branding or copy the link that brings people back to these results.",
+      sharePreparing: "Preparing card…",
+      shareCopyLink: "Copy link",
+      shareCopied: "Link copied",
+      shareCopyError: "Could not copy the link. You can copy it manually from the address bar.",
+      shareDownload: "Download card (PNG)",
+      shareNative: "Share",
+      shareClose: "Close",
+      shareLinkLabel: "Share link",
+      shareNote: "Whoever opens the link sees the same result from the same answers. Your answers are never sent to a server.",
+      shareCardAlt: "PickFOSS Linux chooser result card",
+      shareCardHeadline: "Your top 5 Linux distributions",
+      shareCardSubSimple: "Result of the 8-question quick quiz",
+      shareCardSubDetailed: "Result of the 18-question detailed quiz",
+      shareCardFooter: "Try it yourself: pickfoss.github.io/chooser",
+      shareCardBrand: "PickFOSS — independent open source and Linux guide",
+      shareCardMatch: "match",
+      shareImageName: "pickfoss-linux-result.png",
+      promoTitle: "Explore PickFOSS",
+      promoText: "Open-source apps, Linux distributions and in-depth guides in one place.",
+      promoLink: "Browse the guide",
       step: "Question {n} of {total}",
       progressLabel: "Progress",
       back: "Back",
@@ -1852,8 +2077,26 @@ LP.data.setUi({
       reasonFreedomStrict: "Strictly committed to free-software principles.",
       reasonFreedomImportant: "Prioritises free software while considering hardware compatibility.",
       reasonNewHardware: "Ships current kernels and drivers for new hardware.",
+      reasonA11yScreenreader: "The Orca screen reader and accessibility tools come out of the box.",
+      reasonA11yLowVision: "Offers magnification, high contrast and readable interface options.",
+      reasonWindows: "Comes with ready compatibility tools for Windows applications and games.",
+      reasonLocal: "Strong Turkish language support and local community.",
+      reasonLight: "Stays light on limited disk space.",
+      reasonTouch: "Ships a desktop suited to touchscreens and tablets.",
+      reasonPaidSupport: "Offers enterprise support and long-term maintenance options.",
+      reasonFreeSoftware: "Matches your free-software preference.",
       reasonMatureHardware: "Runs reliably and lightly on existing or older hardware.",
       computeError: "Results could not be calculated right now. Please start the quiz over and try again.",
+      simpleQuestionIds: [
+        "experience",
+        "purpose",
+        "hardware",
+        "desktop",
+        "release",
+        "privacy",
+        "support",
+        "atomic"
+      ],
       questions: [
         {
           id: "experience",
@@ -2181,6 +2424,133 @@ LP.data.setUi({
               value: "either",
               label: "Not sure",
               desc: "I will decide based on the hardware."
+            }
+          ]
+        }
+        ,
+        {
+          id: "accessibility",
+          title: "Do you have a visual impairment or an accessibility need?",
+          options: [
+            {
+              value: "none",
+              label: "No",
+              desc: "I do not have any specific accessibility needs."
+            },
+            {
+              value: "screenreader",
+              label: "Yes, I use a screen reader",
+              desc: "I want screen readers such as Orca to work out of the box on a desktop suited to them."
+            },
+            {
+              value: "lowvision",
+              label: "Yes, I want magnification or high contrast",
+              desc: "Screen magnification, high contrast and a readable interface are a priority for me."
+            }
+          ]
+        },
+        {
+          id: "windowsApps",
+          title: "Do you need Windows applications or games?",
+          options: [
+            {
+              value: "essential",
+              label: "Yes, they are a must",
+              desc: "I want strong compatibility for Office files, games or the Windows programs I am used to."
+            },
+            {
+              value: "some",
+              label: "Sometimes I might need them",
+              desc: "I can do most of my work with open-source alternatives but might need them occasionally."
+            },
+            {
+              value: "no",
+              label: "No, open-source alternatives are enough",
+              desc: "I want to work entirely with open-source tools."
+            }
+          ]
+        },
+        {
+          id: "localSupport",
+          title: "Is Turkish language support and a local community important to you?",
+          options: [
+            {
+              value: "essential",
+              label: "Yes, it is a priority",
+              desc: "I want Turkish documentation, a community and official local support if possible."
+            },
+            {
+              value: "nice",
+              label: "Nice to have, but not essential",
+              desc: "A Turkish community matters, but I can also work with English resources when needed."
+            },
+            {
+              value: "no",
+              label: "Does not matter",
+              desc: "I am comfortable with English resources."
+            }
+          ]
+        },
+        {
+          id: "diskSpace",
+          title: "Is your disk space limited?",
+          options: [
+            {
+              value: "tight",
+              label: "Yes, around 32 GB",
+              desc: "I am short on space for installation and updates and want a lightweight system."
+            },
+            {
+              value: "normal",
+              label: "64 GB or more is fine",
+              desc: "A standard installation is enough for me."
+            },
+            {
+              value: "noLimit",
+              label: "Not a problem",
+              desc: "Disk space is not a constraint for me."
+            }
+          ]
+        },
+        {
+          id: "touchDevice",
+          title: "Are you using a touchscreen or 2-in-1 device?",
+          options: [
+            {
+              value: "yes",
+              label: "Yes",
+              desc: "Touch input and tablet mode matter to me."
+            },
+            {
+              value: "no",
+              label: "No",
+              desc: "I will use a regular mouse and keyboard."
+            },
+            {
+              value: "unsure",
+              label: "Not sure",
+              desc: "I might use one in the future."
+            }
+          ]
+        },
+        {
+          id: "paidSupport",
+          title: "Do you need enterprise or paid support?",
+          options: [
+            {
+              value: "essential",
+              label: "Yes, I need support with an SLA",
+              desc: "I want an accountable contact, a security patch commitment and enterprise support."
+            },
+            {
+              value: "nice",
+              label: "Nice to have",
+              desc: "Community support is enough, but an enterprise option should exist."
+            },
+            {
+              value: "no",
+              label: "Not needed",
+              desc: "I can manage with community support."
             }
           ]
         }

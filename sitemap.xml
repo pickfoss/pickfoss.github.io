@@ -433,6 +433,60 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://pickfoss.github.io/categories/maps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/categories/maps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/categories/maps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/categories/maps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/categories/maps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/categories/maps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/categories/maps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/categories/maps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/categories/smarthome/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/categories/smarthome/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/categories/smarthome/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/categories/smarthome/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/categories/smarthome/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/categories/smarthome/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/categories/smarthome/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/categories/smarthome/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/categories/health/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/categories/health/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/categories/health/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/categories/health/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/categories/health/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/categories/health/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/categories/health/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/categories/health/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://pickfoss.github.io/distros/pardus/</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/distros/pardus/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/distros/pardus/"/>
@@ -1652,6 +1706,42 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/articles/privacy-and-security-guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/articles/privacy-and-security-guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/articles/privacy-and-security-guide/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/articles/linux-terminal-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/articles/linux-terminal-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/articles/linux-terminal-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/articles/linux-terminal-guide/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/articles/linux-terminal-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/articles/linux-terminal-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/articles/linux-terminal-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/articles/linux-terminal-guide/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/articles/best-40-open-source-llms/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/articles/best-40-open-source-llms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/articles/best-40-open-source-llms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/articles/best-40-open-source-llms/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/articles/best-40-open-source-llms/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/articles/best-40-open-source-llms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/articles/best-40-open-source-llms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/articles/best-40-open-source-llms/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -4820,24 +4910,6 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/veusz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/veusz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/veusz/"/>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pickfoss.github.io/apps/qgis/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/qgis/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/qgis/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/qgis/"/>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pickfoss.github.io/tr/apps/qgis/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/qgis/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/qgis/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/qgis/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -11521,24 +11593,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pickfoss.github.io/apps/home-assistant/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/home-assistant/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/home-assistant/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/home-assistant/"/>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pickfoss.github.io/tr/apps/home-assistant/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/home-assistant/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/home-assistant/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/home-assistant/"/>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pickfoss.github.io/apps/nginx-proxy-manager/</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/nginx-proxy-manager/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/nginx-proxy-manager/"/>
@@ -11629,6 +11683,672 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://pickfoss.github.io/apps/qgis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/qgis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/qgis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/qgis/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/qgis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/qgis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/qgis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/qgis/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/gnome-maps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gnome-maps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gnome-maps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gnome-maps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/gnome-maps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gnome-maps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gnome-maps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gnome-maps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/marble/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/marble/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/marble/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/marble/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/marble/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/marble/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/marble/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/marble/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/organic-maps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/organic-maps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/organic-maps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/organic-maps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/organic-maps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/organic-maps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/organic-maps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/organic-maps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/qmapshack/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/qmapshack/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/qmapshack/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/qmapshack/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/qmapshack/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/qmapshack/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/qmapshack/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/qmapshack/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/viking/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/viking/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/viking/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/viking/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/viking/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/viking/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/viking/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/viking/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/gpsprune/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gpsprune/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gpsprune/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gpsprune/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/gpsprune/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gpsprune/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gpsprune/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gpsprune/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/gpxsee/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gpxsee/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gpxsee/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gpxsee/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/gpxsee/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gpxsee/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gpxsee/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gpxsee/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/navit/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/navit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/navit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/navit/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/navit/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/navit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/navit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/navit/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/foxtrotgps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/foxtrotgps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/foxtrotgps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/foxtrotgps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/foxtrotgps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/foxtrotgps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/foxtrotgps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/foxtrotgps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/pure-maps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/pure-maps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/pure-maps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/pure-maps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/pure-maps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/pure-maps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/pure-maps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/pure-maps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/osmscout/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/osmscout/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/osmscout/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/osmscout/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/osmscout/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/osmscout/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/osmscout/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/osmscout/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/gpsbabel/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gpsbabel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gpsbabel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gpsbabel/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/gpsbabel/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gpsbabel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gpsbabel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gpsbabel/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/grass-gis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/grass-gis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/grass-gis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/grass-gis/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/grass-gis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/grass-gis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/grass-gis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/grass-gis/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/saga-gis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/saga-gis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/saga-gis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/saga-gis/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/saga-gis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/saga-gis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/saga-gis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/saga-gis/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/gdal/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gdal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gdal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gdal/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/gdal/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gdal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gdal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gdal/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/proj/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/proj/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/proj/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/proj/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/proj/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/proj/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/proj/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/proj/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/geos/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/geos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/geos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/geos/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/geos/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/geos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/geos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/geos/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/postgis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/postgis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/postgis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/postgis/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/postgis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/postgis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/postgis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/postgis/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/mapserver/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/mapserver/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/mapserver/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/mapserver/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/mapserver/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/mapserver/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/mapserver/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/mapserver/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/geoserver/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/geoserver/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/geoserver/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/geoserver/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/geoserver/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/geoserver/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/geoserver/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/geoserver/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/maplibre-gl-js/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/maplibre-gl-js/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/maplibre-gl-js/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/maplibre-gl-js/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/maplibre-gl-js/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/maplibre-gl-js/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/maplibre-gl-js/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/maplibre-gl-js/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/leaflet/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/leaflet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/leaflet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/leaflet/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/leaflet/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/leaflet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/leaflet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/leaflet/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/openlayers/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openlayers/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openlayers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openlayers/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/openlayers/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openlayers/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openlayers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openlayers/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/osrm/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/osrm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/osrm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/osrm/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/osrm/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/osrm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/osrm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/osrm/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/nominatim/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/nominatim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/nominatim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/nominatim/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/nominatim/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/nominatim/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/nominatim/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/nominatim/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/josm/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/josm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/josm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/josm/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/josm/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/josm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/josm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/josm/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/merkaartor/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/merkaartor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/merkaartor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/merkaartor/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/merkaartor/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/merkaartor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/merkaartor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/merkaartor/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/id-editor/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/id-editor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/id-editor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/id-editor/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/id-editor/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/id-editor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/id-editor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/id-editor/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/osmium-tool/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/osmium-tool/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/osmium-tool/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/osmium-tool/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/osmium-tool/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/osmium-tool/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/osmium-tool/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/osmium-tool/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/osm2pgsql/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/osm2pgsql/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/osm2pgsql/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/osm2pgsql/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/osm2pgsql/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/osm2pgsql/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/osm2pgsql/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/osm2pgsql/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/overpass-turbo/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/overpass-turbo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/overpass-turbo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/overpass-turbo/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/overpass-turbo/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/overpass-turbo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/overpass-turbo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/overpass-turbo/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/maputnik/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/maputnik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/maputnik/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/maputnik/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/maputnik/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/maputnik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/maputnik/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/maputnik/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/openstreetmap-website/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openstreetmap-website/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openstreetmap-website/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openstreetmap-website/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/openstreetmap-website/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openstreetmap-website/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openstreetmap-website/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openstreetmap-website/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/vespucci/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/vespucci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/vespucci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/vespucci/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/vespucci/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/vespucci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/vespucci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/vespucci/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/streetcomplete/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/streetcomplete/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/streetcomplete/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/streetcomplete/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/streetcomplete/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/streetcomplete/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/streetcomplete/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/streetcomplete/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/home-assistant/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/home-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/home-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/home-assistant/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/home-assistant/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/home-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/home-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/home-assistant/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pickfoss.github.io/apps/mosquitto/</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/mosquitto/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/mosquitto/"/>
@@ -11642,6 +12362,1266 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/mosquitto/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/mosquitto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/mosquitto/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/openhab/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openhab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openhab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openhab/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/openhab/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openhab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openhab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openhab/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/domoticz/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/domoticz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/domoticz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/domoticz/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/domoticz/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/domoticz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/domoticz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/domoticz/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/node-red/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/node-red/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/node-red/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/node-red/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/node-red/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/node-red/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/node-red/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/node-red/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/homebridge/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/homebridge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/homebridge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/homebridge/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/homebridge/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/homebridge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/homebridge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/homebridge/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/gladys-assistant/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gladys-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gladys-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gladys-assistant/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/gladys-assistant/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gladys-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gladys-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gladys-assistant/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/iobroker/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/iobroker/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/iobroker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/iobroker/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/iobroker/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/iobroker/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/iobroker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/iobroker/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/fhem/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/fhem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/fhem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/fhem/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/fhem/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/fhem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/fhem/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/fhem/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/appdaemon/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/appdaemon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/appdaemon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/appdaemon/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/appdaemon/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/appdaemon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/appdaemon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/appdaemon/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/zigbee2mqtt/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/zigbee2mqtt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/zigbee2mqtt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/zigbee2mqtt/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/zigbee2mqtt/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/zigbee2mqtt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/zigbee2mqtt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/zigbee2mqtt/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/zwave-js-ui/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/zwave-js-ui/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/zwave-js-ui/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/zwave-js-ui/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/zwave-js-ui/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/zwave-js-ui/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/zwave-js-ui/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/zwave-js-ui/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/python-matter-server/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/python-matter-server/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/python-matter-server/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/python-matter-server/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/python-matter-server/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/python-matter-server/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/python-matter-server/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/python-matter-server/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/music-assistant/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/music-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/music-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/music-assistant/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/music-assistant/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/music-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/music-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/music-assistant/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/esphome/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/esphome/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/esphome/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/esphome/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/esphome/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/esphome/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/esphome/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/esphome/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/tasmota/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/tasmota/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/tasmota/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/tasmota/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/tasmota/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/tasmota/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/tasmota/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/tasmota/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/espurna/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/espurna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/espurna/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/espurna/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/espurna/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/espurna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/espurna/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/espurna/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/wled/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/wled/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/wled/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/wled/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/wled/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/wled/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/wled/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/wled/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/openmqttgateway/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openmqttgateway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openmqttgateway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openmqttgateway/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/openmqttgateway/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openmqttgateway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openmqttgateway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openmqttgateway/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/rtl-433/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/rtl-433/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/rtl-433/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/rtl-433/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/rtl-433/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/rtl-433/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/rtl-433/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/rtl-433/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/weewx/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/weewx/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/weewx/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/weewx/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/weewx/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/weewx/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/weewx/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/weewx/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/emoncms/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/emoncms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/emoncms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/emoncms/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/emoncms/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/emoncms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/emoncms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/emoncms/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/platformio/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/platformio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/platformio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/platformio/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/platformio/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/platformio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/platformio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/platformio/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/theengs-gateway/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/theengs-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/theengs-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/theengs-gateway/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/theengs-gateway/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/theengs-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/theengs-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/theengs-gateway/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/frigate/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/frigate/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/frigate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/frigate/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/frigate/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/frigate/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/frigate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/frigate/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/zoneminder/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/zoneminder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/zoneminder/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/zoneminder/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/zoneminder/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/zoneminder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/zoneminder/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/zoneminder/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/motion/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/motion/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/motion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/motion/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/motion/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/motion/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/motion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/motion/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/moonfire-nvr/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/moonfire-nvr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/moonfire-nvr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/moonfire-nvr/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/moonfire-nvr/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/moonfire-nvr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/moonfire-nvr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/moonfire-nvr/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/motioneye/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/motioneye/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/motioneye/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/motioneye/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/motioneye/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/motioneye/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/motioneye/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/motioneye/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/viseron/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/viseron/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/viseron/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/viseron/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/viseron/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/viseron/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/viseron/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/viseron/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/go2rtc/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/go2rtc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/go2rtc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/go2rtc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/go2rtc/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/go2rtc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/go2rtc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/go2rtc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/scrypted/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/scrypted/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/scrypted/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/scrypted/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/scrypted/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/scrypted/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/scrypted/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/scrypted/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/kerberos-io/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/kerberos-io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/kerberos-io/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/kerberos-io/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/kerberos-io/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/kerberos-io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/kerberos-io/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/kerberos-io/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/rhasspy/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/rhasspy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/rhasspy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/rhasspy/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/rhasspy/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/rhasspy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/rhasspy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/rhasspy/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/openvoiceos/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openvoiceos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openvoiceos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openvoiceos/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/openvoiceos/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openvoiceos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openvoiceos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openvoiceos/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/mycroft/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/mycroft/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/mycroft/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/mycroft/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/mycroft/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/mycroft/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/mycroft/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/mycroft/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/wger/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/wger/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/wger/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/wger/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/wger/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/wger/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/wger/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/wger/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/fittrackee/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/fittrackee/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/fittrackee/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/fittrackee/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/fittrackee/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/fittrackee/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/fittrackee/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/fittrackee/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/endurain/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/endurain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/endurain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/endurain/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/endurain/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/endurain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/endurain/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/endurain/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/goldencheetah/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/goldencheetah/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/goldencheetah/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/goldencheetah/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/goldencheetah/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/goldencheetah/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/goldencheetah/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/goldencheetah/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/activitywatch/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/activitywatch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/activitywatch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/activitywatch/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/activitywatch/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/activitywatch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/activitywatch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/activitywatch/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/chrona/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/chrona/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/chrona/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/chrona/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/chrona/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/chrona/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/chrona/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/chrona/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/openfoodfacts/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openfoodfacts/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openfoodfacts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openfoodfacts/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/openfoodfacts/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openfoodfacts/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openfoodfacts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openfoodfacts/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/opentracks/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/opentracks/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/opentracks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/opentracks/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/opentracks/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/opentracks/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/opentracks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/opentracks/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/fitotrack/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/fitotrack/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/fitotrack/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/fitotrack/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/fitotrack/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/fitotrack/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/fitotrack/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/fitotrack/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/runnerup/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/runnerup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/runnerup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/runnerup/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/runnerup/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/runnerup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/runnerup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/runnerup/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/fastnfitness/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/fastnfitness/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/fastnfitness/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/fastnfitness/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/fastnfitness/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/fastnfitness/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/fastnfitness/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/fastnfitness/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/waistline/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/waistline/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/waistline/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/waistline/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/waistline/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/waistline/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/waistline/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/waistline/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/gadgetbridge/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gadgetbridge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gadgetbridge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gadgetbridge/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/gadgetbridge/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gadgetbridge/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gadgetbridge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gadgetbridge/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/openscale/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openscale/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openscale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openscale/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/openscale/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openscale/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openscale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openscale/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/loop-habit-tracker/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/loop-habit-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/loop-habit-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/loop-habit-tracker/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/loop-habit-tracker/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/loop-habit-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/loop-habit-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/loop-habit-tracker/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/medtimer/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/medtimer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/medtimer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/medtimer/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/medtimer/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/medtimer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/medtimer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/medtimer/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/xdrip/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/xdrip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/xdrip/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/xdrip/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/xdrip/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/xdrip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/xdrip/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/xdrip/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/nightscout/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/nightscout/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/nightscout/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/nightscout/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/nightscout/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/nightscout/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/nightscout/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/nightscout/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/androidaps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/androidaps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/androidaps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/androidaps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/androidaps/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/androidaps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/androidaps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/androidaps/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/oscar/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/oscar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/oscar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/oscar/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/oscar/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/oscar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/oscar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/oscar/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/periodical/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/periodical/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/periodical/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/periodical/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/periodical/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/periodical/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/periodical/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/periodical/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/drip/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/drip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/drip/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/drip/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/drip/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/drip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/drip/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/drip/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/moodist/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/moodist/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/moodist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/moodist/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/moodist/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/moodist/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/moodist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/moodist/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/mindfulness-at-the-computer/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/mindfulness-at-the-computer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/mindfulness-at-the-computer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/mindfulness-at-the-computer/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/mindfulness-at-the-computer/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/mindfulness-at-the-computer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/mindfulness-at-the-computer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/mindfulness-at-the-computer/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/gnu-health/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gnu-health/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gnu-health/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gnu-health/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/gnu-health/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gnu-health/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gnu-health/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gnu-health/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/openemr/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openemr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openemr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openemr/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/openemr/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openemr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openemr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openemr/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/openmrs/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openmrs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openmrs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openmrs/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/openmrs/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/openmrs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/openmrs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/openmrs/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/bahmni/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/bahmni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/bahmni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/bahmni/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/bahmni/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/bahmni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/bahmni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/bahmni/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/librehealth/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/librehealth/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/librehealth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/librehealth/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/librehealth/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/librehealth/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/librehealth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/librehealth/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/hospitalrun/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/hospitalrun/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/hospitalrun/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/hospitalrun/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/hospitalrun/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/hospitalrun/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/hospitalrun/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/hospitalrun/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/gnumed/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gnumed/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gnumed/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gnumed/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/gnumed/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/gnumed/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/gnumed/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/gnumed/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/orthanc/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/orthanc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/orthanc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/orthanc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/orthanc/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/orthanc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/orthanc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/orthanc/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/ohif-viewer/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/ohif-viewer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/ohif-viewer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/ohif-viewer/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/ohif-viewer/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/ohif-viewer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/ohif-viewer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/ohif-viewer/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/weasis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/weasis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/weasis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/weasis/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/weasis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/weasis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/weasis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/weasis/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/slicer/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/slicer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/slicer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/slicer/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/slicer/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/slicer/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/slicer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/slicer/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/apps/hapi-fhir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/hapi-fhir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/hapi-fhir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/hapi-fhir/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pickfoss.github.io/tr/apps/hapi-fhir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pickfoss.github.io/tr/apps/hapi-fhir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pickfoss.github.io/apps/hapi-fhir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickfoss.github.io/apps/hapi-fhir/"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
