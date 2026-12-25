@@ -1,15 +1,3 @@
-#!/usr/bin/env node
-/**
- * PickFOSS static site generator.
- *
- * Renders every route with the site's own client-side code (in JSDOM) and writes
- * fully prerendered HTML files with clean URLs into dist/.
- *
- * The visual layer is untouched: the generated markup is exactly what the site's
- * own scripts render in a browser. Only URLs, <head> metadata and structured data
- * are made crawler-friendly and path based.
- */
-
 import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
@@ -50,8 +38,6 @@ const STATIC_PAGES = [
   "developers"
 ];
 
-// Old .html entry points that must keep working as client-side redirect stubs
-// on GitHub Pages (which cannot issue server-side 301 redirects).
 const LEGACY_STUBS = [
   "categories.html",
   "category.html",
@@ -84,9 +70,6 @@ const LEGACY_FILE_TO_PAGE = {
   "404.html": "notfound"
 };
 
-// Language-specific folder names, kept in sync with assets/js/core/routes.js.
-// Every URL path segment is English in both languages; only the /tr/ prefix
-// indicates Turkish. Must stay in sync with assets/js/core/routes.js.
 const SEGMENTS = {
   categories: { en: "categories", tr: "categories" },
   app: { en: "apps", tr: "apps" },
@@ -101,7 +84,6 @@ const SEGMENTS = {
   article: { en: "articles", tr: "articles" }
 };
 
-// Old Turkish article slugs -> new English slugs (legacy links keep working).
 const ARTICLE_ALIASES = {
   "linux-kurulum-baslangic": "linux-installation-guide",
   "linux-kurulum-sonrasi-ilk-10-adim": "linux-post-install-first-10-steps",
@@ -113,7 +95,6 @@ const ARTICLE_ALIASES = {
   "gizlilik-mahremiyet-ipuclari": "privacy-and-security-guide",
 };
 
-// Old localized Turkish path segments -> English path segments.
 const TR_SEGMENT_ALIASES = {
   kategoriler: "categories",
   uygulamalar: "apps",
@@ -173,9 +154,6 @@ function escapeXml(value) {
     .replace(/'/g, "&apos;");
 }
 
-// ---------------------------------------------------------------------------
-// 1. Load the site's data and route helpers using the site's own scripts.
-// ---------------------------------------------------------------------------
 function loadSiteData() {
   const dom = new JSDOM("<!DOCTYPE html><html><head></head><body></body></html>", {
     url: "https://pickfoss.org/",
@@ -222,9 +200,6 @@ function loadSiteData() {
   };
 }
 
-// ---------------------------------------------------------------------------
-// 2. Rendering helpers
-// ---------------------------------------------------------------------------
 class LocalResourceLoader extends ResourceLoader {
   fetch(url) {
     try {
@@ -353,7 +328,6 @@ async function createSession(origin, page, lang, firstRoute) {
     )
   ]);
 
-  // Let microtasks scheduled during boot settle.
   await new Promise((resolve) => setTimeout(resolve, 20));
 
   const { window } = dom;
@@ -379,9 +353,6 @@ function resetForNextRoute(window, route) {
   window.history.replaceState({}, "", route.path);
 }
 
-// ---------------------------------------------------------------------------
-// 3. HTML post-processing (URL normalisation, legacy redirects, defer)
-// ---------------------------------------------------------------------------
 const LEGACY_REDIRECT_SCRIPT = `  <script data-legacy-redirect>
     (function () {
       try {
@@ -437,11 +408,8 @@ const LEGACY_REDIRECT_SCRIPT = `  <script data-legacy-redirect>
 function postprocessHtml(html, route) {
   let out = html;
 
-  // The prerendered content is fully readable without JavaScript, so the old
-  // "JavaScript is required" note is no longer accurate.
   out = out.replace(/<noscript>[\s\S]*?<\/noscript>\s*/gi, "");
 
-  // Nested clean URLs need root-absolute asset paths.
   out = out.replace(/(\s(?:src|href|poster)=")assets\//g, "$1/assets/");
   out = out.replace(
     /(\s(?:href|src)=")(site\.webmanifest|sitemap\.xml)(")/g,
@@ -449,20 +417,16 @@ function postprocessHtml(html, route) {
   );
   out = out.replace(/(\s(?:src|href)=")\/assets\/fonts\//g, "$1/assets/fonts/");
 
-  // Defer the identical scripts so the prerendered HTML can paint immediately.
   out = out.replace(
     /<script src="(\/assets\/js\/[^"]+)"><\/script>/g,
     '<script src="$1" defer></script>'
   );
 
-  // Legacy query-string URLs (/app.html?id=x, ?lang=tr, /index.html) redirect
-  // to their clean path equivalent before anything is painted.
   out = out.replace(
     /(<meta charset="utf-8">\s*)/,
     "$1" + LEGACY_REDIRECT_SCRIPT + "\n"
   );
 
-  // RSS autodiscovery for articles (English and Turkish feeds).
   const feedLinks =
     '  <link rel="alternate" type="application/rss+xml" title="PickFOSS Articles — English" href="/feed.xml">\n' +
     '  <link rel="alternate" type="application/rss+xml" title="PickFOSS Makaleler — Türkçe" href="/tr/feed.xml">\n' +
@@ -472,9 +436,6 @@ function postprocessHtml(html, route) {
   return out;
 }
 
-// ---------------------------------------------------------------------------
-// 4. Build
-// ---------------------------------------------------------------------------
 async function build() {
   const startedAt = Date.now();
   const site = loadSiteData();
@@ -493,7 +454,6 @@ async function build() {
 
   clearDir(DIST);
 
-  // Copy static assets verbatim (CSS/JS/fonts/images stay byte-identical).
   fs.cpSync(path.join(ROOT, "assets"), path.join(DIST, "assets"), {
     recursive: true
   });
@@ -509,7 +469,6 @@ async function build() {
     fs.writeFileSync(path.join(DIST, "CNAME"), host + "\n");
   }
 
-  // Build route entities (language independent).
   const entities = [];
   for (const page of STATIC_PAGES) {
     entities.push({ page, id: null, key: page });
@@ -580,10 +539,6 @@ async function build() {
       `output dir ${path.relative(ROOT, DIST)}/`
   );
 
-  // Group routes into sessions: one JSDOM window per (page type, language).
-  // This runs the site's real rendering code once per page type and then
-  // re-renders each entity through LP.boot.render(), which is much faster than
-  // booting JSDOM for every single URL.
   const sessionOrder = [];
   const seenSession = new Set();
   for (const route of allRoutes) {
@@ -619,7 +574,6 @@ async function build() {
         await new Promise((resolve) => setTimeout(resolve, 0));
       }
 
-      // Sanity checks: the rendered page must correspond to the requested entity.
       if (sessionInfo.page === "app" && !route.id) {
         throw new Error("App route without id");
       }
@@ -643,12 +597,10 @@ async function build() {
       written++;
 
       if (route.path === "/") {
-        // index.html is already written at dist/index.html
       }
     }
   }
 
-  // Dedicated 404 page (GitHub Pages serves /404.html for unknown paths).
   {
     const route = {
       page: "notfound",
@@ -663,9 +615,6 @@ async function build() {
     written++;
   }
 
-  // -------------------------------------------------------------------------
-  // Sitemap
-  // -------------------------------------------------------------------------
   const priorityOf = (page) => {
     if (page === "home") return "1.0";
     if (page === "categories" || page === "distros" || page === "articles") return "0.9";
@@ -710,9 +659,6 @@ async function build() {
   sitemapLines.push("</urlset>");
   fs.writeFileSync(path.join(DIST, "sitemap.xml"), sitemapLines.join("\n") + "\n");
 
-  // -------------------------------------------------------------------------
-  // robots.txt
-  // -------------------------------------------------------------------------
   fs.writeFileSync(
     path.join(DIST, "robots.txt"),
     [
@@ -726,9 +672,6 @@ async function build() {
     ].join("\n")
   );
 
-  // -------------------------------------------------------------------------
-  // RSS feeds (articles, one per language)
-  // -------------------------------------------------------------------------
   const pickLang = (value, code) => {
     if (value == null) return "";
     if (typeof value === "string") return value;
@@ -797,9 +740,6 @@ async function build() {
   ensureDir(path.join(DIST, "tr", "feed.xml"));
   fs.writeFileSync(path.join(DIST, "tr", "feed.xml"), buildFeed("tr"), "utf8");
 
-  // -------------------------------------------------------------------------
-  // Legacy redirect stubs
-  // -------------------------------------------------------------------------
   fs.writeFileSync(
     path.join(DIST, "legacy-redirect.js"),
     buildLegacyStubScript(),
@@ -815,9 +755,6 @@ async function build() {
   log("Done.");
 }
 
-// ---------------------------------------------------------------------------
-// 5. Legacy URL redirect stubs (old .html?query URLs -> clean paths)
-// ---------------------------------------------------------------------------
 function buildLegacyStubScript() {
   return `(function () {
   "use strict";

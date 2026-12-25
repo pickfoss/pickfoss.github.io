@@ -5,8 +5,6 @@ LP.routes = (function () {
 
   var DEFAULT_ORIGIN = "https://pickfoss.org";
 
-  // Every URL path segment is English in both languages; only the /tr/
-  // language prefix differs. This keeps URLs clean, stable, and easy to share.
   var SEGMENTS = {
     categories: { en: "categories", tr: "categories" },
     app: { en: "apps", tr: "apps" },
@@ -21,7 +19,6 @@ LP.routes = (function () {
     article: { en: "articles", tr: "articles" }
   };
 
-  // Previous Turkish article slugs are kept as aliases for old links.
   var ARTICLE_ALIASES = {
     "linux-kurulum-baslangic": "linux-installation-guide",
     "linux-kurulum-sonrasi-ilk-10-adim": "linux-post-install-first-10-steps",

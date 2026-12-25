@@ -1,15 +1,3 @@
-#!/usr/bin/env node
-/**
- * PickFOSS build verifier.
- *
- * Audits everything that is generated into dist/:
- *  - every sitemap URL has a prerendered HTML file
- *  - canonical, hreflang, Open Graph, robots and JSON-LD are correct
- *  - every internal link and asset reference resolves
- *  - sitemap, feeds, robots.txt and legacy redirect stubs are valid
- *  - CSS and other static assets are byte-identical to the source files
- */
-
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -74,9 +62,6 @@ const LEGACY_STUBS = [
   "article.html"
 ];
 
-// ---------------------------------------------------------------------------
-// Required files
-// ---------------------------------------------------------------------------
 for (const required of [
   "index.html",
   "404.html",
@@ -96,15 +81,11 @@ for (const required of [
   }
 }
 
-// CNAME must match the configured canonical host.
 try {
   const cname = fs.readFileSync(path.join(DIST, "CNAME"), "utf8").trim();
   if (cname !== new URL(ORIGIN).host) fail(`CNAME is "${cname}", expected ${ORIGIN}`);
 } catch (_) {}
 
-// ---------------------------------------------------------------------------
-// Static assets must be byte-identical copies of the source assets
-// ---------------------------------------------------------------------------
 const sourceAssets = walk(path.join(ROOT, "assets"));
 for (const srcFile of sourceAssets) {
   const relPath = path.relative(path.join(ROOT, "assets"), srcFile);
@@ -131,9 +112,6 @@ if (!fs.existsSync(path.join(ROOT, "site.webmanifest"))) {
   fail("dist/site.webmanifest differs from source");
 }
 
-// ---------------------------------------------------------------------------
-// Sitemap
-// ---------------------------------------------------------------------------
 const sitemapXml = fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8");
 const smDoc = new JSDOM(sitemapXml, { contentType: "text/xml" });
 if (smDoc.window.document.querySelector("parsererror")) {
@@ -163,8 +141,6 @@ for (const entry of sitemapUrls) {
   }
   if (entry.loc.includes("?")) fail(`sitemap URL contains a query string: ${entry.loc}`);
   {
-    // Every path segment must be lowercase ASCII English; only the leading
-    // "tr" segment marks Turkish. Old localized segments are not allowed.
     const segs = u.pathname.split("/").filter(Boolean);
     const rest = segs[0] === "tr" ? segs.slice(1) : segs;
     const allowedHubs = new Set([
@@ -195,9 +171,6 @@ for (const entry of sitemapUrls) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// HTML pages (all sitemap URLs + 404; legacy stubs handled separately)
-// ---------------------------------------------------------------------------
 const pages = sitemapUrls.map((entry) => {
   const u = new URL(entry.loc);
   let file = path.join(DIST, u.pathname.replace(/^\/+/, ""));
@@ -221,12 +194,10 @@ for (const page of pages) {
   const htmlEl = document.querySelector("html") || document;
   const head = document.querySelector("head") || document;
 
-  // Language
   if ((htmlEl.getAttribute("lang") || "") !== (isTr ? "tr" : "en")) {
     fail(`${page.loc}: html lang is "${htmlEl.getAttribute("lang")}", expected ${isTr ? "tr" : "en"}`);
   }
 
-  // Title / description
   const title = (document.querySelector("title")?.textContent || "").trim();
   if (!title) fail(`${page.loc}: empty title`);
   if (/Application — PickFOSS|undefined|\[object Object\]/.test(title)) {
@@ -245,10 +216,8 @@ for (const page of pages) {
   if (!description) fail(`${page.loc}: missing meta description`);
   if (description.length > 400) fail(`${page.loc}: meta description too long (${description.length})`);
 
-  // H1 for indexable pages
   if (!is404 && !document.querySelector("h1")) fail(`${page.loc}: missing <h1>`);
 
-  // Robots
   const robots = head.querySelector('meta[name="robots"]')?.getAttribute("content") || "";
   if (is404) {
     if (!/noindex/.test(robots)) fail(`${page.loc}: 404 page should be noindex`);
@@ -256,7 +225,6 @@ for (const page of pages) {
     fail(`${page.loc}: robots is "${robots}", expected index, follow`);
   }
 
-  // Canonical + hreflang
   const canonical = head.querySelector('link[rel="canonical"]')?.getAttribute("href") || "";
   if (canonical !== page.loc) {
     fail(`${page.loc}: canonical is "${canonical}"`);
@@ -283,7 +251,6 @@ for (const page of pages) {
     if (!href.startsWith(ORIGIN + "/")) fail(`${page.loc}: ${code} alternate not absolute on origin: ${href}`);
   }
 
-  // Open Graph / Twitter
   const ogUrl = head.querySelector('meta[property="og:url"]')?.getAttribute("content") || "";
   if (ogUrl !== canonical) fail(`${page.loc}: og:url (${ogUrl}) != canonical (${canonical})`);
   if (!head.querySelector('meta[property="og:title"]')?.getAttribute("content")) {
@@ -296,7 +263,6 @@ for (const page of pages) {
   if (!ogImage.startsWith(ORIGIN + "/")) fail(`${page.loc}: og:image is not absolute (${ogImage})`);
   if (!head.querySelector('meta[name="twitter:card"]')) fail(`${page.loc}: missing twitter:card`);
 
-  // JSON-LD
   const ldScripts = [...document.querySelectorAll('script[type="application/ld+json"]')];
   if (!ldScripts.length) fail(`${page.loc}: missing JSON-LD`);
   for (const script of ldScripts) {
@@ -310,7 +276,6 @@ for (const page of pages) {
         fail(`${page.loc}: JSON-LD graph lacks WebSite/Organization`);
       }
       const expectType = (() => {
-        // Detail URLs are exactly /<section>/<id>/ (optionally under /tr/).
         const m = /^(?:\/tr)?\/(apps|distros|articles|categories)\/([^/]+)\/$/.exec(
           page.pathname
         );
@@ -351,7 +316,6 @@ for (const page of pages) {
     }
   }
 
-  // Scripts
   for (const script of document.querySelectorAll('script[src]')) {
     if (!script.hasAttribute("defer")) {
       fail(`${page.loc}: script without defer: ${script.getAttribute("src")}`);
@@ -362,7 +326,6 @@ for (const page of pages) {
     if (!href.startsWith("/")) fail(`${page.loc}: stylesheet not root-absolute: ${href}`);
   }
 
-  // Internal links
   for (const a of document.querySelectorAll("a[href]")) {
     const href = a.getAttribute("href");
     if (!href) continue;
@@ -380,7 +343,6 @@ for (const page of pages) {
     if (href.startsWith(ORIGIN)) fail(`${page.loc}: internal link absolute instead of root-relative ${href}`);
   }
 
-  // Images + local assets
   for (const el of document.querySelectorAll("img[src], source[srcset], link[href], script[src]")) {
     const attr = el.hasAttribute("src") ? "src" : el.hasAttribute("href") ? "href" : "srcset";
     let value = el.getAttribute(attr) || "";
@@ -400,9 +362,6 @@ for (const page of pages) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Legacy redirect stubs
-// ---------------------------------------------------------------------------
 for (const stub of LEGACY_STUBS) {
   const file = path.join(DIST, stub);
   if (!fs.existsSync(file)) continue;
@@ -418,16 +377,12 @@ if (!/location\.replace\(/.test(fs.readFileSync(path.join(DIST, "legacy-redirect
   fail("legacy-redirect.js does not redirect");
 }
 
-// Every HTML file in dist must be a sitemap page, the 404, a legacy stub, or index.
 const expectedHtml = new Set(pages.map((p) => rel(p.file)));
 for (const stub of LEGACY_STUBS) expectedHtml.add(stub);
 for (const f of walk(DIST).filter((f) => f.endsWith(".html"))) {
   if (!expectedHtml.has(rel(f))) fail(`unexpected HTML file in dist: ${rel(f)}`);
 }
 
-// ---------------------------------------------------------------------------
-// robots.txt
-// ---------------------------------------------------------------------------
 const robotsTxt = fs.readFileSync(path.join(DIST, "robots.txt"), "utf8");
 for (const needle of [
   "User-agent: *",
@@ -439,9 +394,6 @@ for (const needle of [
   if (!robotsTxt.includes(needle)) fail(`robots.txt missing "${needle}"`);
 }
 
-// ---------------------------------------------------------------------------
-// RSS feeds
-// ---------------------------------------------------------------------------
 for (const feed of ["feed.xml", "tr/feed.xml"]) {
   const xml = fs.readFileSync(path.join(DIST, feed), "utf8");
   const doc = new JSDOM(xml, { contentType: "text/xml" });
@@ -472,9 +424,6 @@ for (const feed of ["feed.xml", "tr/feed.xml"]) {
   doc.window.close();
 }
 
-// ---------------------------------------------------------------------------
-// Report
-// ---------------------------------------------------------------------------
 console.log(
   `Checked ${stats.pages} HTML pages, ${stats.sitemapUrls} sitemap URLs, ` +
     `${stats.links} internal links, ${stats.assets} static assets, ${stats.schemas} JSON-LD blocks.`

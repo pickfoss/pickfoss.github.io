@@ -89,9 +89,6 @@ LP.i18n = (function () {
 
 
   function sync() {
-    // Clean URLs carry the language in the path (/tr/...), so the path always
-    // wins over a previously stored preference. Stored preference is still used
-    // for the root redirect (/ -> /tr/) and for legacy .html?query URLs.
     if (isCleanRoute()) return false;
     var requested = "";
     try {

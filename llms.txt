@@ -1,6 +1,6 @@
 # PickFOSS
 
-> PickFOSS is an independent, bilingual (English and Turkish) guide to free and open-source software and Linux distributions. It covers 555 curated applications with verified install commands, 60 Linux distributions with comparison metadata, 15 software categories, 8 in-depth guides, and a 12-question Linux chooser.
+> PickFOSS is an independent, bilingual (English and Turkish) guide to free and open-source software and Linux distributions. It covers 555 curated applications with verified install commands, 60 Linux distributions with comparison metadata, 15 software categories, 10 in-depth guides, and a 12-question Linux chooser.
 
 PickFOSS is a prerendered static site. Every page ships as complete HTML at a clean, trailing-slash URL with canonical tags, hreflang alternates, Open Graph and Twitter cards, RSS feeds, and schema.org JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication, Article). The canonical host is https://pickfoss.org/. English is the default and lives at the root; Turkish lives under `/tr/`; every path segment is English, only the `/tr/` prefix differs. Legacy `.html?query` URLs redirect to their clean equivalents.
 
@@ -12,7 +12,7 @@ PickFOSS is a prerendered static site. Every page ships as complete HTML at a cl
 - [Linux Distributions](https://pickfoss.org/distros/) ([Türkçe](https://pickfoss.org/tr/distros/)): Sixty distributions with base, package manager, desktop, release model, ease, and best-for labels, plus filters for beginners, rolling releases, enterprise, privacy, and gaming.
 - [Choose Your Linux](https://pickfoss.org/chooser/) ([Türkçe](https://pickfoss.org/tr/chooser/)): Interactive 12-question quiz that ranks the five best matching distributions.
 - [Find an App](https://pickfoss.org/search/) ([Türkçe](https://pickfoss.org/tr/search/)): Search tool that checks whether an application is available on Linux or Flathub and suggests open-source alternatives.
-- [Articles & Guides](https://pickfoss.org/articles/) ([Türkçe](https://pickfoss.org/tr/articles/)): Step-by-step guides on installing Linux, post-install setup, open-source migration for public institutions, running open-source AI locally, building a home server, gaming on Linux, BIOS/UEFI, and privacy and security. Pinned guides appear first.
+- [Articles & Guides](https://pickfoss.org/articles/) ([Türkçe](https://pickfoss.org/tr/articles/)): Step-by-step guides on installing Linux, post-install setup, the Linux terminal, open-source migration for public institutions, running open-source AI locally, building a home server, gaming on Linux, BIOS/UEFI, privacy and security, and the best 40 open-source LLMs from phones to workstations and uncensored community builds. Pinned guides appear first.
 - [About](https://pickfoss.org/about/) ([Türkçe](https://pickfoss.org/tr/about/)): Purpose, methodology, sources, and credits.
 - [Developers](https://pickfoss.org/developers/) ([Türkçe](https://pickfoss.org/tr/developers/)): Project members.
 
@@ -35,6 +35,8 @@ PickFOSS is a prerendered static site. Every page ships as complete HTML at a cl
 - [Linux gaming guide — English](https://pickfoss.org/articles/linux-gaming-guide/) · [Türkçe](https://pickfoss.org/tr/articles/linux-gaming-guide/): A 34-minute guide to gaming on Linux — Steam and Steam Play, Proton versions, Wine 11 and prefixes, Protontricks, Lutris, Heroic Games Launcher, Bottles, MangoHud/GameMode/Gamescope, Bazzite vs. CachyOS vs. Nobara, anti-cheat reality, and troubleshooting.
 - [BIOS & UEFI guide — English](https://pickfoss.org/articles/bios-uefi-guide/) · [Türkçe](https://pickfoss.org/tr/articles/bios-uefi-guide/): A 23-minute detailed guide to BIOS/UEFI firmware — how to enter it, boot order and NVRAM, Secure Boot, shim/MOK, TPM and BitLocker, common firmware settings, updates, password reset and recovery, and myths.
 - [Privacy and security guide — English](https://pickfoss.org/articles/privacy-and-security-guide/) · [Türkçe](https://pickfoss.org/tr/articles/privacy-and-security-guide/): A 41-minute guide to privacy from data to hardware — threat modelling, data inventory, password managers and 2FA/passkeys, browser and search-engine hardening, email and messaging, OS telemetry, DNS/VPN/Tor, disk and file encryption, network security, isolation, phones, social media, backups, secure disposal, physical and hardware security, and incident response.
+- [A practical introduction to the Linux terminal — English](https://pickfoss.org/articles/linux-terminal-guide/) · [Türkçe](https://pickfoss.org/tr/articles/linux-terminal-guide/): A 30-minute hands-on guide to the Linux command line — command anatomy and shortcuts, navigation, file operations, permissions, pipes and text search, package management, processes and systemd logs, disks, networking, SSH, aliases, modern CLI tools, a first backup script, safety rules, troubleshooting, a cheat sheet, an end-to-end checklist, four videos (two English, two Turkish), and eight trusted references.
+- [The best 40 open-source LLMs — English](https://pickfoss.org/articles/best-40-open-source-llms/) · [Türkçe](https://pickfoss.org/tr/articles/best-40-open-source-llms/): A 15-minute guide to open-source LLMs, updated 25 December 2026 — an AI/LLM primer, a direct pointer to Running Open-Source AI on Your Own Computer: A Local LLM Guide, and 40 hardware-tiered model picks covering phones, 8–16 GB laptops, 24–48 GB workstations, 64 GB+ servers, and aligned vs. uncensored/abliterated community builds, with licences, quantization notes, copyable Ollama commands, safety guidance, four videos (two English, two Turkish), and eight trusted references.
 
 ## Categories
 
@@ -56,7 +58,7 @@ PickFOSS is a prerendered static site. Every page ships as complete HTML at a cl
 
 ## Sitemaps, feeds, and policies
 
-- [Sitemap](https://pickfoss.org/sitemap.xml): 1,294 indexable URLs (647 routes in English and Turkish) with hreflang alternates.
+- [Sitemap](https://pickfoss.org/sitemap.xml): 1,298 indexable URLs (649 routes in English and Turkish) with hreflang alternates.
 - [RSS feed — English](https://pickfoss.org/feed.xml)
 - [RSS feed — Türkçe](https://pickfoss.org/tr/feed.xml)
 - [Robots policy](https://pickfoss.org/robots.txt)

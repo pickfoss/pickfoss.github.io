@@ -4233,7 +4233,6 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 
-/* Pardus badge: one consistent in-flow pill on every page and viewport */
 .pardus-badge {
   display: inline-flex;
   align-items: center;
@@ -4352,7 +4351,6 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-/* Recommended distributions carousel */
 .distro-rec {
   margin-bottom: 26px;
 }
@@ -4696,7 +4694,6 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-/* ---------- Article & Guides: home promo ---------- */
 
 .guides-section {
   padding-top: 64px;
@@ -4797,7 +4794,6 @@ input[type="search"]::-webkit-search-cancel-button {
   box-shadow: var(--shadow-md);
 }
 
-/* ---------- Article & Guides: cards and listing ---------- */
 
 .article-icon {
   display: grid;
@@ -5031,7 +5027,6 @@ input[type="search"]::-webkit-search-cancel-button {
   gap: 8px;
 }
 
-/* ---------- Article detail ---------- */
 
 .article-top {
   padding-top: 28px;
