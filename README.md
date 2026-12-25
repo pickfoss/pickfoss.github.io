@@ -24,8 +24,8 @@ The site is hosted on GitHub Pages and it's fully static. Every push to `main` r
 | Software categories | 18 |
 | Linux chooser questions | 8 quick or 18 detailed |
 | Languages | 2 (English at `/` and Turkish under `/tr/`) |
-| Indexable prerendered URLs | 1.514 (757 routes × 2 languages) |
-| Generated HTML pages | 1.515 (1.514 indexable pages plus `/404.html`) |
+| Indexable prerendered URLs | 1.522 (761 routes × 2 languages) |
+| Generated HTML pages | 1.523 (1.522 indexable pages plus `/404.html`) |
 | Legacy redirect pages | 12 |
 
 ## Site tour
@@ -91,7 +91,7 @@ Turkish category pages use the same English slug under `/tr/`, for example `/tr/
 
 - **Prerendering:** every URL is written as complete HTML at build time. Search engines see all the content without running JavaScript. It looks the same in the browser. CSS, fonts, theme and markup don't change.
 - **Clean URLs:** normal pages have no query strings (`/apps/firefox/`, `/categories/`). English lives at the root and Turkish under `/tr/`. Every path segment and slug stays English in both languages.
-- **SEO:** unique titles and meta descriptions, self referencing canonicals, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with offers and Article), `robots.txt`, a 1.514 URL `sitemap.xml`, bilingual RSS feeds and `llms.txt`.
+- **SEO:** unique titles and meta descriptions, self referencing canonicals, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with offers and Article), `robots.txt`, a 1.522 URL `sitemap.xml`, bilingual RSS feeds and `llms.txt`.
 - **Old URL support:** old links like `app.html?id=...`, `category.html?k=...` and `index.html?lang=tr` still work. They land on a `noindex, follow` page that sends you to the clean URL. GitHub Pages can't send server side 301s so the redirect happens in the browser.
 - **Continuous delivery:** every push to `main` runs build, verify and deploy through GitHub Actions.
 - **Static assets stay untouched:** files under `assets/` are copied into `dist/` byte for byte. The verify script checks SHA-256 hashes on every build.
@@ -135,7 +135,7 @@ Turkish sits under `/tr/` and every segment stays English:
 | Guides | `/tr/articles/` |
 | Guide | `/tr/articles/{article-id}/` |
 
-Every page exists in both languages. That's 757 routes times 2 which gives 1.514 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
+Every page exists in both languages. That's 761 routes times 2 which gives 1.522 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
 
 ### Redirects and language behavior
 
@@ -209,7 +209,7 @@ Every page exists in both languages. That's 757 routes times 2 which gives 1.514
 1. **Load the site data.** `build.mjs` runs `config.js`, `routes.js`, `store.js` and the `data/` files inside JSDOM. Then it reads the apps, distros, categories and guides.
 2. **Prerender.** It opens one JSDOM window per page type and language. Inside that window `history.replaceState` and `LP.boot.render(page)` run the real page code for every entry and the result is written with `document.documentElement.outerHTML`. That's the same markup the browser uses.
 3. **Post process.** Asset paths inside the page become root absolute (`/assets/...`), scripts get `defer`, the old URL redirect script goes into `<head>`, RSS autodiscovery links are added and the old "JavaScript required" `<noscript>` note is removed.
-4. **Write the files.** `dist/` gets every HTML page, `sitemap.xml` with 1.514 URLs and their `hreflang` alternates and `lastmod`, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME` when needed, `.nojekyll`, the legacy redirect pages, `legacy-redirect.js` and a copy of `assets/`.
+4. **Write the files.** `dist/` gets every HTML page, `sitemap.xml` with 1.522 URLs and their `hreflang` alternates and `lastmod`, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME` when needed, `.nojekyll`, the legacy redirect pages, `legacy-redirect.js` and a copy of `assets/`.
 5. **Verify.** `verify.mjs` checks that sitemap files exist, canonical, hreflang, Open Graph, robots and JSON-LD values line up, no internal link is broken, the RSS and sitemap XML are valid and the static assets match their source files byte for byte.
 
 ## Local development
@@ -230,7 +230,7 @@ npm run preview
 
 A few notes:
 
-- A build takes about 17 to 20 seconds and writes 1.515 HTML pages.
+- A build takes about 17 to 20 seconds and writes 1.523 HTML pages.
 - The `*.html` files at the repo root are development templates. Preview the generated `dist/` output instead of serving the repo root.
 - The build gets `CNAME` from `LP.config.siteUrl` in `assets/js/core/config.js`. Right now it's `https://pickfoss.github.io`. If that's a `.github.io` host no `CNAME` file is written. Update the value if you move to another domain.
 - Sitemap `lastmod` values come from `published` and `updated` for guides and from git history for everything else. A shallow clone without `fetch-depth: 0` falls back to the build date. The workflow fetches full history.
@@ -273,7 +273,7 @@ Just edit the matching data file and push. That's `assets/js/data/apps/*.js`, `a
 
 `npm run verify` runs after every build and checks:
 
-- 1.515 HTML pages (1.514 sitemap URLs plus 404), 51.869 internal links, 123 static assets and 1.515 JSON-LD blocks.
+- 1.523 HTML pages (1.522 sitemap URLs plus 404), 52.169 internal links, 123 static assets and 1.523 JSON-LD blocks.
 - The right `lang`, `<title>`, meta description, `robots`, canonical, `hreflang` (`en`, `tr`, `x-default`), `og:url`, `og:title`, `og:description`, `og:image` and `twitter:card` on every page.
 - Page specific JSON-LD like `SoftwareApplication`, `Article`, `CollectionPage` and `SearchResultsPage`.
 - Sitemap `loc`, `lastmod` and alternate values plus the file matches. RSS validity. `robots.txt`. `noindex, follow` on redirect pages.

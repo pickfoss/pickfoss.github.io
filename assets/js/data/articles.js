@@ -14883,5 +14883,6241 @@ LP.data.addArticles([
         ]
       }
     ]
+  },
+  {
+    "id": "free-your-phone-android-guide",
+    "order": 11,
+    "icon": "smartphone",
+    "tone": "teal",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 58,
+    "level": {
+      "tr": "Orta",
+      "en": "Intermediate"
+    },
+    "title": {
+      "tr": "Telefonunu Özgürleştir: TWRP, GSI ROM'lar, Uyumlu Telefonlar ve Açık Kaynak Android Rehberi",
+      "en": "Free Your Phone: TWRP, GSI ROMs, Compatible Phones and the Open-Source Android Guide"
+    },
+    "summary": {
+      "tr": "Android telefonunuzu Google bağımlılığından kurtarmak için kapsamlı bir yol haritası: önyükleyici kilidini açmaktan TWRP ve özel kurtarmaya, LineageOS ve GrapheneOS gibi ROM'lardan GSI imajlarına, uyumlu telefon listelerinden bankacılık uygulamaları ve Play Integrity sorunlarına, yedeklemeden tuğlalaşmış cihazı kurtarmaya kadar tüm adımlar.",
+      "en": "A complete roadmap to freeing your Android phone from Google lock-in: unlocking the bootloader, TWRP and custom recovery, ROMs such as LineageOS and GrapheneOS, GSI images, compatible phone families, banking apps and Play Integrity issues, backups, and recovering a bricked device."
+    },
+    "highlights": {
+      "tr": [
+        "Özel ROM, GSI ve yalnızca uygulama değiştirme yollarının dürüst karşılaştırması",
+        "Önyükleyici kilidi, TWRP, fastboot ve GSI kurulumu için İngilizce yorumlu komutlar",
+        "Pixel, Fairphone, Nothing, OnePlus, Xiaomi, Samsung ve diğer markalarda uyumluluk notları",
+        "Bankacılık uygulamaları, Play Integrity, VoLTE, kamera ve tuğla kurtarma"
+      ],
+      "en": [
+        "An honest comparison of custom ROMs, GSI images, and app-only de-Googling",
+        "Commands with English comments for bootloader unlock, TWRP, fastboot, and GSI installation",
+        "Compatibility notes for Pixel, Fairphone, Nothing, OnePlus, Xiaomi, Samsung, and others",
+        "Banking apps, Play Integrity, VoLTE, camera quality, and recovering a bricked phone"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Android",
+        "GrapheneOS",
+        "LineageOS",
+        "TWRP",
+        "GSI",
+        "Gizlilik",
+        "Özel ROM"
+      ],
+      "en": [
+        "Android",
+        "GrapheneOS",
+        "LineageOS",
+        "TWRP",
+        "GSI",
+        "Privacy",
+        "Custom ROM"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-free-your-phone",
+        "icon": "smartphone",
+        "title": {
+          "tr": "Telefonu özgürleştirmek ne demek, neyi kazandırır, neyi kaybettirir?",
+          "en": "What does freeing your phone mean, what do you gain, and what do you give up?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir Android telefonu özgürleştirmek tek bir düğmeye basmak değildir; birbirini etkileyen katmanlardan oluşur: hesap ve bulut bağımlılığı, uygulama mağazası, işletim sistemi, ağ ve son olarak donanım. Yalnızca F-Droid kurmak başlangıçtır; asıl fark, cihazın yazılımı üzerinde ne kadar kontrolünüz olduğuyla ilgilidir. Özel ROM'lar, GSI imajları ve GrapheneOS gibi gizlilik odaklı sistemler bu kontrolü artırır; karşılığında uyumluluk, güncelleme ve güvenlik sorumluluğunun bir kısmını size devreder.",
+              "en": "Freeing an Android phone is not a single button press; it is a set of interacting layers: account and cloud dependence, the app store, the operating system, the network, and finally the hardware. Installing F-Droid is only a start; the real difference is how much control you have over the device software. Custom ROMs, GSI images, and privacy-focused systems such as GrapheneOS increase that control, while shifting part of the compatibility, update, and security responsibility to you."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Konu",
+                "Stok Android'de durum",
+                "Özgürleştirilmiş cihazda durum"
+              ],
+              "en": [
+                "Topic",
+                "Stock Android situation",
+                "Free phone situation"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Hesap zorunluluğu",
+                  "Çoğu cihazda Google hesabı kurulumda istenir; bazı özellikler hesapsız çalışmaz.",
+                  "Google hesabı isteğe bağlıdır; sandboxed Play Services veya microG ile seçici çalışır."
+                ],
+                [
+                  "Uygulama kaynağı",
+                  "Play Store baskındır; APK yükleme kısıtlanabilir.",
+                  "F-Droid, Aurora Store, Obtainium ve doğrudan APK kullanılabilir."
+                ],
+                [
+                  "Güncellemeler",
+                  "Üretici ve Google dağıtır; cihaz ömrü üretici desteğine bağlıdır.",
+                  "Topluluk veya proje dağıtır; güvenlik yamaları gecikebilir ya da cihaz desteği kesilebilir."
+                ],
+                [
+                  "Bankacılık ve DRM",
+                  "Genellikle sorunsuz; Play Integrity ve Widevine L1 hazırdır.",
+                  "Bazı bankacılık, ödeme, kurumsal ve video uygulamaları engelleyebilir."
+                ],
+                [
+                  "Garanti ve risk",
+                  "Standart destek vardır.",
+                  "Önyükleyici kilidi garanti ve Knox sayaçlarını etkileyebilir; hata riski size aittir."
+                ]
+              ],
+              "en": [
+                [
+                  "Account requirement",
+                  "Most devices ask for a Google account during setup; some features do not work without one.",
+                  "A Google account is optional; with sandboxed Play Services or microG it works selectively."
+                ],
+                [
+                  "App source",
+                  "Play Store dominates; sideloading APKs may be restricted.",
+                  "F-Droid, Aurora Store, Obtainium, and direct APKs are available."
+                ],
+                [
+                  "Updates",
+                  "Vendor and Google deliver them; device life depends on vendor support.",
+                  "The community or project delivers them; security patches may lag or support may end."
+                ],
+                [
+                  "Banking and DRM",
+                  "Usually works out of the box; Play Integrity and Widevine L1 are ready.",
+                  "Some banking, payment, enterprise, and video apps may refuse to run."
+                ],
+                [
+                  "Warranty and risk",
+                  "Standard support exists.",
+                  "Bootloader unlocking may affect warranty and Knox counters; mistakes are your responsibility."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Tek cihazınız buysa acele etmeyin",
+              "en": "Do not rush if this is your only phone"
+            },
+            "text": {
+              "tr": "Önyükleyici kilidini açmak çoğu cihazda tüm verileri siler; bazı markalarda garanti ve Knox gibi sayaçlar kalıcı olarak etkilenir. Bankacılık, e-Devlet, kurumsal VPN veya kimlik doğrulama uygulamalarına bağımlıysanız önce yedek alın, cihazınızın modeline özel kılavuzu okuyun ve mümkünse ikinci bir telefonla yolu test edin.",
+              "en": "Unlocking the bootloader wipes all data on most devices; on some brands warranty and counters such as Knox are permanently affected. If you depend on banking, government, enterprise VPN, or authenticator apps, back up first, read the model-specific guide for your exact device, and if possible test the path with a second phone."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Amacınızı yazın: yalnızca Google uygulamalarından mı kurtulmak istiyorsunuz, yoksa yazılım güncellemelerini ve çekirdeği de kontrol etmek mi istiyorsunuz?",
+                "en": "Write down your goal: do you only want to remove Google apps, or do you want control over updates and the kernel too?"
+              },
+              {
+                "tr": "Cihazınızın tam model kodunu, bölge sürümünü ve operatör kilidi olup olmadığını öğrenin.",
+                "en": "Find out your exact model code, regional variant, and whether the device is carrier-locked."
+              },
+              {
+                "tr": "Kritik uygulamalarınızı listeleyin: bankacılık, kimlik doğrulayıcı, e-Devlet, kurumsal e-posta, araç kiralama ve otopark uygulamaları.",
+                "en": "List your critical apps: banking, authenticators, government, enterprise email, car rental, and parking apps."
+              },
+              {
+                "tr": "Kullanacağınız ROM veya GSI için resmî uyumluluk listesini ve son güncelleme tarihini kontrol edin.",
+                "en": "Check the official compatibility list and last update date for the ROM or GSI you plan to use."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "before-you-start",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Başlamadan önce: cihaz kimliği, kilitler ve geri dönüş planı",
+          "en": "Before you start: device identity, locks, and a rollback plan"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Aynı pazarlama adıyla satılan telefonların farklı bölgesel kodları, farklı çipler, farklı önyükleyici politikaları ve hatta farklı kurtarma bölümleri olabilir. Örneğin bir Xiaomi modelinin Çin, Hindistan ve Global sürümleri farklı yazılım ve kilit kurallarına sahip olabilir; Samsung'da Exynos ve Snapdragon sürümlerinin önyükleyici durumu değişir. Bu yüzden ilk kural: pazarlama adına değil, ayarlardaki derleme numarasına ve `fastboot getvar product` çıktısına güvenin.",
+              "en": "Phones sold under the same marketing name can have different regional codes, chips, bootloader policies, and even recovery partitions. For example, China, India, and Global versions of a Xiaomi model may follow different software and unlock rules; on Samsung, Exynos and Snapdragon variants differ in bootloader state. The first rule is therefore: trust the build number in settings and the `fastboot getvar product` output, not the marketing name."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Kontrol",
+                "Neden önemli?",
+                "Nasıl öğrenilir?"
+              ],
+              "en": [
+                "Check",
+                "Why it matters",
+                "How to find it"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Model kodu ve bölge",
+                  "Yanlış firmware tuğlaya veya bootloop'a yol açar.",
+                  "Ayarlar → Telefon hakkında → Model; kutu etiketi; `adb shell getprop ro.product.device`."
+                ],
+                [
+                  "Bootloader kilidi",
+                  "Kilit açılamıyorsa ROM veya GSI yüklenemez.",
+                  "Geliştirici seçeneklerinde OEM kilit açma anahtarı; markanın resmî kilit açma aracı."
+                ],
+                [
+                  "Operatör kilidi",
+                  "SIM kilidi bazen önyükleyici kilidinden ayrıdır.",
+                  "Başka bir operatör SIM'i takıp deneyin veya operatörünüzden kilit durumunu sorun."
+                ],
+                [
+                  "A/B partition yapısı",
+                  "Yanlış slot veya yanlış recovery imajı bootloop yapar.",
+                  "`adb shell getprop ro.boot.slot_suffix` boşsa A-only, `_a`/`_b` ise A/B."
+                ],
+                [
+                  "Project Treble / GSI",
+                  "GSI yüklemek için Treble desteği ve doğru mimari şarttır.",
+                  "`adb shell getprop ro.treble.enabled` ve `ro.product.cpu.abi`."
+                ],
+                [
+                  "Güncel stok yazılım",
+                  "Geri dönüş için aynı sürüm veya daha yeni stok firmware gerekir.",
+                  "Üreticinin resmî indirme sayfası; sürüm numarası ve SHA-256 doğrulaması."
+                ]
+              ],
+              "en": [
+                [
+                  "Model code and region",
+                  "Wrong firmware can brick the phone or cause a bootloop.",
+                  "Settings → About phone → Model; box label; `adb shell getprop ro.product.device`."
+                ],
+                [
+                  "Bootloader lock",
+                  "If it cannot be unlocked, no ROM or GSI can be installed.",
+                  "OEM unlocking toggle in Developer options; the vendor's official unlock tool."
+                ],
+                [
+                  "Carrier lock",
+                  "A SIM lock can be separate from the bootloader lock.",
+                  "Try another carrier SIM or ask your operator for the lock state."
+                ],
+                [
+                  "A/B partition layout",
+                  "The wrong slot or recovery image causes a bootloop.",
+                  "`adb shell getprop ro.boot.slot_suffix`: empty means A-only, `_a`/`_b` means A/B."
+                ],
+                [
+                  "Project Treble / GSI",
+                  "GSI requires Treble support and the correct architecture.",
+                  "`adb shell getprop ro.treble.enabled` and `ro.product.cpu.abi`."
+                ],
+                [
+                  "Current stock firmware",
+                  "Rolling back needs the same or newer stock firmware.",
+                  "The vendor's official download page; version number and SHA-256 check."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Geri dönüş planı olmadan başlamayın",
+              "en": "Do not start without a rollback plan"
+            },
+            "text": {
+              "tr": "Cihazınızın stok firmware'ini, sürücülerini ve kurtarma yöntemini önceden indirin. Pixel'de fabrika imajı ve Android Flash Tool, Xiaomi'de Fastboot ROM ve Mi Flash, Samsung'da Odin ve üç parçalı firmware, MediaTek cihazlarda SP Flash Tool gerekir. Bu araçları cihaz açıkken indirip doğrulayın; cihaz açılmadığında panikle yanlış dosya aramayın.",
+              "en": "Download your stock firmware, drivers, and recovery method before you start. Pixel needs factory images or Android Flash Tool, Xiaomi needs a Fastboot ROM and Mi Flash, Samsung needs Odin and multi-file firmware, and MediaTek devices need SP Flash Tool. Download and verify these tools while the phone still boots, so you do not search in a panic with a dead device."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Huawei ve Honor'un birçok modeli, Samsung'un ABD operatörlü Snapdragon sürümleri, bazı Motorola ve Oppo/Realme cihazları resmî önyükleyici kilidi açmaya izin vermez veya çok kısıtlıdır. Bu cihazlarda yalnızca uygulama değiştirme, debloat ve gizlilik ayarları yoluyla ilerlemek daha gerçekçidir. Kilit açma politikaları zamanla değişir; bu rehberdeki yöntemleri uygulamadan önce üreticinin güncel talimatlarını doğrulayın.",
+              "en": "Many Huawei and Honor models, US carrier Snapdragon Samsung variants, and some Motorola and Oppo/Realme devices do not allow official bootloader unlocking, or allow it only in a very limited way. On those phones the realistic route is app replacement, debloating, and privacy settings. Unlock policies change over time; verify the vendor's current instructions before following any procedure in this guide."
+            }
+          }
+        ]
+      },
+      {
+        "id": "paths-and-terms",
+        "icon": "layers",
+        "title": {
+          "tr": "Hangi yol size uygun? Kavramlar ve yöntemlerin karşılaştırması",
+          "en": "Which path fits you? Concepts and a comparison of methods"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Özgürleştirme tek basamaklı bir merdiven değil, farklı risk ve emek düzeylerine sahip yollardır. Şifre yöneticisi ve iki adımlı doğrulamayı düzelterek başlamak, önyükleyici kilidini açmadan önce Google ayarlarını kısıtlamak veya yeni bir Pixel'e GrapheneOS kurmak arasında ciddi farklar vardır. Aşağıdaki tablo, amacınıza göre hangi yolun mantıklı olduğunu gösterir.",
+              "en": "Freeing a phone is not a single ladder; it is a set of paths with different risk and effort levels. Fixing password managers and two-factor authentication first, restricting Google settings without unlocking the bootloader, or installing GrapheneOS on a new Pixel are very different choices. The table below helps you pick the path that matches your goal."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Yol",
+                "Zorluk",
+                "Gizlilik / kontrol",
+                "Güncelleme",
+                "Risk"
+              ],
+              "en": [
+                "Path",
+                "Difficulty",
+                "Privacy / control",
+                "Updates",
+                "Risk"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Yalnızca uygulama değişimi ve debloat",
+                  "Düşük",
+                  "Orta; Google servisleri çalışmaya devam eder.",
+                  "Üreticinin normal OTA'sı",
+                  "Düşük; geri alınabilir."
+                ],
+                [
+                  "Özel ROM (LineageOS, crDroid, /e/OS, iodé)",
+                  "Orta-yüksek",
+                  "Yüksek; cihaz yazılımı topluluk tarafından derlenir.",
+                  "Aylık/haftalık topluluk yamaları",
+                  "Orta-yüksek; bankacılık ve VoLTE sorunları."
+                ],
+                [
+                  "GrapheneOS veya CalyxOS",
+                  "Orta",
+                  "Çok yüksek; güvenlik sertleştirme odaklı.",
+                  "Düzenli ve hızlı",
+                  "Orta; Pixel donanımı ve bazı uygulama uyumsuzlukları."
+                ],
+                [
+                  "GSI (Generic System Image)",
+                  "Orta-yüksek",
+                  "Orta-yüksek; cihaza özel sürücülerle uyum sınırlıdır.",
+                  "GSI projesine bağlı",
+                  "Yüksek; kamera, VoLTE, sensör ve bootloop riski."
+                ],
+                [
+                  "Root (Magisk / KernelSU / APatch)",
+                  "Yüksek",
+                  "İsteğe bağlı; en güçlü kontrol.",
+                  "ROM'a ve modüllere bağlı",
+                  "Yüksek; Play Integrity, OTA ve güvenlik riski."
+                ]
+              ],
+              "en": [
+                [
+                  "App replacement and debloating only",
+                  "Low",
+                  "Medium; Google services keep running.",
+                  "Vendor's normal OTA",
+                  "Low; reversible."
+                ],
+                [
+                  "Custom ROM (LineageOS, crDroid, /e/OS, iodé)",
+                  "Medium-high",
+                  "High; device software is built by the community.",
+                  "Monthly/weekly community patches",
+                  "Medium-high; banking and VoLTE issues."
+                ],
+                [
+                  "GrapheneOS or CalyxOS",
+                  "Medium",
+                  "Very high; security hardening focused.",
+                  "Regular and fast",
+                  "Medium; Pixel hardware and some app incompatibilities."
+                ],
+                [
+                  "GSI (Generic System Image)",
+                  "Medium-high",
+                  "Medium-high; device-specific driver support is limited.",
+                  "Depends on the GSI project",
+                  "High; camera, VoLTE, sensors, and bootloop risk."
+                ],
+                [
+                  "Root (Magisk / KernelSU / APatch)",
+                  "High",
+                  "Optional; maximum control.",
+                  "Depends on ROM and modules",
+                  "High; Play Integrity, OTA, and security risk."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "tr": "Bootloader (önyükleyici): Telefon açılırken çalışan ilk küçük yazılımdır; işletim sistemini yükler ve imza doğrulaması yapar.",
+                "en": "Bootloader: The first small program that runs when the phone powers on; it loads the operating system and verifies signatures."
+              },
+              {
+                "tr": "Fastboot: Bilgisayardan önyükleyiciyle konuşan protokol ve araçtır; ROM, recovery ve boot imajları buradan yazılır.",
+                "en": "Fastboot: The protocol and tool that talk to the bootloader from a computer; ROMs, recoveries, and boot images are flashed through it."
+              },
+              {
+                "tr": "Recovery: Stok kurtarma menüsünün yerine geçen TWRP gibi özel kurtarma, yedek, zip yükleme ve veri biçimlendirme sağlar.",
+                "en": "Recovery: A custom recovery such as TWRP replaces the stock recovery menu and provides backup, zip flashing, and data formatting."
+              },
+              {
+                "tr": "A/B slot: Güncellemelerde yedek olarak kullanılan iki sistem bölümüdür; yanlış slot bootloop yapabilir.",
+                "en": "A/B slot: The two system slots used for update rollback; flashing the wrong slot can cause a bootloop."
+              },
+              {
+                "tr": "Project Treble ve GSI: Android 8'den itibaren sistem ile üretici sürücülerini ayıran mimari ve bu sayede üretilen genel sistem imajıdır.",
+                "en": "Project Treble and GSI: The architecture since Android 8 that separates the system from vendor drivers, and the generic system image built on it."
+              },
+              {
+                "tr": "Play Integrity: Google'ın uygulamalara cihazın yazılım bütünlüğünü doğrulama servisidir; kilidi açılmış veya root'lu cihazları bazı uygulamalar reddeder.",
+                "en": "Play Integrity: Google's service that lets apps verify device software integrity; some apps reject unlocked or rooted devices."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Önce düşük riskli adımları deneyin",
+              "en": "Try the low-risk steps first"
+            },
+            "text": {
+              "tr": "Henüz hazır değilseniz Google hesabınızdaki reklam kimliğini sıfırlayın, konum geçmişini kapatın, F-Droid ve Aurora Store'u deneyin, gereksiz Google uygulamalarını devre dışı bırakın. Bu adımlar size özel ROM'un getireceği zorlukları ve gerçekten ihtiyacınız olup olmadığını gösterir.",
+              "en": "If you are not ready yet, reset your advertising ID, turn off location history, try F-Droid and Aurora Store, and disable unneeded Google apps. These steps teach you the friction a custom ROM will bring and whether you actually need one."
+            }
+          }
+        ]
+      },
+      {
+        "id": "backup-and-prepare",
+        "icon": "archive",
+        "title": {
+          "tr": "Yedekleme ve geçiş hazırlığı: silinecek her şeyi kurtarın",
+          "en": "Backup and migration prep: save everything that will be erased"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Önyükleyici kilidini açmak ve veri bölümünü biçimlendirmek cihazdaki her şeyi siler. En sık yaşanan kayıp fotoğraflar değil, iki adımlı doğrulama uygulamasının tohumları, Signal yedekleri, WhatsApp sohbetleri, eSIM profili ve bankacılık uygulamalarının cihaz bağlı cihaz kayıtlarıdır. Bu yüzden yedekleme adımını kurulumdan önce eksiksiz tamamlayın; kurtarma anahtarlarınızı farklı bir cihazda veya kâğıtta saklayın.",
+              "en": "Unlocking the bootloader and formatting the data partition erases everything on the device. The most common losses are not photos but two-factor authenticator seeds, Signal backups, WhatsApp chats, the eSIM profile, and device-bound registrations in banking apps. Complete the backup step fully before installation; keep recovery keys on another device or on paper."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Google hesabındaki kişileri, takvimi ve notları dışa aktarın; başka bir hesap veya yerel dosya olarak saklayın.",
+                "en": "Export contacts, calendar, and notes from your Google account; store them in another account or as local files."
+              },
+              {
+                "tr": "Kimlik doğrulayıcı uygulamanızın hesap aktarımı veya yedekleme özelliğini kullanın; yoksa her hesap için yedek kodları ve alternatif giriş yöntemini hazırlayın.",
+                "en": "Use your authenticator app's account transfer or backup feature; if it has none, prepare recovery codes and an alternative sign-in method for every account."
+              },
+              {
+                "tr": "Signal'in şifreli yedeğini alın ve yedek parolasını güvenli bir yere kaydedin; WhatsApp'ı sohbet aktarımıyla başka cihaza taşıyın.",
+                "en": "Create a Signal encrypted backup and save its passphrase somewhere safe; move WhatsApp chats to another device with its transfer tool."
+              },
+              {
+                "tr": "Fotoğraf, video, belge ve indirilenleri bilgisayara veya harici diske kopyalayın; bulut yedeğini çevrimdışı olarak da doğrulayın.",
+                "en": "Copy photos, videos, documents, and downloads to a computer or external drive; verify that the cloud backup is also available offline."
+              },
+              {
+                "tr": "Operatörünüzden eSIM QR kodunu veya etkinleştirme bilgilerini tekrar alın; fiziksel SIM varsa pin kodunu hatırlayın.",
+                "en": "Ask your operator for the eSIM QR code or activation details again; if you use a physical SIM, remember its PIN."
+              },
+              {
+                "tr": "Kullandığınız uygulamaların listesini çıkarın ve hangi hesaplara hangi e-posta ile giriş yaptığınızı not edin.",
+                "en": "Make a list of your apps and note which email address is tied to each account."
+              },
+              {
+                "tr": "Cihazdaki şifreleri ve oturumları düşünün: yeni cihazda yeniden giriş yapmanız gerekecek her uygulama için kurtarma yolunuz olsun.",
+                "en": "Think about passwords and sessions: have a recovery path for every app you will need to sign in to again on the new setup."
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Paylaşılan depolamayı ve uygulama listesini yedekleme",
+              "en": "Back up shared storage and the app list"
+            },
+            "text": "# Verify the connected device and its Android version\nadb devices\nadb shell getprop ro.build.version.release\n\n# Copy shared storage (photos, downloads, documents) to a local backup folder\nmkdir -p ~/phone-backup/sdcard\nadb pull /sdcard/ ~/phone-backup/sdcard/\n\n# Save the installed package list so you can reinstall the same apps later\nadb shell pm list packages > ~/phone-backup/packages.txt",
+            "note": {
+              "tr": "`adb pull` yalnızca paylaşılan depolamayı kopyalar; uygulama verilerini, şifreli depolamayı ve iki adımlı doğrulayıcıyı yedeklemez. Bunlar için uygulamanın kendi dışa aktarma aracını kullanın.",
+              "en": "`adb pull` copies shared storage only; it does not back up app data, encrypted storage, or two-factor authenticators. Use each app's own export tool for those."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "IMEI ve kalıcı bölüm yedeği konusunda dikkatli olun",
+              "en": "Be careful with IMEI and persistent partition backups"
+            },
+            "text": {
+              "tr": "TWRP içindeki EFS, modem veya kalıcı bölüm yedekleri yanlış cihaza geri yüklenirse şebeke ve IMEI sorunlarına yol açabilir. Bu yedekleri yalnızca aynı cihazda, aynı firmware sürümünde ve gerçekten ihtiyaç duyduğunuzda kullanın; yedeği bilgisayarda şifreli bir klasörde saklayın. IMEI değiştirmek birçok ülkede yasal kısıtlamalara tabidir.",
+              "en": "EFS, modem, or persistent partition backups from TWRP can cause network and IMEI problems if restored to the wrong device. Restore them only on the same device, with the same firmware version, and only when truly needed; keep the backup in an encrypted folder on your computer. Changing IMEI is subject to legal restrictions in many countries."
+            }
+          }
+        ]
+      },
+      {
+        "id": "bootloader-unlock",
+        "icon": "key",
+        "title": {
+          "tr": "Önyükleyici kilidini açmak: marka politikaları ve adımlar",
+          "en": "Unlocking the bootloader: vendor policies and steps"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Önyükleyici kilidi açılmadan özel ROM, TWRP veya GSI yüklenemez. Ancak her üretici aynı kolaylığı sunmaz: Google Pixel ve Fairphone geliştirici dostudur; Xiaomi hesap ve bekleme süresi ister; Samsung'da Knox sayacı tetiklenir ve ABD Snapdragon modellerinde kilit çoğu zaman açılamaz. Aşağıdaki tablo genel eğilimi özetler, kesin adımlar için mutlaka cihazınızın modeline özel resmî talimatı okuyun.",
+              "en": "No custom ROM, TWRP, or GSI can be installed until the bootloader is unlocked. But vendors do not offer the same ease: Google Pixel and Fairphone are developer-friendly; Xiaomi requires an account and a waiting period; on Samsung the Knox counter trips and US Snapdragon models often cannot be unlocked at all. The table summarizes the general pattern; always read the official model-specific instructions for exact steps."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Marka / aile",
+                "Kilit açma durumu",
+                "Dikkat edilecekler"
+              ],
+              "en": [
+                "Brand / family",
+                "Unlock status",
+                "Things to watch"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Google Pixel",
+                  "Resmî olarak kolay: Geliştirici seçenekleri → OEM kilit açma → `fastboot flashing unlock`.",
+                  "Veri silinir; yeniden kilitlemek için stok imaj veya GrapheneOS gerekir."
+                ],
+                [
+                  "Fairphone",
+                  "Resmî desteklenir; web sitesinde adım adım kılavuz vardır.",
+                  "Garanti koşullarını kontrol edin; cihaza özel kod kullanın."
+                ],
+                [
+                  "Xiaomi / Redmi / Poco",
+                  "Mi Unlock hesabı, SIM doğrulaması ve bekleme süresi gerekir; Çin/Global kuralları değişir.",
+                  "HyperOS sürümleri ve bekleme süresi sık değişir; resmî başvuru sayfasını izleyin."
+                ],
+                [
+                  "Samsung",
+                  "Bazı Exynos/uluslararası modellerde `OEM unlock` vardır; ABD Snapdragon ve operatörlü modellerde çoğunlukla kilitlidir.",
+                  "Knox sayacı 0x1 olur; Samsung Pay, Secure Folder ve bazı bankacılık uygulamaları çalışmaz."
+                ],
+                [
+                  "OnePlus / Nothing / Motorola",
+                  "Modele göre değişir; resmî web aracı veya `fastboot oem unlock` olabilir.",
+                  "Operatör kilidi ayrı olabilir; unlock kodu bazen bölgeye göre sınırlıdır."
+                ],
+                [
+                  "Huawei / Honor",
+                  "Birçok modelde resmî kilit açma kapalıdır.",
+                  "Zorlama yöntemler risklidir ve güncellemelerle kapanabilir; özel ROM desteği çok sınırlıdır."
+                ]
+              ],
+              "en": [
+                [
+                  "Google Pixel",
+                  "Officially easy: Developer options → OEM unlocking → `fastboot flashing unlock`.",
+                  "Data is wiped; relocking needs the stock image or GrapheneOS."
+                ],
+                [
+                  "Fairphone",
+                  "Officially supported; the website provides a step-by-step guide.",
+                  "Check warranty terms; use the device-specific code."
+                ],
+                [
+                  "Xiaomi / Redmi / Poco",
+                  "Requires a Mi Unlock account, SIM verification, and a waiting period; China/Global rules differ.",
+                  "HyperOS versions and waiting times change often; follow the official application page."
+                ],
+                [
+                  "Samsung",
+                  "Some Exynos/international models expose `OEM unlock`; US Snapdragon and carrier models are usually locked.",
+                  "The Knox counter becomes 0x1; Samsung Pay, Secure Folder, and some banking apps stop working."
+                ],
+                [
+                  "OnePlus / Nothing / Motorola",
+                  "Varies by model; may use an official web tool or `fastboot oem unlock`.",
+                  "A carrier lock may be separate; unlock codes are sometimes region-limited."
+                ],
+                [
+                  "Huawei / Honor",
+                  "Official unlocking is closed on many models.",
+                  "Forced methods are risky and can break with updates; custom ROM support is very limited."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Pixel ve fastboot destekli cihazlarda genel kilit açma akışı",
+              "en": "Generic unlock flow on Pixel and fastboot-capable devices"
+            },
+            "text": "# 1) Enable Developer options: tap the build number seven times\n# 2) Turn on OEM unlocking and USB debugging in Developer options\n\n# Confirm the computer sees the phone and the bootloader is reachable\nadb devices\nadb reboot bootloader\nfastboot devices\n\n# Read the exact product codename and current slot before flashing anything\nfastboot getvar product\nfastboot getvar current-slot\n\n# Unlock the bootloader (this wipes user data; confirm on the phone screen)\nfastboot flashing unlock\n\n# On some older devices the equivalent command is:\nfastboot oem unlock",
+            "note": {
+              "tr": "Ekranda silme onayı istenir. `flashing unlock_critical` komutunu yalnızca cihazın kılavuzu açıkça istiyorsa kullanın. Xiaomi'de bu adımlar Mi Unlock aracı ve bekleme süresiyle yapılır; Samsung'da Odin ile stok firmware yükleme akışı farklıdır.",
+              "en": "The phone asks you to confirm the wipe on screen. Use `flashing unlock_critical` only when your device guide explicitly calls for it. On Xiaomi this process uses the Mi Unlock tool and a waiting period; on Samsung the Odin stock firmware flow is different."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Kilidi rastgele geri kapatmayın",
+              "en": "Do not relock the bootloader casually"
+            },
+            "text": {
+              "tr": "Özel ROM veya GSI yüklüyken `fastboot flashing lock` komutunu çalıştırmak, imza doğrulaması başarısız olduğu için cihazı açılmaz hâle getirebilir. Yeniden kilitleme yalnızca stok imaj yüklüyken veya GrapheneOS gibi kendi imzasıyla yeniden kilitlenmeyi destekleyen bir sistemde yapılmalıdır. Kilidi açık bırakmak da doğrulamalı önyüklemeyi zayıflatır; fiziksel erişimi olan biri cihaza yazılım yükleyebilir.",
+              "en": "Running `fastboot flashing lock` while a custom ROM or GSI is installed can leave the phone unbootable because signature verification fails. Relock only with the stock image installed, or on a system such as GrapheneOS that explicitly supports relocking with its own signature. Leaving the bootloader unlocked also weakens verified boot; someone with physical access can flash software."
+            }
+          }
+        ]
+      },
+      {
+        "id": "adb-fastboot-tools",
+        "icon": "terminal",
+        "title": {
+          "tr": "Araç çantası: ADB, fastboot, sürücüler ve güvenli komutlar",
+          "en": "Toolbox: ADB, fastboot, drivers, and safe commands"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Android platform-tools içindeki `adb` ve `fastboot`, cihazla bilgisayar arasındaki tüm işlemlerin temelidir. Linux'ta dağıtımın paket yöneticisinden kurulabilir veya Google'ın resmî platform-tools arşivi indirilebilir. Windows'ta üreticinin USB sürücüsü ve platform-tools gerekir; macOS'ta Homebrew ya da resmî arşiv yeterlidir. Linux'ta cihaz `no permissions` veya `unauthorized` görünüyorsa udev kurallarını ekleyip kullanıcıyı `plugdev` grubuna alın.",
+              "en": "`adb` and `fastboot` from the Android platform-tools are the foundation of every computer-to-phone operation. On Linux they can be installed from your distribution's package manager or by downloading Google's official platform-tools archive. Windows needs the vendor USB driver plus platform-tools; macOS can use Homebrew or the official archive. On Linux, if the device shows `no permissions` or `unauthorized`, add udev rules and put your user in the `plugdev` group."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Araç kurulumu ve bağlantı doğrulaması",
+              "en": "Install the tools and verify the connection"
+            },
+            "text": "# Debian / Ubuntu / Linux Mint\nsudo apt install android-tools-adb android-tools-fastboot\n\n# Fedora\n# sudo dnf install android-tools\n\n# Arch Linux\n# sudo pacman -S android-tools\n\n# Verify the tools\nadb version\nfastboot --version\n\n# Start the ADB daemon and authorize this computer on the phone screen\nadb start-server\nadb devices\n\n# Reboot into the bootloader and confirm fastboot sees the device\nadb reboot bootloader\nfastboot devices",
+            "note": {
+              "tr": "Telefon ekranında “Bu bilgisayara güvenilsin mi?” sorusunu onaylayın. `fastboot devices` boş dönüyorsa kabloyu, USB portunu, sürücüyü ve udev kurallarını kontrol edin. Şarj kablosu değil, veri kablosu kullanın.",
+              "en": "Confirm the “Allow USB debugging?” prompt on the phone. If `fastboot devices` returns nothing, check the cable, USB port, driver, and udev rules. Use a data cable, not a charge-only cable."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Komut",
+                "Ne yapar?",
+                "Ne zaman kullanılır?"
+              ],
+              "en": [
+                "Command",
+                "What it does",
+                "When to use it"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "`adb shell getprop ro.product.device`",
+                  "Cihazın gerçek kod adını yazdırır.",
+                  "ROM indirmeden önce model doğrulamak için."
+                ],
+                [
+                  "`fastboot getvar all`",
+                  "Önyükleyici değişkenlerini ve bölümleri listeler.",
+                  "Slot, ürün adı ve kilit durumunu görmek için."
+                ],
+                [
+                  "`fastboot boot recovery.img`",
+                  "İmajı kalıcı yazmadan geçici olarak önyükler.",
+                  "TWRP'yi denemek veya brick önlemek için."
+                ],
+                [
+                  "`fastboot flash boot boot.img`",
+                  "Belirtilen bölüme imaj yazar.",
+                  "Yalnızca cihaz kılavuzundaki bölüm adıyla."
+                ],
+                [
+                  "`fastboot -w`",
+                  "Kullanıcı verisini siler ve biçimlendirir.",
+                  "ROM/GSI sonrası temiz kurulum için."
+                ],
+                [
+                  "`fastboot --set-active=_a`",
+                  "Aktif slotu değiştirir.",
+                  "A/B cihazda bootloop sonrası diğer slotu denemek için."
+                ],
+                [
+                  "`fastboot reboot`",
+                  "Cihazı normal başlatır.",
+                  "İşlem bittikten sonra."
+                ]
+              ],
+              "en": [
+                [
+                  "`adb shell getprop ro.product.device`",
+                  "Prints the real device codename.",
+                  "To verify the model before downloading a ROM."
+                ],
+                [
+                  "`fastboot getvar all`",
+                  "Lists bootloader variables and partitions.",
+                  "To inspect the slot, product name, and lock state."
+                ],
+                [
+                  "`fastboot boot recovery.img`",
+                  "Boots an image temporarily without flashing it.",
+                  "To test TWRP or avoid a brick."
+                ],
+                [
+                  "`fastboot flash boot boot.img`",
+                  "Writes an image to the named partition.",
+                  "Only with the partition name from your device guide."
+                ],
+                [
+                  "`fastboot -w`",
+                  "Wipes and formats user data.",
+                  "For a clean install after a ROM/GSI."
+                ],
+                [
+                  "`fastboot --set-active=_a`",
+                  "Switches the active slot.",
+                  "To try the other slot after a bootloop on A/B devices."
+                ],
+                [
+                  "`fastboot reboot`",
+                  "Reboots the phone normally.",
+                  "After the work is done."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "İndirilen dosyaların bütünlüğünü doğrulama",
+              "en": "Verify the integrity of downloaded files"
+            },
+            "text": "# Check hashes against the official download page before flashing\nsha256sum lineage-*.zip recovery.img\n\n# Show partition names and sizes for reference\nfastboot getvar partition-size:boot\nfastboot getvar partition-size:system",
+            "note": {
+              "tr": "Doğrulama toplamı eşleşmiyorsa dosyayı silin ve yeniden indirin. Bozuk ROM, bootloop ve veri kaybının en yaygın nedenlerinden biridir.",
+              "en": "If a checksum does not match, delete the file and download it again. A corrupted ROM is one of the most common causes of bootloops and data loss."
+            }
+          }
+        ]
+      },
+      {
+        "id": "twrp-recovery",
+        "icon": "hard-drive",
+        "title": {
+          "tr": "TWRP ve özel kurtarma: yedek, zip yükleme ve sınırları",
+          "en": "TWRP and custom recovery: backups, zip flashing, and limits"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurtarma (recovery) bölümü, telefon açılmadığında veya yeni bir sistem yüklemek istediğinizde devreye giren küçük bir ortamdır. Stok kurtarma yalnızca üreticinin imzalı güncellemelerini kabul eder; TWRP, OrangeFox veya Lineage Recovery gibi özel kurtarmalar ise zip paketleri yükleyebilir, bölüm yedekleri alabilir, dosya yönetimi yapabilir ve veri bölümünü biçimlendirebilir. Ancak özel kurtarma sihirli bir kurtarıcı değildir: yanlış cihaz için derlenmiş imaj ya da uyumsuz yedek, sorunu büyütebilir.",
+              "en": "The recovery partition is a small environment that starts when the phone will not boot or when you want to install a new system. Stock recovery accepts only vendor-signed updates; custom recoveries such as TWRP, OrangeFox, or Lineage Recovery can flash zip packages, create partition backups, manage files, and format the data partition. A custom recovery is not a magic rescue tool, though: an image built for the wrong device or an incompatible backup can make things worse."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Modern cihazlarda kurtarma mimarisi değişti: A/B slotlu telefonlarda ayrı bir `recovery` bölümü olmayabilir ve kurtarma çekirdeğin içinde gelir; bazı cihazlarda `init_boot` veya `vendor_boot` imajları vardır. TWRP'yi kalıcı olarak `boot` bölümüne yazmak, telefonun hiç açılmamasına yol açabilir. Önce `fastboot boot twrp.img` ile geçici olarak önyükleyin, cihazın resmî forumundaki veya wiki'sindeki bölüm adlarını doğrulayın; TWRP resmî olarak desteklenmiyorsa OrangeFox veya LineageOS'un kendi kurtarmasını tercih edin.",
+              "en": "Recovery architecture has changed on modern devices: A/B slot phones may not have a separate `recovery` partition, with recovery living inside the boot image, and some devices ship `init_boot` or `vendor_boot` images. Permanently flashing TWRP to the `boot` partition can stop the phone from booting at all. First boot it temporarily with `fastboot boot twrp.img`, verify the partition names in the device's official forum or wiki, and prefer OrangeFox or LineageOS's own recovery when TWRP is not officially supported."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "TWRP'yi geçici önyükleme ve gerekirse kalıcı yazma",
+              "en": "Boot TWRP temporarily and flash permanently only if required"
+            },
+            "text": "# Test TWRP without overwriting any partition\nfastboot boot twrp.img\n\n# If your device guide confirms a separate recovery partition, flash it\n# fastboot flash recovery twrp.img\n\n# Reboot into recovery with ADB once TWRP is running\nadb devices\nadb reboot recovery\n\n# Example backup command from TWRP shell (run only after checking mount points)\nadb shell twrp backup boot system data",
+            "note": {
+              "tr": "`fastboot boot` geçici önyükleme yapar ve yeniden başlatınca kaybolur. Kalıcı yazma komutunu cihazınızın bölüm adı `recovery` ise kullanın; A/B cihazlarda genellikle `boot` veya `vendor_boot` içindeki kurtarma imajının talimatına uyulur.",
+              "en": "`fastboot boot` boots temporarily and disappears after a restart. Use the permanent flash command only when your device's partition is named `recovery`; A/B devices usually require following the instructions for the recovery image inside `boot` or `vendor_boot`."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "TWRP ne yapar?",
+                "Sınırları ve riskleri"
+              ],
+              "en": [
+                "What TWRP does",
+                "Limits and risks"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Boot, system, data, vendor gibi bölümlerin yedeğini alır.",
+                  "Yedeği geri yüklerken bölüm boyutları, slot ve şifreleme uyuşmazsa bootloop olur."
+                ],
+                [
+                  "Özel ROM, GApps, microG veya kök paketlerini zip olarak yükler.",
+                  "Yanlış mimari veya yanlış Android sürümü için derlenmiş zip sistemi bozar."
+                ],
+                [
+                  "Dosya yöneticisi, terminal ve log görüntüleme sağlar.",
+                  "Şifreli veri bölümü PIN/desen olmadan açılmaz; bazı cihazlarda şifre çözme desteklenmez."
+                ],
+                [
+                  "Dalvik/ART önbelleğini temizler ve veri biçimlendirir.",
+                  "Yanlış advanced wipe işlemi IMEI, modem veya kalıcı veriyi silebilir."
+                ]
+              ],
+              "en": [
+                [
+                  "Creates backups of partitions such as boot, system, data, and vendor.",
+                  "Restoring across different partition sizes, slots, or encryption fails into a bootloop."
+                ],
+                [
+                  "Flashes zip packages for custom ROMs, GApps, microG, or root.",
+                  "A zip built for the wrong architecture or Android version corrupts the system."
+                ],
+                [
+                  "Provides a file manager, terminal, and log viewer.",
+                  "The encrypted data partition does not open without the PIN/pattern; decryption is unsupported on some devices."
+                ],
+                [
+                  "Wipes Dalvik/ART cache and formats data.",
+                  "The wrong advanced wipe can erase IMEI, modem, or persistent data."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Yedeğinizi test edin",
+              "en": "Test your backup"
+            },
+            "text": {
+              "tr": "Aldığınız TWRP yedeğini hiç geri yükleme yapmadan kullanılamaz sayın. Mümkünse yedeği bilgisayara kopyalayın, dosya boyutunu ve MD5/SHA256 değerini not edin. Geri yükleme yapacaksanız ROM'u ilk kurduktan hemen sonra, aynı TWRP sürümüyle ve aynı slot üzerinde deneyin; farklı bir ROM üzerine eski `data` yedeği geri yüklemek uygulama çökmelerine yol açar.",
+              "en": "Treat a TWRP backup as unverified until you restore it once. If possible copy it to a computer, record the file size and MD5/SHA256 hash, and test a restore right after installing the ROM with the same TWRP version and slot; restoring an old `data` backup over a different ROM causes app crashes."
+            }
+          }
+        ]
+      },
+      {
+        "id": "custom-roms",
+        "icon": "package",
+        "title": {
+          "tr": "Özel ROM aileleri: LineageOS, GrapheneOS, CalyxOS, /e/OS ve diğerleri",
+          "en": "Custom ROM families: LineageOS, GrapheneOS, CalyxOS, /e/OS, and others"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Özel ROM, üreticinin Android sürümü yerine topluluk veya vakıf tarafından derlenen bir işletim sistemidir. Her ROM'un amacı farklıdır: bazıları eski cihazlara yeni Android getirir, bazıları Google servislerini hiç istemez, bazıları ise güvenlik sertleştirmesini öne koyar. ROM seçerken yalnızca özellik listesine değil, son güncelleme tarihine, güvenlik yaması düzenine, maintainerın etkinliğine ve imza doğrulama talimatlarına bakın.",
+              "en": "A custom ROM is an operating system built by a community or foundation instead of the device vendor's Android. ROMs have different goals: some bring a newer Android to older phones, some avoid Google services entirely, and some prioritize security hardening. When choosing, look not only at the feature list but also at the last update date, security patch cadence, maintainer activity, and signature verification instructions."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "ROM / proje",
+                "Odak noktası",
+                "Cihaz desteği",
+                "Neye dikkat?"
+              ],
+              "en": [
+                "ROM / project",
+                "Focus",
+                "Device support",
+                "What to watch"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "LineageOS",
+                  "Açık kaynak, sade Android; birçok cihazda resmî destek.",
+                  "Geniş; wiki'deki resmî model listesine bakın.",
+                  "GApps dahil değildir; microG veya sandboxed Play ayrıca eklenir. Bazı cihazlarda haftalık, bazılarında aylık derleme."
+                ],
+                [
+                  "GrapheneOS",
+                  "Güvenlik ve gizlilik sertleştirmesi; sandboxed Play Services.",
+                  "Resmî olarak yalnızca desteklenen Google Pixel modelleri.",
+                  "Banka uygulamalarında genellikle iyi uyum; önyükleyici yeniden kilitlenebilir. Pixel dışı cihazlara resmî kurulum yoktur."
+                ],
+                [
+                  "CalyxOS",
+                  "Gizlilik odaklı, microG veya istemci seçenekleriyle kullanım kolaylığı.",
+                  "Pixel ve sınırlı sayıda Fairphone gibi cihazlar.",
+                  "Cihaz listesi ve destek durumu zamanla değişir; kurulum öncesi doğrulayın."
+                ],
+                [
+                  "/e/OS ve iodéOS",
+                  "Google'dan arındırılmış, hazır uygulama mağazası ve bulut hizmeti olan sistemler.",
+                  "Mağazadan satılan cihazlar ve bazı topluluk portları.",
+                  "Kapalı bileşenler ve abonelik politikaları projeye göre değişir; kendi bulut sunucunuza güvenip güvenmeyeceğinizi değerlendirin."
+                ],
+                [
+                  "crDroid, RisingOS, Evolution X",
+                  "Özelleştirme ve ek özellikler.",
+                  "Cihaza özel topluluk derlemeleri.",
+                  "Güncelleme sıklığı ve maintainer güvenilirliği değişkendir; günlük cihazda temkinli olun."
+                ]
+              ],
+              "en": [
+                [
+                  "LineageOS",
+                  "Open-source, clean Android; official support on many devices.",
+                  "Broad; check the official model list in the wiki.",
+                  "GApps are not included; add microG or sandboxed Play separately. Some devices get weekly builds, others monthly."
+                ],
+                [
+                  "GrapheneOS",
+                  "Security and privacy hardening; sandboxed Play Services.",
+                  "Officially only supported Google Pixel models.",
+                  "Usually good banking-app compatibility; the bootloader can be relocked. No official install on non-Pixel devices."
+                ],
+                [
+                  "CalyxOS",
+                  "Privacy-focused, ease of use with microG or app options.",
+                  "Pixel and a limited set of devices such as Fairphone.",
+                  "The device list and support status change; verify before installing."
+                ],
+                [
+                  "/e/OS and iodéOS",
+                  "De-Googled systems with a ready app store and cloud service.",
+                  "Devices sold in their stores and some community ports.",
+                  "Closed components and subscription policies vary; evaluate whether you trust the project's cloud."
+                ],
+                [
+                  "crDroid, RisingOS, Evolution X",
+                  "Customisation and extra features.",
+                  "Device-specific community builds.",
+                  "Update frequency and maintainer reliability vary; be cautious on a daily driver."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "GrapheneOS, Pixel'in donanım güvenlik özelliklerini (Titan M, güvenli önyükleme, donanım destekli anahtar deposu) kullanacak şekilde tasarlanır; bu yüzden başka markada aynı deneyimi vermez. LineageOS ise geniş cihaz yelpazesi ve sade yapısıyla eski telefonları canlandırmak için güçlü bir seçenektir; ancak güvenlik yamaları cihaz maintainerına ve vendor blob'larına bağlıdır. Google Play Services'i hiç istemiyorsanız sandboxed Play Services (GrapheneOS), microG veya hiç Play olmadan F-Droid/Aurora/Obtainium kullanabilirsiniz. Uygulama uyumluluğu ile gizlilik arasında seçim yapmak zorunda kalacağınız noktalar olacaktır.",
+              "en": "GrapheneOS is designed to use Pixel hardware security features (Titan M, secure boot, hardware-backed keystore), so it does not deliver the same experience on another brand. LineageOS, with its wide device range and clean structure, is a strong option for reviving older phones; however, security patches depend on the device maintainer and vendor blobs. If you do not want Google Play Services at all, you can use sandboxed Play Services (GrapheneOS), microG, or no Play at all with F-Droid/Aurora/Obtainium. Expect points where you must trade app compatibility against privacy."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Resmî olmayan derlemelerden kaçının",
+              "en": "Avoid unofficial builds without a trust reason"
+            },
+            "text": {
+              "tr": "İnternette “en hızlı ROM” diye paylaşılan kapalı kaynak derlemeler, içine eklenmiş zararlı yazılım, reklam kimliği veya gizli erişim içerebilir. Yalnızca projenin resmî sitesinde veya tanınmış topluluk deposunda yayınlanan, imzası ve SHA-256 değeri doğrulanabilen derlemeleri kullanın. Telefonunuzu bankacılık veya iş için kullanıyorsanız kaynağı belirsiz ROM'lardan uzak durun.",
+              "en": "Closed-source builds shared online as “the fastest ROM” can contain added malware, advertising IDs, or hidden access. Use only builds published on the project's official site or a reputable community repository, with a verifiable signature and SHA-256 hash. If you use the phone for banking or work, stay away from ROMs with unknown provenance."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gsi-roms",
+        "icon": "layers",
+        "title": {
+          "tr": "GSI (Generic System Image) rehberi: Project Treble'in gücü ve sınırları",
+          "en": "GSI (Generic System Image) guide: the power and limits of Project Treble"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "GSI, belirli bir telefon modeli için değil, Project Treble uyumlu birçok cihazda çalışacak şekilde derlenmiş genel sistem imajıdır. Android 8'den itibaren sistem yazılımı ile üreticinin donanım sürücülerini içeren `vendor` bölümü ayrıldı; GSI yalnızca `system` tarafını değiştirir. Bu sayede resmî ROM desteği olmayan bir telefon veya tablet için bile yeni Android sürümü veya LineageOS tabanlı bir sistem deneyebilirsiniz. Ancak sürücüler eski kaldığı için kamera, VoLTE, parmak izi, NFC ve sensörler gibi donanıma bağlı özellikler eksik veya bozuk çalışabilir.",
+              "en": "A GSI is a generic system image built to run on many Project Treble-compatible devices instead of one specific phone model. Since Android 8, system software has been separated from the `vendor` partition that holds the vendor's hardware drivers; a GSI replaces only the `system` side. This lets you try a newer Android version or a LineageOS-based system even on a phone or tablet without official ROM support. But because the drivers remain old, hardware-dependent features such as the camera, VoLTE, fingerprint, NFC, and sensors may be missing or broken."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "GSI türü / terim",
+                "Anlamı"
+              ],
+              "en": [
+                "GSI type / term",
+                "Meaning"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "`arm64-ab` / `arm64-aonly`",
+                  "64 bit ARM işlemci; `ab` A/B slotlu, `aonly` tek slotlu cihazlar içindir. Çoğu yeni cihaz `arm64-ab` kullanır."
+                ],
+                [
+                  "`arm32` / `x86`",
+                  "Daha eski 32 bit ARM veya Intel/AMD tabletler için nadir imajlar."
+                ],
+                [
+                  "Dinamik bölümler",
+                  "`super` içinde mantıksal `system`, `vendor`, `product` bölümleri vardır; fastbootd gerekir."
+                ],
+                [
+                  "`vbmeta` doğrulaması",
+                  "İmzasız GSI bazen `--disable-verity --disable-verification` ile vbmeta yazmayı gerektirir; bu güvenlik doğrulamasını kapatır."
+                ],
+                [
+                  "GSI vs cihaza özel ROM",
+                  "GSI hızlı deneme ve desteklenmeyen cihaz içindir; resmî ROM güncellemeleri ve donanım optimizasyonu daha iyidir."
+                ]
+              ],
+              "en": [
+                [
+                  "`arm64-ab` / `arm64-aonly`",
+                  "64-bit ARM CPU; `ab` is for A/B slot devices and `aonly` for single-slot devices. Most modern phones use `arm64-ab`."
+                ],
+                [
+                  "`arm32` / `x86`",
+                  "Rare images for older 32-bit ARM or Intel/AMD tablets."
+                ],
+                [
+                  "Dynamic partitions",
+                  "Logical `system`, `vendor`, and `product` partitions live inside `super`; fastbootd is required."
+                ],
+                [
+                  "`vbmeta` verification",
+                  "An unsigned GSI may require flashing vbmeta with `--disable-verity --disable-verification`; this turns off security verification."
+                ],
+                [
+                  "GSI vs device-specific ROM",
+                  "GSI is for quick testing and unsupported devices; official ROM updates and hardware optimisation are better."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "GSI uyumluluğunu telefondan kontrol etme",
+              "en": "Check GSI compatibility from the phone"
+            },
+            "text": "# Read the properties that decide which GSI image you can use\nadb shell getprop ro.treble.enabled\nadb shell getprop ro.product.cpu.abi\nadb shell getprop ro.boot.slot_suffix\nadb shell getprop ro.build.version.release\nadb shell getprop ro.build.version.sdk\n\n# Check whether the device uses dynamic partitions\nadb shell ls -l /dev/block/by-name/ | grep -E \"super|system|vendor\"",
+            "note": {
+              "tr": "`ro.treble.enabled` değeri `true` değilse GSI çalışmaz. `arm64` + `_a`/`_b` çıktısı `arm64-ab`, boş slot çıktısı `arm64-aonly` demektir. Android sürümü GSI'nin hedef sürümüyle aynı veya daha düşük olmalıdır; vendor uyumluluğu için GSI yapımcısının notlarını okuyun.",
+              "en": "If `ro.treble.enabled` is not `true`, GSI will not boot. `arm64` plus `_a`/`_b` means `arm64-ab`; an empty slot means `arm64-aonly`. The device's Android version should match or be lower than the GSI target; read the GSI builder's vendor compatibility notes."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Dinamik bölümlü cihazda örnek GSI kurulumu",
+              "en": "Example GSI installation on a dynamic-partition device"
+            },
+            "text": "# Reboot to bootloader, then switch to fastbootd for logical partitions\nadb reboot bootloader\nfastboot reboot fastboot\n\n# Confirm fastbootd is active (is-userspace should be yes)\nfastboot getvar is-userspace\n\n# Flash the GSI system image built for your device architecture\nfastboot flash system system-arm64-ab.img\n\n# Wipe user data (the first boot after a GSI requires a clean data partition)\nfastboot -w\n\n# Reboot and wait; the first boot can take several minutes\nfastboot reboot",
+            "note": {
+              "tr": "Bu komutlar yalnızca fastboot destekli ve bootloader kilidi açık cihazlar içindir. Samsung'ta Odin, MediaTek'te SP Flash Tool gerekir; bu araçlarda yanlış dosya seçmek cihazı tuğlalaştırabilir. Flash öncesi `fastboot getvar current-slot` ve `getvar product` çıktısını saklayın.",
+              "en": "These commands are only for fastboot-capable devices with an unlocked bootloader. Samsung needs Odin and MediaTek needs SP Flash Tool; the wrong file in those tools can brick the phone. Save the output of `fastboot getvar current-slot` and `getvar product` before flashing."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "GSI her cihazda günlük kullanıma uygun değildir",
+              "en": "GSI is not daily-driver ready on every device"
+            },
+            "text": {
+              "tr": "GSI yükledikten sonra en sık görülen sorunlar: açılışta bootloop, SIM yok, arama yapılamaması (VoLTE/IMS eksikliği), kamera çökmesi, ışık sensörü ve otomatik parlaklık çalışmaması, şarj hızı düşmesi ve bankacılık uygulamalarının reddetmesidir. Bu sorunlar telefon modeline göre değişir; bazıları `phh-treble` yamaları veya vendor fix zip'leriyle çözülür, bazıları çözülemez. Denemeden önce stok firmware ile geri dönüş yolunuzun hazır olduğundan emin olun.",
+              "en": "The most common issues after installing a GSI are: a bootloop on first start, no SIM, calls not working (missing VoLTE/IMS), camera crashes, broken light sensor and auto-brightness, slow charging, and banking apps refusing to run. These vary by phone model; some are fixed with `phh-treble` patches or vendor fix zips, while others cannot be fixed. Make sure you have a stock-firmware rollback path before trying."
+            }
+          }
+        ]
+      },
+      {
+        "id": "compatible-phones",
+        "icon": "filter",
+        "title": {
+          "tr": "Uyumlu telefonlar: hangi marka ve modeller gerçekten uygun?",
+          "en": "Compatible phones: which brands and models actually fit?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "“Hangi telefon özgürleştirmeye en uygun?” sorusunun cevabı tek bir marka değil, üç kritere bağlıdır: önyükleyici resmî olarak açılabiliyor mu, cihaz için güncel ve imzalı bir ROM/GSI var mı, ve donanım sürücüleri (vendor blob'ları) yeterince stabilize çalışıyor mu? Fiyatı veya popülerliği yüksek bir telefon bu üçlüyü sağlamıyorsa özgürleştirme deneyimi hüsran olabilir. Aşağıdaki tablo eğilimleri özetler; satın almadan veya kurulum yapmadan önce ilgili projenin resmî destek listesine bakın.",
+              "en": "The answer to “which phone is best for freeing?” is not a single brand; it depends on three criteria: can the bootloader be unlocked officially, is there a current signed ROM/GSI for the device, and do the hardware drivers (vendor blobs) work stably enough? A popular or expensive phone that fails these three can make the experience miserable. The table below summarizes trends; before buying or installing, check the relevant project's official support list."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Telefon ailesi",
+                "Öne çıkan avantaj",
+                "Başlıca risk / not"
+              ],
+              "en": [
+                "Phone family",
+                "Main advantage",
+                "Main risk / note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Google Pixel (desteklenen modeller)",
+                  "GrapheneOS, CalyxOS ve LineageOS için en olgun ekosistem; kolay resmî kilit açma.",
+                  "Operatörlü modellerde OEM kilidi gri olabilir; mucize beklemeyin, doğrudan Google'dan veya kilitsiz alın. Donanım onarımı pahalıdır."
+                ],
+                [
+                  "Fairphone (4/5/6 ve desteklenenler)",
+                  "Onarılabilir tasarım, uzun garanti, resmî kilit açma ve CalyxOS/LineageOS desteği.",
+                  "Türkiye'de satış ve servis sınırlıdır; performans amiral gemisi değildir."
+                ],
+                [
+                  "Nothing / OnePlus",
+                  "LineageOS ve bazı gizlilik projeleri topluluk desteği verir; amiral gemisi donanım.",
+                  "Bölgeye/operatöre göre kilit kuralları değişir; OxygenOS/ColorOS birleşmesi sonrası ROM uyumu dikkat ister."
+                ],
+                [
+                  "Xiaomi / Redmi / Poco",
+                  "Türkiye'de yaygın, büyük topluluk, birçok cihaz için LineageOS ve GSI denemesi.",
+                  "Mi Unlock hesabı ve bekleme süresi; Çin/Global firmware karışıklığı; anti-rollback koruması eski firmware yüklemeyi tuğlaya çevirebilir."
+                ],
+                [
+                  "Samsung (Exynos ve uluslararası modeller)",
+                  "Bazı modellerde LineageOS desteği ve geniş yedek parça ağı.",
+                  "Knox sayacı kalıcı tetiklenir; Samsung Pay/Secure Folder çalışmaz; ABD Snapdragon modelleri çoğunlukla kilitlidir."
+                ],
+                [
+                  "Motorola / Sony / Asus",
+                  "Bazı modellerde resmî kilit açma ve sade Android tabanı.",
+                  "Model bazında destek çok değişken; operatör kilidi ve güncelleme ömrü sınırlı olabilir."
+                ],
+                [
+                  "Huawei / Honor",
+                  "Donanım ve fiyat cazip olabilir.",
+                  "Resmî önyükleyici kilidi çoğunlukla kapalı; ROM ve GSI desteği çok sınırlı. Günlük kullanımda yalnızca uygulama düzeyinde gizlilik önerilir."
+                ],
+                [
+                  "MediaTek ve giriş seviyesi tabletler",
+                  "Ucuz cihazlarda GSI denemesi mümkündür.",
+                  "SP Flash Tool ve dağınık vendor dosyaları; yanlış preloader tuğlaya yol açar. Deneyim gerektirir."
+                ],
+                [
+                  "iPhone",
+                  "Gizlilik ayarları güçlüdür.",
+                  "Özel ROM, TWRP veya GSI yoktur; bu rehberdeki yöntemler uygulanamaz."
+                ]
+              ],
+              "en": [
+                [
+                  "Google Pixel (supported models)",
+                  "The most mature ecosystem for GrapheneOS, CalyxOS, and LineageOS; easy official unlock.",
+                  "Carrier models may have OEM unlocking greyed out; buy directly from Google or unlocked. Hardware repair is expensive."
+                ],
+                [
+                  "Fairphone (4/5/6 and supported)",
+                  "Repairable design, long warranty, official unlock, and CalyxOS/LineageOS support.",
+                  "Limited sales and service in some countries; performance is not flagship level."
+                ],
+                [
+                  "Nothing / OnePlus",
+                  "Community support for LineageOS and some privacy projects; flagship hardware.",
+                  "Lock rules vary by region/carrier; ROM compatibility needs care after the OxygenOS/ColorOS merge."
+                ],
+                [
+                  "Xiaomi / Redmi / Poco",
+                  "Widely available, large community, LineageOS and GSI attempts for many devices.",
+                  "Mi Unlock account and waiting period; China/Global firmware confusion; anti-rollback protection can brick an older firmware flash."
+                ],
+                [
+                  "Samsung (Exynos and international models)",
+                  "LineageOS support on some models and a broad spare-parts network.",
+                  "The Knox counter trips permanently; Samsung Pay/Secure Folder stop working; US Snapdragon models are usually locked."
+                ],
+                [
+                  "Motorola / Sony / Asus",
+                  "Official unlocking on some models and a clean Android base.",
+                  "Support varies heavily by model; carrier locks and short update lives are common."
+                ],
+                [
+                  "Huawei / Honor",
+                  "Hardware and price can be attractive.",
+                  "Official bootloader unlocking is mostly closed; ROM and GSI support is very limited. For daily use, only app-level privacy is realistic."
+                ],
+                [
+                  "MediaTek and budget tablets",
+                  "GSI testing is possible on cheap devices.",
+                  "SP Flash Tool and scattered vendor files; the wrong preloader can brick the device. Requires experience."
+                ],
+                [
+                  "iPhone",
+                  "Privacy settings are strong.",
+                  "No custom ROM, TWRP, or GSI; the methods in this guide do not apply."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "LineageOS wiki'de cihazınızın kod adını arayın; son derleme tarihi son 3 ay içinde mi?",
+                "en": "Search your device codename in the LineageOS wiki; was the last build within the last three months?"
+              },
+              {
+                "tr": "GrapheneOS için yalnızca resmî desteklenen Pixel listesine bakın; “uyumlu” diyen üçüncü taraf sitelere güvenmeyin.",
+                "en": "For GrapheneOS, check only the official supported Pixel list; do not trust third-party sites claiming compatibility."
+              },
+              {
+                "tr": "Cihazın bootloader kilidinin operatör tarafından kapatılmadığını satın almadan önce satıcıya sorun.",
+                "en": "Before buying, ask the seller whether the bootloader is carrier-locked."
+              },
+              {
+                "tr": "ROM'un imza doğrulama talimatı ve kaynak kodu bağlantısı var mı? Yoksa o ROM'u günlük kullanmayın.",
+                "en": "Does the ROM have signature verification instructions and a source code link? If not, do not use it as a daily driver."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Anti-rollback ve firmware sürümü",
+              "en": "Anti-rollback and firmware version"
+            },
+            "text": {
+              "tr": "Bazı Xiaomi ve Samsung cihazlarda önyükleyici, eski firmware sürümüne dönmeyi engelleyen bir anti-rollback sayacı tutar. Yanlışlıkla daha eski bir stok ROM yüklemek kalıcı tuğlaya yol açabilir. Özel ROM'a geçmeden önce mevcut firmware sürümünüzü not edin ve geri dönüş için aynı ya da daha yeni sürümü kullanın.",
+              "en": "Some Xiaomi and Samsung devices keep an anti-rollback counter in the bootloader that blocks flashing older firmware. Flashing an older stock ROM by mistake can cause a permanent brick. Record your current firmware version before moving to a custom ROM and use the same or a newer version for rollback."
+            }
+          }
+        ]
+      },
+      {
+        "id": "install-steps",
+        "icon": "download",
+        "title": {
+          "tr": "Kurulum adımları: LineageOS örneği ve GrapheneOS web yükleyicisi",
+          "en": "Installation steps: a LineageOS example and the GrapheneOS web installer"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Aşağıdaki akış, LineageOS'un resmî kurulum mantığını temsil eden bir örnektir; cihazınızın wiki sayfasındaki dosya adları, bölümler ve sıra farklı olabilir. GrapheneOS'ta ise en güvenilir yol tarayıcıdan çalışan resmî web yükleyicisini kullanmaktır: cihazı USB ile bağlarsınız, yükleyici imajları indirir, doğrular, yazar ve sonunda önyükleyiciyi yeniden kilitler. LineageOS'ta önyükleyiciyi yalnızca stok firmware'e döndüğünüzde yeniden kilitleyin.",
+              "en": "The flow below is an example representing LineageOS's official installation logic; file names, partitions, and order may differ on your device's wiki page. For GrapheneOS, the most reliable route is the official browser-based web installer: connect the phone over USB, and the installer downloads, verifies, flashes the images, and relocks the bootloader at the end. On LineageOS, relock only after returning to stock firmware."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "LineageOS kurulum akışı (temsili örnek)",
+              "en": "LineageOS installation flow (representative example)"
+            },
+            "text": "# 1) Download the ROM, recovery, and optional add-ons for your exact codename\n#    from the official LineageOS wiki page, then verify their checksums\nsha256sum lineage-*.zip recovery.img\n\n# 2) Boot to bootloader and flash the recovery image exactly as the wiki says\nadb reboot bootloader\nfastboot devices\nfastboot flash recovery recovery.img\n\n# 3) Boot into recovery, then format data (this erases all user data)\nfastboot reboot recovery\n# In recovery: Factory reset -> Format data/factory reset\n\n# 4) Sideload the ROM zip from the computer\nadb devices\nadb sideload lineage-*.zip\n\n# 5) Optional: sideload add-ons (for example MicroG or a camera addon)\n#    in the same recovery session, in the order the wiki specifies\n\n# 6) Reboot to system. First boot can take several minutes\nadb reboot",
+            "note": {
+              "tr": "A/B cihazlarda wiki genellikle `dtbo`, `boot` ve `vendor_boot` imajlarını ayrı ayrı yazdırır. Samsung gibi fastboot kullanmayan cihazlarda Odin, Xiaomi'de Mi Flash/Fastboot ROM akışı geçerlidir. Her komuttan önce cihazın resmî kılavuzundaki bölüm adını doğrulayın.",
+              "en": "On A/B devices the wiki usually flashes `dtbo`, `boot`, and `vendor_boot` images separately. Devices without fastboot such as Samsung use Odin, and Xiaomi uses Mi Flash/Fastboot ROM flows. Verify the partition name in the device's official guide before every command."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "GrapheneOS'ta web yükleyiciyi Chromium tabanlı bir tarayıcıda açın ve yalnızca `grapheneos.org` adresinden indirilen yükleyiciyi kullanın.",
+                "en": "For GrapheneOS, open the web installer in a Chromium-based browser and use only the installer downloaded from `grapheneos.org`."
+              },
+              {
+                "tr": "Kurulum sırasında USB kablosunu oynatmayın, bilgisayarı uyku moduna almayın ve pilin en az %50 olduğundan emin olun.",
+                "en": "Do not move the USB cable during installation, do not let the computer sleep, and keep the battery above 50%."
+              },
+              {
+                "tr": "İlk açılışta SIM takılı olmasın; kurulum tamamlanıp ağ ayarlarını kontrol edene kadar bekleyin.",
+                "en": "Keep the SIM out during the first boot; wait until setup finishes and check network settings before inserting it."
+              },
+              {
+                "tr": "Kurulumdan sonra ekran kilidi, şifreleme ve yedekleme ayarlarını hemen yapılandırın.",
+                "en": "After installation, configure screen lock, encryption, and backups right away."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "GrapheneOS neden web yükleyici öneriyor?",
+              "en": "Why does GrapheneOS recommend the web installer?"
+            },
+            "text": {
+              "tr": "Web yükleyici, indirdiği her imajın imzasını ve hash'ini otomatik doğrular, cihazın tam modelini kontrol eder ve yanlış dosya yazma riskini azaltır. Komut satırından kurulum da mümkündür; ancak resmî adımları takip etmek ve yükleme sonrası imza doğrulamasını atlamamak şarttır. GrapheneOS dışındaki ROM'larda önyükleyici kilidini rastgele kapatmayın.",
+              "en": "The web installer automatically verifies the signature and hash of every image it downloads, checks the exact device model, and reduces the risk of flashing the wrong file. Command-line installation is possible too, but following the official steps and never skipping post-install signature verification is essential. Do not casually relock the bootloader on ROMs other than GrapheneOS."
+            }
+          }
+        ]
+      },
+      {
+        "id": "post-install-and-apps",
+        "icon": "sparkles",
+        "title": {
+          "tr": "Kurulum sonrası: uygulamalar, bankacılık, Play Integrity ve root",
+          "en": "After installation: apps, banking, Play Integrity, and root"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Özgürleştirilmiş bir telefonda ilk açılıştan sonra en önemli iş uygulama kaynaklarınızı kurmaktır. F-Droid özgür yazılımların imzalı deposudur; Aurora Store Google hesabı olmadan Play Store uygulamalarını indirir; Obtainium ise geliştiricilerin GitHub/GitLab sürümlerini doğrudan takip eder. Google servislerine ihtiyaç duyan uygulamalar için GrapheneOS'un sandboxed Play Services'i veya microG kullanılabilir. Her uygulamayı yalnızca güvendiğiniz kaynaktan yükleyin ve APK imzalarını doğrulamayı alışkanlık hâline getirin.",
+              "en": "On a freed phone the most important task after first boot is setting up app sources. F-Droid is a signed repository of free software; Aurora Store downloads Play Store apps without a Google account; Obtainium follows developers' GitHub/GitLab releases directly. For apps that need Google services, use GrapheneOS's sandboxed Play Services or microG. Install every app only from a source you trust and make APK signature verification a habit."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "İşlev",
+                "Google uygulaması",
+                "Açık kaynak / gizlilik dostu alternatif"
+              ],
+              "en": [
+                "Function",
+                "Google app",
+                "Open-source / privacy-friendly alternative"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Uygulama mağazası",
+                  "Play Store",
+                  "F-Droid, Aurora Store, Obtainium"
+                ],
+                [
+                  "E-posta",
+                  "Gmail",
+                  "Thunderbird (K-9 Mail), FairEmail"
+                ],
+                [
+                  "Harita ve navigasyon",
+                  "Google Maps",
+                  "Organic Maps, OsmAnd"
+                ],
+                [
+                  "Tarayıcı",
+                  "Chrome",
+                  "Firefox, Vanadium (GrapheneOS), Brave"
+                ],
+                [
+                  "Fotoğraf ve galeri",
+                  "Google Photos",
+                  "Immich (kendi sunucunuz), Ente, Fossify Gallery"
+                ],
+                [
+                  "Klavye",
+                  "Gboard",
+                  "HeliBoard, OpenBoard, FUTO Keyboard"
+                ],
+                [
+                  "Kamera",
+                  "Google Camera",
+                  "Open Camera, cihaza uygun GCam portu"
+                ],
+                [
+                  "Bulut ve yedek",
+                  "Google Drive",
+                  "Nextcloud, Syncthing, kendi NAS'ınız"
+                ]
+              ],
+              "en": [
+                [
+                  "App store",
+                  "Play Store",
+                  "F-Droid, Aurora Store, Obtainium"
+                ],
+                [
+                  "Email",
+                  "Gmail",
+                  "Thunderbird (K-9 Mail), FairEmail"
+                ],
+                [
+                  "Maps and navigation",
+                  "Google Maps",
+                  "Organic Maps, OsmAnd"
+                ],
+                [
+                  "Browser",
+                  "Chrome",
+                  "Firefox, Vanadium (GrapheneOS), Brave"
+                ],
+                [
+                  "Photos and gallery",
+                  "Google Photos",
+                  "Immich (self-hosted), Ente, Fossify Gallery"
+                ],
+                [
+                  "Keyboard",
+                  "Gboard",
+                  "HeliBoard, OpenBoard, FUTO Keyboard"
+                ],
+                [
+                  "Camera",
+                  "Google Camera",
+                  "Open Camera, a GCam port for your device"
+                ],
+                [
+                  "Cloud and backup",
+                  "Google Drive",
+                  "Nextcloud, Syncthing, your own NAS"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bankacılık, ödeme ve kurumsal uygulamalar Play Integrity kontrolüne güvenir. Önyükleyici kilidi açık veya cihaz root'luysa bazı uygulamalar “güvenli olmayan cihaz” diyerek açılmayı reddeder. GrapheneOS'un sandboxed Play Services'i birçok bankacılık uygulamasında çalışır; LineageOS ve GSI'da ise uygulamaya göre değişir. Root ihtiyacınız yoksa kesinlikle root yapmayın. Root yapacaksanız Magisk, KernelSU veya APatch arasından ROM'unuzla uyumlu olanı seçin; her güncellemede boot imajını yeniden yamalamanız gerekebileceğini unutmayın.",
+              "en": "Banking, payment, and enterprise apps rely on Play Integrity checks. If the bootloader is unlocked or the device is rooted, some apps refuse to open with a “device not secure” message. GrapheneOS's sandboxed Play Services works with many banking apps; on LineageOS and GSI results vary by app. If you do not need root, do not root. If you do, choose Magisk, KernelSU, or APatch in a version compatible with your ROM, and remember you may need to patch the boot image again after every update."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Magisk ile root'lu boot imajı yazma (temsili örnek)",
+              "en": "Flashing a Magisk-patched boot image (representative example)"
+            },
+            "text": "# Extract boot.img from the exact ROM zip you installed, then copy it to the phone\n# Open the Magisk app, choose Install -> Select and Patch a File, and patch boot.img\n\n# Pull the patched image back to the computer\nadb pull /sdcard/Download/magisk_patched-*.img .\n\n# Flash the patched boot image in bootloader mode (back up the original boot.img first)\nadb reboot bootloader\nfastboot flash boot magisk_patched-*.img\nfastboot reboot",
+            "note": {
+              "tr": "Bu adımlar ROM'a ve cihaza göre değişir; A/B cihazlarda aktif slotun boot imajını yamalamak gerekir. Yanlış boot imajı bootloop yapar; orijinal `boot.img` dosyasını her zaman saklayın. Root, Play Integrity'yi daha da zorlaştırır ve OTA güncellemelerini engelleyebilir.",
+              "en": "These steps depend on the ROM and device; on A/B devices you must patch the active slot's boot image. The wrong boot image causes a bootloop; always keep the original `boot.img`. Root makes Play Integrity harder and can block OTA updates."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Bankacılık ve kimlik uygulamalarını önce test edin",
+              "en": "Test banking and identity apps first"
+            },
+            "text": {
+              "tr": "Günlük kullandığınız bankacılık, e-Devlet, kimlik doğrulama ve kurumsal VPN uygulamalarını yeni kurulumda ilk gün test edin. Çalışmayan bir uygulama kritikse stok yazılıma dönüş planınızı devreye alın; gerekirse ikinci bir telefonu yalnızca bu uygulamalar için tutun. Root gizleme modülleri her uygulamada işe yaramaz ve güncellemelerle bozulabilir.",
+              "en": "Test your daily banking, government, authenticator, and enterprise VPN apps on day one of the new setup. If a critical app does not work, use your stock-software rollback plan; if needed, keep a second phone only for those apps. Root-hiding modules do not work in every app and can break with updates."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "alert-circle",
+        "title": {
+          "tr": "Sorun giderme: bootloop, bağlantı hatası ve stok yazılıma dönüş",
+          "en": "Troubleshooting: bootloops, connection errors, and returning to stock"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Özgürleştirme sırasında en sık görülen sorunlar panik gerektirmez: bootloop, fastboot'un cihazı görmemesi, TWRP'nin veriyi çözememesi veya ROM'un açılışta takılması. Önce sakin olun ve neyi en son değiştirdiğinizi not edin: hangi imajı, hangi slot'a, hangi komutla yazdınız? Cihazı zorla kapatıp yeniden başlatmak, farklı bir USB kablosu/portu denemek ve doğru stok firmware'i hazır bulundurmak çoğu sorunu çözer. Cihazın tuğla olduğunu düşündüğünüzde bile genellikle bootloader veya EDL moduna erişim açıktır.",
+              "en": "The most common issues during freeing are not cause for panic: a bootloop, fastboot not detecting the phone, TWRP failing to decrypt data, or a ROM hanging on boot. Stay calm and note what you changed last: which image, to which slot, with which command? Forcing a power cycle, trying a different USB cable/port, and keeping the correct stock firmware ready solves most cases. Even when you think the phone is bricked, bootloader or EDL mode is usually still reachable."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "İlk denenecek"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "First thing to try"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Fastboot cihazı görmüyor",
+                  "Sürücü, kablo, USB portu veya udev kuralı eksik.",
+                  "Farklı veri kablosu ve doğrudan USB portu deneyin; `fastboot devices` ve `dmesg` çıktısına bakın."
+                ],
+                [
+                  "`waiting for any device` / `unauthorized`",
+                  "Telefonda USB hata ayıklama onayı verilmemiş.",
+                  "Ekranı açıp RSA parmak izi onayını kabul edin; `adb kill-server && adb start-server`."
+                ],
+                [
+                  "Açılışta logo döngüsü",
+                  "Yanlış ROM, yanlış slot, veri uyumsuzluğu veya vbmeta doğrulaması.",
+                  "Recovery'de veri biçimlendirin; A/B ise diğer slotu deneyin; olmazsa stok firmware'e dönün."
+                ],
+                [
+                  "TWRP veri bölümünü açamıyor",
+                  "Şifreli depolama, PIN isteniyor veya TWRP sürümü uyumsuz.",
+                  "PIN/desen girmeyi deneyin; resmî Lineage Recovery veya güncel TWRP kullanın."
+                ],
+                [
+                  "ROM yüklendi ama VoLTE/arama yok",
+                  "GSI veya ROM vendor/IMS yapılandırması uyumsuz.",
+                  "APN/IMS ayarlarını kontrol edin; cihaza özel ROM'a veya stoğa dönün."
+                ],
+                [
+                  "Yanlış firmware sonrası hiç açılmıyor",
+                  "Anti-rollback veya bozuk bootloader yazımı.",
+                  "Cihaza özel kurtarma modu (EDL/Download) ve resmî araçla stok yazılımı yükleyin; rastgele araç kullanmayın."
+                ]
+              ],
+              "en": [
+                [
+                  "Fastboot does not see the device",
+                  "Missing driver, cable, USB port, or udev rule.",
+                  "Try another data cable and a direct USB port; inspect `fastboot devices` and `dmesg` output."
+                ],
+                [
+                  "`waiting for any device` / `unauthorized`",
+                  "USB debugging approval was not given on the phone.",
+                  "Unlock the screen and accept the RSA fingerprint prompt; `adb kill-server && adb start-server`."
+                ],
+                [
+                  "Boot logo loop",
+                  "Wrong ROM, wrong slot, data mismatch, or vbmeta verification.",
+                  "Format data in recovery; try the other slot on A/B devices; if that fails, return to stock firmware."
+                ],
+                [
+                  "TWRP cannot mount data",
+                  "Encrypted storage, PIN prompt, or an incompatible TWRP build.",
+                  "Try entering the PIN/pattern; use official Lineage Recovery or a current TWRP build."
+                ],
+                [
+                  "ROM boots but VoLTE/calls fail",
+                  "GSI or ROM vendor/IMS configuration mismatch.",
+                  "Check APN/IMS settings; return to a device-specific ROM or stock."
+                ],
+                [
+                  "Phone is completely dead after wrong firmware",
+                  "Anti-rollback or a bad bootloader flash.",
+                  "Use the device-specific recovery mode (EDL/Download) and official tool to restore stock; do not use random tools."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "A/B cihazda diğer slotu deneme ve yeniden başlatma",
+              "en": "Trying the other slot on an A/B device and rebooting"
+            },
+            "text": "# Read the current slot first; never guess\nfastboot getvar current-slot\n\n# Example: switch from slot A to slot B and reboot\nfastboot --set-active=_b\nfastboot reboot\n\n# Return to bootloader if the device still does not boot\n# adb reboot bootloader",
+            "note": {
+              "tr": "Slot değiştirme yalnızca A/B cihazlarda çalışır ve veri kaybına yol açabilir. Slot B'de eski veya yarım kalmış bir sistem varsa yine bootloop olabilir; bu durumda stok firmware ile temiz kurulum yapın.",
+              "en": "Slot switching works only on A/B devices and can cause data loss. If slot B contains an older or incomplete system, it may bootloop too; in that case do a clean stock firmware install."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Ücretli “uzaktan kilit açma” hizmetlerine dikkat",
+              "en": "Beware of paid “remote unlock” services"
+            },
+            "text": {
+              "tr": "İnternette cihazı uzaktan açtığını söyleyen kişiler, genellikle çalınmış veya kırılmış araçlar kullanır; cihazınıza kalıcı zarar verebilir, hesap bilgilerinizi isteyebilir veya cihazı başkasının erişimine açabilir. Resmî üretici araçları ve topluluk tarafından doğrulanmış yöntemler dışında cihazınızı kimseye emanet etmeyin.",
+              "en": "People who claim they can unlock your phone remotely often use leaked or cracked tools; they can permanently damage the device, ask for your account credentials, or leave access open to someone else. Do not hand your device to anyone outside official vendor tools and community-verified methods."
+            }
+          }
+        ]
+      },
+      {
+        "id": "security-and-checklist",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Güvenlik özeti, kontrol listesi ve sonraki adımlar",
+          "en": "Security summary, checklist, and next steps"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Özgür bir telefon otomatik olarak güvenli telefon değildir. Kilidi açık bir önyükleyici, fiziksel erişimi olan birinin cihaz yazılımını değiştirmesine izin verir; bu yüzden mümkünse GrapheneOS gibi kendi imzasıyla yeniden kilitlenebilen bir sistem kullanın. Güncellemeleri ertelemeyin, uygulamaları yalnızca güvenilir kaynaklardan yükleyin, ekran kilidi ve şifrelemeyi açık tutun ve yedeklerinizi düzenli olarak çevrimdışı kopyalayın. Gizlilik ayarları için sitedeki kapsamlı gizlilik ve güvenlik rehberiyle birlikte okuyun.",
+              "en": "A free phone is not automatically a secure phone. An unlocked bootloader lets anyone with physical access change the device software; if possible therefore use a system such as GrapheneOS that can be relocked with its own signature. Do not postpone updates, install apps only from trusted sources, keep screen lock and encryption enabled, and regularly copy backups offline. Read this together with the site's comprehensive privacy and security guide for privacy settings."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Cihazımın tam modelini, kod adını ve firmware sürümünü not ettim; stok firmware indirip doğruladım.",
+                "en": "I recorded my exact model, codename, and firmware version, and downloaded and verified the stock firmware."
+              },
+              {
+                "tr": "Kişiler, fotoğraflar, mesajlar, iki adımlı doğrulayıcı ve eSIM bilgilerim güvenli bir yedeğe sahip.",
+                "en": "My contacts, photos, messages, two-factor authenticator, and eSIM details have a safe backup."
+              },
+              {
+                "tr": "Önyükleyici kilidini resmî yolla açtım; cihazın garanti ve Knox etkilerini biliyorum.",
+                "en": "I unlocked the bootloader through the official method and understand the warranty and Knox implications."
+              },
+              {
+                "tr": "Kurduğum ROM'un resmî kaynağını, imzasını ve son güncelleme tarihini doğruladım.",
+                "en": "I verified the official source, signature, and last update date of the ROM I installed."
+              },
+              {
+                "tr": "TWRP veya özel kurtarma imajını geçici önyüklemeyle test ettim; kalıcı yazmadan önce bölüm adını doğruladım.",
+                "en": "I tested TWRP or the custom recovery image with a temporary boot and confirmed the partition name before flashing permanently."
+              },
+              {
+                "tr": "F-Droid, Aurora Store ve Obtainium'dan uygulamalarımı kurdum; kritik bankacılık ve kimlik uygulamalarını test ettim.",
+                "en": "I installed my apps from F-Droid, Aurora Store, and Obtainium and tested critical banking and identity apps."
+              },
+              {
+                "tr": "Gereksiz root/modül kullanmıyorum; kullanıyorsam Play Integrity ve OTA risklerini biliyorum.",
+                "en": "I avoid unnecessary root/modules; if I use them, I understand the Play Integrity and OTA risks."
+              },
+              {
+                "tr": "Ekran kilidi, şifreleme, otomatik güncelleme ve düzenli yedekleme ayarlarım açık.",
+                "en": "Screen lock, encryption, automatic updates, and regular backups are enabled."
+              },
+              {
+                "tr": "Kaybolma veya çalınma durumunda cihazı uzaktan silme ve hesap oturumlarını kapatma planım var.",
+                "en": "I have a plan to remote-wipe the device and revoke account sessions if it is lost or stolen."
+              },
+              {
+                "tr": "Sorun çıkarsa stok firmware ile geri dönüş adımlarını ve gerekli araçları biliyorum.",
+                "en": "I know the stock-firmware rollback steps and the required tools if something goes wrong."
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "article.html?id=privacy-and-security-guide",
+                "external": false,
+                "label": {
+                  "tr": "Gizlilik ve güvenlik rehberi",
+                  "en": "Privacy and security guide"
+                },
+                "text": {
+                  "tr": "Tehdit modeli, hesap güvenliği, tarayıcı, VPN/Tor, şifreleme ve olay müdahalesi için kapsamlı devam rehberi.",
+                  "en": "A comprehensive follow-up on threat modelling, account security, browsers, VPN/Tor, encryption, and incident response."
+                }
+              },
+              {
+                "href": "article.html?id=build-your-own-home-server",
+                "external": false,
+                "label": {
+                  "tr": "Kendi ev sunucunu kur",
+                  "en": "Build your own home server"
+                },
+                "text": {
+                  "tr": "Immich ve Nextcloud ile fotoğraf ve dosyalarınızı Google bulutundan kendi sunucunuza taşıyın.",
+                  "en": "Move photos and files from Google cloud to your own server with Immich and Nextcloud."
+                }
+              },
+              {
+                "href": "category.html?k=privacy",
+                "external": false,
+                "label": {
+                  "tr": "Gizlilik ve güvenlik uygulamaları",
+                  "en": "Privacy and security apps"
+                },
+                "text": {
+                  "tr": "Parola yöneticileri, şifreleme araçları, VPN istemcileri ve diğer açık kaynak gizlilik uygulamalarını karşılaştırın.",
+                  "en": "Compare password managers, encryption tools, VPN clients, and other open-source privacy apps."
+                }
+              }
+            ]
+          },
+          {
+            "type": "cta",
+            "title": {
+              "tr": "Gizlilik rehberiyle devam edin",
+              "en": "Continue with the privacy guide"
+            },
+            "text": {
+              "tr": "Telefonunuzu özgürleştirdiyseniz bir sonraki adım hesap güvenliği, tarayıcı sertleştirmesi ve iletişim hijyenidir. Kapsamlı gizlilik ve güvenlik rehberini okuyun.",
+              "en": "Once your phone is free, the next step is account security, browser hardening, and communication hygiene. Read the comprehensive privacy and security guide."
+            },
+            "actions": [
+              {
+                "href": "article.html?id=privacy-and-security-guide",
+                "icon": "shield-check",
+                "label": {
+                  "tr": "Gizlilik ve güvenlik rehberini aç",
+                  "en": "Open the privacy and security guide"
+                }
+              },
+              {
+                "href": "app-search.html",
+                "kind": "secondary",
+                "icon": "search",
+                "label": {
+                  "tr": "Gizlilik uygulamalarını ara",
+                  "en": "Search privacy apps"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Aşağıdaki iki ana video, bu rehberdeki adımları görsel olarak takip etmenize yardımcı olur. İlk video İngilizce olarak Pixel cihaza GrapheneOS kurulumunu ve temel gizlilik ayarlarını gösterir; ikinci video Türkçe olarak Samsung bir cihaza LineageOS kurulumunu uygulamalı anlatır.",
+              "en": "The two main videos below help you follow the steps in this guide visually. The first video shows a GrapheneOS installation and basic privacy setup on a Pixel in English; the second walks through installing LineageOS on a Samsung device in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "ZAZlmYKrwfk",
+                "url": "https://www.youtube.com/watch?v=ZAZlmYKrwfk",
+                "title": {
+                  "tr": "How to install GrapheneOS on Google Pixel 7/7a/8/8a/9/9a + Setup for new users",
+                  "en": "How to install GrapheneOS on Google Pixel 7/7a/8/8a/9/9a + Setup for new users"
+                },
+                "source": {
+                  "tr": "Side Of Burritos (İngilizce)",
+                  "en": "Side Of Burritos (English)"
+                },
+                "description": {
+                  "tr": "Pixel cihazda GrapheneOS web yükleyicisiyle kurulumu, ilk açılış ayarlarını ve gizlilik odaklı temel yapılandırmayı adım adım gösterir.",
+                  "en": "Shows a step-by-step GrapheneOS web installer installation on a Pixel, first-boot setup, and essential privacy-focused configuration."
+                }
+              },
+              {
+                "id": "Erx7tuCa6tU",
+                "url": "https://www.youtube.com/watch?v=Erx7tuCa6tU",
+                "title": {
+                  "tr": "SAMSUNG Galaxy S10+ – Özel ROM (LineageOS) Nasıl Kurulur",
+                  "en": "SAMSUNG Galaxy S10+ – Özel ROM (LineageOS) Nasıl Kurulur"
+                },
+                "source": {
+                  "tr": "HardReset_tr (Türkçe)",
+                  "en": "HardReset_tr (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe anlatımla Samsung Galaxy S10+ üzerinde özel ROM kurulum sürecini, kurtarma adımlarını ve dikkat edilmesi gereken noktaları gösterir.",
+                  "en": "A Turkish walkthrough of installing a custom ROM on a Samsung Galaxy S10+, including recovery steps and points to watch."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak Samsung veya uyumlu bir Android cihaza GSI ROM kurulumunu gösterir, ikincisi Türkçe olarak GSI rom nasıl yüklenir sorusunu uygulamalı yanıtlar.",
+              "en": "Two extras: the first shows a GSI ROM installation on a Samsung or compatible Android phone in English, while the second answers how to install a GSI ROM in Turkish with a hands-on walkthrough."
+            },
+            "items": [
+              {
+                "id": "fS6LDkUIh2U",
+                "url": "https://www.youtube.com/watch?v=fS6LDkUIh2U",
+                "title": {
+                  "tr": "How to Install Android 16 GSI ROM on Samsung or ANY Android Phone!",
+                  "en": "How to Install Android 16 GSI ROM on Samsung or ANY Android Phone!"
+                },
+                "source": {
+                  "tr": "RGB Tech Official (İngilizce)",
+                  "en": "RGB Tech Official (English)"
+                },
+                "description": {
+                  "tr": "Uyumlu bir Android telefon veya Samsung cihazda GSI ROM indirme, yazma ve ilk açılış adımlarını gösterir; cihazınıza özel komutları doğrulamanız gerektiğini unutmayın.",
+                  "en": "Demonstrates downloading, flashing, and first-booting a GSI ROM on a compatible Android phone or Samsung device; remember to verify your device-specific commands."
+                }
+              },
+              {
+                "id": "YXReOo9LKg4",
+                "url": "https://www.youtube.com/watch?v=YXReOo9LKg4",
+                "title": {
+                  "tr": "gsı rom nasıl yüklenir",
+                  "en": "gsı rom nasıl yüklenir"
+                },
+                "source": {
+                  "tr": "Araştırmacı (Türkçe)",
+                  "en": "Araştırmacı (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe anlatımla GSI ROM nedir, uyumluluk nasıl kontrol edilir ve kurulum sırasında hangi adımlar izlenir sorularına değinir.",
+                  "en": "A Turkish-language walkthrough covering what a GSI ROM is, how to check compatibility, and which steps to follow during installation."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurulum öncesi cihaz uyumluluğunu, imaj doğrulamasını ve kurtarma adımlarını kontrol etmek için aşağıdaki sekiz güvenilir kaynağı kullanabilirsiniz. Üçüncü taraf bloglar veya rastgele forum mesajları yerine bu projelerin resmî belgelerini esas alın.",
+              "en": "Use the eight trusted resources below to verify device compatibility, image signatures, and recovery steps before installation. Rely on these projects' official documentation rather than third-party blogs or random forum posts."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://grapheneos.org/install/",
+                "external": true,
+                "label": "GrapheneOS — Installation",
+                "text": {
+                  "tr": "Desteklenen Pixel modelleri, web yükleyicisi ve komut satırı kurulumu için resmî adımlar.",
+                  "en": "Official steps for supported Pixel models, the web installer, and command-line installation."
+                }
+              },
+              {
+                "href": "https://wiki.lineageos.org/",
+                "external": true,
+                "label": "LineageOS Wiki",
+                "text": {
+                  "tr": "Cihaz kod adları, resmî destek listesi, kurulum ve güncelleme kılavuzları.",
+                  "en": "Device codenames, the official support list, installation, and update guides."
+                }
+              },
+              {
+                "href": "https://twrp.me/",
+                "external": true,
+                "label": "Team Win Recovery Project (TWRP)",
+                "text": {
+                  "tr": "Desteklenen cihazlar ve resmî TWRP imajları; resmi olmayan derlemeleri doğrulayın.",
+                  "en": "Supported devices and official TWRP images; verify unofficial builds carefully."
+                }
+              },
+              {
+                "href": "https://developer.android.com/topic/generic-system-image",
+                "external": true,
+                "label": "Android — Generic System Images",
+                "text": {
+                  "tr": "Project Treble ve GSI imaj türleri, mimariler ve uyumluluk gereksinimleri hakkında resmî AOSP belgeleri.",
+                  "en": "Official AOSP documentation on Project Treble, GSI image types, architectures, and compatibility requirements."
+                }
+              },
+              {
+                "href": "https://calyxos.org/",
+                "external": true,
+                "label": "CalyxOS",
+                "text": {
+                  "tr": "Gizlilik odaklı Android dağıtımı, desteklenen cihazlar ve kurulum yönergeleri.",
+                  "en": "Privacy-focused Android distribution, supported devices, and installation instructions."
+                }
+              },
+              {
+                "href": "https://f-droid.org/",
+                "external": true,
+                "label": "F-Droid",
+                "text": {
+                  "tr": "Özgür ve açık kaynak Android uygulamalarının imzalı mağazası ve kaynak kod deposu.",
+                  "en": "The signed store and source repository for free and open-source Android apps."
+                }
+              },
+              {
+                "href": "https://gitlab.com/AuroraOSS/AuroraStore",
+                "external": true,
+                "label": "Aurora Store (GitLab)",
+                "text": {
+                  "tr": "Google hesabı gerektirmeden Play Store uygulamalarını indiren açık kaynak istemcinin kaynak kodu.",
+                  "en": "Source repository for the open-source client that downloads Play Store apps without a Google account."
+                }
+              },
+              {
+                "href": "https://developers.google.com/android/images",
+                "external": true,
+                "label": "Google — Pixel Factory Images",
+                "text": {
+                  "tr": "Pixel cihazları stok yazılıma döndürmek veya yeniden kilitlemek için resmî fabrika imajları.",
+                  "en": "Official factory images for returning Pixel devices to stock or relocking the bootloader."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "docker-and-containers-guide",
+    "order": 12,
+    "icon": "box",
+    "tone": "ink",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 19,
+    "level": {
+      "tr": "Başlangıç",
+      "en": "Beginner"
+    },
+    "title": {
+      "tr": "Docker ve Konteynerlere Pratik Başlangıç: İmaj, Compose, Ağ, Güvenlik ve Podman",
+      "en": "A Practical Introduction to Docker and Containers: Images, Compose, Networking, Security and Podman"
+    },
+    "summary": {
+      "tr": "Konteynerlerin neden var olduğundan ilk Dockerfile'ınıza, Docker Compose ile çok servisli bir yığından hacim yedeklerine, ağ izolasyonundan rootless kurulum ve Podman'a kadar uygulamalı, güvenli bir başlangıç rehberi.",
+      "en": "A hands-on, secure introduction from why containers exist to your first Dockerfile, a multi-service Docker Compose stack, volume backups, network isolation, rootless setup, and Podman."
+    },
+    "highlights": {
+      "tr": [
+        "İmaj, konteyner, hacim ve ağ kavramlarını net örneklerle anlama",
+        "İngilizce yorumlu Dockerfile, Compose ve yedekleme komutları",
+        "Rootless Docker, Podman ve konteyner güvenliği için kontrol listesi",
+        "Sık karşılaşılan port, izin, disk ve çıkış kodlarını çözme"
+      ],
+      "en": [
+        "Clear examples of images, containers, volumes, and networks",
+        "Dockerfile, Compose, and backup commands with English comments",
+        "A checklist for rootless Docker, Podman, and container security",
+        "Fixes for common port, permission, disk, and exit-code problems"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Docker",
+        "Konteyner",
+        "Docker Compose",
+        "Podman",
+        "Linux",
+        "Güvenlik"
+      ],
+      "en": [
+        "Docker",
+        "Containers",
+        "Docker Compose",
+        "Podman",
+        "Linux",
+        "Security"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-containers",
+        "icon": "box",
+        "title": {
+          "tr": "Konteyner nedir, neden bu kadar yaygın?",
+          "en": "What is a container and why is it so popular?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Konteyner, bir uygulamayı kütüphaneleri, çalışma zamanı ve yapılandırmasıyla birlikte paketleyen hafif ve taşınabilir bir çalışma ortamıdır. Sanal makineden farkı, kendi çekirdeğini taşımaması ve ana makinenin çekirdeğini diğer konteynerlerle paylaşmasıdır; bu yüzden saniyeler içinde başlar ve çok daha az bellek kullanır. “Benim bilgisayarımda çalışıyordu” sorununu azaltır, geliştirme, test ve üretim ortamlarının aynı imajdan çalışmasını sağlar.",
+              "en": "A container is a lightweight, portable runtime that packages an application together with its libraries, runtime, and configuration. Unlike a virtual machine, it does not carry its own kernel and shares the host kernel with other containers; that is why it starts in seconds and uses far less memory. It reduces the “it worked on my machine” problem and lets development, test, and production run the same image."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Özellik",
+                "Sanal makine",
+                "Konteyner"
+              ],
+              "en": [
+                "Feature",
+                "Virtual machine",
+                "Container"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Çekirdek",
+                  "Kendi konuk çekirdeği",
+                  "Ana makinenin çekirdeğini paylaşır"
+                ],
+                [
+                  "Başlama süresi",
+                  "Genellikle onlarca saniye",
+                  "Genellikle 1 saniyenin altında"
+                ],
+                [
+                  "Kaynak kullanımı",
+                  "Yüksek; tam işletim sistemi kopyası",
+                  "Düşük; yalnızca uygulama ve bağımlılıkları"
+                ],
+                [
+                  "İzolasyon",
+                  "Donanım seviyesinde güçlü",
+                  "Süreç ve çekirdek özellikleriyle; yapılandırmaya duyarlı"
+                ],
+                [
+                  "Taşınabilirlik",
+                  "Hipervizöre bağlı",
+                  "OCI imajlarıyla geniş platform desteği"
+                ],
+                [
+                  "En uygun kullanım",
+                  "Farklı işletim sistemi, güçlü izolasyon",
+                  "Mikroservis, web uygulaması, otomasyon, geliştirme ortamı"
+                ]
+              ],
+              "en": [
+                [
+                  "Kernel",
+                  "Its own guest kernel",
+                  "Shares the host kernel"
+                ],
+                [
+                  "Startup time",
+                  "Usually tens of seconds",
+                  "Usually under a second"
+                ],
+                [
+                  "Resource use",
+                  "High; full operating system copy",
+                  "Low; only the app and its dependencies"
+                ],
+                [
+                  "Isolation",
+                  "Strong at the hardware level",
+                  "Process and kernel features; configuration-sensitive"
+                ],
+                [
+                  "Portability",
+                  "Tied to a hypervisor",
+                  "Broad platform support through OCI images"
+                ],
+                [
+                  "Best fit",
+                  "Different operating systems, strong isolation",
+                  "Microservices, web apps, automation, development environments"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Konteyner güvenlik sınırı değildir",
+              "en": "A container is not a security boundary"
+            },
+            "text": {
+              "tr": "Bir konteynerdeki işlem, çekirdek açığı veya yanlış yapılandırılmış ayrıcalıklı mod sayesinde ana makineye erişebilir. `--privileged`, `/var/run/docker.sock` bağlama ve root olarak çalışan konteynerler riski ciddi biçimde artırır. Güvenilmeyen kod çalıştıracaksanız konteynerin yanına rootless mod, salt-okunur dosya sistemi ve düşük ayrıcalıklar ekleyin; gerçek güvenlik izolasyonu gerekiyorsa sanal makine kullanın.",
+              "en": "A process in a container can reach the host through a kernel bug or misconfigured privileges. `--privileged`, mounting `/var/run/docker.sock`, and running containers as root raise the risk significantly. If you run untrusted code, combine containers with rootless mode, a read-only filesystem, and reduced privileges; if you need real security isolation, use a virtual machine."
+            }
+          }
+        ]
+      },
+      {
+        "id": "core-concepts",
+        "icon": "layers",
+        "title": {
+          "tr": "Temel kavramlar: imaj, konteyner, hacim, ağ ve kayıt defteri",
+          "en": "Core concepts: image, container, volume, network, and registry"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Docker'ı öğrenmenin en kolay yolu, birbirine karışan dört kavramı ayırmaktır: imaj okunabilir bir tarif ve salt-okunur katmanlar bütünüdür; konteyner bu imajın çalışan örneğidir; hacim konteyner silinse bile verinin kalmasını sağlar; ağ ise konteynerlerin birbirleriyle ve dış dünyayla nasıl konuşacağını belirler. Bir imajı istediğiniz kadar konteynere dönüştürebilir, durdurabilir ve silebilirsiniz; imaj değişmez.",
+              "en": "The easiest way to learn Docker is to separate four concepts that get mixed up: an image is a readable recipe made of immutable layers; a container is a running instance of that image; a volume keeps data even if the container is removed; and a network decides how containers talk to each other and the outside world. You can turn one image into any number of containers, stop them, and remove them; the image itself does not change."
+            }
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "tr": "İmaj: Salt-okunur katmanlardan oluşan paket. `docker image ls` ile listelenir, `docker pull` ile kayıt defterinden indirilir.",
+                "en": "Image: An immutable package of layers. Listed with `docker image ls` and downloaded from a registry with `docker pull`."
+              },
+              {
+                "tr": "Konteyner: İmajın çalışan örneği. Kendi geçici yazılabilir katmanı, süreç alanı ve ağ arayüzü vardır.",
+                "en": "Container: A running instance of an image with its own temporary writable layer, process namespace, and network interface."
+              },
+              {
+                "tr": "Hacim (volume): Konteyner yaşam döngüsünden bağımsız kalıcı depolama; veritabanı ve yüklenen dosyalar için kullanılır.",
+                "en": "Volume: Persistent storage independent of the container lifecycle; used for databases and uploaded files."
+              },
+              {
+                "tr": "Ağ: Konteynerleri izole veya birbirine bağlı gruplar hâlinde çalıştıran sanal ağ katmanı; port yayınlama ile dışarı açılır.",
+                "en": "Network: A virtual network layer that runs containers isolated or connected; publishing ports exposes them outside."
+              },
+              {
+                "tr": "Kayıt defteri (registry): İmajların saklandığı yer (Docker Hub, GHCR, Quay veya kendi kayıt defteriniz).",
+                "en": "Registry: Where images are stored (Docker Hub, GHCR, Quay, or your own registry)."
+              },
+              {
+                "tr": "Dockerfile: İmajı adım adım oluşturan metin dosyası; her komut yeni bir katman oluşturur.",
+                "en": "Dockerfile: A text file that builds an image step by step; each instruction creates a new layer."
+              },
+              {
+                "tr": "Compose: Birden çok konteyneri, ağları ve hacimleri tek YAML dosyasında tanımlayıp yönetme aracı.",
+                "en": "Compose: A tool to define and manage multiple containers, networks, and volumes in one YAML file."
+              },
+              {
+                "tr": "OCI: Konteyner imajları ve çalışma zamanları için açık standart; Docker, Podman ve Kubernetes bu standart üzerinden uyumludur.",
+                "en": "OCI: The open standard for container images and runtimes; Docker, Podman, and Kubernetes interoperate through it."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Docker ve Podman farkı kısaca",
+              "en": "Docker versus Podman in short"
+            },
+            "text": {
+              "tr": "Docker, arka planda sürekli çalışan bir servis (daemon) ve kullanıcı dostu bir CLI sunar. Podman ise daemon'sız çalışır, rootless kullanımı varsayılan olarak daha kolaydır ve `podman generate systemd` ya da Quadlet ile systemd servislerine dönüşebilir. Komutların çoğu aynıdır: `docker` yerine `podman` yazmak çoğu iş akışında yeterlidir; Compose dosyaları da `podman-compose` veya `podman compose` ile çalışır.",
+              "en": "Docker provides a always-running background service (daemon) and a user-friendly CLI. Podman is daemonless, makes rootless use easier by default, and can convert to systemd services with `podman generate systemd` or Quadlet. Most commands are the same: replacing `docker` with `podman` works for many workflows, and Compose files run with `podman-compose` or `podman compose`."
+            }
+          }
+        ]
+      },
+      {
+        "id": "install-and-setup",
+        "icon": "download",
+        "title": {
+          "tr": "Kurulum: Docker Engine, rootless mod ve Podman",
+          "en": "Installation: Docker Engine, rootless mode, and Podman"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Docker Desktop yerine Linux'ta Docker Engine ve CLI eklentilerini kurmak daha hafif ve öngörülebilirdir. Dağıtımınızın resmî deposunu veya Docker'ın yönergelerini kullanın; rasgele indirilen kurulum betiklerini çalıştırmayın. Kurulumdan sonra kullanıcıyı `docker` grubuna eklemek pratik olsa da bu, o kullanıcıya ana makinede root yetkisiyle eşdeğer erişim vermek anlamına gelir. Daha güvenli seçenek rootless moddur; Podman'da ise rootless çalışma zaten normaldir.",
+              "en": "On Linux, installing Docker Engine and the CLI plugins instead of Docker Desktop is lighter and more predictable. Use your distribution's official repository or Docker's instructions; do not run random install scripts. Adding your user to the `docker` group after installation is convenient, but it is equivalent to granting root-level access on the host. The safer option is rootless mode; with Podman, rootless operation is already the norm."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Docker Engine kurulumu ve doğrulama (Debian/Ubuntu örneği)",
+              "en": "Install and verify Docker Engine (Debian/Ubuntu example)"
+            },
+            "text": "# Remove old conflicting packages\nsudo apt remove docker.io docker-doc docker-compose podman-docker containerd runc\n\n# Add Docker's official apt repository (Ubuntu example; see docs for Debian)\nsudo apt update\nsudo apt install ca-certificates curl gnupg\nsudo install -m 0755 -d /etc/apt/keyrings\ncurl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg\nsudo chmod a+r /etc/apt/keyrings/docker.gpg\necho \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable\" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null\nsudo apt update\nsudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin\n\n# Verify the installation\nsudo docker version\nsudo docker run hello-world",
+            "note": {
+              "tr": "Fedora'da `sudo dnf install docker-ce docker-compose-plugin` ve servis için `sudo systemctl enable --now docker` kullanılır. Arch'ta `sudo pacman -S docker docker-compose` ve yine `systemctl enable --now docker`. Komutları `sudo` olmadan kullanmak için ya kullanıcıyı `docker` grubuna ekleyin ya da rootless modu kurun.",
+              "en": "On Fedora use `sudo dnf install docker-ce docker-compose-plugin` and `sudo systemctl enable --now docker`. On Arch use `sudo pacman -S docker docker-compose` and enable the service the same way. To run commands without `sudo`, either add your user to the `docker` group or install rootless mode."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Rootless Docker ve Podman kurulumu",
+              "en": "Rootless Docker and Podman setup"
+            },
+            "text": "# Rootless Docker: install the helper, then run as your normal user\ndockerd-rootless-setuptool.sh install\nsystemctl --user enable --now docker\n\n# Verify that the daemon runs in rootless mode\ndocker info --format '{{.SecurityOptions}}'\n\n# Podman on Debian/Ubuntu or Fedora\nsudo apt install podman podman-compose\n# sudo dnf install podman podman-compose\n\n# Podman commands mirror Docker for common tasks\npodman run --rm hello-world\npodman ps -a",
+            "note": {
+              "tr": "Rootless modda 1024'ün altındaki portları yayınlamak için `sysctl net.ipv4.ip_unprivileged_port_start=80` veya yardımcı araçlar gerekir. Rootless Docker bazı volume izinleri ve cgroup ayarlarında ek yapılandırma isteyebilir; kurumsal ortamda test edin.",
+              "en": "Publishing ports below 1024 in rootless mode needs `sysctl net.ipv4.ip_unprivileged_port_start=80` or helper tools. Rootless Docker may require extra configuration for some volume permissions and cgroup settings; test it in your environment."
+            }
+          }
+        ]
+      },
+      {
+        "id": "first-containers",
+        "icon": "terminal",
+        "title": {
+          "tr": "İlk konteynerler: çalıştırma, durdurma, günlükler ve temizlik",
+          "en": "First containers: running, stopping, logs, and cleanup"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir konteyneri başlatmak için imaj adını ve varsa sürüm etiketini vermek yeterlidir. Etiket vermezseniz `:latest` kullanılır; bu üretimde beklenmedik güncellemelere yol açtığı için sürüm veya sindirim (digest) sabitlemek daha güvenlidir. Aşağıdaki örnekte nginx web sunucusunu 8080 portunda başlatıp durduruyoruz; tüm komutlar aynı mantıkla diğer imajlara uygulanır.",
+              "en": "Starting a container requires only the image name and, optionally, a version tag. Without a tag you get `:latest`, which can cause unexpected updates in production; pinning a version or digest is safer. In the example below we start an nginx web server on port 8080 and then stop it; the same logic applies to any other image."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Konteyner yaşam döngüsü komutları",
+              "en": "Container lifecycle commands"
+            },
+            "text": "# Download the image explicitly (optional; run will pull it automatically)\ndocker pull nginx:alpine\n\n# Run nginx in the background, map host port 8080 to container port 80\ndocker run -d --name web -p 8080:80 nginx:alpine\n\n# List running containers and see the mapped ports\ndocker ps\n\n# Follow logs and test the web server\ncurl http://localhost:8080\ndocker logs -f web\n\n# Open a shell inside the running container\ndocker exec -it web sh\n\n# Stop and remove the container (the image stays on disk)\ndocker stop web\ndocker rm web\n\n# Remove the image if you no longer need it\ndocker rmi nginx:alpine",
+            "note": {
+              "tr": "`docker run` komutuna `--rm` eklerseniz konteyner durduğunda otomatik silinir; geçici denemeler için idealdir. Kalıcı veri gerekiyorsa `-v` veya `--mount` ile hacim bağlayın; aksi hâlde konteyner silinince içindeki veriler de gider.",
+              "en": "Add `--rm` to `docker run` to remove the container automatically when it stops; ideal for throwaway tests. For persistent data use `-v` or `--mount` to attach a volume; otherwise the data disappears when the container is removed."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Komut",
+                "Görevi"
+              ],
+              "en": [
+                "Command",
+                "Purpose"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "`docker ps -a`",
+                  "Çalışan ve durmuş tüm konteynerleri listeler."
+                ],
+                [
+                  "`docker logs --tail 100 -f <ad>`",
+                  "Son 100 satırı ve canlı akışı gösterir."
+                ],
+                [
+                  "`docker inspect <ad>`",
+                  "Ağ, bağlar, ortam değişkenleri ve durum bilgisini JSON olarak verir."
+                ],
+                [
+                  "`docker stats`",
+                  "Çalışan konteynerlerin CPU, bellek ve ağ kullanımını canlı gösterir."
+                ],
+                [
+                  "`docker exec -it <ad> sh`",
+                  "Çalışan konteynerde etkileşimli kabuk açar."
+                ],
+                [
+                  "`docker cp dosya <ad>:/yol`",
+                  "Konteyner ile ana makine arasında dosya kopyalar."
+                ],
+                [
+                  "`docker image prune`",
+                  "Etiketsiz kullanılmayan imajları temizler; `-a` tüm kullanılmayanları siler."
+                ]
+              ],
+              "en": [
+                [
+                  "`docker ps -a`",
+                  "Lists running and stopped containers."
+                ],
+                [
+                  "`docker logs --tail 100 -f <name>`",
+                  "Shows the last 100 lines and follows the stream."
+                ],
+                [
+                  "`docker inspect <name>`",
+                  "Returns network, mounts, environment, and state as JSON."
+                ],
+                [
+                  "`docker stats`",
+                  "Shows live CPU, memory, and network usage of running containers."
+                ],
+                [
+                  "`docker exec -it <name> sh`",
+                  "Opens an interactive shell inside a running container."
+                ],
+                [
+                  "`docker cp file <name>:/path`",
+                  "Copies files between the host and the container."
+                ],
+                [
+                  "`docker image prune`",
+                  "Removes dangling images; `-a` removes all unused images."
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "dockerfile",
+        "icon": "code",
+        "title": {
+          "tr": "İlk Dockerfile: küçük, sürdürülebilir ve root olmayan imaj",
+          "en": "Your first Dockerfile: small, maintainable, and non-root"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Dockerfile yazarken amaç en kısa dosya değil, katmanları doğru sıralanmış, sürümü sabitlenmiş ve en az yetkiyle çalışan bir imaj üretmektir. Bağımlılık dosyalarını kaynak koddan önce kopyalamak derleme önbelleğini korur; `USER` ile root dışı kullanıcıya geçmek konteyner kaçışlarının etkisini azaltır. Aşağıdaki örnek, standart kütüphaneyle çalışan minik bir Python HTTP sunucusunu paketler; gerçek projede `requirements.txt` ve çok aşamalı derleme ekleyebilirsiniz.",
+              "en": "The goal when writing a Dockerfile is not the shortest file but an image with correctly ordered layers, pinned versions, and least privilege. Copying dependency files before source code preserves the build cache; switching to a non-root user with `USER` limits the impact of container escapes. The example below packages a tiny Python HTTP server from the standard library; in a real project you can add `requirements.txt` and a multi-stage build."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "app.py — örnek uygulama",
+              "en": "app.py — example application"
+            },
+            "text": "from http.server import BaseHTTPRequestHandler, HTTPServer\n\nclass Handler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200)\n        self.send_header(\"Content-Type\", \"text/plain; charset=utf-8\")\n        self.end_headers()\n        self.wfile.write(b\"Hello from a container!\\n\")\n\nif __name__ == \"__main__\":\n    HTTPServer((\"0.0.0.0\", 8000), Handler).serve_forever()"
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Dockerfile ve .dockerignore",
+              "en": "Dockerfile and .dockerignore"
+            },
+            "text": "# Dockerfile\n# Start from a small, pinned base image\nFROM python:3.12-slim\n\n# Create an unprivileged user with a fixed UID\nRUN useradd --create-home --uid 10001 appuser\nWORKDIR /app\n\n# Copy only the application file; .dockerignore excludes the rest\nCOPY app.py .\n\nUSER appuser\nEXPOSE 8000\nCMD [\"python\", \"app.py\"]\n\n# .dockerignore\n.git\n.env\n__pycache__\n*.pyc\nnode_modules\ntmp\nREADME.md",
+            "note": {
+              "tr": "Sabit bir UID kullanmak, bağlanan hacimlerde izin sorunlarını öngörülebilir kılar. Gerçek projelerde `python:3.12-slim` etiketini sindirimle sabitleyin (`python@sha256:...`) ve düzenli güncellemeleri planlayın.",
+              "en": "Using a fixed UID makes permission behavior on mounted volumes predictable. In real projects pin the `python:3.12-slim` tag by digest (`python@sha256:...`) and plan regular updates."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "İmajı derleme, etiketleme ve çalıştırma",
+              "en": "Build, tag, and run the image"
+            },
+            "text": "# Build an image with a descriptive name and version tag\ndocker build -t hello-container:1.0 .\n\n# List local images and their sizes\ndocker image ls\n\n# Run in the background, mapping container port 8000 to host port 8080\ndocker run -d --name hello -p 8080:8000 hello-container:1.0\n\n# Test the response, then stop and remove the container\ncurl http://localhost:8080\ndocker logs hello\ndocker stop hello\ndocker rm hello",
+            "note": {
+              "tr": "Her `docker build` çıktısını okumayı alışkanlık yapın; `Using cache` satırları hangi katmanların yeniden kullanıldığını gösterir. İmaj boyutu beklenenden büyükse `.dockerignore` eksik veya `COPY . .` gereksiz dosyaları içeri alıyor olabilir.",
+              "en": "Get into the habit of reading every `docker build` output; `Using cache` lines show which layers were reused. If the image is larger than expected, `.dockerignore` is missing or `COPY . .` is pulling in unnecessary files."
+            }
+          }
+        ]
+      },
+      {
+        "id": "compose",
+        "icon": "layers",
+        "title": {
+          "tr": "Docker Compose: çok servisli yığını tek dosyada yönetmek",
+          "en": "Docker Compose: managing a multi-service stack in one file"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Gerçek uygulamalar genellikle bir web sunucusu, bir veritabanı ve bazen bir önbellek veya ters vekilden oluşur. Bunları tek tek `docker run` ile başlatmak, ağları ve hacimleri elle bağlamak hataya açıktır. Compose, tüm servisleri `compose.yaml` içinde tanımlar; tek komutla başlatır, durdurur ve günlüklerini topluca gösterir. Aşağıdaki örnekte nginx ve PostgreSQL birlikte çalışır; parola ortam değişkeni yerine dosya tabanlı secret ile verilir.",
+              "en": "Real applications usually consist of a web server, a database, and sometimes a cache or reverse proxy. Starting them one by one with `docker run` and wiring networks and volumes by hand is error-prone. Compose defines all services in `compose.yaml`; one command starts them, stops them, and shows their logs together. In the example below nginx and PostgreSQL run together; the password is supplied through a file-based secret instead of an environment variable."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "compose.yaml — web ve PostgreSQL örneği",
+              "en": "compose.yaml — web and PostgreSQL example"
+            },
+            "text": "services:\n  web:\n    image: nginx:alpine\n    ports:\n      - \"127.0.0.1:8080:80\"\n    volumes:\n      - ./site:/usr/share/nginx/html:ro\n    restart: unless-stopped\n    depends_on:\n      db:\n        condition: service_healthy\n\n  db:\n    image: postgres:17-alpine\n    restart: unless-stopped\n    environment:\n      POSTGRES_DB: app\n      POSTGRES_USER: app\n      POSTGRES_PASSWORD_FILE: /run/secrets/db_password\n    secrets:\n      - db_password\n    volumes:\n      - db_data:/var/lib/postgresql/data\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U app -d app\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n\nvolumes:\n  db_data:\n\nsecrets:\n  db_password:\n    file: ./db_password.txt",
+            "note": {
+              "tr": "`db_password.txt` dosyasını yalnızca sahibinizin okuyabileceği izinlerle oluşturun (`chmod 600`) ve sürüm kontrolüne eklemeyin. Portu `127.0.0.1:8080:80` biçiminde bağlamak servisi yalnızca yerel ağa açar; internete Caddy veya Traefik gibi bir ters vekil üzerinden HTTPS ile açın.",
+              "en": "Create `db_password.txt` with owner-only permissions (`chmod 600`) and do not commit it. Binding the port as `127.0.0.1:8080:80` exposes the service only locally; publish it to the internet through a reverse proxy such as Caddy or Traefik with HTTPS."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Compose komutları",
+              "en": "Compose commands"
+            },
+            "text": "# Validate the file before starting anything\ndocker compose config\n\n# Start all services in the background\ndocker compose up -d\n\n# Show service status and follow the web logs\ndocker compose ps\ndocker compose logs -f web\n\n# Run a command inside a service container\ndocker compose exec db psql -U app -d app\n\n# Stop and remove containers while keeping named volumes\ndocker compose down\n\n# Stop and remove containers AND named volumes (destroys database data)\n# docker compose down -v",
+            "note": {
+              "tr": "Compose v2 `docker compose` (boşluklu) biçimindedir; eski `docker-compose` komutundan farklıdır. `down` komutu varsayılan olarak hacimleri silmez; `-v` eklemek veritabanını da siler. Güncelleme öncesi mutlaka yedek alın.",
+              "en": "Compose v2 uses `docker compose` (with a space), not the old `docker-compose` command. `down` does not remove named volumes by default; adding `-v` also deletes the database. Always back up before upgrading."
+            }
+          }
+        ]
+      },
+      {
+        "id": "volumes-and-backups",
+        "icon": "archive",
+        "title": {
+          "tr": "Hacimler, veri kalıcılığı ve yedekleme",
+          "en": "Volumes, data persistence, and backups"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir konteynerin yazılabilir katmanı geçicidir; konteyner silindiğinde oradaki veri de gider. Kalıcı veriyi iki yolla saklarsınız: adlandırılmış hacimler (Docker'ın yönettiği, örneğin `/var/lib/docker/volumes` altında duran alanlar) veya ana makinedeki bir klasöre bağlanan bind mount'lar. Veritabanı, yüklenen dosyalar ve uygulama durumu için adlandırılmış hacim; yapılandırma dosyaları ve geliştirme sırasında canlı düzenlenen kaynak kod için bind mount uygundur.",
+              "en": "A container's writable layer is ephemeral; when the container is removed, its data goes with it. You persist data in two ways: named volumes managed by Docker (stored under `/var/lib/docker/volumes`, for example) or bind mounts that map a host directory into the container. Named volumes fit databases, uploads, and application state; bind mounts fit configuration files and source code edited live during development."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Tür",
+                "Artısı",
+                "Dikkat"
+              ],
+              "en": [
+                "Type",
+                "Advantage",
+                "Watch out"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Adlandırılmış hacim",
+                  "Taşınabilir, Docker tarafından yönetilir, izinleri daha öngörülebilir.",
+                  "Yedeği otomatik değildir; düzenli olarak dışa aktarın."
+                ],
+                [
+                  "Bind mount",
+                  "Ana makinedeki dosyalara doğrudan erişim; yapılandırma ve geliştirme için pratik.",
+                  "Konteyner içindeki kullanıcı ile dosya sahibi uyuşmazsa izin hatası; hassas ana makine yollarını bağlamayın."
+                ],
+                [
+                  "tmpfs",
+                  "Bellekte tutulur, diskte iz bırakmaz; geçici gizli veriler için.",
+                  "Yeniden başlatmada silinir; boyut sınırı koyun."
+                ]
+              ],
+              "en": [
+                [
+                  "Named volume",
+                  "Portable, managed by Docker, more predictable permissions.",
+                  "Backups are not automatic; export it regularly."
+                ],
+                [
+                  "Bind mount",
+                  "Direct access to host files; convenient for config and development.",
+                  "Permission errors when container UID and file owner differ; do not mount sensitive host paths."
+                ],
+                [
+                  "tmpfs",
+                  "Stored in memory, leaves nothing on disk; for temporary secrets.",
+                  "Lost on restart; set a size limit."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Veritabanı ve hacim yedekleme / geri yükleme",
+              "en": "Database and volume backup / restore"
+            },
+            "text": "# Logical PostgreSQL backup (best for database consistency)\ndocker compose exec -T db pg_dump -U app app > backup-$(date +%F).sql\n\n# Restore a logical backup into the running database\ndocker compose exec -T db psql -U app -d app < backup-YYYY-MM-DD.sql\n\n# Archive a named Docker volume to a compressed file\ndocker run --rm -v app_db_data:/data:ro -v \"$PWD\":/backup alpine \\\n  tar czf /backup/db-data-$(date +%F).tar.gz -C /data .\n\n# Restore an archived volume into a fresh, empty volume\ndocker run --rm -v app_db_data:/data -v \"$PWD\":/backup alpine \\\n  sh -c \"tar xzf /backup/db-data-YYYY-MM-DD.tar.gz -C /data\"",
+            "note": {
+              "tr": "Çalışan bir veritabanının dosya kopyasını almak bozuk yedek üretebilir; mümkünse `pg_dump`, `mysqldump` veya uygulamanın kendi yedek aracını kullanın. Yedek dosyalarını şifreleyin veya yalnızca sahibin okuyabileceği izinlerle saklayın; sitedeki 3-2-1 kuralına göre ikinci bir kopyayı başka bir cihazda tutun.",
+              "en": "Copying a running database's files can produce a corrupt backup; prefer `pg_dump`, `mysqldump`, or the application's own backup tool. Encrypt backup files or keep them owner-readable only, and follow the site's 3-2-1 rule by keeping a second copy on another device."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "`down -v` ve `prune --volumes` veri siler",
+              "en": "`down -v` and `prune --volumes` delete data"
+            },
+            "text": {
+              "tr": "`docker compose down -v` ve `docker system prune --volumes` komutları kullanılmayan hacimleri kalıcı olarak siler; geri alma düğmesi yoktur. Bu komutları çalıştırmadan önce hangi hacimlerin silineceğini `docker volume ls` ve `docker volume inspect` ile kontrol edin. Üretim verisi olan bir makinede `prune --volumes` komutunu asla otomatik betiklere koymayın.",
+              "en": "`docker compose down -v` and `docker system prune --volumes` permanently delete unused volumes; there is no undo. Before running them, check which volumes will go with `docker volume ls` and `docker volume inspect`. Never put `prune --volumes` into automated scripts on a machine with production data."
+            }
+          }
+        ]
+      },
+      {
+        "id": "networks",
+        "icon": "network",
+        "title": {
+          "tr": "Ağlar, portlar ve ters vekil mantığı",
+          "en": "Networks, ports, and reverse proxy basics"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Docker varsayılan olarak her konteynere kendi köprü ağında (bridge) bir IP verir, ancak bu varsayılan ağda konteynerler birbirini DNS adıyla kolayca bulamaz. Kullanıcı tanımlı bir ağ oluşturduğunuzda servis adları otomatik DNS kaydı olur; örneğin `web` konteyneri `db:5432` adresine bağlanabilir. Yalnızca dışarıdan erişilecek servisin portunu `127.0.0.1` veya genel arayüze yayınlayın; veritabanı portunu dışarı açmayın.",
+              "en": "By default Docker gives each container an IP on its own bridge network, but on that default network containers cannot easily find each other by DNS name. When you create a user-defined network, service names become automatic DNS records; for example the `web` container can reach `db:5432`. Publish only the port of a service that must be reached from outside, bound to `127.0.0.1` or a public interface; do not expose the database port."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Kullanıcı tanımlı ağ ve servis keşfi",
+              "en": "User-defined network and service discovery"
+            },
+            "text": "# Create a dedicated network for the application stack\ndocker network create app-net\n\n# Start two containers on the same network\ndocker run -d --name web --network app-net nginx:alpine\ndocker run -d --name cache --network app-net redis:alpine\n\n# From another container on the same network, resolve services by name\ndocker run --rm --network app-net curlimages/curl:latest curl -s http://web\n\n# Inspect network membership and remove it when unused\ndocker network inspect app-net\ndocker network rm app-net",
+            "note": {
+              "tr": "Compose dosyasında ayrı bir `networks:` tanımı yapmazsanız Compose proje adına göre kendi kullanıcı tanımlı ağını oluşturur. Aynı ağdaki tüm servisler birbirine erişebilir; hassas servisleri ayrı ağlara bölerek yatay erişimi azaltın.",
+              "en": "If a Compose file does not define a separate `networks:` section, Compose creates its own user-defined network named after the project. Every service on the same network can reach the others; reduce lateral access by placing sensitive services on separate networks."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Ağ modu",
+                "Kullanım",
+                "Risk"
+              ],
+              "en": [
+                "Network mode",
+                "Use",
+                "Risk"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "bridge (varsayılan)",
+                  "Tek konteyner, dışarıya port yayınlama.",
+                  "Varsayılan ağda otomatik DNS yoktur; izole kullanımda kullanıcı ağı tercih edin."
+                ],
+                [
+                  "user-defined bridge",
+                  "Çok konteynerli uygulamalar, servis adıyla erişim.",
+                  "Aynı ağdaki servisler birbirine güvenmemeli; segmentlere ayırın."
+                ],
+                [
+                  "host",
+                  "Yüksek performans veya yalnızca Linux'a özel ağ araçları.",
+                  "Konteyner ana makinenin ağ yığınını doğrudan kullanır; izolasyon kalmaz."
+                ],
+                [
+                  "none",
+                  "Ağ erişimi olmayan toplu işlemler.",
+                  "Dışarıdan veya içeriden ağ gerekmiyorsa en güvenli seçenek."
+                ]
+              ],
+              "en": [
+                [
+                  "bridge (default)",
+                  "Single container, publishing ports outside.",
+                  "The default network has no automatic DNS; prefer a user-defined network for isolation."
+                ],
+                [
+                  "user-defined bridge",
+                  "Multi-container apps, access by service name.",
+                  "Services on the same network should not trust each other blindly; segment them."
+                ],
+                [
+                  "host",
+                  "High performance or Linux-only network tools.",
+                  "The container uses the host network stack directly; there is no isolation."
+                ],
+                [
+                  "none",
+                  "Batch jobs that need no network access.",
+                  "The safest option when no network is needed."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "HTTPS'i ters vekile bırakın",
+              "en": "Leave HTTPS to a reverse proxy"
+            },
+            "text": {
+              "tr": "Uygulamanın içine sertifika yönetimi gömmek yerine Caddy veya Traefik gibi bir ters vekili aynı Compose yığınına ekleyin. Yalnızca ters vekil 80/443 portlarını yayınlasın; diğer servisler yalnızca iç ağda kalsın. Caddy otomatik Let's Encrypt sertifikası alır; yapılandırmasını sürüm kontrolüne ekleyip güncel tutun. Ev sunucusu için ayrıntılı kurulum sitedeki ev sunucusu rehberinde var.",
+              "en": "Instead of embedding certificate management in the application, add a reverse proxy such as Caddy or Traefik to the same Compose stack. Publish 80/443 only on the reverse proxy; keep other services internal. Caddy obtains Let's Encrypt certificates automatically; keep its configuration version-controlled and up to date. The home-server guide on this site covers a detailed setup."
+            }
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Konteyner güvenliği: en az yetki ve izolasyon",
+          "en": "Container security: least privilege and isolation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Konteynerleri üretimde çalıştıracaksanız varsayılan ayarlarla yetinmeyin. İmajı sürüm veya sindirimle sabitleyin, küçük bir taban imaj seçin, uygulamayı root olmayan kullanıcıyla çalıştırın, gereksiz Linux yeteneklerini kaldırın ve kaynak sınırları koyun. Bu adımlar hem yanlışlıkla dışarı açılan bir servisin etkisini hem de bir güvenlik açığının konteynerden ana makineye yayılma ihtimalini azaltır.",
+              "en": "If you run containers in production, do not settle for defaults. Pin the image by version or digest, choose a small base image, run the app as a non-root user, drop unnecessary Linux capabilities, and set resource limits. These steps reduce both the blast radius of an accidentally exposed service and the chance that a vulnerability spreads from the container to the host."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "İmaj etiketi sabit mi (`nginx:alpine` yerine sürüm veya `@sha256:` sindirimi)?",
+                "en": "Is the image tag pinned (a version or `@sha256:` digest instead of `nginx:alpine`)?"
+              },
+              {
+                "tr": "Dockerfile sonunda `USER` ile root olmayan kullanıcıya geçiliyor mu?",
+                "en": "Does the Dockerfile switch to a non-root user with `USER`?"
+              },
+              {
+                "tr": "`--privileged` kullanılmıyor, `/var/run/docker.sock` gereksiz yere bağlanmıyor mu?",
+                "en": "Are you avoiding `--privileged` and unnecessary `/var/run/docker.sock` mounts?"
+              },
+              {
+                "tr": "Parolalar ve API anahtarları ortam değişkeni yerine Docker secret veya salt-okunur dosyayla veriliyor mu?",
+                "en": "Are passwords and API keys supplied through Docker secrets or read-only files instead of environment variables?"
+              },
+              {
+                "tr": "Gereksiz yetenekler kaldırıldı mı (`--cap-drop=ALL`), `no-new-privileges` açık mı?",
+                "en": "Are unnecessary capabilities dropped (`--cap-drop=ALL`) and `no-new-privileges` enabled?"
+              },
+              {
+                "tr": "CPU, bellek ve süreç sayısı sınırları (`--cpus`, `--memory`, `--pids-limit`) var mı?",
+                "en": "Are CPU, memory, and process limits (`--cpus`, `--memory`, `--pids-limit`) set?"
+              },
+              {
+                "tr": "İmajlar `trivy` gibi bir araçla düzenli taranıyor ve temel imajlar güncelleniyor mu?",
+                "en": "Are images scanned regularly with a tool such as `trivy`, and are base images updated?"
+              },
+              {
+                "tr": "Mümkünse rootless Docker veya Podman kullanılıyor mu?",
+                "en": "If possible, are you using rootless Docker or Podman?"
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sertleştirilmiş konteyner çalıştırma ve imaj tarama",
+              "en": "Running a hardened container and scanning images"
+            },
+            "text": "# Run a container with reduced privileges and resource limits\n# (the tmpfs mounts may need adjustment for the specific image)\ndocker run -d --name web-hardened \\\n  --read-only --tmpfs /tmp --tmpfs /var/cache/nginx --tmpfs /var/run \\\n  --cap-drop=ALL \\\n  --security-opt=no-new-privileges:true \\\n  --memory=256m --cpus=0.5 --pids-limit=100 \\\n  -p 127.0.0.1:8080:80 nginx:alpine\n\n# Scan a local image for known vulnerabilities (Trivy must be installed)\ntrivy image nginx:alpine\n\n# Keep the daemon and images updated\nsudo apt update && sudo apt upgrade -y\n# docker compose pull && docker compose up -d",
+            "note": {
+              "tr": "Salt-okunur dosya sistemi bazı uygulamalarda ek tmpfs veya yazılabilir hacim ister; hata mesajlarını okuyup yalnızca gerekli yolları açın. `docker` grubundaki her kullanıcı `docker run -v /:/host ...` ile ana makinenin tüm dosyalarına erişebilir; güvenilmeyen kullanıcıları bu gruba eklemeyin.",
+              "en": "A read-only filesystem makes some applications require extra tmpfs or writable volumes; read the error messages and open only the needed paths. Every user in the `docker` group can access all host files via `docker run -v /:/host ...`; do not add untrusted users to that group."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Docker socket'ini konteynere bağlamak root vermektir",
+              "en": "Mounting the Docker socket into a container grants root"
+            },
+            "text": {
+              "tr": "Bir konteynere `/var/run/docker.sock` bağladığınızda o konteyner Docker API'sine erişir ve istediği konteyneri ayrıcalıklı başlatabilir. Bu, ana makinede root yetkisiyle eşdeğerdir. Portainer, Watchtower veya CI aracı gibi socket isteyen araçları yalnızca güvendiğiniz ağlarda, salt-okunur proxy (teknohost/socket-proxy) arkasında veya ayrı bir ana makinede çalıştırın.",
+              "en": "When you mount `/var/run/docker.sock` into a container, that container can access the Docker API and start any container with elevated privileges. That is equivalent to root on the host. Run tools that need the socket, such as Portainer, Watchtower, or CI agents, only on trusted networks, behind a read-only socket proxy, or on a separate host."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting-and-cleanup",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme, tanılama ve güvenli temizlik",
+          "en": "Troubleshooting, diagnostics, and safe cleanup"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Konteyner sorunlarının çoğu dört başlıkta toplanır: port çakışması, izin hatası, disk dolması ve uygulamanın hemen çıkması. İlk adım her zaman `docker ps -a` ile çıkış kodunu görmek ve `docker logs` ile uygulamanın kendi hatasını okumaktır. Konteynerin içine girmeden önce `docker inspect` ile bağlar, ortam değişkenleri ve yeniden başlatma politikasını kontrol edin.",
+              "en": "Most container problems fall into four groups: port conflicts, permission errors, full disks, and applications exiting immediately. The first step is always to check the exit code with `docker ps -a` and read the app's own error with `docker logs`. Before entering the container, inspect mounts, environment variables, and restart policy with `docker inspect`."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "Çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "Fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "`port is already allocated`",
+                  "Ana makinede aynı portu başka bir süreç kullanıyor.",
+                  "`ss -ltnp | grep PORT` ile bulun; farklı bir host portu seçin veya servisi durdurun."
+                ],
+                [
+                  "`permission denied` (hacim)",
+                  "Konteyner kullanıcısı ile dosya sahibi uyuşmuyor.",
+                  "UID/GID eşleştirin, bind mount izinlerini düzeltin veya adlandırılmış hacim kullanın."
+                ],
+                [
+                  "`no space left on device`",
+                  "İmajlar, konteyner günlükleri veya hacimler diski doldurdu.",
+                  "`docker system df` ile bakın; gereksiz imajları ve builder önbelleğini temizleyin; günlük döndürmeyi yapılandırın."
+                ],
+                [
+                  "Konteyner hemen çıkıyor",
+                  "Uygulama başlatılamıyor, komut yanlış veya yapılandırma eksik.",
+                  "`docker logs` ve `docker inspect --format '{{.State.ExitCode}}'` çıktısını okuyun; ön planda çalışan komut kullanın."
+                ],
+                [
+                  "Konteynerden `localhost` çalışmıyor",
+                  "Konteyner ana makine değil, kendi ağ alanında çalışır.",
+                  "Ana makine için `host.docker.internal` (Docker Desktop) veya servis adını/yayınlanan portu kullanın."
+                ],
+                [
+                  "Aniden öldürülüyor (OOMKilled)",
+                  "Bellek sınırı aşıldı.",
+                  "`docker inspect` ile `OOMKilled` değerine bakın; bellek sınırını artırın veya uygulamayı düzeltin."
+                ]
+              ],
+              "en": [
+                [
+                  "`port is already allocated`",
+                  "Another process on the host uses the same port.",
+                  "Find it with `ss -ltnp | grep PORT`; pick another host port or stop the service."
+                ],
+                [
+                  "`permission denied` (volume)",
+                  "Container user UID/GID does not match the file owner.",
+                  "Align UID/GID, fix bind-mount permissions, or use a named volume."
+                ],
+                [
+                  "`no space left on device`",
+                  "Images, container logs, or volumes filled the disk.",
+                  "Check `docker system df`; clean unused images and builder cache; configure log rotation."
+                ],
+                [
+                  "Container exits immediately",
+                  "App cannot start, command is wrong, or config is missing.",
+                  "Read `docker logs` and `docker inspect --format '{{.State.ExitCode}}'`; run the app in the foreground."
+                ],
+                [
+                  "`localhost` fails from inside a container",
+                  "The container has its own network namespace, not the host's.",
+                  "Use `host.docker.internal` (Docker Desktop) or the service name/published port."
+                ],
+                [
+                  "Killed suddenly (OOMKilled)",
+                  "The memory limit was exceeded.",
+                  "Check `OOMKilled` in `docker inspect`; raise the memory limit or fix the app."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Tanılama ve temizlik komutları",
+              "en": "Diagnostic and cleanup commands"
+            },
+            "text": "# Check exit code, OOM state, and recent logs\ndocker ps -a\ndocker inspect --format '{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}' web\ndocker logs --tail 200 web\n\n# Check disk usage and reclaim safe space\ndocker system df\ndocker image prune\ndocker builder prune\n\n# Find which host process is listening on a port\nss -ltnp | grep 8080\n\n# Remove stopped containers and unused networks (review first)\ndocker container prune\ndocker network prune",
+            "note": {
+              "tr": "`docker system prune -a --volumes` tüm kullanılmayan imajları, ağları ve hacimleri siler; üretimde çalıştırmadan önce iki kez düşünün. Container günlükleri sınırsız büyüyebilir; Compose veya `/etc/docker/daemon.json` içinde `json-file` sürücüsüne `max-size` ve `max-file` ekleyin.",
+              "en": "`docker system prune -a --volumes` removes all unused images, networks, and volumes; think twice before running it in production. Container logs can grow without limit; add `max-size` and `max-file` to the `json-file` driver in Compose or `/etc/docker/daemon.json`."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist-and-next-steps",
+        "icon": "list",
+        "title": {
+          "tr": "Kontrol listesi ve sonraki adımlar",
+          "en": "Checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Docker Engine veya Podman'ı resmî depodan kurdum ve `hello-world` konteynerini çalıştırdım.",
+                "en": "I installed Docker Engine or Podman from the official repository and ran the `hello-world` container."
+              },
+              {
+                "tr": "İmaj, konteyner, hacim ve ağ arasındaki farkı kendi cümlelerimle açıklayabiliyorum.",
+                "en": "I can explain the difference between image, container, volume, and network in my own words."
+              },
+              {
+                "tr": "Kendi küçük uygulamam için `.dockerignore` ve root olmayan `Dockerfile` yazdım.",
+                "en": "I wrote a `.dockerignore` and a non-root `Dockerfile` for my own small app."
+              },
+              {
+                "tr": "Compose ile en az iki servisi (web + veritabanı) sağlık kontrolü ve secret ile başlattım.",
+                "en": "I started at least two services (web + database) with Compose using a healthcheck and secrets."
+              },
+              {
+                "tr": "Veritabanı için mantıksal yedek aldım ve geri yüklemeyi denedim.",
+                "en": "I took a logical database backup and tested restoring it."
+              },
+              {
+                "tr": "Dışarıya yalnızca gerekli portları açtım; veritabanı portu dışarıda değil.",
+                "en": "I published only necessary ports; the database port is not exposed."
+              },
+              {
+                "tr": "Konteynerleri root olmayan kullanıcı, kaynak sınırları ve düşük yetkilerle çalıştırdım.",
+                "en": "I ran containers as a non-root user with resource limits and reduced capabilities."
+              },
+              {
+                "tr": "İmaj güncelleme ve `trivy` taraması için basit bir düzen belirledim.",
+                "en": "I set up a simple routine for image updates and `trivy` scans."
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "article.html?id=build-your-own-home-server",
+                "external": false,
+                "label": {
+                  "tr": "Kendi ev sunucunu kur",
+                  "en": "Build your own home server"
+                },
+                "text": {
+                  "tr": "Docker Compose ile Nextcloud, Immich, Pi-hole ve Caddy gibi servisleri kendi sunucunuzda çalıştırma rehberi.",
+                  "en": "A guide to running Nextcloud, Immich, Pi-hole, Caddy, and other services with Docker Compose on your own server."
+                }
+              },
+              {
+                "href": "category.html?k=virtualization",
+                "external": false,
+                "label": {
+                  "tr": "Sanallaştırma ve bulut uygulamaları",
+                  "en": "Virtualization and cloud apps"
+                },
+                "text": {
+                  "tr": "Docker, Podman, Proxmox, Incus ve diğer konteyner/sanal makine araçlarını karşılaştırın.",
+                  "en": "Compare Docker, Podman, Proxmox, Incus, and other container and virtual-machine tools."
+                }
+              },
+              {
+                "href": "category.html?k=development",
+                "external": false,
+                "label": {
+                  "tr": "Geliştirme kategorisi",
+                  "en": "Development category"
+                },
+                "text": {
+                  "tr": "Kod editörleri, sürüm kontrolü, API araçları ve veritabanı yönetimi uygulamalarına göz atın.",
+                  "en": "Browse code editors, version control, API tools, and database management apps."
+                }
+              }
+            ]
+          },
+          {
+            "type": "cta",
+            "title": {
+              "tr": "Konteynerlerinizi gerçek servislere taşıyın",
+              "en": "Move your containers to real services"
+            },
+            "text": {
+              "tr": "Temelleri öğrendiyseniz ev sunucusu rehberiyle Docker Compose üzerinde Nextcloud, Immich, Jellyfin ve Caddy gibi gerçek servisleri güvenli biçimde kurun.",
+              "en": "Once the basics are clear, use the home-server guide to deploy real services such as Nextcloud, Immich, Jellyfin, and Caddy securely with Docker Compose."
+            },
+            "actions": [
+              {
+                "href": "article.html?id=build-your-own-home-server",
+                "icon": "server",
+                "label": {
+                  "tr": "Ev sunucusu rehberini aç",
+                  "en": "Open the home-server guide"
+                }
+              },
+              {
+                "href": "app-search.html",
+                "kind": "secondary",
+                "icon": "search",
+                "label": {
+                  "tr": "Konteyner uygulamalarını ara",
+                  "en": "Search container apps"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Aşağıdaki iki ana video, konteyner kavramlarını ve temel Docker komutlarını görsel olarak pekiştirmenize yardımcı olur. İlk video İngilizce bir Docker başlangıç kursudur; ikinci video Türkçe olarak Docker'ı 15 dakikada özetler.",
+              "en": "The two main videos below help reinforce container concepts and basic Docker commands visually. The first is an English Docker crash course for beginners; the second summarizes Docker in Turkish in about 15 minutes."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "pg19Z8LL06w",
+                "url": "https://www.youtube.com/watch?v=pg19Z8LL06w",
+                "title": {
+                  "tr": "Docker Crash Course for Absolute Beginners [NEW]",
+                  "en": "Docker Crash Course for Absolute Beginners [NEW]"
+                },
+                "source": {
+                  "tr": "TechWorld with Nana (İngilizce)",
+                  "en": "TechWorld with Nana (English)"
+                },
+                "description": {
+                  "tr": "İmaj, konteyner, Dockerfile ve temel komutları sıfırdan anlatan kapsamlı İngilizce başlangıç kursu.",
+                  "en": "A comprehensive English beginner course covering images, containers, Dockerfiles, and essential commands from scratch."
+                }
+              },
+              {
+                "id": "F7lB45tiB1c",
+                "url": "https://www.youtube.com/watch?v=F7lB45tiB1c",
+                "title": {
+                  "tr": "15 Dakikada Docker: Her Yazılımcının Bilmesi Gereken Araç",
+                  "en": "15 Dakikada Docker: Her Yazılımcının Bilmesi Gereken Araç"
+                },
+                "source": {
+                  "tr": "Poyraz Avsever (Türkçe)",
+                  "en": "Poyraz Avsever (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe anlatımla Docker'ın ne işe yaradığını, imaj ve konteyner mantığını ve günlük kullanım komutlarını hızlıca gösterir.",
+                  "en": "A fast Turkish overview of what Docker does, the image and container model, and everyday commands."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak Docker Compose ile çok servisli yığınları anlatır, ikincisi Türkçe olarak Compose dosyasının ne olduğunu ve nasıl kullanıldığını açıklar.",
+              "en": "Two extras: the first covers multi-service stacks with Docker Compose in English, while the second explains what a Compose file is and how to use it in Turkish."
+            },
+            "items": [
+              {
+                "id": "SXwC9fSwct8",
+                "url": "https://www.youtube.com/watch?v=SXwC9fSwct8",
+                "title": {
+                  "tr": "Ultimate Docker Compose Tutorial",
+                  "en": "Ultimate Docker Compose Tutorial"
+                },
+                "source": {
+                  "tr": "TechWorld with Nana (İngilizce)",
+                  "en": "TechWorld with Nana (English)"
+                },
+                "description": {
+                  "tr": "Compose dosyaları, servisler, ağlar, hacimler ve ortam değişkenleri üzerine uygulamalı İngilizce rehber.",
+                  "en": "A hands-on English guide to Compose files, services, networks, volumes, and environment variables."
+                }
+              },
+              {
+                "id": "poQJCPbzX_E",
+                "url": "https://www.youtube.com/watch?v=poQJCPbzX_E",
+                "title": {
+                  "tr": "Docker Compose Kullanımı | Docker Compose Nedir",
+                  "en": "Docker Compose Kullanımı | Docker Compose Nedir"
+                },
+                "source": {
+                  "tr": "Ömer Bektaş (Türkçe)",
+                  "en": "Ömer Bektaş (Turkish)"
+                },
+                "description": {
+                  "tr": "Docker Compose'un ne işe yaradığını ve çok konteynerli bir uygulamayı tek dosyayla çalıştırmayı Türkçe olarak anlatır.",
+                  "en": "Explains in Turkish what Docker Compose is for and how to run a multi-container application from a single file."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurulum, Compose sözdizimi, rootless mod ve güvenlik konularında resmî belgelere ve güncel kaynaklara ulaşmak için aşağıdaki sekiz bağlantıyı kullanabilirsiniz.",
+              "en": "Use the eight links below to reach official documentation and current references for installation, Compose syntax, rootless mode, and security."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://docs.docker.com/",
+                "external": true,
+                "label": "Docker Documentation",
+                "text": {
+                  "tr": "Docker Engine kurulumu, komut referansı, ağ, hacim ve güvenlik belgeleri.",
+                  "en": "Docker Engine installation, command reference, networking, volumes, and security documentation."
+                }
+              },
+              {
+                "href": "https://docs.docker.com/compose/",
+                "external": true,
+                "label": "Docker Compose Documentation",
+                "text": {
+                  "tr": "Compose dosyası şeması, servis tanımları, profiller ve üretim ipuçları.",
+                  "en": "Compose file schema, service definitions, profiles, and production tips."
+                }
+              },
+              {
+                "href": "https://docs.docker.com/engine/security/rootless/",
+                "external": true,
+                "label": "Docker — Rootless mode",
+                "text": {
+                  "tr": "Docker daemon'ını root olmadan çalıştırma, kısıtlamalar ve sorun giderme.",
+                  "en": "Running the Docker daemon without root, limitations, and troubleshooting."
+                }
+              },
+              {
+                "href": "https://docs.podman.io/",
+                "external": true,
+                "label": "Podman Documentation",
+                "text": {
+                  "tr": "Daemon'sız konteyner motoru, rootless kullanım ve systemd/Quadlet rehberleri.",
+                  "en": "The daemonless container engine, rootless usage, and systemd/Quadlet guides."
+                }
+              },
+              {
+                "href": "https://opencontainers.org/",
+                "external": true,
+                "label": "Open Container Initiative",
+                "text": {
+                  "tr": "Konteyner imaj formatı ve çalışma zamanı standartlarının resmî kaynağı.",
+                  "en": "The official home of container image-format and runtime standards."
+                }
+              },
+              {
+                "href": "https://github.com/compose-spec/compose-spec",
+                "external": true,
+                "label": "Compose Specification (GitHub)",
+                "text": {
+                  "tr": "Compose YAML sözdiziminin sağlayıcıdan bağımsız resmî şartnamesi.",
+                  "en": "The provider-neutral official specification for Compose YAML syntax."
+                }
+              },
+              {
+                "href": "https://trivy.dev/",
+                "external": true,
+                "label": "Trivy",
+                "text": {
+                  "tr": "Konteyner imajlarında ve dosya sistemlerinde bilinen güvenlik açıklarını tarayan açık kaynak araç.",
+                  "en": "An open-source scanner for known vulnerabilities in container images and filesystems."
+                }
+              },
+              {
+                "href": "https://hub.docker.com/",
+                "external": true,
+                "label": "Docker Hub",
+                "text": {
+                  "tr": "Resmî imajlar ve topluluk imajları; etiketleri ve yayıncıyı doğrulamak için kullanın.",
+                  "en": "Official and community images; use it to verify tags and publishers."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "revive-old-laptop-linux-guide",
+    "order": 13,
+    "icon": "monitor",
+    "tone": "amber",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 16,
+    "level": {
+      "tr": "Başlangıç",
+      "en": "Beginner"
+    },
+    "title": {
+      "tr": "Eski Laptopunu Canlandır: Hafif Linux Dağıtımları, Yükseltme ve Kurulum Rehberi",
+      "en": "Revive Your Old Laptop: Lightweight Linux Distros, Upgrades and Installation Guide"
+    },
+    "summary": {
+      "tr": "Çekmecede bekleyen eski dizüstü bilgisayarınızı güvenli ve kullanışlı bir makineye dönüştürmek için pratik bir yol haritası: donanımı değerlendirme, SSD ve RAM yükseltmesi, sitedeki hafif dağıtımlar arasından seçim, canlı USB testi, kurulum ve hızlandırma ayarları.",
+      "en": "A practical roadmap to turn the old laptop in your drawer into a safe, useful machine: assessing the hardware, SSD and RAM upgrades, choosing among the site's lightweight distros, live USB testing, installation, and speed tweaks."
+    },
+    "highlights": {
+      "tr": [
+        "Donanımı ücretsiz komutlarla değerlendirme ve yükseltme maliyeti karşılaştırması",
+        "Sitedeki dağıtım kataloğuna bağlı hafif dağıtım seçim tablosu",
+        "Canlı USB testi, 32-bit/legacy önyükleme ve kurulum sonrası hızlandırma",
+        "Eski Mac, Chromebook ve 32-bit cihazlar için özel notlar"
+      ],
+      "en": [
+        "Assessing hardware with free commands and comparing upgrade costs",
+        "A lightweight distro selection table linked to the site's catalogue",
+        "Live USB testing, 32-bit/legacy boot, and post-install speed tweaks",
+        "Special notes for old Macs, Chromebooks, and 32-bit machines"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Eski Laptop",
+        "Hafif Dağıtımlar",
+        "SSD",
+        "RAM",
+        "XFCE",
+        "Geri Dönüşüm"
+      ],
+      "en": [
+        "Linux",
+        "Old Laptop",
+        "Lightweight Distros",
+        "SSD",
+        "RAM",
+        "XFCE",
+        "Upcycling"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-revive",
+        "icon": "monitor",
+        "title": {
+          "tr": "Neden eski bir laptopu canlandırmalısınız?",
+          "en": "Why should you revive an old laptop?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yedi-sekiz yaşındaki bir dizüstü bilgisayarın çoğu zaman tek sorunu işletim sisteminin şişmesi ve mekanik diskin yavaşlığıdır. Hafif bir Linux dağıtımı, küçük bir SSD ve yeterli RAM ile bu cihazlar web, ofis, e-posta, not alma ve medya oynatma gibi işleri rahatça yapabilir. Üstelik e-atığı azaltır, yeni cihaz maliyetinden kurtarır ve özgür yazılım öğrenmek için düşük riskli bir deneme alanı sunar. Ancak her eski cihaz kurtarılamaz: kırık ekran, arızalı anakart veya güvenlik güncellemesi almayan donanım sınırları belirler.",
+              "en": "Most seven- or eight-year-old laptops suffer mainly from a bloated operating system and a slow mechanical disk. A lightweight Linux distribution, a small SSD, and enough RAM can let these machines handle web, office, email, note-taking, and media playback comfortably. It also reduces e-waste, avoids the cost of a new device, and provides a low-risk playground for learning free software. Not every old machine can be saved, though: a broken screen, faulty mainboard, or hardware without security updates sets the limits."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Kullanım",
+                "Eski laptopta beklenti",
+                "Not"
+              ],
+              "en": [
+                "Use",
+                "Expectation on an old laptop",
+                "Note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Web, e-posta, ofis",
+                  "Genellikle akıcı çalışır.",
+                  "Tarayıcıda çok sekme açmak RAM sınırına takılır."
+                ],
+                [
+                  "Video izleme",
+                  "720p/1080p yerel videolar sorunsuz; modern DRM'li platformlar ağır olabilir.",
+                  "Donanım hızlandırma sürücülerini kontrol edin."
+                ],
+                [
+                  "Kod, terminal, not",
+                  "Çok uygun; hafif editörler ve terminal yeterlidir.",
+                  "Ağır IDE ve sanal makineler RAM ister."
+                ],
+                [
+                  "Oyun",
+                  "Yalnızca eski veya hafif oyunlar.",
+                  "Linux oyun rehberindeki Proton araçları sınırlı donanımda yavaş kalır."
+                ],
+                [
+                  "Pil ve taşınabilirlik",
+                  "Ömrünü doldurmuş pil hızlı biter.",
+                  "Yeni pil fiyatı cihazın değerini geçebilir."
+                ]
+              ],
+              "en": [
+                [
+                  "Web, email, office",
+                  "Usually runs smoothly.",
+                  "Many browser tabs hit the RAM limit."
+                ],
+                [
+                  "Video playback",
+                  "Local 720p/1080p video is fine; modern DRM platforms may be heavy.",
+                  "Check hardware-acceleration drivers."
+                ],
+                [
+                  "Code, terminal, notes",
+                  "A great fit; lightweight editors and a terminal are enough.",
+                  "Heavy IDEs and virtual machines need RAM."
+                ],
+                [
+                  "Gaming",
+                  "Only old or lightweight games.",
+                  "Proton tools from the Linux gaming guide are slow on limited hardware."
+                ],
+                [
+                  "Battery and portability",
+                  "An aged battery drains quickly.",
+                  "A new battery may cost more than the laptop is worth."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Güvenlik ömrü dolmuş cihazı bankacılık için kullanmayın",
+              "en": "Do not use an end-of-life device for banking"
+            },
+            "text": {
+              "tr": "Üretici desteği bitmiş bir cihazda Linux çalışsa bile bazı donanım güvenlik açıkları (eski Wi-Fi kartı, Bluetooth yongası, güncellenmeyen firmware) yamalanamaz. Bu laptopu ikincil cihaz, not alma, medya veya çocuklar için kullanmak daha güvenlidir. Bankacılık, e-Devlet ve iş hesapları için güncel destekli ana cihazınızı kullanın.",
+              "en": "Even if Linux runs on a device whose vendor support has ended, some hardware security issues (old Wi-Fi cards, Bluetooth chips, unpatched firmware) cannot be fixed. Use that laptop as a secondary device for notes, media, or children. Keep banking, government, and work accounts on your current, supported main device."
+            }
+          }
+        ]
+      },
+      {
+        "id": "assess-hardware",
+        "icon": "cpu",
+        "title": {
+          "tr": "Donanımı değerlendirme: ne var, ne yükseltilebilir?",
+          "en": "Assessing hardware: what is there and what can be upgraded?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kuruluma başlamadan önce cihazın gerçek sınırlarını öğrenmek için ücretsiz araçlar yeterlidir. Windows'ta Görev Yöneticisi ve sistem bilgisi, Linux'ta ise birkaç terminal komutu işlemci, RAM, disk, ana kart ve pil bilgisini verir. Bu bilgiler hangi dağıtımı ve masaüstünü seçeceğinizi belirler: 4 GB RAM varsa XFCE/LXQt, 2 GB veya altındaysa daha da hafif bir ortam ya da hafif bir dağıtım gerekir.",
+              "en": "Free tools are enough to learn the machine's real limits before installation. On Windows, Task Manager and system information; on Linux, a few terminal commands reveal the CPU, RAM, disk, mainboard, and battery. This decides which distribution and desktop you choose: with 4 GB of RAM pick XFCE/LXQt, and with 2 GB or less you need an even lighter environment or a lightweight distro."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Donanım bilgisi toplama komutları (Linux)",
+              "en": "Commands to collect hardware information (Linux)"
+            },
+            "text": "# CPU model, cores, and architecture\nlscpu | grep -E \"Model name|CPU\\(s\\)|Architecture\"\n\n# RAM size and current usage\nfree -h\n\n# Storage devices, model, and size\nlsblk -o NAME,MODEL,SIZE,ROTA\n\n# Battery health (if a battery is detected)\nupower -i $(upower -e | grep battery) | grep -E \"state|percentage|capacity\"\n\n# Wi-Fi and graphics hardware\nlspci | grep -E \"Network|VGA|3D\"",
+            "note": {
+              "tr": "`lsblk` çıktısındaki `ROTA` değeri `1` ise disk mekanik HDD'dir; `0` ise SSD'dir. Windows'ta aynı bilgilere `msinfo32`, Görev Yöneticisi → Performans ve `wmic`/PowerShell komutlarıyla ulaşabilirsiniz.",
+              "en": "In `lsblk` output, `ROTA` value `1` means a mechanical HDD and `0` means an SSD. On Windows you can reach the same information with `msinfo32`, Task Manager → Performance, and PowerShell commands."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Yükseltme",
+                "Nasıl anlaşılır?",
+                "Etkisi ve maliyeti"
+              ],
+              "en": [
+                "Upgrade",
+                "How to check",
+                "Impact and cost"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "HDD → SSD",
+                  "`lsblk` ve cihazın SATA/mSATA/M.2 yuvası; model kılavuzu.",
+                  "En büyük hız artışı. Küçük SATA SSD ucuzdur; klonlama veya temiz kurulum gerekir."
+                ],
+                [
+                  "RAM artırma",
+                  "Yuva sayısı ve DDR tipi; `dmidecode -t memory` (root).",
+                  "Tarayıcı ve çoklu görev için belirgin rahatlama. Lehimli RAM yükseltilemez."
+                ],
+                [
+                  "Pil değişimi",
+                  "`upower` veya üretici aracı; şişmiş pil var mı?",
+                  "Taşınabilirlik için gerekli; yan sanayi piller riskli olabilir."
+                ],
+                [
+                  "Fan ve termal macun",
+                  "Aşırı ısınma, yüksek fan sesi, tozlanma.",
+                  "Ucuz ve etkili; dikkatli yapılmazsa vida veya soket zarar görür."
+                ],
+                [
+                  "Wi-Fi kartı / RAM / SSD uyumu",
+                  "Cihaz servis kılavuzu ve parça numarası.",
+                  "Bios whitelist'i olan eski cihazlarda uyumsuz kart çalışmayabilir."
+                ]
+              ],
+              "en": [
+                [
+                  "HDD → SSD",
+                  "`lsblk` and the device's SATA/mSATA/M.2 slot; model manual.",
+                  "The biggest speed boost. A small SATA SSD is cheap; cloning or a clean install is needed."
+                ],
+                [
+                  "Adding RAM",
+                  "Slot count and DDR type; `dmidecode -t memory` (root).",
+                  "Noticeable relief for browser and multitasking. Soldered RAM cannot be upgraded."
+                ],
+                [
+                  "Battery replacement",
+                  "`upower` or the vendor tool; is the battery swollen?",
+                  "Needed for portability; third-party batteries can be risky."
+                ],
+                [
+                  "Fan and thermal paste",
+                  "Overheating, loud fan, dust buildup.",
+                  "Cheap and effective; careless work can damage screws or sockets."
+                ],
+                [
+                  "Wi-Fi card / RAM / SSD compatibility",
+                  "Service manual and part number.",
+                  "Old devices with a BIOS whitelist may reject incompatible cards."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Cihazın modelini ve servis kılavuzunu internette buldum; RAM ve disk yuvasını öğrendim.",
+                "en": "I found the model and service manual online and checked the RAM and disk slots."
+              },
+              {
+                "tr": "Diskin sağlığını kontrol ettim (`smartctl -a /dev/sdX`); bozuk sektör varsa önce disk değişmeli.",
+                "en": "I checked disk health (`smartctl -a /dev/sdX`); if there are bad sectors, the disk must be replaced first."
+              },
+              {
+                "tr": "Pil şişmiş, çatlamış veya aşırı ısınıyorsa cihazı açmadan önce güvenli bir yerde değerlendirin.",
+                "en": "If the battery is swollen, cracked, or overheating, handle it safely before opening the laptop."
+              },
+              {
+                "tr": "Yükseltme bütçesi yeni bir giriş seviyesi cihazın yarısını geçiyorsa ikinci el değerlendirmeyi düşünün.",
+                "en": "If the upgrade budget exceeds half the price of a new entry-level device, consider a used replacement."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "choose-distro",
+        "icon": "layers",
+        "title": {
+          "tr": "Hafif dağıtım seçimi: sitedeki katalogdan karşılaştırma",
+          "en": "Choosing a lightweight distro: a comparison from the site's catalogue"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Eski laptoplar için en iyi dağıtım, donanımınıza ve deneyiminize göre değişir. 4 GB RAM'li bir makinede Linux Mint Xfce veya Xubuntu rahat çalışırken, 2 GB RAM'li çok eski bir cihazda antiX, Puppy Linux veya hafif bir pencere yöneticisiyle kurulmuş Debian daha mantıklıdır. Sitedeki dağıtım kataloğunda her dağıtımın tabanı, paket yöneticisi, masaüstü ve zorluk derecesi zaten listeleniyor; aşağıdaki tablo bu katalogdaki uygun adayları özetler.",
+              "en": "The best distro for an old laptop depends on your hardware and experience. On a 4 GB machine Linux Mint Xfce or Xubuntu runs comfortably, while a very old 2 GB device is better served by antiX, Puppy Linux, or Debian with a light window manager. The site's distro catalogue already lists each distro's base, package manager, desktop, and ease rating; the table below summarizes suitable candidates from that catalogue."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Dağıtım",
+                "Önerilen minimum",
+                "Neden seçilir?",
+                "Dikkat"
+              ],
+              "en": [
+                "Distro",
+                "Suggested minimum",
+                "Why choose it",
+                "Watch out"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Linux Mint (Xfce)",
+                  "4 GB RAM, 64 bit",
+                  "Tanıdık arayüz, geniş Türkçe topluluk, kurulum sonrası hazır araçlar.",
+                  "Cinnamon arayüzü eski donanımda ağır kalır; Xfce sürümünü seçin."
+                ],
+                [
+                  "Xubuntu / Lubuntu",
+                  "4 GB / 2 GB RAM",
+                  "Ubuntu tabanı, uzun destek, hafif XFCE ve LXQt masaüstleri.",
+                  "Snap paketleri ilk açılışta yavaş hissettirebilir; gereksiz uygulamaları kaldırın."
+                ],
+                [
+                  "MX Linux",
+                  "2-4 GB RAM",
+                  "Debian tabanlı, XFCE ile hafif, donanım tanımada güçlü araçlar.",
+                  "Türkiye'deki kullanıcı topluluğu Mint/Ubuntu kadar büyük değildir."
+                ],
+                [
+                  "antiX",
+                  "512 MB - 2 GB",
+                  "Çok eski 32/64 bit makineler için IceWM/Fluxbox seçenekleri.",
+                  "Arayüz alışılmadık gelebilir; yeni başlayanlar zorlanabilir."
+                ],
+                [
+                  "Debian (XFCE/LXQt)",
+                  "2 GB RAM",
+                  "Kararlı, gereksiz yazılım yok, uzun destek.",
+                  "Kurulumda firmware deposunu açmayı unutmayın; hazır sürücüler sınırlıdır."
+                ],
+                [
+                  "Puppy Linux",
+                  "512 MB+",
+                  "RAM'den çalışabilen ultra hafif kurtarma ve eski cihaz denemeleri.",
+                  "Kalıcı depolama ve günlük kullanım için ayar ister."
+                ]
+              ],
+              "en": [
+                [
+                  "Linux Mint (Xfce)",
+                  "4 GB RAM, 64-bit",
+                  "Familiar interface, large community, ready tools after install.",
+                  "The Cinnamon desktop is heavy on old hardware; choose the Xfce edition."
+                ],
+                [
+                  "Xubuntu / Lubuntu",
+                  "4 GB / 2 GB RAM",
+                  "Ubuntu base, long support, lightweight XFCE and LXQt desktops.",
+                  "Snap packages may feel slow at first boot; remove unneeded apps."
+                ],
+                [
+                  "MX Linux",
+                  "2-4 GB RAM",
+                  "Debian-based, light with XFCE, strong hardware-detection tools.",
+                  "Its user community is smaller than Mint/Ubuntu in some regions."
+                ],
+                [
+                  "antiX",
+                  "512 MB - 2 GB",
+                  "IceWM/Fluxbox options for very old 32/64-bit machines.",
+                  "The interface may feel unfamiliar; beginners may struggle."
+                ],
+                [
+                  "Debian (XFCE/LXQt)",
+                  "2 GB RAM",
+                  "Stable, no bloat, long support.",
+                  "Remember to enable the firmware repository during install; preinstalled drivers are limited."
+                ],
+                [
+                  "Puppy Linux",
+                  "512 MB+",
+                  "Ultra-light live or recovery use for old hardware experiments.",
+                  "Needs configuration for persistent storage and daily use."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Önce canlı USB'de deneyin",
+              "en": "Try it from a live USB first"
+            },
+            "text": {
+              "tr": "Kuruluma geçmeden önce ISO'yu USB'ye yazıp canlı oturumda açın. Wi-Fi, ses, ekran parlaklığı, dokunmatik yüzey, klavye ve uyku modunu test edin. Canlı USB'de bile akıcı değilse daha hafif bir masaüstü veya dağıtım deneyin. Kararsızsanız sitedeki Linux seçiciyi kullanarak birkaç soruda size uygun adayları görebilirsiniz.",
+              "en": "Before installing, write the ISO to a USB and boot a live session. Test Wi-Fi, sound, brightness, touchpad, keyboard, and suspend. If it is not smooth even on the live USB, try a lighter desktop or distro. If unsure, use the Linux chooser on this site to see candidate distros in a few questions."
+            }
+          }
+        ]
+      },
+      {
+        "id": "backup-and-install",
+        "icon": "download",
+        "title": {
+          "tr": "Verileri yedekleme, canlı USB ve kurulum adımları",
+          "en": "Backing up data, live USB, and installation steps"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Eski laptopta önce yapılacak iş, içindeki fotoğraf, belge ve şifreleri harici bir diske yedeklemektir. Disk sağlığı bozuksa veya sektör hataları varsa veri kurtarma pahalıya gelebilir; bu yüzden kopyalama sırasında hata alırsanız diski zorlamayın. Kurulum medyasını hazırlamak, ISO doğrulamak ve canlı USB'yi test etmek için sitedeki Linux kurulum rehberindeki adımları aynen kullanabilirsiniz; burada yalnızca eski cihazlara özel noktaları vurguluyorum.",
+              "en": "The first task on an old laptop is to back up the photos, documents, and passwords it holds to an external drive. If disk health is poor or there are bad sectors, data recovery can get expensive; if copying produces errors, stop forcing the disk. To prepare installation media, verify the ISO, and test the live USB, follow the steps in the site's Linux installation guide; here I highlight only the points specific to old machines."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "ISO doğrulama ve Linux'ta USB'ye yazma (dikkatli kullanın)",
+              "en": "Verify the ISO and write it to USB on Linux (use with care)"
+            },
+            "text": "# Verify the downloaded ISO against the checksum published by the distro\nsha256sum linuxmint-*.iso\n\n# Identify the USB device with lsblk BEFORE writing; use the whole disk, not a partition\nlsblk\n\n# Write the ISO to /dev/sdX (replace X with the correct device letter!)\nsudo dd if=linuxmint-*.iso of=/dev/sdX bs=4M status=progress conv=fsync\nsync",
+            "note": {
+              "tr": "`/dev/sdX` yanlış seçilirse ana diskinizi veya harici diskinizi tamamen silersiniz. `dd` yerine Ventoy, balenaEtcher veya dağıtımın önerdiği grafik yazıcıyı kullanmak daha güvenlidir. Rufus ve Ventoy Windows'ta da çalışır.",
+              "en": "The wrong `/dev/sdX` erases your main or external disk completely. Using Ventoy, balenaEtcher, or the distro's recommended graphical writer is safer than `dd`. Rufus and Ventoy also run on Windows."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Ayar",
+                "Eski cihazda seçim",
+                "Not"
+              ],
+              "en": [
+                "Setting",
+                "Choice on an old device",
+                "Note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Önyükleme modu",
+                  "UEFI varsa UEFI; değilse Legacy/BIOS.",
+                  "32-bit UEFI olan bazı eski tabletler yalnızca özel bootia32 desteğiyle açılır."
+                ],
+                [
+                  "Secure Boot",
+                  "Uyumlu dağıtımlarda açık kalabilir; açılmıyorsa kapatın.",
+                  "Kapatmak diğer işletim sistemlerini etkileyebilir; not alın."
+                ],
+                [
+                  "Disk bölümleme",
+                  "Tüm diski silip tek Linux kurulumu en hafif ve güvenli yoldur.",
+                  "Windows'u tutacaksanız önce yedek ve BitLocker anahtarı alın."
+                ],
+                [
+                  "Takas (swap)",
+                  "4 GB altı RAM'de 2-4 GB takas dosyası veya zram faydalıdır.",
+                  "SSD ömrü için aşırı takas yazımından kaçının."
+                ],
+                [
+                  "Kurulum sonrası",
+                  "Güncellemeleri yapın, gereksiz servisleri kapatın.",
+                  "İlk açılışta Wi-Fi firmware'i ayrıca kurmak gerekebilir."
+                ]
+              ],
+              "en": [
+                [
+                  "Boot mode",
+                  "UEFI if available; otherwise Legacy/BIOS.",
+                  "Some old tablets with 32-bit UEFI boot only with special bootia32 support."
+                ],
+                [
+                  "Secure Boot",
+                  "Can stay on with compatible distros; turn it off if boot fails.",
+                  "Disabling it may affect other operating systems; note the change."
+                ],
+                [
+                  "Disk partitioning",
+                  "Wiping the disk for Linux only is the lightest and safest route.",
+                  "If keeping Windows, back up first and save the BitLocker key."
+                ],
+                [
+                  "Swap",
+                  "On machines under 4 GB RAM, a 2-4 GB swap file or zram helps.",
+                  "Avoid excessive swap writes for SSD longevity."
+                ],
+                [
+                  "After install",
+                  "Run updates and disable unneeded services.",
+                  "Wi-Fi firmware may need an extra install after first boot."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Kurulum rehberiyle birlikte okuyun",
+              "en": "Read together with the installation guide"
+            },
+            "text": {
+              "tr": "USB yazıcıları, ISO doğrulaması, Secure Boot, dual boot ve disk adları konusunda bu sitedeki Linux kurulum rehberi çok daha ayrıntılıdır. Bu makale onun eski donanıma uyarlanmış özetidir. Kurulumda bir hata alırsanız önce o rehberdeki sorun giderme bölümüne bakın.",
+              "en": "The Linux installation guide on this site covers USB writers, ISO verification, Secure Boot, dual boot, and disk names in far more detail. This article is its adaptation for old hardware. If installation fails, check the troubleshooting section in that guide first."
+            }
+          }
+        ]
+      },
+      {
+        "id": "hardware-upgrades",
+        "icon": "hard-drive",
+        "title": {
+          "tr": "SSD, RAM ve termal bakım: en çok fark yaratan yükseltmeler",
+          "en": "SSD, RAM, and thermal care: the upgrades that matter most"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Eski bir laptopta Linux kurmak tek başına yeterli olmayabilir; mekanik disk hâlâ darboğazdır. 240-480 GB'lık küçük bir SATA SSD çoğu cihazda açılış ve uygulama hızını birkaç kat artırır. RAM yuvası varsa 4 GB'dan 8 GB'a çıkmak özellikle tarayıcıda çok sekme açmayı mümkün kılar. Ancak lehimli RAM, whitelist'e takılan Wi-Fi kartı veya yuvası olmayan cihazlarda boşa para harcamayın; açmadan önce servis kılavuzunu okuyun.",
+              "en": "Installing Linux alone may not be enough on an old laptop; a mechanical disk is still a bottleneck. A small 240-480 GB SATA SSD often multiplies boot and app-launch speed. If there is a RAM slot, going from 4 GB to 8 GB makes many browser tabs possible. Do not waste money on soldered RAM, whitelist-locked Wi-Fi cards, or devices without slots; read the service manual before opening the case."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Cihazı açmadan önce fişten çekin, pil kablosunu sökün ve vidaları düzenli bir kaba ayırın.",
+                "en": "Before opening, unplug the charger, disconnect the battery cable, and keep screws organized in a tray."
+              },
+              {
+                "tr": "SSD'nin SATA, mSATA veya M.2 olduğunu doğrulayın; uyumlu modeli kılavuzdan seçin.",
+                "en": "Confirm whether the slot is SATA, mSATA, or M.2 and choose a compatible model from the manual."
+              },
+              {
+                "tr": "RAM'in DDR3/DDR4 tipini, frekansını ve yuva sayısını kontrol edin; mümkünse aynı özellikte ikinci modül ekleyin.",
+                "en": "Check the RAM DDR3/DDR4 type, frequency, and slot count; if possible add a matching second module."
+              },
+              {
+                "tr": "Fanı ve hava kanallarını basınçlı hava ile temizleyin; kurumuş termal macunu yenileyin.",
+                "en": "Clean the fan and vents with compressed air and renew dried thermal paste."
+              },
+              {
+                "tr": "Eski diski yedek olarak saklayın veya güvenli silme sonrası geri dönüşüme verin.",
+                "en": "Keep the old disk as a backup or securely wipe it before recycling."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Pil güvenliği",
+              "en": "Battery safety"
+            },
+            "text": {
+              "tr": "Şişmiş, aşırı ısınan veya sıvı teması olmuş pilleri zorlamayın; onları delmeyin, ateşe atmayın ve yetkili toplama noktasına götürün. Yeni pil alırken marka/model uyumunu ve garanti koşullarını kontrol edin. Mümkünse adaptörle kullanırken pili %50-70 civarında tutacak şarj sınırı ayarlarını kullanın.",
+              "en": "Do not force swollen, overheating, or liquid-damaged batteries; do not puncture or incinerate them, and take them to an authorized collection point. When buying a battery, verify model compatibility and warranty terms. If possible, use charge-limit settings while on the charger to keep the battery around 50-70%."
+            }
+          }
+        ]
+      },
+      {
+        "id": "tweaks-and-apps",
+        "icon": "zap",
+        "title": {
+          "tr": "Kurulum sonrası hızlandırma ve hafif uygulama seçimi",
+          "en": "Post-install speed tweaks and lightweight app choices"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurulumdan sonra cihazı hızlandırmanın yolu daha az süs ve daha az arka plan servisidir. Masaüstü efektlerini ve kompozitörü kapatmak, açılışta çalışan uygulamaları azaltmak, tek seferde onlarca sekme yerine hafif bir tarayıcı ve reklam engelleyici kullanmak görünür fark yaratır. Sitedeki kategorilerden hafif uygulamaları seçebilirsiniz: Xfce/LXQt araçları, LibreOffice, VLC, qBittorrent, Geany veya Mousepad gibi düşük kaynak tüketen alternatifler eski cihazda daha akıcı çalışır.",
+              "en": "After installation, the way to speed up the machine is less decoration and fewer background services. Turning off desktop effects and the compositor, reducing startup apps, and using a lighter browser with a content blocker instead of dozens of tabs makes a visible difference. Pick lightweight apps from the site's categories: Xfce/LXQt tools, LibreOffice, VLC, qBittorrent, Geany or Mousepad, and other minimal choices."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Takas, zram ve SSD TRIM ayarları (örnek)",
+              "en": "Swap, zram, and SSD TRIM setup (example)"
+            },
+            "text": "# See whether swap and zram are already active\nswapon --show\nzramctl\n\n# Create a 2 GB swap file only if you have no swap at all\nsudo fallocate -l 2G /swapfile\nsudo chmod 600 /swapfile\nsudo mkswap /swapfile\nsudo swapon /swapfile\n# Add this line to /etc/fstab to keep it after reboot:\n# /swapfile none swap sw 0 0\n\n# Enable the weekly TRIM timer for SATA SSDs (check the unit name on your distro)\nsudo systemctl enable --now fstrim.timer\n\n# Remove unused packages and old kernels after updates\nsudo apt autoremove --purge",
+            "note": {
+              "tr": "Swap dosyası oluşturmadan önce `free -h` ve `df -h` ile yeterli disk alanınız olduğundan emin olun. Zram paketi dağıtıma göre `zram-tools`, `systemd-zram-generator` veya `zram-generator` adıyla gelir; RAM 2 GB'ın altındaysa zram swap dosyasından daha hızlı nefes aldırır.",
+              "en": "Before creating a swap file, confirm free disk space with `free -h` and `df -h`. The zram package is named `zram-tools`, `systemd-zram-generator`, or `zram-generator` depending on the distro; under 2 GB of RAM, zram gives relief faster than a swap file."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Ayar",
+                "Etkisi",
+                "Nasıl yapılır?"
+              ],
+              "en": [
+                "Tweak",
+                "Effect",
+                "How"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Kompozitör / efektler",
+                  "GPU'suz eski cihazlarda pencere hareketleri hızlanır.",
+                  "XFCE Ayarlar → Pencere Yöneticisi → Kompozitör'ü kapatın."
+                ],
+                [
+                  "Açılış uygulamaları",
+                  "Açılış süresi kısalır, boşta RAM kullanımı düşer.",
+                  "Oturum ve Başlangıç → gereksizleri kaldırın."
+                ],
+                [
+                  "Tarayıcı",
+                  "En büyük RAM tüketicisini kontrol altına alır.",
+                  "Firefox/LibreWolf + uBlock Origin; donanım hızlandırmayı test edin."
+                ],
+                [
+                  "Günlük kayıtları",
+                  "Disk dolmasını ve yazma yükünü azaltır.",
+                  "journald `SystemMaxUse=100M` ayarı; gereksiz servisleri devre dışı bırakın."
+                ],
+                [
+                  "Uyku ve güç",
+                  "Dizüstünde pil ömrünü uzatır.",
+                  "TLP veya dağıtımın güç profili aracını kullanın; `powertop` ile ölçün."
+                ]
+              ],
+              "en": [
+                [
+                  "Compositor / effects",
+                  "Window movement gets faster on old GPUs.",
+                  "XFCE Settings → Window Manager → disable compositing."
+                ],
+                [
+                  "Startup apps",
+                  "Shortens boot time and lowers idle RAM.",
+                  "Session and Startup → remove unneeded entries."
+                ],
+                [
+                  "Browser",
+                  "Brings the biggest RAM consumer under control.",
+                  "Firefox/LibreWolf + uBlock Origin; test hardware acceleration."
+                ],
+                [
+                  "Journal logs",
+                  "Reduces disk usage and writes.",
+                  "Set journald `SystemMaxUse=100M`; disable unnecessary services."
+                ],
+                [
+                  "Sleep and power",
+                  "Extends battery life on a laptop.",
+                  "Use TLP or the distro's power-profile tool; measure with `powertop`."
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "special-devices",
+        "icon": "monitor",
+        "title": {
+          "tr": "Özel cihazlar: eski Mac, Chromebook, 32-bit ve ARM",
+          "en": "Special devices: old Macs, Chromebooks, 32-bit, and ARM"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Her eski dizüstü aynı değildir; bazı cihazlar standart PC mimarisinden sapar ve ek adımlar gerektirir. Eski Intel Mac'lerde klavye, Wi-Fi ve ekran parlaklığı için ek sürücüler gerekebilir; Apple Silicon Mac'lerde Linux desteği (Asahi Linux gibi projeler) gelişmekte olsa da günlük kullanım için hâlâ sınırlıdır. Chromebook'lar ise yalnızca ARM değil, yazılım önyükleme koruması nedeniyle de özeldir: çoğu Intel/AMD modelde geliştirici modu ve coreboot (MrChromebox) firmware'i yazılarak normal Linux kurulabilir, ancak bu işlem cihazı tuğlalaştırabilir.",
+              "en": "Not every old laptop is the same; some devices diverge from standard PC architecture and need extra steps. Old Intel Macs may need extra drivers for keyboard, Wi-Fi, and brightness; on Apple Silicon Macs, Linux support (projects such as Asahi Linux) is improving but still limited for daily use. Chromebooks are special not only because of ARM but also because of firmware write protection: on many Intel/AMD models you can install normal Linux after enabling developer mode and flashing coreboot (MrChromebox) firmware, but the process can brick the device."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Cihaz türü",
+                "Yaklaşım",
+                "Risk / not"
+              ],
+              "en": [
+                "Device type",
+                "Approach",
+                "Risk / note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Intel Mac (2012 öncesi/2017)",
+                  "Canlı USB ile test; Wi-Fi/Broadcom firmware, klavye arka ışığı ve ses sürücülerini kontrol edin.",
+                  "T2 çipli 2018+ Mac'lerde kurulum karmaşıktır; bu rehberdeki standart yöntemler doğrudan uygulanmaz."
+                ],
+                [
+                  "Chromebook (Intel/AMD)",
+                  "Geliştirici modu, firmware yedeği, MrChromebox/coreboot; ardından normal Linux ISO.",
+                  "Firmware yazımı yanlış yapılırsa cihaz açılmaz; ARM Chromebook'lar çoğunlukla desteklenmez."
+                ],
+                [
+                  "32-bit eski netbook",
+                  "antiX, Puppy Linux veya 32-bit destekli hafif dağıtım.",
+                  "Birçok popüler dağıtım artık 32-bit imaj yayınlamıyor; indirmeden önce doğrulayın."
+                ],
+                [
+                  "ARM dizüstü / tek kart bilgisayar",
+                  "Cihaza özel dağıtım veya topluluk portu (Raspberry Pi OS, Ubuntu ARM vb.).",
+                  "Uygulama depoları sınırlı olabilir; x86 uygulamaları çalışmaz."
+                ],
+                [
+                  "Eski Windows tablet",
+                  "32-bit UEFI desteği olan hafif dağıtım ve canlı USB testi.",
+                  "Dokunmatik ekran ve sürücüler sorun çıkarabilir; klavye/fare yedeği bulundurun."
+                ]
+              ],
+              "en": [
+                [
+                  "Intel Mac (pre-2012/2017)",
+                  "Test with a live USB; check Wi-Fi/Broadcom firmware, keyboard backlight, and sound drivers.",
+                  "2018+ Macs with a T2 chip need a complex install; standard methods in this guide do not apply directly."
+                ],
+                [
+                  "Chromebook (Intel/AMD)",
+                  "Developer mode, firmware backup, MrChromebox/coreboot; then boot a normal Linux ISO.",
+                  "Wrong firmware flashing can brick the device; ARM Chromebooks are mostly unsupported."
+                ],
+                [
+                  "32-bit old netbook",
+                  "antiX, Puppy Linux, or a lightweight distro with 32-bit support.",
+                  "Many popular distros no longer publish 32-bit images; verify before downloading."
+                ],
+                [
+                  "ARM laptop / single-board computer",
+                  "Device-specific distro or community port (Raspberry Pi OS, Ubuntu ARM, etc.).",
+                  "App repositories may be limited; x86 apps will not run."
+                ],
+                [
+                  "Old Windows tablet",
+                  "A lightweight distro with 32-bit UEFI support and a live USB test.",
+                  "Touchscreen and drivers may fail; keep a USB keyboard/mouse handy."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Firmware yazmadan önce yedek alın",
+              "en": "Back up firmware before flashing"
+            },
+            "text": {
+              "tr": "Chromebook veya benzeri bir cihazda firmware yazmadan önce cihazın özgün firmware yedeğini ve stok kurtarma imajını alın. Pilin yeterli olduğundan emin olun; işlem sırasında elektrik kesintisi cihazı kullanılmaz hâle getirebilir. Bu tür cihazlarda canlı USB'den kurulum yapmadan önce klavye, dokunmatik yüzey ve Wi-Fi'yi test edin.",
+              "en": "Before flashing firmware on a Chromebook or similar device, back up the original firmware and the stock recovery image. Make sure the battery is charged; a power loss during the process can make the device unusable. On these devices, test keyboard, touchpad, and Wi-Fi from the live USB before installing."
+            }
+          }
+        ]
+      },
+      {
+        "id": "security-and-next-steps",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Güvenlik, bakım ve sonraki adımlar",
+          "en": "Security, maintenance, and next steps"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Eski bir cihazı canlandırdıktan sonra onu güncel tutmak, ilk kurulumdan daha önemlidir. Dağıtımın destek süresi dolmadan bir sonraki sürüme geçmeyi planlayın, tarayıcıyı güncel tutun, eklentilerinizi gözden geçirin ve yedeklerinizi düzenli olarak çevrimdışı bir diske kopyalayın. Eski laptop çocuklar veya misafirler için kullanılacaksa ayrı bir kullanıcı hesabı oluşturun; ana hesaplarınızı bu cihazda açık bırakmayın. Cihazı vermeden veya geri dönüşüme göndermeden önce diskini güvenli biçimde silin.",
+              "en": "After reviving an old device, keeping it updated matters more than the first install. Plan an upgrade before your distro's support ends, keep the browser current, review your extensions, and copy backups regularly to an offline disk. If the laptop is for children or guests, create a separate user account; do not leave your main accounts signed in. Securely wipe the disk before giving the device away or recycling it."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Dağıtımın destek süresini ve güncelleme politikasını kontrol ettim; bir sonraki sürüme yükseltme tarihini not ettim.",
+                "en": "I checked the distro's support period and update policy and noted when to upgrade to the next release."
+              },
+              {
+                "tr": "Tarayıcı, Flatpak/Snap veya sistem paketlerini güncelledim; kullanılmayan uygulamaları kaldırdım.",
+                "en": "I updated the browser, Flatpak/Snap or system packages, and removed unused apps."
+              },
+              {
+                "tr": "Önemli verilerimi harici diske veya kendi sunucuma yedekledim; geri yüklemeyi bir kez denedim.",
+                "en": "I backed up important data to an external disk or my own server and tested a restore once."
+              },
+              {
+                "tr": "Ekran kilidi, kullanıcı parolası ve otomatik güncellemeler açık.",
+                "en": "Screen lock, user password, and automatic updates are enabled."
+              },
+              {
+                "tr": "Eski cihazda bankacılık veya kritik hesaplar yerine ikincil hesaplar kullanıyorum.",
+                "en": "On the old device I use secondary accounts instead of banking or critical accounts."
+              },
+              {
+                "tr": "Pil, fan ve sıcaklıkları düzenli kontrol ediyorum; aşırı ısınma varsa temizlik yapıyorum.",
+                "en": "I regularly check battery, fan, and temperatures and clean when overheating appears."
+              },
+              {
+                "tr": "Cihazı satmadan veya geri dönüşüme vermeden önce diski güvenli sildim / şifreli kurulum kullandım.",
+                "en": "Before selling or recycling, I securely wiped the disk or used full-disk encryption."
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "article.html?id=linux-installation-guide",
+                "external": false,
+                "label": {
+                  "tr": "Linux kurulumuna detaylı başlangıç",
+                  "en": "A detailed guide to installing Linux"
+                },
+                "text": {
+                  "tr": "USB yazıcıları, ISO doğrulama, Secure Boot, dual boot ve ilk açılış adımları için tam kurulum rehberi.",
+                  "en": "The complete installation guide for USB writers, ISO verification, Secure Boot, dual boot, and first boot."
+                }
+              },
+              {
+                "href": "article.html?id=linux-post-install-first-10-steps",
+                "external": false,
+                "label": {
+                  "tr": "Linux kurulumundan sonra ilk 10 adım",
+                  "en": "After installing Linux: the first 10 steps"
+                },
+                "text": {
+                  "tr": "Güncellemeler, sürücüler, Flatpak, temel uygulamalar ve güvenlik ayarları için kurulum sonrası kontrol listesi.",
+                  "en": "A post-install checklist for updates, drivers, Flatpak, essential apps, and security settings."
+                }
+              },
+              {
+                "href": "chooser.html",
+                "external": false,
+                "label": {
+                  "tr": "Linuxunu Seç testi",
+                  "en": "Choose Your Linux quiz"
+                },
+                "text": {
+                  "tr": "Hızlı veya detaylı testle donanımınıza ve kullanım amacınıza uygun dağıtımları görün.",
+                  "en": "Use the quick or detailed quiz to see distros that match your hardware and purpose."
+                }
+              },
+              {
+                "href": "distro.html?id=antix",
+                "external": false,
+                "label": {
+                  "tr": "antiX dağıtım sayfası",
+                  "en": "antiX distribution page"
+                },
+                "text": {
+                  "tr": "Çok eski ve düşük kaynaklı cihazlar için antiX'in özelliklerine ve kurulum notlarına bakın.",
+                  "en": "See antiX's features and installation notes for very old, low-resource machines."
+                }
+              }
+            ]
+          },
+          {
+            "type": "cta",
+            "title": {
+              "tr": "Kuruluma hazırsanız devam edin",
+              "en": "Ready to install? Continue"
+            },
+            "text": {
+              "tr": "Dağıtımınızı ve donanımınızı netleştirdiyseniz USB hazırlama ve kurulum adımları için tam kurulum rehberine, ilk ayarlar için kurulum sonrası rehbere geçin.",
+              "en": "Once your distro and hardware are clear, move to the full installation guide for USB creation and setup, then the post-install guide for first settings."
+            },
+            "actions": [
+              {
+                "href": "article.html?id=linux-installation-guide",
+                "icon": "download",
+                "label": {
+                  "tr": "Linux kurulum rehberini aç",
+                  "en": "Open the Linux installation guide"
+                }
+              },
+              {
+                "href": "distros.html",
+                "kind": "secondary",
+                "icon": "layers",
+                "label": {
+                  "tr": "Tüm dağıtımlara göz at",
+                  "en": "Browse all distros"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Aşağıdaki iki ana video, hafif dağıtım seçeneklerini ve eski bir dizüstünü canlandırma sürecini görsel olarak gösterir. İlk video İngilizce olarak 2026 için önerilen hafif dağıtımları karşılaştırır; ikinci video Türkçe olarak çok eski bir bilgisayar için üç dağıtım önerir.",
+              "en": "The two main videos below visually present lightweight distributions and the process of reviving an old laptop. The first compares recommended lightweight distros for 2026 in English; the second recommends three distros for a very old computer in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "Hp8iOIlu3Cs",
+                "url": "https://www.youtube.com/watch?v=Hp8iOIlu3Cs",
+                "title": {
+                  "tr": "Top 5 Lightweight Linux Distros to Revive Your Old PC in 2026",
+                  "en": "Top 5 Lightweight Linux Distros to Revive Your Old PC in 2026"
+                },
+                "source": {
+                  "tr": "PulsarTECH (İngilizce)",
+                  "en": "PulsarTECH (English)"
+                },
+                "description": {
+                  "tr": "Eski bilgisayarları canlandırmak için 2026 itibarıyla öne çıkan beş hafif Linux dağıtımını karşılaştırır.",
+                  "en": "Compares five lightweight Linux distributions that stand out in 2026 for reviving old computers."
+                }
+              },
+              {
+                "id": "GVfAL1PwXC0",
+                "url": "https://www.youtube.com/watch?v=GVfAL1PwXC0",
+                "title": {
+                  "tr": "Patates Bilgisayarın İçin 3 Linux Dağıtımı",
+                  "en": "Patates Bilgisayarın İçin 3 Linux Dağıtımı"
+                },
+                "source": {
+                  "tr": "Yusuf İpek (Türkçe)",
+                  "en": "Yusuf İpek (Turkish)"
+                },
+                "description": {
+                  "tr": "Düşük donanımlı bilgisayarlarda kullanılabilecek üç hafif Linux dağıtımını Türkçe olarak anlatır.",
+                  "en": "Discusses three lightweight Linux distros for low-spec computers in Turkish."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak eski bir ThinkPad üzerinde Linux Mint deneyimini anlatır, ikincisi Türkçe olarak MX Linux kurulumunu ve yükseltme sürecini gösterir.",
+              "en": "Two extras: the first shares a Linux Mint experience on an old ThinkPad in English, while the second shows an MX Linux installation and upgrade process in Turkish."
+            },
+            "items": [
+              {
+                "id": "CbOp4DRYBGo",
+                "url": "https://www.youtube.com/watch?v=CbOp4DRYBGo",
+                "title": {
+                  "tr": "Should you install Linux on an old laptop? - Testing Mint on an old Thinkpad",
+                  "en": "Should you install Linux on an old laptop? - Testing Mint on an old Thinkpad"
+                },
+                "source": {
+                  "tr": "Quin's Tech Corner (İngilizce)",
+                  "en": "Quin's Tech Corner (English)"
+                },
+                "description": {
+                  "tr": "Eski bir ThinkPad'de Linux Mint deneyimini ve eski donanımda karşılaşılan günlük performansı değerlendirir.",
+                  "en": "Evaluates the Linux Mint experience on an old ThinkPad and the everyday performance on old hardware."
+                }
+              },
+              {
+                "id": "86sow-f-_JU",
+                "url": "https://www.youtube.com/watch?v=86sow-f-_JU",
+                "title": {
+                  "tr": "Eski Laptopu Canlandırdım! MX Linux Kurulumu ve Yükseltme Rehberi",
+                  "en": "Eski Laptopu Canlandırdım! MX Linux Kurulumu ve Yükseltme Rehberi"
+                },
+                "source": {
+                  "tr": "Umut Ve (Türkçe)",
+                  "en": "Umut Ve (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe anlatımla eski bir dizüstünde MX Linux kurulumunu, yükseltme adımlarını ve canlandırma sonuçlarını gösterir.",
+                  "en": "Shows an MX Linux installation, upgrade steps, and the revival results on an old laptop in Turkish."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Dağıtımların resmî indirme sayfalarına, sistem gereksinimlerine ve USB yazma aracına ulaşmak için aşağıdaki sekiz kaynağı kullanabilirsiniz. ISO dosyalarını yalnızca dağıtımın kendi resmî sitesinden indirin.",
+              "en": "Use the eight resources below to reach official download pages, system requirements, and the USB writer tool. Download ISO files only from each distribution's own official site."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://linuxmint.com/",
+                "external": true,
+                "label": "Linux Mint",
+                "text": {
+                  "tr": "Xfce, Cinnamon ve MATE sürümleriyle yeni başlayanlar için popüler, hafif bir dağıtım.",
+                  "en": "A popular, lightweight distro for beginners with Xfce, Cinnamon, and MATE editions."
+                }
+              },
+              {
+                "href": "https://xubuntu.org/",
+                "external": true,
+                "label": "Xubuntu",
+                "text": {
+                  "tr": "Ubuntu tabanlı, Xfce masaüstüyle gelen resmî hafif sürüm.",
+                  "en": "The official lightweight Ubuntu flavour with the Xfce desktop."
+                }
+              },
+              {
+                "href": "https://lubuntu.me/",
+                "external": true,
+                "label": "Lubuntu",
+                "text": {
+                  "tr": "Düşük kaynaklı makineler için LXQt masaüstünü kullanan Ubuntu sürümü.",
+                  "en": "The Ubuntu flavour using the LXQt desktop for low-resource machines."
+                }
+              },
+              {
+                "href": "https://mxlinux.org/",
+                "external": true,
+                "label": "MX Linux",
+                "text": {
+                  "tr": "Debian tabanlı, XFCE ve Fluxbox sürümleri olan hafif ve araç odaklı dağıtım.",
+                  "en": "A Debian-based, lightweight and tool-focused distro with XFCE and Fluxbox editions."
+                }
+              },
+              {
+                "href": "https://antixlinux.com/",
+                "external": true,
+                "label": "antiX Linux",
+                "text": {
+                  "tr": "Çok eski 32/64 bit bilgisayarlar için hafif, systemd'siz bir Debian tabanı.",
+                  "en": "A lightweight Debian base without systemd for very old 32/64-bit computers."
+                }
+              },
+              {
+                "href": "https://www.debian.org/",
+                "external": true,
+                "label": "Debian",
+                "text": {
+                  "tr": "Kararlı, uzun destekli ve hafif masaüstü ortamlarıyla kurulabilen topluluk dağıtımı.",
+                  "en": "A stable, long-supported community distribution that can be installed with lightweight desktops."
+                }
+              },
+              {
+                "href": "https://www.ventoy.net/",
+                "external": true,
+                "label": "Ventoy",
+                "text": {
+                  "tr": "Tek USB'de birden fazla ISO taşıyıp seçerek önyüklemeye olanak veren açık kaynak araç.",
+                  "en": "An open-source tool that lets one USB carry multiple ISOs and boot from a menu."
+                }
+              },
+              {
+                "href": "https://xfce.org/",
+                "external": true,
+                "label": "Xfce",
+                "text": {
+                  "tr": "Eski donanımlarda düşük kaynak kullanan, hafif ve olgun masaüstü ortamı.",
+                  "en": "A lightweight, mature desktop environment that uses few resources on old hardware."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "opsec-and-digital-privacy-guide",
+    "order": 14,
+    "icon": "shield-check",
+    "tone": "plum",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 40,
+    "level": {
+      "tr": "Orta",
+      "en": "Intermediate"
+    },
+    "title": {
+      "tr": "Operasyonel Güvenlik (OPSEC) ve Dijital Gizlilik Rehberi: Tehdit Modeli, İpuçları ve Adım Adım Korunma",
+      "en": "Operational Security (OPSEC) and Digital Privacy Guide: Threat Modelling, Tips and Step-by-Step Protection"
+    },
+    "summary": {
+      "tr": "Gizlilik ayarlarının ötesine geçen operasyonel güvenlik rehberi: kritik bilgiyi tanımlamak, tehdit modeli kurmak, kimlikleri ayırmak, iletişimi ve konumu korumak, meta verileri temizlemek, seyahat ve yüksek riskli durumlara hazırlanmak ve ihlal sonrası doğru adımları atmak.",
+      "en": "An operational security guide that goes beyond privacy settings: identifying critical information, building a threat model, compartmentalising identities, protecting communications and location, removing metadata, preparing for travel and high-risk situations, and responding correctly after a breach."
+    },
+    "highlights": {
+      "tr": [
+        "OPSEC döngüsü: varlık, tehdit, zafiyet, risk ve karşı önlem adımları",
+        "Kimlik izolasyonu, tarayıcı profilleri, takma adlar ve güvenli iletişim seçenekleri",
+        "Fotoğraf, PDF ve ofis belgelerinden meta veri temizleme komutları",
+        "Seyahat, sınır geçişi, fiziksel güvenlik ve olay müdahalesi için kontrol listeleri"
+      ],
+      "en": [
+        "The OPSEC cycle: assets, threats, vulnerabilities, risk, and countermeasures",
+        "Identity isolation, browser profiles, aliases, and secure communication options",
+        "Commands to strip metadata from photos, PDFs, and office documents",
+        "Checklists for travel, border crossings, physical security, and incident response"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "OPSEC",
+        "Dijital Gizlilik",
+        "Tehdit Modeli",
+        "Güvenlik",
+        "Anonimlik",
+        "Seyahat",
+        "İletişim"
+      ],
+      "en": [
+        "OPSEC",
+        "Digital Privacy",
+        "Threat Modelling",
+        "Security",
+        "Anonymity",
+        "Travel",
+        "Communication"
+      ]
+    },
+    "sections": [
+      {
+        "id": "what-is-opsec",
+        "icon": "shield-check",
+        "title": {
+          "tr": "OPSEC nedir, gizlilik ve güvenlikten nasıl ayrılır?",
+          "en": "What is OPSEC and how does it differ from privacy and security?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Operasyonel güvenlik (OPSEC), korumak istediğiniz kritik bilgiyi belirleyip ona yönelik tehditleri, zafiyetleri ve riskleri düzenli olarak değerlendirerek karşı önlemler uygulama sürecidir. Gizlilik, hangi bilgilerin sizin hakkınızda görülebileceğiyle; güvenlik, bu bilgilerin yetkisiz erişime karşı korunmasıyla; anonimlik ise eylemlerinizin kimliğinize bağlanamamasıyla ilgilidir. OPSEC bunların hepsini kapsayan bir düşünme biçimidir: yalnızca araç seçmez, aynı zamanda hangi bilgiyi kiminle, hangi kanaldan ve ne zaman paylaştığınızı yönetir.",
+              "en": "Operational security (OPSEC) is the process of identifying the critical information you need to protect, regularly assessing threats, vulnerabilities, and risks against it, and applying countermeasures. Privacy concerns what information can be seen about you; security concerns protecting that information from unauthorised access; anonymity concerns whether your actions can be linked to your identity. OPSEC is a mindset encompassing all of these: it does not just pick tools, it manages what information you share, with whom, through which channel, and when."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Kavram",
+                "Sorusu",
+                "Örnek"
+              ],
+              "en": [
+                "Concept",
+                "Question",
+                "Example"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Gizlilik",
+                  "Hakkımda hangi veri toplanıyor ve kimler görebiliyor?",
+                  "Reklam kimliğini sıfırlamak, konum geçmişini kapatmak."
+                ],
+                [
+                  "Güvenlik",
+                  "Verilerim ve hesaplarım saldırıya karşı korunuyor mu?",
+                  "Güçlü parola, iki adımlı doğrulama, disk şifreleme."
+                ],
+                [
+                  "Anonimlik",
+                  "Bu eylem kimliğime bağlanabilir mi?",
+                  "Tor veya ayrı kimlikle hesap açmak."
+                ],
+                [
+                  "OPSEC",
+                  "Kritik bilgim kimin elinde, hangi izi bırakıyorum, nasıl azaltırım?",
+                  "İş ve özel hayatı ayrı cihaz, ağ ve hesaplarda yürütmek."
+                ],
+                [
+                  "KOBİ / kurumsal güvenlik",
+                  "Kurumun varlıklarını sürekli tehditlere karşı korumak.",
+                  "Yama yönetimi, yetki ayrımı, olay müdahale planı."
+                ]
+              ],
+              "en": [
+                [
+                  "Privacy",
+                  "What data is collected about me and who can see it?",
+                  "Resetting the advertising ID, disabling location history."
+                ],
+                [
+                  "Security",
+                  "Are my data and accounts protected against attacks?",
+                  "Strong passwords, two-factor authentication, disk encryption."
+                ],
+                [
+                  "Anonymity",
+                  "Can this action be linked to my identity?",
+                  "Creating an account with Tor or a separate identity."
+                ],
+                [
+                  "OPSEC",
+                  "Who holds my critical information, what traces do I leave, how do I reduce them?",
+                  "Running work and private life on separate devices, networks, and accounts."
+                ],
+                [
+                  "Enterprise security",
+                  "Continuously protect an organisation's assets against threats.",
+                  "Patch management, separation of duties, incident response plan."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "OPSEC yalnızca gazeteciler, aktivistler veya güvenlik araştırmacıları için değildir. Bir ebeveynin çocuğunun konumunu paylaşmaması, bir serbest çalışanın müşteri verilerini ayırması, bir öğrencinin sosyal medyada adresini gizlemesi de aynı döngünün küçük ölçekli uygulamasıdır. Önemli olan, tehdit modelinize uygun önlemleri seçmek ve güvenlik ile kullanılabilirlik arasında sürdürülebilir bir denge kurmaktır. Aşırı önlemler kısa sürede bırakılır; sürdürülebilir küçük alışkanlıklar daha güçlüdür.",
+              "en": "OPSEC is not only for journalists, activists, or security researchers. A parent avoiding sharing a child's location, a freelancer separating client data, or a student hiding their address on social media are all small-scale applications of the same cycle. What matters is choosing measures that fit your threat model and striking a sustainable balance between security and usability. Extreme measures are abandoned quickly; sustainable small habits are stronger."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "OPSEC bir suç aracı değil, korunma disiplinidir",
+              "en": "OPSEC is a protective discipline, not a crime tool"
+            },
+            "text": {
+              "tr": "Bu rehberdeki yöntemler mahremiyetinizi, kaynaklarınızı, ailenizi ve işinizi korumak içindir. Yasalara ve kurum kurallarına uymak da operasyonel güvenliğin parçasıdır; başkalarının sistemlerine izinsiz erişim, kimlik taklidi veya zararlı faaliyetler için bu teknikleri kullanmak sizi hukuki ve etik sorumluluk altına sokar. Yüksek riskli durumlarda (aile içi şiddet, gazetecilik, insan hakları savunuculuğu) yerel uzman kuruluşlardan destek alın; hiçbir araç mutlak koruma garanti etmez.",
+              "en": "The methods in this guide are meant to protect your privacy, sources, family, and work. Following the law and organisational rules is part of operational security too; using these techniques for unauthorised access, identity theft, or harmful activity creates legal and ethical liability. In high-risk situations (domestic violence, journalism, human rights advocacy), seek support from local specialist organisations; no tool guarantees absolute protection."
+            }
+          }
+        ]
+      },
+      {
+        "id": "threat-model",
+        "icon": "circle-help",
+        "title": {
+          "tr": "Tehdit modeli: kimi, neyden, ne kadar koruyorsunuz?",
+          "en": "Threat modelling: who are you protecting, from what, and how much?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Gizlilik rehberlerinin en büyük hatası herkese aynı listeyi vermesidir. Oysa öğrenci için en büyük risk hesap ele geçirme ve sosyal mühendislikken, gazeteci için kaynak gizliliği, aile içi şiddet mağduru için konum takibi, küçük işletme için müşteri verisi sızıntısı olabilir. Tehdit modeli dört soruyla başlar: Korunacak ne var? Bunu ele geçirmek isteyebilecek kim? Onlar hangi yollarla erişebilir? Yanlış giderse etkisi ne olur? Bu sorulara yazılı cevap vermek, hangi araçlara gerçekten ihtiyacınız olduğunu gösterir.",
+              "en": "The biggest mistake in privacy guides is giving everyone the same list. The main risk for a student may be account takeover and social engineering, for a journalist source protection, for a domestic-abuse survivor location tracking, and for a small business customer-data leaks. Threat modelling starts with four questions: What needs protecting? Who might want to obtain it? How could they reach it? What is the impact if it goes wrong? Writing answers shows which tools you actually need."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Varlık (korunacak şey)",
+                "Olası tehdit",
+                "İlk karşı önlem"
+              ],
+              "en": [
+                "Asset (what to protect)",
+                "Likely threat",
+                "First countermeasure"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Hesap erişimleri (e-posta, banka, sosyal medya)",
+                  "Parola tekrarı, oltalama, veri ihlalleri.",
+                  "Benzersiz parolalar, parola yöneticisi, 2FA/passkey, ihlal izleme."
+                ],
+                [
+                  "Konum ve günlük rutin",
+                  "Takip, fiziksel güvenlik, veri simsarları.",
+                  "Konum izinlerini kısıtla, sosyal medyada gecikmeli paylaşım, gizli adres."
+                ],
+                [
+                  "İletişim içeriği ve kişi listesi",
+                  "Telefon dinleme, mesaj yedeği, hesap ele geçirme.",
+                  "Uçtan uca şifreli uygulamalar, ekran kilidi, cihaz şifreleme, yedek şifreleme."
+                ],
+                [
+                  "Kimlik ve finansal bilgiler",
+                  "Kimlik hırsızlığı, dolandırıcılık.",
+                  "Belgeleri şifreli sakla, SMS yerine uygulama tabanlı 2FA, kredi raporu takibi."
+                ],
+                [
+                  "İş / kaynak / müşteri bilgileri",
+                  "Kurumsal casusluk, sözleşme ihlali, hedefli saldırı.",
+                  "Ayrı cihaz ve hesaplar, erişim sınırı, şifreli depolama, olay planı."
+                ],
+                [
+                  "İtibar ve sosyal çevre",
+                  "Yanlış anlaşılma, doxing, linç kültürü.",
+                  "Paylaşım öncesi duraklama, kişisel bilgi azaltma, hesap görünürlüğünü kısma."
+                ]
+              ],
+              "en": [
+                [
+                  "Account access (email, bank, social media)",
+                  "Password reuse, phishing, data breaches.",
+                  "Unique passwords, password manager, 2FA/passkeys, breach monitoring."
+                ],
+                [
+                  "Location and daily routine",
+                  "Stalking, physical safety, data brokers.",
+                  "Restrict location permissions, delayed social posting, private address."
+                ],
+                [
+                  "Communication content and contacts",
+                  "Phone interception, message backups, account takeover.",
+                  "End-to-end encrypted apps, screen lock, device encryption, encrypted backups."
+                ],
+                [
+                  "Identity and financial data",
+                  "Identity theft, fraud.",
+                  "Store documents encrypted, app-based 2FA instead of SMS, credit report monitoring."
+                ],
+                [
+                  "Work / source / client data",
+                  "Corporate espionage, contract breach, targeted attack.",
+                  "Separate devices and accounts, access limits, encrypted storage, incident plan."
+                ],
+                [
+                  "Reputation and social circle",
+                  "Misunderstanding, doxing, harassment.",
+                  "Pause before posting, minimise personal data, limit account visibility."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Korunacak en önemli üç bilgimi yazdım; hepsini aynı anda korumaya çalışmıyorum.",
+                "en": "I wrote down my three most important pieces of information; I am not trying to protect everything at once."
+              },
+              {
+                "tr": "Tehdit edebilecek kişi veya grupları gerçekçi biçimde listeledim: veri simsarları, dolandırıcılar, eski bir tanıdık, işveren, belirli bir çevre.",
+                "en": "I realistically listed who or what could threaten me: data brokers, scammers, a former acquaintance, an employer, a specific community."
+              },
+              {
+                "tr": "Her tehdit için erişim yolu ve olasılığı düşündüm; düşük olasılıklı senaryolara aşırı kaynak ayırmıyorum.",
+                "en": "For each threat I considered the access path and likelihood, and I am not over-investing in low-probability scenarios."
+              },
+              {
+                "tr": "En kötü durumda etkinin ne olacağını ve hangi önlemin bunu kabul edilebilir seviyeye indireceğini not ettim.",
+                "en": "I noted the worst-case impact and which measure reduces it to an acceptable level."
+              },
+              {
+                "tr": "Önlemlerimin kullanılabilir olduğunu ve günlük hayatımı sürdürebileceğimi kontrol ettim.",
+                "en": "I checked that my measures are usable and that I can sustain them in daily life."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Yüksek riskli durumlarda yalnız kalma",
+              "en": "Do not do this alone in high-risk situations"
+            },
+            "text": {
+              "tr": "Aile içi şiddet, takip, siyasi baskı, savaş bölgesi veya kaynak koruma gibi durumlarda genel rehberler yetersiz kalır. Yerel kadın dernekleri, gazetecilik örgütleri, insan hakları kuruluşları veya Access Now gibi dijital güvenlik yardım hatları size duruma özel plan yapmada destek olabilir. Acil fiziksel güvenlik tehlikesi varsa dijital önlemlerden önce acil yardım hattını arayın.",
+              "en": "General guides are not enough for domestic violence, stalking, political pressure, conflict zones, or source protection. Local women's organisations, journalism bodies, human rights groups, or digital-security helplines such as Access Now can help build a situation-specific plan. If there is immediate physical danger, call emergency services before digital measures."
+            }
+          }
+        ]
+      },
+      {
+        "id": "opsec-cycle",
+        "icon": "list",
+        "title": {
+          "tr": "OPSEC döngüsü: beş adımda uygulamalı risk azaltma",
+          "en": "The OPSEC cycle: practical risk reduction in five steps"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "OPSEC tek seferlik bir ayar değil, sürekli bir döngüdür. Bir adımı atlayıp araç satın almak, çoğu zaman gerçek riski gözden kaçırır. Örneğin pahalı bir VPN almak, aynı parolayı kullandığınız e-postanızı korumaz; karmaşık bir mesajlaşma uygulaması kullanmak da ekran kilidi olmayan bir telefonda işe yaramaz. Aşağıdaki döngü, her yeni uygulama, hesap, cihaz veya seyahat öncesinde tekrarlanabilir.",
+              "en": "OPSEC is not a one-time setting but a continuous cycle. Skipping a step and buying a tool often misses the real risk. For example, a paid VPN does not protect the email account where you reuse a password; a complex messaging app is useless on a phone without a screen lock. The cycle below can be repeated before every new app, account, device, or trip."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Adım",
+                "Sorulacak soru",
+                "Örnek uygulama"
+              ],
+              "en": [
+                "Step",
+                "Question to ask",
+                "Example action"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "1. Kritik bilgiyi belirle",
+                  "Hangi bilgi açığa çıkarsa bana zarar verir?",
+                  "Ev adresi, kaynak kimliği, müşteri listesi, aile fotoğrafları."
+                ],
+                [
+                  "2. Tehdidi analiz et",
+                  "Bu bilgiyi kim, neden ve nasıl elde edebilir?",
+                  "Veri simsarları, oltalama çetesi, eski ortak, fiziksel takip."
+                ],
+                [
+                  "3. Zafiyeti bul",
+                  "Beni savunmasız bırakan alışkanlık veya eksik nedir?",
+                  "Aynı parola, açık sosyal medya profili, şifresiz yedek, eski yazılım."
+                ],
+                [
+                  "4. Riski değerlendir",
+                  "Olasılık ve etki ne kadar? Hangi riski kabul ediyorum?",
+                  "Düşük olasılık yüksek etki: hesap kurtarma; yüksek olasılık düşük etki: reklam takibi."
+                ],
+                [
+                  "5. Karşı önlem al ve izle",
+                  "Hangi önlem riski kabul edilebilir seviyeye indirir ve işe yarıyor mu?",
+                  "Parola yöneticisi + 2FA; üç ayda bir eski hesapları kapatma; seyahat öncesi cihaz temizliği."
+                ]
+              ],
+              "en": [
+                [
+                  "1. Identify critical information",
+                  "Which information would harm me if exposed?",
+                  "Home address, source identity, client list, family photos."
+                ],
+                [
+                  "2. Analyse the threat",
+                  "Who could obtain this, why, and how?",
+                  "Data brokers, phishing gangs, a former partner, physical surveillance."
+                ],
+                [
+                  "3. Find vulnerabilities",
+                  "What habit or gap leaves me defenceless?",
+                  "Password reuse, public social profile, unencrypted backup, outdated software."
+                ],
+                [
+                  "4. Assess risk",
+                  "How likely and how severe? Which risk do I accept?",
+                  "Low-likelihood high-impact: account recovery; high-likelihood low-impact: ad tracking."
+                ],
+                [
+                  "5. Apply countermeasures and monitor",
+                  "Which measure lowers the risk to an acceptable level, and is it working?",
+                  "Password manager + 2FA; close old accounts quarterly; clean devices before travel."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "En küçük etkili değişiklikle başlayın",
+              "en": "Start with the smallest effective change"
+            },
+            "text": {
+              "tr": "Her şeyi aynı hafta değiştirmeye çalışmak, yarım kalan ayarlar ve unutulan hesaplar bırakır. Önce en yüksek riskli iki veya üç maddeyi seçin: örneğin birincil e-posta hesabınızı benzersiz parola, passkey veya uygulama tabanlı 2FA ve kurtarma koduyla güvenceye almak; telefonunuzun ekran kilidini ve şifrelemesini açmak; bulut yedeklerinizi şifrelemek. Bunlar tamamlandıktan sonra sıradaki katmana geçin.",
+              "en": "Trying to change everything in one week leaves half-finished settings and forgotten accounts. Pick the two or three highest-risk items first: for example, securing your primary email with a unique password, a passkey or app-based 2FA, and recovery codes; enabling screen lock and encryption on your phone; encrypting cloud backups. Move to the next layer only after these are complete."
+            }
+          }
+        ]
+      },
+      {
+        "id": "compartmentalisation",
+        "icon": "layers",
+        "title": {
+          "tr": "Bölmeler: kimlikleri, cihazları ve tarayıcıları ayırmak",
+          "en": "Compartmentalisation: separating identities, devices, and browsers"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "OPSEC'in en etkili tek tekniği bölmelerdir: farklı işler için farklı hesaplar, profiller, e-posta adresleri ve gerektiğinde farklı cihazlar kullanmak. Amaç, bir alandaki hatanın diğerine sızmasını engellemektir. Örneğin alışveriş sitelerinde kullandığınız e-posta adresi sızarsa, o adresle açtığınız tek bir alışveriş hesabı etkilenir; ana e-postanız ve kimliğiniz zarar görmez. Ancak bölmeler yalnızca teknik ayarla değil, davranışsal disiplinle çalışır: aynı takma adı, telefondaki kişi reçetesini veya tarayıcı çerezini iki kimlik arasında paylaşırsanız bölme çöker.",
+              "en": "The single most effective OPSEC technique is compartmentalisation: using different accounts, profiles, email addresses, and when needed different devices for different activities. The goal is to stop a mistake in one area from leaking into another. For example, if the email address you use for shopping leaks, only shopping accounts tied to it are affected; your main email and identity stay safe. Compartments work only with behavioural discipline, however: sharing the same alias, phone contact list, or browser cookies between two identities collapses the barrier."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Katman",
+                "Nasıl ayrılır?",
+                "Neye yarar?",
+                "Sık yapılan hata"
+              ],
+              "en": [
+                "Layer",
+                "How to separate",
+                "What it protects",
+                "Common mistake"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "E-posta",
+                  "Ana e-posta, alışveriş, sosyal ve iş için farklı adresler; takma ad servisi kullanmak.",
+                  "Kimlik avı ve veri sızıntısı sonrası hangi hesabın etkilendiğini daraltmak.",
+                  "Tüm hesapları aynı Gmail adresine bağlamak; kurtarma e-postasını yanlış yere yazmak."
+                ],
+                [
+                  "Tarayıcı",
+                  "Ayrı profiller veya Firefox Multi-Account Containers; ayrı çerez ve geçmiş alanları.",
+                  "Reklam takibini ve platformlar arası kimlik bağlantısını azaltmak.",
+                  "Bankacılık ve sosyal medyayı aynı profilde açmak; gereksiz eklentiler."
+                ],
+                [
+                  "Telefon profili",
+                  "Android iş profili veya ikinci kullanıcı; iş uygulamalarını özel uygulamalardan ayırmak.",
+                  "İşverenin cihaz yönetiminin tüm özel veriye erişimini sınırlamak; bildirim karışıklığını azaltmak.",
+                  "Aynı cihaza iş sertifikası kurup kişisel fotoğrafları da aynı alanda tutmak."
+                ],
+                [
+                  "Cihaz",
+                  "Yüksek riskli işler için ayrı, minimal veri içeren ikinci cihaz veya Tails USB.",
+                  "Ana cihazda kötü amaçlı yazılım veya fiziksel ele geçirme riskini ayırmak.",
+                  "İkinci cihazda ana hesaba giriş yapmak, aynı Wi-Fi'ye bağlanmak."
+                ],
+                [
+                  "Ağ",
+                  "Ev ağı, misafir ağı, mobil veri ve gerekliyse Tor.",
+                  "IP tabanlı takibi ve ağ genelindeki izlemeyi azaltmak.",
+                  "Tüm kimlikleri aynı router altında toplamak; DNS sızıntısını kontrol etmemek."
+                ]
+              ],
+              "en": [
+                [
+                  "Email",
+                  "Separate addresses for main, shopping, social, and work; use an alias service.",
+                  "Limit which account is affected when phishing or a breach happens.",
+                  "Tying every account to one Gmail address; putting recovery email in the wrong place."
+                ],
+                [
+                  "Browser",
+                  "Separate profiles or Firefox Multi-Account Containers; isolated cookies and history.",
+                  "Reduce ad tracking and cross-platform identity linking.",
+                  "Opening banking and social media in the same profile; unnecessary extensions."
+                ],
+                [
+                  "Phone profile",
+                  "Android work profile or a second user; separate work apps from private ones.",
+                  "Limit what device management can see; reduce notification leaks.",
+                  "Installing a work certificate on the same phone as personal photos."
+                ],
+                [
+                  "Device",
+                  "A separate, minimal second device or a Tails USB for high-risk work.",
+                  "Separate malware or physical seizure risk from your main device.",
+                  "Signing into the main account on the second device or sharing the same Wi-Fi."
+                ],
+                [
+                  "Network",
+                  "Home network, guest network, mobile data, and Tor when needed.",
+                  "Reduce IP-based tracking and network-wide observation.",
+                  "Grouping all identities behind one router; ignoring DNS leaks."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Bölmeleri kirleten sessiz bağlantılar",
+              "en": "Silent links that contaminate compartments"
+            },
+            "text": {
+              "tr": "Bir kimliği diğerine bağlayan en yaygın izler şunlardır: aynı kullanıcı adı, aynı profil fotoğrafı, aynı telefon numarası, aynı kurtarma e-postası, aynı cüzdan adresi, aynı takma ad ve aynı yazım tarzı. İki hesabı ayırırken yalnızca giriş bilgilerini değil, bu üstü kapalı benzerlikleri de ayırmanız gerekir. Ayrıca tarayıcıda aynı sekmede iki hesaba giriş yapmak, oturum çerezlerini paylaşmak bölmeyi anında bozar.",
+              "en": "The most common traces linking one identity to another are the same username, profile photo, phone number, recovery email, wallet address, alias, and writing style. When separating two accounts, you must separate not only credentials but these subtle similarities. Signing into two accounts in the same browser window shares session cookies and breaks the compartment instantly."
+            }
+          }
+        ]
+      },
+      {
+        "id": "accounts-and-recovery",
+        "icon": "key",
+        "title": {
+          "tr": "Hesaplar ve kurtarma: en yüksek getirili güvenlik adımları",
+          "en": "Accounts and recovery: the highest-return security steps"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "OPSEC'in en büyük bölümü tekrar kullanılan parolalar ve zayıf kurtarma yollarıyla başlar. Bir hesabı ele geçiren saldırgan aynı e-posta ve parolayı diğer sitelerde denediğinde zincirleme ele geçirme yaşanır. Bu yüzden ilk adım, tüm hesaplar için benzersiz parola üreten bir parola yöneticisi kullanmak ve kritik hesaplarda iki adımlı doğrulamayı (2FA) açmaktır. Mümkünse SMS yerine uygulama tabanlı kod veya passkey kullanın; SMS, SIM takası ve operatör ele geçirmesine karşı zayıftır.",
+              "en": "Much of OPSEC starts with reused passwords and weak recovery paths. When an attacker takes over one account and tries the same email and password on other sites, a chain of takeovers follows. The first step is therefore a password manager that generates unique passwords for every account, plus two-factor authentication (2FA) on critical accounts. Prefer app-based codes or passkeys over SMS when available; SMS is weak against SIM swapping and carrier takeover."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Katman",
+                "Nasıl yapılır?",
+                "Neye karşı korur?"
+              ],
+              "en": [
+                "Layer",
+                "How",
+                "Protects against"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Parola yöneticisi",
+                  "Bitwarden, KeePassXC veya Proton Pass; güçlü ana parola ve acil durum kiti.",
+                  "Parola tekrarı, phishing'de sahte siteye yazma, hesap listesi kaybı."
+                ],
+                [
+                  "İki adımlı doğrulama",
+                  "Aegis, Ente Auth, 2FAS veya donanım anahtarı (YubiKey); SMS'i kapatın.",
+                  "Çalınan parola, veri ihlali, uzaktan giriş denemeleri."
+                ],
+                [
+                  "Passkey",
+                  "Destekleyen hesaplarda cihaz/senkron tabanlı geçiş anahtarı; yedek cihaz ekleyin.",
+                  "Oltalama ve parola çalınması; ancak kurtarma yöntemini kaybetmeyin."
+                ],
+                [
+                  "Kurtarma kodları",
+                  "Kâğıda yazıp güvenli bir yerde saklayın; telefonla aynı çantada tutmayın.",
+                  "Telefon kaybı, uygulama silinmesi, hesap kilitlenmesi."
+                ],
+                [
+                  "SIM takası koruması",
+                  "Operatörde hesap PIN'i/parolası, numara taşıma kilidi, mümkünse SMS 2FA'yı kaldırma.",
+                  "Saldırganın numaranızı yeni SIM'e taşıyıp giriş kodlarını alması."
+                ],
+                [
+                  "İhlal izleme",
+                  "Have I Been Pwned gibi servislerle e-postanızı kontrol edin; parola yöneticisinin uyarılarını açın.",
+                  "Sızmış parola ve eski hesapların fark edilmeden kullanılması."
+                ]
+              ],
+              "en": [
+                [
+                  "Password manager",
+                  "Bitwarden, KeePassXC, or Proton Pass; a strong master password and an emergency kit.",
+                  "Password reuse, entering secrets on phishing sites, losing the account list."
+                ],
+                [
+                  "Two-factor authentication",
+                  "Aegis, Ente Auth, 2FAS, or a hardware key (YubiKey); disable SMS where possible.",
+                  "Stolen passwords, data breaches, remote login attempts."
+                ],
+                [
+                  "Passkey",
+                  "Device or synced passkey on supported accounts; add a backup device.",
+                  "Phishing and password theft; do not lose the recovery method."
+                ],
+                [
+                  "Recovery codes",
+                  "Write them on paper and store them safely; do not keep them in the same bag as the phone.",
+                  "Phone loss, app deletion, account lockout."
+                ],
+                [
+                  "SIM-swap protection",
+                  "Carrier account PIN/password, port-out lock, removing SMS 2FA where possible.",
+                  "An attacker porting your number to a new SIM to receive login codes."
+                ],
+                [
+                  "Breach monitoring",
+                  "Check your email on services such as Have I Been Pwned; enable password-manager warnings.",
+                  "Leaked passwords and old accounts being used unnoticed."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Birincil e-posta hesabımda benzersiz parola, uygulama tabanlı 2FA veya passkey ve yedek kurtarma kodu var.",
+                "en": "My primary email account has a unique password, app-based 2FA or a passkey, and backup recovery codes."
+              },
+              {
+                "tr": "Parola yöneticisinin ana parolasını ve kurtarma anahtarını güvenli, çevrimdışı bir yerde saklıyorum.",
+                "en": "I keep the password manager's master password and recovery key in a safe offline location."
+              },
+              {
+                "tr": "Önemli hesaplarda SMS 2FA'yı mümkünse kaldırdım veya operatör hesabıma PIN koydum.",
+                "en": "I removed SMS 2FA on important accounts where possible or added a PIN to my carrier account."
+              },
+              {
+                "tr": "Kurtarma e-postası ve telefonu güncel; eski, erişemediğim hesaplara bağlı değil.",
+                "en": "My recovery email and phone are current and not tied to old accounts I cannot access."
+              },
+              {
+                "tr": "Aynı parolayı kullandığım eski hesapları kapattım veya parolalarını değiştirdim.",
+                "en": "I closed or changed the passwords of old accounts that reused the same password."
+              },
+              {
+                "tr": "Tarayıcı ve parola yöneticisi güncel; şüpheli giriş uyarılarını kontrol ediyorum.",
+                "en": "My browser and password manager are up to date, and I review suspicious-login alerts."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Telefonunuz hem anahtar hem kasa olmasın",
+              "en": "Do not make your phone both the key and the vault"
+            },
+            "text": {
+              "tr": "İki adımlı doğrulama uygulaması, parola yöneticisi ve kurtarma kodları aynı telefonda ve yedeksizse telefonun kaybolması veya bozulması tüm hesaplarınıza erişimi kesebilir. TOTP tohumlarını şifreli bir yedekle başka bir cihaza aktarın; kurtarma kodlarını kâğıda yazın. Buna karşılık kurtarma kodlarını cüzdanınızla aynı yerde taşımak da fiziksel hırsızlıkta risk oluşturur.",
+              "en": "If your authenticator app, password manager, and recovery codes live only on the same phone with no backup, losing or breaking that phone can lock you out of every account. Export TOTP seeds in an encrypted backup to another device and write recovery codes on paper. Conversely, carrying recovery codes in the same wallet as your ID creates a risk in a physical theft."
+            }
+          }
+        ]
+      },
+      {
+        "id": "communications",
+        "icon": "message-square",
+        "title": {
+          "tr": "İletişim güvenliği: uçtan uca şifreleme ve meta veri",
+          "en": "Communication security: end-to-end encryption and metadata"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Uçtan uca şifreli (E2EE) bir uygulama mesaj içeriğini sunucudan ve ağdan saklar, ancak kime, ne zaman, ne sıklıkla ve hangi cihazdan yazdığınız gibi meta verileri her zaman saklamaz. Bu yüzden “hangi uygulama daha güvenli?” sorusundan önce “kime karşı, hangi bilgiyi koruyorum ve karşımdaki kişi hangi uygulamayı kullanıyor?” sorusunu sormak gerekir. Signal günlük kullanım için olgun bir seçenektir; SimpleX ve Briar kimlik/telefon numarası gerektirmeyen veya eşten eşe çalışan senaryolar sunar; Matrix ise kendi sunucunuzu barındırmanıza izin verir.",
+              "en": "An end-to-end encrypted (E2EE) app hides message content from servers and networks, but it does not always hide metadata such as who you talk to, when, how often, and from which device. Before asking “which app is safer?”, ask “against whom, protecting which information, and which app does the other person use?”. Signal is a mature option for daily use; SimpleX and Briar offer scenarios without phone-number identities or with peer-to-peer delivery; Matrix lets you host your own server."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Uygulama / araç",
+                "Çalışma modeli",
+                "Güçlü yönü",
+                "Sınırı"
+              ],
+              "en": [
+                "App / tool",
+                "Model",
+                "Strength",
+                "Limit"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Signal",
+                  "Merkezi sunucu, telefon numarasıyla kayıt, E2EE.",
+                  "Olgun şifreleme, açık kaynak istemci, disappearing messages, güvenlik numarası doğrulaması.",
+                  "Meta veri sunucuda sınırlı da olsa görülebilir; yedekler şifrelenmeli, numara gizliliği sınırlı."
+                ],
+                [
+                  "SimpleX Chat",
+                  "Sunucular aracılığıyla, kalıcı kullanıcı kimliği gerektirmeyen kuyruk tabanlı iletim.",
+                  "Telefon numarası veya hesap adı gerekmez; her kişi için ayrı bağlantı.",
+                  "Yeni ve daha az yaygın; karşı tarafın da kullanması gerekir, yedekleme alışkanlığı önemli."
+                ],
+                [
+                  "Briar",
+                  "Tor veya yerel ağ üzerinden eşten eşe; senkronize değil.",
+                  "İnternet kesintilerinde bile yerel ağ/Bluetooth ile mesajlaşma; hesap sunucusu yok.",
+                  "Yalnızca çevrimiçi cihazlar arasında; grup ve medya deneyimi sınırlı, pil tüketimi yüksek."
+                ],
+                [
+                  "Matrix (Element)",
+                  "Federasyonlu, kendi sunucunu barındırma seçeneği.",
+                  "Topluluklar, köprüleme, kendi sunucunuzda veri kontrolü.",
+                  "Uçtan uca şifreleme oda bazında açılmalı; yanlış yapılandırma meta veri sızdırır."
+                ],
+                [
+                  "WhatsApp",
+                  "Meta sunucuları, E2EE.",
+                  "Yaygınlık; çoğu kişi zaten kullanıyor.",
+                  "Meta veri ve yedekleme davranışı, telefon numarasına bağlılık; yedekleri şifreleyin."
+                ],
+                [
+                  "E-posta (PGP/S-MIME)",
+                  "Sunucular arası, uçtan uca değil.",
+                  "Kurumsal ve hukuki kayıt için hâlâ gerekli.",
+                  "Konu satırı ve meta veri açıktır; PGP kullanımı zahmetlidir ve yanlış anahtar yönetimi risklidir."
+                ]
+              ],
+              "en": [
+                [
+                  "Signal",
+                  "Central servers, phone-number registration, E2EE.",
+                  "Mature encryption, open-source clients, disappearing messages, safety-number verification.",
+                  "Metadata is still visible to the server to a degree; backups must be encrypted, number privacy is limited."
+                ],
+                [
+                  "SimpleX Chat",
+                  "Queue-based delivery through servers without a persistent user identity.",
+                  "No phone number or account name; a separate connection per contact.",
+                  "Newer and less widespread; the other person must use it too, and backups matter."
+                ],
+                [
+                  "Briar",
+                  "Peer-to-peer over Tor or local network; no sync.",
+                  "Messaging over local network/Bluetooth during internet outages; no account server.",
+                  "Only between online devices; limited groups and media, high battery use."
+                ],
+                [
+                  "Matrix (Element)",
+                  "Federated, with a self-hosting option.",
+                  "Communities, bridging, and data control on your own server.",
+                  "E2EE must be enabled per room; misconfiguration leaks metadata."
+                ],
+                [
+                  "WhatsApp",
+                  "Meta servers, E2EE.",
+                  "Ubiquity; most people already use it.",
+                  "Metadata and backup behaviour, phone-number binding; encrypt backups."
+                ],
+                [
+                  "Email (PGP/S-MIME)",
+                  "Server-to-server, not end-to-end by default.",
+                  "Still required for enterprise and legal records.",
+                  "Subject lines and metadata are open; PGP is cumbersome and key mismanagement is risky."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Hassas bir konuşmaya başlamadan önce karşımdaki kişinin güvenlik numarasını veya QR kodunu doğruladım.",
+                "en": "Before a sensitive conversation I verified the other person's safety number or QR code."
+              },
+              {
+                "tr": "Bildirim önizlemelerini kapattım; kilit ekranında mesaj içeriği görünmüyor.",
+                "en": "I turned off notification previews; message content is not visible on the lock screen."
+              },
+              {
+                "tr": "Mesaj yedeklerini şifreledim veya bulut yedeklemeyi kapattım; yedek parolasını güvenli yerde tutuyorum.",
+                "en": "I encrypted message backups or disabled cloud backup, and keep the backup passphrase safe."
+              },
+              {
+                "tr": "Kaybolan mesajlar özelliğini açtım; ancak karşı tarafın ekran görüntüsü alabileceğini biliyorum.",
+                "en": "I enabled disappearing messages, while knowing the other party can still take screenshots."
+              },
+              {
+                "tr": "Hassas işlerde cihazı yanımda tutmuyorum, gereksiz kişi ve grupları çıkardım, eski sohbetleri temizledim.",
+                "en": "For sensitive work I keep the device with me, left unnecessary groups, and cleaned old chats."
+              },
+              {
+                "tr": "Acil bir durumda hangi kanaldan, hangi kod kelimeyle haberleşeceğimi önceden konuştum.",
+                "en": "I agreed in advance on a fallback channel and code word for emergencies."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Şifreleme cihaz ele geçirilmesine karşı tek başına yetmez",
+              "en": "Encryption alone does not stop device seizure"
+            },
+            "text": {
+              "tr": "Mesajlar şifreli olsa bile telefon açık ve kilit ekranı çözülmüşse tüm sohbetler okunabilir. Seyahat veya yüksek risk öncesi cihazı kapatın (birçok sistemde veri şifreli kalır), biyometrik kilit yerine yalnızca sizin bildiğiniz güçlü parola kullanın ve geçici olarak gereksiz uygulamaları kaldırın. Bazı ülkelerde sınır görevlileri cihaz parolasını talep edebilir; hukuki durumu önceden araştırın ve gerekirse cihazı açmadan seyahat için ikinci, temiz bir cihaz kullanın.",
+              "en": "Even with encrypted messages, if the phone is unlocked and the screen lock is bypassed, every chat can be read. Before travel or high-risk events, power the device off (on many systems data stays encrypted), use a strong passphrase only you know rather than biometrics, and temporarily remove unnecessary apps. In some countries border officers can demand your device passcode; research the legal situation in advance and, if needed, travel with a second clean device that stays locked."
+            }
+          }
+        ]
+      },
+      {
+        "id": "browsing-and-network",
+        "icon": "globe",
+        "title": {
+          "tr": "Tarayıcı, ağ ve VPN/Tor: neyi gerçekten gizler?",
+          "en": "Browser, network, and VPN/Tor: what do they actually hide?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "VPN'ler internet servis sağlayıcınızdan trafiğinizi gizler, ancak VPN sağlayıcısı da trafiğinizi ve bağlandığınız siteleri görebilir; ayrıca çerezler, hesaplar ve tarayıcı parmak izi sizi yine tanıyabilir. Tor, trafiği üç aktörden geçirerek IP adresinizi ve hedef siteyle bağlantınızı gizler, ama yavaştır, giriş yaptığınız hesap kimliğinizi yine açığa çıkarır ve açtığınız dosyalar bağlantıyı bozabilir. Bu yüzden araç seçmeden önce hangi tehdide karşı olduğunuzu bilin: ağınızdaki biri mi, hedef site mi, reklam ağı mı, yoksa fiziksel takip mi?",
+              "en": "VPNs hide your traffic from your internet provider, but the VPN provider can also see your traffic and the sites you connect to; cookies, accounts, and browser fingerprinting can still recognise you. Tor routes traffic through three relays to hide your IP address and your link to the destination, but it is slow, signing into an account reveals your identity anyway, and opening downloaded files can break the connection. Know which threat you face before choosing a tool: someone on your network, the destination site, an ad network, or physical surveillance?"
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Araç / önlem",
+                "IP'yi gizler",
+                "İçeriği gizler",
+                "Sınırı"
+              ],
+              "en": [
+                "Tool / measure",
+                "Hides IP",
+                "Hides content",
+                "Limit"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "VPN",
+                  "Evet, sağlayıcıya karşı; güvenilir sağlayıcı seçilmeli.",
+                  "Hayır; yalnızca taşıma katmanını sarar (HTTPS zaten içeriği şifreler).",
+                  "Sağlayıcı günlük tutabilir; tarayıcı çerezleri ve hesaplar kimliği açığa çıkarır."
+                ],
+                [
+                  "Tor Browser",
+                  "Evet; giriş/çıkış düğümlerini ayırır.",
+                  "Siteye karşı içeriği değil, kimliğinizi gizler; HTTPS şart.",
+                  "Yavaş, bazı siteler engelleyebilir; indirilen dosyalar güvenlik riski, giriş yapmak anonimliği bitirir."
+                ],
+                [
+                  "Güvenilir DNS (DoH/DoT)",
+                  "Hayır.",
+                  "DNS sorgularını ağdan saklar.",
+                  "Hedef site ve abonelik sağlayıcısı yine trafiği görür; DNS sağlayıcısı sorguları görür."
+                ],
+                [
+                  "Ayrı tarayıcı profili",
+                  "Hayır.",
+                  "Çerez ve oturumları ayırır.",
+                  "Aynı IP ve parmak izi bazı bağlantıları açığa çıkarabilir."
+                ],
+                [
+                  "Reklam engelleyici",
+                  "Hayır.",
+                  "İzleme betiklerinin bir kısmını durdurur.",
+                  "Tüm izlemeyi bitirmez; bazı siteler engelleyiciyi tespit eder."
+                ],
+                [
+                  "Genel Wi-Fi'da VPN",
+                  "Wi-Fi ağındaki kişilere karşı.",
+                  "Ağın trafiği görmesini azaltır.",
+                  "Sahte Captive Portal ve oltalama sayfalarına karşı dikkatli olun."
+                ]
+              ],
+              "en": [
+                [
+                  "VPN",
+                  "Yes, from the provider; choose a trustworthy provider.",
+                  "No; it only wraps the transport (HTTPS already encrypts content).",
+                  "The provider may keep logs; browser cookies and accounts reveal identity."
+                ],
+                [
+                  "Tor Browser",
+                  "Yes; separates entry and exit relays.",
+                  "Hides your identity, not content from the site; HTTPS is required.",
+                  "Slow, some sites block it; downloaded files are a security risk, logging in ends anonymity."
+                ],
+                [
+                  "Trusted DNS (DoH/DoT)",
+                  "No.",
+                  "Hides DNS queries from the network.",
+                  "The destination and ISP still see traffic; the DNS provider sees queries."
+                ],
+                [
+                  "Separate browser profile",
+                  "No.",
+                  "Separates cookies and sessions.",
+                  "The same IP and fingerprint can still connect some dots."
+                ],
+                [
+                  "Ad blocker",
+                  "No.",
+                  "Stops some tracking scripts.",
+                  "Does not end all tracking; some sites detect blockers."
+                ],
+                [
+                  "VPN on public Wi-Fi",
+                  "Against people on the Wi-Fi network.",
+                  "Reduces what the network can see.",
+                  "Watch out for fake captive portals and phishing pages."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Tor bağlantısını komut satırından doğrulama örneği",
+              "en": "Example: checking a Tor connection from the command line"
+            },
+            "text": "# If Tor is running locally with its SOCKS proxy on port 9050\ncurl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip\n\n# Compare with your normal connection\ncurl https://check.torproject.org/api/ip\n\n# Check which DNS resolver your system is using\nresolvectl status | grep -E \"Current DNS|DNS Servers\"",
+            "note": {
+              "tr": "Tor Browser kullanıyorsanız proxy portu genellikle 9150'dir; sistem Tor servisi ise 9050'dir. Bu komut yalnızca IP'nin çıkış düğümünden geldiğini gösterir; tarayıcınızdaki oturum ve hesapların sizi tanıyıp tanımadığını göstermez.",
+              "en": "Tor Browser usually uses proxy port 9150; the system Tor service uses 9050. This command only shows that your IP comes from an exit relay; it does not show whether sessions and accounts in your browser recognise you."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Tarayıcımı güncel tutuyorum; yalnızca gerekli eklentileri kullanıyorum ve eklenti izinlerini kontrol ettim.",
+                "en": "I keep my browser updated, use only necessary extensions, and reviewed their permissions."
+              },
+              {
+                "tr": "Hassas işler için ayrı profil kullanıyorum; aynı pencerede farklı hesaplara giriş yapmıyorum.",
+                "en": "I use a separate profile for sensitive work and do not sign into different accounts in the same window."
+              },
+              {
+                "tr": "İndirdiğim dosyaları açmadan önce kaynağını ve türünü kontrol ediyorum; Tor üzerinden indirilen belgeleri çevrimdışı açıyorum.",
+                "en": "Before opening downloads I check their source and type; I open documents downloaded through Tor offline."
+              },
+              {
+                "tr": "VPN'in yalnızca ISP'den gizleme sağladığını, anonimlik sağlamadığını biliyorum.",
+                "en": "I know a VPN only hides traffic from the ISP and does not provide anonymity."
+              },
+              {
+                "tr": "Herkese açık Wi-Fi'da otomatik bağlanmayı kapattım; önemli işleri mobil veriyle yapıyorum.",
+                "en": "I disabled auto-connect on public Wi-Fi and use mobile data for important work."
+              },
+              {
+                "tr": "Şüpheli bir bağlantıya tıklamadan önce adresi ve sertifikayı kontrol ediyorum.",
+                "en": "Before clicking a suspicious link I check the address and certificate."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "devices-and-os",
+        "icon": "monitor",
+        "title": {
+          "tr": "Cihaz ve işletim sistemi güvenliği: Tails, Qubes ve günlük hijyen",
+          "en": "Device and OS security: Tails, Qubes, and daily hygiene"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Uygulamalar ve ayarlar ne kadar doğru olursa olsun, güncellenmeyen bir işletim sistemi veya kilit ekranı olmayan bir telefon tüm çabayı boşa çıkarır. Öncelik sırası şudur: güncellemeleri açık tutmak, ekran kilidi ve tam disk şifrelemesi kullanmak, uygulama izinlerini en aza indirmek ve yalnızca gerekli yazılımları kurmak. Daha yüksek riskli işler için Tails, bilgisayarı USB'den başlatıp tüm oturumu bellekte tutan ve kapanınca iz bırakmayan amnezik bir sistemdir; Qubes OS ise işleri ayrı sanal makinelere bölerek bölmeleri işletim sistemi seviyesine taşır.",
+              "en": "No matter how correct the apps and settings are, an unpatched operating system or a phone without a screen lock defeats the effort. The priority order is: keep updates on, use a screen lock and full-disk encryption, minimise app permissions, and install only necessary software. For higher-risk work, Tails boots a computer from USB, keeps the session in memory, and leaves no trace when shut down; Qubes OS takes compartmentalisation to the OS level by separating tasks into isolated virtual machines."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Araç / ayar",
+                "Ne yapar?",
+                "Kime uygun?",
+                "Sınırı"
+              ],
+              "en": [
+                "Tool / setting",
+                "What it does",
+                "Who is it for?",
+                "Limit"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Tam disk şifreleme (LUKS, BitLocker, FileVault)",
+                  "Cihaz kapalıyken disk içeriğini okunamaz yapar.",
+                  "Dizüstü, telefon kullanan herkes.",
+                  "Cihaz açıkken veya parola çalınmışsa korumaz; kurtarma anahtarını kaybetmeyin."
+                ],
+                [
+                  "Tails",
+                  "USB'den amnezik oturum; Tor ve şifreli kalıcı depolama seçenekleri.",
+                  "Gazeteci, kaynak, yüksek riskli tarama ve iletişim.",
+                  "Donanım gerektirir, bazı sürücüler çalışmaz, kalıcı veri varsayılan olarak yoktur."
+                ],
+                [
+                  "Qubes OS",
+                  "Her işi ayrı VM'de izole eder; ağ ve USB yönlendirmesi kontrollüdür.",
+                  "Yüksek güvenlik ihtiyacı olan teknik kullanıcılar.",
+                  "Yüksek RAM (16 GB+) ve uyumlu donanım; öğrenme eğrisi dik."
+                ],
+                [
+                  "GrapheneOS / CalyxOS",
+                  "Sertleştirilmiş Android; uygulama izinleri ve profil ayrımı güçlü.",
+                  "Gizlilik odaklı telefon kullanıcıları.",
+                  "Pixel gibi desteklenen cihazlar; bazı bankacılık ve DRM uygulamaları sorun çıkarır."
+                ],
+                [
+                  "USB ve harici disk hijyeni",
+                  "Bilinmeyen USB'leri takmamak, otomatik çalıştırmayı kapatmak, yazma koruması.",
+                  "Herkes.",
+                  "Donanım seviyesindeki saldırılar (örneğin kötü niyetli USB cihazları) yazılımla tamamen engellenemez."
+                ]
+              ],
+              "en": [
+                [
+                  "Full-disk encryption (LUKS, BitLocker, FileVault)",
+                  "Makes disk contents unreadable when the device is off.",
+                  "Everyone with a laptop or phone.",
+                  "Does not protect when the device is unlocked or the passphrase is stolen; do not lose the recovery key."
+                ],
+                [
+                  "Tails",
+                  "Amnesic session from USB; Tor and optional encrypted persistent storage.",
+                  "Journalists, sources, high-risk browsing and communication.",
+                  "Needs hardware, some drivers may fail, persistent data is not stored by default."
+                ],
+                [
+                  "Qubes OS",
+                  "Isolates each task in a separate VM with controlled network and USB routing.",
+                  "Technical users with high security needs.",
+                  "Needs high RAM (16 GB+) and compatible hardware; steep learning curve."
+                ],
+                [
+                  "GrapheneOS / CalyxOS",
+                  "Hardened Android with strong app permissions and profile separation.",
+                  "Privacy-focused phone users.",
+                  "Supported devices such as Pixel; some banking and DRM apps may fail."
+                ],
+                [
+                  "USB and external disk hygiene",
+                  "Do not plug in unknown USB devices, disable autorun, use write protection.",
+                  "Everyone.",
+                  "Hardware-level attacks (such as malicious USB devices) cannot be fully stopped by software."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Telefon rehberiyle birlikte okuyun",
+              "en": "Read together with the phone guide"
+            },
+            "text": {
+              "tr": "Telefonunuzu özgürleştirmeyi düşünüyorsanız bu sitedeki Telefonunu Özgürleştir rehberi TWRP, GSI, GrapheneOS ve bankacılık uyumluluğu gibi teknik konuları ayrıntılı ele alıyor. OPSEC açısından kritik nokta, cihazın güncel güvenlik yaması alması ve ekran kilidinin biyometrik yerine güçlü parolayla korunmasıdır.",
+              "en": "If you are considering freeing your phone, the Free Your Phone guide on this site covers TWRP, GSI, GrapheneOS, and banking compatibility in detail. From an OPSEC perspective, the critical point is that the device receives current security patches and that the lock screen is protected with a strong passphrase rather than only biometrics."
+            }
+          }
+        ]
+      },
+      {
+        "id": "metadata",
+        "icon": "file-text",
+        "title": {
+          "tr": "Meta veri: dosyaların içindeki görünmeyen bilgi",
+          "en": "Metadata: the invisible information inside files"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Paylaştığınız bir fotoğraf yalnızca görüntüden ibaret değildir; telefon kameraları çekim zamanı, cihaz modeli, bazen GPS koordinatı ve yön bilgisini EXIF verisi olarak kaydeder. Ofis belgeleri yazar adı, şirket, önceki sürümler ve yorumlar; PDF dosyaları ise üretim yazılımı, font listesi ve bazen yerleştirilmiş ek dosyalar içerebilir. Bir belgeyi internetten indirip küçük bir düzenleme yaptıysanız, paylaştığınız sürümde bu izlerin bir kısmı hâlâ duruyor olabilir. Hassas bir belgeyi paylaşmadan önce meta verileri temizlemek, içeriği sansürlemek kadar önemlidir.",
+              "en": "A photo you share is not just an image; phone cameras record capture time, device model, sometimes GPS coordinates and direction as EXIF data. Office documents can contain author names, company information, previous versions, and comments; PDFs may include the producing software, font list, and embedded files. If you downloaded a document and made a small edit, some of these traces may still be in the version you share. Removing metadata before sharing a sensitive file is as important as redacting the content."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Fotoğraf ve belgelerden meta veri temizleme",
+              "en": "Removing metadata from photos and documents"
+            },
+            "text": "# Read all metadata from a photo\nexiftool photo.jpg\n\n# Remove metadata and write a clean copy (the original stays untouched)\nexiftool -all= -o clean-photo.jpg photo.jpg\n\n# Strip metadata from common document formats with mat2\nmat2 document.pdf\nmat2 --inplace document.docx\n\n# Check a PDF or video for remaining metadata\nexiftool document.pdf\nexiftool video.mp4",
+            "note": {
+              "tr": "`exiftool -all=` bazı durumlarda renk profilini de kaldırır; görsel kaliteyi etkilememesi için görüntü işleme yazılımlarında test edin. Telefonunuzda paylaşım menüsündeki “konum bilgisini kaldır” seçeneği yalnızca bazı uygulamalarda çalışır; ekran görüntüsü almak da meta veriyi azaltır ama görüntü kalitesini düşürür.",
+              "en": "`exiftool -all=` may also remove the colour profile; test in image software to make sure quality is not affected. The “remove location” option in a phone's share menu works only in some apps; taking a screenshot also reduces metadata but lowers image quality."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Dosya türü",
+                "İçerebileceği gizli bilgi",
+                "Azaltma yolu"
+              ],
+              "en": [
+                "File type",
+                "Hidden info it may contain",
+                "How to reduce"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Fotoğraf (JPEG/HEIC)",
+                  "GPS konumu, cihaz seri no, çekim tarihi, yön.",
+                  "Paylaşmadan önce EXIF temizleyin veya ekran görüntüsü alın."
+                ],
+                [
+                  "Ofis belgesi",
+                  "Yazar, şirket, son düzenleyen, gizli yorumlar, izlenen değişiklikler.",
+                  "Belge denetçisi ile inceleyin, yorumları silin, meta veriyi kaldırın."
+                ],
+                [
+                  "PDF",
+                  "Üretim yazılımı, yazar, gömülü dosyalar, katmanlar.",
+                  "Düzleştirin, gömülü dosyaları kaldırın, meta veriyi sıfırlayın."
+                ],
+                [
+                  "Video",
+                  "GPS, cihaz modeli, oluşturulma zamanı.",
+                  "Yeniden kodlayın veya meta veri temizleyici kullanın."
+                ],
+                [
+                  "Ekran görüntüsü",
+                  "Bildirim içerikleri, kullanıcı adları, sekme başlıkları.",
+                  "Paylaşmadan önce kırpın ve hassas alanları kapatın."
+                ],
+                [
+                  "Dosya adı ve klasör yolu",
+                  "Gerçek ad, şirket, proje adı, tarih.",
+                  "Paylaşmadan önce nötr isimler kullanın (`belge-01.pdf`)."
+                ]
+              ],
+              "en": [
+                [
+                  "Photo (JPEG/HEIC)",
+                  "GPS location, device serial, capture date, direction.",
+                  "Strip EXIF before sharing or take a screenshot."
+                ],
+                [
+                  "Office document",
+                  "Author, company, last editor, hidden comments, tracked changes.",
+                  "Inspect with Document Inspector, delete comments, remove metadata."
+                ],
+                [
+                  "PDF",
+                  "Producing software, author, embedded files, layers.",
+                  "Flatten, remove attachments, reset metadata."
+                ],
+                [
+                  "Video",
+                  "GPS, device model, creation time.",
+                  "Re-encode or use a metadata remover."
+                ],
+                [
+                  "Screenshot",
+                  "Notification contents, usernames, tab titles.",
+                  "Crop and cover sensitive areas before sharing."
+                ],
+                [
+                  "File name and folder path",
+                  "Real name, company, project name, date.",
+                  "Use neutral names before sharing (`document-01.pdf`)."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Orijinali saklayın, paylaşılanı temizleyin",
+              "en": "Keep the original, clean the shared copy"
+            },
+            "text": {
+              "tr": "Meta veriyi temizlemek için her zaman ayrı bir kopya üretin; orijinal dosyayı arşivde saklamak isteyebilirsiniz. Paylaşım öncesi bir belgeyi yazdırıp taranmış gibi PDF'e dönüştürmek de meta veriyi büyük ölçüde azaltır, ancak tarayıcı uygulamasının kendi izlerini eklememesi için ayarlarını kontrol edin.",
+              "en": "Always produce a separate copy when removing metadata; you may want to keep the original in your archive. Converting a document to PDF via print-to-PDF also reduces metadata significantly, but check the printer tool's settings so it does not add its own traces."
+            }
+          }
+        ]
+      },
+      {
+        "id": "social-media-and-osint",
+        "icon": "search",
+        "title": {
+          "tr": "Sosyal medya ve açık kaynak istihbarat (OSINT): sizden ne öğrenilebilir?",
+          "en": "Social media and open-source intelligence (OSINT): what can be learned about you?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Saldırganlar, dolandırıcılar ve veri toplayıcılar sizin hakkınızda bilgi toplamak için özel araçlara ihtiyaç duymaz; herkese açık kaynaklar yeterlidir. Profil fotoğrafı, doğum günü kutlamaları, okul adı, evcil hayvan ismi, sık gidilen kafe, çocuğunuzun okulu, tatil paylaşımları ve kullanıcı adı tekrarı birleştirildiğinde kimlik avı sorularına cevap veya güvenlik sorusu kırma mümkün olur. Sosyal medyada paylaşım yaparken “bu bilgiyi bir yabancı benimle ilgili hangi sonuca varmak için kullanır?” diye düşünmek, en etkili OPSEC alışkanlığıdır.",
+              "en": "Attackers, scammers, and data collectors do not need special tools to learn about you; public sources are enough. When your profile photo, birthday wishes, school name, pet name, favourite café, child's school, holiday posts, and username reuse are combined, phishing security questions or account recovery can be answered. Before posting, asking “what conclusion could a stranger draw about me from this?” is the most effective OPSEC habit."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Kendi adımı, kullanıcı adımı ve e-posta adresimi arama motorlarında ve sosyal ağlarda arattım; eski ve unutulmuş hesapları not ettim.",
+                "en": "I searched my name, usernames, and email address on search engines and social networks and noted old, forgotten accounts."
+              },
+              {
+                "tr": "Farklı platformlarda aynı kullanıcı adını kullanıyorsam, hesapları birbirine bağlayan bu izi kaldırmayı veya ayırmayı düşündüm.",
+                "en": "If I use the same username on different platforms, I considered removing or separating that linking trace."
+              },
+              {
+                "tr": "Profilimin kimlere görünür olduğunu, etiketleme ve yorum izinlerini, geçmiş gönderileri kontrol ettim.",
+                "en": "I reviewed who can see my profile, tagging and comment permissions, and old posts."
+              },
+              {
+                "tr": "Ev adresi, kapı numarası, araç plakası, anahtar, biniş kartı, kargo etiketi gibi fotoğrafları paylaşmıyorum.",
+                "en": "I do not share photos of my home address, door number, licence plate, keys, boarding passes, or shipping labels."
+              },
+              {
+                "tr": "Çocukların ve yakınlarımın fotoğraflarını paylaşırken onların rızasını ve gizliliğini düşünüyorum; okul/konum bilgisi vermiyorum.",
+                "en": "When sharing photos of children and relatives I consider their consent and privacy and avoid school/location details."
+              },
+              {
+                "tr": "Veri simsarlarının sitelerinden çıkma (opt-out) talebinde bulundum veya düzenli olarak kontrol ediyorum.",
+                "en": "I submitted opt-out requests to data-broker sites or review them regularly."
+              },
+              {
+                "tr": "İş ve özel hayatımı aynı sosyal hesapta birleştirmiyorum; gerekiyorsa ayrı hesaplar kullanıyorum.",
+                "en": "I do not merge work and private life in one social account; when needed I use separate accounts."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Gizli hesap, arkadaşınızın ekran görüntüsünü engellemez",
+              "en": "A private account does not stop a friend's screenshot"
+            },
+            "text": {
+              "tr": "“Sadece arkadaşlar görebilir” ayarı, kötü niyetli bir tanıdığın ekran görüntüsü almasını veya söylentiyi yaymasını engellemez. Hassas itirafları, sağlık bilgilerini, ilişki durumlarını ve işle ilgili şikâyetleri kalıcı olarak paylaşmamak en güvenli yoldur. Paylaşımı silmek her zaman yeterli değildir; arşivler, ekran görüntüleri ve önbellek kopyaları kalabilir.",
+              "en": "The “friends only” setting does not stop a malicious acquaintance from taking a screenshot or spreading a rumour. The safest approach is not to permanently post sensitive confessions, health information, relationship status, or work complaints. Deleting a post is not always enough; archives, screenshots, and cached copies can remain."
+            }
+          }
+        ]
+      },
+      {
+        "id": "travel-and-borders",
+        "icon": "map",
+        "title": {
+          "tr": "Seyahat, sınır geçişi ve cihaz aramaları",
+          "en": "Travel, border crossings, and device searches"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Seyahat, OPSEC'in en çok ihmal edilen alanıdır. Evde güvenli olan bir telefon, sınırda veya otel Wi-Fi'sinde farklı risklerle karşılaşır. Birçok ülke sınırda cihaz araması yapabilir; bazıları parola vermeyi reddetmeyi suç sayabilir veya cihazı geçici olarak alıkoyabilir. Bu yüzden yolculuk öncesi cihazı sadeleştirin: gereksiz hesaplardan çıkış yapın, hassas uygulamaları kaldırın, yedekleri şifreli olarak eve bırakın ve yalnızca seyahatte gereken hesapları taşıyın. Yasal durumu araştırmak ve gerekirse bir avukata danışmak da operasyonel güvenliğin parçasıdır.",
+              "en": "Travel is the most neglected area of OPSEC. A phone that is safe at home faces different risks at a border or on hotel Wi-Fi. Many countries allow device searches at the border; some may criminalise refusing to give a passcode or hold the device temporarily. Before travelling, therefore, simplify the device: sign out of unnecessary accounts, remove sensitive apps, leave encrypted backups at home, and carry only the accounts you need for the trip. Researching the legal situation and consulting a lawyer when needed is part of operational security."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Aşama",
+                "Yapılacaklar",
+                "Yapılmaması gerekenler"
+              ],
+              "en": [
+                "Stage",
+                "Actions",
+                "What not to do"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Yolculuk öncesi",
+                  "Cihazı yedekleyip şifreli kopyayı evde bırakın; ikinci temiz cihaz veya yalnızca sınır için minimal profil hazırlayın; oturumları kapatın; eSIM/operatör planını ayarlayın.",
+                  "Tüm hesapları ve hassas belgeleri sınırdan geçirecek cihazda taşımak; parolaları telefon kılıfında taşımak."
+                ],
+                [
+                  "Sınırda",
+                  "Cihazı kapatın; biyometrik yerine parola kullanın; sorulara sakin ve kısa cevap verin; formlarda yanlış beyan etmeyin.",
+                  "Şifreli bir kasa gibi davranıp gereksiz gizem yaratmak; gümrük görevlisini tehdit etmek veya tartışmak."
+                ],
+                [
+                  "Yolculuk sırasında",
+                  "Otel Wi-Fi'sinde VPN kullanın; şifreli mesajlaşma dışında hassas bilgi göndermeyin; cihazı odada bırakırken kilitleyin.",
+                  "Herkese açık bilgisayarda bankacılık yapmak; USB'yi bilinmeyen yerde şarj etmek."
+                ],
+                [
+                  "Dönüşte",
+                  "Cihazı tarayın, güncellemeleri yapın, oturumları ve girişleri gözden geçirin; sınırda kullanılan hesap şifrelerini değiştirin.",
+                  "Ücretsiz SIM veya cihaz hediyesini doğrulamadan kullanmak; sınırda kullandığınız parolayı ana hesapta bırakmak."
+                ]
+              ],
+              "en": [
+                [
+                  "Before travel",
+                  "Back up the device and leave an encrypted copy at home; prepare a second clean device or a minimal profile; sign out of sessions; set up eSIM/carrier plans.",
+                  "Carrying all accounts and sensitive documents across the border; keeping passwords in the phone case."
+                ],
+                [
+                  "At the border",
+                  "Power off the device; prefer a passcode over biometrics; answer calmly and briefly; never lie on forms.",
+                  "Acting like an encrypted vault and creating needless suspicion; arguing with or threatening officers."
+                ],
+                [
+                  "During the trip",
+                  "Use a VPN on hotel Wi-Fi; avoid sending sensitive data outside encrypted messaging; lock the device when leaving it in the room.",
+                  "Doing banking on a public computer; charging through unknown USB outlets."
+                ],
+                [
+                  "After return",
+                  "Scan the device, install updates, review sessions and logins, and change passwords of accounts used at the border.",
+                  "Using free SIMs or devices without verification; leaving a border-used password on your main account."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Cihaz aramasında ne yapmalı?",
+              "en": "What to do during a device search?"
+            },
+            "text": {
+              "tr": "Sınır görevlisi cihazınızı incelemek isterse sakin olun, kibarca nedenini sorun ve hukuki haklarınızı bilin. Birçok ülkede görevli cihazı uçak moduna alıp inceleyebilir veya kopyalayabilir. Cihazın kilidini açmak zorunda olup olmadığınız ülkeye göre değişir; yanlış bilgi vermek veya görevliyi engellemek daha büyük sorunlara yol açabilir. Yüksek riskli işler için seyahate çıkmadan önce kuruluşunuzun hukuk birimine veya uzman bir avukata danışın.",
+              "en": "If a border officer wants to inspect your device, stay calm, politely ask why, and know your legal rights. In many countries officers may put the device in airplane mode and examine or copy it. Whether you must unlock it varies by country; giving false information or obstructing an officer can cause bigger problems. For high-risk work, consult your organisation's legal team or a specialist lawyer before travelling."
+            }
+          }
+        ]
+      },
+      {
+        "id": "physical-and-social",
+        "icon": "users",
+        "title": {
+          "tr": "Fiziksel güvenlik ve sosyal mühendislik",
+          "en": "Physical security and social engineering"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "En güçlü şifreleme bile ekranınıza omuz üstünden bakan biri, çöpe attığınız kargo etiketi veya kendini banka görevlisi olarak tanıtan bir telefon dolandırıcısı karşısında işe yaramaz. Sosyal mühendislik saldırıları teknik açıklardan daha sık başarılı olur; çünkü saldırgan güven, korku veya aciliyet duygusunu kullanır. Yaklaşım şudur: kimlik doğrulamayı her zaman sizin başlattığınız resmî bir kanaldan yapın, arayan kişinin verdiği numarayı veya linki kullanmayın; para, kod veya uzaktan erişim isteyen her talebi yavaşlatın.",
+              "en": "Even the strongest encryption fails against someone looking over your shoulder, a shipping label thrown in the bin, or a phone scammer pretending to be a bank clerk. Social-engineering attacks succeed more often than technical exploits because the attacker uses trust, fear, or urgency. The approach is: always verify identity through an official channel that you initiate, never through the number or link the caller gave you; slow down any request for money, codes, or remote access."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Risk",
+                "Önlem"
+              ],
+              "en": [
+                "Risk",
+                "Countermeasure"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Omuz üstünden okuma",
+                  "Kalabalıkta ekran parlaklığını kısın, gizlilik filtresi kullanın, hassas ekranları önceden kapatın."
+                ],
+                [
+                  "Telefonla banka/kargo/polis dolandırıcılığı",
+                  "Aramayı sonlandırıp kurumun resmî numarasını kendiniz arayın; asla tek kullanımlık kod paylaşmayın."
+                ],
+                [
+                  "Oltalama e-postası ve sahte giriş sayfası",
+                  "Adresi ve alan adını kontrol edin; parola yöneticisinin otomatik doldurmadığı sitelere giriş yapmayın."
+                ],
+                [
+                  "Kargo etiketi, fatura ve belge atıkları",
+                  "Kişisel bilgileri bölen/karartan bir aletle yok edin veya güvenli parçalayıcı kullanın."
+                ],
+                [
+                  "Herkese açık USB şarjı",
+                  "Kendi güç bankanızı veya yalnızca güç kablosunu kullanın; bilinmeyen USB bellekleri takmayın."
+                ],
+                [
+                  "Sahte QR kodları",
+                  "QR kodu okutunca açılan adresi kontrol edin; ödeme veya giriş için QR'ı kaynağından doğrulayın."
+                ],
+                [
+                  "Ev ağı ve akıllı cihazlar",
+                  "Router yönetici parolasını değiştirin, misafir ağı kurun, uzaktan yönetimi kapatın, firmware güncelleyin."
+                ]
+              ],
+              "en": [
+                [
+                  "Shoulder surfing",
+                  "Lower screen brightness in crowds, use a privacy filter, close sensitive screens ahead of time."
+                ],
+                [
+                  "Phone scams posing as bank/shipping/police",
+                  "Hang up and call the institution's official number yourself; never share one-time codes."
+                ],
+                [
+                  "Phishing email and fake login page",
+                  "Check the address and domain; do not sign in where your password manager does not autofill."
+                ],
+                [
+                  "Shipping labels, invoices, and paper waste",
+                  "Destroy personal details with a shredder or a roller tool; use a cross-cut shredder."
+                ],
+                [
+                  "Public USB charging",
+                  "Use your own power bank or a charge-only cable; do not plug in unknown USB drives."
+                ],
+                [
+                  "Fake QR codes",
+                  "Check the URL opened by the QR code; verify payment or login QR codes from the source."
+                ],
+                [
+                  "Home network and smart devices",
+                  "Change the router admin password, create a guest network, disable remote management, update firmware."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Dolandırıcılığı durduran cümle",
+              "en": "The sentence that stops a scam"
+            },
+            "text": {
+              "tr": "Birisi sizden acil para, doğrulama kodu, uzaktan erişim veya kişisel bilgi istediğinde “Bunu resmî numaradan kendim teyit edip geri döneceğim” deyin ve görüşmeyi kapatın. Gerçek bir kurum bundan rahatsız olmaz; dolandırıcı ise ısrar eder, yeni bir numara verir veya sizi acil durum hikâyesiyle ikna etmeye çalışır. Aile içinde ortak bir acil durum kelimesi belirlemek de sesli taklit ve panik dolandırıcılığına karşı işe yarar.",
+              "en": "When someone urgently asks for money, a verification code, remote access, or personal details, say “I will verify this myself through the official number and call you back,” then hang up. A real institution will not mind; a scammer will insist, give a new number, or try to persuade you with an emergency story. Agreeing on a family code word also helps against voice-cloning and panic scams."
+            }
+          }
+        ]
+      },
+      {
+        "id": "high-risk-scenarios",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Yüksek riskli senaryolar: gazeteci, aktivist, kaynak ve mağdur desteği",
+          "en": "High-risk scenarios: journalists, activists, sources, and survivor support"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bazı durumlarda tehditler sistematiktir ve bireysel araçlarla çözülemez: gazetecilik, insan hakları savunuculuğu, siyasi muhalefet, aile içi şiddet veya devlet baskısı. Bu senaryolarda önce güvenlik planı, güvenilir bir insan ağı ve gerekiyorsa hukuki destek gelir; araçlar bu planı destekler. Kaynak koruma, kör nokta oluşturma, acil durumda kaybolma veya güvenli yer bulma gibi fiziksel unsurlar dijital önlemlerden daha kritik olabilir. Bu rehberdeki genel yöntemler yüksek riskli bir durumun tüm ihtiyaçlarını karşılamaz; yerel uzman kuruluşlarla çalışmak şarttır.",
+              "en": "In some situations threats are systemic and cannot be solved with individual tools: journalism, human rights advocacy, political opposition, domestic violence, or state pressure. In these scenarios, a safety plan, a trusted human network, and legal support come first; tools support the plan. Physical elements such as source protection, creating blind spots, or having a safe place in an emergency can matter more than digital measures. The generic methods here do not cover every need of a high-risk situation; working with local specialist organisations is essential."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Senaryo",
+                "Öncelikli risk",
+                "Temel yaklaşım",
+                "Dikkat"
+              ],
+              "en": [
+                "Scenario",
+                "Primary risk",
+                "Basic approach",
+                "Caution"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Gazeteci ve kaynak görüşmesi",
+                  "Kaynağın ifşa olması, iletişim meta verisi.",
+                  "Signal ile kimlik doğrulama, SecureDrop/Tor, Tails veya Qubes, kaynakla temiz cihaz kuralı.",
+                  "Kaynağın telefonu ve çevresi de izlenebilir; buluşma ve iletişim saatlerini değiştirin."
+                ],
+                [
+                  "Aktivist ve topluluk örgütleme",
+                  "Grup sızması, cihaz ele geçirilmesi, doxing.",
+                  "Küçük gruplar, ayrı kimlikler, uçtan uca şifreli grup, üye listesini minimize etme, 2FA.",
+                  "Herkes aynı güvenlik seviyesinde olmayabilir; düzenli eğitim ve basit kurallar gerekir."
+                ],
+                [
+                  "Aile içi şiddet veya takip",
+                  "Konum takibi, ortak hesap, casus yazılım, fiziksel erişim.",
+                  "Güvenli cihaz ve hesap, konum paylaşımını kapatma, ortak bulut/şifreleri değiştirme, sığınma planı.",
+                  "Cihaz paylaşılıyorsa tarayıcı geçmişi ve gizli klasörler de görülebilir; güvenli bir kuruluştan destek alın."
+                ],
+                [
+                  "İhbar / muhbir (whistleblower)",
+                  "Kimlik ifşası, belge meta verisi, işyeri ağı izlemesi.",
+                  "İş cihazını kullanmamak, SecureDrop veya güvenilir gazeteci kanalı, belge meta verisini temizlemek.",
+                  "Kendi başınıza kanıt toplarken log ve erişim izi bırakmayın; hukuki danışmanlık alın."
+                ],
+                [
+                  "Seyahat eden iş insanı / yönetici",
+                  "Hedefli oltalama, casus yazılım, cihaz kaybı.",
+                  "Ayrı seyahat cihazı, donanım anahtarı, ekran gizlilik filmi, şifreli cihaz, yönetici onayı.",
+                  "Yüksek mevkili hesaplar için SMS 2FA kullanmayın; kurumsal politika ve hukukla koordine olun."
+                ]
+              ],
+              "en": [
+                [
+                  "Journalist and source contact",
+                  "Source exposure, communication metadata.",
+                  "Verified Signal, SecureDrop/Tor, Tails or Qubes, clean-device rule with sources.",
+                  "The source's phone and surroundings may also be monitored; vary meeting and contact times."
+                ],
+                [
+                  "Activist and community organising",
+                  "Group infiltration, device seizure, doxing.",
+                  "Small groups, separate identities, end-to-end encrypted group, minimal member lists, 2FA.",
+                  "Not everyone has the same security level; regular training and simple rules are needed."
+                ],
+                [
+                  "Domestic violence or stalking",
+                  "Location tracking, shared accounts, spyware, physical access.",
+                  "Safe device and accounts, disabling location sharing, changing shared cloud/passwords, shelter plan.",
+                  "If devices are shared, browser history and hidden folders are visible too; get support from a specialist organisation."
+                ],
+                [
+                  "Whistleblowing",
+                  "Identity exposure, document metadata, workplace network monitoring.",
+                  "Do not use work devices, use SecureDrop or a trusted journalist channel, strip document metadata.",
+                  "Do not leave logs or access traces while collecting evidence yourself; seek legal advice."
+                ],
+                [
+                  "Travelling executive / business traveller",
+                  "Targeted phishing, spyware, device loss.",
+                  "Separate travel device, hardware key, privacy screen filter, encrypted device, management approval.",
+                  "Do not use SMS 2FA for executive accounts; coordinate with corporate policy and legal."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Profesyonel destek almak OPSEC'in parçasıdır",
+              "en": "Getting professional help is part of OPSEC"
+            },
+            "text": {
+              "tr": "Access Now Digital Security Helpline (help@accessnow.org), gazetecilik örgütleri (CPJ, Freedom of the Press Foundation), kadın sığınma hatları ve insan hakları kuruluşları duruma özel destek verebilir. Yardım isterken hangi bilgileri paylaşacağınızı düşünün; güvenilir kuruluşlar bile gereksiz hassas veri istememelidir. Acil fiziksel tehlikede önce yerel acil numarayı arayın; dijital temizlik sonra gelir.",
+              "en": "Access Now's Digital Security Helpline (help@accessnow.org), journalism organisations (CPJ, Freedom of the Press Foundation), domestic-violence hotlines, and human rights groups can provide situation-specific help. Think about what information you share when asking for help; even trusted organisations should not ask for unnecessary sensitive data. In immediate physical danger, call local emergency services first; digital cleanup comes later."
+            }
+          }
+        ]
+      },
+      {
+        "id": "incident-response",
+        "icon": "alert-circle",
+        "title": {
+          "tr": "Olay müdahalesi: hesap ihlali, cihaz kaybı ve doxing sonrası ne yapmalı?",
+          "en": "Incident response: what to do after account takeover, device loss, or doxing?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "İhlal yaşandığında ilk dakikalar panik değil, sıra gerektirir: durdur, değerlendir, temizle, kurtar ve öğren. Ele geçirilmiş bir hesabı temizlemek için önce temiz bir cihazdan giriş yapıp parolayı değiştirin, aktif oturumları kapatın, yönlendirme kurallarını ve kurtarma e-postasını kontrol edin, 2FA'yı yenileyin. Kötü amaçlı yazılım bulaşmış olabilecek bir cihazı bankacılık veya ana hesap için kullanmaya devam etmeyin; gerekirse işletim sistemini yeniden kurun ve yedeklerden yalnızca temiz olduğundan emin olduğunuz dosyaları geri yükleyin.",
+              "en": "When a breach happens, the first minutes need order, not panic: contain, assess, eradicate, recover, and learn. To clean a compromised account, first sign in from a clean device, change the password, close active sessions, check forwarding rules and recovery email, and reset 2FA. Do not keep using a device that may have malware for banking or your main account; if needed reinstall the operating system and restore only files you are sure are clean."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Olay",
+                "İlk 30 dakika",
+                "Sonraki adımlar"
+              ],
+              "en": [
+                "Incident",
+                "First 30 minutes",
+                "Next steps"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "E-posta hesabı ele geçirildi",
+                  "Temiz cihazdan parolayı değiştir; oturumları kapat; yönlendirme ve kurtarma kurallarını kontrol et; 2FA aç.",
+                  "Gönderilmiş e-postaları ve kişileri kontrol et; bağlı hesapları yeniden güvenceye al; ihlali yakınlarına bildir."
+                ],
+                [
+                  "Telefon kayboldu/çalındı",
+                  "Uzaktan kilitle/sil; SIM'i operatörden dondur; banka ve kritik hesaplardan çıkış yap; cihazı bulmaya çalışma.",
+                  "Kolluğa/operatöre bildir; yeni SIM ve kimlik doğrulayıcı ile hesapları geri al; olay kaydını tut."
+                ],
+                [
+                  "Kötü amaçlı yazılım şüphesi",
+                  "Ağ bağlantısını kes; kritik hesapların parolasını temiz cihazdan değiştir; cihazı taramaya al.",
+                  "Şüpheliyse işletim sistemini yeniden kur; güncel yedekten seçici geri yükle; tarayıcı uzantılarını temizle."
+                ],
+                [
+                  "Doxing / kişisel bilgi ifşası",
+                  "Paylaşımları belgele (ekran görüntüsü, URL, saat); platformdan kaldırma talebi; hesapları kilitle.",
+                  "Veri simsarlarından kaldırma talep et; gerekirse karakol/avukat; yeni numara/e-posta ayır."
+                ],
+                [
+                  "Fidye yazılımı",
+                  "Ağdan çıkar ama cihazı kapatma öncesi durumu belgele; fidye ödemeyin; yedekleri kontrol et.",
+                  "Temiz kurulum, yedekten geri yükleme, yama ve olay sonrası değişiklikler; kuruma bildir."
+                ]
+              ],
+              "en": [
+                [
+                  "Email account takeover",
+                  "Change the password from a clean device; close sessions; check forwarding and recovery rules; enable 2FA.",
+                  "Review sent mail and contacts; secure linked accounts again; tell close contacts about the incident."
+                ],
+                [
+                  "Phone lost/stolen",
+                  "Remote lock/wipe; freeze the SIM with the carrier; sign out of banking and critical accounts; stop trying to locate it.",
+                  "Report to police/carrier; recover accounts with a new SIM and authenticator; keep an incident log."
+                ],
+                [
+                  "Suspected malware",
+                  "Disconnect from the network; change critical account passwords from a clean device; scan the device.",
+                  "If unsure, reinstall the OS; restore selectively from a current backup; clean browser extensions."
+                ],
+                [
+                  "Doxing / personal data exposure",
+                  "Document the posts (screenshots, URLs, time); request removal from the platform; lock down accounts.",
+                  "Ask data brokers to remove data; involve police/lawyer if needed; separate a new number/email."
+                ],
+                [
+                  "Ransomware",
+                  "Remove from the network but document state before powering off; do not pay; check backups.",
+                  "Clean install, restore from backup, patch and post-incident changes; report within the organisation."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Kanıtları kaybetmeyin, aceleyle silmeyin",
+              "en": "Do not lose evidence by deleting in a hurry"
+            },
+            "text": {
+              "tr": "Tehdit, taciz veya doxing durumunda ekran görüntülerini, mesaj bağlantılarını, kullanıcı adlarını ve tarih-saatleri kaydedin; bunlar platform şikâyetleri, karakol başvurusu veya hukuki süreç için gerekebilir. Silme veya hesabı kapatma kararını kanıtları güvenceye aldıktan sonra verin. Aynı şifreyi kullandığınız diğer hesapları da hemen değiştirin; saldırganlar çalınan parolaları otomatik olarak başka sitelerde dener.",
+              "en": "In cases of threats, harassment, or doxing, save screenshots, message links, usernames, and date/time information; they may be needed for platform reports, police complaints, or legal action. Do not delete or close accounts until the evidence is secured. Immediately change every other account that shared the same password; attackers automatically try stolen passwords on other sites."
+            }
+          }
+        ]
+      },
+      {
+        "id": "thirty-day-plan",
+        "icon": "calendar",
+        "title": {
+          "tr": "30 günlük OPSEC planı, kontrol listesi ve sonraki adımlar",
+          "en": "A 30-day OPSEC plan, checklist, and next steps"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Güvenlik önlemlerini aynı gün içinde uygulamaya çalışmak yorucudur; dört haftaya yayılmış küçük adımlar kalıcı olur. Aşağıdaki plan, en yüksek riskli hesaplardan başlayıp bölmelere, cihaz hijyenine ve alışkanlıklara doğru ilerler. Kendi tehdit modelinize göre sırayı değiştirebilirsiniz; önemli olan her hafta somut bir çıktı elde etmektir.",
+              "en": "Trying to apply all security measures in one day is exhausting; small steps spread over four weeks stick. The plan below starts with the highest-risk accounts, then moves to compartments, device hygiene, and habits. You can change the order according to your threat model; what matters is producing a concrete result each week."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Hafta",
+                "Hedef",
+                "Somut adımlar"
+              ],
+              "en": [
+                "Week",
+                "Goal",
+                "Concrete actions"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "1. Hafta",
+                  "Hesapları kilitle",
+                  "Parola yöneticisi kur; birincil e-posta, banka ve sosyal hesaplarda benzersiz parola + 2FA/passkey; kurtarma kodlarını yazdır; SMS 2FA'yı azalt."
+                ],
+                [
+                  "2. Hafta",
+                  "Bölmeleri oluştur",
+                  "Alışveriş/iş/sosyal için ayrı e-posta takma adları; tarayıcı profilleri; telefon iş profili veya ikinci kullanıcı; gereksiz hesap ve uygulamaları kapat."
+                ],
+                [
+                  "3. Hafta",
+                  "Cihaz ve veri hijyeni",
+                  "Disk şifreleme ve ekran kilidi; güncellemeleri açma; izinleri gözden geçirme; bulut yedeklerini şifreleme; fotoğraf/PDF meta veri temizleme alışkanlığı."
+                ],
+                [
+                  "4. Hafta",
+                  "İletişim, seyahat ve alışkanlık",
+                  "Signal/SimpleX gibi uçtan uca şifreli kanalı benimseme; bildirim önizlemelerini kapatma; kendini OSINT araması yapma; acil durum planı ve güvenilir kişi belirleme."
+                ]
+              ],
+              "en": [
+                [
+                  "Week 1",
+                  "Lock down accounts",
+                  "Install a password manager; unique passwords + 2FA/passkey on primary email, bank, and social accounts; print recovery codes; reduce SMS 2FA."
+                ],
+                [
+                  "Week 2",
+                  "Build compartments",
+                  "Separate email aliases for shopping/work/social; browser profiles; phone work profile or second user; close unnecessary accounts and apps."
+                ],
+                [
+                  "Week 3",
+                  "Device and data hygiene",
+                  "Disk encryption and screen lock; enable updates; review permissions; encrypt cloud backups; make metadata stripping a habit for photos/PDFs."
+                ],
+                [
+                  "Week 4",
+                  "Communication, travel, habits",
+                  "Adopt an end-to-end encrypted channel such as Signal/SimpleX; disable notification previews; run a self-OSINT search; set an emergency plan and trusted contact."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Birincil e-postamda passkey veya uygulama tabanlı 2FA var ve kurtarma kodları çevrimdışı güvende.",
+                "en": "My primary email has a passkey or app-based 2FA, and recovery codes are stored safely offline."
+              },
+              {
+                "tr": "Parola yöneticisi tüm hesaplarımda kullanılıyor; tekrar eden parola kalmadı.",
+                "en": "A password manager is used for all my accounts; no reused passwords remain."
+              },
+              {
+                "tr": "Telefonumda ekran kilidi ve şifreleme açık; bildirim önizlemeleri kapalı.",
+                "en": "My phone has screen lock and encryption enabled, with notification previews off."
+              },
+              {
+                "tr": "Özel, iş ve alışveriş hesaplarım ayrı e-posta adresleri ve tarayıcı profilleri kullanıyor.",
+                "en": "My private, work, and shopping accounts use separate email addresses and browser profiles."
+              },
+              {
+                "tr": "Kritik hesaplarımda SMS yerine uygulama tabanlı 2FA veya donanım anahtarı var; operatör hesabımda PIN var.",
+                "en": "Critical accounts use app-based 2FA or a hardware key instead of SMS; my carrier account has a PIN."
+              },
+              {
+                "tr": "Hassas mesajlar için uçtan uca şifreli bir kanal kullanıyorum ve karşı tarafın güvenlik numarasını doğruladım.",
+                "en": "I use an end-to-end encrypted channel for sensitive messages and verified the other party's safety number."
+              },
+              {
+                "tr": "Bulut yedeklerim şifreli veya çevrimdışı; aile fotoğraflarından GPS meta verisini temizliyorum.",
+                "en": "My cloud backups are encrypted or offline; I strip GPS metadata from family photos."
+              },
+              {
+                "tr": "Sosyal medyada ev adresi, plaka, biniş kartı ve günlük rutinimi paylaşmıyorum; eski hesapları temizledim.",
+                "en": "On social media I do not share my home address, licence plate, boarding passes, or daily routine; I cleaned old accounts."
+              },
+              {
+                "tr": "Bir cihaz veya hesap ihlalinde ilk 30 dakikada ne yapacağımı ve kime haber vereceğimi biliyorum.",
+                "en": "I know what to do and whom to contact in the first 30 minutes of a device or account compromise."
+              },
+              {
+                "tr": "Seyahat öncesi minimal cihaz, şifreli yedek ve oturum kapatma kontrol listem hazır.",
+                "en": "My pre-travel checklist for a minimal device, encrypted backup, and closing sessions is ready."
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "article.html?id=privacy-and-security-guide",
+                "external": false,
+                "label": {
+                  "tr": "Gizlilik ve güvenlik rehberi",
+                  "en": "Privacy and security guide"
+                },
+                "text": {
+                  "tr": "Tehdit modeli, parola yöneticileri, tarayıcı, VPN/Tor, şifreleme ve olay müdahalesi için adım adım temel rehber.",
+                  "en": "A step-by-step foundation on threat modelling, password managers, browsers, VPN/Tor, encryption, and incident response."
+                }
+              },
+              {
+                "href": "article.html?id=free-your-phone-android-guide",
+                "external": false,
+                "label": {
+                  "tr": "Telefonunu özgürleştir",
+                  "en": "Free your phone"
+                },
+                "text": {
+                  "tr": "GrapheneOS, LineageOS, TWRP ve GSI ile Android telefonunuzda gizlilik ve kontrolü artırma rehberi.",
+                  "en": "A guide to increasing privacy and control on Android with GrapheneOS, LineageOS, TWRP, and GSI."
+                }
+              },
+              {
+                "href": "article.html?id=build-your-own-home-server",
+                "external": false,
+                "label": {
+                  "tr": "Kendi ev sunucunu kur",
+                  "en": "Build your own home server"
+                },
+                "text": {
+                  "tr": "Verilerinizi bulut şirketlerinden alıp şifreli olarak kendi sunucunuzda saklamak için pratik altyapı rehberi.",
+                  "en": "A practical infrastructure guide to move data off cloud companies and keep it encrypted on your own server."
+                }
+              },
+              {
+                "href": "category.html?k=privacy",
+                "external": false,
+                "label": {
+                  "tr": "Gizlilik ve güvenlik uygulamaları",
+                  "en": "Privacy and security apps"
+                },
+                "text": {
+                  "tr": "Parola yöneticileri, şifreleme araçları, güvenli mesajlaşma ve diğer açık kaynak gizlilik uygulamalarını karşılaştırın.",
+                  "en": "Compare password managers, encryption tools, secure messengers, and other open-source privacy apps."
+                }
+              }
+            ]
+          },
+          {
+            "type": "cta",
+            "title": {
+              "tr": "İlk adımı bugün atın",
+              "en": "Take the first step today"
+            },
+            "text": {
+              "tr": "Tüm rehberi aynı gün uygulamak zorunda değilsiniz. Birincil e-posta hesabınızda güçlü parola ve 2FA'yı açın, telefonunuzun ekran kilidini güçlendirin ve güvenilir bir parola yöneticisi seçin. Ardından gizlilik ve güvenlik rehberiyle devam edin.",
+              "en": "You do not have to apply the whole guide in one day. Enable a strong password and 2FA on your primary email, strengthen your phone lock screen, and choose a trustworthy password manager. Continue with the privacy and security guide afterwards."
+            },
+            "actions": [
+              {
+                "href": "article.html?id=privacy-and-security-guide",
+                "icon": "shield-check",
+                "label": {
+                  "tr": "Gizlilik ve güvenlik rehberini aç",
+                  "en": "Open the privacy and security guide"
+                }
+              },
+              {
+                "href": "app-search.html",
+                "kind": "secondary",
+                "icon": "search",
+                "label": {
+                  "tr": "Gizlilik uygulamalarını ara",
+                  "en": "Search privacy apps"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Aşağıdaki iki ana video, operasyonel güvenliğin günlük hayatta nasıl uygulandığını farklı bakış açılarıyla anlatır. İlk video İngilizce olarak OPSEC temellerini 15 dakikada özetler; ikinci video Türkçe olarak OPSEC'in neden kritik olduğunu ve kötü alışkanlıkların nasıl açığa çıkardığını ele alır.",
+              "en": "The two main videos below explain how operational security is applied in daily life from different perspectives. The first summarizes OPSEC fundamentals in about 15 minutes in English; the second discusses in Turkish why OPSEC is critical and how bad habits expose people."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "rMSgnOYcEVE",
+                "url": "https://www.youtube.com/watch?v=rMSgnOYcEVE",
+                "title": {
+                  "tr": "Learn OpSec Fundamentals in 15 Minutes!",
+                  "en": "Learn OpSec Fundamentals in 15 Minutes!"
+                },
+                "source": {
+                  "tr": "Sam Bent (İngilizce)",
+                  "en": "Sam Bent (English)"
+                },
+                "description": {
+                  "tr": "OPSEC kavramını, tehdit modeli düşüncesini ve günlük alışkanlıklarda dikkat edilmesi gerekenleri İngilizce olarak hızlıca anlatır.",
+                  "en": "A fast English introduction to the OPSEC concept, threat-model thinking, and what to watch in daily habits."
+                }
+              },
+              {
+                "id": "T1J8HCDwCpU",
+                "url": "https://www.youtube.com/watch?v=T1J8HCDwCpU",
+                "title": {
+                  "tr": "OPSEC 'siz OLMAZZ | Dark Web' in En Önemli Konusunu Anlattım",
+                  "en": "OPSEC 'siz OLMAZZ | Dark Web' in En Önemli Konusunu Anlattım"
+                },
+                "source": {
+                  "tr": "Siber Truck (Türkçe)",
+                  "en": "Siber Truck (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe anlatımla OPSEC'in neden en önemli güvenlik konularından biri olduğunu ve dijital izlerin nasıl birleştiğini örneklerle açıklar.",
+                  "en": "Explains in Turkish why OPSEC is one of the most important security topics and how digital traces combine, with examples."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak bir özel dedektifin gözünden kişisel veri güvenliğini ve OPSEC 101 temellerini anlatır; ikincisi Türkçe olarak güvenlik ve gizlilik ayarlarını adım adım inceler.",
+              "en": "Two extras: the first covers personal data security and OPSEC 101 from a private investigator's perspective in English; the second walks through security and privacy settings step by step in Turkish."
+            },
+            "items": [
+              {
+                "id": "LsxToz0t5ow",
+                "url": "https://www.youtube.com/watch?v=LsxToz0t5ow",
+                "title": {
+                  "tr": "Private Investigator's Guide To Personal Data Security (OPSEC 101)",
+                  "en": "Private Investigator's Guide To Personal Data Security (OPSEC 101)"
+                },
+                "source": {
+                  "tr": "CRUXNET (İngilizce)",
+                  "en": "CRUXNET (English)"
+                },
+                "description": {
+                  "tr": "Açık kaynaklardan kişisel bilgi toplamanın nasıl yapıldığını ve buna karşı hangi OPSEC alışkanlıklarının koruyacağını anlatır.",
+                  "en": "Explains how personal information is gathered from public sources and which OPSEC habits protect against it."
+                }
+              },
+              {
+                "id": "Zh9L226Wpoo",
+                "url": "https://www.youtube.com/watch?v=Zh9L226Wpoo",
+                "title": {
+                  "tr": "Güvenlik ve Gizlilik Ayarları Kapsamlı Rehber: Adım Adım İnceleme",
+                  "en": "Güvenlik ve Gizlilik Ayarları Kapsamlı Rehber: Adım Adım İnceleme"
+                },
+                "source": {
+                  "tr": "Onur Gürel (Türkçe)",
+                  "en": "Onur Gürel (Turkish)"
+                },
+                "description": {
+                  "tr": "Hesaplar, cihazlar ve uygulamalardaki güvenlik ve gizlilik ayarlarını Türkçe olarak adım adım gözden geçirir.",
+                  "en": "Reviews security and privacy settings across accounts, devices, and apps step by step in Turkish."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Tehdit modeli, güvenli iletişim, anonimlik araçları ve olay müdahalesi konularında daha derin ve güncel kaynaklara ulaşmak için aşağıdaki sekiz güvenilir bağlantıyı kullanabilirsiniz. Yüksek riskli durumlarda yerel uzman kuruluşlara ve yardım hatlarına başvurmayı ihmal etmeyin.",
+              "en": "Use the eight trusted links below for deeper and current resources on threat modelling, secure communication, anonymity tools, and incident response. In high-risk situations, do not hesitate to contact local specialist organisations and helplines."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://ssd.eff.org/",
+                "external": true,
+                "label": "EFF — Surveillance Self-Defense",
+                "text": {
+                  "tr": "Tehdit modeli, güvenli iletişim ve cihaz güvenliği için senaryo bazlı, çok dilli rehberler.",
+                  "en": "Scenario-based, multilingual guides on threat modelling, secure communication, and device security."
+                }
+              },
+              {
+                "href": "https://www.torproject.org/",
+                "external": true,
+                "label": "Tor Project",
+                "text": {
+                  "tr": "Tor Browser, Tor ağı ve anonimlik araçlarının resmî indirme ve belge kaynağı.",
+                  "en": "The official source for Tor Browser, the Tor network, and anonymity tool documentation."
+                }
+              },
+              {
+                "href": "https://tails.net/",
+                "external": true,
+                "label": "Tails",
+                "text": {
+                  "tr": "USB'den başlatılan amnezik işletim sistemi ve güvenli anonim oturum belgeleri.",
+                  "en": "Documentation for the amnesic operating system booted from USB for safer anonymous sessions."
+                }
+              },
+              {
+                "href": "https://www.qubes-os.org/",
+                "external": true,
+                "label": "Qubes OS",
+                "text": {
+                  "tr": "Bölmelendirme odaklı, sanal makinelerle izole edilmiş masaüstü işletim sistemi.",
+                  "en": "A compartmentalisation-focused desktop operating system isolated through virtual machines."
+                }
+              },
+              {
+                "href": "https://www.privacyguides.org/",
+                "external": true,
+                "label": "Privacy Guides",
+                "text": {
+                  "tr": "Gizlilik araçları, tarayıcılar, mesajlaşma ve işletim sistemleri için topluluk tarafından güncellenen karşılaştırmalar.",
+                  "en": "Community-maintained comparisons of privacy tools, browsers, messengers, and operating systems."
+                }
+              },
+              {
+                "href": "https://www.accessnow.org/help/",
+                "external": true,
+                "label": "Access Now — Digital Security Helpline",
+                "text": {
+                  "tr": "Aktivisyenler, gazeteciler ve risk altındaki kişiler için ücretsiz, çok dilli dijital güvenlik yardım hattı.",
+                  "en": "A free, multilingual digital-security helpline for activists, journalists, and people at risk."
+                }
+              },
+              {
+                "href": "https://freedom.press/",
+                "external": true,
+                "label": "Freedom of the Press Foundation",
+                "text": {
+                  "tr": "Gazeteciler için dijital güvenlik eğitimleri, SecureDrop ve kaynak koruma kaynakları.",
+                  "en": "Digital security training, SecureDrop, and source-protection resources for journalists."
+                }
+              },
+              {
+                "href": "https://haveibeenpwned.com/",
+                "external": true,
+                "label": "Have I Been Pwned",
+                "text": {
+                  "tr": "E-posta adresinizin veri ihlallerinde yer alıp almadığını kontrol etmenizi sağlayan servis.",
+                  "en": "A service to check whether your email address appears in known data breaches."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]);
