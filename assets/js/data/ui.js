@@ -164,7 +164,7 @@ LP.data.setUi({
       toolDistrosText: "Masaüstü ve sunucu için 60 dağıtımın tanıtımı; tabanı, paket yöneticisi, masaüstü ortamı, kolaylık düzeyi ve kimler için uygun olduğu.",
       toolDistrosCta: "Dağıtımları incele",
       toolChooserTitle: "Linuxunu Seç",
-      toolChooserText: "8 soruluk hızlı test ya da 18 soruluk detaylı test. Sonuçta en uygun beş dağıtım, uyum oranı, gerekçeleri ve paylaşılabilir kartıyla.",
+      toolChooserText: "10 soruluk hızlı test ya da 20 soruluk detaylı test. Sonuçta en uygun beş dağıtım, uyum oranı, gerekçeleri ve paylaşılabilir kartıyla.",
       toolChooserCta: "Testi başlat",
       toolSearchTitle: "Uygulama Ara",
       toolSearchText: "Bir uygulamanın adını yazın; Flathub dizininde olup olmadığını, kurulum komutunu ve varsa açık kaynak alternatiflerini görün.",
@@ -384,7 +384,7 @@ LP.data.setUi({
       chooseNote:
         "Ubuntu da geniş topluluğu ve zengin belgeleriyle güçlü bir seçenektir. Ancak Canonical bağlantısı nedeniyle PickFOSS önerilerinde ikinci planda tutulur; dağıtımlar listesinde yer almaya devam eder.",
       chooseCta: "Dağıtımları karşılaştır",
-      chooserCta: "8 ya da 18 soruda sana uygun olanı bul",
+      chooserCta: "10 ya da 20 soruda sana uygun olanı bul",
       chooseDistroCta: "İncele",
       startEyebrow: "İlk adımlar",
       startTitle: "Özgür yazılıma nasıl başlanır?",
@@ -400,7 +400,7 @@ LP.data.setUi({
         "Bir uygulamanın Linux'ta olup olmadığını merak ederseniz Uygulama Ara sayfasında arayın; yoksa özgür alternatiflerini görün.",
       ctaTitle: "Özgür yazılımı keşfetmeye hazır mısınız?",
       ctaText:
-        "Kategorilerden günlük işlerinize uygun uygulamaları bulun, dağıtımları karşılaştırın veya 8 ya da 18 soruluk seçiciyle size en yakın Linux'u öğrenin.",
+        "Kategorilerden günlük işlerinize uygun uygulamaları bulun, dağıtımları karşılaştırın veya 10 ya da 20 soruluk seçiciyle size en yakın Linux'u öğrenin.",
       ctaPrimary: "Kategorilere göz at",
       ctaSecondary: "Linuxunu Seç",
       ctaTertiary: "Uygulama Ara"
@@ -459,7 +459,7 @@ LP.data.setUi({
       introP1:
         "PickFOSS; Linux dağıtımlarında günlük işlerinizi görecek açık kaynak uygulamaları tek bir düzen içinde toplar. Her kayıt; kısa bir tanıtım, lisans bilgisi, resmî bağlantılar, dağıtıma göre kurulum komutları ve temel kullanım notları içerir.",
       introP2:
-        "Amaç yeni bir paket deposu ya da mağaza oluşturmak değil; var olan, bakımı süren ve lisansı açık projeleri anlaşılır biçimde karşılaştırmak. Rehber; uygulama kataloğunun yanında dağıtım karşılaştırması, 8 ya da 18 soruluk dağıtım seçici ve Flathub destekli uygulama araması da sunar. Çevrimdışı da çalışır; tüm içerik ve arayüz dosyaları yereldir.",
+        "Amaç yeni bir paket deposu ya da mağaza oluşturmak değil; var olan, bakımı süren ve lisansı açık projeleri anlaşılır biçimde karşılaştırmak. Rehber; uygulama kataloğunun yanında dağıtım karşılaştırması, 10 ya da 20 soruluk dağıtım seçici ve Flathub destekli uygulama araması da sunar. Çevrimdışı da çalışır; tüm içerik ve arayüz dosyaları yereldir.",
       fossTitle: "Özgür yazılımın dört özgürlüğü",
       fossP1:
         "Özgür yazılım bir fiyat değil, bir özgürlük meselesidir. Free Software Foundation'ın tanımına göre bir programın özgür sayılması için dört temel özgürlüğü sağlaması gerekir:",
@@ -501,7 +501,7 @@ LP.data.setUi({
         "Altmış Linux dağıtımının tabanı, paket yöneticisi, masaüstü ortamı, kolaylık düzeyi ve kimlere uygun olduğu tek yerde.",
       feature3Title: "Linuxunu Seç",
       feature3Text:
-        "8 soruluk hızlı ya da 18 soruluk detaylı testle en uygun beş dağıtımı gerekçeleriyle sıralayan, sonucu paylaşılabilir kartla sunan seçici.",
+        "10 soruluk hızlı ya da 20 soruluk detaylı testle en uygun beş dağıtımı gerekçeleriyle sıralayan, sonucu paylaşılabilir kartla sunan seçici.",
       feature4Title: "Uygulama Ara",
       feature4Text:
         "Flathub dizininde canlı arama; bulunamayan uygulamalar için açık kaynak alternatifler ve kopyalanabilir kurulum komutları.",
@@ -654,7 +654,8 @@ LP.data.setUi({
         cybersecurity: "Ağ/siber güvenlik",
         public: "Kamu ve kurum",
         learning: "Öğrenme",
-        oldPc: "Eski bilgisayarlar"
+        oldPc: "Eski bilgisayarlar",
+        mixed: "Karma kullanım"
       },
       hardware: {
         low: "Düşük donanım",
@@ -689,22 +690,22 @@ LP.data.setUi({
 
     chooser: {
       title: "Linuxunu Seç",
-      lead: "Kullanım alışkanlıklarınıza ve donanımınıza göre size en uygun Linux dağıtımını bulun. İsterseniz 8 soruluk hızlı testi, isterseniz 18 soruluk detaylı testi çözün; sonunda en yüksek uyumu yakalayan beş dağıtım gerekçeleriyle listelenir.",
+      lead: "Kullanım alışkanlıklarınıza ve donanımınıza göre size en uygun Linux dağıtımını bulun. İsterseniz 10 soruluk hızlı testi, isterseniz 20 soruluk detaylı testi çözün; sonunda en yüksek uyumu yakalayan beş dağıtım gerekçeleriyle listelenir.",
       introTitle: "Nasıl çalışır?",
-      introPoint1: "Hızlı test 8 soru, detaylı test 18 soru.",
+      introPoint1: "Hızlı test 10 soru, detaylı test 20 soru.",
       introPoint2: "Yanıtlar yalnızca tarayıcınızda işlenir; siz paylaşmadıkça hiçbir yere gönderilmez.",
       introPoint3: "Sonunda en uygun beş dağıtımı uyum yüzdesi ve gerekçeleriyle görürsünüz; sonucu tek tıkla paylaşabilirsiniz.",
       start: "Testi başlat",
       startSimple: "Teste başla",
-      startSimpleMeta: "8 soru · yaklaşık 1 dakika",
+      startSimpleMeta: "10 soru · yaklaşık 2 dakika",
       simpleTitle: "Hızlı test",
       simpleDesc: "Birkaç temel soruyla hızlıca size en uygun beş dağıtımı görün.",
       startDetailed: "Detaylı teste başla",
-      startDetailedMeta: "18 soru · yaklaşık 3 dakika",
+      startDetailedMeta: "20 soru · yaklaşık 5 dakika",
       detailedTitle: "Detaylı test",
       detailedDesc: "Paket yöneticisi, özelleştirme, özgür yazılım, erişilebilirlik ve daha fazlasıyla daha isabetli bir sonuç alın.",
-      modeSimpleBadge: "Hızlı test · 8 soru",
-      modeDetailedBadge: "Detaylı test · 18 soru",
+      modeSimpleBadge: "Hızlı test · 10 soru",
+      modeDetailedBadge: "Detaylı test · 20 soru",
       simpleLabel: "Hızlı test",
       detailedLabel: "Detaylı test",
       sharedLoaded: "Paylaşılan sonuç yüklendi.",
@@ -726,8 +727,8 @@ LP.data.setUi({
       shareNote: "Bağlantıyı açan kişi aynı yanıtlarla aynı sonucu görür. Yanıtlarınız sunucuya gönderilmez.",
       shareCardAlt: "PickFOSS Linux seçici sonuç kartı",
       shareCardHeadline: "Sana en uygun 5 Linux dağıtımı",
-      shareCardSubSimple: "8 soruluk hızlı test sonucu",
-      shareCardSubDetailed: "18 soruluk detaylı test sonucu",
+      shareCardSubSimple: "10 soruluk hızlı test sonucu",
+      shareCardSubDetailed: "20 soruluk detaylı test sonucu",
       shareCardFooter: "Sen de dene: pickfoss.github.io/chooser",
       shareCardBrand: "PickFOSS — bağımsız açık kaynak ve Linux rehberi",
       shareCardMatch: "uyum",
@@ -766,6 +767,11 @@ LP.data.setUi({
       reasonPrivacy: "Gizlilik ve güvenlik odaklı kullanım için uygundur.",
       reasonPurpose: "{purpose} için uygun bir seçimdir.",
       reasonBalanced: "Dengeli özellikleriyle yanıtlarınızın çoğuyla örtüşür.",
+      reasonMixed: "İş, oyun ve günlük kullanımı birlikte karşılayan dengeli bir dağıtımdır.",
+      reasonGamingCompetitive: "Rekabetçi oyunlar için güncel sürücüler ve performans araçlarıyla gelir.",
+      reasonGamingCasual: "Steam ve Proton oyunları için hazır bir masaüstü deneyimi sunar.",
+      reasonLowMaintenance: "Kurulumu ve günlük bakımı kolaydır; teknik uğraş gerektirmez.",
+      reasonMaintenanceHigh: "Bakım, ince ayar ve yeni sürümleri deneme konusunda yüksek esneklik verir.",
       reasonSupport: "Uzun süreli destek ve kurumsal süreklilik sunar.",
       reasonFresh: "Güncel yazılım ve hızlı güncelleme akışı sunar.",
       reasonAtomic: "Güncellemeleri geri alınabilir, imaja dayalı bir yapı kullanır.",
@@ -791,7 +797,9 @@ LP.data.setUi({
         "release",
         "privacy",
         "support",
-        "atomic"
+        "gaming",
+        "maintenance",
+        "windowsApps"
       ],
       questions: [
         {
@@ -818,7 +826,7 @@ LP.data.setUi({
         {
           id: "purpose",
           type: "multi",
-          max: 3,
+          max: 4,
           title: "Bilgisayarı ağırlıklı olarak ne için kullanacaksınız?",
           options: [
             {
@@ -875,6 +883,11 @@ LP.data.setUi({
               value: "oldPc",
               label: "Eski bilgisayarı canlandırmak",
               desc: "Eski veya düşük donanımlı bir bilgisayarı akıcı biçimde kullanmak."
+            },
+            {
+              value: "mixed",
+              label: "Karma",
+              desc: "Hem iş (ağ, yazılım, kamu), hem oyun hem de günlük kullanım birlikte."
             }
           ]
         },
@@ -1249,6 +1262,48 @@ LP.data.setUi({
               desc: "Topluluk desteğiyle idare ederim."
             }
           ]
+        },
+        {
+          id: "gaming",
+          title: "Oyun oynamayı düşünüyor musunuz?",
+          options: [
+            {
+              value: "competitive",
+              label: "Evet, rekabetçi veya online oyunlar",
+              desc: "Anti-cheat uyumluluğu, yüksek FPS, güncel ekran kartı sürücüleri ve düşük gecikme benim için önemli."
+            },
+            {
+              value: "casual",
+              label: "Evet, ara sıra veya hikâyeli oyunlar",
+              desc: "Steam ve Proton oyunları çalışsın yeter; her oyunda en yüksek performans şart değil."
+            },
+            {
+              value: "none",
+              label: "Hayır, oyun oynamıyorum",
+              desc: "Oyun benim için belirleyici değil."
+            }
+          ]
+        },
+        {
+          id: "maintenance",
+          title: "Bakım ve güncellemeler için ne kadar zaman ayırabilirsiniz?",
+          options: [
+            {
+              value: "low",
+              label: "Az zamanım var, kur ve unut olsun",
+              desc: "Güncellemeler güvenli ve otomatik ilerlesin, beni teknik ayrıntılarla uğraştırmasın."
+            },
+            {
+              value: "medium",
+              label: "Gerektiğinde ilgilenirim",
+              desc: "Ayda birkaç kez güncelleme ve küçük ayarlarla ilgilenebilirim."
+            },
+            {
+              value: "high",
+              label: "Bakım ve ince ayar hoşuma gider",
+              desc: "Sistemle yakından ilgilenmek, yeni sürümleri denemek ve gerektiğinde düzeltmek isterim."
+            }
+          ]
         }
       ]
     },
@@ -1470,7 +1525,7 @@ LP.data.setUi({
       toolDistrosText: "Sixty distributions for desktop and server: their base, package manager, desktop environment, ease of use, and who they suit.",
       toolDistrosCta: "Browse distributions",
       toolChooserTitle: "Choose Your Linux",
-      toolChooserText: "An 8-question quick quiz or an 18-question detailed one. The result lists your top five distros with match scores, reasons, and a shareable card.",
+      toolChooserText: "A 10-question quick quiz or a 20-question detailed one. The result lists your top five distros with match scores, reasons, and a shareable card.",
       toolChooserCta: "Start the quiz",
       toolSearchTitle: "Find an App",
       toolSearchText: "Type an app name to check whether it is on the Flathub index, copy its install command, and see open-source alternatives when it is not.",
@@ -1688,7 +1743,7 @@ LP.data.setUi({
       chooseNote:
         "Ubuntu is also a strong option with a large community and extensive documentation. However, because of its Canonical ties it is kept in the background in PickFOSS suggestions; it remains available in the distributions list.",
       chooseCta: "Compare distributions",
-      chooserCta: "Find your match in 8 or 18 questions",
+      chooserCta: "Find your match in 10 or 20 questions",
       chooseDistroCta: "Explore",
       startEyebrow: "First steps",
       startTitle: "How do you get started with free software?",
@@ -1704,7 +1759,7 @@ LP.data.setUi({
         "If you wonder whether an app is available on Linux, search for it on the Find an App page; if it is not, see the free alternatives.",
       ctaTitle: "Ready to explore free software?",
       ctaText:
-        "Find applications for your daily work in the categories, compare distributions, or take the 8 or 18-question quiz to see which Linux fits you best.",
+        "Find applications for your daily work in the categories, compare distributions, or take the 10 or 20-question quiz to see which Linux fits you best.",
       ctaPrimary: "Browse categories",
       ctaSecondary: "Choose Your Linux",
       ctaTertiary: "Find an App"
@@ -1763,7 +1818,7 @@ LP.data.setUi({
       introP1:
         "PickFOSS brings together open-source applications that cover everyday work on Linux distributions. Every entry includes a short summary, licence information, official links, distribution-specific install commands, and basic usage notes.",
       introP2:
-        "The goal is not to build another package repository or store, but to compare existing, maintained, openly licensed projects in a readable format. Alongside the app catalogue, the guide also offers a distribution comparison, an 8 or 18-question distro chooser, and Flathub-powered app search. It works offline too: all content and interface files are local.",
+        "The goal is not to build another package repository or store, but to compare existing, maintained, openly licensed projects in a readable format. Alongside the app catalogue, the guide also offers a distribution comparison, a 10 or 20-question distro chooser, and Flathub-powered app search. It works offline too: all content and interface files are local.",
       fossTitle: "The four freedoms of free software",
       fossP1:
         "Free software is about liberty, not price. According to the Free Software Foundation, a program is free software if it grants four essential freedoms:",
@@ -1805,7 +1860,7 @@ LP.data.setUi({
         "Sixty Linux distributions with their base, package manager, desktop environment, ease of use, and who they suit in one place.",
       feature3Title: "Choose Your Linux",
       feature3Text:
-        "A chooser with an 8-question quick quiz and an 18-question detailed quiz that ranks your best five distributions with reasons and offers a shareable result card.",
+        "A chooser with a 10-question quick quiz and a 20-question detailed quiz that ranks your best five distributions with reasons and offers a shareable result card.",
       feature4Title: "Find an App",
       feature4Text:
         "Live search across the Flathub index, with open-source alternatives for missing apps and copyable install commands.",
@@ -1958,7 +2013,8 @@ LP.data.setUi({
         cybersecurity: "Network & cybersecurity",
         public: "Public sector",
         learning: "Learning",
-        oldPc: "Older computers"
+        oldPc: "Older computers",
+        mixed: "Mixed use"
       },
       hardware: {
         low: "Low-end hardware",
@@ -1993,22 +2049,22 @@ LP.data.setUi({
 
     chooser: {
       title: "Choose Your Linux",
-      lead: "Find the Linux distribution that fits your habits and hardware. Take the 8-question quick quiz or the 18-question detailed one and get your five closest matches with the reasons behind them.",
+      lead: "Find the Linux distribution that fits your habits and hardware. Take the 10-question quick quiz or the 20-question detailed one and get your five closest matches with the reasons behind them.",
       introTitle: "How it works",
-      introPoint1: "The quick quiz has 8 questions and the detailed one has 18.",
+      introPoint1: "The quick quiz has 10 questions and the detailed one has 20.",
       introPoint2: "Answers are processed only in your browser and are never sent anywhere unless you share them.",
       introPoint3: "At the end you see your top five distributions with match scores and reasons, and you can share the result in one click.",
       start: "Start the quiz",
       startSimple: "Start the quiz",
-      startSimpleMeta: "8 questions · about 1 minute",
+      startSimpleMeta: "10 questions · about 2 minutes",
       simpleTitle: "Quick quiz",
       simpleDesc: "Answer a few key questions and quickly see your five closest matches.",
       startDetailed: "Start the detailed quiz",
-      startDetailedMeta: "18 questions · about 3 minutes",
+      startDetailedMeta: "20 questions · about 5 minutes",
       detailedTitle: "Detailed quiz",
       detailedDesc: "Get a more accurate result with package manager, customisation, free software, accessibility and more.",
-      modeSimpleBadge: "Quick quiz · 8 questions",
-      modeDetailedBadge: "Detailed quiz · 18 questions",
+      modeSimpleBadge: "Quick quiz · 10 questions",
+      modeDetailedBadge: "Detailed quiz · 20 questions",
       simpleLabel: "Quick quiz",
       detailedLabel: "Detailed quiz",
       sharedLoaded: "Shared result loaded.",
@@ -2030,8 +2086,8 @@ LP.data.setUi({
       shareNote: "Whoever opens the link sees the same result from the same answers. Your answers are never sent to a server.",
       shareCardAlt: "PickFOSS Linux chooser result card",
       shareCardHeadline: "Your top 5 Linux distributions",
-      shareCardSubSimple: "Result of the 8-question quick quiz",
-      shareCardSubDetailed: "Result of the 18-question detailed quiz",
+      shareCardSubSimple: "Result of the 10-question quick quiz",
+      shareCardSubDetailed: "Result of the 20-question detailed quiz",
       shareCardFooter: "Try it yourself: pickfoss.github.io/chooser",
       shareCardBrand: "PickFOSS — independent open source and Linux guide",
       shareCardMatch: "match",
@@ -2070,6 +2126,11 @@ LP.data.setUi({
       reasonPrivacy: "Suitable for privacy- and security-focused use.",
       reasonPurpose: "A fitting choice for {purpose}.",
       reasonBalanced: "Balanced traits that overlap with most of your answers.",
+      reasonMixed: "A balanced distribution that covers work, gaming, and everyday use together.",
+      reasonGamingCompetitive: "Ships current drivers and performance tools for competitive gaming.",
+      reasonGamingCasual: "Provides a ready desktop experience for Steam and Proton games.",
+      reasonLowMaintenance: "Easy to install and maintain day to day without technical fuss.",
+      reasonMaintenanceHigh: "Offers high flexibility for maintenance, fine-tuning, and trying new releases.",
       reasonSupport: "Offers long-term support and institutional continuity.",
       reasonFresh: "Provides current software and a fast update stream.",
       reasonAtomic: "Uses an image-based system with rollback-capable updates.",
@@ -2095,7 +2156,9 @@ LP.data.setUi({
         "release",
         "privacy",
         "support",
-        "atomic"
+        "gaming",
+        "maintenance",
+        "windowsApps"
       ],
       questions: [
         {
@@ -2122,7 +2185,7 @@ LP.data.setUi({
         {
           id: "purpose",
           type: "multi",
-          max: 3,
+          max: 4,
           title: "What will you mainly use the computer for?",
           options: [
             {
@@ -2179,6 +2242,11 @@ LP.data.setUi({
               value: "oldPc",
               label: "Reviving an old computer",
               desc: "Making an old or low-spec computer smooth to use again."
+            },
+            {
+              value: "mixed",
+              label: "Mixed",
+              desc: "Work (networking, software, public sector), gaming, and everyday use together."
             }
           ]
         },
@@ -2551,6 +2619,48 @@ LP.data.setUi({
               value: "no",
               label: "Not needed",
               desc: "I can manage with community support."
+            }
+          ]
+        },
+        {
+          id: "gaming",
+          title: "Do you plan to play games?",
+          options: [
+            {
+              value: "competitive",
+              label: "Yes, competitive or online games",
+              desc: "Anti-cheat compatibility, high FPS, current graphics drivers, and low latency matter to me."
+            },
+            {
+              value: "casual",
+              label: "Yes, occasional or story games",
+              desc: "Steam and Proton games should run; maximum performance in every title is not essential."
+            },
+            {
+              value: "none",
+              label: "No, I do not play games",
+              desc: "Gaming is not a deciding factor for me."
+            }
+          ]
+        },
+        {
+          id: "maintenance",
+          title: "How much time can you give to maintenance and updates?",
+          options: [
+            {
+              value: "low",
+              label: "Little time: install and forget",
+              desc: "Updates should be safe and automatic without dragging me into technical details."
+            },
+            {
+              value: "medium",
+              label: "I can deal with it when needed",
+              desc: "I can handle updates and small tweaks a few times a month."
+            },
+            {
+              value: "high",
+              label: "I enjoy maintenance and fine-tuning",
+              desc: "I want to stay close to the system, try new releases, and fix things when needed."
             }
           ]
         }

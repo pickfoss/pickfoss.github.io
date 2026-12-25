@@ -38,6 +38,10 @@ LP.pages.chooser = (function () {
 
   var CYBER_DISTROS = ["kali", "blackarch", "athena-os"];
   var REQUIRED_CYBER_DISTROS = ["kali", "blackarch"];
+  var MIXED_CORE_PURPOSES = ["everyday", "office", "gaming", "development", "public"];
+  var GAMING_STRONG = ["bazzite", "cachyos", "nobara", "steamos", "garuda", "pop-os"];
+  var PRIVACY_EXTREME = ["tails", "qubes", "whonix"];
+  var NICHE_DISTROS = ["kali", "blackarch", "athena-os", "tails", "qubes", "whonix", "steamos"];
 
   var BASE_MAP = {
     apt: ["debian", "ubuntu"],
@@ -101,7 +105,7 @@ LP.pages.chooser = (function () {
       sessionStorage.setItem(
         CHOOSER_STATE_KEY,
         JSON.stringify({
-          v: 1,
+          v: 2,
           mode: state.mode,
           stage: state.stage,
           index: state.index,
@@ -130,7 +134,7 @@ LP.pages.chooser = (function () {
       var raw = sessionStorage.getItem(CHOOSER_STATE_KEY);
       if (!raw) return false;
       var data = JSON.parse(raw);
-      if (!data || data.v !== 1) return false;
+      if (!data || data.v !== 2) return false;
       if (data.mode !== "simple" && data.mode !== "detailed") return false;
       if (data.stage !== "quiz" && data.stage !== "results") return false;
       var mode = data.mode;
@@ -231,8 +235,12 @@ LP.pages.chooser = (function () {
         return option.value;
       });
       if (q.type === "multi") {
+        var seen = {};
         var picked = list(value).filter(function (item) {
-          return typeof item === "string" && allowed.indexOf(item) !== -1;
+          if (typeof item !== "string" || allowed.indexOf(item) === -1) return false;
+          if (seen[item]) return false;
+          seen[item] = true;
+          return true;
         });
         if (q.max && picked.length > q.max) picked = picked.slice(0, q.max);
         if (picked.length) out[q.id] = picked;
@@ -345,6 +353,10 @@ LP.pages.chooser = (function () {
       ).filter(function (purpose) {
         return typeof purpose === "string" && purpose;
       });
+      var hasMixed = purposes.indexOf("mixed") !== -1;
+      var explicitPurposes = purposes.filter(function (purpose) {
+        return purpose !== "mixed";
+      });
       var exp = a.experience;
       var hw = a.hardware;
       var desk = a.desktop;
@@ -362,20 +374,29 @@ LP.pages.chooser = (function () {
       var diskSpace = a.diskSpace;
       var touchDevice = a.touchDevice;
       var paidSupport = a.paidSupport;
-      var wantsCyber = purposes.indexOf("cybersecurity") !== -1;
+      var gaming = a.gaming;
+      var maintenance = a.maintenance;
+      var wantsCyber = explicitPurposes.indexOf("cybersecurity") !== -1;
 
       var possible = 15;
-      purposes.forEach(function (p) {
+      explicitPurposes.forEach(function (p) {
         possible += PURPOSE_WEIGHTS[p] || 5;
       });
+      if (hasMixed) possible += MIXED_CORE_PURPOSES.length * 3 + 6;
+      if (wantsCyber) possible += 20;
       if (hw === "low") possible += 7;
       else if (hw === "mid" || hw === "high") possible += 4;
       if (DESK_MAP[desk]) possible += 8;
       if (rel === "stable") possible += 5;
       else if (rel === "rolling") possible += 6;
       if (pkg && pkg !== "none") possible += 6;
-      if (priv === "high") possible += 24;
+      if (priv === "high") possible += 20;
       else if (priv === "normal") possible += 3;
+      if (gaming === "competitive") possible += 10;
+      else if (gaming === "casual") possible += 4;
+      if (maintenance === "low") possible += 11;
+      else if (maintenance === "medium") possible += 2;
+      else if (maintenance === "high") possible += 8;
       if (tink === "high") possible += 2;
       if (support === "essential") possible += 8;
       else if (support === "nice") possible += 4;
@@ -448,7 +469,7 @@ LP.pages.chooser = (function () {
             }
           }
 
-          purposes.forEach(function (purpose) {
+          explicitPurposes.forEach(function (purpose) {
             var weight = PURPOSE_WEIGHTS[purpose] || 5;
             if (has(purpose)) {
               add(
@@ -462,14 +483,73 @@ LP.pages.chooser = (function () {
             }
           });
 
-          if (wantsCyber && isCyberDistro) {
-            add(row, 12);
+          if (hasMixed) {
+            var mixedHits = 0;
+            MIXED_CORE_PURPOSES.forEach(function (purpose) {
+              if (has(purpose)) {
+                mixedHits += 1;
+                row.score += 3;
+              }
+            });
+            if (mixedHits >= 4) {
+              add(row, 6, t("chooser.reasonMixed"), 9);
+            } else if (mixedHits === 3) {
+              add(row, 3, t("chooser.reasonMixed"), 6);
+            } else {
+              add(row, -3);
+              if (NICHE_DISTROS.indexOf(distro.id) !== -1) add(row, -3);
+            }
+          }
+
+          if (wantsCyber) {
+            if (isCyberDistro || has("cybersecurity")) {
+              add(row, 20);
+            } else {
+              add(row, -12);
+            }
+          }
+
+          if (gaming === "competitive") {
+            if (has("gaming")) {
+              add(row, 5, t("chooser.reasonGamingCompetitive"), 7);
+              if (GAMING_STRONG.indexOf(distro.id) !== -1) {
+                add(row, 5, t("chooser.reasonGamingCompetitive"), 9);
+              }
+            } else {
+              add(row, -3);
+            }
+          } else if (gaming === "casual") {
+            if (has("gaming")) {
+              add(row, 3, t("chooser.reasonGamingCasual"), 4);
+            } else if (has("everyday") && ease >= 4) {
+              add(row, 1);
+            }
+          } else if (gaming === "none") {
+            if (distro.id === "steamos") add(row, -2);
+          }
+
+          if (maintenance === "low") {
+            if (ease >= 5) add(row, 6, t("chooser.reasonLowMaintenance"), 6);
+            else if (ease === 4) add(row, 3, t("chooser.reasonLowMaintenance"), 3);
+            else if (ease <= 2) add(row, -6);
+            if (distro.atomic) add(row, 3, t("chooser.reasonAtomic"), 3);
+            if (distro.lts) add(row, 2, t("chooser.reasonSupport"), 2);
+          } else if (maintenance === "medium") {
+            if (ease === 3 || ease === 4) add(row, 2);
+            else if (ease <= 1) add(row, -2);
+          } else if (maintenance === "high") {
+            if (ease <= 2) add(row, 4, t("chooser.reasonMaintenanceHigh"), 4);
+            else if (ease === 3) add(row, 2);
+            if (distro.releaseStyle === "rolling") {
+              add(row, 3, t("chooser.reasonRolling"), 3);
+            }
+            if (distro.atomic) add(row, 1);
           }
 
           if (hw === "low") {
             if (distroHardware.indexOf("low") !== -1) {
               add(row, 7, t("chooser.reasonLowHardware"), 7);
-            } else if (distroHardware.indexOf("mid") === -1) {
+            } else {
               add(row, -4);
             }
           } else if (hw === "mid") {
@@ -536,13 +616,15 @@ LP.pages.chooser = (function () {
 
           if (priv === "high") {
             if (has("privacy")) {
-              add(row, 9, t("chooser.reasonPrivacy"), 9);
-              if (
-                distro.id === "tails" ||
-                distro.id === "qubes" ||
-                distro.id === "whonix"
-              ) {
-                add(row, 15, t("chooser.reasonPrivacy"), 15);
+              add(row, 8, t("chooser.reasonPrivacy"), 8);
+              if (PRIVACY_EXTREME.indexOf(distro.id) !== -1) {
+                if (explicitPurposes.indexOf("privacy") !== -1) {
+                  add(row, 12, t("chooser.reasonPrivacy"), 12);
+                } else if (exp === "advanced" && ease <= 3) {
+                  add(row, 6, t("chooser.reasonPrivacy"), 6);
+                } else {
+                  add(row, -4);
+                }
               }
             } else {
               add(row, -3);

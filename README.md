@@ -8,7 +8,7 @@
 
 **Prefer Turkish?** Click the **Türkçe README** button above or open [README.tr.md](README.tr.md).
 
-PickFOSS is an independent guide to free and open source software and Linux. It speaks English and Turkish. Right now it covers 660 hand picked apps, 60 Linux distros, 18 software categories, a growing library of in-depth guides and a Linux chooser with an 8 question quick quiz and an 18 question detailed one. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
+PickFOSS is an independent guide to free and open source software and Linux. It speaks English and Turkish. Right now it covers 660 hand picked apps, 60 Linux distros, 18 software categories, a growing library of in-depth guides and a Linux chooser with a 10 question quick quiz and a 20 question detailed one. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
 
 The site is hosted on GitHub Pages and it's fully static. Every push to `main` rebuilds it, checks the output and deploys. Add a guide, an app or a distro and it gets its own prerendered page, sitemap entry, RSS item and schema.org data on the next build.
 
@@ -22,7 +22,7 @@ The site is hosted on GitHub Pages and it's fully static. Every push to `main` r
 | Open source applications | 660 |
 | Linux distributions | 60 |
 | Software categories | 18 |
-| Linux chooser questions | 8 quick or 18 detailed |
+| Linux chooser questions | 10 quick or 20 detailed |
 | Languages | 2 (English at `/` and Turkish under `/tr/`) |
 | Indexable prerendered URLs | 1.522 (761 routes × 2 languages) |
 | Generated HTML pages | 1.523 (1.522 indexable pages plus `/404.html`) |
@@ -41,7 +41,7 @@ A quick look at what every page gives you. Every English URL has a Turkish twin 
 | Search | [`/search/`](https://pickfoss.github.io/search/) | [`/tr/search/`](https://pickfoss.github.io/tr/search/) | Instant search across the catalogue and Flathub. It shows app metadata, verified and catalogue badges, developer and licence info, install commands, a link to the PickFOSS guide and open source alternatives for proprietary tools. If Flathub can't be reached it falls back to an offline view. `?q=` queries work. |
 | Distributions | [`/distros/`](https://pickfoss.github.io/distros/) | [`/tr/distros/`](https://pickfoss.github.io/tr/distros/) | All 60 distros with base, package manager, desktop, release model, ease rating and best for labels. Quick filters for all, beginner, rolling, enterprise, privacy and gaming. Plus search, a recommended distros carousel, a Pardus badge and a link to the chooser. |
 | Distribution detail | `/distros/{distro-id}/` | `/tr/distros/{distro-id}/` | Overview, who the distro is for, highlights, first step advice, technical specs, official website, similar distros and a chooser call to action. |
-| Choose Your Linux | [`/chooser/`](https://pickfoss.github.io/chooser/) | [`/tr/chooser/`](https://pickfoss.github.io/tr/chooser/) | Two ways in: an 8 question quick quiz or an 18 question detailed quiz. The detailed mode adds package manager, customisation, free software policy, modern hardware and accessibility questions, including visual impairment. Both rank the top five matches with reasons and links, and every result has a share button that builds a PickFOSS branded card and a link that reproduces the same result. |
+| Choose Your Linux | [`/chooser/`](https://pickfoss.github.io/chooser/) | [`/tr/chooser/`](https://pickfoss.github.io/tr/chooser/) | Two ways in: a 10 question quick quiz or a 20 question detailed quiz. The detailed mode adds package manager, customisation, free software policy, modern hardware, gaming, maintenance and accessibility questions, including visual impairment. Both rank the top five matches with reasons and links, and every result has a share button that builds a PickFOSS branded card and a link that reproduces the same result. |
 | Why FOSS? | [`/why/`](https://pickfoss.github.io/why/) | [`/tr/why/`](https://pickfoss.github.io/tr/why/) | Seven linked sections: `#open-source` (terms and definitions), `#why-it-matters` (the four freedoms, benefits and a proprietary vs open source comparison), `#linux`, `#public-sector` (independence and migration), `#pardus`, `#choosing` and `#getting-started`. |
 | Articles & Guides | [`/articles/`](https://pickfoss.github.io/articles/) | [`/tr/articles/`](https://pickfoss.github.io/tr/articles/) | The guide library with pinned guides first, level badges, reading times and a featured guide panel. Links out to apps and distros. |
 | Guide detail | `/articles/{article-id}/` | `/tr/articles/{article-id}/` | Breadcrumb, title, level, reading time, publish and update dates, key points, table of contents, the full text, copyable code blocks, tables, callouts, embedded videos, external resources, sources, related guides and `Article` plus `BreadcrumbList` structured data. |
