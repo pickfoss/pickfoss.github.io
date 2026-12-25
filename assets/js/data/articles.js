@@ -2,7 +2,7 @@ window.LP = window.LP || {};
 
 LP.data.addArticles([
   {
-    id: "linux-kurulum-baslangic",
+    id: "linux-installation-guide",
     pinned: true,
     order: 1,
     icon: "download",
@@ -39,7 +39,7 @@ LP.data.addArticles([
     },
     sections: [
       {
-        id: "hazirlik",
+        id: "preparation",
         icon: "shield-check",
         title: {
           tr: "Kurulumdan önce: yedek, hedef ve donanım",
@@ -93,7 +93,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "usb-yazicilar",
+        id: "usb-writers",
         icon: "download",
         title: {
           tr: "USB'ye yazmak için hangi aracı seçmeli?",
@@ -197,7 +197,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "dagitim-secimi",
+        id: "choosing-a-distribution",
         icon: "layers",
         title: {
           tr: "Hangi Linux dağıtımını seçmelisiniz?",
@@ -283,7 +283,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "iso-dogrulama",
+        id: "iso-verification",
         icon: "check",
         title: {
           tr: "ISO dosyasını indirdikten sonra doğrulayın",
@@ -387,7 +387,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "disk-izinleri",
+        id: "disk-permissions",
         icon: "hard-drive",
         title: {
           tr: "Disk adları, /dev/sda ve izin hataları",
@@ -456,7 +456,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "canli-usb",
+        id: "live-usb",
         icon: "terminal",
         title: {
           tr: "Canlı USB'yi deneme ve kurulum türü",
@@ -571,7 +571,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ilk-acilis",
+        id: "first-boot",
         icon: "sparkles",
         title: {
           tr: "İlk açılış ve kurulum sonrası ayarlar",
@@ -679,7 +679,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "sorun-giderme",
+        id: "troubleshooting",
         icon: "alert-circle",
         title: {
           tr: "Sık karşılaşılan sorunlar ve çözümleri",
@@ -725,7 +725,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "kontrol-listesi",
+        id: "checklist",
         icon: "list",
         title: {
           tr: "Kurulum öncesi ve sonrası kontrol listesi",
@@ -787,7 +787,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "video-kaynaklari",
+        id: "video-resources",
         icon: "clapperboard",
         title: {
           tr: "Videolu kaynaklar ve rehberler",
@@ -887,7 +887,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ek-kaynaklar",
+        id: "additional-resources",
         icon: "link",
         title: {
           tr: "Ek kaynaklar ve güvenilir kaynaklar",
@@ -983,7 +983,7 @@ LP.data.addArticles([
     ]
   },
   {
-    id: "linux-kurulum-sonrasi-ilk-10-adim",
+    id: "linux-post-install-first-10-steps",
     pinned: true,
     order: 2,
     icon: "sparkles",
@@ -1020,7 +1020,7 @@ LP.data.addArticles([
     },
     sections: [
       {
-        id: "ilk-guncelleme",
+        id: "first-update",
         icon: "download",
         title: {
           tr: "1. Önce sistemi güncelleyin",
@@ -1106,7 +1106,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "suruculer",
+        id: "drivers",
         icon: "monitor",
         title: {
           tr: "2. Ekran kartı ve donanım sürücülerini doğrulayın",
@@ -1187,7 +1187,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "dil-klavye",
+        id: "language-keyboard",
         icon: "languages",
         title: {
           tr: "3. Dil, klavye, saat dilimi ve erişilebilirlik",
@@ -1323,7 +1323,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "temel-uygulamalar",
+        id: "essential-apps",
         icon: "grid-2x2",
         title: {
           tr: "5. Günlük kullanım için temel uygulama setini kurun",
@@ -1406,7 +1406,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "terminal-temelleri",
+        id: "terminal-basics",
         icon: "terminal",
         title: {
           tr: "6. Terminalde ilk adımlar: 10 temel komut",
@@ -1492,7 +1492,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "dosya-sistemi",
+        id: "filesystem",
         icon: "folder",
         title: {
           tr: "7. Dosya sistemi, ev dizini ve uygulama konumları",
@@ -1583,7 +1583,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "yedekleme",
+        id: "backups",
         icon: "archive",
         title: {
           tr: "8. Yedekleme ve sistem anlık görüntüleri",
@@ -1670,7 +1670,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "performans-gizlilik",
+        id: "performance-privacy",
         icon: "shield-check",
         title: {
           tr: "9. Performans, güvenlik ve gizlilik ayarları",
@@ -1756,7 +1756,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "windows-aliskanliklari",
+        id: "switching-from-windows",
         icon: "grid-2x2",
         title: {
           tr: "10. Windows alışkanlıklarının Linux karşılıkları",
@@ -1847,7 +1847,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "sorun-giderme",
+        id: "troubleshooting",
         icon: "alert-circle",
         title: {
           tr: "11. Kurulum sonrası sık karşılaşılan sorunlar",
@@ -1905,7 +1905,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "kontrol-listesi",
+        id: "checklist",
         icon: "list",
         title: {
           tr: "Kurulum sonrası kontrol listesi",
@@ -2000,7 +2000,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "video-kaynaklari",
+        id: "video-resources",
         icon: "clapperboard",
         title: {
           tr: "Videolu kaynaklar ve resmî belgeler",
@@ -2059,7 +2059,7 @@ LP.data.addArticles([
             },
             items: [
               {
-                href: "article.html?id=linux-kurulum-baslangic",
+                href: "article.html?id=linux-installation-guide",
                 label: { tr: "Linux kurulum rehberi", en: "Linux installation guide" },
                 text: { tr: "USB hazırlığından ilk açılışa kadar adım adım kurulum", en: "Step-by-step installation from USB preparation to first boot" }
               },
@@ -2137,7 +2137,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ek-kaynaklar",
+        id: "additional-resources",
         icon: "link",
         title: {
           tr: "Ek kaynaklar ve güvenilir kaynaklar",
@@ -2233,7 +2233,7 @@ LP.data.addArticles([
     ]
   },
   {
-    id: "kamu-kurumlari-acik-kaynak-gecis",
+    id: "public-sector-open-source-migration",
     pinned: true,
     order: 3,
     icon: "briefcase",
@@ -2270,7 +2270,7 @@ LP.data.addArticles([
     },
     sections: [
       {
-        id: "neden-bagimsizlik",
+        id: "why-independence",
         icon: "shield-check",
         title: {
           tr: "Neden bağımsızlık? Maliyetten önce egemenlik ve süreklilik",
@@ -2324,7 +2324,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "envanter",
+        id: "inventory",
         icon: "list",
         title: {
           tr: "1. Envanter: Ne kullanılıyor, kimin için, ne kadar kritik?",
@@ -2415,7 +2415,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "oncelik-matrisi",
+        id: "priority-matrix",
         icon: "grid-2x2",
         title: {
           tr: "2. Öncelik matrisi: Neyle başlamalı?",
@@ -2488,7 +2488,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "pardus-ekosistem",
+        id: "pardus-ecosystem",
         icon: "layers",
         title: {
           tr: "3. Pardus ve yerel destek ekosistemi",
@@ -2559,7 +2559,7 @@ LP.data.addArticles([
                 text: { tr: "Kamu kurumları için dönüşüm ve geçiş bilgileri", en: "Transformation and migration information for public institutions" }
               },
               {
-                href: "why.html#kamu",
+                href: "why.html#public-sector",
                 label: { tr: "Neden açık kaynak ve Linux?", en: "Why open source and Linux?" },
                 text: { tr: "Kamu kurumları için bağımsızlık ve açık kaynak gerekçeleri", en: "The sovereignty and open-source case for public institutions" }
               }
@@ -2675,7 +2675,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "altyapi",
+        id: "infrastructure",
         icon: "server",
         title: {
           tr: "5. Teknik altyapı: dizin, dosya, yazıcı ve ağ",
@@ -2762,7 +2762,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "uygulamalar-veri",
+        id: "apps-and-data",
         icon: "briefcase",
         title: {
           tr: "6. Uygulamalar, veri taşıma ve dosya biçimleri",
@@ -2847,7 +2847,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "guvenlik",
+        id: "security",
         icon: "lock",
         title: {
           tr: "7. Güvenlik, güncelleme ve yedekleme politikası",
@@ -2925,7 +2925,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "egitim-iletisim",
+        id: "training-communication",
         icon: "users",
         title: {
           tr: "8. Eğitim, iletişim ve değişim yönetimi",
@@ -3004,7 +3004,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "yol-haritasi",
+        id: "roadmap",
         icon: "calendar",
         title: {
           tr: "9. 12 aylık aşamalı yol haritası",
@@ -3081,7 +3081,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "butce-tedarik",
+        id: "budget-procurement",
         icon: "wallet",
         title: {
           tr: "10. Bütçe, tedarik ve sürdürülebilirlik",
@@ -3164,7 +3164,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "olcum-basari",
+        id: "metrics-success",
         icon: "activity",
         title: {
           tr: "11. Ölçüm ve başarı göstergeleri",
@@ -3243,7 +3243,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "riskler-hatalar",
+        id: "risks-pitfalls",
         icon: "alert-circle",
         title: {
           tr: "12. Sık yapılan hatalar ve riskler",
@@ -3303,7 +3303,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "kontrol-listesi",
+        id: "checklist",
         icon: "list",
         title: {
           tr: "İlk 90 gün için kontrol listesi",
@@ -3398,7 +3398,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "video-kaynaklari",
+        id: "video-resources",
         icon: "clapperboard",
         title: {
           tr: "Videolu kaynaklar ve resmî belgeler",
@@ -3457,7 +3457,7 @@ LP.data.addArticles([
             },
             items: [
               {
-                href: "article.html?id=linux-kurulum-sonrasi-ilk-10-adim",
+                href: "article.html?id=linux-post-install-first-10-steps",
                 label: { tr: "Kurulum sonrası ilk 10 adım", en: "The first 10 steps after installing Linux" },
                 text: { tr: "Güncellemelerden sürücülere, Flatpak'ten yedeklemeye kadar kurulum sonrası rehberi", en: "Post-install guide covering updates, drivers, Flatpak, backups, and more" }
               },
@@ -3535,7 +3535,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ek-kaynaklar",
+        id: "additional-resources",
         icon: "link",
         title: {
           tr: "Ek kaynaklar ve güvenilir kaynaklar",
@@ -3631,7 +3631,7 @@ LP.data.addArticles([
     ]
   },
   {
-    id: "yerel-yapay-zeka-acik-kaynak",
+    id: "run-open-source-ai-locally",
     order: 4,
     icon: "cpu",
     tone: "ink",
@@ -3667,7 +3667,7 @@ LP.data.addArticles([
     },
     sections: [
       {
-        id: "neden-yerel",
+        id: "why-local",
         icon: "shield-check",
         title: {
           tr: "Neden kendi bilgisayarında yapay zeka? Gizlilik, bağımsızlık ve maliyet",
@@ -3729,7 +3729,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "donanim",
+        id: "hardware",
         icon: "cpu",
         title: {
           tr: "Donanım: Hangi model bilgisayarınızda rahat çalışır?",
@@ -3812,7 +3812,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "acik-kaynak-model",
+        id: "open-source-models",
         icon: "package",
         title: {
           tr: "Açık kaynak model, açık ağırlık ve lisanslar",
@@ -3884,7 +3884,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "arac-secimi",
+        id: "tool-selection",
         icon: "layers",
         title: {
           tr: "Araç seçimi: Ollama, llama.cpp, Jan, GPT4All ve Open WebUI",
@@ -3979,7 +3979,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ollama-kurulum",
+        id: "ollama-setup",
         icon: "terminal",
         title: {
           tr: "Adım adım: Linux'ta Ollama ile ilk yerel modelinizi çalıştırın",
@@ -4077,7 +4077,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "grafik-arayuz",
+        id: "graphical-ui",
         icon: "monitor",
         title: {
           tr: "Terminalden çıkın: Jan, GPT4All ve Open WebUI ile sohbet arayüzü",
@@ -4145,7 +4145,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "model-secimi",
+        id: "model-selection",
         icon: "sparkles",
         title: {
           tr: "Model seçimi ve kuantizasyon: küçük ama işe yarar modeller",
@@ -4202,7 +4202,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "kendi-belgeleriniz",
+        id: "your-own-documents",
         icon: "database",
         title: {
           tr: "Kendi belgelerinizle konuşma: RAG ve yerel bilgi tabanı",
@@ -4285,7 +4285,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "diger-uretim",
+        id: "other-workflows",
         icon: "image",
         title: {
           tr: "Sadece sohbet değil: ses, görüntü ve kod üretimi",
@@ -4358,7 +4358,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "guvenlik",
+        id: "security",
         icon: "lock",
         title: {
           tr: "Güvenlik ve gizlilik: yerel olmak tek başına yeterli değil",
@@ -4428,7 +4428,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "sorun-giderme",
+        id: "troubleshooting",
         icon: "alert-circle",
         title: {
           tr: "Sık karşılaşılan hatalar ve çözümleri",
@@ -4487,7 +4487,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "kontrol-listesi",
+        id: "checklist",
         icon: "list",
         title: {
           tr: "Kurulum sonrası kontrol listesi ve ileri adımlar",
@@ -4564,7 +4564,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "video-kaynaklari",
+        id: "video-resources",
         icon: "clapperboard",
         title: {
           tr: "Videolu kaynaklar ve resmî belgeler",
@@ -4726,7 +4726,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ek-kaynaklar",
+        id: "additional-resources",
         icon: "link",
         title: {
           tr: "Ek kaynaklar ve güvenilir kaynaklar",
@@ -4822,7 +4822,7 @@ LP.data.addArticles([
     ]
   },
   {
-    id: "kendi-sunucunu-kur-docker-rehberi",
+    id: "build-your-own-home-server",
     order: 5,
     icon: "server",
     tone: "teal",
@@ -4858,7 +4858,7 @@ LP.data.addArticles([
     },
     sections: [
       {
-        id: "neden-kendi-sunucu",
+        id: "why-self-host",
         icon: "server",
         title: {
           tr: "Neden kendi sunucun? Gizlilik, bağımsızlık ve gerçekçi beklentiler",
@@ -4924,7 +4924,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "donanim",
+        id: "hardware",
         icon: "cpu",
         title: {
           tr: "Donanım seçimi: Eski bilgisayar, mini PC veya Raspberry Pi",
@@ -5004,7 +5004,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "sistem-kurulumu",
+        id: "system-setup",
         icon: "terminal",
         title: {
           tr: "Sunucu sistemini hazırla: dağıtım, SSH ve Docker",
@@ -5078,7 +5078,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ag-guvenligi",
+        id: "network-security",
         icon: "network",
         title: {
           tr: "Ağ ve uzak erişim: Port açmadan güvenli bağlantı",
@@ -5154,7 +5154,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "docker-temelleri",
+        id: "docker-basics",
         icon: "box",
         title: {
           tr: "Docker ve Compose temelleri: bir kez öğren, her serviste kullan",
@@ -5308,7 +5308,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "diger-servisler",
+        id: "other-services",
         icon: "grid-2x2",
         title: {
           tr: "Diğer popüler servisler: Immich, Pi-hole, Jellyfin ve Vaultwarden",
@@ -5449,7 +5449,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "uzaktan-erisim",
+        id: "remote-access",
         icon: "globe",
         title: {
           tr: "Dışarıdan güvenli erişim: Tailscale, WireGuard ve Caddy ile HTTPS",
@@ -5511,7 +5511,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "yedekleme",
+        id: "backups",
         icon: "archive",
         title: {
           tr: "Yedekleme: 3-2-1 kuralı, konteyner verisi ve geri yükleme provası",
@@ -5608,7 +5608,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "guncelleme-izleme",
+        id: "updates-monitoring",
         icon: "activity",
         title: {
           tr: "Güncelleme, izleme ve bakım rutini",
@@ -5710,7 +5710,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "guvenlik",
+        id: "security",
         icon: "shield-check",
         title: {
           tr: "Güvenlik kontrol listesi: ev sunucusunu sağlam tutmak",
@@ -5791,7 +5791,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "sorun-giderme",
+        id: "troubleshooting",
         icon: "bug",
         title: {
           tr: "Sık karşılaşılan sorunlar ve hızlı teşhis",
@@ -5858,7 +5858,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "kontrol-listesi-ileri",
+        id: "advanced-checklist",
         icon: "list",
         title: {
           tr: "Kurulum sonrası kontrol listesi ve sonraki adımlar",
@@ -5950,7 +5950,7 @@ LP.data.addArticles([
                 }
               },
               {
-                href: "article.html?id=yerel-yapay-zeka-acik-kaynak",
+                href: "article.html?id=run-open-source-ai-locally",
                 label: {
                   tr: "Kendi bilgisayarınıza yapay zeka kurma rehberi",
                   en: "Running open-source AI on your own computer"
@@ -5961,7 +5961,7 @@ LP.data.addArticles([
                 }
               },
               {
-                href: "article.html?id=linux-kurulum-sonrasi-ilk-10-adim",
+                href: "article.html?id=linux-post-install-first-10-steps",
                 label: {
                   tr: "Linux kurulum sonrası ilk 10 adım",
                   en: "First 10 steps after installing Linux"
@@ -6007,7 +6007,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "video-kaynaklari",
+        id: "video-resources",
         icon: "clapperboard",
         title: {
           tr: "Videolu kaynaklar ve resmî belgeler",
@@ -6214,7 +6214,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ek-kaynaklar",
+        id: "additional-resources",
         icon: "link",
         title: {
           tr: "Ek kaynaklar ve güvenilir kaynaklar",
@@ -6310,7 +6310,7 @@ LP.data.addArticles([
     ]
   },
   {
-    id: "linux-oyun-rehberi",
+    id: "linux-gaming-guide",
     order: 6,
     icon: "gamepad-2",
     tone: "amber",
@@ -6350,7 +6350,7 @@ LP.data.addArticles([
     },
     sections: [
       {
-        id: "neden-linux-oyun",
+        id: "why-linux-gaming",
         icon: "gamepad-2",
         title: {
           tr: "Linux'ta oyun oynamak 2026'da neden gerçekçi? Önce beklentileri netleştirin",
@@ -6437,7 +6437,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "kavramlar-ve-katmanlar",
+        id: "concepts-and-layers",
         icon: "layers",
         title: {
           tr: "Teknoloji haritası: Linux, Vulkan, DXVK, Wine ve Proton nasıl birlikte çalışır?",
@@ -6518,7 +6518,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "sistem-hazirligi",
+        id: "system-preparation",
         icon: "monitor",
         title: {
           tr: "Oyun öncesi sistem hazırlığı: sürücüler, Vulkan, 32-bit kütüphaneler ve disk",
@@ -6639,7 +6639,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "steam-ve-steam-play",
+        id: "steam-and-steam-play",
         icon: "package",
         title: {
           tr: "Steam kurulumu ve Steam Play: ilk oyununuzu Linux'ta çalıştırın",
@@ -6767,7 +6767,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "proton-surumleri",
+        id: "proton-versions",
         icon: "layers",
         title: {
           tr: "Proton sürümleri: Stable, Experimental, Hotfix ve GE-Proton ne zaman seçilmeli?",
@@ -6904,7 +6904,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "proton-ayarlari-ve-protontricks",
+        id: "proton-settings-and-protontricks",
         icon: "zap",
         title: {
           tr: "Proton başlatma seçenekleri, prefix yönetimi ve Protontricks",
@@ -7017,7 +7017,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "wine-temelleri",
+        id: "wine-basics",
         icon: "box",
         title: {
           tr: "Wine: Windows oyunlarının çekirdeği, prefix'ler, winetricks ve Bottles",
@@ -7356,7 +7356,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "diger-araclar-ve-emulatorler",
+        id: "other-tools-and-emulators",
         icon: "grid-2x2",
         title: {
           tr: "Bottles, Faugus, umu-launcher ve emülatörler: geri kalan her şey",
@@ -7463,7 +7463,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "performans-ve-gorsel-ayarlar",
+        id: "performance-and-visual-settings",
         icon: "zap",
         title: {
           tr: "Performans ve görüntü: MangoHud, GameMode, Gamescope, HDR/VRR ve FSR",
@@ -7570,7 +7570,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "distro-onerileri",
+        id: "distro-recommendations",
         icon: "layers",
         title: {
           tr: "Hangi dağıtım? Bazzite, CachyOS ve Nobara için ayrıntılı karşılaştırma",
@@ -7664,7 +7664,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "sorun-giderme",
+        id: "troubleshooting",
         icon: "alert-circle",
         title: {
           tr: "Sık karşılaşılan sorunlar ve adım adım teşhis",
@@ -7781,7 +7781,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "guvenlik-ve-bakim",
+        id: "security-and-maintenance",
         icon: "shield-check",
         title: {
           tr: "Güvenlik, güncelleme ve bakım: oyun kütüphanenizi sağlam tutmak",
@@ -7870,7 +7870,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "kontrol-listesi-ve-sonraki-adimlar",
+        id: "checklist-and-next-steps",
         icon: "list",
         title: {
           tr: "Baştan sona kontrol listesi ve sonraki adımlar",
@@ -8003,7 +8003,7 @@ LP.data.addArticles([
                 }
               },
               {
-                href: "article.html?id=linux-kurulum-baslangic",
+                href: "article.html?id=linux-installation-guide",
                 external: false,
                 label: {
                   tr: "Linux Kurulumuna Detaylı Başlangıç",
@@ -8015,7 +8015,7 @@ LP.data.addArticles([
                 }
               },
               {
-                href: "article.html?id=linux-kurulum-sonrasi-ilk-10-adim",
+                href: "article.html?id=linux-post-install-first-10-steps",
                 external: false,
                 label: {
                   tr: "Kurulum Sonrası İlk 10 Adım",
@@ -8074,7 +8074,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "video-kaynaklari",
+        id: "video-resources",
         icon: "clapperboard",
         title: {
           tr: "Videolu kaynaklar ve resmî belgeler",
@@ -8425,7 +8425,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ek-kaynaklar",
+        id: "additional-resources",
         icon: "link",
         title: {
           tr: "Ek kaynaklar ve güvenilir kaynaklar",
@@ -8521,7 +8521,7 @@ LP.data.addArticles([
     ]
   },
   {
-    id: "bios-uefi-detayli-rehber",
+    id: "bios-uefi-guide",
     order: 7,
     icon: "cpu",
     tone: "plum",
@@ -8557,7 +8557,7 @@ LP.data.addArticles([
     },
     sections: [
       {
-        id: "firmware-nedir",
+        id: "what-is-firmware",
         icon: "cpu",
         title: {
           tr: "Firmware nedir, BIOS ile UEFI neden karıştırılıyor?",
@@ -8632,7 +8632,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "on-yukleme-zinciri",
+        id: "boot-chain",
         icon: "git-branch",
         title: {
           tr: "Açılış perdesinin arkası: POST, ESP ve önyükleme zinciri",
@@ -8706,7 +8706,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "giris-tuslari",
+        id: "entry-keys",
         icon: "key",
         title: {
           tr: "BIOS/UEFI'ye nasıl girilir? Marka tuşları ve Windows'tan giriş",
@@ -8811,7 +8811,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "arayuz-ve-modlar",
+        id: "interface-and-modes",
         icon: "layout-dashboard",
         title: {
           tr: "UEFI arayüzü: EZ Mode, Advanced Mode ve Legacy/CSM",
@@ -8874,7 +8874,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "boot-ayarlari",
+        id: "boot-settings",
         icon: "list",
         title: {
           tr: "Önyükleme sırası, Boot Manager ve NVRAM girişleri",
@@ -9131,7 +9131,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "sanallastirma-ayarlari",
+        id: "virtualization-settings",
         icon: "zap",
         title: {
           tr: "Sık kullanılan ayarlar: sanallaştırma, IOMMU, XMP/EXPO, fan ve güç",
@@ -9205,7 +9205,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "firmware-guncelleme",
+        id: "firmware-updates",
         icon: "download",
         title: {
           tr: "Firmware (BIOS) güncelleme: güvenli yöntemler ve riskler",
@@ -9314,7 +9314,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "bios-sifresi",
+        id: "bios-password",
         icon: "key",
         title: {
           tr: "BIOS şifresi, yönetici şifresi ve unutulduğunda ne olur?",
@@ -9399,7 +9399,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "kurtarma",
+        id: "recovery",
         icon: "alert-circle",
         title: {
           tr: "Kurtarma senaryoları: görüntü yok, boot döngüsü ve tuğla riski",
@@ -9482,7 +9482,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "bilinmeyenler-efsaneler",
+        id: "myths-and-misconceptions",
         icon: "circle-help",
         title: {
           tr: "Bilinmeyenler ve şehir efsaneleri",
@@ -9548,7 +9548,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "kontrol-listesi",
+        id: "checklist",
         icon: "list",
         title: {
           tr: "Kontrol listesi: firmware'e dokunmadan önce ve sonra",
@@ -9608,7 +9608,7 @@ LP.data.addArticles([
                   tr: "Linux kurulum rehberi",
                   en: "Linux installation guide"
                 },
-                href: "article.html?id=linux-kurulum-baslangic",
+                href: "article.html?id=linux-installation-guide",
                 kind: "primary",
                 icon: "download"
               },
@@ -9626,7 +9626,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "video-kaynaklari",
+        id: "video-resources",
         icon: "clapperboard",
         title: {
           tr: "Videolu kaynaklar ve rehberler",
@@ -9725,7 +9725,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ek-kaynaklar",
+        id: "additional-resources",
         icon: "link",
         title: {
           tr: "Ek kaynaklar ve güvenilir kaynaklar",
@@ -9821,7 +9821,7 @@ LP.data.addArticles([
     ]
   },
   {
-    id: "gizlilik-mahremiyet-ipuclari",
+    id: "privacy-and-security-guide",
     order: 8,
     icon: "lock",
     tone: "ink",
@@ -9857,7 +9857,7 @@ LP.data.addArticles([
     },
     sections: [
       {
-        id: "tehdit-modeli",
+        id: "threat-model",
         icon: "circle-help",
         title: {
           tr: "Tehdit modeli: kime karşı, neyi koruyorsunuz?",
@@ -9950,7 +9950,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "veri-envanteri",
+        id: "data-inventory",
         icon: "database",
         title: {
           tr: "Veri envanteri: hangi bilginiz nerede duruyor?",
@@ -10028,7 +10028,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "hesap-guvenligi",
+        id: "account-security",
         icon: "key",
         title: {
           tr: "Hesap güvenliği: parola yöneticisi, 2FA ve passkey",
@@ -10166,7 +10166,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "tarayici",
+        id: "browser",
         icon: "search",
         title: {
           tr: "Tarayıcı mahremiyeti: izleme, parmak izi ve eklentiler",
@@ -10272,7 +10272,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "arama-ve-veri-brokerlari",
+        id: "search-and-data-brokers",
         icon: "globe",
         title: {
           tr: "Arama motorları, veri simsarları ve hesap temizliği",
@@ -10353,7 +10353,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "e-posta-ve-mesajlasma",
+        id: "email-and-messaging",
         icon: "mail",
         title: {
           tr: "E-posta, e-posta diğer adları ve şifreli mesajlaşma",
@@ -10486,7 +10486,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "isletim-sistemi",
+        id: "operating-system",
         icon: "monitor",
         title: {
           tr: "İşletim sistemi ve telemetri: Windows, macOS ve Linux",
@@ -10682,7 +10682,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "sifreleme-disk",
+        id: "disk-encryption",
         icon: "hard-drive",
         title: {
           tr: "Disk ve dosya şifreleme: LUKS, VeraCrypt, Cryptomator",
@@ -10816,7 +10816,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ag-guvenligi",
+        id: "network-security",
         icon: "wifi",
         title: {
           tr: "Ağ güvenliği: modem, Wi-Fi ve misafir ağı",
@@ -10929,7 +10929,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "izolasyon",
+        id: "isolation",
         icon: "layers",
         title: {
           tr: "İzolasyon: profiller, sanal makineler ve kum havuzları",
@@ -11065,7 +11065,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "telefon",
+        id: "phone",
         icon: "smartphone",
         title: {
           tr: "Telefon mahremiyeti: izinler, reklam kimliği ve işletim sistemi seçenekleri",
@@ -11162,7 +11162,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "sosyal-medya",
+        id: "social-media",
         icon: "users",
         title: {
           tr: "Sosyal medya, aşırı paylaşım ve fotoğraf meta verileri",
@@ -11248,7 +11248,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "yedekleme-ve-imha",
+        id: "backups-and-disposal",
         icon: "archive",
         title: {
           tr: "Yedekleme, şifreli arşivler ve verinin güvenli imhası",
@@ -11384,7 +11384,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "fiziksel-donanim",
+        id: "physical-hardware",
         icon: "cpu",
         title: {
           tr: "Donanım güvenliği: firmware'den fiziksel önlemlere",
@@ -11501,7 +11501,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "dijital-ayak-izi",
+        id: "digital-footprint",
         icon: "search",
         title: {
           tr: "Dijital ayak izinizi kendiniz tarayın",
@@ -11617,7 +11617,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "olay-mudahale",
+        id: "incident-response",
         icon: "alert-circle",
         title: {
           tr: "Olay müdahalesi: cihaz kaybı, hesap ele geçirme ve zararlı yazılım",
@@ -11712,7 +11712,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "sik-hatalar",
+        id: "common-mistakes",
         icon: "bug",
         title: {
           tr: "Sık yapılan 10 gizlilik hatası",
@@ -11786,7 +11786,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "30-gunluk-plan",
+        id: "30-day-plan",
         icon: "calendar",
         title: {
           tr: "30 günlük uygulanabilir plan",
@@ -11870,7 +11870,7 @@ LP.data.addArticles([
                   tr: "Kurulum sonrası ilk 10 adım",
                   en: "First 10 steps after install"
                 },
-                href: "article.html?id=linux-kurulum-sonrasi-ilk-10-adim",
+                href: "article.html?id=linux-post-install-first-10-steps",
                 kind: "secondary",
                 icon: "sparkles"
               }
@@ -11879,7 +11879,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "video-kaynaklari",
+        id: "video-resources",
         icon: "clapperboard",
         title: {
           tr: "Videolu kaynaklar ve rehberler",
@@ -11978,7 +11978,7 @@ LP.data.addArticles([
         ]
       },
       {
-        id: "ek-kaynaklar",
+        id: "additional-resources",
         icon: "link",
         title: {
           tr: "Ek kaynaklar ve güvenilir kaynaklar",

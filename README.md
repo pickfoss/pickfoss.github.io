@@ -7,7 +7,7 @@ Site GitHub Pages'e **tamamen statik** olarak yayınlanır. Her `main` push'unda
 ## Öne çıkanlar
 
 - **Prerender:** Her URL için tam HTML çıktısı üretilir (arama motorları JavaScript çalıştırmadan içeriği görür). Sayfa görünümü tarayıcıda birebir aynıdır; CSS, fontlar, tema ve işaretleme değiştirilmemiştir.
-- **Temiz, yol tabanlı URL'ler:** `/apps/firefox/`, `/kategoriler/` gibi sorgu dizesi olmayan URL'ler. İngilizce kök dizinde, Türkçe `/tr/` altında yerelleştirilmiş yollarla.
+- **Temiz, yol tabanlı URL'ler:** `/apps/firefox/`, `/categories/` gibi sorgu dizesi olmayan URL'ler. İngilizce kök dizinde, Türkçe `/tr/` öneki altında; tüm yol adları ve slug'lar İngilizcedir.
 - **SEO:** Benzersiz `<title>` ve meta açıklamalar, self-referencing canonical, `hreflang` (`en`, `tr`, `x-default`), Open Graph/Twitter kartları, `article:*` meta etiketleri, zengin JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication + `offers`, Article), `robots.txt`, 1.294 URL'lik `sitemap.xml`, iki dilli RSS feed'leri, `llms.txt`.
 - **Eski URL uyumluluğu:** `app.html?id=...`, `category.html?k=...`, `index.html?lang=tr` gibi eski URL'ler `noindex, follow` bir yönlendirme sayfasıyla yeni temiz URL'lerine taşınır.
 - **Sürekli güncelleme:** `main` dalına her push'ta Actions build → verify → deploy.
@@ -34,30 +34,30 @@ Site GitHub Pages'e **tamamen statik** olarak yayınlanır. Her `main` push'unda
 | Rehber | `/articles/{article-id}/` |
 | 404 | `/404.html` |
 
-Türkçe (`/tr/` altında, yerelleştirilmiş segmentlerle):
+Türkçe (`/tr/` öneki altında, tüm segmentler İngilizce):
 
 | Sayfa | URL |
 | --- | --- |
 | Ana sayfa | `/tr/` |
-| Kategoriler | `/tr/kategoriler/` |
-| Kategori | `/tr/kategoriler/{category-id}/` |
-| Uygulama | `/tr/uygulamalar/{app-id}/` |
-| Arama | `/tr/arama/` (`?q=...` destekler) |
-| Dağıtımlar | `/tr/dagitimlar/` |
-| Dağıtım | `/tr/dagitimlar/{distro-id}/` |
-| Seçici | `/tr/secici/` |
-| Neden FOSS? | `/tr/neden/` |
-| Hakkında | `/tr/hakkimizda/` |
-| Geliştiriciler | `/tr/gelistiriciler/` |
-| Rehberler | `/tr/makaleler/` |
-| Rehber | `/tr/makaleler/{article-id}/` |
+| Kategoriler | `/tr/categories/` |
+| Kategori | `/tr/categories/{category-id}/` |
+| Uygulama | `/tr/apps/{app-id}/` |
+| Arama | `/tr/search/` (`?q=...` destekler) |
+| Dağıtımlar | `/tr/distros/` |
+| Dağıtım | `/tr/distros/{distro-id}/` |
+| Seçici | `/tr/chooser/` |
+| Neden FOSS? | `/tr/why/` |
+| Hakkında | `/tr/about/` |
+| Geliştiriciler | `/tr/developers/` |
+| Rehberler | `/tr/articles/` |
+| Rehber | `/tr/articles/{article-id}/` |
 
 Her sayfa iki dilde de üretilir: 647 rota × 2 = 1.294 indekslenebilir URL, ayrıca `/404.html` ve 12 eski URL yönlendirme sayfası.
 
 ### Yönlendirmeler ve dil davranışı
 
 - Eski `.html` adresleri (`*.html?id=...`, `*.html?k=...`, `*.html?lang=tr`) `noindex, follow` sayfalarla temiz karşılıklarına yönlenir (GitHub Pages sunucu taraflı 301 veremediği için istemci taraflı; sayfa içeriği tam HTML'dir).
-- Temiz URL'lerde dil daima **yoldan** gelir (`/tr/...` Türkçe, kök İngilizce). Kayıtlı dil tercihi (`lp-lang`) yalnızca `/` kök adresini `/tr/`'ye yönlendirmek için ve eski `.html` URL'lerinde kullanılır. Dil değiştirme düğmesi karşılık gelen temiz URL'ye gider ve tercihi günceller.
+- Temiz URL'lerde dil daima **yoldan** gelir (`/tr/...` Türkçe, kök İngilizce). `/tr/` dışındaki tüm segmentler İngilizcedir (ör. `/tr/apps/firefox/`, `/tr/articles/...`). Kayıtlı dil tercihi (`lp-lang`) yalnızca `/` kök adresini `/tr/`'ye yönlendirmek için ve eski `.html` URL'lerinde kullanılır. Dil değiştirme düğmesi karşılık gelen temiz URL'ye gider ve tercihi günceller.
 - Arama sonuç sayfaları (`?q=...`) `noindex, follow` meta etiketi alır ve `robots.txt` ile taranmaz.
 - Bilinmeyen yollar GitHub Pages tarafından gerçek HTTP 404 durumuyla `/404.html` sayfasına düşürülür (soft 404 yok).
 
@@ -146,7 +146,7 @@ Notlar:
 
 Push sonrası Actions otomatik olarak:
 
-- `/articles/{id}/` ve `/tr/makaleler/{id}/` sayfalarını tam HTML olarak üretir,
+- `/articles/{id}/` ve `/tr/articles/{id}/` sayfalarını tam HTML olarak üretir,
 - makale başlığı/açıklaması/tarihleriyle `<title>`, meta açıklama, `og:type=article`, `article:published_time` / `article:modified_time` / `article:section` / `article:tag`, `Article` + `BreadcrumbList` JSON-LD ve RSS öğelerini ekler,
 - rehber listesi sayfalarının `ItemList` şemasını günceller,
 - `sitemap.xml`'e her iki dilde URL'yi alternatifleriyle ekler, `feed.xml` ve `tr/feed.xml`'i yeniler,

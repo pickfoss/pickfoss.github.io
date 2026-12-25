@@ -121,7 +121,7 @@ LP.pages.why = (function () {
       "</div>";
 
     var openSection = section(
-      "acik-kaynak",
+      "open-source",
       "book-open",
       t("why.introEyebrow"),
       t("why.introTitle"),
@@ -247,7 +247,7 @@ LP.pages.why = (function () {
       "</div>";
 
     var whySection = section(
-      "neden-onemli",
+      "why-it-matters",
       "shield-check",
       t("why.whyEyebrow"),
       t("why.whyTitle"),
@@ -365,7 +365,7 @@ LP.pages.why = (function () {
       "</div>";
 
     var publicSection = section(
-      "kamu",
+      "public-sector",
       "globe",
       t("why.publicEyebrow"),
       t("why.publicTitle"),
@@ -492,7 +492,7 @@ LP.pages.why = (function () {
       "</div>";
 
     var chooseSection = section(
-      "secim",
+      "choosing",
       "layers",
       t("why.chooseEyebrow"),
       t("why.chooseTitle"),
@@ -528,7 +528,7 @@ LP.pages.why = (function () {
       "</div>";
 
     var startSection = section(
-      "baslangic",
+      "getting-started",
       "check",
       t("why.startEyebrow"),
       t("why.startTitle"),
@@ -539,13 +539,13 @@ LP.pages.why = (function () {
 
 
     var tocItems = [
-      { href: "#acik-kaynak", label: t("why.tocOpenSource") },
-      { href: "#neden-onemli", label: t("why.tocWhy") },
-      { href: "#kamu", label: t("why.tocPublic") },
+      { href: "#open-source", label: t("why.tocOpenSource") },
+      { href: "#why-it-matters", label: t("why.tocWhy") },
+      { href: "#public-sector", label: t("why.tocPublic") },
       { href: "#linux", label: t("why.tocLinux") },
       { href: "#pardus", label: t("why.tocPardus") },
-      { href: "#secim", label: t("why.tocChoose") },
-      { href: "#baslangic", label: t("why.tocStart") }
+      { href: "#choosing", label: t("why.tocChoose") },
+      { href: "#getting-started", label: t("why.tocStart") }
     ]
       .map(function (item) {
         return (

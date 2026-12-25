@@ -5,18 +5,32 @@ LP.routes = (function () {
 
   var DEFAULT_ORIGIN = "https://pickfoss.org";
 
+  // Every URL path segment is English in both languages; only the /tr/
+  // language prefix differs. This keeps URLs clean, stable, and easy to share.
   var SEGMENTS = {
-    categories: { en: "categories", tr: "kategoriler" },
-    app: { en: "apps", tr: "uygulamalar" },
-    search: { en: "search", tr: "arama" },
-    distros: { en: "distros", tr: "dagitimlar" },
-    distro: { en: "distros", tr: "dagitimlar" },
-    chooser: { en: "chooser", tr: "secici" },
-    why: { en: "why", tr: "neden" },
-    about: { en: "about", tr: "hakkimizda" },
-    developers: { en: "developers", tr: "gelistiriciler" },
-    articles: { en: "articles", tr: "makaleler" },
-    article: { en: "articles", tr: "makaleler" }
+    categories: { en: "categories", tr: "categories" },
+    app: { en: "apps", tr: "apps" },
+    search: { en: "search", tr: "search" },
+    distros: { en: "distros", tr: "distros" },
+    distro: { en: "distros", tr: "distros" },
+    chooser: { en: "chooser", tr: "chooser" },
+    why: { en: "why", tr: "why" },
+    about: { en: "about", tr: "about" },
+    developers: { en: "developers", tr: "developers" },
+    articles: { en: "articles", tr: "articles" },
+    article: { en: "articles", tr: "articles" }
+  };
+
+  // Previous Turkish article slugs are kept as aliases for old links.
+  var ARTICLE_ALIASES = {
+    "linux-kurulum-baslangic": "linux-installation-guide",
+    "linux-kurulum-sonrasi-ilk-10-adim": "linux-post-install-first-10-steps",
+    "kamu-kurumlari-acik-kaynak-gecis": "public-sector-open-source-migration",
+    "yerel-yapay-zeka-acik-kaynak": "run-open-source-ai-locally",
+    "kendi-sunucunu-kur-docker-rehberi": "build-your-own-home-server",
+    "linux-oyun-rehberi": "linux-gaming-guide",
+    "bios-uefi-detayli-rehber": "bios-uefi-guide",
+    "gizlilik-mahremiyet-ipuclari": "privacy-and-security-guide"
   };
 
   var LEGACY_FILES = {
@@ -42,6 +56,13 @@ LP.routes = (function () {
     article: true,
     category: true
   };
+
+  function normalizeId(page, id) {
+    if (page === "article" && id && ARTICLE_ALIASES[id]) {
+      return ARTICLE_ALIASES[id];
+    }
+    return id;
+  }
 
   var cacheKey = "";
   var cacheValue = null;
@@ -76,6 +97,7 @@ LP.routes = (function () {
             : "articles";
         return href(fallback, null, lang);
       }
+      id = normalizeId(page, id);
       return pre + "/" + SEGMENTS[page][lang] + "/" + encodeId(id) + "/";
     }
 
@@ -137,16 +159,16 @@ LP.routes = (function () {
     if (!id) return null;
 
     if (first === SEGMENTS.categories[lang]) {
-      return { lang: lang, page: "category", id: id };
+      return { lang: lang, page: "category", id: normalizeId("category", id) };
     }
     if (first === SEGMENTS.app[lang]) {
-      return { lang: lang, page: "app", id: id };
+      return { lang: lang, page: "app", id: normalizeId("app", id) };
     }
     if (first === SEGMENTS.distro[lang]) {
-      return { lang: lang, page: "distro", id: id };
+      return { lang: lang, page: "distro", id: normalizeId("distro", id) };
     }
     if (first === SEGMENTS.article[lang]) {
-      return { lang: lang, page: "article", id: id };
+      return { lang: lang, page: "article", id: normalizeId("article", id) };
     }
     return null;
   }
@@ -229,6 +251,7 @@ LP.routes = (function () {
       id = query.id || null;
     }
     if (LEGACY_ENTITY_PAGES[page] && !id) id = null;
+    if (id) id = normalizeId(page, id);
     return { lang: lang, page: page, id: id };
   }
 
@@ -285,6 +308,7 @@ LP.routes = (function () {
     else if (page === "app" || page === "distro" || page === "article") {
       id = query.id || null;
     }
+    if (id) id = normalizeId(page, id);
 
     var target = href(page, id, lang);
     if (page === "search" && query.q) {

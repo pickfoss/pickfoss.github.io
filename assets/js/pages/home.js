@@ -46,7 +46,7 @@ LP.pages.home = {
       esc(t("home.primaryCta")) +
       LP.icon("arrow-right") +
       "</a>" +
-      '<a class="btn btn-secondary" href="' + LP.routes.href("why", null, LP.i18n.lang) + '#kamu">' +
+      '<a class="btn btn-secondary" href="' + LP.routes.href("why", null, LP.i18n.lang) + '#public-sector">' +
       esc(t("home.secondaryCta")) +
       "</a>" +
       "</div>" +
@@ -148,7 +148,7 @@ LP.pages.home = {
       .join("");
 
     var toolsSection =
-      '<section class="section tools-section" id="araclar">' +
+      '<section class="section tools-section" id="tools">' +
       '<div class="container">' +
       '<div class="section-head tools-head">' +
       "<div>" +
@@ -170,7 +170,7 @@ LP.pages.home = {
       "</section>";
 
     var categorySection =
-      '<section class="section" id="kategoriler">' +
+      '<section class="section" id="categories">' +
       '<div class="container">' +
       '<div class="section-head">' +
       "<div>" +
@@ -246,7 +246,7 @@ LP.pages.home = {
     var guideCount = LP.data.articles.length;
 
     var guidesSection =
-      '<section class="section guides-section" id="rehberler" aria-labelledby="guides-title">' +
+      '<section class="section guides-section" id="guides" aria-labelledby="guides-title">' +
       '<div class="container">' +
       '<div class="guides-panel' +
       (guide ? "" : " guides-panel-solo") +
@@ -310,7 +310,7 @@ LP.pages.home = {
       .join("");
 
     var principleSection =
-      '<section class="section" id="ilkeler">' +
+      '<section class="section" id="principles">' +
       '<div class="container">' +
       '<div class="section-head">' +
       "<div>" +

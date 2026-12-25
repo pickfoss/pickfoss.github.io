@@ -162,6 +162,30 @@ for (const entry of sitemapUrls) {
     fail(`sitemap entry has invalid lastmod: ${entry.loc} (${entry.lastmod})`);
   }
   if (entry.loc.includes("?")) fail(`sitemap URL contains a query string: ${entry.loc}`);
+  {
+    // Every path segment must be lowercase ASCII English; only the leading
+    // "tr" segment marks Turkish. Old localized segments are not allowed.
+    const segs = u.pathname.split("/").filter(Boolean);
+    const rest = segs[0] === "tr" ? segs.slice(1) : segs;
+    const allowedHubs = new Set([
+      "categories", "apps", "search", "distros", "chooser",
+      "why", "about", "developers", "articles"
+    ]);
+    const allowedCollections = new Set(["categories", "apps", "distros", "articles"]);
+    if (!/^[a-z0-9\-/]+$/.test(u.pathname) || !u.pathname.endsWith("/")) {
+      fail(`sitemap URL path is not clean lowercase ASCII: ${u.pathname}`);
+    }
+    if (rest.length === 0) {
+      if (segs.length !== 0 && segs.length !== 1) fail(`bad home path: ${u.pathname}`);
+    } else if (rest.length === 1) {
+      if (!allowedHubs.has(rest[0])) fail(`non-English/unknown path segment: ${u.pathname}`);
+    } else if (rest.length === 2) {
+      if (!allowedCollections.has(rest[0])) fail(`unknown entity collection: ${u.pathname}`);
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rest[1])) fail(`non-English entity slug: ${u.pathname}`);
+    } else {
+      fail(`unexpected path depth: ${u.pathname}`);
+    }
+  }
   const langs = entry.alternates.map((a) => a.hreflang).sort().join(",");
   if (langs !== "en,tr,x-default") {
     fail(`sitemap entry has bad hreflang alternates: ${entry.loc} (${langs})`);
@@ -287,17 +311,15 @@ for (const page of pages) {
       }
       const expectType = (() => {
         // Detail URLs are exactly /<section>/<id>/ (optionally under /tr/).
-        const m = /^(?:\/tr)?\/(apps|uygulamalar|distros|dagitimlar|articles|makaleler|categories|kategoriler)\/([^/]+)\/$/.exec(
+        const m = /^(?:\/tr)?\/(apps|distros|articles|categories)\/([^/]+)\/$/.exec(
           page.pathname
         );
         if (m) {
-          if (m[1] === "apps" || m[1] === "uygulamalar" || m[1] === "distros" || m[1] === "dagitimlar") {
-            return "SoftwareApplication";
-          }
-          if (m[1] === "articles" || m[1] === "makaleler") return "Article";
+          if (m[1] === "apps" || m[1] === "distros") return "SoftwareApplication";
+          if (m[1] === "articles") return "Article";
           return "CollectionPage";
         }
-        if (/^(?:\/tr)?\/(search|arama)\/$/.test(page.pathname)) return "SearchResultsPage";
+        if (/^(?:\/tr)?\/search\/$/.test(page.pathname)) return "SearchResultsPage";
         return null;
       })();
       if (expectType && !types.includes(expectType)) {
@@ -437,8 +459,8 @@ for (const feed of ["feed.xml", "tr/feed.xml"]) {
     const link = item.querySelector("link")?.textContent || "";
     if (!link.startsWith(ORIGIN + "/")) fail(`${feed}: item link not absolute (${link})`);
     if (!existsAsUrl(new URL(link).pathname)) fail(`${feed}: item link target missing (${link})`);
-    if (feed.startsWith("tr/") && !link.includes("/tr/makaleler/")) {
-      fail(`${feed}: Turkish item link not under /tr/makaleler/: ${link}`);
+    if (feed.startsWith("tr/") && !link.includes("/tr/articles/")) {
+      fail(`${feed}: Turkish item link not under /tr/articles/: ${link}`);
     }
     if (feed === "feed.xml" && !link.includes("/articles/")) {
       fail(`${feed}: English item link not under /articles/: ${link}`);

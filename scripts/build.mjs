@@ -85,18 +85,45 @@ const LEGACY_FILE_TO_PAGE = {
 };
 
 // Language-specific folder names, kept in sync with assets/js/core/routes.js.
+// Every URL path segment is English in both languages; only the /tr/ prefix
+// indicates Turkish. Must stay in sync with assets/js/core/routes.js.
 const SEGMENTS = {
-  categories: { en: "categories", tr: "kategoriler" },
-  app: { en: "apps", tr: "uygulamalar" },
-  search: { en: "search", tr: "arama" },
-  distros: { en: "distros", tr: "dagitimlar" },
-  distro: { en: "distros", tr: "dagitimlar" },
-  chooser: { en: "chooser", tr: "secici" },
-  why: { en: "why", tr: "neden" },
-  about: { en: "about", tr: "hakkimizda" },
-  developers: { en: "developers", tr: "gelistiriciler" },
-  articles: { en: "articles", tr: "makaleler" },
-  article: { en: "articles", tr: "makaleler" }
+  categories: { en: "categories", tr: "categories" },
+  app: { en: "apps", tr: "apps" },
+  search: { en: "search", tr: "search" },
+  distros: { en: "distros", tr: "distros" },
+  distro: { en: "distros", tr: "distros" },
+  chooser: { en: "chooser", tr: "chooser" },
+  why: { en: "why", tr: "why" },
+  about: { en: "about", tr: "about" },
+  developers: { en: "developers", tr: "developers" },
+  articles: { en: "articles", tr: "articles" },
+  article: { en: "articles", tr: "articles" }
+};
+
+// Old Turkish article slugs -> new English slugs (legacy links keep working).
+const ARTICLE_ALIASES = {
+  "linux-kurulum-baslangic": "linux-installation-guide",
+  "linux-kurulum-sonrasi-ilk-10-adim": "linux-post-install-first-10-steps",
+  "kamu-kurumlari-acik-kaynak-gecis": "public-sector-open-source-migration",
+  "yerel-yapay-zeka-acik-kaynak": "run-open-source-ai-locally",
+  "kendi-sunucunu-kur-docker-rehberi": "build-your-own-home-server",
+  "linux-oyun-rehberi": "linux-gaming-guide",
+  "bios-uefi-detayli-rehber": "bios-uefi-guide",
+  "gizlilik-mahremiyet-ipuclari": "privacy-and-security-guide",
+};
+
+// Old localized Turkish path segments -> English path segments.
+const TR_SEGMENT_ALIASES = {
+  kategoriler: "categories",
+  uygulamalar: "apps",
+  arama: "search",
+  dagitimlar: "distros",
+  secici: "chooser",
+  neden: "why",
+  hakkimizda: "about",
+  gelistiriciler: "developers",
+  makaleler: "articles"
 };
 
 const today = new Date().toISOString().slice(0, 10);
@@ -385,6 +412,21 @@ const LEGACY_REDIRECT_SCRIPT = `  <script data-legacy-redirect>
               if (pair.split("=")[0] !== "lang") parts.push(pair);
             });
           q = parts.length ? "?" + parts.join("&") : "";
+          changed = true;
+        }
+        var SEG_ALIASES = ${JSON.stringify(TR_SEGMENT_ALIASES)};
+        var ARTICLE_ALIASES = ${JSON.stringify(ARTICLE_ALIASES)};
+        var parts = p.split("/");
+        var ti = parts[1] === "tr" ? 1 : 0;
+        if (parts[1] === "tr" && SEG_ALIASES[parts[2]]) {
+          parts[2] = SEG_ALIASES[parts[2]];
+        }
+        if (parts[ti + 1] === "articles" && ARTICLE_ALIASES[parts[ti + 2]]) {
+          parts[ti + 2] = ARTICLE_ALIASES[parts[ti + 2]];
+        }
+        var mapped = parts.join("/");
+        if (mapped !== p) {
+          p = mapped || "/";
           changed = true;
         }
         if (changed) window.location.replace(p + q + h);
@@ -781,6 +823,7 @@ function buildLegacyStubScript() {
   "use strict";
   var SEGMENTS = ${JSON.stringify(SEGMENTS)};
   var FILES = ${JSON.stringify(LEGACY_FILE_TO_PAGE)};
+  var ARTICLE_ALIASES = ${JSON.stringify(ARTICLE_ALIASES)};
   function normalizeLang(value) {
     return value === "tr" ? "tr" : "en";
   }
@@ -856,6 +899,7 @@ function buildLegacyStubScript() {
   var id = null;
   if (page === "category") id = query.k || null;
   else if (page === "app" || page === "distro" || page === "article") id = query.id || null;
+  if (page === "article" && id && ARTICLE_ALIASES[id]) id = ARTICLE_ALIASES[id];
   if ((page === "app" || page === "distro" || page === "article" || page === "category") && !id) {
     var fallback = page === "app" ? "categories" : page === "distro" ? "distros" : page === "article" ? "articles" : "categories";
     location.replace(href(fallback, null, lang));
