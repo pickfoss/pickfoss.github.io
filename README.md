@@ -2,105 +2,100 @@
 
 <p align="center">
   <a href="README.tr.md"><img src="https://img.shields.io/badge/README-T%C3%BCrk%C3%A7e-E30A17?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Türkçe README"></a>
-  <a href="https://pickfoss.org/"><img src="https://img.shields.io/badge/Live%20site-pickfoss.org-0A4D47?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Live site"></a>
-  <a href="https://pickfoss.org/tr/"><img src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e%20site-pickfoss.org%2Ftr%2F-C8102E?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Türkçe site"></a>
+  <a href="https://pickfoss.github.io/"><img src="https://img.shields.io/badge/Live%20site-pickfoss.github.io-0A4D47?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Live site"></a>
+  <a href="https://pickfoss.github.io/tr/"><img src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e%20site-pickfoss.github.io%2Ftr%2F-C8102E?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Türkçe site"></a>
 </p>
 
 **Prefer Turkish?** Click the **Türkçe README** button above or open [README.tr.md](README.tr.md).
 
-PickFOSS is an independent, bilingual (English and Turkish) guide to free and open-source software and Linux distributions. It covers **555 curated applications**, **60 Linux distributions**, **15 software categories**, **10 in-depth guides**, and a **12-question Linux chooser**. This repository contains the source code and the static-site pipeline that prerenders every page into real HTML during the build.
+PickFOSS is an independent guide to free and open source software and Linux. It speaks English and Turkish. Right now it covers 555 hand picked apps, 60 Linux distros, 15 software categories, a growing library of in-depth guides and a 12 question Linux chooser. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
 
-The site is published on **GitHub Pages** as a fully static website. Every push to `main` rebuilds, verifies, and deploys the site; new guides, applications, and distributions automatically receive prerendered pages, sitemap entries, RSS feed items, and schema.org data.
+The site is hosted on GitHub Pages and it's fully static. Every push to `main` rebuilds it, checks the output and deploys. Add a guide, an app or a distro and it gets its own prerendered page, sitemap entry, RSS item and schema.org data on the next build.
 
-- Live site (English): https://pickfoss.org/
-- Live site (Turkish): https://pickfoss.org/tr/
+- Live site (English): https://pickfoss.github.io/
+- Live site (Turkish): https://pickfoss.github.io/tr/
 
 ## By the numbers
 
 | Metric | Value |
 | --- | --- |
-| Open-source applications | 555 |
+| Open source applications | 555 |
 | Linux distributions | 60 |
 | Software categories | 15 |
-| In-depth guides | 10 |
 | Linux chooser questions | 12 |
-| Languages | 2 (English at `/`, Turkish under `/tr/`) |
-| Indexable prerendered URLs | 1,298 (649 routes × 2 languages) |
-| Generated HTML pages | 1,299 (1,298 indexable pages + `/404.html`) |
+| Languages | 2 (English at `/` and Turkish under `/tr/`) |
+| Indexable prerendered URLs | 1.298 (649 routes × 2 languages) |
+| Generated HTML pages | 1.299 (1.298 indexable pages plus `/404.html`) |
 | Legacy redirect pages | 12 |
 
 ## Site tour
 
-A quick trailer of what each page offers. Every English URL has a Turkish counterpart under `/tr/` with the same English slugs.
+A quick look at what every page gives you. Every English URL has a Turkish twin under `/tr/` with the same English slug.
 
 | Page | English | Türkçe | What visitors find |
 | --- | --- | --- | --- |
-| Home | [`/`](https://pickfoss.org/) | [`/tr/`](https://pickfoss.org/tr/) | Hero with live counters for categories, apps, distros, and the open-source commitment; a terminal-style install demo; a Pardus badge; three tool cards for distributions, the chooser, and app search; a category grid; a Why FOSS promo; featured applications; a guides panel; and three core principles. |
-| Categories | [`/categories/`](https://pickfoss.org/categories/) | [`/tr/categories/`](https://pickfoss.org/tr/categories/) | All 15 software categories with descriptions, subcategory breakdowns, and application counts. Each card leads to the category page. |
-| Category detail | `/categories/{category-id}/` | `/tr/categories/{category-id}/` | Category introduction, subcategory navigation, and the full list of applications in that category with summaries, licences, type labels, and links to app detail pages. Includes an empty state and breadcrumb navigation. |
-| Application detail | `/apps/{app-id}/` | `/tr/apps/{app-id}/` | Application overview, licence and type information, quick-start usage steps and tips, verified install commands for the relevant packaging methods (APT, DNF, Flatpak, Snap, pip, Cargo, Docker, script, or source), copy buttons, official site and documentation links, related applications, and `SoftwareApplication` structured data. |
-| Search | [`/search/`](https://pickfoss.org/search/) | [`/tr/search/`](https://pickfoss.org/tr/search/) | Instant app search across the curated catalogue and Flathub. Shows application metadata, verified/catalogue badges, developer and licence details, install commands, a link to the PickFOSS guide page, and open-source alternatives for proprietary tools. Falls back to an offline result view if Flathub cannot be reached. Supports `?q=` queries. |
-| Distributions | [`/distros/`](https://pickfoss.org/distros/) | [`/tr/distros/`](https://pickfoss.org/tr/distros/) | All 60 distributions with base, package manager, desktop, release model, ease rating, and best-for labels. Includes quick filters (all, beginner, rolling, enterprise, privacy, gaming), search, a recommended distributions carousel, a Pardus badge, and a link to the chooser. |
-| Distribution detail | `/distros/{distro-id}/` | `/tr/distros/{distro-id}/` | Overview, who the distribution is for, highlights, first-step advice, technical specifications, official website, related distribution suggestions, and a chooser call-to-action. |
-| Choose Your Linux | [`/chooser/`](https://pickfoss.org/chooser/) | [`/tr/chooser/`](https://pickfoss.org/tr/chooser/) | Interactive 12-question quiz covering experience, purpose, hardware, desktop preference, release model, package manager, customisation, privacy, long-term support, image-based systems, free-software policy, and modern hardware. Ranks the top five matching distributions with reasons and links to their detail pages. |
-| Why FOSS? | [`/why/`](https://pickfoss.org/why/) | [`/tr/why/`](https://pickfoss.org/tr/why/) | Seven anchored sections: `#open-source` (terms and definitions), `#why-it-matters` (four freedoms, benefits, proprietary vs. open-source comparison), `#linux`, `#public-sector` (independence and migration), `#pardus`, `#choosing`, and `#getting-started`. |
-| Articles & Guides | [`/articles/`](https://pickfoss.org/articles/) | [`/tr/articles/`](https://pickfoss.org/tr/articles/) | The guide library with pinned guides first, level badges, reading times, and a featured guide panel. Includes links to applications and distributions. |
-| Guide detail | `/articles/{article-id}/` | `/tr/articles/{article-id}/` | Breadcrumb, title, level, reading time, published and updated dates, key highlights, table of contents, long-form sections, copyable code blocks, tables, callouts, embedded videos, external resources, sources, related-guide links, and `Article` + `BreadcrumbList` structured data. |
-| About | [`/about/`](https://pickfoss.org/about/) | [`/tr/about/`](https://pickfoss.org/tr/about/) | Purpose, feature cards, the free-software definition and benefits, Pardus and public-sector context, methodology, references (FSF, GNU, OSI), credits, and contribution information. |
-| Developers | [`/developers/`](https://pickfoss.org/developers/) | [`/tr/developers/`](https://pickfoss.org/tr/developers/) | The PickFOSS project members and their roles. |
-| 404 | `/404.html` | served for unknown paths | Friendly not-found page with navigation back to the guide; marked `noindex`. |
+| Home | [`/`](https://pickfoss.github.io/) | [`/tr/`](https://pickfoss.github.io/tr/) | A hero with live counters for categories, apps, distros and the open source promise. There is a terminal style install demo, a Pardus badge, three tool cards for distros, the chooser and app search, the category grid, a Why FOSS promo, featured apps, the guides panel and three core principles. |
+| Categories | [`/categories/`](https://pickfoss.github.io/categories/) | [`/tr/categories/`](https://pickfoss.github.io/tr/categories/) | All 15 software categories with short descriptions, subcategory breakdowns and app counts. Every card opens the matching category page. |
+| Category detail | `/categories/{category-id}/` | `/tr/categories/{category-id}/` | Category intro, subcategory navigation and every app in that category. Each app shows its summary, licence, type label and a link to its detail page. There is also an empty state and breadcrumbs. |
+| Application detail | `/apps/{app-id}/` | `/tr/apps/{app-id}/` | App overview, licence and type, quick start steps and tips, install commands for the matching package managers (APT, DNF, Flatpak, snap, pip, Cargo, Docker, script or source), copy buttons, official site and docs links, similar apps and `SoftwareApplication` structured data. |
+| Search | [`/search/`](https://pickfoss.github.io/search/) | [`/tr/search/`](https://pickfoss.github.io/tr/search/) | Instant search across the catalogue and Flathub. It shows app metadata, verified and catalogue badges, developer and licence info, install commands, a link to the PickFOSS guide and open source alternatives for proprietary tools. If Flathub can't be reached it falls back to an offline view. `?q=` queries work. |
+| Distributions | [`/distros/`](https://pickfoss.github.io/distros/) | [`/tr/distros/`](https://pickfoss.github.io/tr/distros/) | All 60 distros with base, package manager, desktop, release model, ease rating and best for labels. Quick filters for all, beginner, rolling, enterprise, privacy and gaming. Plus search, a recommended distros carousel, a Pardus badge and a link to the chooser. |
+| Distribution detail | `/distros/{distro-id}/` | `/tr/distros/{distro-id}/` | Overview, who the distro is for, highlights, first step advice, technical specs, official website, similar distros and a chooser call to action. |
+| Choose Your Linux | [`/chooser/`](https://pickfoss.github.io/chooser/) | [`/tr/chooser/`](https://pickfoss.github.io/tr/chooser/) | A 12 question interactive quiz about experience, purpose, hardware, desktop preference, release model, package manager, customisation, privacy, long term support, image based systems, free software policy and new hardware. It ranks the top five matches with reasons and links to their pages. |
+| Why FOSS? | [`/why/`](https://pickfoss.github.io/why/) | [`/tr/why/`](https://pickfoss.github.io/tr/why/) | Seven linked sections: `#open-source` (terms and definitions), `#why-it-matters` (the four freedoms, benefits and a proprietary vs open source comparison), `#linux`, `#public-sector` (independence and migration), `#pardus`, `#choosing` and `#getting-started`. |
+| Articles & Guides | [`/articles/`](https://pickfoss.github.io/articles/) | [`/tr/articles/`](https://pickfoss.github.io/tr/articles/) | The guide library with pinned guides first, level badges, reading times and a featured guide panel. Links out to apps and distros. |
+| Guide detail | `/articles/{article-id}/` | `/tr/articles/{article-id}/` | Breadcrumb, title, level, reading time, publish and update dates, key points, table of contents, the full text, copyable code blocks, tables, callouts, embedded videos, external resources, sources, related guides and `Article` plus `BreadcrumbList` structured data. |
+| About | [`/about/`](https://pickfoss.github.io/about/) | [`/tr/about/`](https://pickfoss.github.io/tr/about/) | Purpose, feature cards, the free software definition and its benefits, Pardus and public sector context, methodology, references (FSF, GNU, OSI), credits and how to contribute. |
+| Developers | [`/developers/`](https://pickfoss.github.io/developers/) | [`/tr/developers/`](https://pickfoss.github.io/tr/developers/) | The people behind PickFOSS and what they do. |
+| 404 | `/404.html` | shown for unknown paths | A simple not found page with links back to the guide. Marked `noindex`. |
 
 ### The guide library
 
-All ten guides are available in English and Turkish. Pinned guides appear first in the library.
+Guides come in English and Turkish and new ones get added over time. Pinned guides sit at the top of the library. Here are a few examples:
 
 | Guide | English | Türkçe | Level | What it covers |
 | --- | --- | --- | --- | --- |
-| Linux installation guide | [`/articles/linux-installation-guide/`](https://pickfoss.org/articles/linux-installation-guide/) | [`/tr/articles/linux-installation-guide/`](https://pickfoss.org/tr/articles/linux-installation-guide/) | Beginner | A detailed beginner's guide to installing Linux: USB writers, distribution choice, ISO verification, Secure Boot, disk permissions, live USB, dual boot, first boot, and troubleshooting. |
-| After installing Linux: the first 10 steps | [`/articles/linux-post-install-first-10-steps/`](https://pickfoss.org/articles/linux-post-install-first-10-steps/) | [`/tr/articles/linux-post-install-first-10-steps/`](https://pickfoss.org/tr/articles/linux-post-install-first-10-steps/) | Beginner | Updates, drivers, language and keyboard, Flatpak/Flathub, core applications, terminal basics, filesystem, backups, security and privacy, and Windows equivalents. |
-| Public-sector open-source migration roadmap | [`/articles/public-sector-open-source-migration/`](https://pickfoss.org/articles/public-sector-open-source-migration/) | [`/tr/articles/public-sector-open-source-migration/`](https://pickfoss.org/tr/articles/public-sector-open-source-migration/) | Intermediate | A phased 12-month roadmap for public institutions moving to open source and Linux: inventory, priority matrix, Pardus, piloting, infrastructure, applications and data, security, training, budgeting, metrics, and common risks. |
-| Running open-source AI on your own computer | [`/articles/run-open-source-ai-locally/`](https://pickfoss.org/articles/run-open-source-ai-locally/) | [`/tr/articles/run-open-source-ai-locally/`](https://pickfoss.org/tr/articles/run-open-source-ai-locally/) | Beginner | A 15-minute guide to running open-source AI models locally: hardware and RAM/VRAM sizing, open-weight licences, Ollama, llama.cpp, Jan, GPT4All, AnythingLLM, Open WebUI, quantization, RAG with your own documents, and security. |
-| Build your own home server | [`/articles/build-your-own-home-server/`](https://pickfoss.org/articles/build-your-own-home-server/) | [`/tr/articles/build-your-own-home-server/`](https://pickfoss.org/tr/articles/build-your-own-home-server/) | Beginner | A 38-minute guide to building an open-source home server from an old PC, mini PC, or Raspberry Pi: hardware sizing, Debian/Ubuntu setup, SSH hardening, Docker Compose, Nextcloud, Immich, Pi-hole, Jellyfin, Vaultwarden, Tailscale/WireGuard, Caddy HTTPS, 3-2-1 backups, updates, and security. |
-| Linux gaming guide | [`/articles/linux-gaming-guide/`](https://pickfoss.org/articles/linux-gaming-guide/) | [`/tr/articles/linux-gaming-guide/`](https://pickfoss.org/tr/articles/linux-gaming-guide/) | Beginner | A 34-minute guide to gaming on Linux: Steam and Steam Play, Proton versions, Wine 11 and prefixes, Protontricks, Lutris, Heroic Games Launcher, Bottles, MangoHud/GameMode/Gamescope, Bazzite vs. CachyOS vs. Nobara, anti-cheat reality, and troubleshooting. |
-| BIOS & UEFI guide | [`/articles/bios-uefi-guide/`](https://pickfoss.org/articles/bios-uefi-guide/) | [`/tr/articles/bios-uefi-guide/`](https://pickfoss.org/tr/articles/bios-uefi-guide/) | Intermediate | A 23-minute guide to BIOS/UEFI firmware: how to enter it, boot order and NVRAM, Secure Boot, shim/MOK, TPM and BitLocker, common firmware settings, updates, password reset and recovery, and myths. |
-| Privacy and security guide | [`/articles/privacy-and-security-guide/`](https://pickfoss.org/articles/privacy-and-security-guide/) | [`/tr/articles/privacy-and-security-guide/`](https://pickfoss.org/tr/articles/privacy-and-security-guide/) | Intermediate | A 41-minute guide to privacy from data to hardware: threat modelling, data inventory, password managers and 2FA/passkeys, browser and search-engine hardening, email and messaging, OS telemetry, DNS/VPN/Tor, disk and file encryption, network security, isolation, phones, social media, backups, secure disposal, physical and hardware security, and incident response. |
-| A practical introduction to the Linux terminal | [`/articles/linux-terminal-guide/`](https://pickfoss.org/articles/linux-terminal-guide/) | [`/tr/articles/linux-terminal-guide/`](https://pickfoss.org/tr/articles/linux-terminal-guide/) | Beginner | A 30-minute hands-on guide to the Linux command line: command anatomy and shortcuts, navigation, file operations, permissions, pipes and text search, package management, processes and systemd logs, disks, networking, SSH, aliases, modern CLI tools, a first backup script, safety rules, troubleshooting, a cheat sheet, an end-to-end checklist, four videos (two English, two Turkish), and eight trusted references. |
-| The best 40 open-source LLMs | [`/articles/best-40-open-source-llms/`](https://pickfoss.org/articles/best-40-open-source-llms/) | [`/tr/articles/best-40-open-source-llms/`](https://pickfoss.org/tr/articles/best-40-open-source-llms/) | Intermediate | A 15-minute guide to open-source LLMs: an AI primer, a direct pointer to Running Open-Source AI on Your Own Computer: A Local LLM Guide, and 40 hardware-tiered model picks from phones and 8–16 GB laptops to 24–48 GB workstations and 64 GB+ servers, plus eight uncensored community builds, licences, quantizations, copyable Ollama commands, safety notes, four videos (two English, two Turkish), and eight trusted references. |
+| Linux installation guide | [`/articles/linux-installation-guide/`](https://pickfoss.github.io/articles/linux-installation-guide/) | [`/tr/articles/linux-installation-guide/`](https://pickfoss.github.io/tr/articles/linux-installation-guide/) | Beginner | A long beginner guide to installing Linux. USB writers, picking a distro, ISO verification, Secure Boot, disk permissions, live USB, dual boot, first boot and troubleshooting. |
+| After installing Linux: the first 10 steps | [`/articles/linux-post-install-first-10-steps/`](https://pickfoss.github.io/articles/linux-post-install-first-10-steps/) | [`/tr/articles/linux-post-install-first-10-steps/`](https://pickfoss.github.io/tr/articles/linux-post-install-first-10-steps/) | Beginner | Updates, drivers, language and keyboard, Flatpak and Flathub, core apps, terminal basics, the filesystem, backups, security and privacy plus Windows equivalents. |
+| Running open source AI on your own computer | [`/articles/run-open-source-ai-locally/`](https://pickfoss.github.io/articles/run-open-source-ai-locally/) | [`/tr/articles/run-open-source-ai-locally/`](https://pickfoss.github.io/tr/articles/run-open-source-ai-locally/) | Beginner | A 15 minute guide to running open source AI models locally. Hardware and RAM or VRAM sizing, open weight licences, Ollama, llama.cpp, Jan, GPT4All, AnythingLLM, Open WebUI, quantization, RAG with your own documents and security. |
+| Build your own home server | [`/articles/build-your-own-home-server/`](https://pickfoss.github.io/articles/build-your-own-home-server/) | [`/tr/articles/build-your-own-home-server/`](https://pickfoss.github.io/tr/articles/build-your-own-home-server/) | Beginner | A 38 minute guide to building an open source home server from an old PC, mini PC or Raspberry Pi. Hardware sizing, Debian and Ubuntu setup, SSH hardening, Docker Compose, Nextcloud, Immich, Pi-hole, Jellyfin, Vaultwarden, Tailscale and WireGuard, Caddy HTTPS, 3-2-1 backups, updates and security. |
+| Linux gaming guide | [`/articles/linux-gaming-guide/`](https://pickfoss.github.io/articles/linux-gaming-guide/) | [`/tr/articles/linux-gaming-guide/`](https://pickfoss.github.io/tr/articles/linux-gaming-guide/) | Beginner | A 34 minute guide to gaming on Linux. Steam and Steam Play, Proton versions, Wine 11 and prefixes, Protontricks, Lutris, Heroic Games Launcher, Bottles, MangoHud, GameMode and Gamescope, Bazzite vs CachyOS vs Nobara, the anti cheat reality and troubleshooting. |
+| Privacy and security guide | [`/articles/privacy-and-security-guide/`](https://pickfoss.github.io/articles/privacy-and-security-guide/) | [`/tr/articles/privacy-and-security-guide/`](https://pickfoss.github.io/tr/articles/privacy-and-security-guide/) | Intermediate | A 41 minute guide to privacy from your data all the way to hardware. Threat modelling, data inventory, password managers and 2FA or passkeys, browser and search engine hardening, email and messaging, OS telemetry, DNS, VPN and Tor, disk and file encryption, network security, isolation, phones, social media, backups, secure disposal, physical and hardware security and incident response. |
 
 ### Categories at a glance
 
 | Category | Subcategories covered |
 | --- | --- |
-| [Terminal & Shells](https://pickfoss.org/categories/terminal/) | Terminal emulators, shells and prompts, multiplexers and CLI tools |
-| [System Utilities](https://pickfoss.org/categories/system/) | System monitors, disks and partitions, backup and sync, packages and devices |
-| [Desktop](https://pickfoss.org/categories/desktop/) | Window managers, desktop environments, bars and launchers, themes and icons |
-| [Privacy & Security](https://pickfoss.org/categories/privacy/) | Password managers, firewalls and VPN, encryption and privacy |
-| [Multimedia](https://pickfoss.org/categories/multimedia/) | Video and screen capture, image and vector design, audio and music, media players |
-| [Development](https://pickfoss.org/categories/development/) | Code editors, version control and build, containers, APIs and databases |
-| [Gaming & Emulation](https://pickfoss.org/categories/gaming/) | Launchers and compatibility, emulators, performance tools |
-| [AI & LLMs](https://pickfoss.org/categories/ai/) | Local runtimes, chat interfaces, image generation, ML tooling |
-| [Networking & Servers](https://pickfoss.org/categories/networking/) | Remote access, network analysis, web servers and proxies, monitoring and automation |
-| [Internet & Communication](https://pickfoss.org/categories/internet/) | Browsers, email, messaging, torrent and RSS |
-| [Office & Productivity](https://pickfoss.org/categories/office/) | Office suites, notes and knowledge, PDF tools, planning and finance |
-| [3D & Visualization](https://pickfoss.org/categories/graphics3d/) | Modelling and animation, CAD and engineering, visualization |
-| [Hacking & Pentest](https://pickfoss.org/categories/hacking/) | Recon and scanning, exploitation and password auditing, forensics and reverse engineering |
-| [Education & Science](https://pickfoss.org/categories/education/) | Learning and study, science and math, reference and dictionaries |
-| [Virtualization & Cloud](https://pickfoss.org/categories/virtualization/) | Hypervisors and VMs, containers and orchestration, cloud and self-hosting |
+| [Terminal & Shells](https://pickfoss.github.io/categories/terminal/) | Terminal emulators, shells and prompts, multiplexers and CLI tools |
+| [System Utilities](https://pickfoss.github.io/categories/system/) | System monitors, disks and partitions, backup and sync, packages and devices |
+| [Desktop](https://pickfoss.github.io/categories/desktop/) | Window managers, desktop environments, bars and launchers, themes and icons |
+| [Privacy & Security](https://pickfoss.github.io/categories/privacy/) | Password managers, firewalls and VPN, encryption and privacy |
+| [Multimedia](https://pickfoss.github.io/categories/multimedia/) | Video and screen capture, image and vector design, audio and music, media players |
+| [Development](https://pickfoss.github.io/categories/development/) | Code editors, version control and build, containers, APIs and databases |
+| [Gaming & Emulation](https://pickfoss.github.io/categories/gaming/) | Launchers and compatibility, emulators, performance tools |
+| [AI & LLMs](https://pickfoss.github.io/categories/ai/) | Local runtimes, chat interfaces, image generation, ML tooling |
+| [Networking & Servers](https://pickfoss.github.io/categories/networking/) | Remote access, network analysis, web servers and proxies, monitoring and automation |
+| [Internet & Communication](https://pickfoss.github.io/categories/internet/) | Browsers, email, messaging, torrent and RSS |
+| [Office & Productivity](https://pickfoss.github.io/categories/office/) | Office suites, notes and knowledge, PDF tools, planning and finance |
+| [3D & Visualization](https://pickfoss.github.io/categories/graphics3d/) | Modelling and animation, CAD and engineering, visualization |
+| [Hacking & Pentest](https://pickfoss.github.io/categories/hacking/) | Recon and scanning, exploitation and password auditing, forensics and reverse engineering |
+| [Education & Science](https://pickfoss.github.io/categories/education/) | Learning and study, science and math, reference and dictionaries |
+| [Virtualization & Cloud](https://pickfoss.github.io/categories/virtualization/) | Hypervisors and VMs, containers and orchestration, cloud and self hosting |
 
 Turkish category pages use the same English slug under `/tr/`, for example `/tr/categories/terminal/`.
 
 ## Project highlights
 
-- **Prerendering:** Every URL is written as complete HTML at build time, so search engines see the full content without executing JavaScript. The browser rendering is identical; CSS, fonts, theme, and markup are not altered.
-- **Clean, path-based URLs:** No query strings for normal pages (`/apps/firefox/`, `/categories/`). English lives at the root, Turkish under `/tr/`, and every path segment and slug is English in both languages.
-- **SEO:** Unique `<title>` and meta descriptions, self-referencing canonical URLs, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, rich JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with `offers`, Article), `robots.txt`, a 1,298-URL `sitemap.xml`, bilingual RSS feeds, and `llms.txt`.
-- **Legacy URL compatibility:** Old URLs such as `app.html?id=...`, `category.html?k=...`, and `index.html?lang=tr` redirect to their clean equivalents through a `noindex, follow` redirect page, since GitHub Pages cannot issue server-side 301 redirects.
-- **Continuous delivery:** Every push to `main` runs build → verify → deploy via GitHub Actions.
-- **Static asset integrity:** `assets/css/*` and other static files are copied byte-for-byte into `dist/`; the verification script checks SHA-256 equality on every build.
+- **Prerendering:** every URL is written as complete HTML at build time. Search engines see all the content without running JavaScript. It looks the same in the browser. CSS, fonts, theme and markup don't change.
+- **Clean URLs:** normal pages have no query strings (`/apps/firefox/`, `/categories/`). English lives at the root and Turkish under `/tr/`. Every path segment and slug stays English in both languages.
+- **SEO:** unique titles and meta descriptions, self referencing canonicals, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with offers and Article), `robots.txt`, a 1.298 URL `sitemap.xml`, bilingual RSS feeds and `llms.txt`.
+- **Old URL support:** old links like `app.html?id=...`, `category.html?k=...` and `index.html?lang=tr` still work. They land on a `noindex, follow` page that sends you to the clean URL. GitHub Pages can't send server side 301s so the redirect happens in the browser.
+- **Continuous delivery:** every push to `main` runs build, verify and deploy through GitHub Actions.
+- **Static assets stay untouched:** files under `assets/` are copied into `dist/` byte for byte. The verify script checks SHA-256 hashes on every build.
 
 ## URL structure
 
-English (default, root):
+English lives at the root:
 
 | Page | URL |
 | --- | --- |
@@ -119,7 +114,7 @@ English (default, root):
 | Guide | `/articles/{article-id}/` |
 | 404 | `/404.html` |
 
-Turkish (`/tr/` prefix, all segments remain English):
+Turkish sits under `/tr/` and every segment stays English:
 
 | Page | URL |
 | --- | --- |
@@ -137,14 +132,14 @@ Turkish (`/tr/` prefix, all segments remain English):
 | Guides | `/tr/articles/` |
 | Guide | `/tr/articles/{article-id}/` |
 
-Every page is generated in both languages: 649 routes × 2 = 1,298 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
+Every page exists in both languages. That's 649 routes times 2 which gives 1.298 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
 
 ### Redirects and language behavior
 
-- Legacy `.html` addresses (`*.html?id=...`, `*.html?k=...`, `*.html?lang=tr`, `/index.html`) redirect to their clean equivalents through `noindex, follow` pages. The redirect is client-side because GitHub Pages cannot send server-side 301 responses; the pages contain complete HTML.
-- On clean URLs the language always comes from the **path** (`/tr/...` is Turkish, the root is English). Every segment outside the `/tr/` prefix is English (for example `/tr/apps/firefox/` and `/tr/articles/...`). The stored preference (`lp-lang`) is only used to redirect the root `/` to `/tr/` and to resolve legacy `.html` URLs. The language switch goes to the matching clean URL and updates the preference.
-- Search result pages (`?q=...`) receive `noindex, follow` and are disallowed in `robots.txt`.
-- Unknown paths receive a real HTTP 404 response from GitHub Pages and render `/404.html` (no soft 404).
+- Old `.html` addresses (`*.html?id=...`, `*.html?k=...`, `*.html?lang=tr`, `/index.html`) go to their clean versions through `noindex, follow` pages. The redirect happens in the browser because GitHub Pages can't send server side 301s. The pages still contain full HTML.
+- On clean URLs the language comes from the path. `/tr/...` is Turkish and the root is English. Every segment outside `/tr/` is English, like `/tr/apps/firefox/` and `/tr/articles/...`. The saved preference (`lp-lang`) is only used to send the root `/` to `/tr/` and to resolve old `.html` URLs. The language switch button goes to the matching clean URL and updates the preference.
+- Search result pages (`?q=...`) get `noindex, follow` and are blocked in `robots.txt`.
+- Unknown paths get a real HTTP 404 from GitHub Pages and show `/404.html`. No soft 404s.
 
 ## Repository layout
 
@@ -180,43 +175,43 @@ Every page is generated in both languages: 649 routes × 2 = 1,298 indexable URL
 | Path | Purpose |
 | --- | --- |
 | `*.html` | Source HTML templates used for development and as JSDOM templates. |
-| `assets/css/` | Visual layer (base, layout, components). |
-| `assets/fonts/`, `assets/img/` | Local fonts, icons, distro logos, and Open Graph images. |
-| `assets/js/boot.js` | Client bootstrap and render orchestration. |
-| `assets/js/core/routes.js` | Clean URL resolution, `href` generation, and legacy URL mapping. |
-| `assets/js/core/config.js` | `LP.param`, `LP.prefs`, and `LP.config` (including `siteUrl`). |
-| `assets/js/core/i18n.js` | Language initialization and synchronization. |
+| `assets/css/` | The visual layer: base, layout and components. |
+| `assets/fonts/`, `assets/img/` | Local fonts, icons, distro logos and Open Graph images. |
+| `assets/js/boot.js` | Client bootstrap and render flow. |
+| `assets/js/core/routes.js` | Clean URL parsing, `href` generation and legacy URL mapping. |
+| `assets/js/core/config.js` | `LP.param`, `LP.prefs` and `LP.config` including `siteUrl`. |
+| `assets/js/core/i18n.js` | Language setup and sync. |
 | `assets/js/core/layout.js` | Header, footer, navigation, language and theme controls. |
-| `assets/js/core/seo.js` | Meta tags, canonical, hreflang, Open Graph, and JSON-LD. |
-| `assets/js/core/ui.js`, `store.js`, `theme.js`, `icons.js` | Shared UI helpers, storage, theme handling, and SVG icons. |
-| `assets/js/data/apps/*.js` | Application catalogue grouped by category (555 apps). |
-| `assets/js/data/distros.js` | Distribution catalogue and comparison metadata (60 distros). |
-| `assets/js/data/categories.js` | 15 categories with subcategories. |
-| `assets/js/data/articles.js` | 10 bilingual, long-form guides with metadata and structured content. |
+| `assets/js/core/seo.js` | Meta tags, canonical, hreflang, Open Graph and JSON-LD. |
+| `assets/js/core/ui.js`, `store.js`, `theme.js`, `icons.js` | Shared UI helpers, storage, theme handling and SVG icons. |
+| `assets/js/data/apps/*.js` | App catalogue grouped by category. 555 apps in total. |
+| `assets/js/data/distros.js` | Distro catalogue and comparison data. 60 distros. |
+| `assets/js/data/categories.js` | 15 categories with their subcategories. |
+| `assets/js/data/articles.js` | Bilingual content and metadata for the long guides. |
 | `assets/js/data/developers.js` | Project members. |
 | `assets/js/data/flatpak.js` | Flathub helper data for search. |
-| `assets/js/data/ui.js` | Interface strings and chooser questions in English and Turkish. |
-| `assets/js/pages/` | Page modules: home, categories, category, app, search, distros, distro, chooser, articles, article, why, about, developers, not-found. |
-| `scripts/build.mjs` | JSDOM prerender pipeline plus sitemap, feeds, robots.txt, and legacy stubs. |
-| `scripts/verify.mjs` | Build output audit for links, metadata, schema, feeds, sitemap, and assets. |
-| `.github/workflows/deploy.yml` | `main` push → build + verify + GitHub Pages deployment. |
-| `.github/workflows/ci.yml` | Pull requests and non-`main` branches → build + verify. |
+| `assets/js/data/ui.js` | Interface strings for English and Turkish plus the chooser questions. |
+| `assets/js/pages/` | Page modules: home, categories, category, app, search, distros, distro, chooser, articles, article, why, about, developers and not-found. |
+| `scripts/build.mjs` | JSDOM prerender pipeline plus sitemap, feeds, robots.txt and legacy stubs. |
+| `scripts/verify.mjs` | Build output audit for links, metadata, schema, feeds, sitemap and assets. |
+| `.github/workflows/deploy.yml` | Push to `main` builds, verifies and deploys to GitHub Pages. |
+| `.github/workflows/ci.yml` | Pull requests and non `main` branches build and verify only. |
 | `site.webmanifest` | PWA manifest with icons and shortcuts. |
-| `llms.txt` | LLM-friendly overview of the site and its content. |
-| `robots.txt`, `sitemap.xml` | Crawler policy and route inventory. |
-| `dist/` | Generated output; ignored by Git and produced in CI. |
+| `llms.txt` | A quick overview of the site and its content for LLMs. |
+| `robots.txt`, `sitemap.xml` | Crawler policy and the route list. |
+| `dist/` | Generated output. Ignored by Git and built in CI. |
 
 ## How the build pipeline works
 
-1. **Load site data:** `build.mjs` executes `config.js`, `routes.js`, `store.js`, and the `data/` files inside JSDOM, then reads applications, distributions, categories, and guides.
-2. **Prerender:** One JSDOM window is opened per page type and language. Inside that window, `history.replaceState` and `LP.boot.render(page)` run the real page code for every entity, and `document.documentElement.outerHTML` is written out. The output is the same markup the browser renders.
-3. **Post-process:** In-page asset paths are made root-absolute (`/assets/...`), scripts receive `defer`, the legacy URL redirect script is inserted into `<head>`, RSS autodiscovery links are added, and the obsolete "JavaScript required" `<noscript>` note is removed.
-4. **Generated files:** `dist/` contains every HTML page, `sitemap.xml` (1,298 URLs with `hreflang` alternates and `lastmod`), `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME`, `.nojekyll`, legacy redirect pages, `legacy-redirect.js`, and a copy of `assets/`.
-5. **Verification:** `verify.mjs` checks that sitemap files exist, canonical/hreflang/OG/robots/JSON-LD values are consistent, no internal links are broken, RSS and sitemap XML are valid, and static assets are byte-identical to their source files.
+1. **Load the site data.** `build.mjs` runs `config.js`, `routes.js`, `store.js` and the `data/` files inside JSDOM. Then it reads the apps, distros, categories and guides.
+2. **Prerender.** It opens one JSDOM window per page type and language. Inside that window `history.replaceState` and `LP.boot.render(page)` run the real page code for every entry and the result is written with `document.documentElement.outerHTML`. That's the same markup the browser uses.
+3. **Post process.** Asset paths inside the page become root absolute (`/assets/...`), scripts get `defer`, the old URL redirect script goes into `<head>`, RSS autodiscovery links are added and the old "JavaScript required" `<noscript>` note is removed.
+4. **Write the files.** `dist/` gets every HTML page, `sitemap.xml` with 1.298 URLs and their `hreflang` alternates and `lastmod`, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME` when needed, `.nojekyll`, the legacy redirect pages, `legacy-redirect.js` and a copy of `assets/`.
+5. **Verify.** `verify.mjs` checks that sitemap files exist, canonical, hreflang, Open Graph, robots and JSON-LD values line up, no internal link is broken, the RSS and sitemap XML are valid and the static assets match their source files byte for byte.
 
 ## Local development
 
-Requirements: Node.js 20+ (CI uses Node 22). No extra tools are needed for GitHub Pages deployment.
+You need Node.js 20 or newer. CI uses Node 22. Nothing else is needed for GitHub Pages.
 
 ```bash
 npm ci
@@ -225,75 +220,68 @@ npm run verify
 npm run preview
 ```
 
-- `npm ci` installs dependencies (`jsdom` and `node-html-parser`).
+- `npm ci` installs `jsdom` and `node-html-parser`.
 - `npm run build` renders every page into `dist/`.
-- `npm run verify` audits SEO, links, feeds, and assets.
+- `npm run verify` checks SEO, links, feeds and assets.
 - `npm run preview` serves `dist/` at http://localhost:8080.
 
-Notes:
+A few notes:
 
-- `npm run build` takes roughly 17–20 seconds and writes 1,299 HTML pages.
-- Root-level `*.html` files are development templates; preview the generated `dist/` output rather than serving the repository root directly.
-- The build derives `CNAME` from `LP.config.siteUrl` in `assets/js/core/config.js` (`https://pickfoss.org` becomes `CNAME: pickfoss.org`). Update that value before using a different domain.
-- Sitemap `lastmod` values come from `published`/`updated` dates for guides and from git history for other pages. A shallow clone (without `fetch-depth: 0`) falls back to the build date; the workflow fetches full history.
+- A build takes about 17 to 20 seconds and writes 1.299 HTML pages.
+- The `*.html` files at the repo root are development templates. Preview the generated `dist/` output instead of serving the repo root.
+- The build gets `CNAME` from `LP.config.siteUrl` in `assets/js/core/config.js`. Right now it's `https://pickfoss.github.io`. If that's a `.github.io` host no `CNAME` file is written. Update the value if you move to another domain.
+- Sitemap `lastmod` values come from `published` and `updated` for guides and from git history for everything else. A shallow clone without `fetch-depth: 0` falls back to the build date. The workflow fetches full history.
 
-## First-time GitHub Pages setup
+## First time GitHub Pages setup
 
-1. Push the repository to GitHub (for example `pickfoss-site`) with `main` as the default branch.
-2. In the repository, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Under **Settings → Pages → Custom domain**, enter `pickfoss.org` and point DNS to GitHub Pages:
-   - Apex `A` records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-   - Optional `www` `CNAME`: `<username>.github.io`.
-   - The build already writes `dist/CNAME`; the domain is attached after the Actions deployment.
-4. Enable **Enforce HTTPS**.
-5. Push to `main` (or run **Actions → Deploy to GitHub Pages → Run workflow**). The workflow publishes the site after build and verification pass.
+1. Push the repo to GitHub. Something like `pickfoss-site` works. Keep `main` as the default branch.
+2. Open the repo settings, go to **Pages** then **Build and deployment** and set **Source** to **GitHub Actions**.
+3. The build already handles `CNAME` for custom domains. For `pickfoss.github.io` you don't need to add one.
+4. Enable **Enforce HTTPS** if you're on a custom domain.
+5. Push to `main` or run **Actions → Deploy to GitHub Pages → Run workflow**. The site goes live after build and verify pass.
 
-After the first deployment:
+Once it's live:
 
-- Confirm that `https://pickfoss.org/sitemap.xml` and `https://pickfoss.org/robots.txt` are reachable.
-- Submit `sitemap.xml` to Google Search Console and Bing Webmaster Tools, adding both `https://pickfoss.org/` and `https://pickfoss.org/tr/` as properties.
-- Because legacy `.html` URLs redirect client-side rather than with a 301, it is normal for new URLs to take a few weeks to settle in Search Console after the change. The redirect pages still move visitors to the right destination.
+- `https://pickfoss.github.io/sitemap.xml` and `https://pickfoss.github.io/robots.txt` should load.
+- Submit `sitemap.xml` to Google Search Console and Bing Webmaster Tools. Add both `https://pickfoss.github.io/` and `https://pickfoss.github.io/tr/`.
+- Old `.html` URLs redirect in the browser, not with a 301. It's normal if new URLs take a few weeks to settle in Search Console. Visitors still end up in the right place.
 
 ## Adding new content
 
-### New guide / article
+### New guide or article
 
-1. Add a new article object to `assets/js/data/articles.js` with `id`, `published`, `updated`, `title.tr`/`title.en`, `summary.tr`/`summary.en`, `level`, `tags`, `sections`, and related fields. Copying and updating an existing entry is the easiest route. Keep `id` lowercase ASCII with hyphens.
+1. Add a new article object to `assets/js/data/articles.js`. It needs `id`, `published`, `updated`, `title.tr` and `title.en`, `summary.tr` and `summary.en`, `level`, `tags`, `sections` and the related fields. Copying an existing entry and editing it is the easiest way. Keep the `id` lowercase ASCII with hyphens.
 2. Run `npm run build && npm run verify` locally.
 3. Commit and push to `main`.
 
-After the push, Actions automatically:
+GitHub Actions then does the rest:
 
-- Generates `/articles/{id}/` and `/tr/articles/{id}/` as complete HTML.
-- Adds `<title>`, meta description, `og:type=article`, `article:published_time`, `article:modified_time`, `article:section`, `article:tag`, `Article` + `BreadcrumbList` JSON-LD, and RSS items.
-- Updates the `ItemList` schema on the guide listing pages.
+- Creates `/articles/{id}/` and `/tr/articles/{id}/` as complete HTML.
+- Adds `<title>`, the meta description, `og:type=article`, `article:published_time`, `article:modified_time`, `article:section`, `article:tag`, `Article` and `BreadcrumbList` JSON-LD and the RSS item.
+- Updates the `ItemList` schema on the guide list pages.
 - Adds both language URLs and their alternates to `sitemap.xml` and refreshes `feed.xml` and `tr/feed.xml`.
-- Publishes the site.
+- Deploys the site.
 
-### New application / distribution / category
+### New application, distribution or category
 
-Update the relevant data file and push: `assets/js/data/apps/*.js`, `assets/js/data/distros.js`, or `assets/js/data/categories.js`. The build automatically generates the new pages, category listings, search index, sitemap entries, feeds, and JSON-LD `ItemList` / `SoftwareApplication` nodes.
+Just edit the matching data file and push. That's `assets/js/data/apps/*.js`, `assets/js/data/distros.js` or `assets/js/data/categories.js`. The build creates the new pages, category listings, search index entries, sitemap records, feed items and the `ItemList` or `SoftwareApplication` JSON-LD for you.
 
-## Verification and quality assurance
+## Verification and quality checks
 
 `npm run verify` runs after every build and checks:
 
-- 1,299 HTML pages (1,298 sitemap URLs plus 404), 47,145 internal links, 120 static assets, and 1,299 JSON-LD blocks.
-- Correct `lang`, `<title>`, meta description, `robots`, canonical, `hreflang` (`en`/`tr`/`x-default`), `og:url`, `og:title`, `og:description`, `og:image`, and `twitter:card` on every page.
-- Page-type-specific JSON-LD (`SoftwareApplication`, `Article`, `CollectionPage`, `SearchResultsPage`, and others).
-- Sitemap `loc`/`lastmod`/alternate consistency and file mapping, RSS feed validity, `robots.txt`, and `noindex, follow` on redirect pages.
-- SHA-256 equality between every `assets/` file and its `dist/assets/` copy, proving the static layer was copied unchanged.
+- 1.299 HTML pages (1.298 sitemap URLs plus 404), 47.145 internal links, 120 static assets and 1.299 JSON-LD blocks.
+- The right `lang`, `<title>`, meta description, `robots`, canonical, `hreflang` (`en`, `tr`, `x-default`), `og:url`, `og:title`, `og:description`, `og:image` and `twitter:card` on every page.
+- Page specific JSON-LD like `SoftwareApplication`, `Article`, `CollectionPage` and `SearchResultsPage`.
+- Sitemap `loc`, `lastmod` and alternate values plus the file matches. RSS validity. `robots.txt`. `noindex, follow` on redirect pages.
+- SHA-256 hashes for every file under `assets/` against its copy in `dist/assets/`. That proves the static layer is copied without changes.
 
-For visual regression checks during development, serve the source pages and the `dist/` pages on different ports and compare full-page screenshots with headless Firefox. The last comparison in this project matched pixel-for-pixel at 1280×900 desktop and 390×844 mobile, in dark and light themes, in English and Turkish, across every page type.
+For visual checks while working you can serve the source pages and the `dist/` pages on different ports and compare full page screenshots with headless Firefox. Last time we did that at 1280×900 desktop and 390×844 mobile, dark and light, English and Turkish, across every page type. The output matched pixel for pixel.
 
 ## Technical notes
 
-- `LP.routes` (`assets/js/core/routes.js`) resolves clean URLs and also generates every internal link through `href(page, id, lang)`. `legacyToClean` rewrites legacy `.html` links in guide content to clean URLs at runtime.
-- `LP.param` reads `id`/`k`/`lang` from the path on clean URLs while keeping legacy query parameters backward compatible.
-- `seo.js` always builds canonical and schema URLs as absolute URLs from `LP.config.siteUrl`, so subdirectories and preview environments do not break them.
-- JSDOM has no real `localStorage` during the build, so language and theme preferences fall back to their defaults (English, dark), matching the first paint of the static HTML in a browser.
-- The search page requests the external Flathub API; if the API cannot be reached, it falls back to an offline result/alternative view after a 9-second timeout.
-
-## Credits
-
-PickFOSS is an independent, community-maintained guide. Visit the [About page](https://pickfoss.org/about/) for methodology, references, and credits, and the [Developers page](https://pickfoss.org/developers/) for the project team.
+- `LP.routes` in `assets/js/core/routes.js` resolves clean URLs and generates every internal link through `href(page, id, lang)`. `legacyToClean` turns old `.html` links inside guide content into clean URLs at runtime.
+- `LP.param` reads `id`, `k` and `lang` from the path on clean URLs and still understands the old query parameters.
+- `seo.js` always builds canonical and schema URLs as absolute URLs from `LP.config.siteUrl`. That way subdirectories and preview environments don't break them.
+- During the build JSDOM doesn't have a real `localStorage`. Language and theme fall back to English and dark. That matches what people see first in a real browser.
+- The search page calls the Flathub API. If it can't reach it, it shows the offline result view after a 9 second timeout.

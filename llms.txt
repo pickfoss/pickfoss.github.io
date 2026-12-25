@@ -2,64 +2,64 @@
 
 > PickFOSS is an independent, bilingual (English and Turkish) guide to free and open-source software and Linux distributions. It covers 555 curated applications with verified install commands, 60 Linux distributions with comparison metadata, 15 software categories, 10 in-depth guides, and a 12-question Linux chooser.
 
-PickFOSS is a prerendered static site. Every page ships as complete HTML at a clean, trailing-slash URL with canonical tags, hreflang alternates, Open Graph and Twitter cards, RSS feeds, and schema.org JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication, Article). The canonical host is https://pickfoss.org/. English is the default and lives at the root; Turkish lives under `/tr/`; every path segment is English, only the `/tr/` prefix differs. Legacy `.html?query` URLs redirect to their clean equivalents.
+PickFOSS is a prerendered static site. Every page ships as complete HTML at a clean, trailing-slash URL with canonical tags, hreflang alternates, Open Graph and Twitter cards, RSS feeds, and schema.org JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication, Article). The canonical host is https://pickfoss.github.io/. English is the default and lives at the root; Turkish lives under `/tr/`; every path segment is English, only the `/tr/` prefix differs. Legacy `.html?query` URLs redirect to their clean equivalents.
 
 ## Main pages
 
-- [Home](https://pickfoss.org/) ([Türkçe](https://pickfoss.org/tr/)): Overview of the guide, categories, featured tools, and distro highlights.
-- [Categories](https://pickfoss.org/categories/) ([Türkçe](https://pickfoss.org/tr/categories/)): Fifteen software categories with subcategories and app counts.
-- [Why FOSS?](https://pickfoss.org/why/) ([Türkçe](https://pickfoss.org/tr/why/)): Explanation of free and open-source software, the four freedoms, public-sector independence, and Pardus.
-- [Linux Distributions](https://pickfoss.org/distros/) ([Türkçe](https://pickfoss.org/tr/distros/)): Sixty distributions with base, package manager, desktop, release model, ease, and best-for labels, plus filters for beginners, rolling releases, enterprise, privacy, and gaming.
-- [Choose Your Linux](https://pickfoss.org/chooser/) ([Türkçe](https://pickfoss.org/tr/chooser/)): Interactive 12-question quiz that ranks the five best matching distributions.
-- [Find an App](https://pickfoss.org/search/) ([Türkçe](https://pickfoss.org/tr/search/)): Search tool that checks whether an application is available on Linux or Flathub and suggests open-source alternatives.
-- [Articles & Guides](https://pickfoss.org/articles/) ([Türkçe](https://pickfoss.org/tr/articles/)): Step-by-step guides on installing Linux, post-install setup, the Linux terminal, open-source migration for public institutions, running open-source AI locally, building a home server, gaming on Linux, BIOS/UEFI, privacy and security, and the best 40 open-source LLMs from phones to workstations and uncensored community builds. Pinned guides appear first.
-- [About](https://pickfoss.org/about/) ([Türkçe](https://pickfoss.org/tr/about/)): Purpose, methodology, sources, and credits.
-- [Developers](https://pickfoss.org/developers/) ([Türkçe](https://pickfoss.org/tr/developers/)): Project members.
+- [Home](https://pickfoss.github.io/) ([Türkçe](https://pickfoss.github.io/tr/)): Overview of the guide, categories, featured tools, and distro highlights.
+- [Categories](https://pickfoss.github.io/categories/) ([Türkçe](https://pickfoss.github.io/tr/categories/)): Fifteen software categories with subcategories and app counts.
+- [Why FOSS?](https://pickfoss.github.io/why/) ([Türkçe](https://pickfoss.github.io/tr/why/)): Explanation of free and open-source software, the four freedoms, public-sector independence, and Pardus.
+- [Linux Distributions](https://pickfoss.github.io/distros/) ([Türkçe](https://pickfoss.github.io/tr/distros/)): Sixty distributions with base, package manager, desktop, release model, ease, and best-for labels, plus filters for beginners, rolling releases, enterprise, privacy, and gaming.
+- [Choose Your Linux](https://pickfoss.github.io/chooser/) ([Türkçe](https://pickfoss.github.io/tr/chooser/)): Interactive 12-question quiz that ranks the five best matching distributions.
+- [Find an App](https://pickfoss.github.io/search/) ([Türkçe](https://pickfoss.github.io/tr/search/)): Search tool that checks whether an application is available on Linux or Flathub and suggests open-source alternatives.
+- [Articles & Guides](https://pickfoss.github.io/articles/) ([Türkçe](https://pickfoss.github.io/tr/articles/)): Step-by-step guides on installing Linux, post-install setup, the Linux terminal, open-source migration for public institutions, running open-source AI locally, building a home server, gaming on Linux, BIOS/UEFI, privacy and security, and the best 40 open-source LLMs from phones to workstations and uncensored community builds. Pinned guides appear first.
+- [About](https://pickfoss.github.io/about/) ([Türkçe](https://pickfoss.github.io/tr/about/)): Purpose, methodology, sources, and credits.
+- [Developers](https://pickfoss.github.io/developers/) ([Türkçe](https://pickfoss.github.io/tr/developers/)): Project members.
 
 ## URL patterns
 
-- Application detail: `https://pickfoss.org/apps/{app-id}/` (Turkish: `https://pickfoss.org/tr/apps/{app-id}/`)
-- Distribution detail: `https://pickfoss.org/distros/{distro-id}/` (Turkish: `https://pickfoss.org/tr/distros/{distro-id}/`)
-- Category listing: `https://pickfoss.org/categories/{category-id}/` (Turkish: `https://pickfoss.org/tr/categories/{category-id}/`)
-- Guide detail: `https://pickfoss.org/articles/{article-id}/` (Turkish: `https://pickfoss.org/tr/articles/{article-id}/`)
-- Search results: `https://pickfoss.org/search/?q={query}` (Turkish: `https://pickfoss.org/tr/search/?q={query}`); search result pages are `noindex` and disallowed in robots.txt.
+- Application detail: `https://pickfoss.github.io/apps/{app-id}/` (Turkish: `https://pickfoss.github.io/tr/apps/{app-id}/`)
+- Distribution detail: `https://pickfoss.github.io/distros/{distro-id}/` (Turkish: `https://pickfoss.github.io/tr/distros/{distro-id}/`)
+- Category listing: `https://pickfoss.github.io/categories/{category-id}/` (Turkish: `https://pickfoss.github.io/tr/categories/{category-id}/`)
+- Guide detail: `https://pickfoss.github.io/articles/{article-id}/` (Turkish: `https://pickfoss.github.io/tr/articles/{article-id}/`)
+- Search results: `https://pickfoss.github.io/search/?q={query}` (Turkish: `https://pickfoss.github.io/tr/search/?q={query}`); search result pages are `noindex` and disallowed in robots.txt.
 - Legacy URLs such as `/app.html?id=firefox`, `/category.html?k=system&lang=tr`, or `/articles.html` redirect to the clean URLs above. There is no `?lang=` parameter on clean URLs; use the `/tr/` prefix for Turkish.
 
 ## Guides (articles)
 
-- [Linux installation guide — English](https://pickfoss.org/articles/linux-installation-guide/) · [Türkçe](https://pickfoss.org/tr/articles/linux-installation-guide/): A detailed beginner's guide to installing Linux — USB writers, distribution choice, ISO verification, Secure Boot, disk permissions, live USB, dual boot, first boot, and troubleshooting.
-- [After installing Linux: the first 10 steps — English](https://pickfoss.org/articles/linux-post-install-first-10-steps/) · [Türkçe](https://pickfoss.org/tr/articles/linux-post-install-first-10-steps/): First 10 steps after installing Linux — updates, drivers, language and keyboard, Flatpak/Flathub, core applications, terminal basics, filesystem, backups, security and privacy, and Windows equivalents.
-- [Public-sector open-source migration roadmap — English](https://pickfoss.org/articles/public-sector-open-source-migration/) · [Türkçe](https://pickfoss.org/tr/articles/public-sector-open-source-migration/): A phased 12-month roadmap for public institutions moving to open source and Linux — inventory, priority matrix, Pardus, piloting, infrastructure, applications and data, security, training, budgeting, metrics, and common risks.
-- [Running open-source AI on your own computer — English](https://pickfoss.org/articles/run-open-source-ai-locally/) · [Türkçe](https://pickfoss.org/tr/articles/run-open-source-ai-locally/): A 15-minute guide to running open-source AI models locally — hardware and RAM/VRAM sizing, open-weight licences, Ollama, llama.cpp, Jan, GPT4All, AnythingLLM, Open WebUI, quantization, RAG with your own documents, and security.
-- [Build your own home server — English](https://pickfoss.org/articles/build-your-own-home-server/) · [Türkçe](https://pickfoss.org/tr/articles/build-your-own-home-server/): A 38-minute guide to building an open-source home server from an old PC, mini PC, or Raspberry Pi — hardware sizing, Debian/Ubuntu setup, SSH hardening, Docker Compose, Nextcloud, Immich, Pi-hole, Jellyfin, Vaultwarden, Tailscale/WireGuard, Caddy HTTPS, 3-2-1 backups, updates, and security.
-- [Linux gaming guide — English](https://pickfoss.org/articles/linux-gaming-guide/) · [Türkçe](https://pickfoss.org/tr/articles/linux-gaming-guide/): A 34-minute guide to gaming on Linux — Steam and Steam Play, Proton versions, Wine 11 and prefixes, Protontricks, Lutris, Heroic Games Launcher, Bottles, MangoHud/GameMode/Gamescope, Bazzite vs. CachyOS vs. Nobara, anti-cheat reality, and troubleshooting.
-- [BIOS & UEFI guide — English](https://pickfoss.org/articles/bios-uefi-guide/) · [Türkçe](https://pickfoss.org/tr/articles/bios-uefi-guide/): A 23-minute detailed guide to BIOS/UEFI firmware — how to enter it, boot order and NVRAM, Secure Boot, shim/MOK, TPM and BitLocker, common firmware settings, updates, password reset and recovery, and myths.
-- [Privacy and security guide — English](https://pickfoss.org/articles/privacy-and-security-guide/) · [Türkçe](https://pickfoss.org/tr/articles/privacy-and-security-guide/): A 41-minute guide to privacy from data to hardware — threat modelling, data inventory, password managers and 2FA/passkeys, browser and search-engine hardening, email and messaging, OS telemetry, DNS/VPN/Tor, disk and file encryption, network security, isolation, phones, social media, backups, secure disposal, physical and hardware security, and incident response.
-- [A practical introduction to the Linux terminal — English](https://pickfoss.org/articles/linux-terminal-guide/) · [Türkçe](https://pickfoss.org/tr/articles/linux-terminal-guide/): A 30-minute hands-on guide to the Linux command line — command anatomy and shortcuts, navigation, file operations, permissions, pipes and text search, package management, processes and systemd logs, disks, networking, SSH, aliases, modern CLI tools, a first backup script, safety rules, troubleshooting, a cheat sheet, an end-to-end checklist, four videos (two English, two Turkish), and eight trusted references.
-- [The best 40 open-source LLMs — English](https://pickfoss.org/articles/best-40-open-source-llms/) · [Türkçe](https://pickfoss.org/tr/articles/best-40-open-source-llms/): A 15-minute guide to open-source LLMs, updated 25 December 2026 — an AI/LLM primer, a direct pointer to Running Open-Source AI on Your Own Computer: A Local LLM Guide, and 40 hardware-tiered model picks covering phones, 8–16 GB laptops, 24–48 GB workstations, 64 GB+ servers, and aligned vs. uncensored/abliterated community builds, with licences, quantization notes, copyable Ollama commands, safety guidance, four videos (two English, two Turkish), and eight trusted references.
+- [Linux installation guide — English](https://pickfoss.github.io/articles/linux-installation-guide/) · [Türkçe](https://pickfoss.github.io/tr/articles/linux-installation-guide/): A detailed beginner's guide to installing Linux — USB writers, distribution choice, ISO verification, Secure Boot, disk permissions, live USB, dual boot, first boot, and troubleshooting.
+- [After installing Linux: the first 10 steps — English](https://pickfoss.github.io/articles/linux-post-install-first-10-steps/) · [Türkçe](https://pickfoss.github.io/tr/articles/linux-post-install-first-10-steps/): First 10 steps after installing Linux — updates, drivers, language and keyboard, Flatpak/Flathub, core applications, terminal basics, filesystem, backups, security and privacy, and Windows equivalents.
+- [Public-sector open-source migration roadmap — English](https://pickfoss.github.io/articles/public-sector-open-source-migration/) · [Türkçe](https://pickfoss.github.io/tr/articles/public-sector-open-source-migration/): A phased 12-month roadmap for public institutions moving to open source and Linux — inventory, priority matrix, Pardus, piloting, infrastructure, applications and data, security, training, budgeting, metrics, and common risks.
+- [Running open-source AI on your own computer — English](https://pickfoss.github.io/articles/run-open-source-ai-locally/) · [Türkçe](https://pickfoss.github.io/tr/articles/run-open-source-ai-locally/): A 15-minute guide to running open-source AI models locally — hardware and RAM/VRAM sizing, open-weight licences, Ollama, llama.cpp, Jan, GPT4All, AnythingLLM, Open WebUI, quantization, RAG with your own documents, and security.
+- [Build your own home server — English](https://pickfoss.github.io/articles/build-your-own-home-server/) · [Türkçe](https://pickfoss.github.io/tr/articles/build-your-own-home-server/): A 38-minute guide to building an open-source home server from an old PC, mini PC, or Raspberry Pi — hardware sizing, Debian/Ubuntu setup, SSH hardening, Docker Compose, Nextcloud, Immich, Pi-hole, Jellyfin, Vaultwarden, Tailscale/WireGuard, Caddy HTTPS, 3-2-1 backups, updates, and security.
+- [Linux gaming guide — English](https://pickfoss.github.io/articles/linux-gaming-guide/) · [Türkçe](https://pickfoss.github.io/tr/articles/linux-gaming-guide/): A 34-minute guide to gaming on Linux — Steam and Steam Play, Proton versions, Wine 11 and prefixes, Protontricks, Lutris, Heroic Games Launcher, Bottles, MangoHud/GameMode/Gamescope, Bazzite vs. CachyOS vs. Nobara, anti-cheat reality, and troubleshooting.
+- [BIOS & UEFI guide — English](https://pickfoss.github.io/articles/bios-uefi-guide/) · [Türkçe](https://pickfoss.github.io/tr/articles/bios-uefi-guide/): A 23-minute detailed guide to BIOS/UEFI firmware — how to enter it, boot order and NVRAM, Secure Boot, shim/MOK, TPM and BitLocker, common firmware settings, updates, password reset and recovery, and myths.
+- [Privacy and security guide — English](https://pickfoss.github.io/articles/privacy-and-security-guide/) · [Türkçe](https://pickfoss.github.io/tr/articles/privacy-and-security-guide/): A 41-minute guide to privacy from data to hardware — threat modelling, data inventory, password managers and 2FA/passkeys, browser and search-engine hardening, email and messaging, OS telemetry, DNS/VPN/Tor, disk and file encryption, network security, isolation, phones, social media, backups, secure disposal, physical and hardware security, and incident response.
+- [A practical introduction to the Linux terminal — English](https://pickfoss.github.io/articles/linux-terminal-guide/) · [Türkçe](https://pickfoss.github.io/tr/articles/linux-terminal-guide/): A 30-minute hands-on guide to the Linux command line — command anatomy and shortcuts, navigation, file operations, permissions, pipes and text search, package management, processes and systemd logs, disks, networking, SSH, aliases, modern CLI tools, a first backup script, safety rules, troubleshooting, a cheat sheet, an end-to-end checklist, four videos (two English, two Turkish), and eight trusted references.
+- [The best 40 open-source LLMs — English](https://pickfoss.github.io/articles/best-40-open-source-llms/) · [Türkçe](https://pickfoss.github.io/tr/articles/best-40-open-source-llms/): A 15-minute guide to open-source LLMs, updated 25 December 2026 — an AI/LLM primer, a direct pointer to Running Open-Source AI on Your Own Computer: A Local LLM Guide, and 40 hardware-tiered model picks covering phones, 8–16 GB laptops, 24–48 GB workstations, 64 GB+ servers, and aligned vs. uncensored/abliterated community builds, with licences, quantization notes, copyable Ollama commands, safety guidance, four videos (two English, two Turkish), and eight trusted references.
 
 ## Categories
 
-- [Terminal & Shells](https://pickfoss.org/categories/terminal/) ([Türkçe](https://pickfoss.org/tr/categories/terminal/))
-- [System Utilities](https://pickfoss.org/categories/system/) ([Türkçe](https://pickfoss.org/tr/categories/system/))
-- [Desktop](https://pickfoss.org/categories/desktop/) ([Türkçe](https://pickfoss.org/tr/categories/desktop/))
-- [Privacy & Security](https://pickfoss.org/categories/privacy/) ([Türkçe](https://pickfoss.org/tr/categories/privacy/))
-- [Multimedia](https://pickfoss.org/categories/multimedia/) ([Türkçe](https://pickfoss.org/tr/categories/multimedia/))
-- [Development](https://pickfoss.org/categories/development/) ([Türkçe](https://pickfoss.org/tr/categories/development/))
-- [Gaming & Emulation](https://pickfoss.org/categories/gaming/) ([Türkçe](https://pickfoss.org/tr/categories/gaming/))
-- [AI & LLMs](https://pickfoss.org/categories/ai/) ([Türkçe](https://pickfoss.org/tr/categories/ai/))
-- [Networking & Servers](https://pickfoss.org/categories/networking/) ([Türkçe](https://pickfoss.org/tr/categories/networking/))
-- [Internet & Communication](https://pickfoss.org/categories/internet/) ([Türkçe](https://pickfoss.org/tr/categories/internet/))
-- [Office & Productivity](https://pickfoss.org/categories/office/) ([Türkçe](https://pickfoss.org/tr/categories/office/))
-- [3D & Visualization](https://pickfoss.org/categories/graphics3d/) ([Türkçe](https://pickfoss.org/tr/categories/graphics3d/))
-- [Hacking & Pentest](https://pickfoss.org/categories/hacking/) ([Türkçe](https://pickfoss.org/tr/categories/hacking/))
-- [Education & Science](https://pickfoss.org/categories/education/) ([Türkçe](https://pickfoss.org/tr/categories/education/))
-- [Virtualization & Cloud](https://pickfoss.org/categories/virtualization/) ([Türkçe](https://pickfoss.org/tr/categories/virtualization/))
+- [Terminal & Shells](https://pickfoss.github.io/categories/terminal/) ([Türkçe](https://pickfoss.github.io/tr/categories/terminal/))
+- [System Utilities](https://pickfoss.github.io/categories/system/) ([Türkçe](https://pickfoss.github.io/tr/categories/system/))
+- [Desktop](https://pickfoss.github.io/categories/desktop/) ([Türkçe](https://pickfoss.github.io/tr/categories/desktop/))
+- [Privacy & Security](https://pickfoss.github.io/categories/privacy/) ([Türkçe](https://pickfoss.github.io/tr/categories/privacy/))
+- [Multimedia](https://pickfoss.github.io/categories/multimedia/) ([Türkçe](https://pickfoss.github.io/tr/categories/multimedia/))
+- [Development](https://pickfoss.github.io/categories/development/) ([Türkçe](https://pickfoss.github.io/tr/categories/development/))
+- [Gaming & Emulation](https://pickfoss.github.io/categories/gaming/) ([Türkçe](https://pickfoss.github.io/tr/categories/gaming/))
+- [AI & LLMs](https://pickfoss.github.io/categories/ai/) ([Türkçe](https://pickfoss.github.io/tr/categories/ai/))
+- [Networking & Servers](https://pickfoss.github.io/categories/networking/) ([Türkçe](https://pickfoss.github.io/tr/categories/networking/))
+- [Internet & Communication](https://pickfoss.github.io/categories/internet/) ([Türkçe](https://pickfoss.github.io/tr/categories/internet/))
+- [Office & Productivity](https://pickfoss.github.io/categories/office/) ([Türkçe](https://pickfoss.github.io/tr/categories/office/))
+- [3D & Visualization](https://pickfoss.github.io/categories/graphics3d/) ([Türkçe](https://pickfoss.github.io/tr/categories/graphics3d/))
+- [Hacking & Pentest](https://pickfoss.github.io/categories/hacking/) ([Türkçe](https://pickfoss.github.io/tr/categories/hacking/))
+- [Education & Science](https://pickfoss.github.io/categories/education/) ([Türkçe](https://pickfoss.github.io/tr/categories/education/))
+- [Virtualization & Cloud](https://pickfoss.github.io/categories/virtualization/) ([Türkçe](https://pickfoss.github.io/tr/categories/virtualization/))
 
 ## Sitemaps, feeds, and policies
 
-- [Sitemap](https://pickfoss.org/sitemap.xml): 1,298 indexable URLs (649 routes in English and Turkish) with hreflang alternates.
-- [RSS feed — English](https://pickfoss.org/feed.xml)
-- [RSS feed — Türkçe](https://pickfoss.org/tr/feed.xml)
-- [Robots policy](https://pickfoss.org/robots.txt)
-- [Web app manifest](https://pickfoss.org/site.webmanifest)
+- [Sitemap](https://pickfoss.github.io/sitemap.xml): 1,298 indexable URLs (649 routes in English and Turkish) with hreflang alternates.
+- [RSS feed — English](https://pickfoss.github.io/feed.xml)
+- [RSS feed — Türkçe](https://pickfoss.github.io/tr/feed.xml)
+- [Robots policy](https://pickfoss.github.io/robots.txt)
+- [Web app manifest](https://pickfoss.github.io/site.webmanifest)

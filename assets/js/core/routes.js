@@ -3,7 +3,7 @@ window.LP = window.LP || {};
 LP.routes = (function () {
   "use strict";
 
-  var DEFAULT_ORIGIN = "https://pickfoss.org";
+  var DEFAULT_ORIGIN = "https://pickfoss.github.io";
 
   var SEGMENTS = {
     categories: { en: "categories", tr: "categories" },

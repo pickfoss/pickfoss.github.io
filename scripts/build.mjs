@@ -156,7 +156,7 @@ function escapeXml(value) {
 
 function loadSiteData() {
   const dom = new JSDOM("<!DOCTYPE html><html><head></head><body></body></html>", {
-    url: "https://pickfoss.org/",
+    url: "https://pickfoss.github.io/",
     runScripts: "outside-only"
   });
   const w = dom.window;
@@ -439,7 +439,7 @@ function postprocessHtml(html, route) {
 async function build() {
   const startedAt = Date.now();
   const site = loadSiteData();
-  const origin = String(site.config.siteUrl || "https://pickfoss.org").replace(
+  const origin = String(site.config.siteUrl || "https://pickfoss.github.io").replace(
     /\/+$/,
     ""
   );

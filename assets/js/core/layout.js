@@ -10,8 +10,7 @@ LP.layout = (function () {
     { page: "chooser", href: "chooser.html", key: "nav.chooser" },
     { page: "search", href: "app-search.html", key: "nav.search" },
     { page: "articles", href: "articles.html", key: "nav.articles" },
-    { page: "about", href: "about.html", key: "nav.about" },
-    { page: "developers", href: "developers.html", key: "nav.developers" }
+    { page: "about", href: "about.html", key: "nav.about" }
   ];
 
   var logo =

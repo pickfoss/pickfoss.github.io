@@ -8,7 +8,7 @@ import { parse } from "node-html-parser";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
-const ORIGIN = "https://pickfoss.org";
+const ORIGIN = "https://pickfoss.github.io";
 
 const issues = [];
 const stats = { pages: 0, links: 0, assets: 0, schemas: 0, sitemapUrls: 0 };
@@ -69,7 +69,6 @@ for (const required of [
   "robots.txt",
   "feed.xml",
   "tr/feed.xml",
-  "CNAME",
   ".nojekyll",
   "site.webmanifest",
   "llms.txt",
@@ -81,10 +80,17 @@ for (const required of [
   }
 }
 
-try {
-  const cname = fs.readFileSync(path.join(DIST, "CNAME"), "utf8").trim();
-  if (cname !== new URL(ORIGIN).host) fail(`CNAME is "${cname}", expected ${ORIGIN}`);
-} catch (_) {}
+const originHost = new URL(ORIGIN).host;
+const expectsCname = !/\.github\.io$/i.test(originHost);
+if (expectsCname) {
+  const cnamePath = path.join(DIST, "CNAME");
+  if (!fs.existsSync(cnamePath)) {
+    fail("missing required file: CNAME");
+  } else {
+    const cname = fs.readFileSync(cnamePath, "utf8").trim();
+    if (cname !== originHost) fail(`CNAME is "${cname}", expected ${ORIGIN}`);
+  }
+}
 
 const sourceAssets = walk(path.join(ROOT, "assets"));
 for (const srcFile of sourceAssets) {
