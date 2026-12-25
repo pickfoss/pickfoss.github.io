@@ -1,0 +1,2244 @@
+window.LP = window.LP || {};
+
+LP.data.setUi({
+  tr: {
+    meta: {
+      home: {
+        title: "PickFOSS — Açık Kaynak ve Linux Rehberi",
+        description:
+          "Bireylerden kamu kurumlarına ve devletlere kadar herkes için seçilmiş açık kaynak uygulamalar, doğrulanmış kurulum komutları ve bağımsızlık odaklı bir Linux rehberi."
+      },
+      categories: {
+        title: "Kategoriler — PickFOSS",
+        description:
+          "Terminalden yapay zekâya, ofisten 3B tasarıma kadar tüm açık kaynak yazılım kategorileri."
+      },
+      about: {
+        title: "Hakkında — PickFOSS",
+        description:
+          "PickFOSS rehberinin amacı; bireyler ve kamu kurumları için açık kaynağın dört özgürlüğü, dijital bağımsızlık, dağıtım seçimi ve içerik yöntemi."
+      },
+      app: {
+        title: "Uygulama — PickFOSS",
+        description:
+          "Açık kaynak uygulama künyesi, kurulum komutları ve kullanım notları."
+      },
+      category: {
+        title: "Kategori — PickFOSS",
+        description:
+          "Kategoriye göre seçilmiş açık kaynak uygulamalar ve kurulum komutları."
+      },
+      developers: {
+        title: "Geliştiriciler — PickFOSS",
+        description:
+          "PickFOSS rehberini hazırlayan proje ekibi."
+      },
+      notfound: {
+        title: "Sayfa bulunamadı — PickFOSS",
+        description: "Aradığınız sayfa bulunamadı."
+      },
+      distros: {
+        title: "Linux Dağıtımları — PickFOSS",
+        description: "Debian'dan Arch'a, Fedora'dan Pardus'a masaüstü ve sunucu için Linux dağıtımlarının karşılaştırmalı rehberi."
+      },
+      distro: {
+        title: "Linux Dağıtımı — PickFOSS",
+        description: "Linux dağıtımı hakkında genel bakış, paket yöneticisi, masaüstü ortamı ve kurulum notları."
+      },
+      chooser: {
+        title: "Linuxunu Seç — PickFOSS",
+        description: "Birkaç kısa soruyla kullanım alışkanlıklarınıza en uygun beş Linux dağıtımını öğrenin."
+      },
+      search: {
+        title: "Uygulama Ara — PickFOSS",
+        description: "Bir uygulamanın Linux'ta ve Flathub'da bulunup bulunmadığını arayın; kurulum komutunu ve açık kaynak alternatiflerini görün."
+      },
+      articles: {
+        title: "Yazılar ve Rehberler — PickFOSS",
+        description:
+          "Linux kurulumu, kurulum sonrası ilk adımlar, kamu kurumları için açık kaynak geçişi, dağıtım seçimi, açık kaynak yazılımlar, kendi bilgisayarınıza yapay zeka kurma, kendi sunucunuzu barındırma, Steam, Proton, Lutris, Wine ile Heroic üzerinden Linux'ta oyun oynama, BIOS/UEFI firmware'ini ayrıntılı kullanma ve veriden donanıma gizlilik hakkında adım adım, uygulamalı rehberler."
+      },
+      article: {
+        title: "Rehber — PickFOSS",
+        description:
+          "PickFOSS Yazılar ve Rehberler bölümünden ayrıntılı bir rehber."
+      },
+      why: {
+        title: "Neden Açık Kaynak ve Linux? — PickFOSS",
+        description: "Açık kaynak neden önemli, Linux nedir ve kamu kurumlarından bireylere kadar bağımsızlık neden açık kaynakla mümkün? Özgür yazılımın dört özgürlüğü ve Linux ekosistemi hakkında anlaşılır bir rehber."
+      }
+    },
+
+    common: {
+      homeLabel: "Ana sayfa",
+      skip: "İçeriğe geç",
+      home: "PickFOSS ana sayfa",
+      appCount: "{n} yazılım",
+      subcategoryCount: "{n} alt başlık",
+      comingSoon: "Yakında",
+      copy: "Kopyala",
+      copied: "Kopyalandı",
+      breadcrumb: "Sayfa yolu",
+      language: "Dil",
+      menu: "Menü",
+      themeToLight: "Aydınlık temaya geç",
+      themeToDark: "Karanlık temaya geç",
+      errorTitle: "Bir şeyler ters gitti",
+      errorText:
+        "Bu bölüm yüklenirken beklenmeyen bir hata oluştu. Ana sayfaya dönüp tekrar deneyebilirsiniz.",
+      goHome: "Ana sayfaya dön"
+    },
+
+    nav: {
+      primary: "Ana menü",
+      mobile: "Mobil menü",
+      categories: "Kategoriler",
+      why: "Neden FOSS?",
+      about: "Hakkında",
+      developers: "Geliştiriciler",
+      distros: "Linux Dağıtımları",
+      chooser: "Linuxunu Seç",
+      search: "Uygulama Ara",
+      articles: "Yazılar ve Rehberler"
+    },
+
+    footer: {
+      tagline:
+        "Bireylerden kamu kurumlarına ve devletlere kadar herkes için seçilmiş açık kaynak uygulamalar, doğrulanmış kurulum komutları ve bağımsızlık odaklı notlar.",
+      explore: "Keşfet",
+      resources: "Kaynaklar",
+      project: "Proje",
+      whyLink: "Neden açık kaynak ve Linux?",
+      gnuPhilosophy: "GNU Felsefesi",
+      rights: "Tüm hakları saklıdır.",
+      credits: "Lucide ve Simple Icons simgeleriyle hazırlandı."
+    },
+
+    home: {
+      eyebrow: "Açık kaynak ve dijital bağımsızlık rehberi",
+      title: "Özgür yazılımı seçmenin sade yolu.",
+      lead:
+        "Bireylerden kamu kurumlarına ve devletlere kadar herkes için seçilmiş açık kaynak uygulamalar; doğrulanmış kurulum komutları, kullanım notları ve karşılaştırılabilir künyelerle tek yerde.",
+      primaryCta: "Kategorilere göz at",
+      secondaryCta: "Neden bağımsızlık?",
+      terminalName: "linux — zsh",
+      terminalComment: "# Debian · resmî depo",
+      terminalInstall: "sudo apt install libreoffice",
+      terminalNote: "# 15 kategori, tek bir düzenli rehber",
+      statCategories: "kategori",
+      statApps: "uygulama",
+      statOpenSource: "açık kaynak",
+      categoriesTitle: "Kategoriler",
+      categoriesLead:
+        "Günlük iş akışınıza göre düzenlenmiş on beş başlık. Her kategori kendi alt başlıklarında uzmanlaşır.",
+      allCategories: "Tüm kategoriler",
+      featuredTitle: "Öne çıkan araçlar",
+      featuredLead:
+        "Farklı kategorilerden, olgun ve yaygın kullanılan projeler.",
+      viewAll: "Tümünü gör",
+      principlesTitle: "Bu rehber nasıl hazırlanıyor?",
+      principle1Title: "Doğrulanmış kurulum",
+      principle1Text:
+        "Komutlar Debian/Ubuntu, Fedora/RHEL ve Arch gibi yaygın dağıtım ailelerine göre ayrı ayrı verilir; Flatpak ve resmî kurulum seçenekleri ayrıca belirtilir.",
+      principle2Title: "Bağımsızlık odaklı kurulum",
+      principle2Text:
+        "Komutlar tek bir dağıtıma ya da sağlayıcıya bağlı kalmaz; resmî depolar, Flatpak ve diğer yollar yan yana sunulur. Kamu kurumlarından bireylere kadar herkes kendi düzenini kurabilir.",
+      principle3Title: "Açık kaynak ilkesi",
+      principle3Text:
+        "Rehbere yalnızca kaynak kodu açık, lisansı net ve topluluk tarafından sürdürülen projeler alınır.",
+      ctaTitle: "Özgür yazılım neden önemli?",
+      ctaText:
+        "Kullanma, inceleme, değiştirme ve paylaşma özgürlükleri; yazılımın sahibi değil kullanıcısı olmanızı sağlar.",
+      ctaButton: "Neden sayfasını okuyun",
+      statDistros: "dağıtım",
+      statOpenSourceValue: "%100",
+      whyCalloutEyebrow: "Merak edenler için",
+      whyCalloutTitle: "Açık kaynak ve Linux neden önemli?",
+      whyCalloutText:
+        "Kodun arkasındaki dört özgürlüğü, Linux'un ne olduğunu ve açık kaynağın bireylerden devletlere kadar neden dijital bağımsızlık sağladığını anlaşılır bir dille keşfedin.",
+      whyCalloutCta: "Neden sayfasını oku",
+      toolsEyebrow: "Rehberdeki yeni bölümler",
+      toolsTitle: "Dağıtım seç, uygulama ara",
+      toolsLead: "PickFOSS artık yalnızca uygulama listesi değil: dağıtımları karşılaştırın, size uygun olanı bulun ve bir uygulamanın Linux'ta olup olmadığını sorgulayın.",
+      toolDistrosTitle: "Linux Dağıtımları",
+      toolDistrosText: "Masaüstü ve sunucu için 60 dağıtımın tanıtımı; tabanı, paket yöneticisi, masaüstü ortamı, kolaylık düzeyi ve kimler için uygun olduğu.",
+      toolDistrosCta: "Dağıtımları incele",
+      toolChooserTitle: "Linuxunu Seç",
+      toolChooserText: "Deneyiminiz, amacınız, donanımınız ve tercihleriniz için on iki kısa soru. Sonuçta en uygun beş dağıtım, uyum oranı ve gerekçeleriyle.",
+      toolChooserCta: "Testi başlat",
+      toolSearchTitle: "Uygulama Ara",
+      toolSearchText: "Bir uygulamanın adını yazın; Flathub dizininde olup olmadığını, kurulum komutunu ve varsa açık kaynak alternatiflerini görün.",
+      toolSearchCta: "Uygulama ara",
+      pardusBadgeTitle: "Ofis ve kamu için: Pardus",
+      pardusBadgeText: "Kararlı, yönetimi kolay Debian tabanı",
+      guidesEyebrow: "Yazılar ve Rehberler",
+      guidesTitle: "Kurulumdan günlük kullanıma, adım adım rehberler",
+      guidesLead:
+        "Uygulama seçmekle kalmayın; Linux kurulumu, kurulum sonrası ayarlar, kamu kurumları için açık kaynak geçişi, açık kaynak araçlar ve Linux'ta oyun oynama hakkında ayrıntılı, uygulamalı yazılarla ilerleyin.",
+      guidesCta: "Yazılar ve Rehberler sayfasına git",
+      guidesPinned: "Sabitlenmiş rehber",
+      guidesRead: "Rehberi oku",
+      guidesAll: "Tüm rehberler",
+      guidesCount: "{n} rehber",
+    },
+
+    articles: {
+      eyebrow: "Rehberler",
+      title: "Yazılar ve Rehberler",
+      lead:
+        "Linux'a geçişten günlük kullanıma, kamu kurumlarında açık kaynak dönüşümünden kendi bilgisayarınızda yapay zeka çalıştırmaya, kendi sunucunuzu kurmaya ve Linux'ta oyun oynamaya kadar ihtiyaç duyduğunuz konuları adım adım anlatan rehberler. Kurulumdan kurulum sonrası ilk adımlara, kamu kurumları için geçiş yol haritasından açık kaynak yerel LLM kurulumuna, oradan kendi ev sunucunuza ve Steam, Proton, Wine, Lutris ile Heroic eşliğinde kurduğunuz oyun düzeninize uzanın; BIOS/UEFI firmware'ini ayrıntılı kullanın ve veriden donanıma gizlilik ipuçlarıyla dijital yaşamınızı güçlendirin.",
+      metaCount: "{n} rehber",
+      metaPinned: "{n} sabit yazı",
+      metaLevel: "Başlangıçtan ileri seviyeye",
+      pinnedLabel: "Sabitlenmiş rehber",
+      pinnedTitle: "Öne çıkan rehber",
+      allTitle: "Tüm rehberler",
+      allLead: "Yeni rehberler eklendikçe burada listelenir.",
+      readingTime: "{n} dk okuma",
+      readGuide: "Rehberi oku",
+      readPinned: "Sabitlenmiş rehberi oku",
+      emptyTitle: "Henüz rehber yok",
+      emptyText:
+        "Yeni rehberler hazırlandığında bu sayfada yayımlanacak.",
+      ctaTitle: "Bir uygulamanın Linux'ta olup olmadığını mı merak ediyorsunuz?",
+      ctaText:
+        "Uygulama Ara sayfasında Flathub dizinini sorgulayın veya Linux Dağıtımları sayfasından size uygun dağıtımı seçin.",
+      ctaApps: "Uygulama Ara",
+      ctaDistros: "Dağıtımları incele"
+    },
+
+    article: {
+      eyebrow: "Rehber",
+      notFoundTitle: "Rehber bulunamadı",
+      notFoundText:
+        "Bu adresteki rehber kaldırılmış veya bağlantı yanlış olabilir. Tüm rehberlere dönüp yeniden deneyin.",
+      backToArticles: "Tüm rehberlere dön",
+      tocTitle: "Bu sayfada",
+      highlightsTitle: "Bu rehberde neler var?",
+      readingTime: "{n} dk okuma",
+      publishedLabel: "Yayımlandı",
+      updatedLabel: "Güncellendi",
+      tableLabel: "Karşılaştırma tablosu",
+      externalHint: "yeni sekmede açılır",
+      videoPlay: "Videoyu oynat: {title}",
+      videoOpen: "Videoyu YouTube'da aç: {title}",
+      asideTitle: "Yeni rehberler",
+      asideText:
+        "Bu bölüm sabit rehberler ve yeni yazılarla büyüyor.",
+      asideAll: "Tüm rehberler",
+      asideDistros: "Linux Dağıtımları",
+      asideChooser: "Linuxunu Seç"
+    },
+
+    why: {
+      title: "Neden Açık Kaynak ve Linux?",
+      lead:
+        "Bilgisayarınızda hangi yazılımın çalıştığını, verinizin nereye gittiğini ve araçlarınızın geleceğini kimin belirlediğini bilmek istiyorsanız yanıt açık kaynak ve Linux'ta saklı. Bu sayfa kavramları günlük dille, örneklerle ve adım adım açıklar.",
+      metaFreedoms: "4 temel özgürlük",
+      metaDistros: "60 dağıtım",
+      metaPardus: "Kamu ve bağımsızlık",
+      pardusBadgeTitle: "Pardus · Ofis ve kamu için dengeli seçim",
+      pardusBadgeText: "Bakımı kolay, uzun ömürlü masaüstü",
+      tocTitle: "Bu sayfada",
+      tocOpenSource: "Açık kaynak nedir?",
+      tocWhy: "Neden önemli?",
+      tocLinux: "Linux nedir?",
+      tocPublic: "Kamu ve bağımsızlık",
+      tocPardus: "Kamu örneği: Pardus",
+      tocChoose: "Dağıtım seçimi",
+      tocStart: "Nereden başlamalı?",
+      asideWhyTitle: "Daha derine inin",
+      asideWhyText:
+        "Özgür yazılımın dört özgürlüğü, açık standartlar ve lisanslar hakkında daha fazla bilgi için aşağıdaki kaynaklara göz atabilirsiniz.",
+      asideLinkFsf: "Free Software Foundation",
+      asideLinkOsi: "Open Source Initiative",
+      asideLinkGnu: "GNU Projesi",
+      introEyebrow: "Açık kaynak",
+      introTitle: "Açık kaynak nedir?",
+      introLead:
+        "Açık kaynak, bir yazılımın kaynak kodunun herkese açık olduğu; herkesin kodu inceleyebildiği, değiştirebildiği ve paylaşabildiği bir geliştirme yaklaşımıdır.",
+      introP1:
+        "Kapalı kaynaklı bir uygulamada bilgisayarınızda çalışan kodun ne yaptığını yalnızca üreticinin açıklamasından öğrenirsiniz. Açık kaynakta ise kaynak kodu herkese açıktır: güvenlik araştırmacıları ve geliştiriciler kodu inceleyebilir, hatalar şeffaf biçimde raporlanabilir ve topluluk yeni özellikler ekleyebilir.",
+      introP2:
+        "Açık kaynak yalnızca 'ücretsiz yazılım' demek değildir. Bir programın ücretli ya da ücretsiz dağıtılması ayrı bir konudur; belirleyici olan, lisansının kullanıcıya inceleme, değiştirme ve paylaşma özgürlüklerini tanımasıdır. Bu yüzden açık kaynak çoğu zaman özgür yazılım ve FOSS (Free and Open Source Software) kavramlarıyla birlikte anılır.",
+      termsTitle: "Bilmenizde yarar olan üç terim",
+      term1Title: "FOSS / FLOSS",
+      term1Text:
+        "Free and Open Source Software: hem kullanım hem kaynak kodu özgürlüklerini kapsayan şemsiye terim.",
+      term2Title: "Lisans",
+      term2Text:
+        "Yazılımın nasıl kullanılabileceğini, değiştirilebileceğini ve paylaşılabileceğini belirleyen yasal metin. GPL, MIT, Apache 2.0 ve BSD en yaygın açık lisanslardandır.",
+      term3Title: "Dağıtım",
+      term3Text:
+        "Linux çekirdeğini bir masaüstü, paket yöneticisi ve uygulamalarla bir araya getiren işletim sistemi paketi.",
+      whyEyebrow: "Neden önemli?",
+      whyTitle: "Açık kaynak neden bu kadar önemli?",
+      whyLead:
+        "Açık kaynak yazılımın sahipliğini değil, kullanıcının denetimini merkeze alır. Bunun günlük hayatta altı somut karşılığı vardır:",
+      benefit1Title: "Şeffaflık ve güvenlik",
+      benefit1Text:
+        "Kaynağı açık kod bağımsız incelemeye açıktır. Güvenlik açıkları daha hızlı görülür, raporlanır ve düzeltilir; arka kapıların gizlenmesi zorlaşır.",
+      benefit2Title: "Bağımsızlık",
+      benefit2Text:
+        "Bir şirket ürünü durdurduğunda ya da fiyatı değiştirdiğinde kilitli kalmazsınız. Kodu inceleyebilir, kopyalayabilir veya topluluğun sürdürdüğü bir çatalla devam edebilirsiniz. Bu bağımsızlık bireyler kadar kamu kurumları ve devletler için de stratejiktir.",
+      benefit3Title: "Topluluk ve ortak emek",
+      benefit3Text:
+        "Dünyanın dört bir yanından geliştiriciler, çevirmenler ve belge yazarları aynı projeye katkı verir. Ürün, tek bir ekibin değil topluluğun ortak emeğiyle büyür.",
+      benefit4Title: "Veri üzerinde kontrol",
+      benefit4Text:
+        "Açık kaynak araçların çoğu verilerinizi kendi bilgisayarınızda tutar. Hangi verinin toplandığını kodun içinde görebilir, istemediğiniz parçaları kapatabilirsiniz.",
+      benefit5Title: "Maliyet ve erişim",
+      benefit5Text:
+        "Okullar, kamu kurumları, devletler ve küçük işletmeler lisans ücreti ödemeden yasal ve güvenli yazılımlara erişebilir. Destek veya özelleştirme gerekirse yerel bilişim firmalarından hizmet alınabilir.",
+      benefit6Title: "Uzun ömür ve geri dönüşüm",
+      benefit6Text:
+        "Kod açık olduğu için eski bilgisayarlar hafif dağıtımlarla yeniden kullanılabilir; kapanan projelerin devamı topluluk tarafından sürdürülebilir.",
+      freedomsSubtitle: "Özgür yazılımın dört temel özgürlüğü",
+      compareTitle: "Kapalı kaynak ile açık kaynak arasındaki fark",
+      compareColAspect: "Ölçüt",
+      compareColProprietary: "Kapalı kaynak yazılım",
+      compareColOpen: "Açık kaynak yazılım",
+      compareSourceLabel: "Kaynak kodu",
+      compareSourceProprietary: "Yalnızca şirketin içinde; kullanıcı göremez.",
+      compareSourceOpen: "Herkese açık; isteyen inceleyebilir ve denetleyebilir.",
+      compareSecurityLabel: "Güvenlik",
+      compareSecurityProprietary: "Üreticinin açıklamasına güvenmek gerekir.",
+      compareSecurityOpen: "Bağımsız inceleme, şeffaf hata bildirimi ve hızlı düzeltmeler.",
+      compareControlLabel: "Kontrol",
+      compareControlProprietary: "Kullanıcı yalnızca izin verilen özellikleri kullanır.",
+      compareControlOpen: "Kullanıcı inceleyebilir, değiştirebilir ve paylaşabilir.",
+      compareDependencyLabel: "Bağımlılık",
+      compareDependencyProprietary: "Tek bir sağlayıcıya bağlı kalma riski vardır.",
+      compareDependencyOpen: "Topluluk veya farklı sağlayıcılarla sürdürülebilir.",
+      compareCostLabel: "Maliyet",
+      compareCostProprietary: "Lisans ve abonelik ücretleri olabilir.",
+      compareCostOpen: "Genellikle ücretsizdir; destek ve hizmet isteğe bağlıdır.",
+      linuxEyebrow: "Linux",
+      linuxTitle: "Linux nedir?",
+      linuxLead:
+        "Linux, bilgisayarınızdaki donanımı yöneten çekirdeğin adıdır; günlük kullanımda ise genellikle bu çekirdek etrafında kurulmuş eksiksiz bir işletim sistemini, yani bir dağıtımı anlatır.",
+      linuxP1:
+        "Windows ve macOS kapalı kaynaklı işletim sistemleridir. Linux ise 1991'de Linus Torvalds tarafından geliştirilmeye başlanan açık kaynaklı bir çekirdek etrafında, gönüllüler ve şirketler tarafından geliştirilen işletim sistemleri ailesidir. Aynı çekirdeği kullanan yüzlerce farklı dağıtım vardır.",
+      linuxP2:
+        "Bir dağıtım; Linux çekirdeğini, masaüstü ortamını, paket yöneticisini, sürücüleri ve uygulama deposunu bir araya getirir. Bu yüzden bir dağıtım hafif ve yaşlı donanımlar için, bir başkası oyun ve grafik için, bir başkası ise sunucular için tercih edilebilir.",
+      partsTitle: "Bir Linux dağıtımını oluşturan parçalar",
+      part1Title: "Çekirdek (kernel)",
+      part1Text:
+        "Donanım ile yazılım arasındaki köprüyü kurar; bellek, işlemci, disk ve ağ erişimini yönetir.",
+      part2Title: "Masaüstü ortamı",
+      part2Text:
+        "Pencereler, görev çubuğu, ayarlar ve dosya yöneticisi gibi günlük kullanımı şekillendirir. GNOME, KDE, Xfce ve Cinnamon en yaygın olanlardır.",
+      part3Title: "Paket yöneticisi",
+      part3Text:
+        "Uygulamaları güvenli ve tutarlı biçimde kurar, günceller ve kaldırır. APT, DNF, Pacman, Zypper ve Flatpak farklı yaklaşımlar sunar.",
+      part4Title: "Uygulama deposu",
+      part4Text:
+        "Dağıtımın resmî depoları ve Flathub gibi evrensel dizinler, ihtiyacınız olan yazılımı tek komutla kurmanızı sağlar.",
+      publicEyebrow: "Kamu, devlet ve bağımsızlık",
+      publicTitle: "Neden bağımsızlık için açık kaynak?",
+      publicLead:
+        "Açık kaynak yalnızca bireysel bir tercih değil; kamu kurumlarından devletlere kadar her ölçekte dijital bağımsızlığın, güvenilirliğin ve sürekliliğin temelidir.",
+      publicP1:
+        "Kapalı kaynaklı yazılımlarda bir kurumun hangi veriyi nereye gönderdiğini, lisans koşullarının yarın nasıl değişeceğini ya da tek bir tedarikçiye ne kadar bağımlı olduğunu önceden bilmek zordur. Açık kaynak, kaynak kodun herkese açık olmasıyla bu denetimi mümkün kılar: kamu kurumları kullandığı yazılımı inceleyebilir, denetleyebilir ve ihtiyaçlarına göre uyarlayabilir.",
+      publicP2:
+        "Açık kaynak işletim sistemleri ve uygulamalar; bireylerin, okulların, belediyelerin, sağlık kuruluşlarının ve devletlerin kendi altyapılarını kendi kurallarıyla işletmesine imkân tanır. Veriler kurum içinde kalabilir, eski donanımlar yeniden kullanılabilir, yazılım tedarikçisi değişse bile sistem çalışmaya devam eder. Bu yüzden açık kaynak, dünyanın her yerinde bağımsızlık ve egemenlik için ortak bir araçtır.",
+      publicCard1Title: "Kamu parası, kamu kodu",
+      publicCard1Text:
+        "Kamu kaynağıyla geliştirilen yazılım denetlenebilir ve diğer kurumlarla yeniden kullanılabilir olmalıdır. Açık lisanslar bu ortak değeri korur.",
+      publicCard2Title: "Tedarikçi bağımsızlığı",
+      publicCard2Text:
+        "Kurumlar tek bir şirketin fiyatına, lisansına veya yol haritasına bağlı kalmaz; destek ve geliştirme için farklı sağlayıcılar seçebilir.",
+      publicCard3Title: "Dijital egemenlik ve güvenlik",
+      publicCard3Text:
+        "Kaynak kodun açık olması bağımsız denetimi kolaylaştırır; veri yerinden yönetim ve kesintisiz çalışma için kendi altyapınızı kurabilirsiniz.",
+      publicCard4Title: "Bireyden devlete küresel erişim",
+      publicCard4Text:
+        "Açık kaynak belirli bir ülkeye ya da şirkete ait değildir. Düşük donanımlı bilgisayarlardan devlet sistemlerine kadar her ölçekte kullanılabilir.",
+      pardusEyebrow: "Kamu sektörü örneği",
+      pardusTitle: "Pardus: kamu kurumlarında açık kaynak örneği",
+      pardusLead:
+        "Pardus, TÜBİTAK ULAKBİM tarafından geliştirilen Debian tabanlı bir Linux dağıtımıdır. Kamu kurumlarındaki yaygın kullanımı, açık kaynağın kurumsal ölçekte nasıl işleyebileceğini gösteren bir örnektir.",
+      pardusP1:
+        "Pardus, TÜBİTAK ULAKBİM tarafından geliştirilen ve Türkiye'de okullardan kamu dairelerine kadar geniş bir kurulum tabanında kullanılan Debian tabanlı bir Linux dağıtımıdır. Masaüstü ve sunucu sürümleri bulunur; masaüstünde varsayılan olarak Xfce gelir, isteğe bağlı GNOME da sunulur.",
+      pardusP2:
+        "Çok dilli destek, yerel depolar, Pardus Mağazası ve kurumsal destek gibi özellikler günlük kullanımı ve kurum içi yönetimi kolaylaştırır. Debian tabanı sayesinde geniş bir uygulama ve belge birikiminden yararlanır; kamu kurumlarının kendi düzenini ve bağımsızlığını koruyabildiği bir örnek sunar.",
+      pardusP3:
+        "PickFOSS için Pardus tek seçenek ya da merkez değil; kamu kurumlarının açık kaynakla bağımsız çalışabileceğini gösteren bir örnektir. Kurulum komutları diğer dağıtımlarla birlikte APT ve Flatpak gibi evrensel yolları da kapsar. Pardus hakkında ayrıntılar için dağıtım sayfasına veya resmî siteye göz atabilirsiniz.",
+      pardusFact1: "Debian tabanlı",
+      pardusFact2: "TÜBİTAK ULAKBİM",
+      pardusFact3: "Xfce masaüstü",
+      pardusFact4: "Kamu kurumlarında yaygın",
+      pardusCta: "Pardus'u keşfet",
+      pardusSite: "Resmî Pardus sitesi",
+      chooseEyebrow: "Dağıtım seçimi",
+      chooseTitle: "Hangi Linux dağıtımı size uygun?",
+      chooseLead:
+        "Doğru dağıtım, donanımınıza ve günlük alışkanlıklarınıza bağlıdır. Yeni başlayanlar için kurulumu kolay, topluluk dostu ve Canonical bağımsız üç dağıtım öne çıkar:",
+      pickMintText:
+        "Tanıdık masaüstü düzeni, sağlam Debian/Ubuntu tabanı ve geniş topluluk. Windows'tan geçiş yapanların çoğu için en yumuşak başlangıçtır.",
+      pickCachyosText:
+        "Arch tabanlı, performans odaklı bir dağıtım. Yeni ve güçlü donanımda güncel çekirdek, sürücüler ve hız için iyi bir seçenektir.",
+      pickMxText:
+        "Debian tabanlı, hafif ve sağlam bir masaüstü. Eski veya sınırlı donanımda akıcı çalışır; kullanıma hazır araçlarıyla öne çıkar.",
+      pickBadge: "Önerilen",
+      chooseNote:
+        "Ubuntu da geniş topluluğu ve zengin belgeleriyle güçlü bir seçenektir. Ancak Canonical bağlantısı nedeniyle PickFOSS önerilerinde ikinci planda tutulur; dağıtımlar listesinde yer almaya devam eder.",
+      chooseCta: "Dağıtımları karşılaştır",
+      chooserCta: "12 soruda sana uygun olanı bul",
+      chooseDistroCta: "İncele",
+      startEyebrow: "İlk adımlar",
+      startTitle: "Özgür yazılıma nasıl başlanır?",
+      step1:
+        "Bir dağıtım seçin. Linux Mint, MX Linux veya CachyOS topluluk dostu ve bağımsız başlangıçlar sunar; Pardus gibi kurumsal kullanıma yönelik dağıtımları da deneyebilirsiniz.",
+      step2:
+        "Kurulum öncesinde önemli dosyalarınızı yedekleyin ve dağıtımın resmî sitesinden indirdiğiniz imajı bir USB belleğe yazın.",
+      step3:
+        "İsterseniz kurulum yapmadan canlı USB üzerinden deneyin; masaüstünü, ağ bağlantısını ve donanım uyumluluğunu test edin.",
+      step4:
+        "Kurulumdan sonra güncellemeleri yükleyin ve günlük işleriniz için gereken uygulamaları kategoriler sayfasından seçin.",
+      step5:
+        "Bir uygulamanın Linux'ta olup olmadığını merak ederseniz Uygulama Ara sayfasında arayın; yoksa özgür alternatiflerini görün.",
+      ctaTitle: "Özgür yazılımı keşfetmeye hazır mısınız?",
+      ctaText:
+        "Kategorilerden günlük işlerinize uygun uygulamaları bulun, dağıtımları karşılaştırın veya 12 soruluk seçiciyle size en yakın Linux'u öğrenin.",
+      ctaPrimary: "Kategorilere göz at",
+      ctaSecondary: "Linuxunu Seç",
+      ctaTertiary: "Uygulama Ara"
+    },
+
+    categories: {
+      title: "Kategoriler",
+      lead:
+        "Kullanım alanına göre düzenlenmiş tüm başlıklar. Her kategori, alt başlıklara ayrılmış uygulamalardan oluşur.",
+      countLabel: "{c} kategori · {a} uygulama",
+      emptyTitle: "Henüz kategori yok",
+      emptyText: "Kategoriler eklendiğinde burada listelenecek."
+    },
+
+    category: {
+      sidebarTitle: "Alt başlıklar",
+      sidebarNote:
+        "Kurulum komutları Debian/Ubuntu ailesi için APT, Fedora için DNF ve uygun projelerde Flatpak olarak verilir.",
+      emptyTitle: "Bu başlık hazırlanıyor",
+      emptyText:
+        "Bu kategorideki uygulamalar ve kurulum notları bir sonraki içerik güncellemesinde eklenecek.",
+      notFoundTitle: "Kategori bulunamadı",
+      notFoundText: "Bağlantı hatalı olabilir. Kategoriler sayfasından devam edebilirsiniz.",
+      backToCategories: "Kategorilere dön"
+    },
+
+    app: {
+      installTitle: "Kurulum",
+      installMethods: "Kurulum yöntemleri",
+      methodCount: "{n} yöntem",
+      commandLabel: "terminal",
+      descriptionTitle: "Genel bakış",
+      usageTitle: "Kullanım",
+      quickStart: "Hızlı başlangıç",
+      quickCommands: "Hızlı komutlar",
+      relatedTitle: "Benzer araçlar",
+      officialSite: "Resmi site",
+      docs: "Belgeler",
+      metaTitle: "Künye",
+      categoryLabel: "Kategori",
+      subcategoryLabel: "Alt başlık",
+      typeLabel: "Tür",
+      licenseLabel: "Lisans",
+      sourceLabel: "Kaynak",
+      noInstall: "Bu uygulama için kurulum komutu henüz eklenmedi.",
+      notFoundTitle: "Uygulama bulunamadı",
+      notFoundText: "Bu kimlikle kayıtlı bir uygulama yok. Kategorilerden devam edebilirsiniz.",
+      backToCategories: "Kategorilere dön"
+    },
+
+    about: {
+      title: "Hakkında",
+      lead:
+        "PickFOSS, bireylerden kamu kurumlarına ve devletlere kadar herkesin açık kaynak yazılımı güvenle seçebilmesi için hazırlanan bağımsız ve küresel bir rehberdir.",
+      introTitle: "Bu rehber nedir?",
+      introP1:
+        "PickFOSS; Linux dağıtımlarında günlük işlerinizi görecek açık kaynak uygulamaları tek bir düzen içinde toplar. Her kayıt; kısa bir tanıtım, lisans bilgisi, resmî bağlantılar, dağıtıma göre kurulum komutları ve temel kullanım notları içerir.",
+      introP2:
+        "Amaç yeni bir paket deposu ya da mağaza oluşturmak değil; var olan, bakımı süren ve lisansı açık projeleri anlaşılır biçimde karşılaştırmak. Rehber; uygulama kataloğunun yanında dağıtım karşılaştırması, 12 soruluk dağıtım seçici ve Flathub destekli uygulama araması da sunar. Çevrimdışı da çalışır; tüm içerik ve arayüz dosyaları yereldir.",
+      fossTitle: "Özgür yazılımın dört özgürlüğü",
+      fossP1:
+        "Özgür yazılım bir fiyat değil, bir özgürlük meselesidir. Free Software Foundation'ın tanımına göre bir programın özgür sayılması için dört temel özgürlüğü sağlaması gerekir:",
+      freedom1Title: "Çalıştırma",
+      freedom1Text:
+        "Programı herhangi bir amaç için, istediğiniz gibi çalıştırma özgürlüğü.",
+      freedom2Title: "İnceleme",
+      freedom2Text:
+        "Kaynak kodunu inceleme ve programın nasıl çalıştığını öğrenme özgürlüğü.",
+      freedom3Title: "Değiştirme",
+      freedom3Text:
+        "Programı ihtiyaçlarınıza göre değiştirme ve geliştirme özgürlüğü.",
+      freedom4Title: "Paylaşma",
+      freedom4Text:
+        "Kopyalarını, değiştirilmiş sürümler dahil, başkalarıyla paylaşma özgürlüğü.",
+      pardusTitle: "Pardus: kamu sektöründe açık kaynak",
+      pardusP1:
+        "Pardus, TÜBİTAK ULAKBİM tarafından geliştirilen Debian tabanlı bir Linux dağıtımıdır. Kamu kurumlarında yaygın kullanımı ve Debian tabanındaki esnekliğiyle, açık kaynağın kurumsal ölçekte bağımsızlık ve süreklilik sağlayabileceğini gösteren bir örnektir.",
+      pardusP2:
+        "Bu rehberdeki uygulamalar farklı dağıtım ailelerinin resmî depolarından tek komutla kurulabilir; Pardus da bu yollar arasında yer alır. Depoda bulunmayan ya da daha güncel sürümü gereken araçlar için Flatpak ve resmî kurulum yöntemleri ayrıca belirtilir.",
+      methodologyTitle: "Yöntem",
+      methodologyP1:
+        "Bir uygulamanın rehbere girmesi için kaynak kodunun erişilebilir, lisansının açık ve projenin aktif bakımda olması gerekir. Kurulum komutları dağıtımın paket yöneticisine göre ayrı ayrı yazılır; tahminî veya birleştirilmiş komut kullanılmaz.",
+      methodologyP2:
+        "Kategoriler kullanım alanına göre düzenlenir, alt başlıklar ise aracın gerçek işlevini yansıtacak biçimde sınırlı tutulur. Bir uygulama yalnızca bir kategoriye ve bir alt başlığa kaydedilir; böylece listeler şişmez.",
+      creditsTitle: "İkonlar ve kaynaklar",
+      creditsP1:
+        "Arayüz simgeleri Lucide (ISC lisansı), uygulama logoları Simple Icons (CC0) koleksiyonundan alınmış ve siteye gömülmüştür. Yazı tipleri Inter ve JetBrains Mono'dur (SIL Open Font License). Tüm dosyalar yerel olarak sunulur; sayfalar ağ bağlantısı olmadan da açılır.",
+      creditsP2:
+        "Simgeler ve yazı tipleri dışında üçüncü taraf bir çatı kullanılmamıştır; sayfa yapısı, stiller ve betikler bu rehber için ayrı ayrı yazılmıştır.",
+      contributeTitle: "Katkı ve geri bildirim",
+      contributeP1:
+        "Eksik bir uygulama, güncelliğini yitirmiş bir komut veya hatalı bir bağlantı fark ettiyseniz proje ekibiyle iletişime geçebilirsiniz. Düzeltmeler yayına alınmadan önce ilgili dağıtımın resmî belgeleriyle karşılaştırılır.",
+      feature1Title: "Uygulama rehberi",
+      feature1Text:
+        "On beş kategoride beş yüzden fazla açık kaynak uygulama; her biri için açıklama, lisans, resmî bağlantı, dağıtıma göre kurulum komutu ve kullanım notları.",
+      feature2Title: "Dağıtım karşılaştırması",
+      feature2Text:
+        "Altmış Linux dağıtımının tabanı, paket yöneticisi, masaüstü ortamı, kolaylık düzeyi ve kimlere uygun olduğu tek yerde.",
+      feature3Title: "Linuxunu Seç",
+      feature3Text:
+        "On iki kısa soruda deneyim, amaç, donanım ve tercihlere göre en uygun beş dağıtımı gerekçeleriyle sıralayan seçici.",
+      feature4Title: "Uygulama Ara",
+      feature4Text:
+        "Flathub dizininde canlı arama; bulunamayan uygulamalar için açık kaynak alternatifler ve kopyalanabilir kurulum komutları.",
+      featureAppsLink: "Kategorilere git",
+      featureDistrosLink: "Dağıtımlara git",
+      featureChooserLink: "Testi başlat",
+      featureSearchLink: "Uygulama ara",
+      whyMoreTitle: "Açık kaynak ve Linux daha ayrıntılı",
+      whyMoreText:
+        "Açık kaynağın neden önemli olduğunu, Linux'un nasıl çalıştığını, kamu kurumlarından devletlere kadar neden bağımsızlık sağladığını, Pardus'un kamu sektöründeki örnek rolünü ve yeni başlayanlar için dağıtım önerilerini ayrı bir sayfada adım adım anlattık.",
+      whyMoreCta: "Neden sayfasını okuyun",
+      distrosTitle: "Dağıtım seçimi ve öneriler",
+      distrosP1:
+        "PickFOSS hiçbir dağıtımı ya da şirketi merkeze almaz. Dağıtım seçici ve öneriler; topluluk dostu, bağımsız ve kurulumu kolay Linux Mint, CachyOS ve MX Linux gibi seçenekleri öne çıkarır; Pardus da dâhil diğer dağıtımlar kendi güçlü yanlarıyla listede yer alır.",
+      distrosP2:
+        "Ubuntu geniş topluluğu ve zengin belgeleriyle rehberde yer almaya devam eder; ancak Canonical bağlantısı nedeniyle öneri sıralamalarında ikinci planda tutulur. Böylece yeni kullanıcılar farklı masaüstlerine ve topluluklara da açılabilir.",
+      distrosCta: "Dağıtımları karşılaştır",
+      chooserCta: "Hangisi bana uygun? Testi çöz",
+      pardusSite: "Resmî Pardus sitesi",
+      pardusDetail: "Pardus'u rehberde incele",
+      referencesTitle: "Kaynaklar ve referanslar",
+      referencesLead:
+        "Bu rehberdeki tanımlar, lisans bilgileri ve kurulum yöntemleri aşağıdaki kurumların yayınlarına ve resmî proje belgelerine dayanır.",
+      refFsf: "Free Software Foundation",
+      refFsfText: "Özgür yazılım tanımı ve dört temel özgürlük",
+      refGnu: "GNU Projesi",
+      refGnuText: "Özgür yazılım felsefesi ve lisanslar",
+      refOsi: "Open Source Initiative",
+      refOsiText: "Açık kaynak tanımı ve açık kaynak lisansları",
+      refLinux: "Linux Foundation",
+      refLinuxText: "Linux çekirdeği ve ekosistem kaynakları",
+      refFlathub: "Flathub",
+      refFlathubText: "Linux uygulamaları için Flatpak dizini",
+      refPardus: "Pardus",
+      refPardusText: "Pardus dağıtımının resmî sitesi",
+      refLucide: "Lucide",
+      refLucideText: "Arayüz simgeleri",
+      refSimpleIcons: "Simple Icons",
+      refSimpleIconsText: "Uygulama ve marka logoları",
+      refDpg: "Digital Public Goods Alliance",
+      refDpgText: "Kamu yararına açık dijital çözümler için küresel iş birliği",
+      tocDistros: "Dağıtım seçimi",
+      tocReferences: "Kaynaklar",
+      tocContribute: "Katkı",
+      asideTitle: "İçindekiler",
+      tocIntro: "Bu rehber nedir?",
+      tocFreedoms: "Dört özgürlük",
+      tocPardus: "Pardus ve kamu sektörü",
+      tocMethod: "Yöntem",
+      tocCredits: "İkonlar ve kaynaklar",
+      noteTitle: "Not",
+      noteText:
+        "Bu site bağımsız bir rehberdir. Resmî dağıtım belgelerinin veya depolarının yerini almaz."
+    },
+
+    developers: {
+      title: "Geliştiriciler",
+      lead:
+        "Rehberin içerik düzenini, kurulum notlarını ve arayüzünü hazırlayan proje ekibi.",
+      role: "Proje üyesi",
+      countLabel: "{n} ekip üyesi"
+    },
+
+    notfound: {
+      code: "HATA 404",
+      title: "Sayfa bulunamadı",
+      text:
+        "Adres yanlış yazılmış veya sayfa taşınmış olabilir. Kategorilerden devam edebilirsiniz.",
+      button: "Ana sayfaya dön"
+    },
+
+    distros: {
+      title: "Linux Dağıtımları",
+      lead: "Masaüstü ve sunucu için 60 Linux dağıtımı. Her kayıtta taban, paket yöneticisi, masaüstü ortamı, kolaylık düzeyi ve hedef kitle yer alır; öneriler topluluk dostu ve bağımsız seçenekleri öne çıkarır.",
+      countLabel: "{n} dağıtım",
+      featuredBadge: "Öne çıkan",
+      pardusBadgeTitle: "Ofis ve kamu için: Pardus",
+      pardusBadgeText: "Kararlı, yönetimi kolay Debian tabanı",
+      featuredNote: "Öne çıkan dağıtımlar; topluluk dostu, bağımsız ve öğrenmesi kolay seçenekler arasından belirlenir.",
+      recTitle: "Önerilen dağıtımlar",
+      recLead: "Sekiz dağıtım, hangi iş için iyi bir seçim olduğuyla birlikte.",
+      recBestFor: "Kimler için önerilir",
+      recPrev: "Önceki dağıtım",
+      recNext: "Sonraki dağıtım",
+      recHint: "Oklarla veya kaydırarak gezin",
+      allBelow: "Aşağıda {n} dağıtımın tamamı var — aramak için kaydırın",
+      scrollCue: "Aşağı kaydır",
+      filterLabel: "Dağıtım ara",
+      filterPlaceholder: "Ad, taban, paket yöneticisi veya masaüstü ara…",
+      filterAll: "Tümü",
+      filterBeginner: "Yeni başlayan dostu",
+      filterRolling: "Yuvarlanan sürüm",
+      filterEnterprise: "Kurumsal ve sunucu",
+      filterPrivacy: "Gizlilik odaklı",
+      filterGaming: "Oyun",
+      filterCount: "{shown} / {total} dağıtım gösteriliyor",
+      emptyTitle: "Eşleşen dağıtım yok",
+      emptyText: "Farklı bir arama terimi deneyin veya filtreyi Tümü olarak değiştirin.",
+      clearFilters: "Filtreleri temizle",
+      detailCta: "Ayrıntıları gör",
+      easeLabel: "Kolaylık",
+      basedOnLabel: "Taban",
+      packageLabel: "Paket yöneticisi",
+      desktopLabel: "Masaüstü",
+      releaseLabel: "Sürüm modeli",
+      purposesLabel: "Kimler için",
+      hardwareLabel: "Donanım",
+      easeNames: {
+        "1": "İleri düzey",
+        "2": "Deneyimli",
+        "3": "Orta",
+        "4": "Kolay",
+        "5": "Çok kolay"
+      },
+      bases: {
+        debian: "Debian",
+        ubuntu: "Ubuntu",
+        arch: "Arch Linux",
+        fedora: "Fedora",
+        suse: "SUSE / openSUSE",
+        rhel: "RHEL uyumlu",
+        independent: "Bağımsız"
+      },
+      desktops: {
+        gnome: "GNOME",
+        kde: "KDE Plasma",
+        xfce: "Xfce",
+        cinnamon: "Cinnamon",
+        mate: "MATE",
+        lxqt: "LXQt",
+        lxde: "LXDE",
+        pantheon: "Pantheon",
+        cosmic: "COSMIC",
+        fluxbox: "Fluxbox",
+        icewm: "IceWM",
+        budgie: "Budgie",
+        dde: "Deepin Masaüstü (DDE)",
+        hyprland: "Hyprland",
+        jwm: "JWM",
+        other: "Diğer / pencere yöneticisi"
+      },
+      purposes: {
+        everyday: "Günlük kullanım",
+        office: "Ofis işleri",
+        gaming: "Oyun",
+        development: "Yazılım geliştirme",
+        design: "Tasarım ve medya",
+        server: "Sunucu",
+        privacy: "Gizlilik ve güvenlik",
+        cybersecurity: "Ağ/siber güvenlik",
+        public: "Kamu ve kurum",
+        learning: "Öğrenme",
+        oldPc: "Eski bilgisayarlar"
+      },
+      hardware: {
+        low: "Düşük donanım",
+        mid: "Orta seviye",
+        high: "Üst seviye"
+      },
+      releaseStyles: {
+        stable: "Sabit sürüm",
+        rolling: "Yuvarlanan sürüm"
+      }
+    },
+
+    distro: {
+      notFoundTitle: "Dağıtım bulunamadı",
+      notFoundText: "Bu kimlikle kayıtlı bir dağıtım yok. Bağlantı hatalı olabilir.",
+      backToDistros: "Tüm dağıtımlara dön",
+      overviewTitle: "Genel bakış",
+      forWhoTitle: "Kimler için uygun?",
+      highlightsTitle: "Öne çıkan özellikler",
+      firstStepTitle: "İlk adım",
+      specsTitle: "Teknik künye",
+      website: "Resmî site",
+      relatedTitle: "Benzer dağıtımlar",
+      otherLinuxTitle: "Diğer öne çıkan dağıtımlar",
+      otherLinuxLead:
+        "Farklı bir masaüstü ya da yaklaşım denemek isterseniz topluluk dostu, bağımsız ve kurulumu kolay bu üç dağıtım öne çıkar.",
+      recommendedBadge: "Önerilen",
+      secondaryLinuxNote:
+        "Ubuntu da geniş topluluğu ve zengin belgeleriyle güçlü bir seçenek; ancak Canonical bağlantısı nedeniyle burada ikinci planda tutuluyor.",
+      officialNote: "Kurulum imajlarını ve güncel sürüm notlarını dağıtımın resmî sitesinden indirin."
+    },
+
+    chooser: {
+      title: "Linuxunu Seç",
+      lead: "Kullanım alışkanlıklarınıza ve donanımınıza göre en uygun Linux dağıtımını bulun. On iki kısa soru sonunda en yüksek uyumu yakalayan beş dağıtım, gerekçeleriyle listelenir.",
+      introTitle: "Nasıl çalışır?",
+      introPoint1: "On iki kısa soru, yaklaşık iki dakika.",
+      introPoint2: "Yanıtlar yalnızca tarayıcınızda işlenir; hiçbir yere gönderilmez.",
+      introPoint3: "Sonuçta en uygun beş dağıtım, uyum yüzdesi ve gerekçeleriyle gösterilir.",
+      start: "Testi başlat",
+      step: "Soru {n} / {total}",
+      progressLabel: "İlerleme",
+      back: "Geri",
+      next: "İleri",
+      seeResults: "Sonuçları gör",
+      reset: "Baştan başla",
+      selectError: "Devam etmek için bir seçenek işaretleyin.",
+      multiHint: "En fazla {n} seçim yapabilirsiniz.",
+      resultsTitle: "Sizin için en uygun 5 dağıtım",
+      resultsLead: "{n} yanıtınıza göre hesaplandı. Sıralama, yanıtlarınızla her dağıtımın özellikleri arasındaki uyuma dayanır.",
+      matchLabel: "%{n} uyum",
+      reasonsTitle: "Neden bu dağıtım?",
+      detailLink: "Dağıtım ayrıntıları",
+      siteLink: "Resmî site",
+      emptyTitle: "Sonuç hesaplanamadı",
+      emptyText: "Lütfen testi baştan başlatarak soruları yeniden yanıtlayın.",
+      resultNote: "Öneriler bilgilendirme amaçlıdır; kurulumdan önce dağıtımın resmî belgelerini inceleyin.",
+      preferenceNote:
+        "Topluluk dostu ve bağımsız Linux Mint, CachyOS ve MX Linux öneri sıralamasında öne çıkarılır; Ubuntu geniş topluluğuyla rehberde yer almaya devam eder.",
+      reasonEaseEasy: "Kurulumu ve günlük bakımı kolay.",
+      reasonEaseMid: "Dengeli bir öğrenme eğrisi ve sağlam bir araç seti sunar.",
+      reasonEaseAdvanced: "İleri düzey kullanıcılar için esneklik ve tam kontrol sağlar.",
+      reasonLowHardware: "Düşük donanımda akıcı çalışacak şekilde tasarlanmıştır.",
+      reasonHighHardware: "Güçlü donanımdan verim alacak güncel bileşenler içerir.",
+      reasonDesktop: "Tercih ettiğiniz masaüstü anlayışına yakın: {desktop}.",
+      reasonStable: "Sabit sürüm modeliyle öngörülebilir güncellemeler sunar.",
+      reasonRolling: "Yuvarlanan sürüm modeliyle en güncel yazılımı verir.",
+      reasonPackage: "Aşina olduğunuz {pm} paket yönetimiyle gelir.",
+      reasonPrivacy: "Gizlilik ve güvenlik odaklı kullanım için uygundur.",
+      reasonPurpose: "{purpose} için uygun bir seçimdir.",
+      reasonBalanced: "Dengeli özellikleriyle yanıtlarınızın çoğuyla örtüşür.",
+      reasonSupport: "Uzun süreli destek ve kurumsal süreklilik sunar.",
+      reasonFresh: "Güncel yazılım ve hızlı güncelleme akışı sunar.",
+      reasonAtomic: "Güncellemeleri geri alınabilir, imaja dayalı bir yapı kullanır.",
+      reasonClassic: "Klasik paket yönetimiyle sistem üzerinde doğrudan denetim sağlar.",
+      reasonFreedomStrict: "Yalnızca özgür yazılım ilkesine sıkı biçimde bağlıdır.",
+      reasonFreedomImportant: "Özgür yazılımı önceler, donanım uyumluluğunu da gözetir.",
+      reasonNewHardware: "Yeni donanımlar için güncel çekirdek ve sürücülerle gelir.",
+      reasonMatureHardware: "Mevcut veya eski donanımda kararlı ve hafif çalışır.",
+      computeError: "Sonuçlar şu anda hesaplanamadı. Lütfen testi baştan başlatıp yeniden deneyin.",
+      questions: [
+        {
+          id: "experience",
+          title: "Linux deneyiminiz ne düzeyde?",
+          options: [
+            {
+              value: "beginner",
+              label: "Yeni başlıyorum",
+              desc: "Windows veya macOS'tan geçiş yapıyorum; kurulumun ve bakımın kolay olmasını istiyorum."
+            },
+            {
+              value: "intermediate",
+              label: "Biraz deneyimim var",
+              desc: "Komut satırını gerektiğinde kullanırım; biraz özelleştirme yapmak isterim."
+            },
+            {
+              value: "advanced",
+              label: "İleri düzey",
+              desc: "Sistemi komut satırından yönetmekten, derlemekten ve ince ayar yapmaktan keyif alırım."
+            }
+          ]
+        },
+        {
+          id: "purpose",
+          type: "multi",
+          max: 3,
+          title: "Bilgisayarı ağırlıklı olarak ne için kullanacaksınız?",
+          options: [
+            {
+              value: "everyday",
+              label: "Günlük kullanım",
+              desc: "Web, e-posta, medya ve günlük işler."
+            },
+            {
+              value: "office",
+              label: "Ofis işleri",
+              desc: "Belge, tablo, sunum ve yazışma."
+            },
+            {
+              value: "gaming",
+              label: "Oyun",
+              desc: "Steam, Proton ve masaüstü oyunları."
+            },
+            {
+              value: "development",
+              label: "Yazılım geliştirme",
+              desc: "Kod yazma, derleme, konteyner ve sunucu geliştirme."
+            },
+            {
+              value: "design",
+              label: "Tasarım ve medya",
+              desc: "Grafik, video, ses ve 3B üretim."
+            },
+            {
+              value: "server",
+              label: "Sunucu",
+              desc: "7/24 çalışacak servis, web sitesi veya veritabanı."
+            },
+            {
+              value: "public",
+              label: "Kamu ve kurum",
+              desc: "Kurum ve kamu bilgisayarları için yönetilebilir masaüstü."
+            },
+            {
+              value: "privacy",
+              label: "Gizlilik ve güvenlik",
+              desc: "Gizlilik, şifreleme ve güvenlik odaklı kullanım."
+            },
+            {
+              value: "cybersecurity",
+              label: "Ağ/siber güvenlik",
+              desc: "Siber güvenlik, sızma testi ve ağ güvenliği araştırması."
+            },
+            {
+              value: "learning",
+              label: "Öğrenme",
+              desc: "Linux ve programlamayı öğrenmek."
+            },
+            {
+              value: "oldPc",
+              label: "Eski bilgisayarı canlandırmak",
+              desc: "Eski veya düşük donanımlı bir bilgisayarı akıcı biçimde kullanmak."
+            }
+          ]
+        },
+        {
+          id: "hardware",
+          title: "Bilgisayarınızın donanımı nasıl?",
+          options: [
+            {
+              value: "low",
+              label: "Eski veya düşük donanım",
+              desc: "4 GB ya da daha az RAM, eski bir işlemci veya zayıf bir dizüstü."
+            },
+            {
+              value: "mid",
+              label: "Orta seviye",
+              desc: "4–8 GB RAM ve modern bir işlemci; günlük işler ve hafif oyunlar."
+            },
+            {
+              value: "high",
+              label: "Üst seviye",
+              desc: "16 GB ve üzeri RAM, güçlü bir ekran kartı veya yeni bir bilgisayar."
+            }
+          ]
+        },
+        {
+          id: "desktop",
+          title: "Masaüstü görünümünde tercihiniz ne?",
+          options: [
+            {
+              value: "gnome",
+              label: "Modern ve sade",
+              desc: "GNOME: sade çalışma alanı, dokunmatik yüzey dostu ve geniş eklenti desteği."
+            },
+            {
+              value: "kde",
+              label: "Geleneksel ve özelleştirilebilir",
+              desc: "KDE Plasma: başlat menüsü, görev çubuğu ve sayısız ince ayar."
+            },
+            {
+              value: "xfce",
+              label: "Hafif ve klasik",
+              desc: "Xfce: eski bilgisayarlarda hızlı çalışan klasik masaüstü düzeni."
+            },
+            {
+              value: "cinnamon",
+              label: "Windows'a benzer düzen",
+              desc: "Cinnamon veya MATE: tanıdık paneller, açılır menüler ve masaüstü simgeleri."
+            },
+            {
+              value: "other",
+              label: "Fark etmez",
+              desc: "Masaüstü seçimini sistem önerisine bırakırım."
+            }
+          ]
+        },
+        {
+          id: "release",
+          title: "Yazılım güncelleme modeli tercihiniz?",
+          options: [
+            {
+              value: "stable",
+              label: "Sabit sürüm",
+              desc: "Uzun süre test edilmiş, öngörülebilir sürümler ve daha az sürpriz."
+            },
+            {
+              value: "rolling",
+              label: "Yuvarlanan sürüm",
+              desc: "Her zaman en yeni yazılım; daha sık fakat sürekli küçük güncellemeler."
+            },
+            {
+              value: "either",
+              label: "İkisi de olur",
+              desc: "Kararı diğer tercihlerime bırakırım."
+            }
+          ]
+        },
+        {
+          id: "packages",
+          title: "Hangi paket yöneticisine aşinasınız?",
+          options: [
+            {
+              value: "apt",
+              label: "APT (deb)",
+              desc: "Debian, Ubuntu, Linux Mint ve Pardus çevresinde."
+            },
+            {
+              value: "dnf",
+              label: "DNF (rpm)",
+              desc: "Fedora, RHEL, Rocky Linux ve AlmaLinux çevresinde."
+            },
+            {
+              value: "pacman",
+              label: "Pacman",
+              desc: "Arch Linux, Manjaro ve EndeavourOS çevresinde."
+            },
+            {
+              value: "zypper",
+              label: "Zypper",
+              desc: "openSUSE ailesinde."
+            },
+            {
+              value: "nix",
+              label: "Nix",
+              desc: "NixOS gibi bildirimsel sistem paket yönetiminde."
+            },
+            {
+              value: "guix",
+              label: "Guix",
+              desc: "GNU Guix ile bildirimsel paket yönetiminde."
+            },
+            {
+              value: "apk",
+              label: "APK",
+              desc: "Alpine Linux ve Chimera Linux çevresinde."
+            },
+            {
+              value: "none",
+              label: "Hiçbiri / fark etmez",
+              desc: "Grafik mağaza veya Flatpak kullanmayı tercih ederim."
+            }
+          ]
+        },
+        {
+          id: "tinker",
+          title: "Sistemi ne kadar özelleştirmek istersiniz?",
+          options: [
+            {
+              value: "low",
+              label: "Kur ve kullan",
+              desc: "Varsayılan ayarlarla çalışsın; beni fazla uğraştırmasın."
+            },
+            {
+              value: "mid",
+              label: "Biraz kurcalarım",
+              desc: "Ayarlar ve birkaç araçla değişiklik yapmak isterim."
+            },
+            {
+              value: "high",
+              label: "Tam kontrol bende olsun",
+              desc: "Yapılandırma dosyalarıyla sistemi baştan sona kendim kurarım."
+            }
+          ]
+        },
+        {
+          id: "privacy",
+          title: "Gizlilik ve güvenlik sizin için ne kadar önemli?",
+          options: [
+            {
+              value: "high",
+              label: "Önceliğim",
+              desc: "Tor, izolasyon, şifreleme veya kadar denetlenebilir güvenlik istiyorum."
+            },
+            {
+              value: "normal",
+              label: "Önemli ama tek kriter değil",
+              desc: "Gizliliğe önem veririm; günlük rahatlığı da korumak isterim."
+            },
+            {
+              value: "low",
+              label: "Temel ihtiyaç",
+              desc: "Standart güvenlik yeterli; diğer ölçütler benim için daha öncelikli."
+            }
+          ]
+        },
+        {
+          id: "support",
+          title: "Uzun süreli destek ve kurumsal süreklilik sizin için önemli mi?",
+          options: [
+            {
+              value: "essential",
+              label: "Evet, önceliğim",
+              desc: "Yıllarca güvenlik güncellemesi alan, kurumsal destekli veya LTS tabanlı bir sistem istiyorum."
+            },
+            {
+              value: "nice",
+              label: "Önemli ama şart değil",
+              desc: "Uzun destek iyi olur; daha güncel veya hafif bir sistem de kabulüm."
+            },
+            {
+              value: "no",
+              label: "Hayır, güncellik daha önemli",
+              desc: "Sürekli yeni sürüm ve paketleri tercih ederim."
+            }
+          ]
+        },
+        {
+          id: "atomic",
+          title: "Güncellemelerde imaja dayalı, geri alınabilir bir sistem ister misiniz?",
+          options: [
+            {
+              value: "yes",
+              label: "Evet, güvenli geri alma istiyorum",
+              desc: "Güncellemeler atomik olsun, sorun çıkarsa önceki sürüme kolayca dönebileyim."
+            },
+            {
+              value: "either",
+              label: "Fark etmez",
+              desc: "Klasik veya atomik sistem benim için fark etmez."
+            },
+            {
+              value: "no",
+              label: "Hayır, klasik paket yapısı yeterli",
+              desc: "Paketleri doğrudan yöneticiyle kurup sistem üzerinde tam denetim isterim."
+            }
+          ]
+        },
+        {
+          id: "freedom",
+          title: "Tamamen özgür yazılım ilkesi sizin için ne kadar önemli?",
+          options: [
+            {
+              value: "strict",
+              label: "Önceliğim, yalnızca özgür yazılım",
+              desc: "Özel mülk sürücü ve uygulamalardan kaçınmak, FSF onaylı bir sistem kullanmak isterim."
+            },
+            {
+              value: "important",
+              label: "Önemli, ama donanım uyumluluğu da gerekli",
+              desc: "Özgür yazılımı tercih ederim; gerekirse donanım için özel bileşenleri kabul ederim."
+            },
+            {
+              value: "standard",
+              label: "Temel tercih, belirleyici değil",
+              desc: "Açık kaynak uygulamalar kullanırım; işletim sistemini buna göre kısıtlamam."
+            }
+          ]
+        },
+        {
+          id: "modernHardware",
+          title: "Yeni veya güçlü donanım (yeni ekran kartı, Wi-Fi 7, yeni CPU) kullanacak mısınız?",
+          options: [
+            {
+              value: "yes",
+              label: "Evet, yeni donanım",
+              desc: "Güncel çekirdek ve sürücülerle en iyi uyumluluğu istiyorum."
+            },
+            {
+              value: "no",
+              label: "Hayır, mevcut donanım yeterli",
+              desc: "Daha eski veya orta seviye bir bilgisayarda kararlılık arıyorum."
+            },
+            {
+              value: "either",
+              label: "Emin değilim",
+              desc: "Donanıma göre karar veririm."
+            }
+          ]
+        }
+      ]
+    },
+
+    search: {
+      title: "Uygulama Ara",
+      lead: "Bir uygulamanın Linux'ta bulunup bulunmadığını öğrenin. Arama, Flathub'daki canlı uygulama dizinini kullanır; sonuçlarda kurulum komutu, geliştirici ve lisans bilgisi yer alır.",
+      formLabel: "Uygulama adı",
+      placeholder: "Uygulama adı yazın: Firefox, GIMP, Photoshop…",
+      submit: "Ara",
+      clear: "Temizle",
+      popularTitle: "Popüler aramalar",
+      hintTitle: "Linux'ta hangi uygulamalar var?",
+      hintText: "Arama; Flathub'daki uygulama kimliklerini ve PickFOSS rehberindeki açık kaynak uygulamaları birlikte tarar. Bir uygulama Flathub'da yoksa, aynı işi görebilecek özgür yazılım alternatifleri önerilir.",
+      hintNote: "Sonuçlar Flathub topluluk dizininden canlı olarak alınır. Kurulum komutları flatpak gerektirir.",
+      searching: "Flathub dizini taranıyor…",
+      loadingDetails: "Uygulama bilgileri getiriliyor…",
+      resultsTitle: "“{q}” için sonuçlar",
+      resultsCount: "{n} uygulama bulundu",
+      emptyTitle: "Sonuç bulunamadı",
+      emptyText: "“{q}” için Flathub dizininde bir uygulama bulunamadı. Farklı bir ad deneyin veya aşağıdaki açık kaynak alternatiflere göz atın.",
+      errorTitle: "Flathub dizinine ulaşılamadı",
+      errorText: "İnternet bağlantınızı kontrol edip yeniden deneyin. Bu sırada rehberdeki yerel uygulamalarda arama yapabilirsiniz.",
+      retry: "Yeniden dene",
+      offlineResultsTitle: "Rehberdeki yerel sonuçlar",
+      offlineNoResults: "Rehberdeki uygulamalar arasında da eşleşme yok.",
+      alternativesTitle: "Linux'ta açık kaynak alternatifler",
+      alternativesText: "“{q}” Linux'ta resmî olarak bulunmuyor olabilir. Aynı işi görebilecek özgür yazılımlar:",
+      openInGuide: "Rehberde incele",
+      viewOnFlathub: "Flathub'da aç",
+      installCommand: "Kurulum komutu",
+      verified: "Doğrulanmış",
+      freeLicense: "Açık kaynak lisans",
+      proprietaryNote: "Özel mülk lisans",
+      developerLabel: "Geliştirici",
+      licenseLabel: "Lisans",
+      idLabel: "Flatpak kimliği",
+      installHint: "Flatpak kurulu değilse önce dağıtımınızın paket yöneticisiyle flatpak paketini kurun.",
+      detailError: "Bu uygulamanın ayrıntıları alınamadı; temel bilgiler gösteriliyor.",
+      sourceNote: "Kaynak: Flathub API",
+      idleTitle: "Aramaya hazır",
+      idleText: "Yukarıdaki alana bir uygulama adı yazarak Linux'ta bulunup bulunmadığını öğrenin. Hazır örneklerden birine de tıklayabilirsiniz.",
+      minChars: "Aramak için en az iki karakter yazın.",
+      catalogBadge: "PickFOSS rehberinde var"
+    },
+
+    installNotes: {
+      apt: "Debian/Ubuntu tabanlı dağıtımların (Debian, Ubuntu, Linux Mint, Pardus vb.) depolarından APT ile kurulur. Önce sudo apt update çalıştırmanız önerilir.",
+      dnf: "Fedora depolarından DNF paket yöneticisi ile kurulur.",
+      flatpak: "Flathub üzerinden dağıtımdan bağımsız olarak kurulur.",
+      script: "Resmî kurulum betiği. Komutu çalıştırmadan önce betiğin içeriğini inceleyin.",
+      source: "Kaynak koddan derlenir. Bağımlılıklar için projenin derleme belgelerine bakın.",
+      docker: "Docker imajı olarak çalıştırılır; kalıcı veri için birim bağlamayı unutmayın.",
+      pip: "Python paket yöneticisi ile kurulur. Sanal ortam kullanmanız önerilir.",
+      cargo: "Rust paket yöneticisi Cargo ile derlenerek kurulur.",
+      snap: "Snap Store üzerinden kurulur."
+    }
+  },
+
+  en: {
+    meta: {
+      home: {
+        title: "PickFOSS — Open Source & Linux Guide",
+        description:
+          "Open-source applications curated for everyone from individuals to public institutions and governments, with verified install commands and an independence-focused Linux guide."
+      },
+      categories: {
+        title: "Categories — PickFOSS",
+        description:
+          "Every open-source software category, from terminals and AI to office suites and 3D design."
+      },
+      about: {
+        title: "About — PickFOSS",
+        description:
+          "The purpose of the PickFOSS guide: the four freedoms of free software, digital independence for individuals and public institutions, distribution choice, and editorial method."
+      },
+      app: {
+        title: "Application — PickFOSS",
+        description:
+          "Open-source application profile, installation commands, and usage notes."
+      },
+      category: {
+        title: "Category — PickFOSS",
+        description:
+          "Curated open-source applications and installation commands by category."
+      },
+      developers: {
+        title: "Developers — PickFOSS",
+        description: "The team behind the PickFOSS guide."
+      },
+      notfound: {
+        title: "Page not found — PickFOSS",
+        description: "The page you were looking for could not be found."
+      },
+      distros: {
+        title: "Linux Distributions — PickFOSS",
+        description: "A comparative guide to Linux distributions for desktop and server, from Debian and Arch to Fedora and Pardus."
+      },
+      distro: {
+        title: "Linux Distribution — PickFOSS",
+        description: "Overview, package manager, desktop environment, and installation notes for a Linux distribution."
+      },
+      chooser: {
+        title: "Choose Your Linux — PickFOSS",
+        description: "Answer a few short questions and discover the five Linux distributions that best suit your needs."
+      },
+      search: {
+        title: "Find an App — PickFOSS",
+        description: "Search whether an application is available on Linux and Flathub, with install commands and open-source alternatives."
+      },
+      articles: {
+        title: "Article & Guides — PickFOSS",
+        description:
+          "Step-by-step, practical guides on installing Linux, post-install setup, open-source migration for public institutions, choosing a distribution, open-source software, running open-source AI on your own computer, building your own home server, gaming on Linux with Steam, Proton, Lutris, Wine, and Heroic, using BIOS/UEFI firmware in detail, and protecting your privacy from data to hardware."
+      },
+      article: {
+        title: "Guide — PickFOSS",
+        description:
+          "An in-depth guide from the PickFOSS Article & Guides section."
+      },
+      why: {
+        title: "Why Open Source and Linux? — PickFOSS",
+        description: "Why open source matters, what Linux is, and how it enables independence from individuals to public institutions and governments: the four freedoms, Linux distributions, and the open ecosystem explained clearly."
+      }
+    },
+
+    common: {
+      homeLabel: "Home",
+      skip: "Skip to content",
+      home: "PickFOSS home",
+      appCount: "{n} apps",
+      subcategoryCount: "{n} subcategories",
+      comingSoon: "Coming soon",
+      copy: "Copy",
+      copied: "Copied",
+      breadcrumb: "Breadcrumb",
+      language: "Language",
+      menu: "Menu",
+      themeToLight: "Switch to light theme",
+      themeToDark: "Switch to dark theme",
+      errorTitle: "Something went wrong",
+      errorText:
+        "An unexpected error occurred while loading this section. You can return to the home page and try again.",
+      goHome: "Back to home"
+    },
+
+    nav: {
+      primary: "Main menu",
+      mobile: "Mobile menu",
+      categories: "Categories",
+      why: "Why FOSS?",
+      about: "About",
+      developers: "Developers",
+      distros: "Distributions",
+      chooser: "Choose Your Linux",
+      search: "Find an App",
+      articles: "Article & Guides"
+    },
+
+    footer: {
+      tagline:
+        "Open-source applications selected for everyone from individuals to public institutions and governments, with verified install commands and independence-focused notes.",
+      explore: "Explore",
+      resources: "Resources",
+      project: "Project",
+      whyLink: "Why open source and Linux?",
+      gnuPhilosophy: "GNU Philosophy",
+      rights: "All rights reserved.",
+      credits: "Built with Lucide and Simple Icons."
+    },
+
+    home: {
+      eyebrow: "Open source & digital independence guide",
+      title: "A clear way to choose free software.",
+      lead:
+        "Open-source applications curated for everyone from individuals to public institutions and governments, with verified install commands, usage notes, and consistent metadata in one place.",
+      primaryCta: "Browse categories",
+      secondaryCta: "Why independence?",
+      terminalName: "linux — zsh",
+      terminalComment: "# Debian · official repository",
+      terminalInstall: "sudo apt install libreoffice",
+      terminalNote: "# 15 categories, one orderly guide",
+      statCategories: "categories",
+      statApps: "applications",
+      statOpenSource: "open source",
+      categoriesTitle: "Categories",
+      categoriesLead:
+        "Fifteen headings organised around everyday work. Each category is split into focused subcategories.",
+      allCategories: "All categories",
+      featuredTitle: "Featured tools",
+      featuredLead:
+        "Mature, widely used projects from across the directory.",
+      viewAll: "View all",
+      principlesTitle: "How this guide is built",
+      principle1Title: "Verified installs",
+      principle1Text:
+        "Commands are listed separately for common distribution families such as Debian/Ubuntu, Fedora/RHEL, and Arch, with Flatpak and official install options noted separately.",
+      principle2Title: "Built for independence",
+      principle2Text:
+        "Commands do not depend on a single distribution or vendor; official repositories, Flatpak, and other routes sit side by side. Everyone from public institutions to individuals can set up the system their own way.",
+      principle3Title: "Open-source only",
+      principle3Text:
+        "Only projects with accessible source code, a clear licence, and active community maintenance are included.",
+      ctaTitle: "Why does free software matter?",
+      ctaText:
+        "The freedoms to run, study, change, and share software keep you in control of the tools you depend on.",
+      ctaButton: "Read the why page",
+      statDistros: "distros",
+      statOpenSourceValue: "100%",
+      whyCalloutEyebrow: "For the curious",
+      whyCalloutTitle: "Why do open source and Linux matter?",
+      whyCalloutText:
+        "Discover the four freedoms behind the code, what Linux is, and why open source brings digital independence from individuals all the way to governments — in plain language.",
+      whyCalloutCta: "Read the why page",
+      toolsEyebrow: "New sections in the guide",
+      toolsTitle: "Pick a distro, find an app",
+      toolsLead: "PickFOSS is more than an app directory: compare distributions, find the one that fits you, and check whether an app is available on Linux.",
+      toolDistrosTitle: "Linux Distributions",
+      toolDistrosText: "Sixty distributions for desktop and server: their base, package manager, desktop environment, ease of use, and who they suit.",
+      toolDistrosCta: "Browse distributions",
+      toolChooserTitle: "Choose Your Linux",
+      toolChooserText: "Twelve short questions about experience, purpose, hardware, and preferences. The result lists your top five distros with match scores and reasons.",
+      toolChooserCta: "Start the quiz",
+      toolSearchTitle: "Find an App",
+      toolSearchText: "Type an app name to check whether it is on the Flathub index, copy its install command, and see open-source alternatives when it is not.",
+      toolSearchCta: "Search apps",
+      pardusBadgeTitle: "For office & public sector: Pardus",
+      pardusBadgeText: "Stable, easy-to-manage Debian base",
+      guidesEyebrow: "Article & Guides",
+      guidesTitle: "From installation to daily use, step by step",
+      guidesLead:
+        "Go beyond choosing apps with detailed, practical guides on installing Linux, setting it up after installation, planning open-source migration in public institutions, getting the most from open-source tools, and gaming on Linux.",
+      guidesCta: "Go to Article & Guides",
+      guidesPinned: "Pinned guide",
+      guidesRead: "Read the guide",
+      guidesAll: "All guides",
+      guidesCount: "{n} guides",
+    },
+
+    articles: {
+      eyebrow: "Guides",
+      title: "Article & Guides",
+      lead:
+        "Step-by-step guides for moving to Linux, settling in after installation, planning open-source migration in public institutions, running open-source AI on your own computer, building your own home server, and gaming on Linux. Start with installation, continue with the first 10 steps, explore the public-sector roadmap, set up a local LLM, build your own home server, get your games running with Steam, Proton, Lutris, Wine, and Heroic, learn BIOS/UEFI firmware in detail, and protect your privacy from data to hardware.",
+      metaCount: "{n} guides",
+      metaPinned: "{n} pinned",
+      metaLevel: "Beginner to advanced",
+      pinnedLabel: "Pinned guide",
+      pinnedTitle: "Featured guide",
+      allTitle: "All guides",
+      allLead: "New guides will appear here as they are published.",
+      readingTime: "{n} min read",
+      readGuide: "Read the guide",
+      readPinned: "Read the pinned guide",
+      emptyTitle: "No guides yet",
+      emptyText: "New guides will be published on this page when they are ready.",
+      ctaTitle: "Wondering whether an app is available on Linux?",
+      ctaText:
+        "Search the Flathub index on the Find an App page or choose a suitable distribution on the Linux Distributions page.",
+      ctaApps: "Find an App",
+      ctaDistros: "Compare distributions"
+    },
+
+    article: {
+      eyebrow: "Guide",
+      notFoundTitle: "Guide not found",
+      notFoundText:
+        "The guide at this address may have been removed or the link may be wrong. Return to all guides and try again.",
+      backToArticles: "Back to all guides",
+      tocTitle: "On this page",
+      highlightsTitle: "What's in this guide?",
+      readingTime: "{n} min read",
+      publishedLabel: "Published",
+      updatedLabel: "Updated",
+      tableLabel: "Comparison table",
+      externalHint: "opens in a new tab",
+      videoPlay: "Play video: {title}",
+      videoOpen: "Open video on YouTube: {title}",
+      asideTitle: "More guides",
+      asideText: "This section grows with pinned guides and new articles.",
+      asideAll: "All guides",
+      asideDistros: "Linux Distributions",
+      asideChooser: "Choose Your Linux"
+    },
+
+    why: {
+      title: "Why Open Source and Linux?",
+      lead:
+        "If you want to know which software runs on your computer, where your data goes, and who decides the future of your tools, the answer lies in open source and Linux. This page explains the ideas in plain language, step by step.",
+      metaFreedoms: "4 essential freedoms",
+      metaDistros: "60 distributions",
+      metaPardus: "Public sector & independence",
+      pardusBadgeTitle: "Pardus · A balanced pick for office & public sector",
+      pardusBadgeText: "Low-maintenance, long-lived desktop",
+      tocTitle: "On this page",
+      tocOpenSource: "What is open source?",
+      tocWhy: "Why it matters",
+      tocLinux: "What is Linux?",
+      tocPublic: "Public sector & independence",
+      tocPardus: "Public-sector example: Pardus",
+      tocChoose: "Choosing a distro",
+      tocStart: "Where to start",
+      asideWhyTitle: "Go deeper",
+      asideWhyText:
+        "For more on the four freedoms, open standards, and licences, explore the sources below.",
+      asideLinkFsf: "Free Software Foundation",
+      asideLinkOsi: "Open Source Initiative",
+      asideLinkGnu: "GNU Project",
+      introEyebrow: "Open source",
+      introTitle: "What is open source?",
+      introLead:
+        "Open source is an approach to software in which the source code is public: anyone can inspect it, change it, and share it.",
+      introP1:
+        "With closed-source software, you learn what the code on your computer does only from the vendor's claims. With open source, the code is public: security researchers and developers can inspect it, bugs can be reported transparently, and the community can add new features.",
+      introP2:
+        "Open source is not simply 'free software' in the sense of price. Whether a program is paid or free is a separate question; what matters is that its licence grants users the freedom to study, change, and share it. That is why open source is often discussed together with free software and the term FOSS (Free and Open Source Software).",
+      termsTitle: "Three terms worth knowing",
+      term1Title: "FOSS / FLOSS",
+      term1Text:
+        "Free and Open Source Software: an umbrella term covering both usage and source-code freedoms.",
+      term2Title: "Licence",
+      term2Text:
+        "The legal text that defines how software may be used, changed, and shared. GPL, MIT, Apache 2.0, and BSD are among the most common open licences.",
+      term3Title: "Distribution",
+      term3Text:
+        "An operating-system package that combines the Linux kernel with a desktop, package manager, and applications.",
+      whyEyebrow: "Why it matters",
+      whyTitle: "Why does open source matter so much?",
+      whyLead:
+        "Open source puts control in the hands of users rather than vendors. In everyday life it has six concrete benefits:",
+      benefit1Title: "Transparency and security",
+      benefit1Text:
+        "Open code is open to independent review. Vulnerabilities are found, reported, and fixed faster, and backdoors are harder to hide.",
+      benefit2Title: "Independence",
+      benefit2Text:
+        "You are not locked in when a company discontinues a product or changes its pricing. You can inspect the code, copy it, or continue with a community fork. That independence is strategic for individuals as well as public institutions and governments.",
+      benefit3Title: "Community and shared effort",
+      benefit3Text:
+        "Developers, translators, and writers from around the world contribute to the same project. The product grows through collective work, not a single team.",
+      benefit4Title: "Control over your data",
+      benefit4Text:
+        "Most open-source tools keep your data on your own computer. You can see in the code what is collected and disable what you do not want.",
+      benefit5Title: "Cost and access",
+      benefit5Text:
+        "Schools, public institutions, governments, and small businesses can use legal, safe software without licence fees. Support or customisation can be bought locally when needed.",
+      benefit6Title: "Longevity and reuse",
+      benefit6Text:
+        "Because the code is open, older computers can be reused with lightweight distributions, and discontinued projects can be kept alive by the community.",
+      freedomsSubtitle: "The four essential freedoms of free software",
+      compareTitle: "Closed source versus open source",
+      compareColAspect: "Criterion",
+      compareColProprietary: "Closed-source software",
+      compareColOpen: "Open-source software",
+      compareSourceLabel: "Source code",
+      compareSourceProprietary: "Inside the company only; users cannot see it.",
+      compareSourceOpen: "Public; anyone can inspect and audit it.",
+      compareSecurityLabel: "Security",
+      compareSecurityProprietary: "You have to trust the vendor's claims.",
+      compareSecurityOpen: "Independent review, transparent bug reports, and fast fixes.",
+      compareControlLabel: "Control",
+      compareControlProprietary: "Users can use only the features they are allowed to.",
+      compareControlOpen: "Users can inspect, change, and share the software.",
+      compareDependencyLabel: "Dependency",
+      compareDependencyProprietary: "Risk of being tied to a single provider.",
+      compareDependencyOpen: "Sustainable through the community or other providers.",
+      compareCostLabel: "Cost",
+      compareCostProprietary: "Licence and subscription fees may apply.",
+      compareCostOpen: "Usually free; support and services are optional.",
+      linuxEyebrow: "Linux",
+      linuxTitle: "What is Linux?",
+      linuxLead:
+        "Linux is the kernel that manages the hardware in your computer; in everyday use the word usually refers to a complete operating system built around that kernel, which is called a distribution.",
+      linuxP1:
+        "Windows and macOS are closed-source operating systems. Linux is a family of operating systems built by volunteers and companies around an open-source kernel that Linus Torvalds started developing in 1991. Hundreds of different distributions share the same kernel.",
+      linuxP2:
+        "A distribution brings together the Linux kernel, a desktop environment, a package manager, drivers, and an application repository. That is why one distribution may suit lightweight or older hardware, another gaming and graphics, and another servers.",
+      partsTitle: "The parts of a Linux distribution",
+      part1Title: "Kernel",
+      part1Text:
+        "Bridges hardware and software; manages memory, processor, disk, and network access.",
+      part2Title: "Desktop environment",
+      part2Text:
+        "Shapes everyday use with windows, panels, settings, and a file manager. GNOME, KDE, Xfce, and Cinnamon are the most common.",
+      part3Title: "Package manager",
+      part3Text:
+        "Installs, updates, and removes applications safely and consistently. APT, DNF, Pacman, Zypper, and Flatpak take different approaches.",
+      part4Title: "Application repository",
+      part4Text:
+        "Official distribution repositories and universal indexes such as Flathub let you install the software you need with a single command.",
+      publicEyebrow: "Public sector, governments & independence",
+      publicTitle: "Why does independence need open source?",
+      publicLead:
+        "Open source is not just an individual preference; it is the foundation of digital independence, accountability, and continuity at every scale, from public institutions to governments.",
+      publicP1:
+        "With closed-source software, an institution can hardly know in advance where its data is sent, how licence terms might change tomorrow, or how dependent it is on a single vendor. Open source makes that oversight possible by making the source code public: public institutions can inspect the software they use, audit it, and adapt it to their needs.",
+      publicP2:
+        "Open-source operating systems and applications let individuals, schools, municipalities, healthcare providers, and governments run their own infrastructure by their own rules. Data can stay in-house, older hardware can be reused, and the system keeps working even if the software vendor changes. That is why open source is a shared tool for independence and sovereignty everywhere in the world.",
+      publicCard1Title: "Public money, public code",
+      publicCard1Text:
+        "Software developed with public funds should be auditable and reusable by other institutions. Open licences protect that shared value.",
+      publicCard2Title: "Vendor independence",
+      publicCard2Text:
+        "Institutions are not tied to one company's pricing, licence, or roadmap; they can choose different providers for support and development.",
+      publicCard3Title: "Digital sovereignty & security",
+      publicCard3Text:
+        "Open source code makes independent auditing easier; you can run your own infrastructure for local data control and uninterrupted operation.",
+      publicCard4Title: "Global access, from people to states",
+      publicCard4Text:
+        "Open source belongs to no single country or company. It runs at every scale, from low-spec computers to national systems.",
+      pardusEyebrow: "Public-sector example",
+      pardusTitle: "Pardus: an open-source example in the public sector",
+      pardusLead:
+        "Pardus is a Debian-based Linux distribution developed by TÜBİTAK ULAKBİM. Its widespread use in public institutions is an example of how open source can work at institutional scale.",
+      pardusP1:
+        "Pardus is a Debian-based Linux distribution developed by TÜBİTAK ULAKBİM and used across a broad installed base in Turkey, from schools to government offices. It comes in desktop and server editions; Xfce is the default desktop, with GNOME available as an option.",
+      pardusP2:
+        "Multilingual support, local repositories, the Pardus Store, and institutional support make everyday use and internal administration easier. Its Debian base gives it access to a large body of applications and documentation, offering an example of how public institutions can keep control and independence.",
+      pardusP3:
+        "For PickFOSS, Pardus is neither the only option nor the centre; it is an example showing how public institutions can work independently with open source. Install commands cover universal routes such as APT and Flatpak alongside other distributions. For more detail, visit the distribution page or the official website.",
+      pardusFact1: "Debian-based",
+      pardusFact2: "TÜBİTAK ULAKBİM",
+      pardusFact3: "Xfce desktop",
+      pardusFact4: "Widely used in public sector",
+      pardusCta: "Explore Pardus",
+      pardusSite: "Official Pardus website",
+      chooseEyebrow: "Choosing a distro",
+      chooseTitle: "Which Linux distribution suits you?",
+      chooseLead:
+        "The right distribution depends on your hardware and daily habits. For newcomers, three easy-to-install, community-friendly, Canonical-independent distributions stand out:",
+      pickMintText:
+        "A familiar desktop layout, a solid Debian/Ubuntu base, and a large community. It is the smoothest start for most people switching from Windows.",
+      pickCachyosText:
+        "An Arch-based, performance-focused distribution. It is a good choice on new, powerful hardware for an up-to-date kernel, drivers, and speed.",
+      pickMxText:
+        "A Debian-based, lightweight, and solid desktop. It runs smoothly on older or limited hardware and stands out for its ready-to-use tools.",
+      pickBadge: "Recommended",
+      chooseNote:
+        "Ubuntu is also a strong option with a large community and extensive documentation. However, because of its Canonical ties it is kept in the background in PickFOSS suggestions; it remains available in the distributions list.",
+      chooseCta: "Compare distributions",
+      chooserCta: "Find your match in 12 questions",
+      chooseDistroCta: "Explore",
+      startEyebrow: "First steps",
+      startTitle: "How do you get started with free software?",
+      step1:
+        "Choose a distribution. Linux Mint, MX Linux, and CachyOS offer community-friendly, independent starting points; you can also try institution-focused distributions such as Pardus.",
+      step2:
+        "Back up important files before installing and write the image downloaded from the distribution's official website to a USB drive.",
+      step3:
+        "If you like, try it first from a live USB without installing; test the desktop, network connection, and hardware compatibility.",
+      step4:
+        "After installing, apply updates and pick the applications you need for daily work from the categories page.",
+      step5:
+        "If you wonder whether an app is available on Linux, search for it on the Find an App page; if it is not, see the free alternatives.",
+      ctaTitle: "Ready to explore free software?",
+      ctaText:
+        "Find applications for your daily work in the categories, compare distributions, or take the 12-question quiz to see which Linux fits you best.",
+      ctaPrimary: "Browse categories",
+      ctaSecondary: "Choose Your Linux",
+      ctaTertiary: "Find an App"
+    },
+
+    categories: {
+      title: "Categories",
+      lead:
+        "Every heading, organised by use case. Each category contains applications grouped into subcategories.",
+      countLabel: "{c} categories · {a} applications",
+      emptyTitle: "No categories yet",
+      emptyText: "Categories will be listed here once they are added."
+    },
+
+    category: {
+      sidebarTitle: "Subcategories",
+      sidebarNote:
+        "Install commands are provided for APT on the Debian/Ubuntu family, DNF on Fedora, and Flatpak where available.",
+      emptyTitle: "This section is in progress",
+      emptyText:
+        "Applications and install notes for this category will be added in the next content update.",
+      notFoundTitle: "Category not found",
+      notFoundText: "The link may be incorrect. You can continue from the categories page.",
+      backToCategories: "Back to categories"
+    },
+
+    app: {
+      installTitle: "Install",
+      installMethods: "Install methods",
+      methodCount: "{n} methods",
+      commandLabel: "terminal",
+      descriptionTitle: "Overview",
+      usageTitle: "Usage",
+      quickStart: "Quick start",
+      quickCommands: "Quick commands",
+      relatedTitle: "Related tools",
+      officialSite: "Official site",
+      docs: "Documentation",
+      metaTitle: "Details",
+      categoryLabel: "Category",
+      subcategoryLabel: "Subcategory",
+      typeLabel: "Type",
+      licenseLabel: "Licence",
+      sourceLabel: "Source",
+      noInstall: "No install command has been added for this application yet.",
+      notFoundTitle: "Application not found",
+      notFoundText: "No application is registered with this ID. You can continue from the categories.",
+      backToCategories: "Back to categories"
+    },
+
+    about: {
+      title: "About",
+      lead:
+        "PickFOSS is an independent, global guide that helps everyone from individuals to public institutions and governments choose open-source software with confidence.",
+      introTitle: "What is this guide?",
+      introP1:
+        "PickFOSS brings together open-source applications that cover everyday work on Linux distributions. Every entry includes a short summary, licence information, official links, distribution-specific install commands, and basic usage notes.",
+      introP2:
+        "The goal is not to build another package repository or store, but to compare existing, maintained, openly licensed projects in a readable format. Alongside the app catalogue, the guide also offers a distribution comparison, a 12-question distro chooser, and Flathub-powered app search. It works offline too: all content and interface files are local.",
+      fossTitle: "The four freedoms of free software",
+      fossP1:
+        "Free software is about liberty, not price. According to the Free Software Foundation, a program is free software if it grants four essential freedoms:",
+      freedom1Title: "Run",
+      freedom1Text:
+        "The freedom to run the program as you wish, for any purpose.",
+      freedom2Title: "Study",
+      freedom2Text:
+        "The freedom to study the source code and learn how the program works.",
+      freedom3Title: "Modify",
+      freedom3Text:
+        "The freedom to change the program so it does what you need.",
+      freedom4Title: "Share",
+      freedom4Text:
+        "The freedom to redistribute copies, including modified versions.",
+      pardusTitle: "Pardus: open source in the public sector",
+      pardusP1:
+        "Pardus is a Debian-based Linux distribution developed by TÜBİTAK ULAKBİM. Its adoption in public institutions and the flexibility of its Debian base make it an example of how open source can deliver independence and continuity at institutional scale.",
+      pardusP2:
+        "Applications in this guide install with a single command from the official repositories of different distribution families, and Pardus is one of those routes. For tools that are not packaged or need a newer release, Flatpak and official install methods are listed separately.",
+      methodologyTitle: "Methodology",
+      methodologyP1:
+        "An application enters the guide only if its source code is accessible, its licence is open, and the project is actively maintained. Install commands are written per distribution package manager; no guessed or combined commands are used.",
+      methodologyP2:
+        "Categories follow use cases, and subcategories are kept narrow enough to reflect what a tool actually does. Each application belongs to exactly one category and one subcategory, so lists stay readable.",
+      creditsTitle: "Icons and resources",
+      creditsP1:
+        "Interface icons come from Lucide (ISC licence) and application logos from Simple Icons (CC0); both are embedded in the site. The typefaces are Inter and JetBrains Mono (SIL Open Font License). Everything is served locally, so pages open without a network connection.",
+      creditsP2:
+        "No third-party framework is used beyond the icons and typefaces; the page structure, styles, and scripts are written specifically for this guide.",
+      contributeTitle: "Contributions and feedback",
+      contributeP1:
+        "If you notice a missing application, an outdated command, or a broken link, you can get in touch with the project team. Corrections are checked against the distribution's official documentation before publication.",
+      feature1Title: "Application guide",
+      feature1Text:
+        "More than five hundred open-source applications across fifteen categories, each with a summary, licence, official links, distribution-specific install commands, and usage notes.",
+      feature2Title: "Distribution comparison",
+      feature2Text:
+        "Sixty Linux distributions with their base, package manager, desktop environment, ease of use, and who they suit in one place.",
+      feature3Title: "Choose Your Linux",
+      feature3Text:
+        "A twelve-question quiz that ranks your best five distributions with reasons, based on experience, purpose, hardware, and preferences.",
+      feature4Title: "Find an App",
+      feature4Text:
+        "Live search across the Flathub index, with open-source alternatives for missing apps and copyable install commands.",
+      featureAppsLink: "Go to categories",
+      featureDistrosLink: "Go to distributions",
+      featureChooserLink: "Start the quiz",
+      featureSearchLink: "Search apps",
+      whyMoreTitle: "Open source and Linux in more depth",
+      whyMoreText:
+        "We explain why open source matters, how Linux works, how it enables independence from public institutions to governments, where Pardus fits as a public-sector example, and which distributions suit newcomers, step by step on a separate page.",
+      whyMoreCta: "Read the why page",
+      distrosTitle: "Distribution choice and recommendations",
+      distrosP1:
+        "PickFOSS centres no single distribution or company. The distribution chooser and suggestions highlight community-friendly, independent, easy-to-install options such as Linux Mint, CachyOS, and MX Linux; other distributions, Pardus included, appear on their own strengths.",
+      distrosP2:
+        "Ubuntu remains in the guide with its large community and extensive documentation, but its Canonical ties keep it in the background in recommendation rankings. That way newcomers can also discover different desktops and communities.",
+      distrosCta: "Compare distributions",
+      chooserCta: "Which one suits me? Take the quiz",
+      pardusSite: "Official Pardus website",
+      pardusDetail: "View Pardus in the guide",
+      referencesTitle: "Sources and references",
+      referencesLead:
+        "The definitions, licence information, and installation methods in this guide draw on publications from the organisations below and on official project documentation.",
+      refFsf: "Free Software Foundation",
+      refFsfText: "The Free Software Definition and the four essential freedoms",
+      refGnu: "GNU Project",
+      refGnuText: "Free software philosophy and licences",
+      refOsi: "Open Source Initiative",
+      refOsiText: "The Open Source Definition and open-source licences",
+      refLinux: "Linux Foundation",
+      refLinuxText: "Linux kernel and ecosystem resources",
+      refFlathub: "Flathub",
+      refFlathubText: "The Flatpak app index for Linux",
+      refPardus: "Pardus",
+      refPardusText: "Official website of the Pardus distribution",
+      refLucide: "Lucide",
+      refLucideText: "Interface icons",
+      refSimpleIcons: "Simple Icons",
+      refSimpleIconsText: "Application and brand logos",
+      refDpg: "Digital Public Goods Alliance",
+      refDpgText: "A global collaboration for open digital solutions in the public interest",
+      tocDistros: "Choosing a distro",
+      tocReferences: "References",
+      tocContribute: "Contributing",
+      asideTitle: "Contents",
+      tocIntro: "What is this guide?",
+      tocFreedoms: "Four freedoms",
+      tocPardus: "Pardus and the public sector",
+      tocMethod: "Methodology",
+      tocCredits: "Icons and resources",
+      noteTitle: "Note",
+      noteText:
+        "This is an independent guide. It does not replace official distribution documentation or repositories."
+    },
+
+    developers: {
+      title: "Developers",
+      lead:
+        "The team behind the guide's content structure, install notes, and interface.",
+      role: "Project member",
+      countLabel: "{n} team members"
+    },
+
+    notfound: {
+      code: "ERROR 404",
+      title: "Page not found",
+      text:
+        "The address may be mistyped or the page may have moved. You can continue from the categories.",
+      button: "Back to home"
+    },
+
+    distros: {
+      title: "Linux Distributions",
+      lead: "Sixty Linux distributions for desktop and server. Every entry lists its base, package manager, desktop environment, ease of use, and target audience; recommendations highlight community-friendly and independent options.",
+      countLabel: "{n} distributions",
+      featuredBadge: "Featured",
+      pardusBadgeTitle: "For office & public sector: Pardus",
+      pardusBadgeText: "Stable, easy-to-manage Debian base",
+      featuredNote: "Featured distributions are chosen from community-friendly, independent, and approachable options.",
+      recTitle: "Recommended distributions",
+      recLead: "Eight distributions, each with what it is a good pick for.",
+      recBestFor: "Best for",
+      recPrev: "Previous distribution",
+      recNext: "Next distribution",
+      recHint: "Use the arrows or swipe to browse",
+      allBelow: "All {n} distributions are listed below — scroll to search",
+      scrollCue: "Scroll down",
+      filterLabel: "Search distributions",
+      filterPlaceholder: "Search name, base, package manager, or desktop…",
+      filterAll: "All",
+      filterBeginner: "Beginner-friendly",
+      filterRolling: "Rolling release",
+      filterEnterprise: "Enterprise & server",
+      filterPrivacy: "Privacy-focused",
+      filterGaming: "Gaming",
+      filterCount: "Showing {shown} of {total} distributions",
+      emptyTitle: "No matching distributions",
+      emptyText: "Try a different search term or switch the filter back to All.",
+      clearFilters: "Clear filters",
+      detailCta: "View details",
+      easeLabel: "Ease of use",
+      basedOnLabel: "Based on",
+      packageLabel: "Package manager",
+      desktopLabel: "Desktop",
+      releaseLabel: "Release model",
+      purposesLabel: "Best for",
+      hardwareLabel: "Hardware",
+      easeNames: {
+        "1": "Advanced",
+        "2": "Experienced",
+        "3": "Intermediate",
+        "4": "Easy",
+        "5": "Very easy"
+      },
+      bases: {
+        debian: "Debian",
+        ubuntu: "Ubuntu",
+        arch: "Arch Linux",
+        fedora: "Fedora",
+        suse: "SUSE / openSUSE",
+        rhel: "RHEL-compatible",
+        independent: "Independent"
+      },
+      desktops: {
+        gnome: "GNOME",
+        kde: "KDE Plasma",
+        xfce: "Xfce",
+        cinnamon: "Cinnamon",
+        mate: "MATE",
+        lxqt: "LXQt",
+        lxde: "LXDE",
+        pantheon: "Pantheon",
+        cosmic: "COSMIC",
+        fluxbox: "Fluxbox",
+        icewm: "IceWM",
+        budgie: "Budgie",
+        dde: "Deepin Desktop Environment (DDE)",
+        hyprland: "Hyprland",
+        jwm: "JWM",
+        other: "Other / window manager"
+      },
+      purposes: {
+        everyday: "Everyday use",
+        office: "Office work",
+        gaming: "Gaming",
+        development: "Software development",
+        design: "Design & media",
+        server: "Server",
+        privacy: "Privacy & security",
+        cybersecurity: "Network & cybersecurity",
+        public: "Public sector",
+        learning: "Learning",
+        oldPc: "Older computers"
+      },
+      hardware: {
+        low: "Low-end hardware",
+        mid: "Mid-range",
+        high: "High-end"
+      },
+      releaseStyles: {
+        stable: "Fixed release",
+        rolling: "Rolling release"
+      }
+    },
+
+    distro: {
+      notFoundTitle: "Distribution not found",
+      notFoundText: "No distribution is registered with this ID. The link may be incorrect.",
+      backToDistros: "Back to all distributions",
+      overviewTitle: "Overview",
+      forWhoTitle: "Who is it for?",
+      highlightsTitle: "Highlights",
+      firstStepTitle: "First step",
+      specsTitle: "Technical details",
+      website: "Official website",
+      relatedTitle: "Similar distributions",
+      otherLinuxTitle: "Other recommended distributions",
+      otherLinuxLead:
+        "If you want to try a different desktop or approach, these three community-friendly, independent, easy-to-install distributions stand out.",
+      recommendedBadge: "Recommended",
+      secondaryLinuxNote:
+        "Ubuntu is also a strong option with a large community and extensive documentation, but it is kept in the background here because of its Canonical ties.",
+      officialNote: "Download installation images and current release notes from the distribution's official website."
+    },
+
+    chooser: {
+      title: "Choose Your Linux",
+      lead: "Find the Linux distribution that fits your habits and hardware. After twelve short questions, the five closest matches are listed with the reasons behind them.",
+      introTitle: "How it works",
+      introPoint1: "Twelve short questions, about two minutes.",
+      introPoint2: "Answers are processed only in your browser and are never sent anywhere.",
+      introPoint3: "At the end, your top five distributions appear with a match score and reasons.",
+      start: "Start the quiz",
+      step: "Question {n} of {total}",
+      progressLabel: "Progress",
+      back: "Back",
+      next: "Next",
+      seeResults: "See results",
+      reset: "Start over",
+      selectError: "Select an option to continue.",
+      multiHint: "You can choose up to {n}.",
+      resultsTitle: "Your top 5 distributions",
+      resultsLead: "Calculated from your {n} answers. The order reflects how well each distribution's traits match your answers.",
+      matchLabel: "{n}% match",
+      reasonsTitle: "Why this one?",
+      detailLink: "Distribution details",
+      siteLink: "Official website",
+      emptyTitle: "Could not calculate results",
+      emptyText: "Please start the quiz over and answer the questions again.",
+      resultNote: "Recommendations are for guidance; review the distribution's official documentation before installing.",
+      preferenceNote:
+        "Community-friendly, independent Linux Mint, CachyOS, and MX Linux are promoted in the ranking; Ubuntu remains in the guide with its large community.",
+      reasonEaseEasy: "Easy to install and maintain day to day.",
+      reasonEaseMid: "A balanced learning curve and a solid set of tools.",
+      reasonEaseAdvanced: "Offers flexibility and full control for advanced users.",
+      reasonLowHardware: "Designed to run smoothly on low-end hardware.",
+      reasonHighHardware: "Includes current components that make the most of capable hardware.",
+      reasonDesktop: "Close to the desktop style you prefer: {desktop}.",
+      reasonStable: "Fixed releases provide predictable updates.",
+      reasonRolling: "A rolling release model delivers the newest software.",
+      reasonPackage: "Comes with the {pm} package management you are familiar with.",
+      reasonPrivacy: "Suitable for privacy- and security-focused use.",
+      reasonPurpose: "A fitting choice for {purpose}.",
+      reasonBalanced: "Balanced traits that overlap with most of your answers.",
+      reasonSupport: "Offers long-term support and institutional continuity.",
+      reasonFresh: "Provides current software and a fast update stream.",
+      reasonAtomic: "Uses an image-based system with rollback-capable updates.",
+      reasonClassic: "Gives direct control over the system with classic package management.",
+      reasonFreedomStrict: "Strictly committed to free-software principles.",
+      reasonFreedomImportant: "Prioritises free software while considering hardware compatibility.",
+      reasonNewHardware: "Ships current kernels and drivers for new hardware.",
+      reasonMatureHardware: "Runs reliably and lightly on existing or older hardware.",
+      computeError: "Results could not be calculated right now. Please start the quiz over and try again.",
+      questions: [
+        {
+          id: "experience",
+          title: "What is your Linux experience?",
+          options: [
+            {
+              value: "beginner",
+              label: "I'm new to Linux",
+              desc: "I'm switching from Windows or macOS and want installation and maintenance to be easy."
+            },
+            {
+              value: "intermediate",
+              label: "I have some experience",
+              desc: "I use the command line when needed and would like some customisation."
+            },
+            {
+              value: "advanced",
+              label: "Advanced",
+              desc: "I enjoy managing the system from the terminal, compiling software, and fine-tuning it."
+            }
+          ]
+        },
+        {
+          id: "purpose",
+          type: "multi",
+          max: 3,
+          title: "What will you mainly use the computer for?",
+          options: [
+            {
+              value: "everyday",
+              label: "Everyday use",
+              desc: "Web, email, media, and daily tasks."
+            },
+            {
+              value: "office",
+              label: "Office work",
+              desc: "Documents, spreadsheets, presentations, and email."
+            },
+            {
+              value: "gaming",
+              label: "Gaming",
+              desc: "Steam, Proton, and desktop games."
+            },
+            {
+              value: "development",
+              label: "Software development",
+              desc: "Writing code, building, containers, and server work."
+            },
+            {
+              value: "design",
+              label: "Design & media",
+              desc: "Graphics, video, audio, and 3D production."
+            },
+            {
+              value: "server",
+              label: "Server",
+              desc: "Services, websites, or databases running around the clock."
+            },
+            {
+              value: "public",
+              label: "Public sector",
+              desc: "Manageable desktops for institutional and public computers."
+            },
+            {
+              value: "privacy",
+              label: "Privacy & security",
+              desc: "Privacy-, encryption-, and security-focused use."
+            },
+            {
+              value: "cybersecurity",
+              label: "Network & cybersecurity",
+              desc: "Cybersecurity, penetration testing, and network security research."
+            },
+            {
+              value: "learning",
+              label: "Learning",
+              desc: "Learning Linux and programming."
+            },
+            {
+              value: "oldPc",
+              label: "Reviving an old computer",
+              desc: "Making an old or low-spec computer smooth to use again."
+            }
+          ]
+        },
+        {
+          id: "hardware",
+          title: "How would you describe your hardware?",
+          options: [
+            {
+              value: "low",
+              label: "Older or low-end hardware",
+              desc: "4 GB of RAM or less, an older processor, or a modest laptop."
+            },
+            {
+              value: "mid",
+              label: "Mid-range",
+              desc: "4–8 GB of RAM and a modern processor; daily work and light gaming."
+            },
+            {
+              value: "high",
+              label: "High-end",
+              desc: "16 GB or more RAM, a capable graphics card, or a new computer."
+            }
+          ]
+        },
+        {
+          id: "desktop",
+          title: "What desktop look do you prefer?",
+          options: [
+            {
+              value: "gnome",
+              label: "Modern and minimal",
+              desc: "GNOME: a clean workspace, touchpad-friendly, with a rich extension ecosystem."
+            },
+            {
+              value: "kde",
+              label: "Traditional and customisable",
+              desc: "KDE Plasma: a start menu, taskbar, and countless refinements."
+            },
+            {
+              value: "xfce",
+              label: "Light and classic",
+              desc: "Xfce: a classic desktop layout that is fast on older machines."
+            },
+            {
+              value: "cinnamon",
+              label: "A Windows-like layout",
+              desc: "Cinnamon or MATE: familiar panels, menus, and desktop icons."
+            },
+            {
+              value: "other",
+              label: "No preference",
+              desc: "I'll leave the desktop choice to the recommendation."
+            }
+          ]
+        },
+        {
+          id: "release",
+          title: "Which update model do you prefer?",
+          options: [
+            {
+              value: "stable",
+              label: "Fixed release",
+              desc: "Long-tested, predictable versions with fewer surprises."
+            },
+            {
+              value: "rolling",
+              label: "Rolling release",
+              desc: "Always the newest software, with more frequent small updates."
+            },
+            {
+              value: "either",
+              label: "Either is fine",
+              desc: "I'll let my other preferences decide."
+            }
+          ]
+        },
+        {
+          id: "packages",
+          title: "Which package manager are you familiar with?",
+          options: [
+            {
+              value: "apt",
+              label: "APT (deb)",
+              desc: "Around Debian, Ubuntu, Linux Mint, and Pardus."
+            },
+            {
+              value: "dnf",
+              label: "DNF (rpm)",
+              desc: "Around Fedora, RHEL, Rocky Linux, and AlmaLinux."
+            },
+            {
+              value: "pacman",
+              label: "Pacman",
+              desc: "Around Arch Linux, Manjaro, and EndeavourOS."
+            },
+            {
+              value: "zypper",
+              label: "Zypper",
+              desc: "In the openSUSE family."
+            },
+            {
+              value: "nix",
+              label: "Nix",
+              desc: "Declarative package management such as NixOS."
+            },
+            {
+              value: "guix",
+              label: "Guix",
+              desc: "Declarative package management with GNU Guix."
+            },
+            {
+              value: "apk",
+              label: "APK",
+              desc: "Around Alpine Linux and Chimera Linux."
+            },
+            {
+              value: "none",
+              label: "None / no preference",
+              desc: "I prefer a graphical store or Flatpak."
+            }
+          ]
+        },
+        {
+          id: "tinker",
+          title: "How much do you want to customise the system?",
+          options: [
+            {
+              value: "low",
+              label: "Install and go",
+              desc: "It should work with default settings and not demand much effort."
+            },
+            {
+              value: "mid",
+              label: "Some tinkering",
+              desc: "I'd like to adjust settings and add a few tools."
+            },
+            {
+              value: "high",
+              label: "I want full control",
+              desc: "I set up the whole system from configuration files myself."
+            }
+          ]
+        },
+        {
+          id: "privacy",
+          title: "How important are privacy and security to you?",
+          options: [
+            {
+              value: "high",
+              label: "A priority",
+              desc: "I want Tor, isolation, encryption, or strongly auditable security."
+            },
+            {
+              value: "normal",
+              label: "Important, but not the only factor",
+              desc: "I value privacy while keeping day-to-day comfort."
+            },
+            {
+              value: "low",
+              label: "A basic need",
+              desc: "Standard security is enough; other criteria come first."
+            }
+          ]
+        },
+        {
+          id: "support",
+          title: "Is long-term support and institutional continuity important to you?",
+          options: [
+            {
+              value: "essential",
+              label: "Yes, it is a priority",
+              desc: "I want a system with years of security updates, enterprise backing, or an LTS base."
+            },
+            {
+              value: "nice",
+              label: "Important, but not essential",
+              desc: "Long support is welcome, but a more current or lightweight system is fine too."
+            },
+            {
+              value: "no",
+              label: "No, staying current matters more",
+              desc: "I prefer a steady stream of new versions and packages."
+            }
+          ]
+        },
+        {
+          id: "atomic",
+          title: "Do you want an image-based system with rollback-capable updates?",
+          options: [
+            {
+              value: "yes",
+              label: "Yes, I want safe rollback",
+              desc: "Updates should be atomic so I can easily return to the previous state if something breaks."
+            },
+            {
+              value: "either",
+              label: "Either is fine",
+              desc: "Classic or atomic systems are both acceptable to me."
+            },
+            {
+              value: "no",
+              label: "No, a classic package layout is enough",
+              desc: "I want to install packages directly with the package manager and keep full control."
+            }
+          ]
+        },
+        {
+          id: "freedom",
+          title: "How important is a fully free-software policy to you?",
+          options: [
+            {
+              value: "strict",
+              label: "A priority: free software only",
+              desc: "I want to avoid proprietary drivers and apps and use an FSF-endorsed system."
+            },
+            {
+              value: "important",
+              label: "Important, but hardware compatibility matters too",
+              desc: "I prefer free software but accept proprietary components when hardware requires them."
+            },
+            {
+              value: "standard",
+              label: "A general preference, not decisive",
+              desc: "I use open-source apps but do not restrict the operating system for that reason alone."
+            }
+          ]
+        },
+        {
+          id: "modernHardware",
+          title: "Will you be using new or powerful hardware (new GPU, Wi-Fi 7, new CPU)?",
+          options: [
+            {
+              value: "yes",
+              label: "Yes, new hardware",
+              desc: "I want the best compatibility through current kernels and drivers."
+            },
+            {
+              value: "no",
+              label: "No, my current hardware is enough",
+              desc: "I am looking for stability on an older or mid-range computer."
+            },
+            {
+              value: "either",
+              label: "Not sure",
+              desc: "I will decide based on the hardware."
+            }
+          ]
+        }
+      ]
+    },
+
+    search: {
+      title: "Find an App",
+      lead: "Check whether an application is available on Linux. Search uses the live Flathub app index, and results include the install command, developer, and licence.",
+      formLabel: "Application name",
+      placeholder: "Type an app name: Firefox, GIMP, Photoshop…",
+      submit: "Search",
+      clear: "Clear",
+      popularTitle: "Popular searches",
+      hintTitle: "Which apps are available on Linux?",
+      hintText: "Search scans Flathub application IDs together with the open-source apps in the PickFOSS guide. When an app is not on Flathub, free-software alternatives that can do the same job are suggested.",
+      hintNote: "Results are fetched live from the Flathub community index. Install commands require flatpak.",
+      searching: "Searching the Flathub index…",
+      loadingDetails: "Loading application details…",
+      resultsTitle: "Results for “{q}”",
+      resultsCount: "{n} apps found",
+      emptyTitle: "No results found",
+      emptyText: "No application was found in the Flathub index for “{q}”. Try another name or browse the open-source alternatives below.",
+      errorTitle: "Could not reach the Flathub index",
+      errorText: "Check your internet connection and try again. Meanwhile you can search the local apps in the guide.",
+      retry: "Try again",
+      offlineResultsTitle: "Local results from the guide",
+      offlineNoResults: "No match among the apps in the guide either.",
+      alternativesTitle: "Open-source alternatives on Linux",
+      alternativesText: "“{q}” may not be officially available on Linux. Free software that can do the same job:",
+      openInGuide: "View in guide",
+      viewOnFlathub: "Open on Flathub",
+      installCommand: "Install command",
+      verified: "Verified",
+      freeLicense: "Open-source licence",
+      proprietaryNote: "Proprietary licence",
+      developerLabel: "Developer",
+      licenseLabel: "Licence",
+      idLabel: "Flatpak ID",
+      installHint: "If Flatpak is not installed, install the flatpak package with your distribution's package manager first.",
+      detailError: "Details could not be loaded for this app; basic information is shown.",
+      sourceNote: "Source: Flathub API",
+      idleTitle: "Ready to search",
+      idleText: "Type an app name above to check whether it is available on Linux, or pick one of the ready-made examples.",
+      minChars: "Type at least two characters to search.",
+      catalogBadge: "Also in the PickFOSS guide"
+    },
+
+    installNotes: {
+      apt: "Installs with APT from Debian/Ubuntu-based repositories (Debian, Ubuntu, Linux Mint, Pardus, and others). Run sudo apt update first.",
+      dnf: "Installs from the Fedora repositories with the DNF package manager.",
+      flatpak: "Installs from Flathub, independent of the distribution.",
+      script: "Official install script. Read the script before running the command.",
+      source: "Built from source. Check the project's build documentation for dependencies.",
+      docker: "Runs as a Docker image; remember to mount a volume for persistent data.",
+      pip: "Installs with the Python package manager. A virtual environment is recommended.",
+      cargo: "Compiled and installed with Cargo, the Rust package manager.",
+      snap: "Installs from the Snap Store."
+    }
+  }
+});

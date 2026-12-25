@@ -1,0 +1,2834 @@
+window.LP.data.addApps([
+  {
+    "id": "neovim",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Neovim",
+    "icon": "neovim",
+    "license": "Apache-2.0",
+    "url": "https://neovim.io/",
+    "tags": [
+      "Terminal",
+      "Vim",
+      "Lua",
+      "LSP"
+    ],
+    "summary": {
+      "tr": "Dahili LSP desteği ve Lua yapılandırmasıyla aşırı genişletilebilir terminal kod editörü.",
+      "en": "Hyperextensible Vim-based terminal editor with native LSP support and Lua configuration."
+    },
+    "description": {
+      "tr": "Neovim, Vim'in hızlı klavye odaklı düzenleme modelini modern asenkron eklenti mimarisi, Tree-sitter ve dil sunucusu protokolü (LSP) ile birleştirir.",
+      "en": "Neovim modernizes Vim with built-in LSP client support, Tree-sitter syntax parsing, and fast Lua scripting."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install neovim",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install neovim",
+        "hint": "dnf"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.neovim.nvim",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://neovim.io/doc/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uçbirimde `nvim dosya.txt` ile açın; ilk kez kullanıyorsanız `:Tutor` yazıp Enter'a basın.",
+          "`i` tuşuyla yazma (Insert) moduna geçin, `Esc` ile Normal moda dönün.",
+          "Normal modda `:w` ile kaydedin, `:q` ile çıkın (`:wq` ikisini birden yapar)."
+        ],
+        "tips": [
+          {
+            "cmd": "nvim +Tutor",
+            "desc": "Etkileşimli Neovim öğrenme dersini başlatır"
+          },
+          {
+            "cmd": "nvim .",
+            "desc": "Mevcut klasörü dosya gezginiyle açar"
+          },
+          {
+            "cmd": "nvim -d a.txt b.txt",
+            "desc": "İki dosyayı yan yana fark (diff) modunda açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open a file with `nvim file.txt`, or run `:Tutor` for an interactive guide.",
+          "Press `i` to enter Insert mode, and `Esc` to return to Normal mode.",
+          "In Normal mode, type `:w` to save and `:q` to quit (`:wq` does both)."
+        ],
+        "tips": [
+          {
+            "cmd": "nvim +Tutor",
+            "desc": "Launch the built-in interactive Neovim tutorial"
+          },
+          {
+            "cmd": "nvim .",
+            "desc": "Open the current directory in the file explorer"
+          },
+          {
+            "cmd": "nvim -d a.txt b.txt",
+            "desc": "Compare two files side-by-side in diff mode"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vscodium",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "VSCodium",
+    "icon": "vscodium",
+    "license": "MIT",
+    "url": "https://vscodium.com/",
+    "tags": [
+      "IDE",
+      "Telemetry-Free",
+      "Open Source"
+    ],
+    "summary": {
+      "tr": "Visual Studio Code'un telemetri içermeyen, tamamen topluluk derlemeli özgür sürümü.",
+      "en": "Community-driven, telemetry-free open-source binary build of Visual Studio Code."
+    },
+    "description": {
+      "tr": "VSCodium, VS Code kaynak kodundan derlenerek Microsoft marka ve izleme bileşenlerinden arındırılmış, Open VSX eklenti mağazasını kullanan güçlü bir kod editörüdür.",
+      "en": "VSCodium provides the full VS Code editing experience compiled purely from open-source code without telemetry or proprietary licensing."
+    },
+    "install": [
+      {
+        "label": "Pardus (APT)",
+        "cmd": "# Resmi APT deposunda yoktur; Flatpak veya vscodium.com .deb paketi:\nflatpak install flathub com.vscodium.codium",
+        "hint": "apt"
+      },
+      {
+        "label": "Ubuntu",
+        "cmd": "# vscodium.com APT deposu veya Flatpak ile kurun:\nflatpak install flathub com.vscodium.codium",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "flatpak install flathub com.vscodium.codium",
+        "hint": "dnf"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.vscodium.codium",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/VSCodium/vscodium/blob/master/DOCS.md",
+    "usage": {
+      "tr": {
+        "steps": [
+          "VSCodium'u açın ve File > Open Folder ile proje klasörünüzü seçin.",
+          "Sol kenar çubuğundaki Eklentiler (Ctrl+Shift+X) sekmesinden dil eklentilerini kurun.",
+          "Dahili terminali (`Ctrl + ``) açarak kodu doğrudan editör içinden çalıştırın."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + Shift + P",
+            "desc": "Tüm komutlara ulaşmak için Komut Paletini açar"
+          },
+          {
+            "cmd": "Ctrl + P",
+            "desc": "Projedeki herhangi bir dosyaya adıyla anında atlar"
+          },
+          {
+            "cmd": "Ctrl + `",
+            "desc": "Alt kısımdaki dahili terminali açar veya gizler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open VSCodium and load your project with File > Open Folder.",
+          "Install language extensions from the Open VSX Extensions panel (Ctrl+Shift+X).",
+          "Open the integrated terminal (`Ctrl + ``) to build and run code."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + Shift + P",
+            "desc": "Open the Command Palette"
+          },
+          {
+            "cmd": "Ctrl + P",
+            "desc": "Quick-open any file in the workspace by name"
+          },
+          {
+            "cmd": "Ctrl + `",
+            "desc": "Toggle the integrated terminal panel"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zed",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Zed",
+    "icon": "zedindustries",
+    "license": "GPL-3.0",
+    "url": "https://zed.dev/",
+    "tags": [
+      "Rust",
+      "GPU",
+      "Editor"
+    ],
+    "summary": {
+      "tr": "Rust ile yazılmış, GPU hızlandırmalı çok hızlı ve modern açık kaynak kod editörü.",
+      "en": "High-performance, GPU-accelerated open-source code editor written in Rust."
+    },
+    "description": {
+      "tr": "Zed, düşük gecikmeli metin işleme, dahili LSP, Git entegrasyonu ve gerçek zamanlı ortak kodlama özellikleriyle modern bir geliştirme deneyimi sunar.",
+      "en": "Zed renders code on the GPU for instant responsiveness, featuring built-in LSP, Vim mode, and real-time collaboration."
+    },
+    "install": [
+      {
+        "label": "Pardus (APT)",
+        "cmd": "# Resmi APT deposunda yoktur; resmi kurulum betiği veya Flatpak:\ncurl -f https://zed.dev/install.sh | sh",
+        "hint": "apt"
+      },
+      {
+        "label": "Ubuntu",
+        "cmd": "# Resmi kurulum betiği veya Flatpak:\ncurl -f https://zed.dev/install.sh | sh",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "flatpak install flathub dev.zed.Zed",
+        "hint": "dnf"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub dev.zed.Zed",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://zed.dev/docs",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Zed'i başlatın ve `Ctrl+O` ile proje klasörünüzü açın.",
+          "Dil sunucuları (LSP) otomatik algılanır; anında tamamlama ve hata denetimi alırsınız.",
+          "Ayarlar (`Ctrl+,`) üzerinden Vim modu veya tema tercihinizi etkinleştirin."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + Shift + P",
+            "desc": "Komut paletini açarak tüm eylemlere erişir"
+          },
+          {
+            "cmd": "Ctrl + P",
+            "desc": "Proje dosyaları arasında anında geçiş yapar"
+          },
+          {
+            "cmd": "Ctrl + J",
+            "desc": "Alt paneldeki dahili terminali açar/kapatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Zed and open your project folder with `Ctrl+O`.",
+          "Language servers (LSP) start automatically for autocomplete and diagnostics.",
+          "Open Settings (`Ctrl+,`) to customize themes, fonts, or Vim mode."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + Shift + P",
+            "desc": "Open the Command Palette"
+          },
+          {
+            "cmd": "Ctrl + P",
+            "desc": "Fuzzy-find and open any project file"
+          },
+          {
+            "cmd": "Ctrl + J",
+            "desc": "Toggle the integrated terminal dock"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "build-essential",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "GCC & Build Essential",
+    "license": "GPL-3.0",
+    "url": "https://gcc.gnu.org/",
+    "tags": [
+      "Compiler",
+      "C/C++",
+      "Make"
+    ],
+    "summary": {
+      "tr": "C, C++ ve kaynak koddan yazılım derlemek için temel GNU derleyici ve make araç paketi.",
+      "en": "Essential GNU C/C++ compilers, make, and headers required to build software from source."
+    },
+    "description": {
+      "tr": "build-essential meta paketi; GCC, G++, make ve temel geliştirme kütüphanelerini tek komutla kurarak Linux üzerinde yazılım derleme ortamını hazırlar.",
+      "en": "Installs the GNU Compiler Collection (GCC/G++), make, and standard C libraries needed for compiling native Linux software."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install build-essential",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install gcc gcc-c++ make",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Bir C veya C++ kaynak dosyası (`merhaba.c`) oluşturun.",
+          "`gcc` veya `g++` komutuyla kaynak kodu çalıştırılabilir ikili dosyaya derleyin.",
+          "Büyük projelerde `make` komutuyla Makefile adımlarını otomatikleştirin."
+        ],
+        "tips": [
+          {
+            "cmd": "gcc -Wall -O2 main.c -o app",
+            "desc": "C kodunu uyarılar açık ve optimize şekilde derler"
+          },
+          {
+            "cmd": "g++ -std=c++20 main.cpp -o app",
+            "desc": "C++20 standardıyla kaynak kodu derler"
+          },
+          {
+            "cmd": "make -j$(nproc)",
+            "desc": "Tüm CPU çekirdeklerini kullanarak hızlı derleme yapar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Write a C or C++ source file (e.g., `main.c`).",
+          "Compile it into a native executable using `gcc` or `g++`.",
+          "Automate multi-file builds using `make` and a `Makefile`."
+        ],
+        "tips": [
+          {
+            "cmd": "gcc -Wall -O2 main.c -o app",
+            "desc": "Compile C source with warnings and optimizations"
+          },
+          {
+            "cmd": "g++ -std=c++20 main.cpp -o app",
+            "desc": "Compile C++ source targeting C++20"
+          },
+          {
+            "cmd": "make -j$(nproc)",
+            "desc": "Build a Makefile project using all CPU cores"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "git",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Git",
+    "icon": "git",
+    "license": "GPL-2.0",
+    "url": "https://git-scm.com/",
+    "tags": [
+      "VCS",
+      "CLI",
+      "Branches"
+    ],
+    "summary": {
+      "tr": "Kaynak kod geçmişini ve ekip çalışmasını yönetmek için endüstri standardı sürüm kontrol sistemi.",
+      "en": "Industry-standard distributed version control system for tracking source code history."
+    },
+    "description": {
+      "tr": "Git, küçük projelerden Linux çekirdeği gibi devasa kod tabanlarına kadar her ölçekte hızlı dallanma (branching), birleştirme ve sürüm takibi sağlar.",
+      "en": "Git tracks code changes across distributed repositories with fast branching, merging, and cryptographic commit integrity."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install git",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install git",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://git-scm.com/doc",
+    "usage": {
+      "tr": {
+        "steps": [
+          "İlk kurulumda `git config --global` ile adınızı ve e-postanızı tanımlayın.",
+          "Bir proje klasöründe `git init` başlatın veya `git clone` ile depo indirin.",
+          "Değişiklikleri `git add`, `git commit -m` ve `git push` ile kaydedip paylaşın."
+        ],
+        "tips": [
+          {
+            "cmd": "git status",
+            "desc": "Değiştirilen ve sahnelenen dosyaların durumunu gösterir"
+          },
+          {
+            "cmd": "git log --oneline --graph",
+            "desc": "Commit geçmişini kompakt ağaç görünümünde listeler"
+          },
+          {
+            "cmd": "git switch -c yeni-dal",
+            "desc": "Yeni bir geliştirme dalı oluşturup ona geçer"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Set your name and email once using `git config --global`.",
+          "Initialize a repo with `git init` or clone an existing one with `git clone`.",
+          "Stage, commit, and push changes with `git add`, `git commit`, and `git push`."
+        ],
+        "tips": [
+          {
+            "cmd": "git status",
+            "desc": "Check modified, staged, and untracked files"
+          },
+          {
+            "cmd": "git log --oneline --graph",
+            "desc": "View compact commit history with branch graph"
+          },
+          {
+            "cmd": "git switch -c feature",
+            "desc": "Create and switch to a new branch"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lazygit",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Lazygit",
+    "license": "MIT",
+    "url": "https://github.com/jesseduffield/lazygit",
+    "tags": [
+      "Git",
+      "TUI",
+      "Terminal"
+    ],
+    "summary": {
+      "tr": "Satır bazlı sahneleme, rebase ve dal yönetimini kolaylaştıran hızlı terminal Git arayüzü.",
+      "en": "Fast terminal UI for Git that simplifies staging hunks, rebasing, and branch switching."
+    },
+    "description": {
+      "tr": "Lazygit, karmaşık Git komutlarını ezberlemeye gerek bırakmadan klavye kısayollarıyla commit geçmişini inceleme, çakışma çözme ve etkileşimli rebase yapmayı sağlar.",
+      "en": "Lazygit gives Git an intuitive keyboard-driven terminal UI for staging individual lines, resolving conflicts, and interactive rebasing."
+    },
+    "install": [
+      {
+        "label": "Pardus (APT)",
+        "cmd": "# Debian/Pardus kararlı deposunda yoksa GitHub Releases ikilisi:\n# https://github.com/jesseduffield/lazygit/releases",
+        "hint": "apt"
+      },
+      {
+        "label": "Ubuntu",
+        "cmd": "# Ubuntu 25.10+ veya GitHub Releases ikilisi:\n# https://github.com/jesseduffield/lazygit/releases",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf copr enable atim/lazygit && sudo dnf install lazygit",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Herhangi bir Git deposunun içinde `lazygit` komutunu çalıştırın.",
+          "Paneller arasında `Tab` veya ok tuşlarıyla gezin; `Space` ile dosya sahneleyin.",
+          "`c` tuşuyla commit mesajı yazın, `P` ile uzak depoya gönderin (push)."
+        ],
+        "tips": [
+          {
+            "cmd": "lazygit",
+            "desc": "Bulunduğunuz Git deposu için etkileşimli TUI başlatır"
+          },
+          {
+            "cmd": "Space / a",
+            "desc": "Seçili dosyayı veya tüm değişiklikleri sahneler (stage)"
+          },
+          {
+            "cmd": "?",
+            "desc": "Tüm klavye kısayollarını gösteren yardım menüsünü açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run `lazygit` inside any Git repository directory.",
+          "Move between panes with `Tab` or arrows, and press `Space` to stage files.",
+          "Press `c` to commit changes and `P` to push to your remote."
+        ],
+        "tips": [
+          {
+            "cmd": "lazygit",
+            "desc": "Launch the interactive Git TUI in the current repo"
+          },
+          {
+            "cmd": "Space / a",
+            "desc": "Stage the selected file or all modified files"
+          },
+          {
+            "cmd": "?",
+            "desc": "Open the full keyboard shortcuts help overlay"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "meld",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Meld",
+    "license": "GPL-2.0+",
+    "url": "https://meldmerge.org/",
+    "tags": [
+      "Diff",
+      "Merge",
+      "GUI"
+    ],
+    "summary": {
+      "tr": "Dosyaları, klasörleri ve Git çakışmalarını yan yana karşılaştıran görsel fark aracı.",
+      "en": "Visual diff and merge tool for comparing files, directories, and version-controlled projects."
+    },
+    "description": {
+      "tr": "Meld, iki veya üç dosya arasındaki satır farklarını renkli biçimde göstererek doğrudan arayüz üzerinden düzenleme ve birleştirme (merge) yapmanızı sağlar.",
+      "en": "Meld provides two- and three-way comparison for files, directories, and Git conflicts with live inline editing."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install meld",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install meld",
+        "hint": "dnf"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.meld",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://meldmerge.org/help/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Meld'i açın ve Dosya Karşılaştırma veya Dizin Karşılaştırma seçeneğini seçin.",
+          "Karşılaştırmak istediğiniz iki (veya üç) dosyayı seçip Compare'e basın.",
+          "Farklı satırların yanındaki ok simgelerine tıklayarak değişiklikleri aktarın."
+        ],
+        "tips": [
+          {
+            "cmd": "Alt + Yukarı/Aşağı",
+            "desc": "Dosyadaki bir önceki veya sonraki fark bloğuna atlar"
+          },
+          {
+            "cmd": "meld a.txt b.txt",
+            "desc": "Uçbirimden iki dosyayı doğrudan görsel karşılaştırır"
+          },
+          {
+            "cmd": "git mergetool -t meld",
+            "desc": "Git birleştirme çakışmalarını Meld ile çözer"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Meld and select File Comparison or Directory Comparison.",
+          "Pick two (or three) files and click Compare.",
+          "Use the inline arrows between panes to merge changes either way."
+        ],
+        "tips": [
+          {
+            "cmd": "Alt + Up/Down",
+            "desc": "Jump to the previous or next diff chunk"
+          },
+          {
+            "cmd": "meld a.txt b.txt",
+            "desc": "Compare two files directly from the terminal"
+          },
+          {
+            "cmd": "git mergetool -t meld",
+            "desc": "Resolve Git merge conflicts visually with Meld"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bruno",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "Bruno",
+    "icon": "bruno",
+    "license": "MIT",
+    "url": "https://www.usebruno.com/",
+    "tags": [
+      "API",
+      "REST",
+      "Git-Friendly"
+    ],
+    "summary": {
+      "tr": "Koleksiyonları doğrudan Git uyumlu düz metin dosyası olarak saklayan çevrimdışı API istemcisi.",
+      "en": "Fast, offline-first open-source API client storing collections as plain text files in Git."
+    },
+    "description": {
+      "tr": "Bruno, bulut hesabı zorunluluğu olmadan REST ve GraphQL API isteklerini test etmenizi ve koleksiyonlarınızı doğrudan proje klasörünüzde saklamanızı sağlar.",
+      "en": "Bruno tests REST and GraphQL APIs completely offline, saving collections as human-readable Bru files right inside your Git repository."
+    },
+    "install": [
+      {
+        "label": "Pardus (APT)",
+        "cmd": "# Resmi APT deposunda yoktur; Flatpak ile kurun:\nflatpak install flathub com.usebruno.Bruno",
+        "hint": "apt"
+      },
+      {
+        "label": "Ubuntu",
+        "cmd": "# Resmi .deb veya Flatpak ile kurun:\nflatpak install flathub com.usebruno.Bruno",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "flatpak install flathub com.usebruno.Bruno",
+        "hint": "dnf"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.usebruno.Bruno",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.usebruno.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Create Collection diyerek API test koleksiyonunuzu proje klasörünüzde oluşturun.",
+          "New Request ile GET/POST isteği ekleyin ve uç nokta URL'sini yazın.",
+          "Send (`Ctrl+Enter`) ile yanıtı görün; koleksiyon dosyalarını doğrudan Git'e ekleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + Enter",
+            "desc": "Aktif API isteğini gönderir"
+          },
+          {
+            "cmd": "Environments",
+            "desc": "Local, Staging ve Production taban URL'lerini değişkenle yönetin"
+          },
+          {
+            "cmd": ".bru Dosyaları",
+            "desc": "Tüm istekler düz metin olarak kaydedilir, Git diff okunaklıdır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Click Create Collection and store it inside your local project folder.",
+          "Add a New Request (GET, POST, etc.) with headers or JSON body.",
+          "Press `Ctrl+Enter` to send and inspect the response; commit `.bru` files to Git."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + Enter",
+            "desc": "Send the active API request"
+          },
+          {
+            "cmd": "Environments",
+            "desc": "Switch base URLs and tokens cleanly across environments"
+          },
+          {
+            "cmd": ".bru Format",
+            "desc": "Plain-text request files designed for clean Git diffs"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dbeaver",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "DBeaver Community",
+    "icon": "dbeaver",
+    "license": "Apache-2.0",
+    "url": "https://dbeaver.io/",
+    "tags": [
+      "SQL",
+      "PostgreSQL",
+      "Database"
+    ],
+    "summary": {
+      "tr": "PostgreSQL, MySQL, SQLite ve onlarca veritabanını destekleyen evrensel açık kaynak SQL istemcisi.",
+      "en": "Universal open-source SQL database client supporting PostgreSQL, MySQL, SQLite, and more."
+    },
+    "description": {
+      "tr": "DBeaver Community; ER diyagramları, SQL otomatik tamamlama, veri dışa aktarma ve görsel tablo düzenleme araçlarıyla geliştiriciler için kapsamlı bir veritabanı yönetimi sunar.",
+      "en": "DBeaver Community delivers ER diagrams, SQL autocomplete, and visual data editing for nearly any relational or analytical database."
+    },
+    "install": [
+      {
+        "label": "Pardus (APT)",
+        "cmd": "# Resmi APT deposunda yoktur; Flatpak veya dbeaver.io .deb paketi:\nflatpak install flathub io.dbeaver.DBeaverCommunity",
+        "hint": "apt"
+      },
+      {
+        "label": "Ubuntu",
+        "cmd": "# dbeaver.io .deb paketi veya Flatpak ile kurun:\nflatpak install flathub io.dbeaver.DBeaverCommunity",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "flatpak install flathub io.dbeaver.DBeaverCommunity",
+        "hint": "dnf"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.dbeaver.DBeaverCommunity",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://dbeaver.io/docs/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Yeni Bağlantı (Fiş simgesi) ile PostgreSQL, MySQL veya SQLite seçin.",
+          "Sunucu, port ve kimlik bilgilerini girip Test Connection ile bağlantıyı doğrulayın.",
+          "SQL Düzenleyici'yi açıp sorgularınızı yazın ve `Ctrl+Enter` ile çalıştırın."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + Enter",
+            "desc": "İmlecin bulunduğu SQL sorgusunu çalıştırır"
+          },
+          {
+            "cmd": "Ctrl + Shift + F",
+            "desc": "Karmaşık SQL sorgularını otomatik biçimlendirir"
+          },
+          {
+            "cmd": "ER Diyagramı",
+            "desc": "Şemaya çift tıklayıp tablolar arası ilişkileri görselleştirin"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Click New Database Connection and pick PostgreSQL, MySQL, or SQLite.",
+          "Enter host and credentials, then click Test Connection.",
+          "Open an SQL Editor tab and execute queries with `Ctrl+Enter`."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + Enter",
+            "desc": "Execute the SQL statement at the cursor"
+          },
+          {
+            "cmd": "Ctrl + Shift + F",
+            "desc": "Format the current SQL script cleanly"
+          },
+          {
+            "cmd": "ER Diagram",
+            "desc": "Double-click any schema to visualize table relationships"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "docker",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "Docker Engine",
+    "icon": "docker",
+    "license": "Apache-2.0",
+    "url": "https://www.docker.com/",
+    "tags": [
+      "Containers",
+      "DevOps",
+      "OCI"
+    ],
+    "summary": {
+      "tr": "Uygulamaları yalıtılmış konteynerlerde paketlemek ve her ortamda tutarlı çalıştırmak için platform.",
+      "en": "Containerization platform for building, packaging, and running isolated applications reliably."
+    },
+    "description": {
+      "tr": "Docker, geliştirme ve üretim ortamları arasındaki farkları ortadan kaldırarak veritabanlarını, servisleri ve uygulamaları taşınabilir konteynerler içinde çalıştırır.",
+      "en": "Docker packages applications and their dependencies into portable OCI containers for consistent execution across environments."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install docker.io",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install moby-engine",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://docs.docker.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Servisi başlatın (`sudo systemctl enable --now docker`) ve kullanıcınızı `docker` grubuna ekleyin.",
+          "`docker pull` veya `docker run` ile bir imajı indirip konteynerde çalıştırın.",
+          "Çoklu servisler için `docker compose up -d` kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo usermod -aG docker $USER",
+            "desc": "Docker'ı sudo olmadan çalıştırmak için kullanıcıyı gruba ekler"
+          },
+          {
+            "cmd": "docker ps -a",
+            "desc": "Çalışan ve durdurulmuş tüm konteynerleri listeler"
+          },
+          {
+            "cmd": "docker run --rm -it ubuntu bash",
+            "desc": "Geçici bir Ubuntu konteynerinde bash kabuğu açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Enable the Docker daemon and add your user to the `docker` group.",
+          "Pull and run an image with `docker run`.",
+          "Orchestrate multi-container stacks using `docker compose up -d`."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo usermod -aG docker $USER",
+            "desc": "Allow running docker commands without sudo (re-login required)"
+          },
+          {
+            "cmd": "docker ps -a",
+            "desc": "List all running and stopped containers"
+          },
+          {
+            "cmd": "docker run --rm -it ubuntu bash",
+            "desc": "Launch an ephemeral interactive Ubuntu container"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "podman",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "Podman",
+    "icon": "podman",
+    "license": "Apache-2.0",
+    "url": "https://podman.io/",
+    "tags": [
+      "Rootless",
+      "Containers",
+      "OCI"
+    ],
+    "summary": {
+      "tr": "Arka plan servisi gerektirmeyen, root yetkisiz (rootless) ve Docker uyumlu konteyner motoru.",
+      "en": "Daemonless, rootless OCI container engine compatible with standard Docker workflows."
+    },
+    "description": {
+      "tr": "Podman, Docker komutlarıyla uyumlu çalışırken kök (root) yetkisine ihtiyaç duymadan güvenli konteynerler ve Kubernetes pod'ları çalıştırmanızı sağlar.",
+      "en": "Podman runs OCI containers and pods without a background daemon or root privileges, using familiar Docker-compatible CLI commands."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install podman",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install podman",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://docs.podman.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Root yetkisi veya arka plan servisi gerektirmeden doğrudan `podman run` komutunu kullanın.",
+          "Mevcut Dockerfile ve OCI imajlarını `podman build` ile derleyin.",
+          "Docker alışkanlıklarınız için `alias docker=podman` tanımlayabilirsiniz."
+        ],
+        "tips": [
+          {
+            "cmd": "podman run --rm -it alpine sh",
+            "desc": "Root yetkisiz hafif bir Alpine konteyneri başlatır"
+          },
+          {
+            "cmd": "podman ps -a",
+            "desc": "Kullanıcınıza ait konteynerleri listeler"
+          },
+          {
+            "cmd": "podman system prune",
+            "desc": "Kullanılmayan konteyner ve imajları temizler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run containers immediately without a daemon or root privileges using `podman run`.",
+          "Build standard Containerfiles/Dockerfiles with `podman build`.",
+          "Optionally alias `docker=podman` for seamless CLI compatibility."
+        ],
+        "tips": [
+          {
+            "cmd": "podman run --rm -it alpine sh",
+            "desc": "Run a rootless interactive Alpine container"
+          },
+          {
+            "cmd": "podman ps -a",
+            "desc": "List containers owned by your user"
+          },
+          {
+            "cmd": "podman system prune",
+            "desc": "Clean up unused containers and dangling images"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "emacs",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "GNU Emacs",
+    "icon": "gnuemacs",
+    "license": "GPL-3.0",
+    "url": "https://www.gnu.org/software/emacs/",
+    "tags": [
+      "Metin düzenleyici",
+      "Lisp",
+      "Genişletilebilir"
+    ],
+    "summary": {
+      "tr": "Kendi Lisp ortamıyla genişletilebilen, köklü ve çok yönlü metin düzenleyici.",
+      "en": "The long-standing, extensible text editor built around its own Lisp environment."
+    },
+    "description": {
+      "tr": "GNU Emacs yalnızca bir metin düzenleyicisi değil, Emacs Lisp ile genişletilebilen bir çalışma ortamıdır. Kod yazma, Org moduyla not tutma, sürüm kontrolü ve uçbirim işlerini aynı çatı altında yürütür; paket deposuyla yeni yetenekler eklenebilir.",
+      "en": "GNU Emacs is more than a text editor: it is a work environment extensible with Emacs Lisp. Writing code, taking notes in Org mode, version control, and terminal work all happen under one roof, and its package archive adds further capabilities."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install emacs",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install emacs",
+        "hint": "dnf"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnu.emacs",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.gnu.org/software/emacs/manual/html_node/emacs/index.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve Türkçe kılavuz için Ctrl+h t tuşlarına basın.",
+          "Dosya açmak için Ctrl+x ardından Ctrl+f kullanın.",
+          "Ayarlarınızı ~/.emacs.d/init.el dosyasına yazın.",
+          "Paketleri M+x package-install komutuyla kurun."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + x, Ctrl + s",
+            "desc": "Geçerli dosyayı kaydeder"
+          },
+          {
+            "cmd": "Ctrl + g",
+            "desc": "Yarım kalan komutu iptal eder"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and press Ctrl+h t for the interactive tutorial.",
+          "Open a file with Ctrl+x followed by Ctrl+f.",
+          "Put your configuration in ~/.emacs.d/init.el.",
+          "Install packages with M+x package-install."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + x, Ctrl + s",
+            "desc": "Save the current file"
+          },
+          {
+            "cmd": "Ctrl + g",
+            "desc": "Cancel a partially typed command"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "helix",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Helix",
+    "icon": "helix",
+    "license": "MPL-2.0",
+    "url": "https://helix-editor.com/",
+    "tags": [
+      "Vim benzeri",
+      "Rust",
+      "Terminal"
+    ],
+    "summary": {
+      "tr": "Modal tuşlarla çalışan, Rust ile yazılmış ve yerleşik dil sunucusu destekli uçbirim düzenleyicisi.",
+      "en": "A Rust-based modal terminal editor with built-in language server support."
+    },
+    "description": {
+      "tr": "Helix, modal düzenlemeyi modern bir mimariyle birleştirir. Yerleşik dil sunucusu (LSP) desteği, çoklu imleçler ve açıklamalı tuş ipuçlarıyla öne çıkar; Rust ile yazılmıştır ve ayarları TOML dosyasında tutulur.",
+      "en": "Helix combines modal editing with a modern architecture. It stands out for built-in language server support, multiple cursors, and on-screen key hints; it is written in Rust and configured through a TOML file."
+    },
+    "install": [
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install helix",
+        "hint": "dnf"
+      },
+      {
+        "label": "Snap",
+        "cmd": "sudo snap install helix --classic",
+        "hint": "snap"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.helix_editor.Helix",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://docs.helix-editor.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uçbirimde hx dosya.txt komutuyla bir dosya açın.",
+          "i tuşuyla ekleme moduna geçip yazmaya başlayın.",
+          "Esc ile normal moda dönüp :w ile kaydedin, :q ile çıkın.",
+          "Dil sunucularını ~/.config/helix/languages.toml dosyasından yapılandırın."
+        ],
+        "tips": [
+          {
+            "cmd": "i",
+            "desc": "Ekleme moduna geçer"
+          },
+          {
+            "cmd": ":wq",
+            "desc": "Kaydeder ve çıkar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open a file in the terminal with hx file.txt.",
+          "Press i to enter insert mode and start typing.",
+          "Press Esc to return to normal mode, then :w to save and :q to quit.",
+          "Configure language servers in ~/.config/helix/languages.toml."
+        ],
+        "tips": [
+          {
+            "cmd": "i",
+            "desc": "Enter insert mode"
+          },
+          {
+            "cmd": ":wq",
+            "desc": "Save and quit"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gitea",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "Gitea",
+    "icon": "gitea",
+    "license": "MIT",
+    "url": "https://about.gitea.com/",
+    "tags": [
+      "Git",
+      "Self-hosted",
+      "Web"
+    ],
+    "summary": {
+      "tr": "Kendi sunucunuzda çalıştırabileceğiniz hafif Git deposu ve iş birliği platformu.",
+      "en": "A lightweight self-hosted Git hosting and collaboration platform."
+    },
+    "description": {
+      "tr": "Gitea; Git depoları, sorun takibi, pull request ve CI akışlarını tek bir Go ikilisiyle sunar. Düşük kaynak tüketimi sayesinde ev sunucuları ve küçük ekipler için uygundur; Docker kabı ya da tek ikili olarak kurulabilir.",
+      "en": "Gitea delivers Git repositories, issue tracking, pull requests, and CI workflows in a single Go binary. Its low resource footprint suits home servers and small teams, and it can run from Docker or as a standalone binary."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name gitea -p 3000:3000 -p 2222:22 -v gitea-data:/data gitea/gitea:latest",
+        "hint": "docker"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://docs.gitea.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Konteyneri başlatın ve tarayıcıda http://localhost:3000 adresini açın.",
+          "İlk kurulum sihirbazında veritabanı ve yönetici hesabını ayarlayın.",
+          "Yeni bir depo oluşturup SSH anahtarınızı hesabınıza ekleyin.",
+          "Depoyu git remote add komutuyla yerel çalışmanıza bağlayın."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs -f gitea",
+            "desc": "Konteyner günlüklerini izler"
+          },
+          {
+            "cmd": "docker exec -u git gitea gitea dump -c /data/gitea/conf/app.ini",
+            "desc": "Yedek arşivi oluşturur"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the container and open http://localhost:3000 in a browser.",
+          "Complete the setup wizard with a database and administrator account.",
+          "Create a repository and add your SSH key to the account.",
+          "Connect your local work with git remote add."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs -f gitea",
+            "desc": "Follow container logs"
+          },
+          {
+            "cmd": "docker exec -u git gitea gitea dump -c /data/gitea/conf/app.ini",
+            "desc": "Create a backup archive"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sqlite-browser",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "DB Browser for SQLite",
+    "icon": "sqlite",
+    "license": "GPL-3.0",
+    "url": "https://sqlitebrowser.org/",
+    "tags": [
+      "SQLite",
+      "Veritabanı",
+      "SQL"
+    ],
+    "summary": {
+      "tr": "SQLite veritabanı dosyalarını görsel olarak açıp düzenleyen masaüstü istemcisi.",
+      "en": "A desktop client for inspecting and editing SQLite database files visually."
+    },
+    "description": {
+      "tr": "DB Browser for SQLite; tablo yapısını incelemek, veri düzenlemek ve SQL sorguları çalıştırmak için grafik arayüz sunar. CSV içe ve dışa aktarma ile şema değişikliklerini yönetmeyi kolaylaştırır; sunucu gerektirmeyen SQLite dosyalarıyla doğrudan çalışır.",
+      "en": "DB Browser for SQLite offers a graphical interface for inspecting schemas, editing data, and running SQL queries. It simplifies CSV import and export and schema changes, working directly with serverless SQLite files."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install sqlitebrowser",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install sqlitebrowser",
+        "hint": "dnf"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.sqlitebrowser.sqlitebrowser",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://sqlitebrowser.org/docs/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açıp Open Database ile bir .sqlite dosyası seçin.",
+          "Database Structure sekmesinden tabloları ve sütunları inceleyin.",
+          "Browse Data sekmesinde kayıtları filtreleyip düzenleyin.",
+          "Değişiklikleri Write Changes düğmesiyle veritabanına yazın."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + O",
+            "desc": "Veritabanı dosyası açar"
+          },
+          {
+            "cmd": "Execute SQL",
+            "desc": "Sorguları çalıştırıp sonuçları tablo olarak gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and pick a .sqlite file with Open Database.",
+          "Inspect tables and columns on the Database Structure tab.",
+          "Filter and edit records on the Browse Data tab.",
+          "Commit your changes with the Write Changes button."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl + O",
+            "desc": "Open a database file"
+          },
+          {
+            "cmd": "Execute SQL",
+            "desc": "Run queries and view results as a table"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "micro",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Micro",
+    "license": "MIT",
+    "url": "https://micro-editor.github.io/",
+    "tags": [
+      "Editör",
+      "Terminal",
+      "Go"
+    ],
+    "summary": {
+      "tr": "Modern terminal kısayolları ve sözdizimi renklendirmesi sunan sezgisel metin düzenleyici.",
+      "en": "A modern, intuitive terminal-based text editor with familiar keybindings and syntax highlighting."
+    },
+    "description": {
+      "tr": "Micro, nano'nun kolaylığı ile terminal editörlerinin gücünü birleştirir; fare desteği, çoklu imleç, eklenti sistemi ve yaygın masaüstü kısayollarıyla yeni başlayanlar için idealdir.",
+      "en": "Micro blends nano's simplicity with advanced terminal editor features: mouse support, multiple cursors, a plugin system, and familiar desktop shortcuts."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install micro",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install micro",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://micro-editor.github.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `micro` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "micro dosya.txt",
+            "desc": "Dosyayı düzenlemek üzere açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `micro` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "micro dosya.txt",
+            "desc": "Open a file for editing"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "geany",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Geany",
+    "license": "GPL-2.0",
+    "url": "https://www.geany.org/",
+    "tags": [
+      "Editör",
+      "IDE",
+      "Hafif"
+    ],
+    "summary": {
+      "tr": "GTK tabanlı, hızlı ve hafif entegre geliştirme ortamı.",
+      "en": "A fast and lightweight GTK-based integrated development environment."
+    },
+    "description": {
+      "tr": "Geany, çok sayıda dil için sözdizimi renklendirme, otomatik tamamlama, proje yönetimi ve derleme/çalıştırma düğmeleri sunar. GTK eklentileriyle genişletilebilir ve düşük kaynak kullanır.",
+      "en": "Geany offers syntax highlighting for many languages, autocompletion, project management, and build/run buttons. It is extensible through GTK plugins and stays lightweight."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install geany",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install geany",
+        "hint": "dnf"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.geany.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `geany` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "geany",
+            "desc": "Geany uygulamasını komut satırından başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `geany` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "geany",
+            "desc": "Launch Geany from the command line"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kate",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Kate",
+    "license": "LGPL-2.0",
+    "url": "https://apps.kde.org/kate/",
+    "tags": [
+      "Editör",
+      "KDE",
+      "Sekmeler"
+    ],
+    "summary": {
+      "tr": "KDE'nin güçlü, çok sekmeli ve oturum hatırlayan gelişmiş metin düzenleyicisi.",
+      "en": "KDE's advanced multi-document text editor with sessions, LSP support, and a built-in terminal."
+    },
+    "description": {
+      "tr": "Kate sekmeler, bölünmüş görünüm, dil sunucusu (LSP) desteği, gömülü terminal ve proje eklentileriyle tam bir geliştirme ortamına yaklaşır. Oturumları hatırlayarak yarım kalan işleri kaldığınız yerden sürdürmenizi sağlar.",
+      "en": "Kate approaches a full IDE with tabs, split views, language server (LSP) support, a built-in terminal, and project plugins. It restores sessions so unfinished work resumes where you left off."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install kate",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install kate",
+        "hint": "dnf"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.kde.org/kate/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `kate` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "kate",
+            "desc": "Kate uygulamasını komut satırından başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `kate` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "kate",
+            "desc": "Launch Kate from the command line"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bluefish",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Bluefish",
+    "license": "GPL-2.0",
+    "url": "https://bluefish.openoffice.nl/",
+    "tags": [
+      "Web",
+      "Editör",
+      "Kod"
+    ],
+    "summary": {
+      "tr": "Web geliştirme ve betik yazımına odaklanan hafif, çok dilli kod düzenleyici.",
+      "en": "A lightweight code editor focused on web development and scripting with many language modes."
+    },
+    "description": {
+      "tr": "Bluefish; HTML, CSS, PHP, Python, Ruby ve daha birçok dil için sözdizimi renklendirme, etiket tamamlama ve site yayınlama araçları sunar. Özellikle web sayfası düzenlemede hızlıdır.",
+      "en": "Bluefish provides syntax highlighting, tag completion, and site publishing tools for HTML, CSS, PHP, Python, Ruby, and more. It is especially quick for editing web pages."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install bluefish",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install bluefish",
+        "hint": "dnf"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://bluefish.openoffice.nl/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `bluefish` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "bluefish",
+            "desc": "Bluefish uygulamasını komut satırından başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `bluefish` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "bluefish",
+            "desc": "Launch Bluefish from the command line"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "rustup",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Rustup",
+    "license": "MIT",
+    "url": "https://rustup.rs/",
+    "tags": [
+      "Rust",
+      "Derleyici",
+      "Araç zinciri"
+    ],
+    "summary": {
+      "tr": "Rust derleyicisi ve araç zincirini kurup yöneten resmi yükleyici.",
+      "en": "The official installer and toolchain manager for the Rust programming language."
+    },
+    "description": {
+      "tr": "Rustup, rustc, Cargo ve rustfmt gibi bileşenleri tek komutla kurar; kararlı, beta ve nightly kanalları arasında geçiş yapmanızı ve proje bazlı araç zinciri belirtmenizi sağlar.",
+      "en": "Rustup installs rustc, Cargo, and components like rustfmt in one command, and lets you switch between stable, beta, and nightly channels or pin per-project toolchains."
+    },
+    "install": [
+      {
+        "label": "Kurulum betiği",
+        "cmd": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh",
+        "hint": "script"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://rustup.rs/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `rustup` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "rustup update",
+            "desc": "Araç zincirini günceller"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `rustup` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "rustup update",
+            "desc": "Update the installed toolchain"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cmake",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "CMake",
+    "license": "BSD-3-Clause",
+    "url": "https://cmake.org/",
+    "tags": [
+      "Derleme",
+      "Yapılandırma",
+      "Çapraz platform"
+    ],
+    "summary": {
+      "tr": "C/C++ ve diğer diller için derleme sistemleri üreten çapraz platform yapılandırma aracı.",
+      "en": "A cross-platform build system generator used to configure and build C/C++ and other projects."
+    },
+    "description": {
+      "tr": "CMake, CMakeLists.txt dosyasındaki tanımlardan Makefile, Ninja veya IDE projeleri üretir. Kitaplık bağımlılıklarını bulur, platform farklarını soyutlar ve büyük projeleri tekrarlanabilir biçimde derlemeyi kolaylaştırır.",
+      "en": "CMake generates Makefiles, Ninja build files, or IDE projects from CMakeLists.txt definitions. It discovers library dependencies, abstracts platform differences, and makes large builds reproducible."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install cmake",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install cmake",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://cmake.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `cmake` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "cmake -B build -S .",
+            "desc": "Derlemeyi build dizininde yapılandırır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `cmake` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "cmake -B build -S .",
+            "desc": "Configure the build into a build directory"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "git-delta",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Delta",
+    "license": "MIT",
+    "url": "https://github.com/dandavison/delta",
+    "tags": [
+      "Git",
+      "Diff",
+      "Renk"
+    ],
+    "summary": {
+      "tr": "Git farklarını sözdizimi renklendirmesiyle okunaklı biçimde gösteren yardımcı.",
+      "en": "A syntax-highlighting pager for git diffs that makes code changes much easier to read."
+    },
+    "description": {
+      "tr": "Delta, git diff, git log ve blame çıktılarını yan yana satır numaraları ve renklendirilmiş kod bloklarıyla gösterir. .gitconfig içindeki core.pager ayarıyla tüm depolarda etkinleştirilebilir.",
+      "en": "Delta displays git diff, log, and blame output with side-by-side line numbers and highlighted code blocks. It can be enabled across repositories via the core.pager setting in .gitconfig."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install git-delta",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install git-delta",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/dandavison/delta",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `delta` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "git config --global core.pager delta",
+            "desc": "Delta'yı tüm Git komutlarında varsayılan yapar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `delta` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "git config --global core.pager delta",
+            "desc": "Make Delta the default pager for all Git commands"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "clang",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Clang",
+    "license": "Apache-2.0",
+    "url": "https://clang.llvm.org/",
+    "tags": [
+      "C",
+      "C++",
+      "LLVM"
+    ],
+    "summary": {
+      "tr": "LLVM altyapılı, hızlı ve anlaşılır tanılama mesajları sunan C/C++ derleyicisi.",
+      "en": "An LLVM-based compiler for C/C++ with fast compilation and clear diagnostics."
+    },
+    "description": {
+      "tr": "Clang, GCC ile uyumlu komut seçenekleri sunar ve daha okunaklı hata mesajları, statik analiz araçları (clang-tidy) ve araç zinciri bileşenleriyle gelir. Çapraz derleme ve modern C++ standartlarında güçlüdür.",
+      "en": "Clang supports GCC-compatible flags while offering clearer error messages, static analysis tooling (clang-tidy), and a modular toolchain. It is strong for cross-compilation and modern C++ standards."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install clang",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install clang",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://clang.llvm.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `clang` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "clang --version",
+            "desc": "Kurulu Clang sürümünü gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `clang` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "clang --version",
+            "desc": "Show the installed Clang version"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gitg",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "gitg",
+    "license": "GPL-2.0",
+    "url": "https://wiki.gnome.org/Apps/Gitg",
+    "tags": [
+      "Git",
+      "GNOME",
+      "Geçmiş"
+    ],
+    "summary": {
+      "tr": "Git depolarını geçmiş grafiği ve dosya farklarıyla incelemek için GNOME istemcisi.",
+      "en": "A GNOME client for browsing Git repositories with history graphs and diffs."
+    },
+    "description": {
+      "tr": "gitg, commit geçmişini dallar arası grafik olarak gösterir; dosya değişikliklerini satır satır inceler ve basit commit işlemleri yapmanızı sağlar. Komut satırına geçmeden depo geçmişini anlamak için pratiktir.",
+      "en": "gitg renders commit history as a branch graph, lets you inspect file changes line by line, and supports basic commits. It is handy for understanding repository history without switching to the terminal."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gitg",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install gitg",
+        "hint": "dnf"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.gnome.org/Apps/Gitg",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `gitg` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "gitg",
+            "desc": "gitg uygulamasını komut satırından başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `gitg` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "gitg",
+            "desc": "Launch gitg from the command line"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "podman-desktop",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "Podman Desktop",
+    "license": "Apache-2.0",
+    "url": "https://podman-desktop.io/",
+    "tags": [
+      "Konteyner",
+      "Podman",
+      "Kubernetes"
+    ],
+    "summary": {
+      "tr": "Konteynerleri, imajları ve Kubernetes kaynaklarını yönetmek için grafik arayüz.",
+      "en": "A graphical application for managing containers, images, volumes, and Kubernetes resources."
+    },
+    "description": {
+      "tr": "Podman Desktop, Podman motorunu grafik arayüzden kullanmanızı sağlar; konteyner oluşturma, imaj derleme, günlük izleme ve Kubernetes kümelerine bağlanma gibi işleri tek pencerede toplar.",
+      "en": "Podman Desktop exposes the Podman engine through a graphical interface for creating containers, building images, viewing logs, and connecting to Kubernetes clusters."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.podman_desktop.PodmanDesktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://podman-desktop.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `podman-desktop` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "podman-desktop",
+            "desc": "Podman Desktop uygulamasını komut satırından başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `podman-desktop` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "podman-desktop",
+            "desc": "Launch Podman Desktop from the command line"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "beekeeper-studio",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "Beekeeper Studio",
+    "license": "GPL-3.0",
+    "url": "https://www.beekeeperstudio.io/",
+    "tags": [
+      "SQL",
+      "Veritabanı",
+      "Arayüz"
+    ],
+    "summary": {
+      "tr": "PostgreSQL, MySQL, SQLite ve diğer veritabanlarına bağlanan modern SQL istemcisi.",
+      "en": "A modern, cross-platform SQL client for PostgreSQL, MySQL, SQLite, SQL Server, and more."
+    },
+    "description": {
+      "tr": "Beekeeper Studio, sekmeli tablo düzenleyici, SQL sorgu çalıştırıcı ve şema tarayıcısıyla veritabanı yönetimini kolaylaştırır. Açık kaynak topluluk sürümü ücretsizdir ve birçok veritabanı türünü destekler.",
+      "en": "Beekeeper Studio simplifies database work with a tabbed table editor, SQL query runner, and schema browser. The open-source community edition is free and supports many database engines."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.beekeeperstudio.BeekeeperStudio",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.beekeeperstudio.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `beekeeper-studio` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "beekeeper-studio",
+            "desc": "Beekeeper Studio uygulamasını komut satırından başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `beekeeper-studio` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "beekeeper-studio",
+            "desc": "Launch Beekeeper Studio from the command line"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "k9s",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "k9s",
+    "license": "Apache-2.0",
+    "url": "https://k9scli.io/",
+    "tags": [
+      "Kubernetes",
+      "TUI",
+      "Operasyon"
+    ],
+    "summary": {
+      "tr": "Kubernetes kümelerini uçbirimden gerçek zamanlı izleyip yönetmek için TUI aracı.",
+      "en": "A terminal UI to interact with and observe Kubernetes clusters in real time."
+    },
+    "description": {
+      "tr": "k9s, pod, deployment ve servisleri sürekli güncellenen bir terminal arayüzünde listeler; günlük izleme, kabuk açma ve kaynak silme gibi işlemleri kısayollarla yapmanızı sağlar. Çoklu küme bağlamları arasında hızla geçilir.",
+      "en": "k9s lists pods, deployments, and services in a live terminal UI with shortcuts for logs, shells, and resource deletion. You can switch quickly between multiple cluster contexts."
+    },
+    "install": [
+      {
+        "label": "İkili dosya indirme",
+        "cmd": "curl -LO https://github.com/derailed/k9s/releases/latest/download/k9s_linux_amd64.tar.gz && tar -xzf k9s_linux_amd64.tar.gz k9s && sudo install k9s /usr/local/bin/k9s && rm k9s k9s_linux_amd64.tar.gz",
+        "hint": "script"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://k9scli.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `k9s` komutuyla başlatın.",
+          "Ayarları kendi kullanım alışkanlıklarınıza göre özelleştirin; güncellemeleri düzenli olarak paket yöneticinizden veya uygulama içinden takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "k9s",
+            "desc": "Küme arayüzünü başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from your application menu or with the `k9s` command.",
+          "Tune the settings to match your workflow and keep the app updated through your package manager or its built-in updater."
+        ],
+        "tips": [
+          {
+            "cmd": "k9s",
+            "desc": "Start the cluster interface"
+          }
+        ]
+      }
+    }
+  }
+]);
+
+window.LP.data.addApps([
+  {
+    "id": "lapce",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Lapce",
+    "license": "Apache-2.0",
+    "url": "https://lapce.dev/",
+    "tags": [
+      "Editör",
+      "Rust",
+      "Hızlı"
+    ],
+    "summary": {
+      "tr": "Rust ile yazılmış, yerel hızda çalışan ve eklentilerle genişleyen modern kod düzenleyici.",
+      "en": "A modern code editor written in Rust that runs at native speed and extends through plugins."
+    },
+    "description": {
+      "tr": "Lapce, uzak geliştirme desteği, LSP tabanlı zekâ ve Vim tarzı tuş bağlarıyla gelir. Düşük kaynak kullanımıyla büyük projelerde akıcı bir düzenleme deneyimi sunar.",
+      "en": "Lapce offers remote development support, LSP-powered intelligence, and Vim-style key bindings. It provides a smooth editing experience on large projects with low resource use."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub dev.lapce.Lapce",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://lapce.dev/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve gerekirse eklenti mağazasından dil desteği kurun.",
+          "Proje klasörünü açıp komut paletiyle dosyalar arasında hızlıca geçiş yapın."
+        ],
+        "tips": [
+          {
+            "cmd": "lapce .",
+            "desc": "Geçerli klasörü Lapce'de açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and install language support from the plugin marketplace if needed.",
+          "Open a project folder and use the command palette to jump between files."
+        ],
+        "tips": [
+          {
+            "cmd": "lapce .",
+            "desc": "Opens the current folder in Lapce"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cudatext",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "CudaText",
+    "license": "MPL-2.0",
+    "url": "https://cudatext.github.io/",
+    "tags": [
+      "Editör",
+      "Pascal",
+      "Hafif"
+    ],
+    "summary": {
+      "tr": "Çok sayıda dili destekleyen, hızlı ve hafif, sekmeli kod düzenleyici.",
+      "en": "A fast, lightweight tabbed code editor with support for many languages."
+    },
+    "description": {
+      "tr": "CudaText, büyük dosyaları hızla açabilen yerel bir düzenleyicidir. Sözdizimi renklendirme, kod katlama, çoklu imleç ve eklenti desteğiyle gelir; Qt tabanlı arayüzü düşük kaynak kullanır.",
+      "en": "CudaText is a native editor that opens large files quickly. It includes syntax highlighting, code folding, multiple cursors, and plugin support, with a Qt-based interface that uses low resources."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.cudatext.CudaText",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://cudatext.github.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve eklenti yöneticisinden ihtiyaç duyduğunuz dil paketlerini ekleyin.",
+          "Ayarlar menüsünden yazı tipi, renk şeması ve kısayolleri düzenleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "cudatext dosya.py",
+            "desc": "Dosyayı düzenleyicide açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and add the language packages you need from the plugin manager.",
+          "Adjust fonts, colour schemes, and shortcuts from the settings menu."
+        ],
+        "tips": [
+          {
+            "cmd": "cudatext file.py",
+            "desc": "Opens the file in the editor"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gedit",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Gedit",
+    "license": "GPL-2.0",
+    "url": "https://wiki.gnome.org/Apps/Gedit",
+    "tags": [
+      "Editör",
+      "GTK",
+      "GNOME"
+    ],
+    "summary": {
+      "tr": "GNOME masaüstünün sade, çok sekmeli ve eklentilerle genişleyen metin düzenleyicisi.",
+      "en": "The GNOME desktop's simple, tabbed text editor, extensible through plugins."
+    },
+    "description": {
+      "tr": "Gedit, sözdizimi renklendirme, arama-değiştirme ve harici araç eklentileriyle hafif bir geliştirme deneyimi sunar. Her türlü metin ve yapılandırma dosyasını düzenlemek için idealdir.",
+      "en": "Gedit offers a light editing experience with syntax highlighting, search and replace, and external-tool plugins. It is ideal for editing any kind of text or configuration file."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gedit",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install gedit",
+        "hint": "dnf"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.gnome.org/Apps/Gedit",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Düzenleyiciyi açıp dosyaları sekmeler hâlinde yükleyin.",
+          "Tercihler penceresinden sözdizimi renklendirmeyi ve eklentileri etkinleştirin."
+        ],
+        "tips": [
+          {
+            "cmd": "gedit dosya.txt",
+            "desc": "Dosyayı Gedit içinde açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the editor and load files in tabs.",
+          "Enable syntax highlighting and plugins from the preferences window."
+        ],
+        "tips": [
+          {
+            "cmd": "gedit file.txt",
+            "desc": "Opens the file in Gedit"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lite-xl",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Lite XL",
+    "license": "MIT",
+    "url": "https://lite-xl.com/",
+    "tags": [
+      "Editör",
+      "C",
+      "Minimal"
+    ],
+    "summary": {
+      "tr": "Lua ile yapılandırılan, tek dosya boyutunda hafif ve hızlı bir kod düzenleyici.",
+      "en": "A lightweight, fast code editor configured in Lua with a tiny footprint."
+    },
+    "description": {
+      "tr": "Lite XL, basit arayüzü ve anlık açılışıyla öne çıkar. Dahili terminal, çoklu imleç, eklenti sistemi ve Lua tabanlı yapılandırmayla minimal bir geliştirme ortamı sunar.",
+      "en": "Lite XL stands out for its simple interface and instant startup. A built-in terminal, multiple cursors, plugin system, and Lua-based configuration provide a minimal development environment."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.lite_xl.LiteXL",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://lite-xl.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı başlatın ve `~/.config/lite-xl/init.lua` dosyasıyla arayüzü özelleştirin.",
+          "Eklenti deposundan dil desteği ve tema kurarak deneyimi genişletin."
+        ],
+        "tips": [
+          {
+            "cmd": "lite-xl proje/",
+            "desc": "Proje klasörünü açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app and customise the interface through `~/.config/lite-xl/init.lua`.",
+          "Extend the experience by installing language support and themes from the plugin repository."
+        ],
+        "tips": [
+          {
+            "cmd": "lite-xl project/",
+            "desc": "Opens the project folder"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pulsar",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Pulsar",
+    "license": "MIT",
+    "url": "https://pulsar-edit.dev/",
+    "tags": [
+      "Editör",
+      "Eklenti",
+      "Electron"
+    ],
+    "summary": {
+      "tr": "Atom'un topluluk tarafından sürdürülen çatalı; hacklenebilir ve eklenti dostu kod düzenleyici.",
+      "en": "The community-maintained fork of Atom: a hackable, plugin-friendly code editor."
+    },
+    "description": {
+      "tr": "Pulsar, alışılmış Atom arayüzünü ve zengin paket ekosistemini modern bağımlılıklarla sürdürür. Birden fazla imleç, proje içi arama ve GitHub entegrasyonu gibi özelliklerle gelir.",
+      "en": "Pulsar carries forward the familiar Atom interface and rich package ecosystem with modern dependencies. It includes multiple cursors, project-wide search, and GitHub integration."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub dev.pulsar_edit.Pulsar",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://pulsar-edit.dev/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı başlatın ve isterseniz ayarlar görünümünden eklenti paketleri kurun.",
+          "Proje klasörünü açıp komut paletiyle düzenleme ve arama komutlarına erişin."
+        ],
+        "tips": [
+          {
+            "cmd": "pulsar .",
+            "desc": "Geçerli klasörü Pulsar'da açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app and install community packages from the settings view if desired.",
+          "Open a project folder and use the command palette to access editing and search commands."
+        ],
+        "tips": [
+          {
+            "cmd": "pulsar .",
+            "desc": "Opens the current folder in Pulsar"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gdb",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "GDB",
+    "license": "GPL-3.0",
+    "url": "https://www.gnu.org/software/gdb/",
+    "tags": [
+      "Hata ayıklama",
+      "C/C++",
+      "CLI"
+    ],
+    "summary": {
+      "tr": "C, C++ ve diğer dillerdeki programları adım adım çalıştırıp hatalarını incelemenizi sağlayan hata ayıklayıcı.",
+      "en": "A debugger that lets you step through C, C++, and other programs to inspect bugs."
+    },
+    "description": {
+      "tr": "GDB; kesme noktaları, değişken inceleme, yığın izleri ve çekirdek dökümü analizi sunar. GCC ve Clang ile `-g` seçeneğiyle derlenen programlarda kaynak kodu düzeyinde hata ayıklama yapar.",
+      "en": "GDB provides breakpoints, variable inspection, stack traces, and core-dump analysis. It debugs programs built with GCC or Clang using the `-g` flag at source-code level."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gdb",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install gdb",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://www.gnu.org/software/gdb/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Programı hata ayıklama sembolleriyle derleyin: `gcc -g program.c -o program`.",
+          "GDB içinde kesme noktası koyup `run`, `next` ve `print` komutlarıyla programı inceleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "gdb ./program",
+            "desc": "Programı hata ayıklayıcıda açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Compile the program with debug symbols: `gcc -g program.c -o program`.",
+          "Inside GDB, set a breakpoint and inspect the program with `run`, `next`, and `print`."
+        ],
+        "tips": [
+          {
+            "cmd": "gdb ./program",
+            "desc": "Opens the program in the debugger"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "valgrind",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Valgrind",
+    "license": "GPL-2.0",
+    "url": "https://valgrind.org/",
+    "tags": [
+      "Bellek",
+      "Analiz",
+      "C/C++"
+    ],
+    "summary": {
+      "tr": "Bellek sızıntılarını, geçersiz erişimleri ve iş parçacığı hatalarını saptayan dinamik analiz aracı.",
+      "en": "A dynamic analysis tool that detects memory leaks, invalid accesses, and threading errors."
+    },
+    "description": {
+      "tr": "Valgrind, çalışan programın bellek erişimlerini izleyerek Memcheck, Helgrind ve Callgrind gibi araçlarla hata ve performans profili çıkarır. Derleme gerektirmeden ikili dosyaları analiz edebilir.",
+      "en": "Valgrind traces a running program's memory accesses and produces bug reports and performance profiles with tools such as Memcheck, Helgrind, and Callgrind. It can analyse binaries without recompilation."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install valgrind",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install valgrind",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://valgrind.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Programı hata ayıklama sembolleriyle derlemek analiz çıktısını daha anlaşılır yapar.",
+          "Programı Valgrind altında çalıştırıp raporun özetini ve ayrıntılarını inceleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "valgrind --leak-check=full ./program",
+            "desc": "Bellek sızıntısı denetimi yapar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Compiling the program with debug symbols makes the analysis output easier to read.",
+          "Run the program under Valgrind and review the summary and details of the report."
+        ],
+        "tips": [
+          {
+            "cmd": "valgrind --leak-check=full ./program",
+            "desc": "Runs a memory leak check"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "meson",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Meson",
+    "license": "Apache-2.0",
+    "url": "https://mesonbuild.com/",
+    "tags": [
+      "Derleme",
+      "Build",
+      "Python"
+    ],
+    "summary": {
+      "tr": "Hızlı ve kullanıcı dostu, Ninja ile birlikte çalışan modern derleme sistemi.",
+      "en": "A fast, user-friendly modern build system that works alongside Ninja."
+    },
+    "description": {
+      "tr": "Meson, okunabilir bir yapılandırma diliyle çapraz derleme, bağımlılık bulma ve test çalıştırmayı kolaylaştırır. Büyük projelerde CMake'e göre daha sade bir kurulum sunar.",
+      "en": "Meson makes cross-compilation, dependency discovery, and running tests easy with a readable configuration language. On large projects it offers a simpler setup than CMake."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install meson",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install meson",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://mesonbuild.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Proje klasöründe `meson setup builddir` komutuyla derleme dizini oluşturun.",
+          "`meson compile -C builddir` ile derleyin ve `meson test -C builddir` ile testleri çalıştırın."
+        ],
+        "tips": [
+          {
+            "cmd": "meson setup builddir",
+            "desc": "Derleme dizinini yapılandırır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Create a build directory inside the project with `meson setup builddir`.",
+          "Build with `meson compile -C builddir` and run tests with `meson test -C builddir`."
+        ],
+        "tips": [
+          {
+            "cmd": "meson setup builddir",
+            "desc": "Configures the build directory"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ninja",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Ninja",
+    "license": "Apache-2.0",
+    "url": "https://ninja-build.org/",
+    "tags": [
+      "Derleme",
+      "Hızlı",
+      "CLI"
+    ],
+    "summary": {
+      "tr": "Küçük ama çok hızlı, derleme dosyalarını en kısa sürede işleyen yapı aracı.",
+      "en": "A small but very fast build tool that processes build files in minimal time."
+    },
+    "description": {
+      "tr": "Ninja, CMake veya Meson gibi üst düzey araçların ürettiği `build.ninja` dosyasını hızla yürütür. Bağımlılıkları takip ederek yalnızca değişen hedefleri yeniden derler.",
+      "en": "Ninja rapidly executes the `build.ninja` file generated by higher-level tools such as CMake or Meson. It tracks dependencies and rebuilds only changed targets."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install ninja-build",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install ninja-build",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://ninja-build.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "CMake veya Meson ile `build.ninja` dosyası oluşturun.",
+          "Derleme dizinine girip `ninja` komutunu çalıştırın."
+        ],
+        "tips": [
+          {
+            "cmd": "ninja -C builddir",
+            "desc": "Belirtilen dizinde derleme yapar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Generate a `build.ninja` file with CMake or Meson.",
+          "Enter the build directory and run `ninja`."
+        ],
+        "tips": [
+          {
+            "cmd": "ninja -C builddir",
+            "desc": "Builds in the given directory"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "git-cola",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Git Cola",
+    "license": "GPL-2.0",
+    "url": "https://git-cola.github.io/",
+    "tags": [
+      "Git",
+      "Arayüz",
+      "Qt"
+    ],
+    "summary": {
+      "tr": "Git işlemlerini görsel olarak yönetmeyi sağlayan güçlü ve sade Qt arayüzü.",
+      "en": "A powerful and simple Qt interface for managing Git operations visually."
+    },
+    "description": {
+      "tr": "Git Cola; dosya durumlarını, commit geçmişini, dalları ve yeniden tabanlama işlemlerini grafiksel ortamda yönetmenizi sağlar. Karmaşık komutları hatırlamadan düzenli commit atabilirsiniz.",
+      "en": "Git Cola lets you manage file status, commit history, branches, and rebases in a graphical environment. You can commit regularly without memorising complex commands."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install git-cola",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install git-cola",
+        "hint": "dnf"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://git-cola.github.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Bir Git deposunun içinde Git Cola'yı açın veya depoyu arayüzden seçin.",
+          "Değişiklikleri sahneleyip commit mesajı yazın; geçmişi ve dalları yan panelden yönetin."
+        ],
+        "tips": [
+          {
+            "cmd": "git-cola .",
+            "desc": "Geçerli depoyu Git Cola'da açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open Git Cola inside a Git repository or choose the repository from the interface.",
+          "Stage changes, write a commit message, and manage history and branches from the side panel."
+        ],
+        "tips": [
+          {
+            "cmd": "git-cola .",
+            "desc": "Opens the current repository in Git Cola"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "hoppscotch",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "Hoppscotch",
+    "license": "MIT",
+    "url": "https://hoppscotch.io/",
+    "tags": [
+      "API",
+      "HTTP",
+      "Web"
+    ],
+    "summary": {
+      "tr": "REST, GraphQL ve WebSocket isteklerini tarayıcıdan hızlıca test etmenizi sağlayan açık kaynak API istemcisi.",
+      "en": "An open-source API client for quickly testing REST, GraphQL, and WebSocket requests from the browser."
+    },
+    "description": {
+      "tr": "Hoppscotch; istek koleksiyonları, ortam değişkenleri, kimlik doğrulama ve akış testleriyle hafif bir geliştirme deneyimi sunar. Kendi sunucunuzda barındırabilir veya web sürümünü kullanabilirsiniz.",
+      "en": "Hoppscotch offers a lightweight development experience with request collections, environment variables, authentication, and testing flows. You can self-host it or use the web version."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d -p 3000:3000 --name hoppscotch hoppscotch/hoppscotch",
+        "hint": "docker"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://hoppscotch.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Konteyneri başlatın ve tarayıcıda `http://localhost:3000` adresine gidin.",
+          "Yeni bir istek oluşturup yöntem, adres ve başlıkları girerek yanıtı inceleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs -f hoppscotch",
+            "desc": "Konteyner günlüklerini izler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the container and go to `http://localhost:3000` in your browser.",
+          "Create a new request, enter the method, URL, and headers, and inspect the response."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs -f hoppscotch",
+            "desc": "Follows container logs"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pgadmin",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "pgAdmin",
+    "license": "PostgreSQL License",
+    "url": "https://www.pgadmin.org/",
+    "tags": [
+      "PostgreSQL",
+      "Veritabanı",
+      "Web"
+    ],
+    "summary": {
+      "tr": "PostgreSQL veritabanlarını yönetmek için kapsamlı web tabanlı yönetim arayüzü.",
+      "en": "A comprehensive web-based management interface for PostgreSQL databases."
+    },
+    "description": {
+      "tr": "pgAdmin; sorgu düzenleyicisi, şema tarayıcısı, yedekleme ve sunucu izleme araçlarıyla PostgreSQL yönetimini kolaylaştırır. Masaüstü uygulaması veya Docker sunucusu olarak çalışabilir.",
+      "en": "pgAdmin simplifies PostgreSQL administration with a query editor, schema browser, backup tooling, and server monitoring. It can run as a desktop app or a Docker server."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d -p 5050:80 --name pgadmin -e PGADMIN_DEFAULT_EMAIL=admin@example.com -e PGADMIN_DEFAULT_PASSWORD=admin dpage/pgadmin4",
+        "hint": "docker"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://www.pgadmin.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Konteyneri başlatın ve tarayıcıda `http://localhost:5050` adresini açın.",
+          "Ortam değişkenleriyle belirlediğiniz e-posta ve parolayla giriş yapıp sunucu bağlantısı ekleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs -f pgadmin",
+            "desc": "Başlatma günlüklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the container and open `http://localhost:5050` in your browser.",
+          "Log in with the email and password set by the environment variables, then add a server connection."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs -f pgadmin",
+            "desc": "Shows startup logs"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "adminer",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "Adminer",
+    "license": "Apache-2.0",
+    "url": "https://www.adminer.org/",
+    "tags": [
+      "Veritabanı",
+      "MySQL",
+      "PHP"
+    ],
+    "summary": {
+      "tr": "Tek PHP dosyasından oluşan, birçok veritabanını yönetebilen sade web arayüzü.",
+      "en": "A simple web interface contained in a single PHP file that manages many database systems."
+    },
+    "description": {
+      "tr": "Adminer; MySQL, MariaDB, PostgreSQL, SQLite ve MSSQL gibi sistemleri destekler. Kurulumu kolaydır ve düşük kaynak kullanımıyla yerel geliştirme ortamlarında hızlı veritabanı yönetimi sağlar.",
+      "en": "Adminer supports systems such as MySQL, MariaDB, PostgreSQL, SQLite, and MSSQL. It is easy to install and offers quick database management in local development environments with low resource use."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install adminer",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install adminer",
+        "hint": "dnf"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://www.adminer.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Adminer paketini kurun veya tek PHP dosyasını web kök dizinine kopyalayın.",
+          "PHP yerleşik sunucusunu veya web sunucunuzu başlatıp tarayıcıdan giriş bilgilerini girin."
+        ],
+        "tips": [
+          {
+            "cmd": "php -S localhost:8080 -t /usr/share/adminer",
+            "desc": "Yerel web arayüzünü başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Install the Adminer package or copy the single PHP file into your web root.",
+          "Start PHP's built-in server or your web server and enter your database credentials in the browser."
+        ],
+        "tips": [
+          {
+            "cmd": "php -S localhost:8080 -t /usr/share/adminer",
+            "desc": "Starts the local web interface"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "phpmyadmin",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "phpMyAdmin",
+    "license": "GPL-2.0",
+    "url": "https://www.phpmyadmin.net/",
+    "tags": [
+      "MySQL",
+      "MariaDB",
+      "Web"
+    ],
+    "summary": {
+      "tr": "MySQL ve MariaDB veritabanlarını yönetmek için yaygın kullanılan PHP tabanlı web arayüzü.",
+      "en": "A widely used PHP-based web interface for managing MySQL and MariaDB databases."
+    },
+    "description": {
+      "tr": "phpMyAdmin; tablo işlemleri, SQL sorguları, kullanıcı yönetimi, içe ve dışa aktarma gibi görevleri tarayıcıdan yapmanızı sağlar. Yerel sunucularda ve barındırma panellerinde standart araçtır.",
+      "en": "phpMyAdmin handles table operations, SQL queries, user management, and import/export tasks from the browser. It is a standard tool on local servers and hosting panels."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install phpmyadmin",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install phpmyadmin",
+        "hint": "dnf"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://www.phpmyadmin.net/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Paketi kurun ve tercihe bağlı olarak web sunucunuzun yapılandırmasını düzenleyin.",
+          "Tarayıcıdan arayüzü açıp veritabanı kullanıcı adı ve parolasıyla giriş yapın."
+        ],
+        "tips": [
+          {
+            "cmd": "php -S localhost:8080 -t /usr/share/phpmyadmin",
+            "desc": "Yerel arayüzü başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Install the package and optionally adjust your web server configuration.",
+          "Open the interface in a browser and sign in with your database username and password."
+        ],
+        "tips": [
+          {
+            "cmd": "php -S localhost:8080 -t /usr/share/phpmyadmin",
+            "desc": "Starts the local interface"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kubectl",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "kubectl",
+    "license": "Apache-2.0",
+    "url": "https://kubernetes.io/docs/tasks/tools/",
+    "tags": [
+      "Kubernetes",
+      "CLI",
+      "Konteyner"
+    ],
+    "summary": {
+      "tr": "Kubernetes kümelerini yönetmek için kullanılan resmî komut satırı aracı.",
+      "en": "The official command-line tool for managing Kubernetes clusters."
+    },
+    "description": {
+      "tr": "kubectl; pod, deployment ve servis gibi kaynakları oluşturmak, incelemek ve güncellemek için kullanılır. Bağlam değiştirme, günlük izleme ve port yönlendirme gibi günlük yönetim işlerini tek araçla yapar.",
+      "en": "kubectl creates, inspects, and updates resources such as pods, deployments, and services. It handles everyday administration such as context switching, log following, and port forwarding from one tool."
+    },
+    "install": [
+      {
+        "label": "Resmî ikili dosya",
+        "cmd": "curl -LO \"https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl\" && sudo install -m 0755 kubectl /usr/local/bin/kubectl",
+        "hint": "script"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://kubernetes.io/docs/tasks/tools/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "İşletim sisteminize uygun ikili dosyayı indirip `PATH` içine yerleştirin.",
+          "Kubeconfig dosyanızı yükleyip `kubectl get nodes` ile kümeye bağlantıyı doğrulayın."
+        ],
+        "tips": [
+          {
+            "cmd": "kubectl get pods -A",
+            "desc": "Tüm ad alanlarındaki pod'ları listeler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Download the binary for your operating system and place it in your `PATH`.",
+          "Load your kubeconfig file and verify cluster connectivity with `kubectl get nodes`."
+        ],
+        "tips": [
+          {
+            "cmd": "kubectl get pods -A",
+            "desc": "Lists pods in all namespaces"
+          }
+        ]
+      }
+    }
+  }
+]);

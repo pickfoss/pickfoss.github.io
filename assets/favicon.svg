@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PickFOSS">
+  <defs>
+    <linearGradient id="pf-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1aa396"/>
+      <stop offset="1" stop-color="#0a4d47"/>
+    </linearGradient>
+    <radialGradient id="pf-shine" cx="0.25" cy="0.12" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pf-beak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd08a"/>
+      <stop offset="1" stop-color="#e8a24a"/>
+    </linearGradient>
+    <linearGradient id="pf-belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="1" stop-color="#efe3cb"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#pf-bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#pf-shine)"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- feet -->
+  <ellipse cx="21" cy="55.5" rx="8" ry="4.2" fill="url(#pf-beak)"/>
+  <ellipse cx="43" cy="55.5" rx="8" ry="4.2" fill="url(#pf-beak)"/>
+
+  <!-- flippers -->
+  <path d="M18 33c-5 2-8 8-7.5 14 .3 3 2.5 4 4.5 2 3-3 4.5-8 5.5-12z" fill="#0b1614"/>
+  <path d="M46 33c5 2 8 8 7.5 14-.3 3-2.5 4-4.5 2-3-3-4.5-8-5.5-12z" fill="#0b1614"/>
+
+  <!-- body + head -->
+  <path d="M32 7.5c-10.2 0-15.6 7.4-15.6 17 0 4.4 1.2 7 0 11.2-2.6 8.7-1.4 18.2 5 20.6 3.7 1.4 7.2 1.7 10.6 1.7s6.9-.3 10.6-1.7c6.4-2.4 7.6-11.9 5-20.6-1.2-4.2 0-6.8 0-11.2 0-9.6-5.4-17-15.6-17z" fill="#101d1b"/>
+
+  <!-- face -->
+  <path d="M22.4 18.6c0-4.6 4-7.4 9.6-7.4s9.6 2.8 9.6 7.4c0 4.9-4.4 8.2-9.6 8.2s-9.6-3.3-9.6-8.2z" fill="url(#pf-belly)"/>
+
+  <!-- eyes -->
+  <ellipse cx="26.5" cy="19" rx="2.1" ry="2.6" fill="#101d1b"/>
+  <ellipse cx="37.5" cy="19" rx="2.1" ry="2.6" fill="#101d1b"/>
+  <circle cx="27.1" cy="18.2" r="0.75" fill="#ffffff"/>
+  <circle cx="38.1" cy="18.2" r="0.75" fill="#ffffff"/>
+
+  <!-- beak -->
+  <path d="M32 21.8c2.8 0 5.2 1.7 5.2 3.5 0 1.9-2.4 3.3-5.2 3.3s-5.2-1.4-5.2-3.3c0-1.8 2.4-3.5 5.2-3.5z" fill="url(#pf-beak)"/>
+  <path d="M27.2 25.2c1.6.5 3.2.6 4.8.6s3.2-.1 4.8-.6" fill="none" stroke="#b97a2c" stroke-width="0.9" stroke-linecap="round"/>
+
+  <!-- belly -->
+  <path d="M32 28.5c6.1 0 10.6 5.2 10.6 13.2 0 7.1-4.6 11.4-10.6 11.4s-10.6-4.3-10.6-11.4c0-8 4.5-13.2 10.6-13.2z" fill="url(#pf-belly)"/>
+</svg>

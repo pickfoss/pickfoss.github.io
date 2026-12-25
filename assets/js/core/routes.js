@@ -1,0 +1,405 @@
+window.LP = window.LP || {};
+
+LP.routes = (function () {
+  "use strict";
+
+  var DEFAULT_ORIGIN = "https://pickfoss.org";
+
+  var SEGMENTS = {
+    categories: { en: "categories", tr: "kategoriler" },
+    app: { en: "apps", tr: "uygulamalar" },
+    search: { en: "search", tr: "arama" },
+    distros: { en: "distros", tr: "dagitimlar" },
+    distro: { en: "distros", tr: "dagitimlar" },
+    chooser: { en: "chooser", tr: "secici" },
+    why: { en: "why", tr: "neden" },
+    about: { en: "about", tr: "hakkimizda" },
+    developers: { en: "developers", tr: "gelistiriciler" },
+    articles: { en: "articles", tr: "makaleler" },
+    article: { en: "articles", tr: "makaleler" }
+  };
+
+  var LEGACY_FILES = {
+    "index.html": "home",
+    "categories.html": "categories",
+    "category.html": "category",
+    "app.html": "app",
+    "app-search.html": "search",
+    "distros.html": "distros",
+    "distro.html": "distro",
+    "chooser.html": "chooser",
+    "why.html": "why",
+    "about.html": "about",
+    "developers.html": "developers",
+    "articles.html": "articles",
+    "article.html": "article",
+    "404.html": "notfound"
+  };
+
+  var LEGACY_ENTITY_PAGES = {
+    app: true,
+    distro: true,
+    article: true,
+    category: true
+  };
+
+  var cacheKey = "";
+  var cacheValue = null;
+
+  function normalizeLang(lang) {
+    return lang === "tr" ? "tr" : "en";
+  }
+
+  function encodeId(id) {
+    return encodeURIComponent(String(id == null ? "" : id));
+  }
+
+  function href(page, id, lang) {
+    lang = normalizeLang(lang);
+    var pre = lang === "tr" ? "/tr" : "";
+
+    if (!page || page === "home" || page === "index") return pre + "/";
+    if (page === "notfound" || page === "404") return "/404.html";
+
+    if (page === "category") {
+      if (!id) return pre + "/" + SEGMENTS.categories[lang] + "/";
+      return pre + "/" + SEGMENTS.categories[lang] + "/" + encodeId(id) + "/";
+    }
+
+    if (page === "app" || page === "distro" || page === "article") {
+      if (!id) {
+        var fallback =
+          page === "app"
+            ? "categories"
+            : page === "distro"
+            ? "distros"
+            : "articles";
+        return href(fallback, null, lang);
+      }
+      return pre + "/" + SEGMENTS[page][lang] + "/" + encodeId(id) + "/";
+    }
+
+    if (SEGMENTS[page]) {
+      return pre + "/" + SEGMENTS[page][lang] + "/";
+    }
+
+    return pre + "/";
+  }
+
+  function parsePath(pathname) {
+    if (typeof pathname !== "string" || !pathname) return null;
+    var p = pathname.split("?")[0].split("#")[0];
+    if (!p) return null;
+
+    var parts = p.split("/").filter(Boolean);
+    var lang = "en";
+    if (parts[0] === "tr") {
+      lang = "tr";
+      parts.shift();
+    }
+
+    if (p.charAt(0) !== "/") return null;
+    if (pathname.indexOf("/index.html") !== -1) return null;
+
+    if (!parts.length) return { lang: lang, page: "home", id: null };
+    if (parts.length > 2) return null;
+
+    var first = parts[0];
+
+    if (parts.length === 1) {
+      if (first === SEGMENTS.categories[lang]) {
+        return { lang: lang, page: "categories", id: null };
+      }
+      var hubs = [
+        "search",
+        "distros",
+        "chooser",
+        "why",
+        "about",
+        "developers",
+        "articles"
+      ];
+      for (var i = 0; i < hubs.length; i++) {
+        var hub = hubs[i];
+        if (first === SEGMENTS[hub][lang]) {
+          return { lang: lang, page: hub, id: null };
+        }
+      }
+      return null;
+    }
+
+    var id = "";
+    try {
+      id = decodeURIComponent(parts[1]);
+    } catch (_) {
+      id = parts[1];
+    }
+    if (!id) return null;
+
+    if (first === SEGMENTS.categories[lang]) {
+      return { lang: lang, page: "category", id: id };
+    }
+    if (first === SEGMENTS.app[lang]) {
+      return { lang: lang, page: "app", id: id };
+    }
+    if (first === SEGMENTS.distro[lang]) {
+      return { lang: lang, page: "distro", id: id };
+    }
+    if (first === SEGMENTS.article[lang]) {
+      return { lang: lang, page: "article", id: id };
+    }
+    return null;
+  }
+
+  function currentPathname() {
+    try {
+      return window.location.pathname || "/";
+    } catch (_) {
+      return "/";
+    }
+  }
+
+  function currentSearch() {
+    try {
+      return window.location.search || "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function currentHash() {
+    try {
+      return window.location.hash || "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function decodeParam(value) {
+    try {
+      return decodeURIComponent(String(value).replace(/\+/g, " "));
+    } catch (_) {
+      return String(value);
+    }
+  }
+
+  function parseQuery(search) {
+    var out = {};
+    if (!search) return out;
+    var s = String(search).replace(/^\?/, "");
+    if (!s) return out;
+    var pairs = s.split("&");
+    for (var i = 0; i < pairs.length; i++) {
+      if (!pairs[i]) continue;
+      var eq = pairs[i].indexOf("=");
+      var key = eq === -1 ? pairs[i] : pairs[i].slice(0, eq);
+      var value = eq === -1 ? "" : pairs[i].slice(eq + 1);
+      try {
+        out[decodeURIComponent(key.replace(/\+/g, " "))] = decodeParam(value);
+      } catch (_) {}
+    }
+    return out;
+  }
+
+  function storedLang() {
+    try {
+      if (LP.prefs && typeof LP.prefs.get === "function") {
+        return LP.prefs.get("lp-lang");
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function legacyResolve(pathname, search) {
+    var base = String(pathname || "").split("/").pop() || "";
+    var page = LEGACY_FILES[base];
+    if (!page) return null;
+    var query = parseQuery(search || "");
+    var lang = "en";
+    if (query.lang === "tr" || query.lang === "en") {
+      lang = query.lang;
+    } else {
+      var stored = storedLang();
+      if (stored === "tr" || stored === "en") lang = stored;
+    }
+    var id = null;
+    if (page === "category") {
+      id = query.k || null;
+    } else if (page === "app" || page === "distro" || page === "article") {
+      id = query.id || null;
+    }
+    if (LEGACY_ENTITY_PAGES[page] && !id) id = null;
+    return { lang: lang, page: page, id: id };
+  }
+
+  function resolve() {
+    var pathname = currentPathname();
+    var search = currentSearch();
+    var key = pathname + "|" + search;
+    if (key === cacheKey && cacheValue) return cacheValue;
+
+    var clean = parsePath(pathname);
+    var result = clean || legacyResolve(pathname, search);
+    if (!result) {
+      result = { lang: "en", page: "home", id: null };
+    }
+
+    cacheKey = key;
+    cacheValue = result;
+    return result;
+  }
+
+  function isClean() {
+    return !!parsePath(currentPathname());
+  }
+
+  function legacyToClean(hrefValue) {
+    if (typeof hrefValue !== "string" || !hrefValue) return hrefValue;
+    var raw = hrefValue.trim();
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(raw)) return hrefValue;
+
+    var match = /^(?:\.\/)?([a-z0-9-]+\.html)(?:\?([^#]*))?(#.*)?$/i.exec(
+      raw
+    );
+    if (!match) {
+      var absolute = /^https?:\/\/(?:www\.)?pickfoss\.org\/([a-z0-9-]+\.html)(?:\?([^#]*))?(#.*)?$/i.exec(
+        raw
+      );
+      if (!absolute) return hrefValue;
+      match = [raw, absolute[1], absolute[2], absolute[3]];
+    }
+
+    var page = LEGACY_FILES[match[1].toLowerCase()];
+    if (!page) return hrefValue;
+
+    var query = parseQuery(match[2] || "");
+    var lang =
+      query.lang === "tr" || query.lang === "en"
+        ? query.lang
+        : resolve().lang;
+
+    if (page === "notfound") return "/404.html";
+
+    var id = null;
+    if (page === "category") id = query.k || null;
+    else if (page === "app" || page === "distro" || page === "article") {
+      id = query.id || null;
+    }
+
+    var target = href(page, id, lang);
+    if (page === "search" && query.q) {
+      target += "?q=" + encodeURIComponent(query.q);
+    }
+    if (match[3]) target += match[3];
+    return target;
+  }
+
+  function switchLanguage(target, options) {
+    target = normalizeLang(target);
+    var cur = resolve();
+    if (target === cur.lang) return false;
+    if (cur.page === "notfound") return false;
+
+    try {
+      if (LP.prefs && typeof LP.prefs.set === "function") {
+        LP.prefs.set("lp-lang", target);
+      }
+    } catch (_) {}
+
+    var next = href(cur.page, cur.id || null, target);
+    var query = "";
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      if (params.get("q")) {
+        query = "?q=" + encodeURIComponent(params.get("q"));
+      }
+    } catch (_) {}
+
+    var dest = next + query + currentHash();
+    var current =
+      currentPathname() + currentSearch() + currentHash();
+    if (dest === current) return false;
+
+    try {
+      if (typeof sessionStorage !== "undefined") {
+        sessionStorage.setItem(
+          "lp-lang-nav",
+          JSON.stringify({
+            dest: dest,
+            y:
+              typeof window.scrollY === "number"
+                ? window.scrollY
+                : window.pageYOffset || 0,
+            t: new Date().getTime()
+          })
+        );
+      }
+    } catch (_) {}
+
+    try {
+      if (options && options.replace) {
+        window.location.replace(dest);
+      } else {
+        window.location.assign(dest);
+      }
+    } catch (_) {}
+    return true;
+  }
+
+  function restoreScrollAfterLanguageSwitch() {
+    try {
+      if (typeof sessionStorage === "undefined") return;
+      var raw = sessionStorage.getItem("lp-lang-nav");
+      if (!raw) return;
+      sessionStorage.removeItem("lp-lang-nav");
+      var data = JSON.parse(raw);
+      if (!data || new Date().getTime() - data.t > 10000) return;
+      var actual =
+        currentPathname() + currentSearch() + currentHash();
+      if (actual !== data.dest) return;
+      if (data.y > 0) {
+        window.scrollTo(0, data.y);
+      }
+    } catch (_) {}
+  }
+
+  function siteOrigin() {
+    var origin = DEFAULT_ORIGIN;
+    try {
+      if (LP.config && LP.config.siteUrl) origin = LP.config.siteUrl;
+    } catch (_) {}
+    return String(origin).replace(/\/+$/, "");
+  }
+
+  function absolute(page, id, lang) {
+    return siteOrigin() + href(page, id, lang);
+  }
+
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(restoreScrollAfterLanguageSwitch, 0);
+    });
+  }
+
+  return {
+    segments: SEGMENTS,
+    legacyFiles: LEGACY_FILES,
+    href: href,
+    absolute: absolute,
+    parsePath: parsePath,
+    resolve: resolve,
+    isClean: isClean,
+    legacyToClean: legacyToClean,
+    switchLanguage: switchLanguage,
+    parseQuery: parseQuery,
+    get lang() {
+      return resolve().lang;
+    },
+    get page() {
+      return resolve().page;
+    },
+    get id() {
+      return resolve().id || null;
+    }
+  };
+})();

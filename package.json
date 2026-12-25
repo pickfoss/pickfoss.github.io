@@ -1,0 +1,18 @@
+{
+  "name": "pickfoss-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PickFOSS static site with build-time prerendering for GitHub Pages",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "preview": "python3 -m http.server 8080 -d dist"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "dependencies": {
+    "node-html-parser": "^7.1.0"
+  }
+}

@@ -1,0 +1,894 @@
+#!/usr/bin/env node
+/**
+ * PickFOSS static site generator.
+ *
+ * Renders every route with the site's own client-side code (in JSDOM) and writes
+ * fully prerendered HTML files with clean URLs into dist/.
+ *
+ * The visual layer is untouched: the generated markup is exactly what the site's
+ * own scripts render in a browser. Only URLs, <head> metadata and structured data
+ * are made crawler-friendly and path based.
+ */
+
+import fs from "node:fs";
+import fsp from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { JSDOM, ResourceLoader, VirtualConsole } from "jsdom";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const DIST = path.join(ROOT, "dist");
+
+const TEMPLATE_OF = {
+  home: "index.html",
+  categories: "categories.html",
+  category: "category.html",
+  app: "app.html",
+  search: "app-search.html",
+  distros: "distros.html",
+  distro: "distro.html",
+  chooser: "chooser.html",
+  articles: "articles.html",
+  article: "article.html",
+  why: "why.html",
+  about: "about.html",
+  developers: "developers.html",
+  notfound: "404.html"
+};
+
+const STATIC_PAGES = [
+  "home",
+  "categories",
+  "distros",
+  "chooser",
+  "search",
+  "articles",
+  "why",
+  "about",
+  "developers"
+];
+
+// Old .html entry points that must keep working as client-side redirect stubs
+// on GitHub Pages (which cannot issue server-side 301 redirects).
+const LEGACY_STUBS = [
+  "categories.html",
+  "category.html",
+  "app.html",
+  "app-search.html",
+  "distros.html",
+  "distro.html",
+  "chooser.html",
+  "why.html",
+  "about.html",
+  "developers.html",
+  "articles.html",
+  "article.html"
+];
+
+const LEGACY_FILE_TO_PAGE = {
+  "index.html": "home",
+  "categories.html": "categories",
+  "category.html": "category",
+  "app.html": "app",
+  "app-search.html": "search",
+  "distros.html": "distros",
+  "distro.html": "distro",
+  "chooser.html": "chooser",
+  "why.html": "why",
+  "about.html": "about",
+  "developers.html": "developers",
+  "articles.html": "articles",
+  "article.html": "article",
+  "404.html": "notfound"
+};
+
+// Language-specific folder names, kept in sync with assets/js/core/routes.js.
+const SEGMENTS = {
+  categories: { en: "categories", tr: "kategoriler" },
+  app: { en: "apps", tr: "uygulamalar" },
+  search: { en: "search", tr: "arama" },
+  distros: { en: "distros", tr: "dagitimlar" },
+  distro: { en: "distros", tr: "dagitimlar" },
+  chooser: { en: "chooser", tr: "secici" },
+  why: { en: "why", tr: "neden" },
+  about: { en: "about", tr: "hakkimizda" },
+  developers: { en: "developers", tr: "gelistiriciler" },
+  articles: { en: "articles", tr: "makaleler" },
+  article: { en: "articles", tr: "makaleler" }
+};
+
+const today = new Date().toISOString().slice(0, 10);
+const gitDateCache = new Map();
+
+function log(...args) {
+  console.log(...args);
+}
+
+function clearDir(dir) {
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+}
+
+function ensureDir(filePath) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+}
+
+function gitLastMod(relPath) {
+  if (gitDateCache.has(relPath)) return gitDateCache.get(relPath);
+  let value = null;
+  try {
+    const out = execFileSync(
+      "git",
+      ["log", "-1", "--format=%cs", "--", relPath],
+      { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) value = out;
+  } catch (_) {}
+  if (!value) value = today;
+  gitDateCache.set(relPath, value);
+  return value;
+}
+
+function maxDate(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  return a > b ? a : b;
+}
+
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+// ---------------------------------------------------------------------------
+// 1. Load the site's data and route helpers using the site's own scripts.
+// ---------------------------------------------------------------------------
+function loadSiteData() {
+  const dom = new JSDOM("<!DOCTYPE html><html><head></head><body></body></html>", {
+    url: "https://pickfoss.org/",
+    runScripts: "outside-only"
+  });
+  const w = dom.window;
+
+  const coreFiles = [
+    "assets/js/core/routes.js",
+    "assets/js/core/config.js",
+    "assets/js/core/store.js"
+  ];
+  for (const rel of coreFiles) {
+    w.eval(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+  }
+
+  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const dataScripts = [];
+  const scriptRe = /<script src="assets\/(js\/data\/[^"]+)"><\/script>/g;
+  let m;
+  while ((m = scriptRe.exec(indexHtml))) {
+    dataScripts.push("assets/" + m[1]);
+  }
+  if (!dataScripts.length) throw new Error("No data scripts found in index.html");
+
+  for (const rel of dataScripts) {
+    w.eval(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+  }
+
+  w.LP.data.init();
+
+  const plain = (value) => JSON.parse(JSON.stringify(value));
+  return {
+    config: plain(w.LP.config),
+    apps: plain(w.LP.data.apps),
+    distros: plain(w.LP.data.distros),
+    categories: plain(w.LP.data.categories),
+    developers: plain(w.LP.data.developers),
+    articles: plain(w.LP.data.articles),
+    routes: {
+      href: (page, id, lang) => w.LP.routes.href(page, id, lang)
+    },
+    dataScripts
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 2. Rendering helpers
+// ---------------------------------------------------------------------------
+class LocalResourceLoader extends ResourceLoader {
+  fetch(url) {
+    try {
+      const u = new URL(url);
+      const p = u.pathname;
+      const idx = p.indexOf("/assets/");
+      if (idx === -1) {
+        return null;
+      }
+      const rel = decodeURIComponent(p.slice(idx + 1));
+      const file = path.resolve(ROOT, rel);
+      if (!file.startsWith(path.join(ROOT, "assets") + path.sep)) {
+        return null;
+      }
+      if (file.endsWith(".css")) {
+        return Promise.resolve(Buffer.from(""));
+      }
+      if (file.endsWith(".js")) {
+        return Promise.resolve(fs.readFileSync(file));
+      }
+      return Promise.resolve(Buffer.from(""));
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+function installPolyfills(window) {
+  if (!window.matchMedia) {
+    window.matchMedia = function (query) {
+      return {
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: function () {},
+        removeListener: function () {},
+        addEventListener: function () {},
+        removeEventListener: function () {},
+        dispatchEvent: function () {
+          return false;
+        }
+      };
+    };
+  }
+
+  class ObserverStub {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  }
+  window.IntersectionObserver = ObserverStub;
+  window.ResizeObserver = ObserverStub;
+
+  window.fetch = function () {
+    return Promise.reject(new Error("pickfoss-build-offline"));
+  };
+  window.scrollTo = function () {};
+  window.scrollBy = function () {};
+  if (window.HTMLElement && window.HTMLElement.prototype) {
+    window.HTMLElement.prototype.scrollIntoView = function () {};
+  }
+  if (window.Element && window.Element.prototype) {
+    if (!window.Element.prototype.animate) {
+      window.Element.prototype.animate = function () {
+        return {
+          cancel() {},
+          finish() {},
+          play() {},
+          pause() {},
+          addEventListener() {},
+          finished: Promise.resolve()
+        };
+      };
+    }
+  }
+}
+
+async function createSession(origin, page, lang, firstRoute) {
+  const template = fs.readFileSync(path.join(ROOT, TEMPLATE_OF[page]), "utf8");
+  const errors = [];
+  const virtualConsole = new VirtualConsole();
+  virtualConsole.on("jsdomError", (error) => {
+    const message = String((error && error.message) || error);
+    if (/Not implemented|Could not parse CSS/i.test(message)) return;
+    errors.push("jsdomError: " + message);
+  });
+  virtualConsole.on("error", (...args) => {
+    errors.push(
+      "console.error: " +
+        args
+          .map((a) => (a && a.stack ? a.stack : String(a)))
+          .join(" ")
+    );
+  });
+
+  let dom;
+  const loadPromise = new Promise((resolve) => {
+    dom = new JSDOM(template, {
+      url: origin + firstRoute.path,
+      runScripts: "dangerously",
+      resources: new LocalResourceLoader(),
+      pretendToBeVisual: true,
+      virtualConsole,
+      beforeParse(window) {
+        installPolyfills(window);
+        window.addEventListener("load", () => resolve(), { once: true });
+      }
+    });
+  });
+
+  await Promise.race([
+    loadPromise,
+    new Promise((_, reject) =>
+      setTimeout(
+        () =>
+          reject(
+            new Error(
+              `Timed out loading session ${page}/${lang} at ${firstRoute.path}`
+            )
+          ),
+        15000
+      )
+    )
+  ]);
+
+  // Let microtasks scheduled during boot settle.
+  await new Promise((resolve) => setTimeout(resolve, 20));
+
+  const { window } = dom;
+  if (!window.LP || !window.LP.data || !window.LP.data.isReady) {
+    throw new Error(`Site data did not initialise for ${page}/${lang}`);
+  }
+  if (window.LP.i18n.lang !== lang) {
+    throw new Error(
+      `Language mismatch for ${page}/${lang}: got ${window.LP.i18n.lang} at ${firstRoute.path}`
+    );
+  }
+  if (errors.length) {
+    throw new Error(
+      `Errors while rendering ${page}/${lang} (${firstRoute.path}):\n` +
+        errors.join("\n")
+    );
+  }
+
+  return { dom, window, errors };
+}
+
+function resetForNextRoute(window, route) {
+  window.history.replaceState({}, "", route.path);
+}
+
+// ---------------------------------------------------------------------------
+// 3. HTML post-processing (URL normalisation, legacy redirects, defer)
+// ---------------------------------------------------------------------------
+const LEGACY_REDIRECT_SCRIPT = `  <script data-legacy-redirect>
+    (function () {
+      try {
+        var p = window.location.pathname || "/";
+        var q = window.location.search || "";
+        var h = window.location.hash || "";
+        var changed = false;
+        if (/\\/index\\.html$/.test(p)) {
+          p = p.replace(/index\\.html$/, "");
+          changed = true;
+        }
+        var m = /[?&]lang=(tr|en)(?:&|$)/.exec(q);
+        if (m) {
+          var lang = m[1];
+          var isTr = p === "/tr" || p.indexOf("/tr/") === 0;
+          if (lang === "tr" && !isTr) {
+            p = p === "/" ? "/tr/" : "/tr" + p;
+          } else if (lang === "en" && isTr) {
+            p = p.replace(/^\\/tr(\\/|$)/, "/");
+            if (!p) p = "/";
+          }
+          var parts = [];
+          q
+            .replace(/^\\?/, "")
+            .split("&")
+            .forEach(function (pair) {
+              if (!pair) return;
+              if (pair.split("=")[0] !== "lang") parts.push(pair);
+            });
+          q = parts.length ? "?" + parts.join("&") : "";
+          changed = true;
+        }
+        if (changed) window.location.replace(p + q + h);
+      } catch (e) {}
+    })();
+  </script>`;
+
+function postprocessHtml(html, route) {
+  let out = html;
+
+  // The prerendered content is fully readable without JavaScript, so the old
+  // "JavaScript is required" note is no longer accurate.
+  out = out.replace(/<noscript>[\s\S]*?<\/noscript>\s*/gi, "");
+
+  // Nested clean URLs need root-absolute asset paths.
+  out = out.replace(/(\s(?:src|href|poster)=")assets\//g, "$1/assets/");
+  out = out.replace(
+    /(\s(?:href|src)=")(site\.webmanifest|sitemap\.xml)(")/g,
+    "$1/$2$3"
+  );
+  out = out.replace(/(\s(?:src|href)=")\/assets\/fonts\//g, "$1/assets/fonts/");
+
+  // Defer the identical scripts so the prerendered HTML can paint immediately.
+  out = out.replace(
+    /<script src="(\/assets\/js\/[^"]+)"><\/script>/g,
+    '<script src="$1" defer></script>'
+  );
+
+  // Legacy query-string URLs (/app.html?id=x, ?lang=tr, /index.html) redirect
+  // to their clean path equivalent before anything is painted.
+  out = out.replace(
+    /(<meta charset="utf-8">\s*)/,
+    "$1" + LEGACY_REDIRECT_SCRIPT + "\n"
+  );
+
+  // RSS autodiscovery for articles (English and Turkish feeds).
+  const feedLinks =
+    '  <link rel="alternate" type="application/rss+xml" title="PickFOSS Articles — English" href="/feed.xml">\n' +
+    '  <link rel="alternate" type="application/rss+xml" title="PickFOSS Makaleler — Türkçe" href="/tr/feed.xml">\n' +
+    "</head>";
+  out = out.replace(/<\/head>/i, feedLinks);
+
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// 4. Build
+// ---------------------------------------------------------------------------
+async function build() {
+  const startedAt = Date.now();
+  const site = loadSiteData();
+  const origin = String(site.config.siteUrl || "https://pickfoss.org").replace(
+    /\/+$/,
+    ""
+  );
+  const originUrl = new URL(origin + "/");
+  const host = originUrl.host;
+
+  log(`PickFOSS build — origin ${origin}`);
+  log(
+    `Data: ${site.apps.length} apps · ${site.distros.length} distros · ` +
+      `${site.categories.length} categories · ${site.articles.length} articles`
+  );
+
+  clearDir(DIST);
+
+  // Copy static assets verbatim (CSS/JS/fonts/images stay byte-identical).
+  fs.cpSync(path.join(ROOT, "assets"), path.join(DIST, "assets"), {
+    recursive: true
+  });
+  fs.copyFileSync(
+    path.join(ROOT, "site.webmanifest"),
+    path.join(DIST, "site.webmanifest")
+  );
+  if (fs.existsSync(path.join(ROOT, "llms.txt"))) {
+    fs.copyFileSync(path.join(ROOT, "llms.txt"), path.join(DIST, "llms.txt"));
+  }
+  fs.writeFileSync(path.join(DIST, ".nojekyll"), "\n");
+  if (host && !/\.github\.io$/i.test(host)) {
+    fs.writeFileSync(path.join(DIST, "CNAME"), host + "\n");
+  }
+
+  // Build route entities (language independent).
+  const entities = [];
+  for (const page of STATIC_PAGES) {
+    entities.push({ page, id: null, key: page });
+  }
+  for (const category of site.categories) {
+    entities.push({ page: "category", id: category.id, key: "category:" + category.id });
+  }
+  for (const distro of site.distros) {
+    entities.push({ page: "distro", id: distro.id, key: "distro:" + distro.id });
+  }
+  for (const article of site.articles) {
+    entities.push({ page: "article", id: article.id, key: "article:" + article.id });
+  }
+  for (const app of site.apps) {
+    entities.push({ page: "app", id: app.id, key: "app:" + app.id });
+  }
+
+  const articleById = new Map(site.articles.map((a) => [a.id, a]));
+  const appById = new Map(site.apps.map((a) => [a.id, a]));
+  const distroById = new Map(site.distros.map((d) => [d.id, d]));
+
+  function lastmodFor(entity, lang) {
+    if (entity.page === "article") {
+      const article = articleById.get(entity.id);
+      if (article) {
+        const value = String(article.updated || article.published || "");
+        if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+      }
+    }
+    if (entity.page === "app") {
+      const app = appById.get(entity.id);
+      if (app) {
+        return gitLastMod(`assets/js/data/apps/${app.categoryId}.js`);
+      }
+    }
+    if (entity.page === "distro") {
+      return gitLastMod("assets/js/data/distros.js");
+    }
+    if (entity.page === "category") {
+      return gitLastMod("assets/js/data/categories.js");
+    }
+    if (entity.page === "articles" || entity.page === "home") {
+      return maxDate(
+        gitLastMod("assets/js/data/articles.js"),
+        gitLastMod(TEMPLATE_OF[entity.page])
+      );
+    }
+    return gitLastMod(TEMPLATE_OF[entity.page] || "index.html");
+  }
+
+  const allRoutes = [];
+  const sitemapEntities = [];
+  for (const entity of entities) {
+    const enPath = site.routes.href(entity.page, entity.id, "en");
+    const trPath = site.routes.href(entity.page, entity.id, "tr");
+    sitemapEntities.push({
+      ...entity,
+      enPath,
+      trPath,
+      lastmod: lastmodFor(entity)
+    });
+    allRoutes.push({ ...entity, lang: "en", path: enPath });
+    allRoutes.push({ ...entity, lang: "tr", path: trPath });
+  }
+
+  log(
+    `Routes: ${allRoutes.length} language pages (+ 404) · ` +
+      `output dir ${path.relative(ROOT, DIST)}/`
+  );
+
+  // Group routes into sessions: one JSDOM window per (page type, language).
+  // This runs the site's real rendering code once per page type and then
+  // re-renders each entity through LP.boot.render(), which is much faster than
+  // booting JSDOM for every single URL.
+  const sessionOrder = [];
+  const seenSession = new Set();
+  for (const route of allRoutes) {
+    const key = route.page + "|" + route.lang;
+    if (!seenSession.has(key)) {
+      seenSession.add(key);
+      sessionOrder.push({ key, page: route.page, lang: route.lang });
+    }
+  }
+
+  const routesBySession = new Map();
+  for (const route of allRoutes) {
+    const key = route.page + "|" + route.lang;
+    if (!routesBySession.has(key)) routesBySession.set(key, []);
+    routesBySession.get(key).push(route);
+  }
+
+  let written = 0;
+  for (const sessionInfo of sessionOrder) {
+    const routes = routesBySession.get(sessionInfo.key);
+    const { window } = await createSession(
+      origin,
+      sessionInfo.page,
+      sessionInfo.lang,
+      routes[0]
+    );
+
+    for (let i = 0; i < routes.length; i++) {
+      const route = routes[i];
+      if (i > 0) {
+        resetForNextRoute(window, route);
+        window.LP.boot.render(route.page);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+
+      // Sanity checks: the rendered page must correspond to the requested entity.
+      if (sessionInfo.page === "app" && !route.id) {
+        throw new Error("App route without id");
+      }
+      const h1 = window.document.querySelector("h1");
+      const html =
+        "<!DOCTYPE html>\n" +
+        window.document.documentElement.outerHTML;
+      if (route.path !== "/404.html" && !h1) {
+        throw new Error(`Missing <h1> on ${route.path}`);
+      }
+
+      const output = postprocessHtml(html, route);
+      let target;
+      if (route.path.endsWith("/")) {
+        target = path.join(DIST, route.path, "index.html");
+      } else {
+        target = path.join(DIST, route.path.replace(/^\/+/, ""));
+      }
+      ensureDir(target);
+      fs.writeFileSync(target, output, "utf8");
+      written++;
+
+      if (route.path === "/") {
+        // index.html is already written at dist/index.html
+      }
+    }
+  }
+
+  // Dedicated 404 page (GitHub Pages serves /404.html for unknown paths).
+  {
+    const route = {
+      page: "notfound",
+      id: null,
+      lang: "en",
+      path: "/404.html"
+    };
+    const { window } = await createSession(origin, "notfound", "en", route);
+    const html =
+      "<!DOCTYPE html>\n" + window.document.documentElement.outerHTML;
+    fs.writeFileSync(path.join(DIST, "404.html"), postprocessHtml(html, route), "utf8");
+    written++;
+  }
+
+  // -------------------------------------------------------------------------
+  // Sitemap
+  // -------------------------------------------------------------------------
+  const priorityOf = (page) => {
+    if (page === "home") return "1.0";
+    if (page === "categories" || page === "distros" || page === "articles") return "0.9";
+    if (page === "category") return "0.8";
+    if (page === "article") return "0.8";
+    if (page === "app" || page === "distro") return "0.7";
+    return "0.7";
+  };
+  const changefreqOf = (page) => {
+    if (page === "home" || page === "articles" || page === "categories") return "weekly";
+    return "monthly";
+  };
+
+  const sitemapLines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+  ];
+  for (const entity of sitemapEntities) {
+    const enUrl = origin + entity.enPath;
+    const trUrl = origin + entity.trPath;
+    const variants = [
+      { hreflang: "tr", href: trUrl },
+      { hreflang: "en", href: enUrl },
+      { hreflang: "x-default", href: enUrl }
+    ];
+    for (const loc of [enUrl, trUrl]) {
+      sitemapLines.push("  <url>");
+      sitemapLines.push(`    <loc>${escapeXml(loc)}</loc>`);
+      for (const v of variants) {
+        sitemapLines.push(
+          `    <xhtml:link rel="alternate" hreflang="${v.hreflang}" href="${escapeXml(
+            v.href
+          )}"/>`
+        );
+      }
+      sitemapLines.push(`    <lastmod>${entity.lastmod}</lastmod>`);
+      sitemapLines.push(`    <changefreq>${changefreqOf(entity.page)}</changefreq>`);
+      sitemapLines.push(`    <priority>${priorityOf(entity.page)}</priority>`);
+      sitemapLines.push("  </url>");
+    }
+  }
+  sitemapLines.push("</urlset>");
+  fs.writeFileSync(path.join(DIST, "sitemap.xml"), sitemapLines.join("\n") + "\n");
+
+  // -------------------------------------------------------------------------
+  // robots.txt
+  // -------------------------------------------------------------------------
+  fs.writeFileSync(
+    path.join(DIST, "robots.txt"),
+    [
+      "User-agent: *",
+      "Allow: /",
+      "Disallow: /404.html",
+      "Disallow: /*?q=",
+      "",
+      `Sitemap: ${origin}/sitemap.xml`,
+      ""
+    ].join("\n")
+  );
+
+  // -------------------------------------------------------------------------
+  // RSS feeds (articles, one per language)
+  // -------------------------------------------------------------------------
+  const pickLang = (value, code) => {
+    if (value == null) return "";
+    if (typeof value === "string") return value;
+    return value[code] || value.en || value.tr || "";
+  };
+  const feedArticles = [...site.articles].sort((a, b) =>
+    String(b.published || "").localeCompare(String(a.published || ""))
+  );
+  const buildFeed = (code) => {
+    const feedPath = code === "tr" ? "/tr/feed.xml" : "/feed.xml";
+    const listUrl = origin + site.routes.href("articles", null, code);
+    const feedTitle =
+      code === "tr"
+        ? "PickFOSS — Makaleler ve Rehberler"
+        : "PickFOSS — Articles & Guides";
+    const feedDesc =
+      code === "tr"
+        ? "PickFOSS'taki açık kaynak ve Linux rehberleri: kurulum, gizlilik, yerel yapay zeka, sunucu, oyun ve kurumlar için geçiş yol haritaları."
+        : "Open-source and Linux guides from PickFOSS: installation, privacy, local AI, home servers, gaming, and public-sector migration roadmaps.";
+    const latest =
+      feedArticles
+        .map((a) => String(a.updated || a.published || ""))
+        .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+        .sort()
+        .pop() || today;
+    const lines = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+      "  <channel>",
+      `    <title>${escapeXml(feedTitle)}</title>`,
+      `    <link>${escapeXml(listUrl)}</link>`,
+      `    <description>${escapeXml(feedDesc)}</description>`,
+      `    <language>${code === "tr" ? "tr-TR" : "en-US"}</language>`,
+      `    <lastBuildDate>${new Date(latest + "T09:00:00Z").toUTCString()}</lastBuildDate>`,
+      `    <atom:link href="${escapeXml(origin + feedPath)}" rel="self" type="application/rss+xml" />`
+    ];
+    for (const article of feedArticles) {
+      const link = origin + site.routes.href("article", article.id, code);
+      const pub = new Date(
+        String(article.published || latest) + "T09:00:00Z"
+      ).toUTCString();
+      const level = pickLang(article.level, code);
+      const tags = pickLang(article.tags, code);
+      lines.push("    <item>");
+      lines.push(`      <title>${escapeXml(pickLang(article.title, code))}</title>`);
+      lines.push(`      <link>${escapeXml(link)}</link>`);
+      lines.push(`      <guid isPermaLink="true">${escapeXml(link)}</guid>`);
+      lines.push(`      <pubDate>${pub}</pubDate>`);
+      lines.push(
+        `      <description>${escapeXml(pickLang(article.summary, code))}</description>`
+      );
+      if (level) lines.push(`      <category>${escapeXml(level)}</category>`);
+      if (Array.isArray(tags)) {
+        for (const tag of tags) {
+          lines.push(`      <category>${escapeXml(tag)}</category>`);
+        }
+      }
+      lines.push("    </item>");
+    }
+    lines.push("  </channel>");
+    lines.push("</rss>");
+    return lines.join("\n") + "\n";
+  };
+  ensureDir(path.join(DIST, "feed.xml"));
+  fs.writeFileSync(path.join(DIST, "feed.xml"), buildFeed("en"), "utf8");
+  ensureDir(path.join(DIST, "tr", "feed.xml"));
+  fs.writeFileSync(path.join(DIST, "tr", "feed.xml"), buildFeed("tr"), "utf8");
+
+  // -------------------------------------------------------------------------
+  // Legacy redirect stubs
+  // -------------------------------------------------------------------------
+  fs.writeFileSync(
+    path.join(DIST, "legacy-redirect.js"),
+    buildLegacyStubScript(),
+    "utf8"
+  );
+  for (const file of LEGACY_STUBS) {
+    const html = buildLegacyStubHtml(file);
+    fs.writeFileSync(path.join(DIST, file), html, "utf8");
+  }
+
+  const seconds = ((Date.now() - startedAt) / 1000).toFixed(1);
+  log(`Prerendered ${written} HTML pages in ${seconds}s`);
+  log("Done.");
+}
+
+// ---------------------------------------------------------------------------
+// 5. Legacy URL redirect stubs (old .html?query URLs -> clean paths)
+// ---------------------------------------------------------------------------
+function buildLegacyStubScript() {
+  return `(function () {
+  "use strict";
+  var SEGMENTS = ${JSON.stringify(SEGMENTS)};
+  var FILES = ${JSON.stringify(LEGACY_FILE_TO_PAGE)};
+  function normalizeLang(value) {
+    return value === "tr" ? "tr" : "en";
+  }
+  function href(page, id, lang) {
+    lang = normalizeLang(lang);
+    var pre = lang === "tr" ? "/tr" : "";
+    if (page === "home") return pre + "/";
+    if (page === "notfound") return "/404.html";
+    if (page === "category") {
+      if (!id) return pre + "/" + SEGMENTS.categories[lang] + "/";
+      return pre + "/" + SEGMENTS.categories[lang] + "/" + encodeURIComponent(id) + "/";
+    }
+    if (page === "app" || page === "distro" || page === "article") {
+      if (!id) {
+        var fb = page === "app" ? "categories" : page === "distro" ? "distros" : "articles";
+        return href(fb, null, lang);
+      }
+      return pre + "/" + SEGMENTS[page][lang] + "/" + encodeURIComponent(id) + "/";
+    }
+    if (SEGMENTS[page]) return pre + "/" + SEGMENTS[page][lang] + "/";
+    return pre + "/";
+  }
+  function readCookie(name) {
+    try {
+      var parts = document.cookie ? document.cookie.split("; ") : [];
+      for (var i = 0; i < parts.length; i++) {
+        var pair = parts[i].split("=");
+        if (pair[0] === name && pair.length > 1) {
+          return decodeURIComponent(pair.slice(1).join("="));
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+  function storedLang() {
+    var value = null;
+    try { value = localStorage.getItem("lp-lang"); } catch (e) {}
+    if (!value) value = readCookie("lp-lang");
+    if (!value) {
+      try {
+        if (window.name && window.name.indexOf("LP_PREFS:") === 0) {
+          var data = JSON.parse(window.name.slice(9));
+          if (data && data["lp-lang"]) value = data["lp-lang"];
+        }
+      } catch (e) {}
+    }
+    return value === "tr" ? "tr" : value === "en" ? "en" : null;
+  }
+  function parseQuery(search) {
+    var out = {};
+    if (!search) return out;
+    search.replace(/^\\?/, "").split("&").forEach(function (pair) {
+      if (!pair) return;
+      var eq = pair.indexOf("=");
+      var key = eq === -1 ? pair : pair.slice(0, eq);
+      var value = eq === -1 ? "" : pair.slice(eq + 1);
+      try {
+        out[decodeURIComponent(key.replace(/\\+/g, " "))] = decodeURIComponent(
+          value.replace(/\\+/g, " ")
+        );
+      } catch (e) {}
+    });
+    return out;
+  }
+  var file = (location.pathname.split("/").pop() || "").toLowerCase();
+  var page = FILES[file];
+  if (!page || page === "notfound") {
+    location.replace("/404.html");
+    return;
+  }
+  var query = parseQuery(location.search || "");
+  var lang = query.lang === "tr" || query.lang === "en" ? query.lang : storedLang() || "en";
+  var id = null;
+  if (page === "category") id = query.k || null;
+  else if (page === "app" || page === "distro" || page === "article") id = query.id || null;
+  if ((page === "app" || page === "distro" || page === "article" || page === "category") && !id) {
+    var fallback = page === "app" ? "categories" : page === "distro" ? "distros" : page === "article" ? "articles" : "categories";
+    location.replace(href(fallback, null, lang));
+    return;
+  }
+  var target = href(page, id, lang);
+  if (page === "search" && query.q) target += "?q=" + encodeURIComponent(query.q);
+  target += location.hash || "";
+  location.replace(target);
+})();
+`;
+}
+
+function buildLegacyStubHtml(file) {
+  const page = LEGACY_FILE_TO_PAGE[file] || "home";
+  const label = escapeXml("PickFOSS — " + page);
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${label}</title>
+  <meta name="robots" content="noindex, follow">
+  <script>${buildLegacyStubScript()}</script>
+</head>
+<body>
+  <p><a href="/">PickFOSS</a></p>
+</body>
+</html>
+`;
+}
+
+build().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

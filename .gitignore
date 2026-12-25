@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Generated production build (built in CI and deployed to GitHub Pages)
+dist/
+
+# Logs and local tooling
+*.log
+.DS_Store
+.env
+.env.*
