@@ -3,6 +3,7 @@ window.LP = window.LP || {};
 LP.data.addArticles([
   {
     id: "linux-installation-guide",
+    category: "install-hardware",
     pinned: true,
     order: 1,
     icon: "download",
@@ -984,6 +985,7 @@ LP.data.addArticles([
   },
   {
     id: "linux-post-install-first-10-steps",
+    category: "install-hardware",
     pinned: true,
     order: 2,
     icon: "sparkles",
@@ -2234,6 +2236,7 @@ LP.data.addArticles([
   },
   {
     id: "public-sector-open-source-migration",
+    category: "office-public",
     pinned: true,
     order: 3,
     icon: "briefcase",
@@ -3632,6 +3635,7 @@ LP.data.addArticles([
   },
   {
     id: "run-open-source-ai-locally",
+    category: "ai",
     order: 4,
     icon: "cpu",
     tone: "ink",
@@ -4823,6 +4827,7 @@ LP.data.addArticles([
   },
   {
     id: "build-your-own-home-server",
+    category: "network-server",
     order: 5,
     icon: "server",
     tone: "teal",
@@ -6311,6 +6316,7 @@ LP.data.addArticles([
   },
   {
     id: "linux-gaming-guide",
+    category: "gaming",
     order: 6,
     icon: "gamepad-2",
     tone: "amber",
@@ -8522,6 +8528,7 @@ LP.data.addArticles([
   },
   {
     id: "bios-uefi-guide",
+    category: "install-hardware",
     order: 7,
     icon: "cpu",
     tone: "plum",
@@ -9822,6 +9829,7 @@ LP.data.addArticles([
   },
   {
     id: "privacy-and-security-guide",
+    category: "privacy-security",
     order: 8,
     icon: "lock",
     tone: "ink",
@@ -12075,6 +12083,7 @@ LP.data.addArticles([
   },
   {
     id: "linux-terminal-guide",
+    category: "terminal-containers",
     order: 9,
     icon: "terminal",
     tone: "ink",
@@ -13687,6 +13696,7 @@ LP.data.addArticles([
   },
 {
     id: "best-40-open-source-llms",
+    category: "ai",
     order: 10,
     icon: "zap",
     tone: "ink",
@@ -14886,6 +14896,7 @@ LP.data.addArticles([
   },
   {
     "id": "free-your-phone-android-guide",
+    "category": "privacy-security",
     "order": 11,
     "icon": "smartphone",
     "tone": "teal",
@@ -16812,6 +16823,7 @@ LP.data.addArticles([
   },
   {
     "id": "docker-and-containers-guide",
+    "category": "terminal-containers",
     "order": 12,
     "icon": "box",
     "tone": "ink",
@@ -17971,6 +17983,7 @@ LP.data.addArticles([
   },
   {
     "id": "revive-old-laptop-linux-guide",
+    "category": "install-hardware",
     "order": 13,
     "icon": "monitor",
     "tone": "amber",
@@ -19065,6 +19078,7 @@ LP.data.addArticles([
   },
   {
     "id": "opsec-and-digital-privacy-guide",
+    "category": "privacy-security",
     "order": 14,
     "icon": "shield-check",
     "tone": "plum",
@@ -21122,6 +21136,7 @@ LP.data.addArticles([
   },
   {
     "id": "linux-firewall-and-networking-basics",
+    "category": "network-server",
     "order": 15,
     "icon": "shield-check",
     "tone": "teal",
@@ -22475,6 +22490,7 @@ LP.data.addArticles([
   },
   {
     "id": "microsoft-office-to-libreoffice-migration",
+    "category": "office-public",
     "order": 16,
     "icon": "file-text",
     "tone": "amber",
@@ -23900,6 +23916,7 @@ LP.data.addArticles([
   },
   {
     "id": "build-your-own-vpn-server",
+    "category": "network-server",
     "order": 17,
     "icon": "lock",
     "tone": "ink",
@@ -25409,6 +25426,7 @@ LP.data.addArticles([
   },
   {
     "id": "public-sector-open-source-office-document-management",
+    "category": "office-public",
     "order": 18,
     "icon": "briefcase",
     "tone": "plum",
@@ -26781,6 +26799,4934 @@ LP.data.addArticles([
                 "text": {
                   "tr": "Kamu arşivlerinde uzun vadeli erişim için açık belge biçimi standardı.",
                   "en": "The open document format standard for long-term access in public archives."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "windows-games-on-linux",
+    "order": 19,
+    "category": "gaming",
+    "icon": "gamepad-2",
+    "tone": "amber",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 41,
+    "level": {
+      "tr": "Orta",
+      "en": "Intermediate"
+    },
+    "title": {
+      "tr": "Windows Oyunlarını Linux'ta Oynamak: Hangi Oyun Çalışır, Hangi Oyun Kabus?",
+      "en": "Playing Windows Games on Linux: Which Games Work and Which Are a Nightmare?"
+    },
+    "summary": {
+      "tr": "Steam Proton, Wine, Lutris, Heroic ve Bottles ile Windows oyunlarını Linux'ta çalıştırmanın dürüst rehberi: hangi oyunlar sorunsuz çalışır, hangileri kabus olur, anti-cheat gerçeği, performans ayarları, sorun giderme ve neden sorunun Linux değil şirketlerin ve tekelin olduğu.",
+      "en": "An honest guide to running Windows games on Linux with Steam Proton, Wine, Lutris, Heroic and Bottles: which games run smoothly, which are a nightmare, the anti-cheat reality, performance tuning, troubleshooting, and why the problem is vendors and monopoly, not Linux."
+    },
+    "highlights": {
+      "tr": [
+        "Proton, Wine, DXVK, VKD3D, Lutris, Heroic ve Bottles katmanlarını anlama",
+        "Hangi oyun türleri çalışır, hangileri kabus olur; güncel uyumluluk kontrolü",
+        "Anti-cheat gerçeği: teknik engel değil, şirketlerin ve tekelin tercihi",
+        "Proton GE, önek yönetimi, performans ayarları ve adım adım sorun giderme"
+      ],
+      "en": [
+        "Understand Proton, Wine, DXVK, VKD3D, Lutris, Heroic and Bottles",
+        "Which game types work and which are nightmares; checking current compatibility",
+        "The anti-cheat truth: a vendor and monopoly choice, not a technical Linux failure",
+        "Proton GE, prefix management, performance tuning and step-by-step troubleshooting"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Oyun",
+        "Proton",
+        "Wine",
+        "Lutris",
+        "Anti-Cheat",
+        "Steam"
+      ],
+      "en": [
+        "Linux",
+        "Gaming",
+        "Proton",
+        "Wine",
+        "Lutris",
+        "Anti-Cheat",
+        "Steam"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-linux-gaming",
+        "icon": "gamepad-2",
+        "title": {
+          "tr": "Windows oyunları Linux'ta nasıl çalışır?",
+          "en": "How do Windows games run on Linux?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Linux oyunlarının büyük bölümü artık Windows için yazılmış oyunları doğrudan çalıştırabilir. Bunun nedeni Windows'u taklit eden sihirli bir katman değil; Wine'ın Windows API çağrılarını Linux karşılıklarına çevirmesi, DXVK ve VKD3D'nin DirectX çağrılarını Vulkan'a dönüştürmesi ve Valve'ın bu bileşenleri Proton adıyla oyunlara özel yamalarla paketlemesidir. Sonuçta oyun, Linux çekirdeği ve Vulkan sürücüsü üzerinde çalışır.",
+              "en": "Most Linux gaming today can run games written for Windows directly. This is not magic emulation: Wine translates Windows API calls into Linux equivalents, DXVK and VKD3D translate DirectX calls into Vulkan, and Valve packages these components with game-specific patches as Proton. The game ends up running on the Linux kernel and Vulkan driver."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Katman",
+                "Görevi",
+                "Örnek"
+              ],
+              "en": [
+                "Layer",
+                "Role",
+                "Example"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Wine",
+                  "Windows API ve sistem çağrılarını çevirir",
+                  "Dosya, pencere, kayıt defteri, ses, DLL yükleme"
+                ],
+                [
+                  "DXVK / VKD3D",
+                  "Direct3D 9–12 çağrılarını Vulkan'a çevirir",
+                  "DirectX 11 oyununu Vulkan üzerinde çalıştırma"
+                ],
+                [
+                  "Proton",
+                  "Valve'ın Wine + DXVK + VKD3D + yamalar paketi",
+                  "Steam Play ve Steam dışı oyunlarda kullanılır"
+                ],
+                [
+                  "Lutris / Heroic / Bottles",
+                  "Önek, kurulum, launcher ve yapılandırma yöneticileri",
+                  "Epic, GOG, Ubisoft, EA, Battle.net oyunları"
+                ]
+              ],
+              "en": [
+                [
+                  "Wine",
+                  "Translates Windows APIs and system calls",
+                  "Files, windows, registry, audio, DLL loading"
+                ],
+                [
+                  "DXVK / VKD3D",
+                  "Translates Direct3D 9–12 calls to Vulkan",
+                  "Running a DirectX 11 game on Vulkan"
+                ],
+                [
+                  "Proton",
+                  "Valve's Wine + DXVK + VKD3D + patches bundle",
+                  "Used by Steam Play and non-Steam launchers"
+                ],
+                [
+                  "Lutris / Heroic / Bottles",
+                  "Prefix, installer, launcher and configuration managers",
+                  "Epic, GOG, Ubisoft, EA and Battle.net games"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu katmanlar olgunlaştığı için birçok oyun kutudan çıkar çıkmaz çalışır; bazıları ise ek ayar, eski bir Proton sürümü veya topluluk yaması ister. Rehberin geri kalanı bu farkı dürüstçe ayırmaya ve hangi oyunun neden çalışmadığını anlamanıza yardımcı olur.",
+              "en": "Because these layers have matured, many games work out of the box; others need extra configuration, an older Proton version or a community patch. The rest of this guide honestly separates those cases and helps you understand why a particular game fails."
+            }
+          }
+        ]
+      },
+      {
+        "id": "what-works",
+        "icon": "circle-help",
+        "title": {
+          "tr": "Hangi oyun çalışır, hangisi kabus olur?",
+          "en": "Which games work, and which are a nightmare?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Oyunun çalışıp çalışmayacağını tahmin etmenin en güvenilir yolu ProtonDB ve Are We Anti-Cheat Yet gibi topluluk veritabanlarına bakmaktır. Oyunun mağaza sayfasındaki Steam Deck rozeti (Verified/Playable/Unsupported) iyi bir ilk işarettir; ancak doğrudan ProtonDB raporlarıyla birlikte değerlendirilmelidir. Aşağıdaki tablo genel eğilimi özetler; her oyunun sürümüne ve güncellemesine göre durum değişebilir.",
+              "en": "The most reliable way to predict whether a game will run is to check community databases such as ProtonDB and Are We Anti-Cheat Yet. The Steam Deck badge (Verified/Playable/Unsupported) on a store page is a useful first signal, but should be read alongside ProtonDB reports. The table below summarises general tendencies; status can change with each game update."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Oyun türü",
+                "Beklenti",
+                "Neden / ne kontrol edilmeli?"
+              ],
+              "en": [
+                "Game type",
+                "Expectation",
+                "Why / what to check?"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Tek oyunculu AAA ve indie oyunlar",
+                  "Çoğunlukla iyi veya mükemmel çalışır",
+                  "ProtonDB'de Platinum/Gold raporları; cutscene, DRM, launcher kontrolü"
+                ],
+                [
+                  "Steam Deck Verified / Playable",
+                  "Yüksek olasılıkla çalışır",
+                  "Valve'ın test ettiği oyunlar; yine de güncelleme sonrası kontrol edin"
+                ],
+                [
+                  "Eski Windows oyunları",
+                  "Genellikle iyi; bazıları ek DLL ister",
+                  "DirectX 9, ses codec'i, eski launcher veya CD kontrolü"
+                ],
+                [
+                  "EAC / BattlEye destekli çok oyunculu oyunlar",
+                  "Geliştirici Proton'u açtıysa çalışır",
+                  "Are We Anti-Cheat Yet kaydı; oyunun Linux desteğini onaylaması gerekir"
+                ],
+                [
+                  "Kernel seviyesi anti-cheat kullanan oyunlar",
+                  "Genellikle kabus; çalışmaz",
+                  "Vanguard, Ricochet, FACEIT/ESEA, özel sürücü isteyen korumalar"
+                ],
+                [
+                  "Xbox Game Pass / Microsoft Store",
+                  "Doğal olarak desteklenmez",
+                  "Windows mağaza ve oyun servisi entegrasyonu; bulut oyun alternatifi"
+                ]
+              ],
+              "en": [
+                [
+                  "Single-player AAA and indie games",
+                  "Usually works well or perfectly",
+                  "Platinum/Gold reports on ProtonDB; check cutscenes, DRM, launchers"
+                ],
+                [
+                  "Steam Deck Verified / Playable",
+                  "High chance of working",
+                  "Games tested by Valve; still recheck after updates"
+                ],
+                [
+                  "Older Windows games",
+                  "Often fine; some need extra DLLs",
+                  "DirectX 9, audio codecs, old launchers or disc checks"
+                ],
+                [
+                  "Multiplayer games with EAC / BattlEye",
+                  "Works if the developer enabled Proton",
+                  "Are We Anti-Cheat Yet entry; the game must opt in to Linux support"
+                ],
+                [
+                  "Games using kernel-level anti-cheat",
+                  "Usually a nightmare; does not run",
+                  "Vanguard, Ricochet, FACEIT/ESEA and protections requiring drivers"
+                ],
+                [
+                  "Xbox Game Pass / Microsoft Store",
+                  "Not natively supported",
+                  "Windows Store and gaming service integration; cloud gaming alternative"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Örnek vermek gerekirse Cyberpunk 2077, Elden Ring, Baldur's Gate 3, The Witcher 3 gibi büyük tek oyunculu yapımlar topluluk raporlarında sıkça iyi sonuç verir. Buna karşılık Valorant, League of Legends, Fortnite, Destiny 2, Rainbow Six Siege, Call of Duty serisi gibi çevrimiçi oyunlar kernel anti-cheat veya şirket politikaları nedeniyle çoğunlukla engellenir. Bu liste sabit değildir; oyun güncellemeleri desteği açabilir veya kapatabilir.",
+              "en": "For example, major single-player titles such as Cyberpunk 2077, Elden Ring, Baldur's Gate 3 and The Witcher 3 frequently get good community reports. In contrast, online titles such as Valorant, League of Legends, Fortnite, Destiny 2, Rainbow Six Siege and the Call of Duty series are mostly blocked by kernel anti-cheat or vendor policy. This list is not fixed; game updates can enable or remove support."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Karar vermeden önce iki dakika araştırın",
+              "en": "Spend two minutes checking before buying"
+            },
+            "text": {
+              "tr": "Oyunu satın almadan önce ProtonDB'de oyunun adını arayın, Steam Deck rozetine ve son tarihli raporlara bakın. Çok oyunculu oyunsa Are We Anti-Cheat Yet sayfasını açın. Bu iki kontrol çoğu hayal kırıklığını önler.",
+              "en": "Before buying, search the game on ProtonDB, check its Steam Deck badge and recent reports. If it is multiplayer, open its Are We Anti-Cheat Yet entry. These two checks prevent most disappointment."
+            }
+          }
+        ]
+      },
+      {
+        "id": "anticheat-truth",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Anti-cheat gerçeği: Suç Linux'ta değil, şirketlerde ve tekelde",
+          "en": "The anti-cheat truth: the fault is vendors and monopoly, not Linux"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Anti-cheatli oyunların Linux'ta çalışmaması Linux'un teknik bir eksikliği değildir. Kernel seviyesinde çalışan anti-cheat yazılımları Windows çekirdeğine doğrudan bağlanacak şekilde tasarlanmıştır; Linux'ta da benzeri teknik olarak yapılabilir, nitekim Easy Anti-Cheat ve BattlEye'nin Linux/Proton desteği zaten vardır. Sorun, bu desteğin oyun geliştiricisi veya yayıncısı tarafından oyun başına açılmasıdır. Yani engelin büyük kısmı teknik değil, ticari ve stratejik bir tercihtir.",
+              "en": "Anti-cheat games failing on Linux is not a technical deficiency of Linux. Kernel-level anti-cheat software is designed to hook directly into the Windows kernel; the equivalent is technically possible on Linux, and Easy Anti-Cheat and BattlEye already have Linux/Proton support. The problem is that the developer or publisher must enable that support per game. Most of the barrier is therefore a commercial and strategic choice, not a technical impossibility."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Burada açıkça söylemek gerekir: sorun Linux kullanıcılarının ikinci sınıf müşteri sayılması, oyun pazarının birkaç dev şirketin ve kapalı ekosistemlerin tekelinde olmasıdır. Valve'ın Steam Deck ile Proton'u ciddiye alması, oyunların Linux'ta pekâlâ çalışabildiğini gösterdi. Buna rağmen bazı yayıncılar kernel anti-cheat'i desteklememeyi, Linux oyuncularını dışlamayı ya da rekabetçi avantajını korumak için platform kilidi kullanmayı seçiyor. Bu bir 'Linux oyunları sevmez' hikâyesi değil; desteklemeyen şirketlerin ve tekelci iş modelinin sonucudur.",
+              "en": "It must be said plainly: the problem is that Linux users are treated as second-class customers and the game market is dominated by a handful of giants and closed ecosystems. Valve taking Proton seriously with the Steam Deck proved that games can absolutely run on Linux. Yet some publishers choose not to support kernel anti-cheat on Linux, exclude Linux players or keep platform lock-in to protect their advantage. This is not a story of 'Linux doesn't like games'; it is the result of vendors that refuse support and a monopolistic business model."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Anti-cheat türü",
+                "Linux/Proton durumu",
+                "Gerçek sorumlu"
+              ],
+              "en": [
+                "Anti-cheat type",
+                "Linux/Proton status",
+                "Who is really responsible"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Sunucu taraflı kontroller",
+                  "Genellikle sorunsuz",
+                  "Oyunun kendi sunucu mantığı; istemci platformu önemli değil"
+                ],
+                [
+                  "EAC / BattlEye",
+                  "Destek mevcut; geliştirici açarsa çalışır",
+                  "Oyun yayıncısının destek bayrağını açmaması"
+                ],
+                [
+                  "Kernel seviyesi anti-cheat",
+                  "Çoğunlukla Windows'a kilitli",
+                  "Windows çekirdeğine bağımlı tasarım ve Linux desteği vermeyen şirket"
+                ],
+                [
+                  "Mağaza / ekosistem kilidi",
+                  "Yapay engeller",
+                  "Tekelci iş modeli ve platform dışlaması"
+                ]
+              ],
+              "en": [
+                [
+                  "Server-side checks",
+                  "Usually fine",
+                  "The game's own server logic; client platform is irrelevant"
+                ],
+                [
+                  "EAC / BattlEye",
+                  "Support exists; works if the developer enables it",
+                  "The publisher not turning on the support flag"
+                ],
+                [
+                  "Kernel-level anti-cheat",
+                  "Mostly locked to Windows",
+                  "Windows-kernel-dependent design and the vendor refusing Linux support"
+                ],
+                [
+                  "Store / ecosystem lock-in",
+                  "Artificial barriers",
+                  "Monopolistic business model and platform exclusion"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Bu bir Linux kusuru değil, bilinçli bir dışlamadır",
+              "en": "This is not a Linux flaw; it is deliberate exclusion"
+            },
+            "text": {
+              "tr": "Bir oyun Linux'ta anti-cheat yüzünden açılmıyorsa önce Are We Anti-Cheat Yet kaydına bakın: destek 'No' ise suçlu Linux çekirdeği veya Proton değil, oyunu Linux'ta desteklememeyi seçen şirkettir. Kernel anti-cheat ayrıca Windows'ta da gizlilik ve güvenlik riski taşır; Linux tarafında bu riski almak zorunda değilsiniz.",
+              "en": "If a game fails to start because of anti-cheat, check Are We Anti-Cheat Yet first: if support is 'No', the culprit is not the Linux kernel or Proton but the company choosing not to support Linux. Kernel anti-cheat also carries privacy and security risks on Windows; you are not obligated to accept that risk on Linux."
+            }
+          }
+        ]
+      },
+      {
+        "id": "steam-play-proton",
+        "icon": "download",
+        "title": {
+          "tr": "Steam Play ve Proton ile ilk oyunu çalıştırmak",
+          "en": "Running your first game with Steam Play and Proton"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Steam, Linux'ta Proton'u yönetmek için en kolay yoldur. Steam'i kurduktan sonra Ayarlar → Uyumluluk bölümünden 'Diğer tüm başlıklar için Steam Play'i etkinleştir' seçeneğini açmanız gerekir; aksi halde Steam yalnızca yerel Linux sürümü olan oyunları gösterir. Oyunu indirdikten sonra Steam gerekli Proton sürümünü kendisi indirir. Bir oyun açılmazsa önce Proton sürümünü değiştirmeyi deneyin.",
+              "en": "Steam is the easiest way to manage Proton on Linux. After installing Steam, enable 'Enable Steam Play for all other titles' under Settings → Compatibility; otherwise Steam only offers games with native Linux builds. Steam downloads the required Proton version after you install a game. If a game fails to launch, try changing its Proton version first."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Steam kurulumu ve faydalı başlatma seçenekleri",
+              "en": "Steam installation and useful launch options"
+            },
+            "text": "# Debian/Ubuntu (enable 32-bit architectures if your system needs it)\nsudo dpkg --add-architecture i386\nsudo apt update && sudo apt install -y steam-installer\n\n# Fedora/RHEL family: enable RPM Fusion first, then\nsudo dnf install -y steam\n\n# Flatpak alternative\nflatpak install flathub com.valvesoftware.Steam\n\n# Steam launch options examples (game Properties > Launch Options):\n# PROTON_LOG=1 %command%\n# MANGOHUD=1 gamemoderun %command%\n# WINE_FULLSCREEN_FSR=1 %command%",
+            "note": {
+              "tr": "Steam tescilli bir uygulamadır; Flatpak sürümünde oyun klasörlerinize erişim izinlerini kontrol edin. Dağıtımınızda paket adı farklıysa Steam'in resmî Linux kurulum sayfasına bakın.",
+              "en": "Steam is proprietary; with the Flatpak build, check filesystem permissions for your game folders. If your distribution uses different package names, see Steam's official Linux installation page."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Proton sürümleri arasında Stable, Experimental, Hotfix ve Proton GE bulunur. Yeni oyunlar genellikle güncel Proton'la daha iyi çalışır; bazı eski oyunlar ise belirli bir sürümü ister. ProtonDB'de bir oyunun sayfasını açıp raporlarda hangi Proton sürümünün kullanıldığına bakmak en pratik yöntemdir. Proton GE, topluluk tarafından hazırlanan ek yamalar içerir ve medya codec'leri veya yeni oyun düzeltmeleri için faydalı olabilir.",
+              "en": "Proton versions include Stable, Experimental, Hotfix and Proton GE. New games usually work better with current Proton; some older games require a specific version. The most practical method is to open the game's ProtonDB page and note which Proton version the reports use. Proton GE is a community build with extra patches and can help with media codecs or newer game fixes."
+            }
+          },
+          {
+            "type": "links",
+            "title": {
+              "tr": "Oyunu çalıştırmadan önce kontrol edin",
+              "en": "Check before launching"
+            },
+            "items": [
+              {
+                "href": "https://www.protondb.com/",
+                "external": true,
+                "label": "ProtonDB",
+                "text": {
+                  "tr": "Kullanıcıların oyun başına Proton raporları ve önerilen sürümler.",
+                  "en": "User reports and recommended Proton versions per game."
+                }
+              },
+              {
+                "href": "https://areweanticheatyet.com/",
+                "external": true,
+                "label": "Are We Anti-Cheat Yet?",
+                "text": {
+                  "tr": "Oyunların anti-cheat destek durumlarını güncel olarak listeler.",
+                  "en": "Tracks current anti-cheat support status for games."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "non-steam-launchers",
+        "icon": "package",
+        "title": {
+          "tr": "Lutris, Heroic ve Bottles: Steam dışı oyunlar",
+          "en": "Lutris, Heroic and Bottles: games outside Steam"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Steam dışındaki oyunlar için Lutris, Heroic Games Launcher ve Bottles en yaygın araçlardır. Lutris, kurulum betikleri (install script) sayesinde Wine yapılandırmasını otomatikleştirir; Heroic Epic Games, GOG ve Amazon Games hesaplarını yönetir; Bottles ise oyunları ve Windows uygulamalarını sandbox içinde ayrı şişelerde (bottle) çalıştırmaya odaklanır. Bu araçlar Windows oyunlarını 'bedava' yapmaz; yalnızca Wine/Proton yapılandırmasını kolaylaştırır.",
+              "en": "For games outside Steam, Lutris, Heroic Games Launcher and Bottles are the most common tools. Lutris automates Wine configuration through install scripts; Heroic manages Epic Games, GOG and Amazon Games accounts; Bottles focuses on running games and Windows applications in isolated sandboxed bottles. These tools do not make Windows games 'free'; they simplify Wine/Proton configuration."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Araç",
+                "En uygun olduğu durum",
+                "Dikkat edilmesi gereken"
+              ],
+              "en": [
+                "Tool",
+                "Best for",
+                "What to watch"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Lutris",
+                  "GOG, eski oyunlar, kurulum betikli oyunlar",
+                  "Topluluk betiklerini çalıştırmadan önce okuyun; sudo isteyen betiklerden kaçının"
+                ],
+                [
+                  "Heroic Games Launcher",
+                  "Epic, GOG ve Amazon hesapları",
+                  "Proton/GE sürümünü ve prefix'i oyun başına seçin; anti-cheat oyunları yine çalışmaz"
+                ],
+                [
+                  "Bottles",
+                  "Windows uygulamaları, izole şişeler, deneme",
+                  "Flatpak sandbox izinlerini gereğinden fazla açmayın"
+                ],
+                [
+                  "Itch / native mağazalar",
+                  "Bağımsız oyunlar ve Linux sürümleri",
+                  "Önce yerel Linux sürümü olup olmadığına bakın"
+                ]
+              ],
+              "en": [
+                [
+                  "Lutris",
+                  "GOG, older games, scripted installs",
+                  "Read community scripts before running; avoid scripts that ask for sudo"
+                ],
+                [
+                  "Heroic Games Launcher",
+                  "Epic, GOG and Amazon accounts",
+                  "Choose Proton/GE per game; anti-cheat titles still will not run"
+                ],
+                [
+                  "Bottles",
+                  "Windows apps, isolated bottles, experiments",
+                  "Do not over-grant Flatpak sandbox permissions"
+                ],
+                [
+                  "Itch / native stores",
+                  "Indie games and Linux builds",
+                  "Check whether a native Linux build exists first"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Flatpak ile oyun yöneticilerini kurma",
+              "en": "Installing game managers with Flatpak"
+            },
+            "text": "# Install the three common game managers from Flathub\nflatpak install flathub net.lutris.Lutris\nflatpak install flathub com.heroicgameslauncher.hgl\nflatpak install flathub com.usebottles.bottles\n\n# List installed Flatpaks and check their permissions if something cannot access files\nflatpak list --app\nflatpak info --show-permissions net.lutris.Lutris",
+            "note": {
+              "tr": "Flatpak uygulama kimlikleri sürüme göre değişebilir; Flathub sayfasındaki güncel kimliği doğrulayın. Oyun dosyalarınızı her uygulamaya açmak yerine yalnızca gerekli klasörlere erişim verin.",
+              "en": "Flatpak app IDs can change; verify the current ID on the Flathub page. Grant access only to the folders you need instead of exposing your entire home directory."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Lutris kurulum betikleri topluluk tarafından yazılır; her betik güvenilir değildir. Bir betiği çalıştırmadan önce hangi dosyaları indirdiğine, hangi komutları çalıştırdığına ve neden sudo istediğine bakın. Oyunu resmî mağazasından veya kendi hesabınızdan kurun; korsan oyun ve 'ücretsiz anahtar' paketleri Linux'ta da en yaygın zararlı yazılım kaynaklarındandır.",
+              "en": "Lutris install scripts are written by the community; not every script is trustworthy. Before running one, review what files it downloads, which commands it runs and why it needs sudo. Install games from their official store or your own account; pirated games and 'free key' bundles are common malware sources on Linux too."
+            }
+          }
+        ]
+      },
+      {
+        "id": "prefixes-files",
+        "icon": "folder",
+        "title": {
+          "tr": "Wine önekleri, bağımlılıklar ve kayıt dosyaları",
+          "en": "Wine prefixes, dependencies and save files"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Wine her oyun veya uygulama için ayrı bir önek (prefix) kullanır: içinde sahte bir `C:` sürücüsü, kayıt defteri, DLL'ler ve oyunun Windows tarafındaki dosyaları bulunur. Steam'de bunlar `steamapps/compatdata/<appid>/pfx` altındadır. Bir oyun bozulduğunda öneki silmek oyunu sıfırlar ama kayıt dosyalarınızı da silebilir; bu yüzden önce kayıtların nerede olduğunu öğrenin ve yedek alın.",
+              "en": "Wine gives each game or application its own prefix: a fake `C:` drive, registry, DLLs and Windows-side game files live inside. In Steam these are under `steamapps/compatdata/<appid>/pfx`. Deleting a prefix resets a game but may also erase saves; learn where saves live and back them up first."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Protontricks ve önek inceleme",
+              "en": "Protontricks and prefix inspection"
+            },
+            "text": "# Install Protontricks (Flatpak or distribution package)\nflatpak install flathub com.github.Matoking.protontricks\n\n# List Steam games that have a Proton prefix\nflatpak run com.github.Matoking.protontricks --list\n\n# Install common dependencies into one game's prefix (replace APPID)\nflatpak run com.github.Matoking.protontricks APPID vcrun2022 dotnet48\n\n# Inspect a prefix's drive_c and open Wine's registry editor\nls ~/.steam/steam/steamapps/compatdata/APPID/pfx/drive_c/\nWINEPREFIX=~/.local/share/wineprefixes/my-game winecfg",
+            "note": {
+              "tr": "Her oyuna rastgele `winetricks` paketi kurmak çakışma yaratabilir. Önce ProtonDB veya oyun topluluğunun önerdiği bağımlılıkları uygulayın; her değişiklikten önce önek klasörünü yedekleyin.",
+              "en": "Installing random `winetricks` packages into every game can cause conflicts. Apply only dependencies recommended by ProtonDB or the game community, and back up the prefix folder before each change."
+            }
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "tr": "Kayıt dosyalarını önek içinde veya Steam Cloud'da kontrol edin; kritik kayıtları düzenli yedekleyin.",
+                "en": "Check saves inside the prefix or Steam Cloud; back up critical saves regularly."
+              },
+              {
+                "tr": "Bir oyunu sıfırlamadan önce `compatdata/<appid>` klasörünü yedekleyin.",
+                "en": "Back up the `compatdata/<appid>` folder before resetting a game."
+              },
+              {
+                "tr": "Gereksiz DLL kopyalamayın; DLL çakışmaları oyunu tamamen açılamaz hale getirebilir.",
+                "en": "Do not copy DLLs randomly; DLL conflicts can prevent a game from starting."
+              },
+              {
+                "tr": "Oyun güncellemesi sonrası çalışmıyorsa önce Proton sürümünü değiştirin, sonra dosya bütünlüğünü doğrulayın.",
+                "en": "If a game breaks after an update, switch the Proton version first, then verify file integrity."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "graphics-performance",
+        "icon": "zap",
+        "title": {
+          "tr": "Grafik sürücüleri, performans ve görüntü ayarları",
+          "en": "Graphics drivers, performance and display settings"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Linux'ta oyun performansının temeli doğru Vulkan sürücüsüdür. AMD kartlarda açık kaynak Mesa RADV sürücüsü, Intel'de ANV, NVIDIA'da resmî sürücü kullanılır. Eski veya kısıtlı sürücüler, 32-bit kütüphanelerin eksikliği ve shader önbelleği sorunları oyunların açılmamasına ya da düşük performansa yol açabilir. Oyun gereksinimlerini karşılamayan bir donanımda yazılım ayarı mucize yaratmaz; önce sürücü ve Vulkan desteğini doğrulayın.",
+              "en": "Game performance on Linux rests on the right Vulkan driver. AMD cards use the open-source Mesa RADV driver, Intel uses ANV and NVIDIA uses the official driver. Old or restricted drivers, missing 32-bit libraries and shader-cache issues can prevent games from launching or cause low performance. Software tweaks cannot perform miracles on hardware below requirements; verify driver and Vulkan support first."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sürücü ve performans tanılama",
+              "en": "Driver and performance diagnostics"
+            },
+            "text": "# Check GPU driver, Vulkan devices and OpenGL renderer\nvulkaninfo --summary 2>/dev/null | head -40\nglxinfo -B 2>/dev/null | grep -E 'OpenGL renderer|OpenGL version'\n\n# Check 32-bit graphics libraries on Debian/Ubuntu (common requirement)\ndpkg -l | grep -E 'mesa-vulkan-drivers|libvulkan1|vulkan-tools'\n\n# Launch a Steam game with MangoHud and GameMode\n# In Steam: Properties > Launch Options\nMANGOHUD=1 gamemoderun %command%\n\n# Capture a Proton debug log when a game fails\nPROTON_LOG=1 %command%\n# Log: ~/steam-<appid>.log (or current directory in some builds)",
+            "note": {
+              "tr": "32-bit kütüphaneler bazı 32-bit oyunlar için zorunludur; `i386` mimarisini eklemeden oyunlar sessizce açılmayabilir. NVIDIA kullanıyorsanız dağıtımınızın resmî NVIDIA sürücü paketini ve Vulkan bileşenini kurun.",
+              "en": "32-bit libraries are required by some 32-bit games; without the `i386` architecture they may fail silently. On NVIDIA, install your distribution's official NVIDIA driver and Vulkan package."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "İlk deneme"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "First try"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Oyun açılmıyor / siyah ekran",
+                  "Proton sürümü veya eksik bağımlılık",
+                  "Başka Proton sürümü ve `PROTON_LOG=1`"
+                ],
+                [
+                  "Düşük FPS / takılma",
+                  "Sürücü, shader derleme, güç profili",
+                  "Vulkan sürücüsünü güncelle, MangoHud/GameMode dene"
+                ],
+                [
+                  "Metin veya video bozuk",
+                  "Codec / Proton GE eksikliği",
+                  "Proton GE veya oyunun önerdiği sürüm"
+                ],
+                [
+                  "Kontrolcü çalışmıyor",
+                  "Steam Input veya izin",
+                  "Steam Input'u aç, `evtest` ile cihazı doğrula"
+                ]
+              ],
+              "en": [
+                [
+                  "Game does not launch / black screen",
+                  "Proton version or missing dependency",
+                  "Try another Proton version and `PROTON_LOG=1`"
+                ],
+                [
+                  "Low FPS / stutter",
+                  "Driver, shader compilation, power profile",
+                  "Update Vulkan driver, try MangoHud/GameMode"
+                ],
+                [
+                  "Broken text or video",
+                  "Missing codec / Proton GE",
+                  "Use Proton GE or the version recommended by the game"
+                ],
+                [
+                  "Controller not working",
+                  "Steam Input or permissions",
+                  "Enable Steam Input and verify the device with `evtest`"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "launchers-drm",
+        "icon": "key",
+        "title": {
+          "tr": "Mağazalar, başlatıcılar ve DRM engelleri",
+          "en": "Stores, launchers and DRM hurdles"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Birçok Windows oyunu Steam dışında EA App, Ubisoft Connect, Battle.net, Epic Games Store veya GOG Galaxy gibi başlatıcılara bağımlıdır. Bu başlatıcıların bazıları Wine/Proton altında çalışır; bazıları ise güncelleme sonrası bozulabilir veya ek bağımlılık ister. Oyunun asıl exe'sini değil, başlatıcıyı kurup oyunu onun üzerinden açmak çoğu zaman gerekir. Steam dışı oyunlarda Heroic veya Lutris bu zinciri yönetmeyi kolaylaştırır.",
+              "en": "Many Windows games depend on launchers such as EA App, Ubisoft Connect, Battle.net, Epic Games Store or GOG Galaxy. Some of these launchers work under Wine/Proton; others can break after updates or need extra dependencies. Often you must install the launcher and start the game through it, not run the game's exe directly. Heroic or Lutris make this chain easier for non-Steam games."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Servis",
+                "Linux'ta durum",
+                "Pratik yaklaşım"
+              ],
+              "en": [
+                "Service",
+                "Status on Linux",
+                "Practical approach"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Steam",
+                  "Birinci sınıf destek",
+                  "Proton ve Steam Play ayarlarıyla kullanın"
+                ],
+                [
+                  "Epic / GOG / Amazon",
+                  "Heroic veya Lutris ile çoğunlukla çalışır",
+                  "Heroic'te Proton sürümünü oyun başına seçin"
+                ],
+                [
+                  "EA App / Ubisoft Connect",
+                  "Değişken; ek bağımlılık ister",
+                  "Lutris/Heroic kurulum betiği ve güncel rehber"
+                ],
+                [
+                  "Battle.net",
+                  "Çoğunlukla çalışır ama kırılgandır",
+                  "Bottles/Lutris ile ayrı önek; güncelleme sonrası test"
+                ],
+                [
+                  "Xbox Game Pass / Microsoft Store",
+                  "Doğal destek yok",
+                  "Cloud gaming veya Windows dual-boot"
+                ]
+              ],
+              "en": [
+                [
+                  "Steam",
+                  "First-class support",
+                  "Use Proton and Steam Play settings"
+                ],
+                [
+                  "Epic / GOG / Amazon",
+                  "Mostly works via Heroic or Lutris",
+                  "Choose Proton per game in Heroic"
+                ],
+                [
+                  "EA App / Ubisoft Connect",
+                  "Variable; needs extra dependencies",
+                  "Use Lutris/Heroic installers and current guides"
+                ],
+                [
+                  "Battle.net",
+                  "Often works but fragile",
+                  "Separate prefix via Bottles/Lutris; test after updates"
+                ],
+                [
+                  "Xbox Game Pass / Microsoft Store",
+                  "No native support",
+                  "Cloud gaming or Windows dual-boot"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Denuvo ve anti-tamper her zaman uyumlu değil",
+              "en": "Denuvo and anti-tamper are not always compatible"
+            },
+            "text": {
+              "tr": "Bazı oyunlardaki DRM ve anti-tamper katmanları çevrimdışı veya çevrimiçi doğrulama gerektirebilir; oyun güncellemeleri Proton'u bozabilir. Oyunu satın almadan önce ProtonDB'deki güncel raporlara bakın ve iade süresini kaçırmayın.",
+              "en": "DRM and anti-tamper layers in some games require online or offline verification; game updates can break Proton. Check recent ProtonDB reports before buying and keep the refund window in mind."
+            }
+          }
+        ]
+      },
+      {
+        "id": "anticheat-workarounds",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Anti-cheat engelinde gerçekten işe yarayan seçenekler",
+          "en": "Options that actually work when anti-cheat blocks you"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kernel anti-cheatli bir oyunu Linux'ta çalıştırmak için 'bypass' araçları aramak genellikle zaman kaybıdır; üstelik hesap yasağı, kötü amaçlı yazılım ve oyun sözleşmesi ihlali riski taşır. Gerçekçi seçenekler sınırlıdır: oyun destekliyorsa EAC/BattlEye Proton desteğini kullanmak, çift önyüklemeli Windows kurmak, oyunu başka bir cihazda/cihazda bulut oyunla oynamak veya başka bir oyun tercih etmek. Linux topluluğunun baskısı ve Steam Deck pazarı, geliştiricileri destek açmaya iten en etkili güçtür.",
+              "en": "Looking for 'bypass' tools to run a kernel anti-cheat game on Linux is usually a waste of time and risks account bans, malware and terms-of-service violations. The realistic options are limited: use EAC/BattlEye Proton support if the game enables it, dual-boot Windows, play through cloud gaming on another device, or choose another game. Community pressure and the Steam Deck market are the most effective forces pushing developers to enable support."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Çözüm",
+                "Ne zaman işe yarar?",
+                "Bedeli / riski"
+              ],
+              "en": [
+                "Option",
+                "When does it work?",
+                "Cost / risk"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Geliştirici desteği açtıysa EAC/BattlEye",
+                  "Oyun Are We Anti-Cheat Yet'te destekli görünüyorsa",
+                  "Bazı oyunlarda kısmi özellik veya performans farkı"
+                ],
+                [
+                  "Windows dual-boot",
+                  "Tüm anti-cheat oyunları için en güvenilir yol",
+                  "Disk alanı, güncelleme yükü, yeniden başlatma"
+                ],
+                [
+                  "Bulut oyun",
+                  "Güçlü internet ve uygun bölge varsa",
+                  "Abonelik, gecikme, veri kullanımı"
+                ],
+                [
+                  "Bypass / sahte çözümler",
+                  "Neredeyse hiçbir zaman güvenilir değil",
+                  "Ban, kötü amaçlı yazılım, hesap kaybı"
+                ]
+              ],
+              "en": [
+                [
+                  "EAC/BattlEye when developer opts in",
+                  "When the game is listed as supported on Are We Anti-Cheat Yet",
+                  "Partial features or performance differences in some titles"
+                ],
+                [
+                  "Windows dual-boot",
+                  "Most reliable for all anti-cheat games",
+                  "Disk space, update overhead, rebooting"
+                ],
+                [
+                  "Cloud gaming",
+                  "With strong internet and nearby region",
+                  "Subscription, latency, data usage"
+                ],
+                [
+                  "Bypass / fake workarounds",
+                  "Almost never reliable",
+                  "Bans, malware, account loss"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Geliştiriciye ve yayıncıya baskı yapın",
+              "en": "Put pressure on developers and publishers"
+            },
+            "text": {
+              "tr": "Hangi oyunun Linux desteği olmadığını Are We Anti-Cheat Yet üzerinden paylaşın, Steam forumlarında ve resmî geri bildirim kanallarında Linux/Steam Deck desteği talep edin. Bireysel kullanıcı sesi küçük görünse de topluluk talebi ve Steam Deck'in ticari başarısı karar vericileri etkiler.",
+              "en": "Share which games lack Linux support via Are We Anti-Cheat Yet and ask for Linux/Steam Deck support on Steam forums and official feedback channels. Individual voices may seem small, but community demand and the Steam Deck's commercial success influence decision-makers."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme: açılmayan oyun, siyah ekran ve kilitlenmeler",
+          "en": "Troubleshooting: games that will not start, black screens and freezes"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir oyun açılmıyorsa önce hatanın nerede olduğunu ayırın: Steam mi başlatamıyor, Proton mu çöküyor, oyun mu başlatıcıda kalıyor, yoksa anti-cheat mi engelliyor? `PROTON_LOG=1` ile başlatmak çoğu zaman gerçek hatayı log dosyasına yazar. ProtonDB'de aynı oyun için yazılan son çözümler çoğu zaman sizden önce aynı sorunu yaşayan birinin çözümünü içerir.",
+              "en": "If a game will not start, first separate where the failure occurs: Steam cannot launch it, Proton crashes, the game hangs in a launcher or anti-cheat blocks it. Launching with `PROTON_LOG=1` usually writes the real error to a log file. Recent ProtonDB reports for the same game often contain a fix from someone who hit the same problem before you."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Sorun",
+                "Kontrol edilecekler",
+                "Çözüm"
+              ],
+              "en": [
+                "Problem",
+                "What to check",
+                "Fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Oyun hiç başlamıyor",
+                  "Proton sürümü, dosya bütünlüğü, anti-cheat",
+                  "Proton değiştir, dosyaları doğrula, anti-cheat durumuna bak"
+                ],
+                [
+                  "Launcher açılıyor, oyun açılmıyor",
+                  "Başlatıcı içinden oyunu başlatma, ek DLL",
+                  "Başlatıcıyı önek içinde çalıştır, gerekli bağımlılığı kur"
+                ],
+                [
+                  "Performans düşük",
+                  "Sürücü, çözünürlük, ölçekleme, arka plan",
+                  "Vulkan sürücüsünü güncelle, FSR/çözünürlük düşür, MangoHud ile ölç"
+                ],
+                [
+                  "Ses yok / bozuk",
+                  "PulseAudio/PipeWire, Proton sürümü",
+                  "Proton GE dene, oyun içi ses aygıtını değiştir"
+                ],
+                [
+                  "Kontrolcü tanınmıyor",
+                  "Steam Input, udev izinleri, kablosuz",
+                  "Steam Input'u aç, `evtest`/`bluetoothctl` ile doğrula"
+                ]
+              ],
+              "en": [
+                [
+                  "Game never starts",
+                  "Proton version, file integrity, anti-cheat",
+                  "Change Proton, verify files, check anti-cheat status"
+                ],
+                [
+                  "Launcher opens, game does not",
+                  "Start from the launcher, missing DLL",
+                  "Run the launcher inside the prefix and install needed dependencies"
+                ],
+                [
+                  "Low performance",
+                  "Driver, resolution, scaling, background",
+                  "Update Vulkan driver, lower resolution/FSR, measure with MangoHud"
+                ],
+                [
+                  "No or broken audio",
+                  "PulseAudio/PipeWire, Proton version",
+                  "Try Proton GE and change the in-game audio device"
+                ],
+                [
+                  "Controller not detected",
+                  "Steam Input, udev permissions, wireless",
+                  "Enable Steam Input and verify with `evtest`/`bluetoothctl`"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Log toplama ve hızlı kontroller",
+              "en": "Collecting logs and quick checks"
+            },
+            "text": "# Start a game with Proton logging from Steam launch options:\n# PROTON_LOG=1 %command%\n\n# Find recent Proton logs (path can vary by Steam install)\nfind ~/.steam ~/.local/share/Steam -maxdepth 3 -name 'steam-*.log' -mmin -30 2>/dev/null\n\n# Verify Vulkan, GPU and running compositor/game processes\nvulkaninfo --summary 2>/dev/null | head -30\nnvidia-smi 2>/dev/null || rocm-smi 2>/dev/null\nps aux | grep -Ei 'steam|proton|wine' | head -20\n\n# Controller test (install evtest first)\nsudo evtest",
+            "note": {
+              "tr": "Loglarda kullanıcı adı, dosya yolu veya sistem bilgisi görünebilir; bir foruma yapıştırmadan önce kişisel bilgileri temizleyin.",
+              "en": "Logs may contain usernames, file paths or system details; redact personal information before pasting them into a forum."
+            }
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "Oyunun ProtonDB ve Are We Anti-Cheat Yet sayfalarını kontrol edin.",
+                "en": "Check the game's ProtonDB and Are We Anti-Cheat Yet pages."
+              },
+              {
+                "tr": "Steam'de dosya bütünlüğünü doğrulayın ve farklı bir Proton sürümü deneyin.",
+                "en": "Verify file integrity in Steam and try another Proton version."
+              },
+              {
+                "tr": "Log dosyasını inceleyin; hata mesajını ProtonDB'de arayın.",
+                "en": "Inspect the log and search the error message on ProtonDB."
+              },
+              {
+                "tr": "Gerekirse öneki yedekleyip yeni bir önekle test edin.",
+                "en": "If needed, back up the prefix and test with a fresh prefix."
+              },
+              {
+                "tr": "Sorun anti-cheat ise bypass denemeyin; alternatifleri değerlendirin.",
+                "en": "If the issue is anti-cheat, do not attempt a bypass; evaluate alternatives."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "legal-safety",
+        "icon": "lock",
+        "title": {
+          "tr": "Güvenlik, yasal oyun ve performans ipuçları",
+          "en": "Security, legitimate games and performance tips"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Linux'ta oyun yüklerken de Windows'taki kadar dikkatli olun: oyunları yalnızca Steam, Epic, GOG, itch.io gibi resmî mağazalardan veya güvendiğiniz geliştiricinin sitesinden indirin. Korsan oyunlar, 'ücretsiz anahtar' siteleri, bilinmeyen Discord bağlantıları ve rastgele trainer'lar hesap ve veri güvenliğinizi tehdit eder. Lutris betiklerini ve Bottles şişelerine eklenen DLL'leri çalıştırmadan önce inceleyin.",
+              "en": "Be as careful installing games on Linux as on Windows: download games only from official stores such as Steam, Epic, GOG or itch.io, or from the developer's trusted site. Pirated games, 'free key' sites, random Discord links and unknown trainers threaten your account and data. Review Lutris scripts and DLLs added to Bottles before running them."
+            }
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "tr": "Oyun kayıtlarınızı ve öneklerinizi düzenli yedekleyin; Steam Cloud tek başına yeterli değildir.",
+                "en": "Back up saves and prefixes regularly; Steam Cloud alone is not enough."
+              },
+              {
+                "tr": "Laptopta oyun oynarken güç profilini ve fan eğrisini ayarlayın; sıcaklıkları izleyin.",
+                "en": "On laptops adjust the power profile and fan curve; monitor temperatures."
+              },
+              {
+                "tr": "Proton GE gibi topluluk araçlarını resmî GitHub sürümlerinden indirin.",
+                "en": "Download community tools such as Proton GE from their official GitHub releases."
+              },
+              {
+                "tr": "Çevrimiçi oyunlarda anti-cheat kurallarına uyun; bypass araçları hesabınızı riske atar.",
+                "en": "Follow anti-cheat rules in online games; bypass tools risk your account."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Korsan oyun ve sahte Proton paketleri",
+              "en": "Pirated games and fake Proton packages"
+            },
+            "text": {
+              "tr": "İnternette 'Proton ile her oyunu açan paket' adı altında paylaşılan dosyalar zararlı yazılım içerebilir. Proton'u yalnızca Steam üzerinden, Proton GE'yi resmî GitHub sürümlerinden veya ProtonUp-Qt/ProtonPlus gibi güvenilir yöneticilerden kurun.",
+              "en": "Files shared as 'a package that runs every game with Proton' may contain malware. Install Proton only through Steam, and Proton GE from official GitHub releases or trusted managers such as ProtonUp-Qt/ProtonPlus."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist",
+        "icon": "list",
+        "title": {
+          "tr": "Karar ve kurulum kontrol listesi",
+          "en": "Decision and setup checklist"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Oyun türünü ve Steam Deck rozetini kontrol ettim; ProtonDB'de son raporlara baktım.",
+                "en": "I checked the game type and Steam Deck badge, and reviewed recent ProtonDB reports."
+              },
+              {
+                "tr": "Çok oyunculu oyunsa Are We Anti-Cheat Yet kaydını ve destek durumunu doğruladım.",
+                "en": "For multiplayer games I checked Are We Anti-Cheat Yet and the support status."
+              },
+              {
+                "tr": "Steam Play'i tüm başlıklar için açtım ve uygun Proton sürümünü seçtim.",
+                "en": "I enabled Steam Play for all titles and selected an appropriate Proton version."
+              },
+              {
+                "tr": "Steam dışı oyunlar için Lutris/Heroic/Bottles tercihini ve güvenlik notlarını inceledim.",
+                "en": "For non-Steam games I reviewed the Lutris/Heroic/Bottles choice and security notes."
+              },
+              {
+                "tr": "Vulkan sürücüsünü, 32-bit kütüphaneleri ve oyun öncesi tanılama komutlarını kontrol ettim.",
+                "en": "I verified the Vulkan driver, 32-bit libraries and pre-game diagnostics."
+              },
+              {
+                "tr": "Kayıt dosyalarını ve önekleri yedekledim; gerekirse geri dönüş planım var.",
+                "en": "I backed up saves and prefixes and have a rollback plan if needed."
+              },
+              {
+                "tr": "Anti-cheat engelinde bypass denemeden gerçekçi alternatifleri değerlendirdim.",
+                "en": "For anti-cheat blocks I considered realistic alternatives instead of bypasses."
+              },
+              {
+                "tr": "Oyunu resmî mağazasından edindim; korsan/trainer kaynaklı risklerden kaçındım.",
+                "en": "I obtained the game from an official store and avoided piracy/trainer risks."
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "title": {
+              "tr": "İlgili PickFOSS rehberleri",
+              "en": "Related PickFOSS guides"
+            },
+            "items": [
+              {
+                "href": "article.html?id=linux-gaming-guide",
+                "external": false,
+                "label": {
+                  "tr": "Linux oyun rehberi",
+                  "en": "Linux gaming guide"
+                },
+                "text": {
+                  "tr": "Steam, Proton sürümleri, Wine, Lutris ve dağıtım karşılaştırması",
+                  "en": "Steam, Proton versions, Wine, Lutris and distro comparison"
+                }
+              },
+              {
+                "href": "article.html?id=linux-game-console",
+                "external": false,
+                "label": {
+                  "tr": "Linux'u oyun konsoluna çevir",
+                  "en": "Turn Linux into a game console"
+                },
+                "text": {
+                  "tr": "Bazzite, ChimeraOS, EmuDeck ve koltukta oyun deneyimi",
+                  "en": "Bazzite, ChimeraOS, EmuDeck and couch gaming"
+                }
+              },
+              {
+                "href": "article.html?id=linux-firewall-and-networking-basics",
+                "external": false,
+                "label": {
+                  "tr": "Güvenlik duvarı ve ağ temelleri",
+                  "en": "Firewall and networking basics"
+                },
+                "text": {
+                  "tr": "İndirdiğiniz dosyaları ve ağ erişimini güvenli tutma",
+                  "en": "Keeping downloads and network access secure"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak Linux'ta Steam, Epic, Ubisoft, Origin, Battle.net ve GOG oyunlarını nasıl çalıştıracağınızı kapsamlı biçimde anlatır; ikinci video Türkçe olarak Linux'ta oyun oynamak için bilmeniz gereken her şeyi güncel bir bakışla özetler.",
+              "en": "Use the two videos below to follow the written steps visually. The first is a comprehensive English guide to playing Steam, Epic, Ubisoft, Origin, Battle.net and GOG games on Linux; the second summarises everything you need to know about gaming on Linux in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "v9tb1gTTbJE",
+                "url": "https://www.youtube.com/watch?v=v9tb1gTTbJE",
+                "title": {
+                  "tr": "THE GAMING ON LINUX GUIDE: How to play anything: Steam, Epic, Ubisoft, Origin, Battle.net, GoG...",
+                  "en": "THE GAMING ON LINUX GUIDE: How to play anything: Steam, Epic, Ubisoft, Origin, Battle.net, GoG..."
+                },
+                "source": {
+                  "tr": "The Linux Experiment (İngilizce)",
+                  "en": "The Linux Experiment (English)"
+                },
+                "description": {
+                  "tr": "Steam, Epic, Ubisoft, Origin, Battle.net ve GOG oyunlarını Linux'ta çalıştırmak için kapsamlı rehber.",
+                  "en": "A comprehensive guide to running Steam, Epic, Ubisoft, Origin, Battle.net and GOG games on Linux."
+                }
+              },
+              {
+                "id": "n9fhjlIxvjU",
+                "url": "https://www.youtube.com/watch?v=n9fhjlIxvjU",
+                "title": {
+                  "tr": "Linux'ta Oyun Oynamak İçin Bilmen Gereken HER ŞEY",
+                  "en": "Linux'ta Oyun Oynamak İçin Bilmen Gereken HER ŞEY"
+                },
+                "source": {
+                  "tr": "Yusuf İpek (Türkçe)",
+                  "en": "Yusuf İpek (Turkish)"
+                },
+                "description": {
+                  "tr": "Linux'ta oyun oynamaya başlarken bilinmesi gereken temel kavramları ve pratik yolları anlatır.",
+                  "en": "Explains the essential concepts and practical paths for getting started with gaming on Linux."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak Linux anti-cheat durumunu 2026 itibarıyla değerlendirir ve hangi oyunların gerçekten çalıştığını tartışır; ikincisi Türkçe olarak bir dizüstü bilgisayarda Linux'ta oyun kurulumu ve FPS testini gösterir.",
+              "en": "Two extras: the first reviews the Linux anti-cheat landscape in 2026 and discusses which games actually work in English; the second demonstrates game setup and an FPS test on a laptop in Turkish."
+            },
+            "items": [
+              {
+                "id": "a4GB11Sd8HM",
+                "url": "https://www.youtube.com/watch?v=a4GB11Sd8HM",
+                "title": {
+                  "tr": "Linux Anti-Cheat in 2026 | Things Are Improving! But Which Ones Actually Work?",
+                  "en": "Linux Anti-Cheat in 2026 | Things Are Improving! But Which Ones Actually Work?"
+                },
+                "source": {
+                  "tr": "LinuxNext (İngilizce)",
+                  "en": "LinuxNext (English)"
+                },
+                "description": {
+                  "tr": "Anti-cheat desteklerindeki değişimi ve hangi oyunların Linux'ta gerçekten çalıştığını inceler.",
+                  "en": "Reviews changes in anti-cheat support and which games actually work on Linux."
+                }
+              },
+              {
+                "id": "TKoUAVrGgwM",
+                "url": "https://www.youtube.com/watch?v=TKoUAVrGgwM",
+                "title": {
+                  "tr": "Linux'ta Oyun Nasıl Oynanır? Laptopta Kolay Kurulum Rehberi ve FPS Testi",
+                  "en": "Linux'ta Oyun Nasıl Oynanır? Laptopta Kolay Kurulum Rehberi ve FPS Testi"
+                },
+                "source": {
+                  "tr": "Frekans TV (Türkçe)",
+                  "en": "Frekans TV (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe olarak dizüstü bilgisayarda Linux oyun kurulumunu ve FPS testini gösterir.",
+                  "en": "Shows Linux game setup and an FPS test on a laptop in Turkish."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Oyun uyumluluğunu doğrulamak, Proton sürümlerini takip etmek ve topluluk çözümlerine ulaşmak için aşağıdaki sekiz güvenilir kaynağı kullanabilirsiniz. Satın alma öncesi güncel ProtonDB ve anti-cheat kayıtlarını kontrol etmeyi alışkanlık haline getirin.",
+              "en": "Use the eight trusted sources below to verify game compatibility, track Proton versions and reach community solutions. Make a habit of checking current ProtonDB and anti-cheat records before buying."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://www.protondb.com/",
+                "external": true,
+                "label": "ProtonDB",
+                "text": {
+                  "tr": "Oyun başına topluluk uyumluluk raporları ve önerilen Proton sürümleri.",
+                  "en": "Community compatibility reports and recommended Proton versions per game."
+                }
+              },
+              {
+                "href": "https://areweanticheatyet.com/",
+                "external": true,
+                "label": "Are We Anti-Cheat Yet?",
+                "text": {
+                  "tr": "Oyunların anti-cheat destek durumunu ve nedenlerini güncel olarak izler.",
+                  "en": "Tracks anti-cheat support status and reasons for games."
+                }
+              },
+              {
+                "href": "https://github.com/ValveSoftware/Proton",
+                "external": true,
+                "label": "ValveSoftware/Proton (GitHub)",
+                "text": {
+                  "tr": "Proton kaynak kodu, sürüm notları ve sorun takibi.",
+                  "en": "Proton source code, release notes and issue tracking."
+                }
+              },
+              {
+                "href": "https://github.com/GloriousEggroll/proton-ge-custom",
+                "external": true,
+                "label": "Proton GE Custom (GitHub)",
+                "text": {
+                  "tr": "Topluluk yamaları içeren Proton GE sürümlerinin resmî deposu.",
+                  "en": "Official repository for Proton GE builds with community patches."
+                }
+              },
+              {
+                "href": "https://www.winehq.org/",
+                "external": true,
+                "label": "WineHQ",
+                "text": {
+                  "tr": "Wine projesinin resmî sitesi, belgeleri ve uygulama veritabanı.",
+                  "en": "Official Wine project site, documentation and application database."
+                }
+              },
+              {
+                "href": "https://lutris.net/",
+                "external": true,
+                "label": "Lutris",
+                "text": {
+                  "tr": "Kurulum betikleri, oyun kütüphanesi ve topluluk veritabanı.",
+                  "en": "Install scripts, game library and community database."
+                }
+              },
+              {
+                "href": "https://heroicgameslauncher.com/",
+                "external": true,
+                "label": "Heroic Games Launcher",
+                "text": {
+                  "tr": "Epic, GOG ve Amazon oyunlarını Linux'ta yönetmek için açık kaynak başlatıcı.",
+                  "en": "Open-source launcher for managing Epic, GOG and Amazon games on Linux."
+                }
+              },
+              {
+                "href": "https://www.pcgamingwiki.com/wiki/Home",
+                "external": true,
+                "label": "PCGamingWiki",
+                "text": {
+                  "tr": "Oyunların motoru, DRM, anti-cheat ve sorun giderme notları.",
+                  "en": "Game engine, DRM, anti-cheat and troubleshooting notes."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "linux-game-console",
+    "order": 20,
+    "category": "gaming",
+    "icon": "monitor",
+    "tone": "teal",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 24,
+    "level": {
+      "tr": "Başlangıç",
+      "en": "Beginner"
+    },
+    "title": {
+      "tr": "Linux'u Oyun Konsoluna Çevir: Bazzite, ChimeraOS, Steam Game Mode ve EmuDeck Rehberi",
+      "en": "Turn Linux into a Game Console: Bazzite, ChimeraOS, Steam Game Mode and EmuDeck Guide"
+    },
+    "summary": {
+      "tr": "Eski bir masaüstü, mini PC veya el konsolunu koltukta oynanan gerçek bir oyun konsoluna dönüştürmek için eksiksiz rehber: Bazzite ve ChimeraOS kurulumu, Steam Game Mode, kontrolcü, EmuDeck ve RetroArch ile emülasyon, Moonlight/Sunshine yayını, bakım ve sorun giderme.",
+      "en": "A complete guide to turning an old desktop, mini PC or handheld into a real couch game console: installing Bazzite and ChimeraOS, Steam Game Mode, controllers, emulation with EmuDeck and RetroArch, Moonlight/Sunshine streaming, maintenance and troubleshooting."
+    },
+    "highlights": {
+      "tr": [
+        "Bazzite, ChimeraOS, SteamOS ve emülasyon dağıtımlarının karşılaştırması",
+        "USB hazırlama, kurulum, Steam Game Mode ve ilk oyun deneyimi",
+        "EmuDeck, RetroArch, Steam ROM Manager ve yasal ROM yönetimi",
+        "Kontrolcü, televizyon yayını, bakım ve sık sorunların çözümü"
+      ],
+      "en": [
+        "Bazzite, ChimeraOS, SteamOS and emulation distros compared",
+        "USB preparation, installation, Steam Game Mode and first-game experience",
+        "EmuDeck, RetroArch, Steam ROM Manager and legal ROM management",
+        "Controllers, TV streaming, maintenance and common fixes"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Oyun",
+        "Bazzite",
+        "ChimeraOS",
+        "EmuDeck",
+        "Konsol",
+        "RetroArch"
+      ],
+      "en": [
+        "Linux",
+        "Gaming",
+        "Bazzite",
+        "ChimeraOS",
+        "EmuDeck",
+        "Console",
+        "RetroArch"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-console",
+        "icon": "gamepad-2",
+        "title": {
+          "tr": "Neden Linux'u oyun konsoluna çevirelim?",
+          "en": "Why turn Linux into a game console?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kullanılmayan bir masaüstü, ucuz bir mini PC veya el konsolu, doğru yazılımla televizyona bağlanan gerçek bir oyun konsoluna dönüşebilir. Tek tuşla açılan Steam Game Mode, kontrolcüyle gezinme, büyük ekranda oyun ve emülasyon kütüphanesi; bütün bunlar ücretsiz ve açık kaynak tabanlı bir sistemde mümkün. Ayrıca cihaz sizin kontrolünüzde kalır: mağaza kilidi yok, reklam yok, istediğiniz emülatörü ve medya uygulamasını kurabilirsiniz.",
+              "en": "An unused desktop, a cheap mini PC or a handheld can become a real TV-connected game console with the right software. Steam Game Mode that boots into a controller-friendly interface, big-screen gaming and an emulation library are all possible on a free, open-source-based system. The device stays under your control too: no store lock-in, no ads, and you can install the emulators and media apps you want."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Cihaz",
+                "Avantaj",
+                "Dikkat"
+              ],
+              "en": [
+                "Device",
+                "Advantage",
+                "Caveat"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Eski masaüstü + ekran kartı",
+                  "Evdeki parçayı değerlendirir; güçlü olabilir",
+                  "Gürültü, elektrik tüketimi, boyut"
+                ],
+                [
+                  "Mini PC (Ryzen/Intel)",
+                  "Sessiz, küçük, düşük güç",
+                  "Ağır AAA oyunlarda GPU sınırı; RAM/soğutma kontrolü"
+                ],
+                [
+                  "El konsolu (Steam Deck, ROG Ally vb.)",
+                  "Taşınabilir; TV'ye bağlanabilir",
+                  "Bazı modellerde çift önyükleme ve sürücü uğraşı"
+                ],
+                [
+                  "Raspberry Pi / ARM",
+                  "Düşük güç, retro emülasyon ve medya",
+                  "Modern PC oyunları ve Steam sınırlı"
+                ]
+              ],
+              "en": [
+                [
+                  "Old desktop + GPU",
+                  "Reuses existing parts; can be powerful",
+                  "Noise, power draw, size"
+                ],
+                [
+                  "Mini PC (Ryzen/Intel)",
+                  "Quiet, small, low power",
+                  "GPU limits on heavy AAA titles; check RAM/cooling"
+                ],
+                [
+                  "Handheld (Steam Deck, ROG Ally, etc.)",
+                  "Portable; can connect to a TV",
+                  "Dual boot and drivers can be fiddly on some models"
+                ],
+                [
+                  "Raspberry Pi / ARM",
+                  "Low power, retro emulation and media",
+                  "Modern PC games and Steam are limited"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Konsol deneyimi masaüstünü silmek zorunda değil",
+              "en": "A console experience does not have to erase the desktop"
+            },
+            "text": {
+              "tr": "Bazzite'nin masaüstü sürümü hem normal masaüstü hem Steam Game Mode sunar. Yalnızca koltuktan oyun oynayacaksanız ChimeraOS gibi daha kapalı bir konsol deneyimi seçebilir, isterseniz ikisini çift önyüklemeyle yan yana kurabilirsiniz.",
+              "en": "The desktop edition of Bazzite offers both a normal desktop and Steam Game Mode. If you only want couch gaming, choose a more appliance-like console experience such as ChimeraOS, or dual-boot both."
+            }
+          }
+        ]
+      },
+      {
+        "id": "choose-os",
+        "icon": "layers",
+        "title": {
+          "tr": "Hangi sistem: Bazzite, ChimeraOS, SteamOS veya emülasyon dağıtımı?",
+          "en": "Which system: Bazzite, ChimeraOS, SteamOS or an emulation distro?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Konsol için en yaygın seçenekler Bazzite ve ChimeraOS'tur. Bazzite, Fedora Atomik tabanlıdır; AMD, Intel ve NVIDIA kartlarda çalışır, masaüstü ve el konsolu görünümleri vardır ve sistem güncellemelerini atomik olarak geri alabilir. ChimeraOS ise doğrudan televizyona bağlanan, Steam Big Picture/Game Mode ile açılan daha yalın bir konsol sistemi sunar; öncelikle AMD ve Intel GPU'lara odaklanır. SteamOS resmî olarak Steam Deck ve Valve donanımıyla gelir; masaüstü PC'lere resmî genel kurulum imajı sınırlıdır.",
+              "en": "The most common console choices are Bazzite and ChimeraOS. Bazzite is based on Fedora Atomic; it works on AMD, Intel and NVIDIA cards, offers desktop and handheld images, and can roll back system updates atomically. ChimeraOS provides a leaner console system that boots into Steam Big Picture/Game Mode on a TV and focuses primarily on AMD and Intel GPUs. SteamOS ships officially with Steam Deck and Valve hardware; official general-purpose PC installer images are limited."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Sistem",
+                "Taban",
+                "Kimler için?",
+                "Artı / eksi"
+              ],
+              "en": [
+                "System",
+                "Base",
+                "Best for",
+                "Pros / cons"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Bazzite",
+                  "Fedora Atomic",
+                  "Hem masaüstü hem konsol; NVIDIA dahil",
+                  "Geri alma, geniş donanım; Fedora öğrenme eğrisi"
+                ],
+                [
+                  "ChimeraOS",
+                  "Arch tabanlı",
+                  "Sadece TV'ye bağlı oyun konsolu",
+                  "Basit, kutudan konsol; sınırlı masaüstü, AMD/Intel odaklı"
+                ],
+                [
+                  "SteamOS",
+                  "Arch tabanlı",
+                  "Steam Deck ve uyumlu el konsolları",
+                  "Resmî destek; genel PC'lerde resmî kurulum sınırlı"
+                ],
+                [
+                  "Batocera / Recalbox",
+                  "Özel",
+                  "Retro emülasyon ve medya kutusu",
+                  "Emülasyon için harika; modern PC oyunları sınırlı"
+                ],
+                [
+                  "Normal dağıtım + Steam",
+                  "Herhangi biri",
+                  "Masaüstünü de aktif kullanacaklar",
+                  "Esnek; konsol deneyimi elle kurulur"
+                ]
+              ],
+              "en": [
+                [
+                  "Bazzite",
+                  "Fedora Atomic",
+                  "Both desktop and console; includes NVIDIA",
+                  "Rollbacks, broad hardware; Fedora learning curve"
+                ],
+                [
+                  "ChimeraOS",
+                  "Arch-based",
+                  "Dedicated TV game console",
+                  "Simple console out of the box; limited desktop, AMD/Intel focus"
+                ],
+                [
+                  "SteamOS",
+                  "Arch-based",
+                  "Steam Deck and supported handhelds",
+                  "Official support; general PC installer is limited"
+                ],
+                [
+                  "Batocera / Recalbox",
+                  "Custom",
+                  "Retro emulation and media box",
+                  "Great for emulation; limited modern PC games"
+                ],
+                [
+                  "Regular distro + Steam",
+                  "Any distro",
+                  "People who also use a desktop",
+                  "Flexible; console experience needs manual setup"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "NVIDIA kartınız varsa Bazzite ile başlayın",
+              "en": "If you have an NVIDIA card, start with Bazzite"
+            },
+            "text": {
+              "tr": "ChimeraOS ve bazı konsol dağıtımları NVIDIA için sınırlı destek sunar. NVIDIA GPU'lu bir sistemde Bazzite'nin NVIDIA imajı daha az sürpriz çıkarır. AMD APU'lu mini PC'lerde iki sistem de genellikle iyi çalışır.",
+              "en": "ChimeraOS and some console distros offer limited NVIDIA support. On a system with an NVIDIA GPU, Bazzite's NVIDIA image causes fewer surprises. On AMD APU mini PCs, both systems usually work well."
+            }
+          }
+        ]
+      },
+      {
+        "id": "hardware",
+        "icon": "cpu",
+        "title": {
+          "tr": "Donanım seçimi ve hazırlık",
+          "en": "Hardware choice and preparation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu kurulum için elinizdeki masaüstünü veya yeni bir mini PC'yi değerlendirebilirsiniz. Modern PC oyunları için giriş seviyesi bile olsa ayrı bir GPU ya da güçlü bir APU (örneğin Ryzen 6000/7000/8000 serisi) gerekir. Retro emülasyon için çok daha mütevazı donanım yeterlidir. Kurulumdan önce mevcut verilerinizi yedekleyin; sistem diski silinecektir.",
+              "en": "You can use an existing desktop or a new mini PC. Modern PC games need a dedicated GPU or a strong APU (such as Ryzen 6000/7000/8000 series), even at entry level. Retro emulation needs far more modest hardware. Back up existing data before installation; the system disk will be erased."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Cihazda en az 8 GB RAM (tercihen 16 GB) ve 64 GB+ depolama var.",
+                "en": "The device has at least 8 GB RAM (preferably 16 GB) and 64 GB+ storage."
+              },
+              {
+                "tr": "Grafik birimi Bazzite/ChimeraOS tarafından destekleniyor (AMD/Intel/NVIDIA kontrol edildi).",
+                "en": "The GPU is supported by Bazzite/ChimeraOS (AMD/Intel/NVIDIA checked)."
+              },
+              {
+                "tr": "USB klavye/fare ve bir oyun kontrolcüsü hazır.",
+                "en": "A USB keyboard/mouse and a game controller are ready."
+              },
+              {
+                "tr": "Kurulum USB'si için 8 GB+ bellek ve önemli verilerin yedeği var.",
+                "en": "There is an 8 GB+ USB drive for installation and a backup of important data."
+              },
+              {
+                "tr": "Hedef diski ve varsa Windows çift önyükleme planını belirledim.",
+                "en": "I identified the target disk and any Windows dual-boot plan."
+              },
+              {
+                "tr": "Televizyon/monitör bağlantısı ve ses çıkışı (HDMI) hazır.",
+                "en": "TV/monitor connection and audio output (HDMI) are ready."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kontrolcü seçimi deneyimi doğrudan etkiler. Xbox kablolu/kablosuz kolları, DualSense/DualShock 4, 8BitDo ve Switch Pro kolları Linux çekirdeğinde genellikle tanınır; bazı kablosuz modeller için ek sürücü veya Bluetooth ayarı gerekebilir. Steam Input çoğu oyunun kontrolcü desteğini kendiliğinden düzeltir.",
+              "en": "Controller choice directly affects the experience. Wired/wireless Xbox controllers, DualSense/DualShock 4, 8BitDo and Switch Pro controllers are generally recognised by the Linux kernel; some wireless models may need an extra driver or Bluetooth configuration. Steam Input fixes controller support for most games automatically."
+            }
+          }
+        ]
+      },
+      {
+        "id": "install-bazzite",
+        "icon": "download",
+        "title": {
+          "tr": "Bazzite kurulumu: USB'den konsola",
+          "en": "Installing Bazzite: from USB to console"
+        },
+        "blocks": [
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "Bazzite'nin resmî indirme sayfasından cihazınıza uygun imajı seçin: masaüstü veya el konsolu, AMD/Intel veya NVIDIA.",
+                "en": "On Bazzite's official download page choose the image for your device: desktop or handheld, AMD/Intel or NVIDIA."
+              },
+              {
+                "tr": "İndirdiğiniz ISO dosyasının SHA-256 özetini indirme sayfasındaki değerle karşılaştırın.",
+                "en": "Compare the SHA-256 checksum of the downloaded ISO with the value on the download page."
+              },
+              {
+                "tr": "ISO'yu Ventoy, balenaEtcher veya Fedora Media Writer ile USB'ye yazın; USB'deki veriler silinecek.",
+                "en": "Write the ISO to a USB drive with Ventoy, balenaEtcher or Fedora Media Writer; USB data will be erased."
+              },
+              {
+                "tr": "Cihazı USB'den başlatın, dil/klavye seçin ve disk bölümlemesini dikkatle seçin.",
+                "en": "Boot from USB, choose language/keyboard and select disk partitioning carefully."
+              },
+              {
+                "tr": "Kurulum tamamlanınca yeniden başlatın, Steam hesabınızda oturum açın ve ilk güncellemeleri alın.",
+                "en": "When installation finishes, reboot, sign in to Steam and apply initial updates."
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "ISO doğrulama ve USB yazma (Linux istemcide)",
+              "en": "Verifying the ISO and writing USB (on a Linux client)"
+            },
+            "text": "# Verify the downloaded image before writing it to a USB drive\nsha256sum ~/Downloads/bazzite-*.iso\n\n# Write to /dev/sdX with dd (replace sdX; this ERASES the target USB)\nlsblk\nsudo dd if=~/Downloads/bazzite-*.iso of=/dev/sdX bs=4M status=progress conv=fsync\n\n# Or use a graphical writer such as Fedora Media Writer / balenaEtcher / Ventoy",
+            "note": {
+              "tr": "`dd` hedefini yanlış seçmek disk verisini geri dönüşü olmadan siler. `lsblk` çıktısından USB'nin adını doğrulayın; `of=/dev/sdX` yerine yanlışlıkla sistem diskini yazmayın.",
+              "en": "`dd` with the wrong target erases disk data irreversibly. Confirm the USB device name from `lsblk`; never write to the system disk by mistake."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Kurulum öncesi BitLocker ve veri yedeği",
+              "en": "BitLocker and data backups before installation"
+            },
+            "text": {
+              "tr": "Windows kuracağınız diski küçültüp yanına Linux kuracaksanız BitLocker kurtarma anahtarınızı kaydedin ve disk bölümlerini yedekleyin. Yalnızca konsol kuracaksanız bile oyun kayıtları ve kişisel dosyalar başka bir diske kopyalanmış olmalı.",
+              "en": "If you will shrink the Windows disk and install Linux alongside it, save your BitLocker recovery key and back up partitions. Even for a console-only build, copy game saves and personal files to another drive first."
+            }
+          }
+        ]
+      },
+      {
+        "id": "first-boot",
+        "icon": "monitor",
+        "title": {
+          "tr": "İlk açılış, Steam Game Mode ve kontrolcü",
+          "en": "First boot, Steam Game Mode and controller"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "İlk açılışta Bazzite sizi masaüstüne veya doğrudan Steam Game Mode'a alabilir. Masaüstünde güncellemeleri tamamlayın, Steam'e giriş yapın ve Ayarlar → Uyumluluk'tan Steam Play'i etkinleştirin. Game Mode'a geçtiğinizde arayüz tamamen kontrolcüyle kullanılabilir hale gelir; oyun kütüphanesi, mağaza ve ayarlar büyük ekran için düzenlenmiştir. Klavye/fare gerekirse masaüstüne dönmek için Steam menüsündeki 'Masaüstüne Geç' seçeneğini kullanın.",
+              "en": "On first boot Bazzite may take you to the desktop or straight into Steam Game Mode. On the desktop, finish updates, sign in to Steam and enable Steam Play under Settings → Compatibility. In Game Mode the interface becomes fully controller-friendly; library, store and settings are arranged for a big screen. If you need keyboard/mouse, use 'Switch to Desktop' in the Steam menu to return to the desktop."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Kontrolcü ve sistem durumunu doğrulama",
+              "en": "Checking controller and system status"
+            },
+            "text": "# List connected input devices and test a controller\nlsusb\nsudo evtest\n\n# Bluetooth controller pairing (enter bluetoothctl, then run these)\nbluetoothctl\n# power on\n# agent on\n# default-agent\n# scan on\n# pair <MAC_ADDRESS>\n# trust <MAC_ADDRESS>\n# connect <MAC_ADDRESS>\n\n# Check GPU/driver and system information\nlspci -k | grep -EA3 'VGA|3D|Display'\nfastfetch 2>/dev/null || neofetch 2>/dev/null || true",
+            "note": {
+              "tr": "`evtest` ve `bluetoothctl` sırasıyla komut satırı araçlarıdır; `bluetoothctl` içindeki komutları etkileşimli olarak yazmanız gerekir. Kablosuz kontrolcü gecikmesi sorun olursa kablolu bağlantı veya 2.4 GHz alıcı daha kararlı olur.",
+              "en": "`evtest` and `bluetoothctl` are command-line tools; commands inside `bluetoothctl` must be typed interactively. If wireless controller latency is a problem, a wired connection or 2.4 GHz dongle is more stable."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Steam Game Mode'da oyun başına Proton sürümünü, çözünürlüğü, FSR ölçeklemesini ve kontrolcü düzenini ayarlayabilirsiniz. Game Mode'un kendi ekran görüntüsü/kayıt araçları ve performans katmanı (MangoHud) da bulunur. İlk oyunda büyük bir indirme yapmadan önce küçük bir ücretsiz oyun veya mevcut kütüphanenizden bir yapıtla sistemin sesini, kontrolcüsünü ve ağ bağlantısını test edin.",
+              "en": "In Steam Game Mode you can configure per-game Proton version, resolution, FSR scaling and controller layout. Game Mode also has its own screenshot/recording tools and performance overlay (MangoHud). Before a large download, test audio, controller and networking with a small free game or an existing library title."
+            }
+          }
+        ]
+      },
+      {
+        "id": "chimeraos",
+        "icon": "server",
+        "title": {
+          "tr": "ChimeraOS: yalnızca koltuk için daha yalın bir alternatif",
+          "en": "ChimeraOS: a leaner couch-only alternative"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "ChimeraOS, açıldığında doğrudan Steam Game Mode'a giren ve masaüstünü arka planda bırakan bir konsol işletim sistemidir. Kurulumu Bazzite'e benzer: resmî ISO'yu USB'ye yazıp başlatın, diski seçin ve kurulumu tamamlayın. Güncellemeleri otomatik yönetir; bu yüzden cihazı bir konsol gibi kullanıp yazılımla uğraşmamak isteyenler için uygundur. Ancak dosya yöneticisi, tarayıcı veya ofis gibi masaüstü işleri ikincil plandadır ve NVIDIA desteği Bazzite kadar geniş değildir.",
+              "en": "ChimeraOS is a console operating system that boots straight into Steam Game Mode and keeps the desktop in the background. Installation is similar to Bazzite: write the official ISO to USB, boot, choose the disk and finish setup. It manages updates automatically, making it suitable for people who want a console-like appliance without tinkering. However, desktop tasks such as file management, browsing or office work are secondary, and NVIDIA support is not as broad as Bazzite's."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "İhtiyaç",
+                "Bazzite",
+                "ChimeraOS"
+              ],
+              "en": [
+                "Need",
+                "Bazzite",
+                "ChimeraOS"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Masaüstüne de erişim",
+                  "Evet, tam masaüstü",
+                  "Sınırlı, konsol odaklı"
+                ],
+                [
+                  "NVIDIA GPU",
+                  "Resmî imajlarla desteklenir",
+                  "Öncelikli değil; uyumluluğu kontrol edin"
+                ],
+                [
+                  "Otomatik geri alma",
+                  "Atomik güncelleme ve rollback",
+                  "Sınırlı"
+                ],
+                [
+                  "Kurulum kolaylığı",
+                  "Grafik kurulum, seçenek bol",
+                  "Daha yalın, hızlı konsol kurulumu"
+                ]
+              ],
+              "en": [
+                [
+                  "Access to desktop",
+                  "Yes, full desktop",
+                  "Limited, console-focused"
+                ],
+                [
+                  "NVIDIA GPU",
+                  "Supported with official images",
+                  "Not a priority; check compatibility"
+                ],
+                [
+                  "Automatic rollback",
+                  "Atomic updates and rollback",
+                  "Limited"
+                ],
+                [
+                  "Ease of installation",
+                  "Graphical installer, many options",
+                  "Leaner, faster console setup"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "İkisini denemek için ayrı USB kullanın",
+              "en": "Use separate USBs to try both"
+            },
+            "text": {
+              "tr": "Karar vermeden önce iki sistemi de canlı USB veya ayrı bir diske kurarak deneyebilirsiniz. Wi-Fi, ses, kontrolcü ve uyku modu sizin donanımınızda nasıl çalışıyorsa kararınızı buna göre verin.",
+              "en": "Before deciding, try both systems from a live USB or a separate disk. Base your choice on how Wi-Fi, audio, controllers and suspend behave on your specific hardware."
+            }
+          }
+        ]
+      },
+      {
+        "id": "emulation-emudeck",
+        "icon": "archive",
+        "title": {
+          "tr": "EmuDeck, RetroArch ve retro oyun kütüphanesi",
+          "en": "EmuDeck, RetroArch and a retro game library"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Linux konsolunun en güçlü yanlarından biri retro emülasyondur. EmuDeck, RetroArch çekirdeklerini, bağımsız emülatörleri, Steam ROM Manager'i ve kontrolcü profillerini tek bir kurulumda düzenler. Kurulumdan sonra oyunlarınızı Steam kütüphanesine kapak resimleriyle ekleyebilir, televizyondan kontrolcüyle açabilirsiniz. Emülatörler yasal olarak kendi kasetlerinizden/disc'lerinizden aldığınız yedeklerle kullanılmalıdır; internetten ROM indirmek birçok ülkede telif hakkı ihlalidir.",
+              "en": "Retro emulation is one of the strongest sides of a Linux console. EmuDeck organises RetroArch cores, standalone emulators, Steam ROM Manager and controller profiles in one setup. After installation you can add your games to the Steam library with cover art and launch them with a controller from the TV. Emulators should legally be used with backups made from your own cartridges/discs; downloading ROMs from the internet is copyright infringement in many countries."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Sistem / araç",
+                "Ne sağlar?",
+                "Not"
+              ],
+              "en": [
+                "System / tool",
+                "What it provides",
+                "Note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "RetroArch + libretro çekirdekleri",
+                  "Tek arayüzde onlarca retro sistem",
+                  "Çekirdek güncellemelerini takip edin"
+                ],
+                [
+                  "EmuDeck",
+                  "Kurulum, yapılandırma, Steam entegrasyonu",
+                  "Hangi sistemlerin kurulacağını siz seçersiniz"
+                ],
+                [
+                  "Steam ROM Manager",
+                  "ROM'ları kapak resimleriyle Steam'e ekler",
+                  "Yanlış eşleşmeleri elle düzeltin"
+                ],
+                [
+                  "Bağımsız emülatörler",
+                  "Dolphin, PCSX2, PPSSPP, MAME vb.",
+                  "BIOS ve ayar gereksinimlerini kontrol edin"
+                ]
+              ],
+              "en": [
+                [
+                  "RetroArch + libretro cores",
+                  "Dozens of retro systems in one UI",
+                  "Keep core updates under control"
+                ],
+                [
+                  "EmuDeck",
+                  "Install, configuration, Steam integration",
+                  "You choose which systems to install"
+                ],
+                [
+                  "Steam ROM Manager",
+                  "Adds ROMs to Steam with artwork",
+                  "Fix mismatches manually"
+                ],
+                [
+                  "Standalone emulators",
+                  "Dolphin, PCSX2, PPSSPP, MAME, etc.",
+                  "Check BIOS and configuration requirements"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "EmuDeck kurulumu ve ROM klasörü",
+              "en": "Installing EmuDeck and the ROM folder"
+            },
+            "text": "# Download EmuDeck from its official site and run the installer.\n# On Linux it can also be installed with the official AppImage/script from emudeck.com.\n# After installation, keep legally dumped ROMs in the EmuDeck folders:\n#   ~/Emulation/roms/<system>/\n#   ~/Emulation/bios/\n# Never download BIOS files from random sites; dump them from your own hardware.\n\n# Example: list the systems EmuDeck created\nls ~/Emulation/roms/ 2>/dev/null\n\n# Verify controller input before configuring emulator hotkeys\nsudo evtest",
+            "note": {
+              "tr": "ROM ve BIOS dosyaları için kaynak ve lisansı mutlaka doğrulayın. Switch, PS3 gibi daha yeni sistemlerde emülatörlerin yasal durumu ve güncelliği değişebilir; resmî proje belgelerini kontrol edin.",
+              "en": "Always verify the source and licence of ROM and BIOS files. For newer systems such as Switch or PS3, the legal status and maintenance of emulators change; check official project documentation."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "ROM sitelerinden gelen dosyalara güvenmeyin",
+              "en": "Do not trust files from random ROM sites"
+            },
+            "text": {
+              "tr": "Rastgele ROM siteleri zararlı yazılım veya bozuk imaj dağıtabilir. Kendi oyunlarınızdan yasal yolla çıkardığınız yedekleri kullanın; emülatör ve BIOS dosyalarını yalnızca resmî proje kaynaklarından indirin.",
+              "en": "Random ROM sites can distribute malware or corrupted images. Use backups legally dumped from your own games; download emulators and BIOS files only from official project sources."
+            }
+          }
+        ]
+      },
+      {
+        "id": "controller-streaming",
+        "icon": "gamepad-2",
+        "title": {
+          "tr": "Kontrolcü, televizyon ve yayın (Moonlight/Sunshine)",
+          "en": "Controllers, TV and streaming (Moonlight/Sunshine)"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Konsol deneyiminin olmazsa olmazı kontrolcüdür. Steam Input, Xbox, PlayStation, Switch Pro ve 8BitDo kollarını oyun başına eşleyebilir; bazı oyunlar için topluluk kontrolcü profillerini kullanabilirsiniz. Kablosuz bağlantıda Bluetooth menzili ve gecikme sorun olursa USB-C kablosu veya 2.4 GHz alıcı daha iyi sonuç verir. Televizyona bağlıyken sesin HDMI'dan çıktığından ve ekranın doğru yenileme hızında çalıştığından emin olun.",
+              "en": "A controller is essential to the console experience. Steam Input can map Xbox, PlayStation, Switch Pro and 8BitDo pads per game, and community controller profiles exist for some titles. If Bluetooth range or latency is a problem, a USB-C cable or 2.4 GHz receiver works better. With a TV, confirm audio is going through HDMI and the display is running at the right refresh rate."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Daha güçlü bir oyun bilgisayarınız varsa veya konsolda ağır oyunları başka bir makineden oynamak istiyorsanız Moonlight/Sunshine ikilisi işinize yarar. Sunshine, Windows veya Linux'taki oyun bilgisayarında yayın sunucusu olur; Moonlight ise konsolda istemci olarak çalışır. Böylece düşük güçlü mini PC'yi yalnızca 'ekran ve kontrolcü' olarak kullanabilirsiniz.",
+              "en": "If you have a stronger gaming PC, or want to play heavy titles streamed from another machine, Moonlight/Sunshine is useful. Sunshine runs as the streaming host on a Windows or Linux gaming PC; Moonlight runs as the client on the console. This lets a low-power mini PC act purely as a screen and controller."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "İşlev",
+                "Araç",
+                "Not"
+              ],
+              "en": [
+                "Function",
+                "Tool",
+                "Note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Kontrolcü eşleme",
+                  "Steam Input",
+                  "Oyun başına düzenleme ve topluluk profilleri"
+                ],
+                [
+                  "Oyun yayını",
+                  "Sunshine + Moonlight",
+                  "Ana makinede yüksek bit hızı ve düşük gecikme ayarı"
+                ],
+                [
+                  "Medya merkezi",
+                  "Kodi / Jellyfin",
+                  "Dizi/film ve müzik için TV arayüzü"
+                ],
+                [
+                  "Ekran / uyku",
+                  "HDMI-CEC, otomatik giriş",
+                  "Destek donanıma bağlıdır; televizyon kumandasıyla uyandırma"
+                ]
+              ],
+              "en": [
+                [
+                  "Controller mapping",
+                  "Steam Input",
+                  "Per-game layout and community profiles"
+                ],
+                [
+                  "Game streaming",
+                  "Sunshine + Moonlight",
+                  "Tune bitrate and latency on the host"
+                ],
+                [
+                  "Media centre",
+                  "Kodi / Jellyfin",
+                  "TV interface for shows, films and music"
+                ],
+                [
+                  "Display / suspend",
+                  "HDMI-CEC, auto-login",
+                  "Hardware-dependent; wake with TV remote"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Konsolu yatarken açık bırakmayın",
+              "en": "Do not leave the console running idle"
+            },
+            "text": {
+              "tr": "Uyku modu, televizyon kapandığında sistemi uyutabilir veya enerji tasarrufu sağlar. Bazzite ve ChimeraOS'ta uyku/uyandırma davranışını kendi donanımınızda test edin; bazı Wi-Fi ve Bluetooth yongaları uykudan sonra yeniden bağlanmayabilir.",
+              "en": "Suspend can put the system to sleep when the TV turns off or save energy. Test suspend/resume behaviour on your hardware with Bazzite and ChimeraOS; some Wi-Fi and Bluetooth chips may fail to reconnect after wake."
+            }
+          }
+        ]
+      },
+      {
+        "id": "media-family",
+        "icon": "users",
+        "title": {
+          "tr": "Medya, aile kullanımı ve çocuk modu",
+          "en": "Media, family use and kid mode"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Linux konsolunuz aynı zamanda bir medya merkezi olabilir: Kodi ile yerel film/müzik arşivi, Jellyfin istemcisiyle ev sunucunuzdaki medya, Spotify yerine açık kaynak müzik oynatıcıları veya YouTube istemcileri kullanabilirsiniz. Çocuklar için ayrı Steam hesapları, ebeveyn denetimleri ve sınırlı oturumlar düşünebilirsiniz. Oyun kayıtlarınızı ve emülasyon arşivinizi düzenli olarak yedeklemek, aile bireylerinin yanlışlıkla silmesine karşı da koruma sağlar.",
+              "en": "Your Linux console can also be a media centre: use Kodi for a local film/music library, a Jellyfin client for media on your home server, open-source music players instead of Spotify, or YouTube clients. For children, consider separate Steam accounts, parental controls and limited sessions. Backing up saves and your emulation archive regularly also protects against accidental deletion by family members."
+            }
+          },
+          {
+            "type": "links",
+            "title": {
+              "tr": "Ev sunucusu ve medya için ilgili rehber",
+              "en": "Related guide for home servers and media"
+            },
+            "items": [
+              {
+                "href": "article.html?id=build-your-own-home-server",
+                "external": false,
+                "label": {
+                  "tr": "Kendi ev sunucunu kur",
+                  "en": "Build your own home server"
+                },
+                "text": {
+                  "tr": "Jellyfin, Nextcloud ve yedekleme ile ev medya/oyun arşivi",
+                  "en": "Jellyfin, Nextcloud and backups for a home media/game archive"
+                }
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Çocuk hesaplarında ödeme bilgisi bırakmayın",
+              "en": "Do not leave payment details on child accounts"
+            },
+            "text": {
+              "tr": "Steam hesabında kayıtlı kart veya cüzdan bakiyesi varsa çocukların yanlışlıkla oyun satın almasını engellemek için Steam Family/Parental Controls özelliklerini kullanın ve ekran süresi kurallarını konuşun.",
+              "en": "If a Steam account has a saved card or wallet balance, use Steam Family/Parental Controls to prevent accidental purchases by children and agree on screen-time rules."
+            }
+          }
+        ]
+      },
+      {
+        "id": "maintenance",
+        "icon": "activity",
+        "title": {
+          "tr": "Güncelleme, geri alma ve bakım",
+          "en": "Updates, rollbacks and maintenance"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Konsol cihazları uzun süre kapalı kalıp açıldığında güncelleme yığabilir. Bazzite'da sistem güncellemelerini düzenli aralıklarla yapın, büyük güncellemeden önce önemli kayıtları yedekleyin. Atomik sistemlerde sorun çıkarsa önceki sürüme dönmek mümkündür; ancak kişisel dosyalar, oyun kayıtları ve `/home` verileri geri alma kapsamında değildir. ChimeraOS da otomatik güncelleme yapar; konsolu asla güncelleme sırasında zorla kapatmayın.",
+              "en": "Console devices may accumulate updates when left off for a long time. Apply system updates regularly on Bazzite and back up important saves before major updates. Atomic systems allow returning to a previous deployment if something breaks; personal files, saves and `/home` data are not restored by a rollback. ChimeraOS also updates automatically; never hard-power-off during an update."
+            }
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "tr": "Oyun kayıtlarını ve emülasyon ROM/BIOS arşivini harici diske veya ev sunucusuna yedekleyin.",
+                "en": "Back up game saves and the emulation ROM/BIOS archive to an external drive or home server."
+              },
+              {
+                "tr": "Depolama alanı dolduğunda shader önbelleğini ve eski oyun kurulumlarını temizleyin.",
+                "en": "When storage fills up, clear shader caches and remove old game installs."
+              },
+              {
+                "tr": "Cihazın havalandırmasını tozdan temizleyin; sıcaklık ve fan sesini izleyin.",
+                "en": "Clean dust from the vents; monitor temperatures and fan noise."
+              },
+              {
+                "tr": "Büyük güncellemelerden sonra kontrolcü, ses ve Wi-Fi'yi kontrol edin.",
+                "en": "After major updates, check controller, audio and Wi-Fi."
+              },
+              {
+                "tr": "Disk şifrelemesi gerekiyorsa kurulum sırasında etkinleştirin; sonradan taşınan veriler şifresiz kalabilir.",
+                "en": "If disk encryption is required, enable it during installation; data copied later may remain unencrypted."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sık sorunlar ve çözümleri",
+          "en": "Common problems and fixes"
+        },
+        "blocks": [
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Sorun",
+                "Olası neden",
+                "Çözüm"
+              ],
+              "en": [
+                "Problem",
+                "Likely cause",
+                "Fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Siyah ekran / görüntü yok",
+                  "Yanlış GPU imajı, çözünürlük veya HDMI",
+                  "Uygun imajı kontrol edin, televizyon girişini ve kabloyu değiştirin"
+                ],
+                [
+                  "Ses gelmiyor",
+                  "Ses çıkışı yanlış cihazda",
+                  "Ayarlar → Ses'ten HDMI/DisplayPort çıkışını seçin"
+                ],
+                [
+                  "Kontrolcü çalışmıyor",
+                  "Bluetooth eşleşmesi veya Steam Input kapalı",
+                  "Kablolu bağlayın, `evtest` ile doğrulayın, Steam Input'u açın"
+                ],
+                [
+                  "Wi-Fi bağlanmıyor",
+                  "Sürücü/firmware veya uyku sonrası sorun",
+                  "Kablolu Ethernet deneyin, güncelleme ve uyku ayarını kontrol edin"
+                ],
+                [
+                  "Emülatör BIOS hatası",
+                  "Eksik veya yanlış BIOS",
+                  "Kendi cihazınızdan yasal BIOS dump'ı alın"
+                ],
+                [
+                  "Oyun düşük FPS",
+                  "Çözünürlük/FSR, sürücü, güç modu",
+                  "Çözünürlüğü düşürün, FSR açın, güncellemeleri yükleyin"
+                ]
+              ],
+              "en": [
+                [
+                  "Black screen / no display",
+                  "Wrong GPU image, resolution or HDMI",
+                  "Check the correct image, TV input and cable"
+                ],
+                [
+                  "No audio",
+                  "Output routed to wrong device",
+                  "Select HDMI/DisplayPort output in Settings → Sound"
+                ],
+                [
+                  "Controller not working",
+                  "Bluetooth pairing or Steam Input off",
+                  "Connect by cable, verify with `evtest`, enable Steam Input"
+                ],
+                [
+                  "Wi-Fi will not connect",
+                  "Driver/firmware or post-suspend issue",
+                  "Try wired Ethernet, check updates and suspend settings"
+                ],
+                [
+                  "Emulator BIOS error",
+                  "Missing or wrong BIOS",
+                  "Use a legal BIOS dump from your own device"
+                ],
+                [
+                  "Low FPS in games",
+                  "Resolution/FSR, driver, power mode",
+                  "Lower resolution, enable FSR, install updates"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Anti-cheat oyunları konsolda da çalışmaz",
+              "en": "Anti-cheat games do not work on the console either"
+            },
+            "text": {
+              "tr": "Bazzite veya ChimeraOS kurmak kernel anti-cheatli oyunların Linux desteğini sihirli biçimde açmaz. Hangi oyunların çalıştığını öğrenmek için Windows oyunları rehberimizdeki ProtonDB ve anti-cheat bölümlerine bakın.",
+              "en": "Installing Bazzite or ChimeraOS does not magically enable Linux support for kernel anti-cheat games. See the ProtonDB and anti-cheat sections in our Windows games guide to learn which titles work."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist",
+        "icon": "list",
+        "title": {
+          "tr": "Konsol kurulum kontrol listesi",
+          "en": "Console setup checklist"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Cihazın GPU'suna uygun Bazzite/ChimeraOS imajını seçtim ve ISO özetini doğruladım.",
+                "en": "I chose the Bazzite/ChimeraOS image matching my GPU and verified the ISO checksum."
+              },
+              {
+                "tr": "Verileri yedekledim, gerekirse Windows için BitLocker kurtarma anahtarını kaydettim.",
+                "en": "I backed up data and saved the BitLocker recovery key for Windows if needed."
+              },
+              {
+                "tr": "Kurulumdan sonra güncellemeleri yaptım ve Steam Game Mode'a giriş yaptım.",
+                "en": "I applied updates after installation and signed in to Steam Game Mode."
+              },
+              {
+                "tr": "Kontrolcüyü test ettim; ses ve Wi-Fi/Ethernet çalışıyor.",
+                "en": "I tested the controller; audio and Wi-Fi/Ethernet work."
+              },
+              {
+                "tr": "İlk oyunu Proton ile çalıştırdım ve performansı kontrol ettim.",
+                "en": "I launched a first game with Proton and checked performance."
+              },
+              {
+                "tr": "EmuDeck kurulumunu yaptım ve yalnızca yasal ROM/BIOS kaynakları kullandım.",
+                "en": "I installed EmuDeck and used only legal ROM/BIOS sources."
+              },
+              {
+                "tr": "Oyun kayıtları ve ROM arşivi için yedekleme düzeni kurdum.",
+                "en": "I set up backups for game saves and the ROM archive."
+              },
+              {
+                "tr": "Uyku/uyandırma, HDMI ses ve aile kullanımı ayarlarını test ettim.",
+                "en": "I tested suspend/resume, HDMI audio and family-use settings."
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "title": {
+              "tr": "İlgili rehberler",
+              "en": "Related guides"
+            },
+            "items": [
+              {
+                "href": "article.html?id=windows-games-on-linux",
+                "external": false,
+                "label": {
+                  "tr": "Windows oyunlarını Linux'ta oynamak",
+                  "en": "Playing Windows games on Linux"
+                },
+                "text": {
+                  "tr": "Hangi oyun çalışır, hangisi kabus olur?",
+                  "en": "Which games work and which are a nightmare?"
+                }
+              },
+              {
+                "href": "article.html?id=linux-gaming-guide",
+                "external": false,
+                "label": {
+                  "tr": "Linux oyun rehberi",
+                  "en": "Linux gaming guide"
+                },
+                "text": {
+                  "tr": "Steam, Proton, Lutris ve performans araçlarının ayrıntısı",
+                  "en": "Detailed Steam, Proton, Lutris and performance tools"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak eski bir mini ofis PC'sini Bazzite ile oyun konsoluna çevirmeyi gösterir; ikinci video Türkçe olarak Bazzite Linux'u oyun konsolu olarak kurmayı anlatır.",
+              "en": "Use the two videos below to follow the written steps visually. The first shows turning a small office PC into a Bazzite game console in English; the second explains setting up Bazzite Linux as a game console in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "1fBl8c6DLx4",
+                "url": "https://www.youtube.com/watch?v=1fBl8c6DLx4",
+                "title": {
+                  "tr": "Let’s Build a Bazzite Box! - Turn a Mini Office PC Into a Game Console",
+                  "en": "Let’s Build a Bazzite Box! - Turn a Mini Office PC Into a Game Console"
+                },
+                "source": {
+                  "tr": "Pixels & Polymer (İngilizce)",
+                  "en": "Pixels & Polymer (English)"
+                },
+                "description": {
+                  "tr": "Mini bir ofis bilgisayarını Bazzite ve oyun bileşenleriyle konsola dönüştürme sürecini gösterir.",
+                  "en": "Shows turning a small office PC into a console with Bazzite and gaming components."
+                }
+              },
+              {
+                "id": "r9uMKX4l2Sc",
+                "url": "https://www.youtube.com/watch?v=r9uMKX4l2Sc",
+                "title": {
+                  "tr": "Yeni Oyun Konsolum 0 Lira - Bazzite Linux",
+                  "en": "Yeni Oyun Konsolum 0 Lira - Bazzite Linux"
+                },
+                "source": {
+                  "tr": "Yusuf İpek (Türkçe)",
+                  "en": "Yusuf İpek (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe olarak Bazzite Linux'u oyun konsolu deneyimine dönüştürmeyi anlatır.",
+                  "en": "Explains turning Bazzite Linux into a game console experience in Turkish."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak EmuDeck ile emülasyon kurulumunu kapsamlı biçimde gösterir; ikincisi Türkçe olarak Steam Deck üzerinde EmuDeck kurulum rehberini sunar.",
+              "en": "Two extras: the first is a detailed English guide to emulation setup with EmuDeck; the second is a Turkish EmuDeck installation guide on Steam Deck."
+            },
+            "items": [
+              {
+                "id": "89-LRCob6H8",
+                "url": "https://www.youtube.com/watch?v=89-LRCob6H8",
+                "title": {
+                  "tr": "Steam Deck Emulation Guide [EmuDeck 2025]",
+                  "en": "Steam Deck Emulation Guide [EmuDeck 2025]"
+                },
+                "source": {
+                  "tr": "Retro Game Corps (İngilizce)",
+                  "en": "Retro Game Corps (English)"
+                },
+                "description": {
+                  "tr": "EmuDeck, RetroArch ve emülatör yapılandırmasını kapsamlı biçimde gösterir.",
+                  "en": "A comprehensive walkthrough of EmuDeck, RetroArch and emulator configuration."
+                }
+              },
+              {
+                "id": "VFK66QerwC0",
+                "url": "https://www.youtube.com/watch?v=VFK66QerwC0",
+                "title": {
+                  "tr": "Steam Deck EmuDeck Kurulum Rehberi",
+                  "en": "Steam Deck EmuDeck Kurulum Rehberi"
+                },
+                "source": {
+                  "tr": "Babürler (Türkçe)",
+                  "en": "Babürler (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe olarak EmuDeck kurulumunu ve temel ayarlarını anlatır.",
+                  "en": "Explains EmuDeck installation and basic settings in Turkish."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurulum imajlarını, emülatör belgelerini ve oyun yayını araçlarını resmî kaynaklardan doğrulamak için aşağıdaki sekiz güvenilir bağlantıyı kullanabilirsiniz. İndirdiğiniz her ISO'nun özetini ve kaynağını kontrol edin.",
+              "en": "Use the eight trusted sources below to verify installation images, emulator documentation and game streaming tools from official sources. Check the checksum and origin of every ISO you download."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://docs.bazzite.gg/",
+                "external": true,
+                "label": "Bazzite Documentation",
+                "text": {
+                  "tr": "Bazzite kurulumu, donanım desteği ve güncelleme/geri alma belgeleri.",
+                  "en": "Bazzite installation, hardware support and update/rollback documentation."
+                }
+              },
+              {
+                "href": "https://chimeraos.org/",
+                "external": true,
+                "label": "ChimeraOS",
+                "text": {
+                  "tr": "Konsol odaklı ChimeraOS projesinin resmî sitesi ve indirme kaynağı.",
+                  "en": "Official site and download source for the console-focused ChimeraOS project."
+                }
+              },
+              {
+                "href": "https://www.emudeck.com/",
+                "external": true,
+                "label": "EmuDeck",
+                "text": {
+                  "tr": "EmuDeck kurulumu, desteklenen sistemler ve yapılandırma rehberleri.",
+                  "en": "EmuDeck installation, supported systems and configuration guides."
+                }
+              },
+              {
+                "href": "https://www.retroarch.com/",
+                "external": true,
+                "label": "RetroArch",
+                "text": {
+                  "tr": "RetroArch emülasyon arayüzünün resmî sitesi.",
+                  "en": "Official site of the RetroArch emulation front-end."
+                }
+              },
+              {
+                "href": "https://docs.libretro.com/",
+                "external": true,
+                "label": "libretro Documentation",
+                "text": {
+                  "tr": "RetroArch çekirdekleri ve emülasyon ayarları için resmî belgeler.",
+                  "en": "Official documentation for RetroArch cores and emulation settings."
+                }
+              },
+              {
+                "href": "https://moonlight-stream.org/",
+                "external": true,
+                "label": "Moonlight Game Streaming",
+                "text": {
+                  "tr": "Oyun bilgisayarınızdan televizyona düşük gecikmeli yayın istemcisi.",
+                  "en": "Low-latency streaming client from your gaming PC to the TV."
+                }
+              },
+              {
+                "href": "https://app.lizardbyte.dev/Sunshine/",
+                "external": true,
+                "label": "Sunshine",
+                "text": {
+                  "tr": "Moonlight için açık kaynak oyun yayın sunucusu.",
+                  "en": "Open-source game streaming host for Moonlight."
+                }
+              },
+              {
+                "href": "https://github.com/ValveSoftware/gamescope",
+                "external": true,
+                "label": "Gamescope (GitHub)",
+                "text": {
+                  "tr": "Steam Game Mode'un bileşeni olan mikro besteci ve oyun penceresi aracı.",
+                  "en": "Micro-compositor and gaming window tool that powers Steam Game Mode."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "local-ai-image-generation",
+    "order": 21,
+    "category": "ai",
+    "icon": "image",
+    "tone": "ink",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 32,
+    "level": {
+      "tr": "Orta",
+      "en": "Intermediate"
+    },
+    "title": {
+      "tr": "Ücretsiz ve Sınırsız Yapay Zekâ Görsel Üretimi: Yerel Kurulum, Modeller ve Parametre Rehberi",
+      "en": "Free and Unlimited AI Image Generation: Local Setup, Models and Parameters Guide"
+    },
+    "summary": {
+      "tr": "Kendi bilgisayarınızda ücretsiz ve sınırsız yapay zekâ görseli üretmek için kapsamlı rehber: difüzyon, transformer ve GAN teknolojileri, ComfyUI/InvokeAI kurulumu, NVIDIA ve AMD ayarları, model lisansları, sampler/CFG/adım/seed parametreleri, LoRA, ControlNet, inpainting, upscale, performans ve etik.",
+      "en": "A comprehensive guide to generating AI images locally for free and without limits: diffusion, transformer and GAN technologies, ComfyUI/InvokeAI installation, NVIDIA and AMD setup, model licences, sampler/CFG/steps/seed parameters, LoRA, ControlNet, inpainting, upscaling, performance and ethics."
+    },
+    "highlights": {
+      "tr": [
+        "Difüzyon, VAE, CLIP/T5, DiT, GAN ve transformer tabanlı görsel modelleri",
+        "ComfyUI, InvokeAI ve Stable Diffusion WebUI kurulumu; Linux CUDA/ROCm ayarları",
+        "Prompt, sampler, adım, CFG, seed, LoRA, ControlNet, inpainting ve upscale parametreleri",
+        "VRAM optimizasyonu, lisans/etik, sorun giderme ve diğer PickFOSS AI rehberleri"
+      ],
+      "en": [
+        "Diffusion, VAE, CLIP/T5, DiT, GAN and transformer-based image models",
+        "ComfyUI, InvokeAI and Stable Diffusion WebUI installation; Linux CUDA/ROCm setup",
+        "Prompt, sampler, steps, CFG, seed, LoRA, ControlNet, inpainting and upscale parameters",
+        "VRAM optimisation, licences/ethics, troubleshooting and other PickFOSS AI guides"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Yapay Zekâ",
+        "Görsel Üretimi",
+        "ComfyUI",
+        "Stable Diffusion",
+        "Flux",
+        "Yerel AI",
+        "Linux"
+      ],
+      "en": [
+        "AI",
+        "Image Generation",
+        "ComfyUI",
+        "Stable Diffusion",
+        "Flux",
+        "Local AI",
+        "Linux"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-local-image",
+        "icon": "image",
+        "title": {
+          "tr": "Neden yerel yapay zekâ görsel üretimi?",
+          "en": "Why local AI image generation?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bulut tabanlı görsel üreticileri genellikle aylık abonelik, kredi veya kullanım sınırı getirir; ayrıca yazdığınız prompt'lar ve ürettiğiniz görseller uzak sunucularda işlenir. Kendi bilgisayarınızda açık kaynak bir model çalıştırdığınızda üretim başına ek ücret yoktur, internet bağlantısı olmadan çalışabilir ve hassas belgeleriniz veya fikirleriniz makinenizden çıkmaz. Karşılığında bir GPU'ya, biraz kurulum bilgisine ve model lisanslarını anlamaya ihtiyacınız vardır.",
+              "en": "Cloud image generators usually impose subscriptions, credits or usage limits, and your prompts and generated images are processed on remote servers. Running an open-source model on your own machine has no per-image fee, can work without an internet connection, and keeps sensitive ideas or documents on your machine. In return you need a GPU, some setup knowledge and an understanding of model licences."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Ölçüt",
+                "Yerel açık kaynak",
+                "Bulut servisi"
+              ],
+              "en": [
+                "Criterion",
+                "Local open source",
+                "Cloud service"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Ücret",
+                  "Donanım ve elektrik dışında sınırsız",
+                  "Abonelik/kredi"
+                ],
+                [
+                  "Gizlilik",
+                  "Prompt ve görseller cihazda kalır",
+                  "Veriler sağlayıcıya gider"
+                ],
+                [
+                  "Çevrimdışılık",
+                  "İnternet olmadan çalışır",
+                  "İnternet gerekir"
+                ],
+                [
+                  "Kontrol",
+                  "Model, LoRA, iş akışı ve parametreler sizde",
+                  "Sağlayıcının sunduğu ayarlarla sınırlı"
+                ],
+                [
+                  "Zorluk",
+                  "Kurulum, VRAM ve lisans bilgisi gerekir",
+                  "Kutudan çıkar çıkmaz hazır"
+                ]
+              ],
+              "en": [
+                [
+                  "Cost",
+                  "Unlimited beyond hardware and electricity",
+                  "Subscription/credits"
+                ],
+                [
+                  "Privacy",
+                  "Prompts and images stay on-device",
+                  "Data goes to the provider"
+                ],
+                [
+                  "Offline",
+                  "Works without internet",
+                  "Requires internet"
+                ],
+                [
+                  "Control",
+                  "Model, LoRA, workflow and parameters are yours",
+                  "Limited to provider settings"
+                ],
+                [
+                  "Difficulty",
+                  "Needs setup, VRAM and licence awareness",
+                  "Ready out of the box"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu rehber görsel üretimine odaklanır; metin tabanlı yerel LLM kurulumu ve model seçimi için sitedeki diğer yapay zekâ rehberlerine de bakabilirsiniz. Görsel modelleri de metin modelleri gibi donanım, lisans ve gizlilik açısından dikkatlice seçilmelidir.",
+              "en": "This guide focuses on image generation; for local text LLM setup and model selection, see the other AI guides on the site. Image models, like text models, must be chosen carefully with hardware, licence and privacy in mind."
+            }
+          },
+          {
+            "type": "links",
+            "title": {
+              "tr": "Sitedeki diğer yapay zekâ rehberleri",
+              "en": "Other AI guides on the site"
+            },
+            "items": [
+              {
+                "href": "article.html?id=run-open-source-ai-locally",
+                "external": false,
+                "label": {
+                  "tr": "Yerel açık kaynak yapay zekâ çalıştırma",
+                  "en": "Running open-source AI locally"
+                },
+                "text": {
+                  "tr": "Ollama, llama.cpp, Jan, GPT4All, Open WebUI, kuantizasyon ve RAG ile metin modelleri.",
+                  "en": "Text models with Ollama, llama.cpp, Jan, GPT4All, Open WebUI, quantization and RAG."
+                }
+              },
+              {
+                "href": "article.html?id=best-40-open-source-llms",
+                "external": false,
+                "label": {
+                  "tr": "En iyi 40 açık kaynak LLM",
+                  "en": "The best 40 open-source LLMs"
+                },
+                "text": {
+                  "tr": "Donanım seviyesine göre metin modelleri, lisanslar ve kullanım notları.",
+                  "en": "Text models by hardware tier, licences and usage notes."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "how-images-work",
+        "icon": "cpu",
+        "title": {
+          "tr": "Yapay zekâ görsel teknolojileri nasıl çalışır?",
+          "en": "How do AI image technologies work?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bugünkü açık kaynak görsel üreticilerin çoğu difüzyon (diffusion) ailesine aittir. Difüzyon modeli eğitimde görüntülere adım adım gürültü eklemeyi öğrenir; üretimde ise başlangıçtaki rastgele gürültüden adım adım gürültüyü azaltarak görüntüyü oluşturur. Latent difüzyonda işlem doğrudan piksel uzayında değil, VAE adı verilen bir sıkıştırıcının ürettiği düşük çözünürlüklü 'gizli' (latent) uzayda yapılır; bu, daha az bellekle daha hızlı üretim sağlar.",
+              "en": "Most open-source image generators today belong to the diffusion family. During training a diffusion model learns to add noise to images step by step; during generation it starts from random noise and removes noise step by step to form an image. In latent diffusion the process happens not in pixel space but in the lower-resolution 'latent' space produced by a compressor called a VAE, enabling faster generation with less memory."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Teknoloji / bileşen",
+                "Görevi",
+                "Not"
+              ],
+              "en": [
+                "Technology / component",
+                "Role",
+                "Note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Difüzyon (UNet / DiT)",
+                  "Gürültüyü azaltarak görüntü üretir",
+                  "Sürümler; SD 1.5/XL UNet, yeni modeller DiT/MMDiT kullanır"
+                ],
+                [
+                  "VAE",
+                  "Latent uzayı ile pikseller arasında dönüşüm",
+                  "Farklı VAE dosyaları renk ve detayı değiştirir"
+                ],
+                [
+                  "Metin kodlayıcı (CLIP / T5 vb.)",
+                  "Prompt'u modelin anlayacağı vektöre çevirir",
+                  "Bazı modeller daha uzun ve ayrıntılı prompt'ları anlar"
+                ],
+                [
+                  "Sampler / scheduler",
+                  "Gürültüden görüntüye giden adımları yönetir",
+                  "Euler, DPM++ ve DDIM farklı hız/detay dengeleri sunar"
+                ],
+                [
+                  "Transformer tabanlı görsel modeller",
+                  "Görüntüyü token dizisi gibi işler veya difüzyonla birleştirir",
+                  "Flux, SD 3.5 ve yeni modellerde yaygın"
+                ],
+                [
+                  "GAN",
+                  "Üretici ve ayırt edici ağları karşılıklı eğitir",
+                  "Çok hızlıdır; çeşitlilik ve kararlılık sorunları olabilir"
+                ]
+              ],
+              "en": [
+                [
+                  "Diffusion (UNet / DiT)",
+                  "Generates images by denoising",
+                  "Variants; SD 1.5/XL use UNet, newer models use DiT/MMDiT"
+                ],
+                [
+                  "VAE",
+                  "Converts between latent space and pixels",
+                  "Different VAE files change colour and detail"
+                ],
+                [
+                  "Text encoder (CLIP / T5, etc.)",
+                  "Turns the prompt into vectors the model understands",
+                  "Some models understand longer, more detailed prompts"
+                ],
+                [
+                  "Sampler / scheduler",
+                  "Controls the denoising steps from noise to image",
+                  "Euler, DPM++ and DDIM trade speed against detail"
+                ],
+                [
+                  "Transformer-based image models",
+                  "Treat images as token sequences or combine with diffusion",
+                  "Common in Flux, SD 3.5 and newer models"
+                ],
+                [
+                  "GAN",
+                  "Trains generator and discriminator adversarially",
+                  "Very fast; can suffer from diversity and stability issues"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Model aileleri kabaca üçe ayrılabilir: SD 1.5 çok düşük VRAM'de çalışan eski ama geniş LoRA ekosistemine sahip modeller; SDXL 1024 pikselde daha iyi kompozisyon ve metin anlama sunan orta seviye modeller; SD 3.5 ve Flux gibi yeni nesil modeller ise daha yüksek kalite ve prompt takibi karşılığında daha fazla VRAM ve işlem gücü ister. Hangi modeli seçerseniz seçin model kartındaki lisansı ve önerilen ayarları okuyun.",
+              "en": "Model families fall roughly into three groups: SD 1.5 runs on very low VRAM and has a huge LoRA ecosystem; SDXL offers better composition and text understanding at 1024 pixels; newer families such as SD 3.5 and Flux provide higher quality and prompt adherence at the cost of more VRAM and compute. Whichever model you choose, read its model card for licence and recommended settings."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Görsel üretimi metin üretiminden farklıdır",
+              "en": "Image generation is different from text generation"
+            },
+            "text": {
+              "tr": "LLM'lerde token token metin üretilir; difüzyon modellerinde görüntü onlarca adımda gürültüden oluşur. Bu yüzden parametreler (adım sayısı, sampler, CFG/guidance, çözünürlük) kaliteyi doğrudan etkiler ve her model için önerilen aralıklar farklıdır.",
+              "en": "LLMs generate text token by token; diffusion models form an image from noise over dozens of steps. Parameters such as step count, sampler, CFG/guidance and resolution therefore directly affect quality, and recommended ranges differ per model."
+            }
+          }
+        ]
+      },
+      {
+        "id": "hardware",
+        "icon": "cpu",
+        "title": {
+          "tr": "Donanım: hangi GPU, ne kadar VRAM?",
+          "en": "Hardware: which GPU and how much VRAM?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yerel görsel üretiminde en belirleyici kaynak GPU belleğidir (VRAM). 4–6 GB VRAM ile SD 1.5 ve kuantize edilmiş küçük modeller çalışır; 8–12 GB VRAM SDXL ve kuantize Flux/sınıfı modeller için rahat bir alan sunar; 16–24 GB VRAM ise büyük modelleri, yüksek çözünürlüğü ve eğitim/LoRA işlerini mümkün kılar. CPU üzerinde de üretim yapılabilir ancak süre dakikalara hatta saatlere çıkabilir. RAM'in en az 16 GB, ideal olarak 32 GB olması model yükleme ve sistem rahatlığı için önerilir.",
+              "en": "The deciding resource in local image generation is GPU memory (VRAM). 4–6 GB VRAM runs SD 1.5 and quantized small models; 8–12 GB VRAM is comfortable for SDXL and quantized Flux-class models; 16–24 GB VRAM enables larger models, higher resolutions and training/LoRA work. Generation on CPU is possible but can take minutes or even hours. At least 16 GB RAM, ideally 32 GB, is recommended for model loading and system headroom."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "VRAM",
+                "Rahat çalışan işler",
+                "Beklenti"
+              ],
+              "en": [
+                "VRAM",
+                "Comfortable workloads",
+                "Expectation"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "4–6 GB",
+                  "SD 1.5, küçük LoRA'lar, düşük çözünürlük",
+                  "Hızlı taslaklar; büyük modellerde takılma"
+                ],
+                [
+                  "8–12 GB",
+                  "SDXL, kuantize Flux/SD 3.5, LoRA ve ControlNet",
+                  "Günlük kullanım için tatlı nokta"
+                ],
+                [
+                  "16–24 GB",
+                  "Büyük Flux/SD 3.5, yüksek çözünürlük, batch üretim",
+                  "Daha az kısıt, daha yüksek kalite"
+                ],
+                [
+                  "CPU / düşük RAM",
+                  "SD 1.5 düşük adımlarla",
+                  "Çok yavaş; öğrenme ve deneme için"
+                ]
+              ],
+              "en": [
+                [
+                  "4–6 GB",
+                  "SD 1.5, small LoRAs, lower resolutions",
+                  "Fast drafts; stutter with larger models"
+                ],
+                [
+                  "8–12 GB",
+                  "SDXL, quantized Flux/SD 3.5, LoRA and ControlNet",
+                  "Sweet spot for everyday use"
+                ],
+                [
+                  "16–24 GB",
+                  "Large Flux/SD 3.5, high resolution, batch generation",
+                  "Fewer limits, higher quality"
+                ],
+                [
+                  "CPU / low RAM",
+                  "SD 1.5 with low steps",
+                  "Very slow; for learning and experiments"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "GPU ve sürücüyü kontrol etme",
+              "en": "Checking GPU and driver"
+            },
+            "text": "# Identify the GPU and kernel driver\nlspci -k | grep -EA3 'VGA|3D|Display'\n\n# NVIDIA: driver, VRAM usage and CUDA version\nnvidia-smi\n\n# AMD: ROCm device information (if ROCm is installed)\nrocm-smi 2>/dev/null || true\n\n# Check system RAM and free disk space for models\nfree -h\ndf -h ~",
+            "note": {
+              "tr": "Modeller birkaç GB ile 20+ GB arasında yer kaplayabilir. Model indirmeden önce disk alanınızı kontrol edin; SSD kullanmak yükleme sürelerini belirgin biçimde azaltır.",
+              "en": "Models can take from a few GB to 20+ GB. Check free disk space before downloading; an SSD noticeably reduces load times."
+            }
+          }
+        ]
+      },
+      {
+        "id": "install-drivers",
+        "icon": "download",
+        "title": {
+          "tr": "Sürücüler ve PyTorch: NVIDIA, AMD ve CPU",
+          "en": "Drivers and PyTorch: NVIDIA, AMD and CPU"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Görsel modelleri Python ve PyTorch üzerinde çalışır. NVIDIA kartlarda resmî NVIDIA sürücüsü ve CUDA destekli PyTorch; AMD kartlarda ROCm destekli PyTorch; yalnızca CPU varsa standart PyTorch gerekir. Dağıtımınızın resmî sürücü paketlerini kullanın ve kurulumdan sonra PyTorch'un GPU'yu gerçekten gördüğünü doğrulayın. Yanlış veya eski sürücü, kurulumun en sık başarısız olduğu noktadır.",
+              "en": "Image models run on Python and PyTorch. NVIDIA cards need the official NVIDIA driver and CUDA-enabled PyTorch; AMD cards need ROCm-enabled PyTorch; CPU-only systems need standard PyTorch. Use your distribution's official driver packages and verify after installation that PyTorch really sees the GPU. A wrong or old driver is the most common installation failure."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "PyTorch GPU doğrulaması",
+              "en": "PyTorch GPU verification"
+            },
+            "text": "# Create an isolated Python environment for your AI tools\npython3 -m venv ~/ai-image-venv\nsource ~/ai-image-venv/bin/activate\npython -m pip install --upgrade pip\n\n# Install PyTorch using the selector at https://pytorch.org/get-started/locally/\n# NVIDIA example (verify the CUDA wheel index at pytorch.org first):\npip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128\n\n# Verify whether PyTorch sees CUDA or ROCm\npython - <<'PY'\nimport torch\nprint(\"torch:\", torch.__version__)\nprint(\"cuda available:\", torch.cuda.is_available())\nif torch.cuda.is_available():\n    print(\"device:\", torch.cuda.get_device_name(0))\nPY",
+            "note": {
+              "tr": "CUDA wheel adresi (`cu128` gibi) PyTorch sürümüne göre değişir; resmî seçiciden güncel komutu kopyalayın. AMD kullanıcıları ROCm sürümüne uygun PyTorch tekerleğini kurmalıdır; bazı eski AMD kartları ROCm tarafından desteklenmez.",
+              "en": "The CUDA wheel index (such as `cu128`) changes with PyTorch releases; copy the current command from the official selector. AMD users must install the PyTorch wheel matching their ROCm version; some older AMD cards are not supported by ROCm."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Ubuntu/Debian'da NVIDIA sürücüsü için `ubuntu-drivers` aracı veya dağıtımın sürücü yöneticisi kullanılabilir; Fedora'da RPM Fusion ve akmod paketleri tercih edilir. AMD'de ROCm resmî belgeleri kart desteğini ve kurulum komutunu dağıtıma göre verir. CPU üzerinde çalışacaksanız sürücü gerekmez; ancak `--cpu` bayrağını kullanmayı unutmayın.",
+              "en": "On Ubuntu/Debian use `ubuntu-drivers` or the distribution driver manager for NVIDIA; on Fedora prefer RPM Fusion and akmod packages. For AMD, official ROCm docs provide card support and install commands per distribution. If you run on CPU no driver is needed, but remember the `--cpu` flag."
+            }
+          }
+        ]
+      },
+      {
+        "id": "install-comfyui",
+        "icon": "terminal",
+        "title": {
+          "tr": "ComfyUI ve alternatiflerini kurmak",
+          "en": "Installing ComfyUI and its alternatives"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "ComfyUI, düğüm tabanlı görsel iş akışları oluşturmanıza izin veren güçlü ve açık kaynak bir arayüzdür. Model, prompt, sampler, VAE ve çıktı düğümlerini görsel olarak birleştirir; hazır iş akışlarını yükleyip değiştirebilir, API üzerinden otomatikleştirebilirsiniz. InvokeAI daha derli toplu bir tuval deneyimi, Stable Diffusion WebUI (A1111) ise klasik form tabanlı arayüz arayanlar içindir. Yeni başlayanlar için ComfyUI öğrenme eğrisi biraz dik olabilir; ilk işiniz hazır bir iş akışını açıp parametreleri değiştirmek olmalıdır.",
+              "en": "ComfyUI is a powerful open-source interface for building node-based image workflows. It visually connects model, prompt, sampler, VAE and output nodes; you can load and modify ready-made workflows and automate through an API. InvokeAI offers a more integrated canvas experience, while Stable Diffusion WebUI (A1111) suits those who want a classic form-based interface. ComfyUI has a steeper learning curve for beginners; your first task should be opening a ready workflow and changing its parameters."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "ComfyUI manuel kurulum (Linux)",
+              "en": "Manual ComfyUI installation (Linux)"
+            },
+            "text": "# Clone ComfyUI and enter its directory\ngit clone https://github.com/Comfy-Org/ComfyUI.git\ncd ComfyUI\n\n# Use the virtual environment where PyTorch is already installed\nsource ~/ai-image-venv/bin/activate\n\n# Install Python dependencies and start the local web UI\npip install -r requirements.txt\npython main.py --listen 127.0.0.1 --port 8188\n\n# Then open http://127.0.0.1:8188 in your browser.\n# For low-VRAM GPUs add: --lowvram\n# For CPU-only systems add: --cpu",
+            "note": {
+              "tr": "`--listen 127.0.0.1` yalnızca yerel makineden erişim sağlar. Arayüzü ağa açmak isterseniz kimlik doğrulamalı bir ters vekil kullanın; aksi halde aynı ağdaki herkes iş akışlarınıza erişebilir.",
+              "en": "`--listen 127.0.0.1` allows access only from the local machine. If you expose the UI on the network, use an authenticated reverse proxy; otherwise anyone on the same network can access your workflows."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Araç",
+                "Güçlü yanı",
+                "Kimler için?"
+              ],
+              "en": [
+                "Tool",
+                "Strength",
+                "Best for"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "ComfyUI",
+                  "Düğüm tabanlı iş akışı, API, topluluk iş akışları",
+                  "Öğrenmek, otomasyon ve ileri kontrol isteyenler"
+                ],
+                [
+                  "InvokeAI",
+                  "Birleşik tuval, katman/inpaint araçları",
+                  "Görsel düzenleme odaklı kullanıcılar"
+                ],
+                [
+                  "Stable Diffusion WebUI",
+                  "Klasik form arayüzü, geniş eklenti ekosistemi",
+                  "Hızlı deneme yapmak isteyenler"
+                ],
+                [
+                  "Fooocus",
+                  "Sade arayüz, prompt odaklı",
+                  "Hiç ayarla uğraşmadan üretim isteyenler"
+                ]
+              ],
+              "en": [
+                [
+                  "ComfyUI",
+                  "Node workflows, API, community workflows",
+                  "Learners, automation and advanced control"
+                ],
+                [
+                  "InvokeAI",
+                  "Unified canvas, layer/inpaint tools",
+                  "Users focused on visual editing"
+                ],
+                [
+                  "Stable Diffusion WebUI",
+                  "Classic form UI, broad extension ecosystem",
+                  "People who want quick experimentation"
+                ],
+                [
+                  "Fooocus",
+                  "Simple prompt-focused interface",
+                  "Users who want generation without tuning"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "models-licenses",
+        "icon": "folder",
+        "title": {
+          "tr": "Modeller, klasör yapısı ve lisanslar",
+          "en": "Models, folder structure and licences"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Modelleri indirirken yalnızca resmî model kartlarını veya güvenilir topluluk depolarını kullanın. ComfyUI'da model türüne göre klasör yapısı şöyledir: ana modeller `models/checkpoints`, LoRA'lar `models/loras`, VAE'ler `models/vae`, ControlNet modelleri `models/controlnet`, gömme vektörleri `models/embeddings`, büyütme modelleri `models/upscale_models` altına konur. `.safetensors` biçimi, eski pickle tabanlı `.ckpt` dosyalarına göre daha güvenlidir; yine de kaynağı bilinmeyen dosyaları çalıştırmayın.",
+              "en": "When downloading models, use only official model cards or trusted community repositories. In ComfyUI the folder layout by model type is: main models under `models/checkpoints`, LoRAs under `models/loras`, VAEs under `models/vae`, ControlNet models under `models/controlnet`, embeddings under `models/embeddings` and upscalers under `models/upscale_models`. The `.safetensors` format is safer than old pickle-based `.ckpt` files; still avoid files from unknown sources."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Model ailesi",
+                "Tipik kullanım",
+                "Lisans / dikkat"
+              ],
+              "en": [
+                "Model family",
+                "Typical use",
+                "Licence / caution"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "SD 1.5 / türevleri",
+                  "Düşük VRAM, geniş LoRA ve topluluk",
+                  "Farklı türevlerin lisansları değişebilir; model kartını okuyun"
+                ],
+                [
+                  "SDXL ve türevleri",
+                  "1024 px, daha iyi kompozisyon",
+                  "Açık ağırlıklı; ticari kullanım şartlarını kontrol edin"
+                ],
+                [
+                  "SD 3.5",
+                  "Gelişmiş prompt takibi, çoklu çözünürlük",
+                  "Topluluk lisansı; ticari sınırlar olabilir"
+                ],
+                [
+                  "Flux ailesi",
+                  "Yüksek kalite ve metin; yüksek VRAM",
+                  "Dev/schnell gibi sürümlerin lisansı farklıdır; model kartını okuyun"
+                ],
+                [
+                  "Topluluk ince ayarları / LoRA",
+                  "Belirli stil, karakter veya konsept",
+                  "Eğitim verisi ve telif hakkı belirsiz olabilir"
+                ]
+              ],
+              "en": [
+                [
+                  "SD 1.5 / derivatives",
+                  "Low VRAM, large LoRA and community ecosystem",
+                  "Licences vary by derivative; read the model card"
+                ],
+                [
+                  "SDXL and derivatives",
+                  "1024 px, better composition",
+                  "Open weights; check commercial-use terms"
+                ],
+                [
+                  "SD 3.5",
+                  "Better prompt adherence, multiple resolutions",
+                  "Community licence; commercial limits may apply"
+                ],
+                [
+                  "Flux family",
+                  "High quality and text; high VRAM",
+                  "Dev/schnell variants differ in licence; read the model card"
+                ],
+                [
+                  "Community fine-tunes / LoRA",
+                  "Specific style, character or concept",
+                  "Training data and copyright may be unclear"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": ".ckpt ve pickle dosyalarına dikkat",
+              "en": ".ckpt and pickle files need care"
+            },
+            "text": {
+              "tr": "Eski `.ckpt` modelleri Python pickle içerebilir ve kötü niyetli kod çalıştırabilir. Mümkünse `.safetensors` kullanın; model kaynağını, dosya özetini ve lisansını indirmeden önce doğrulayın. İnternetten gelen dosyaları asla güvenilmeyen betiklerle otomatik yüklemeyin.",
+              "en": "Old `.ckpt` models can contain Python pickle and execute malicious code. Prefer `.safetensors`; verify model origin, checksum and licence before downloading. Never auto-load files from the internet with untrusted scripts."
+            }
+          }
+        ]
+      },
+      {
+        "id": "parameters",
+        "icon": "filter",
+        "title": {
+          "tr": "Temel parametreler: adım, sampler, CFG, seed ve çözünürlük",
+          "en": "Core parameters: steps, sampler, CFG, seed and resolution"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Görsel üretiminde kaliteyi belirleyen parametreleri anlamak, rastgele sonuçlar yerine kontrollü üretim yapmanızı sağlar. Aşağıdaki aralıklar başlangıç noktasıdır; her model ailesinin kendi önerileri vardır. Örneğin SD 1.5 ve SDXL'de CFG/guidance değeri 5–8 aralığında anlamlıyken Flux gibi modeller daha düşük guidance (yaklaşık 2–4) kullanır. Önce tek parametreyi değiştirip sonucu karşılaştırmak en iyi öğrenme yöntemidir.",
+              "en": "Understanding the parameters that determine quality lets you generate with control instead of random luck. The ranges below are starting points; each model family has its own recommendations. For example SD 1.5 and SDXL use meaningful CFG/guidance values around 5–8, while models such as Flux use lower guidance (around 2–4). Changing one parameter at a time and comparing the result is the best way to learn."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Parametre",
+                "Ne yapar?",
+                "Başlangıç aralığı / ipucu"
+              ],
+              "en": [
+                "Parameter",
+                "What it does",
+                "Starting range / tip"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Prompt / negative prompt",
+                  "İstenen ve istenmeyen öğeleri tarif eder",
+                  "Somut özne, stil, ışık, kamera, kompozisyon; negatifte istenmeyen kusurlar"
+                ],
+                [
+                  "Steps",
+                  "Gürültü azaltma adım sayısı",
+                  "SD 1.5/XL: 20–30; daha fazlası her zaman daha iyi değildir"
+                ],
+                [
+                  "CFG / guidance",
+                  "Prompt'a ne kadar bağlı kalınacağı",
+                  "SD 1.5/XL: 5–8; çok yüksek kontrast/yapaylık; Flux: ~2–4"
+                ],
+                [
+                  "Sampler / scheduler",
+                  "Adım başına gürültü azaltma yöntemi",
+                  "Euler a yaratıcı; DPM++ 2M Karras dengeli; DDIM hızlı"
+                ],
+                [
+                  "Seed",
+                  "Rastgeleliğin başlangıç değeri",
+                  "Aynı seed + ayarlar tekrar üretilebilir sonuç verir"
+                ],
+                [
+                  "Resolution",
+                  "Genişlik × yükseklik",
+                  "Eğitim çözünürlüğüne yakın kalın: SD 1.5 512, SDXL/Flux 1024; 64'ün katı"
+                ],
+                [
+                  "Batch",
+                  "Tek seferde üretilecek görsel sayısı",
+                  "VRAM'e göre 1–4; büyük batch OOM üretir"
+                ],
+                [
+                  "Denoise (img2img)",
+                  "Girdi görselini ne kadar değiştireceği",
+                  "0.3–0.7 arası; yüksek değer daha yaratıcı, düşük değer sadık"
+                ],
+                [
+                  "LoRA weight",
+                  "LoRA etkisinin gücü",
+                  "0.5–0.9 arası başlayın; çok yüksek görüntüyü bozar"
+                ],
+                [
+                  "ControlNet strength",
+                  "Poz, derinlik veya kenar yapısına uyum",
+                  "0.5–1.0; çok yüksek yaratıcılığı azaltır"
+                ]
+              ],
+              "en": [
+                [
+                  "Prompt / negative prompt",
+                  "Describes wanted and unwanted elements",
+                  "Concrete subject, style, lighting, camera, composition; negatives for unwanted flaws"
+                ],
+                [
+                  "Steps",
+                  "Number of denoising steps",
+                  "SD 1.5/XL: 20–30; more is not always better"
+                ],
+                [
+                  "CFG / guidance",
+                  "How strongly to follow the prompt",
+                  "SD 1.5/XL: 5–8; too high adds contrast/artefacts; Flux: ~2–4"
+                ],
+                [
+                  "Sampler / scheduler",
+                  "Per-step denoising method",
+                  "Euler a creative; DPM++ 2M Karras balanced; DDIM fast"
+                ],
+                [
+                  "Seed",
+                  "Starting value of randomness",
+                  "Same seed + settings reproduce the same image"
+                ],
+                [
+                  "Resolution",
+                  "Width × height",
+                  "Stay near training resolution: SD 1.5 512, SDXL/Flux 1024; multiples of 64"
+                ],
+                [
+                  "Batch",
+                  "Images per run",
+                  "1–4 by VRAM; large batches cause OOM"
+                ],
+                [
+                  "Denoise (img2img)",
+                  "How much to change the input image",
+                  "0.3–0.7; higher is more creative, lower is faithful"
+                ],
+                [
+                  "LoRA weight",
+                  "Strength of a LoRA effect",
+                  "Start at 0.5–0.9; too high distorts the image"
+                ],
+                [
+                  "ControlNet strength",
+                  "Adherence to pose, depth or edge guidance",
+                  "0.5–1.0; too high reduces creativity"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Deney bir tabloyla ilerleyin",
+              "en": "Iterate with a record"
+            },
+            "text": {
+              "tr": "Aynı prompt ve seed ile her seferinde yalnızca bir parametreyi değiştirin (örneğin önce sampler, sonra CFG, sonra LoRA ağırlığı) ve çıktıları kaydedin. Böylece hangi değişikliğin ne yaptığını gerçekten öğrenirsiniz; rastgele ayar denemekten çok daha hızlı sonuç alırsınız.",
+              "en": "Keep the prompt and seed fixed, change only one parameter per run (first sampler, then CFG, then LoRA weight) and save outputs. You will genuinely learn what each change does, far faster than random tuning."
+            }
+          }
+        ]
+      },
+      {
+        "id": "workflows",
+        "icon": "git-branch",
+        "title": {
+          "tr": "İş akışları: img2img, inpainting, LoRA, ControlNet ve upscale",
+          "en": "Workflows: img2img, inpainting, LoRA, ControlNet and upscale"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Temel metinden görsele (text-to-image) üretimden sonra ikinci aşama kontrollü düzenlemedir. Img2img bir taslağı veya fotoğrafı referans alıp yeni bir görsel türetir; inpainting görselin yalnızca seçili bölgesini yeniden üretir; outpainting tuvali genişletir. LoRA'lar belirli bir stil, karakter veya nesneyi küçük dosyalarla ekler; ControlNet ise poz, derinlik, kenar veya segmentasyon haritasıyla kompozisyonu yönlendirir. Büyütme araçları düşük çözünürlüklü iyi bir çıktıyı yüksek çözünürlüğe taşır.",
+              "en": "After basic text-to-image generation, the second stage is controlled editing. Img2img uses a sketch or photo as a reference to derive a new image; inpainting regenerates only a selected area; outpainting extends the canvas. LoRAs add a style, character or object with small files; ControlNet guides composition with pose, depth, edge or segmentation maps. Upscalers turn a good low-resolution output into a higher-resolution image."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Teknik",
+                "Ne zaman kullanılır?",
+                "Anahtar ayar"
+              ],
+              "en": [
+                "Technique",
+                "When to use it",
+                "Key setting"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Text-to-image",
+                  "Sıfırdan görsel taslağı",
+                  "Prompt, seed, adım, CFG"
+                ],
+                [
+                  "Img2img",
+                  "Fotoğrafı stilize etme, taslağı renklendirme",
+                  "Denoise gücü 0.3–0.7"
+                ],
+                [
+                  "Inpainting / outpainting",
+                  "Bir bölgeyi düzeltme veya tuvali genişletme",
+                  "Maske ve prompt bölgeye uygun olmalı"
+                ],
+                [
+                  "LoRA",
+                  "Stil, karakter veya konsept ekleme",
+                  "Ağırlık 0.5–0.9; tetikleyici kelimeyi yazın"
+                ],
+                [
+                  "ControlNet",
+                  "Poz, kompozisyon veya yapı kilitleme",
+                  "Güç 0.5–1.0; ön işlemci ve model uyumlu olmalı"
+                ],
+                [
+                  "Upscale",
+                  "Düşük çözünürlüklü çıktıyı büyütme",
+                  "Önce iyi bir düşük çözünürlük, sonra 2×/4× upscale"
+                ]
+              ],
+              "en": [
+                [
+                  "Text-to-image",
+                  "Creating an image from scratch",
+                  "Prompt, seed, steps, CFG"
+                ],
+                [
+                  "Img2img",
+                  "Stylising a photo or colouring a sketch",
+                  "Denoise strength 0.3–0.7"
+                ],
+                [
+                  "Inpainting / outpainting",
+                  "Fixing a region or extending the canvas",
+                  "Mask and prompt must fit the region"
+                ],
+                [
+                  "LoRA",
+                  "Adding a style, character or concept",
+                  "Weight 0.5–0.9; include the trigger word"
+                ],
+                [
+                  "ControlNet",
+                  "Locking pose, composition or structure",
+                  "Strength 0.5–1.0; preprocessor and model must match"
+                ],
+                [
+                  "Upscale",
+                  "Enlarging a low-resolution output",
+                  "Get a good base first, then 2×/4× upscale"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "ComfyUI iş akışını API ile çalıştırma",
+              "en": "Running a ComfyUI workflow through the API"
+            },
+            "text": "# In ComfyUI: Workflow > Export (API) to save a workflow_api.json file.\n# Start ComfyUI locally, then submit the workflow through its API:\ncurl -s -X POST http://127.0.0.1:8188/prompt \\\n  -H 'Content-Type: application/json' \\\n  --data '{\"prompt\": '\"$(cat workflow_api.json)\"'}'\n\n# Check the queue and history endpoints\ncurl -s http://127.0.0.1:8188/queue | head -c 500\ncurl -s http://127.0.0.1:8188/history | head -c 500",
+            "note": {
+              "tr": "API'yi yalnızca yerel ağda veya TLS/kimlik doğrulamalı bir ters vekil arkasında açın. İş akışı JSON'u model yolları ve node ayarları içerir; paylaşmadan önce hassas bilgileri kontrol edin.",
+              "en": "Expose the API only on the local network or behind TLS/authenticated reverse proxy. The workflow JSON contains model paths and node settings; review sensitive details before sharing it."
+            }
+          }
+        ]
+      },
+      {
+        "id": "performance",
+        "icon": "zap",
+        "title": {
+          "tr": "Performans ve VRAM optimizasyonu",
+          "en": "Performance and VRAM optimisation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "`CUDA out of memory` hatası, modelin veya çözünürlüğün VRAM'e sığmadığını gösterir. Çözümler basitten ileriye doğru sıralanır: çözünürlüğü düşürün, batch'i 1 yapın, daha küçük veya kuantize model kullanın, ComfyUI'da `--lowvram` bayrağını açın, gereksiz node'ları ve yüksek çözünürlüklü upscale adımlarını kaldırın. AMD kullanıcıları ROCm sürümünü ve kart destek listesini kontrol etmelidir. CPU üretimi yavaş olsa da düşük adım ve düşük çözünürlükle deneme yapmak için kullanılabilir.",
+              "en": "A `CUDA out of memory` error means the model or resolution does not fit in VRAM. Fixes go from simple to advanced: lower the resolution, set batch to 1, use a smaller or quantized model, enable ComfyUI's `--lowvram` flag, and remove unnecessary nodes or high-resolution upscale steps. AMD users should check the ROCm version and supported card list. CPU generation is slow but can be used with low steps and resolution for experiments."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "VRAM izleme ve ComfyUI başlatma bayrakları",
+              "en": "VRAM monitoring and ComfyUI launch flags"
+            },
+            "text": "# Watch NVIDIA GPU usage while generating an image\nwatch -n 1 nvidia-smi\n\n# Start ComfyUI with lower VRAM settings or CPU-only mode\npython main.py --lowvram\npython main.py --cpu\n\n# Check which model files are taking space\ndu -sh models/* 2>/dev/null\nls -lh models/checkpoints models/loras 2>/dev/null",
+            "note": {
+              "tr": "`--lowvram` üretimi yavaşlatabilir ama daha küçük GPU'larda çalışmayı mümkün kılar. Sürekli OOM alıyorsanız modelin boyutunu ve çözünürlüğünü gerçekçi tutun.",
+              "en": "`--lowvram` can slow generation but makes it run on smaller GPUs. If you keep hitting OOM, keep model size and resolution realistic."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "Çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "Fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "CUDA out of memory",
+                  "VRAM yetersiz",
+                  "Çözünürlük/batch düşür, `--lowvram`, kuantize model"
+                ],
+                [
+                  "Çok yavaş üretim",
+                  "CPU'da çalışıyor veya GPU tanınmıyor",
+                  "PyTorch GPU doğrulamasını ve sürücüyü kontrol et"
+                ],
+                [
+                  "Siyah / bozuk görüntü",
+                  "Yanlış VAE, NaN, aşırı CFG",
+                  "VAE ayarını, FP16'yı ve CFG değerini kontrol et"
+                ],
+                [
+                  "Model bulunamadı",
+                  "Yanlış klasör veya dosya adı",
+                  "Modeli doğru `models/` alt klasörüne koy ve arayüzü yenile"
+                ]
+              ],
+              "en": [
+                [
+                  "CUDA out of memory",
+                  "Not enough VRAM",
+                  "Lower resolution/batch, use `--lowvram` or a quantized model"
+                ],
+                [
+                  "Very slow generation",
+                  "Running on CPU or GPU not detected",
+                  "Check PyTorch GPU verification and driver"
+                ],
+                [
+                  "Black / corrupt image",
+                  "Wrong VAE, NaN, excessive CFG",
+                  "Check VAE setting, FP16 and CFG value"
+                ],
+                [
+                  "Model not found",
+                  "Wrong folder or filename",
+                  "Place the model in the correct `models/` subfolder and refresh the UI"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "ethics-legal",
+        "icon": "lock",
+        "title": {
+          "tr": "Etik, telif ve güvenli kullanım",
+          "en": "Ethics, copyright and safe use"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yerel üretim gizlilik avantajı sağlar ama telif ve etik sorumluluğu ortadan kaldırmaz. Bir modelin eğitim verisi telif hakkıyla korunan eserler içerebilir; ürettiğiniz görselin ticari kullanımı model lisansına ve uyguladığınız LoRA'lara bağlıdır. Gerçek kişilerin benzerini üretmek, rıza olmadan deepfake veya yanıltıcı içerik oluşturmak ciddi hukuki ve etik sonuçlar doğurabilir. Özellikle haber, reklam ve kamu içeriklerinde yapay zekâ ile üretildiğini belirtmek şeffaflık açısından önemlidir.",
+              "en": "Local generation offers a privacy advantage but does not remove copyright and ethical responsibility. A model's training data may include copyrighted works; commercial use of your output depends on the model licence and the LoRAs you apply. Generating a likeness of real people, non-consensual deepfakes or misleading content can have serious legal and ethical consequences. Especially in news, advertising and public content, disclosing that an image was AI-generated matters for transparency."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Kullandığım modelin lisansını ve ticari kullanım şartlarını okudum.",
+                "en": "I read the licence and commercial-use terms of every model I use."
+              },
+              {
+                "tr": "LoRA ve topluluk modellerinin kaynağını ve eğitim verisi notlarını kontrol ettim.",
+                "en": "I checked the origin and training-data notes of LoRAs and community models."
+              },
+              {
+                "tr": "Gerçek kişilerin görüntüsünü rıza olmadan üretmiyorum; deepfake içerikte şeffaflık sağlıyorum.",
+                "en": "I do not generate real people's likeness without consent and I disclose deepfakes."
+              },
+              {
+                "tr": "İndirdiğim modellerde `.safetensors` tercih ediyor, kaynağı bilinmeyen dosyaları çalıştırmıyorum.",
+                "en": "I prefer `.safetensors` and do not run files of unknown origin."
+              },
+              {
+                "tr": "Ticari veya kamusal içerikte AI ile üretildiğini belirtiyorum.",
+                "en": "I label AI-generated content in commercial or public use."
+              },
+              {
+                "tr": "Hassas verileri içeren prompt'ları yerel servislerde tutuyor, API'yi dışarıya açmıyorum.",
+                "en": "I keep prompts with sensitive data on local services and do not expose the API."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Yerel AI otomatik olarak yasal değildir",
+              "en": "Local AI is not automatically legal"
+            },
+            "text": {
+              "tr": "Teknik olarak kendi bilgisayarınızda üretim yapmak veri gizliliğini artırır; ancak model lisansı, telif hakkı, kişisel veri ve reklam/ifade hukuku yükümlülükleri devam eder. Kurumsal kullanımda hukuk ve bilgi güvenliği ekibinizle onay alın.",
+              "en": "Generating on your own machine improves data privacy, but model licences, copyright, personal-data and advertising/expression law obligations remain. For organisational use, get approval from legal and information-security teams."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme: kurulum, CUDA ve model hataları",
+          "en": "Troubleshooting: installation, CUDA and model errors"
+        },
+        "blocks": [
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Sorun",
+                "Kontrol edilecekler",
+                "Çözüm"
+              ],
+              "en": [
+                "Problem",
+                "What to check",
+                "Fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "`torch.cuda.is_available()` False",
+                  "Sürücü, PyTorch CUDA tekeri, sanal ortam",
+                  "Doğru PyTorch tekerleğini kur, sürücüyü güncelle"
+                ],
+                [
+                  "ComfyUI açılmıyor",
+                  "Port, bağımlılıklar, Python sürümü",
+                  "`pip install -r requirements.txt`, portu kontrol et"
+                ],
+                [
+                  "Eksik node / workflow hatası",
+                  "Custom node paketi",
+                  "Yalnızca güvenilir kaynaklardan eksik node'u kur"
+                ],
+                [
+                  "AMD GPU tanınmıyor",
+                  "ROCm destek listesi, sürücü",
+                  "Desteklenen kart/ROCm sürümünü doğrula veya CPU kullan"
+                ],
+                [
+                  "Model indirme çok yavaş",
+                  "Dosya boyutu, disk, kaynak",
+                  "Resmî model kartından tek parça indir, özeti doğrula"
+                ]
+              ],
+              "en": [
+                [
+                  "`torch.cuda.is_available()` False",
+                  "Driver, PyTorch CUDA wheel, virtualenv",
+                  "Install the correct PyTorch wheel and update the driver"
+                ],
+                [
+                  "ComfyUI will not start",
+                  "Port, dependencies, Python version",
+                  "Run `pip install -r requirements.txt` and check the port"
+                ],
+                [
+                  "Missing node / workflow error",
+                  "Custom node package",
+                  "Install the missing node only from a trusted source"
+                ],
+                [
+                  "AMD GPU not detected",
+                  "ROCm support list, driver",
+                  "Verify supported card/ROCm version or use CPU"
+                ],
+                [
+                  "Model download very slow",
+                  "File size, disk, source",
+                  "Download a single file from the official model card and verify its checksum"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir hata mesajını ararken model adını, ComfyUI sürümünü ve işletim sistemi/PyTorch sürümünü birlikte not edin. Forumlarda veya proje sorun takibinde aynı hatayı görmek çoğu zaman çözüme en hızlı yoldur. Hata günlüklerini paylaşmadan önce kullanıcı adı ve dosya yollarını temizleyin.",
+              "en": "When searching for an error, record the model name, ComfyUI version and OS/PyTorch version together. Finding the same error in forums or the project issue tracker is usually the fastest route. Remove usernames and file paths before sharing logs."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist",
+        "icon": "list",
+        "title": {
+          "tr": "Kurulum ve üretim kontrol listesi",
+          "en": "Setup and generation checklist"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "GPU/VRAM ve disk alanını kontrol ettim; CPU kullanımı için beklentimi belirledim.",
+                "en": "I checked GPU/VRAM and disk space and set expectations for CPU use."
+              },
+              {
+                "tr": "Sürücüyü ve PyTorch GPU desteğini doğruladım.",
+                "en": "I verified the driver and PyTorch GPU support."
+              },
+              {
+                "tr": "ComfyUI'yi sanal ortamda kurdum ve yalnızca `127.0.0.1` üzerinden açtım.",
+                "en": "I installed ComfyUI in a virtual environment and exposed it only on `127.0.0.1`."
+              },
+              {
+                "tr": "Model kaynağını ve lisansını kontrol ettim; `.safetensors` kullandım.",
+                "en": "I verified model source and licence and used `.safetensors`."
+              },
+              {
+                "tr": "Temel parametreleri (adım, CFG, sampler, seed, çözünürlük) tek tek test ettim.",
+                "en": "I tested core parameters (steps, CFG, sampler, seed, resolution) one by one."
+              },
+              {
+                "tr": "LoRA/ControlNet/inpainting için gerekli dosyaları doğru klasörlere koydum.",
+                "en": "I placed files for LoRA/ControlNet/inpainting in the correct folders."
+              },
+              {
+                "tr": "VRAM ve performans sorunları için `--lowvram`/çözünürlük ayarlarını denedim.",
+                "en": "I tried `--lowvram`/resolution settings for VRAM and performance issues."
+              },
+              {
+                "tr": "Telif, lisans, kişisel veri ve AI içerik etiketi kurallarını gözden geçirdim.",
+                "en": "I reviewed copyright, licence, personal-data and AI-labelling rules."
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "title": {
+              "tr": "Diğer yapay zekâ rehberleri",
+              "en": "Other AI guides"
+            },
+            "items": [
+              {
+                "href": "article.html?id=run-open-source-ai-locally",
+                "external": false,
+                "label": {
+                  "tr": "Yerel açık kaynak yapay zekâ çalıştırma",
+                  "en": "Running open-source AI locally"
+                },
+                "text": {
+                  "tr": "Metin modelleri, Ollama, llama.cpp ve RAG",
+                  "en": "Text models, Ollama, llama.cpp and RAG"
+                }
+              },
+              {
+                "href": "article.html?id=best-40-open-source-llms",
+                "external": false,
+                "label": {
+                  "tr": "En iyi 40 açık kaynak LLM",
+                  "en": "The best 40 open-source LLMs"
+                },
+                "text": {
+                  "tr": "Donanımına uygun metin modeli seçimi",
+                  "en": "Choosing a text model for your hardware"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak ComfyUI'nin düğüm grafiği temellerini resmî kanaldan anlatır; ikinci video Türkçe olarak ücretsiz ve sınırsız ComfyUI kullanımına giriş seviyesinde bir rehber sunar.",
+              "en": "Use the two videos below to follow the written steps visually. The first is the official ComfyUI channel covering node graph basics in English; the second is a Turkish beginner's guide to using ComfyUI for free and unlimited generation."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "TQhIYT1ZYGQ",
+                "url": "https://www.youtube.com/watch?v=TQhIYT1ZYGQ",
+                "title": {
+                  "tr": "ComfyUI Tutorial for Beginners: Full Node Graph Basics (2026)",
+                  "en": "ComfyUI Tutorial for Beginners: Full Node Graph Basics (2026)"
+                },
+                "source": {
+                  "tr": "ComfyUI (İngilizce)",
+                  "en": "ComfyUI (English)"
+                },
+                "description": {
+                  "tr": "ComfyUI'nin resmî kanalından düğüm grafiği, temel iş akışı ve arayüz mantığını anlatan başlangıç rehberi.",
+                  "en": "The official ComfyUI channel's beginner guide to node graphs, basic workflows and the interface."
+                }
+              },
+              {
+                "id": "KZxN0htOAp8",
+                "url": "https://www.youtube.com/watch?v=KZxN0htOAp8",
+                "title": {
+                  "tr": "ÜCRETSİZ ve SINIRSIZ YAPAY ZEKA COMFYUI GİRİŞ SEVİYESİ REHBERİ",
+                  "en": "ÜCRETSİZ ve SINIRSIZ YAPAY ZEKA COMFYUI GİRİŞ SEVİYESİ REHBERİ"
+                },
+                "source": {
+                  "tr": "Ozan Sihay (Türkçe)",
+                  "en": "Ozan Sihay (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe olarak ComfyUI'ye giriş seviyesinde kurulum, temel kullanım ve ücretsiz görsel üretimi anlatır.",
+                  "en": "A Turkish beginner guide to ComfyUI setup, basic usage and free image generation."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak Linux üzerinde Flux ve Stable Diffusion 3.5'i ComfyUI ile AMD ROCm dahil ayrıntılı kurmayı gösterir; ikincisi Türkçe olarak ComfyUI'yi sıfırdan kurup ilk görseli üretmeyi anlatır.",
+              "en": "Two extras: the first provides a detailed English Linux installation of Flux and Stable Diffusion 3.5 with ComfyUI, including AMD ROCm; the second is a Turkish guide to installing ComfyUI from scratch and generating a first image."
+            },
+            "items": [
+              {
+                "id": "NhGtBL4fi0c",
+                "url": "https://www.youtube.com/watch?v=NhGtBL4fi0c",
+                "title": {
+                  "tr": "How to use ComfyUI with Flux and Stable Diffusion 3.5 on Linux. Detailed Installation including ROCm",
+                  "en": "How to use ComfyUI with Flux and Stable Diffusion 3.5 on Linux. Detailed Installation including ROCm"
+                },
+                "source": {
+                  "tr": "Next Tech and AI (İngilizce)",
+                  "en": "Next Tech and AI (English)"
+                },
+                "description": {
+                  "tr": "Linux'ta ComfyUI, Flux ve SD 3.5 kurulumunu NVIDIA ve AMD ROCm seçenekleriyle gösterir.",
+                  "en": "Demonstrates ComfyUI, Flux and SD 3.5 installation on Linux with NVIDIA and AMD ROCm options."
+                }
+              },
+              {
+                "id": "hUWbsawwKic",
+                "url": "https://www.youtube.com/watch?v=hUWbsawwKic",
+                "title": {
+                  "tr": "ComfyUI Türkçe Rehber #1 — Sıfırdan Kurulum ve İlk Görsel",
+                  "en": "ComfyUI Türkçe Rehber #1 — Sıfırdan Kurulum ve İlk Görsel"
+                },
+                "source": {
+                  "tr": "Lyda AI (Türkçe)",
+                  "en": "Lyda AI (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe olarak sıfırdan ComfyUI kurulumunu ve ilk görsel üretimini adım adım gösterir.",
+                  "en": "A Turkish step-by-step walkthrough of installing ComfyUI from scratch and generating a first image."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "ComfyUI belgelerini, model lisanslarını ve GPU kurulum rehberlerini resmî kaynaklardan doğrulamak için aşağıdaki sekiz güvenilir bağlantıyı kullanabilirsiniz. Model indirirken mutlaka model kartındaki lisansı ve dosya kaynağını kontrol edin.",
+              "en": "Use the eight trusted links below to verify ComfyUI documentation, model licences and GPU setup guides from official sources. Always check the licence and file source on the model card before downloading a model."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://github.com/Comfy-Org/ComfyUI",
+                "external": true,
+                "label": "ComfyUI (GitHub)",
+                "text": {
+                  "tr": "Düğüm tabanlı görsel üretim aracının resmî kaynak kodu ve kurulum notları.",
+                  "en": "Official source code and installation notes for the node-based image generation tool."
+                }
+              },
+              {
+                "href": "https://docs.comfy.org/",
+                "external": true,
+                "label": "ComfyUI Documentation",
+                "text": {
+                  "tr": "Kurulum, iş akışları, düğümler ve API kullanımı için resmî belgeler.",
+                  "en": "Official documentation for installation, workflows, nodes and API usage."
+                }
+              },
+              {
+                "href": "https://huggingface.co/docs/diffusers/index",
+                "external": true,
+                "label": "Hugging Face Diffusers",
+                "text": {
+                  "tr": "Difüzyon modellerini Python ile çalıştırma ve eğitme belgeleri.",
+                  "en": "Documentation for running and training diffusion models in Python."
+                }
+              },
+              {
+                "href": "https://github.com/invoke-ai/InvokeAI",
+                "external": true,
+                "label": "InvokeAI (GitHub)",
+                "text": {
+                  "tr": "Birleşik tuval ve görsel düzenleme odaklı açık kaynak üretim arayüzü.",
+                  "en": "Open-source generation interface focused on a unified canvas and visual editing."
+                }
+              },
+              {
+                "href": "https://pytorch.org/get-started/locally/",
+                "external": true,
+                "label": "PyTorch — Get Started",
+                "text": {
+                  "tr": "CPU, CUDA ve ROCm için doğru PyTorch kurulum komutunu seçme aracı.",
+                  "en": "Selector for the correct PyTorch installation command for CPU, CUDA and ROCm."
+                }
+              },
+              {
+                "href": "https://rocm.docs.amd.com/en/latest/",
+                "external": true,
+                "label": "AMD ROCm Documentation",
+                "text": {
+                  "tr": "AMD GPU'lar için ROCm kurulumu, desteklenen kartlar ve uyumluluk belgeleri.",
+                  "en": "ROCm installation, supported cards and compatibility documentation for AMD GPUs."
+                }
+              },
+              {
+                "href": "https://github.com/black-forest-labs/flux",
+                "external": true,
+                "label": "Black Forest Labs — FLUX (GitHub)",
+                "text": {
+                  "tr": "Flux görsel modelleri hakkında resmî depo, model kartları ve lisans bilgileri.",
+                  "en": "Official repository, model cards and licence information for FLUX image models."
+                }
+              },
+              {
+                "href": "https://huggingface.co/spaces/CompVis/stable-diffusion-license",
+                "external": true,
+                "label": "CreativeML OpenRAIL-M License",
+                "text": {
+                  "tr": "Stable Diffusion ailesinin lisans metni ve kullanım kısıtları.",
+                  "en": "Licence text and usage restrictions of the Stable Diffusion family."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "25-linux-terminal-tools",
+    "order": 22,
+    "category": "terminal-containers",
+    "icon": "terminal",
+    "tone": "teal",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 22,
+    "level": {
+      "tr": "Orta",
+      "en": "Intermediate"
+    },
+    "title": {
+      "tr": "25 Linux Terminal Aracı ve Kullanımı: Modern CLI Araçlarıyla Daha Hızlı Çalışmak",
+      "en": "25 Linux Terminal Tools and How to Use Them: Work Faster with Modern CLI Utilities"
+    },
+    "summary": {
+      "tr": "Klasik Linux komutlarının yanına eklenen 25 modern açık kaynak terminal aracını gruplar halinde öğrenin: fzf, ripgrep, fd, zoxide, tldr, bat, eza, glow, jq, yq, btop, duf, dust, ncdu, lazygit, delta, gh, just, direnv, tmux, zellij, starship, hyperfine, entr ve xh; kurulum, örnek komutlar, kabuk entegrasyonu ve güvenlik.",
+      "en": "Learn 25 modern open-source terminal tools grouped by task: fzf, ripgrep, fd, zoxide, tldr, bat, eza, glow, jq, yq, btop, duf, dust, ncdu, lazygit, delta, gh, just, direnv, tmux, zellij, starship, hyperfine, entr and xh; installation, example commands, shell integration and safety."
+    },
+    "highlights": {
+      "tr": [
+        "Arama, dosya bulma, okuma ve veri işleme için 10 modern araç",
+        "Disk, sistem, Git, geliştirme ve otomasyon için 15 güçlü CLI aracı",
+        "Kurulum yöntemleri, örnek komutlar ve güvenli kullanım notları",
+        "Kabuk entegrasyonu, alias'lar, hız karşılaştırması ve kontrol listesi"
+      ],
+      "en": [
+        "10 modern tools for search, file discovery, reading and data processing",
+        "15 powerful CLI tools for disks, system, Git, development and automation",
+        "Install methods, example commands and safe-usage notes",
+        "Shell integration, aliases, benchmarking and a checklist"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Terminal",
+        "CLI",
+        "fzf",
+        "ripgrep",
+        "tmux",
+        "Verimlilik"
+      ],
+      "en": [
+        "Linux",
+        "Terminal",
+        "CLI",
+        "fzf",
+        "ripgrep",
+        "tmux",
+        "Productivity"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-modern-cli",
+        "icon": "terminal",
+        "title": {
+          "tr": "Neden modern terminal araçları?",
+          "en": "Why modern terminal tools?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Linux'un klasik araçları (grep, find, ls, cat, du, sed, awk) hâlâ vazgeçilmezdir ve her sistemde bulunur. Modern CLI araçları ise bu işleri daha hızlı, daha okunabilir ve daha etkileşimli yapmak için yazılmış açık kaynak alternatiflerdir. Çoğu tek işi çok iyi yapar, birbirleriyle boru hattı (pipe) üzerinden birleşir ve öğrenmesi birkaç dakika sürer. Bu rehber 25 aracı beş iş grubuna ayırır ve her biri için bir kullanım örneği verir.",
+              "en": "Classic Linux tools (grep, find, ls, cat, du, sed, awk) remain essential and exist on every system. Modern CLI tools are open-source alternatives built to make those jobs faster, more readable and more interactive. Most do one thing very well, compose with each other through pipes and take minutes to learn. This guide groups 25 tools into five task areas and gives one usage example for each."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Grup",
+                "Araçlar",
+                "Kazanç"
+              ],
+              "en": [
+                "Group",
+                "Tools",
+                "Benefit"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Ara ve gez (1–5)",
+                  "fzf, ripgrep, fd, zoxide, tldr",
+                  "Hızlı arama, akıllı dizin geçişi, örnekli yardım"
+                ],
+                [
+                  "Oku ve biçimlendir (6–10)",
+                  "bat, eza, glow, jq, yq",
+                  "Renkli okuma, JSON/YAML sorgulama, Markdown"
+                ],
+                [
+                  "Sistemi izle (11–14)",
+                  "btop, duf, dust, ncdu",
+                  "Kaynak, disk ve klasör kullanımını görselleştirme"
+                ],
+                [
+                  "Geliştir ve sürümle (15–19)",
+                  "lazygit, delta, gh, just, direnv",
+                  "Git, GitHub, görev ve ortam yönetimi"
+                ],
+                [
+                  "Otomasyon ve günlük iş (20–25)",
+                  "tmux, zellij, starship, hyperfine, entr, xh",
+                  "Oturum, istem, ölçüm, tetikleme ve HTTP"
+                ]
+              ],
+              "en": [
+                [
+                  "Search and navigate (1–5)",
+                  "fzf, ripgrep, fd, zoxide, tldr",
+                  "Fast search, smart directory jumping, example-based help"
+                ],
+                [
+                  "Read and format (6–10)",
+                  "bat, eza, glow, jq, yq",
+                  "Syntax-highlighted reading, JSON/YAML queries, Markdown"
+                ],
+                [
+                  "Monitor system (11–14)",
+                  "btop, duf, dust, ncdu",
+                  "Visualise resources, disks and folder usage"
+                ],
+                [
+                  "Develop and version (15–19)",
+                  "lazygit, delta, gh, just, direnv",
+                  "Git, GitHub, task and environment management"
+                ],
+                [
+                  "Automation and daily work (20–25)",
+                  "tmux, zellij, starship, hyperfine, entr, xh",
+                  "Sessions, prompts, benchmarking, triggers and HTTP"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Bu araçlar klasikleri silmez",
+              "en": "These tools do not replace the classics"
+            },
+            "text": {
+              "tr": "Bir sunucuda yalnızca POSIX araçları varsa `grep`, `find`, `du` yine çalışır. Modern araçları kişisel makinenizde ve geliştirme ortamınızda tercih edin; betiklerinizde taşınabilirlik gerekiyorsa klasik komutları kullanın.",
+              "en": "On a server with only POSIX tools, `grep`, `find` and `du` still work. Prefer modern tools on your workstation and development machine; keep classic commands in scripts that need portability."
+            }
+          }
+        ]
+      },
+      {
+        "id": "install-tools",
+        "icon": "download",
+        "title": {
+          "tr": "Kurulum yöntemleri ve paket adları",
+          "en": "Install methods and package names"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Araçların çoğu dağıtımların paket depolarında bulunur; ancak paket adları ve sürümleri dağıtıma göre değişir. Debian/Ubuntu'da `fd-find` komutu `fdfind`, `bat` komutu `batcat` adıyla gelebilir. Bazı araçlar (starship, zellij, just, hyperfine, dust, xh) daha yeni sürümlerde depolara girmiştir; depoda yoksa resmî GitHub sürümleri veya Cargo/Go ile kurulum tercih edilebilir. Kurulum komutlarını çalıştırmadan önce kendi dağıtımınızın paket adını `apt search` veya `dnf search` ile doğrulayın.",
+              "en": "Most tools are in distribution package repositories, but package names and versions vary by distro. On Debian/Ubuntu the `fd-find` binary may be `fdfind` and `bat` may be `batcat`. Some tools (starship, zellij, just, hyperfine, dust, xh) arrived in newer releases; if your repo lacks them, use official GitHub releases or Cargo/Go installs. Verify package names with `apt search` or `dnf search` before running install commands."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Debian/Ubuntu örnek kurulumu",
+              "en": "Example Debian/Ubuntu installation"
+            },
+            "text": "# Update package lists and install tools available in your repositories\nsudo apt update\nsudo apt install -y fzf ripgrep fd-find bat eza zoxide btop duf ncdu \\\n  git-delta gh jq glow tmux direnv entr\n\n# Some packages have different binary or package names:\n# fdfind  -> fd\n# batcat  -> bat\n# yq (mikefarah) may need the official binary or snap:\nsudo snap install yq\n\n# Tools often installed via Cargo or official releases if not packaged:\n# cargo install zellij starship just hyperfine dust-cli\n\n# Verify what is available after installation\nfzf --version\nrg --version\nbatcat --version 2>/dev/null || bat --version\nfd --version 2>/dev/null || fdfind --version",
+            "note": {
+              "tr": "`curl | bash` tarzı kurulumlardan kaçının; resmî GitHub Releases sayfasından indirdiğiniz dosyanın özetini doğrulayın. Cargo ile kurulum yaptıysanız `~/.cargo/bin` dizininin PATH'te olduğundan emin olun.",
+              "en": "Avoid `curl | bash` installs; verify checksums for files downloaded from official GitHub Releases. If you install with Cargo, make sure `~/.cargo/bin` is in your PATH."
+            }
+          }
+        ]
+      },
+      {
+        "id": "search-navigate",
+        "icon": "search",
+        "title": {
+          "tr": "1–5: Arama ve gezinme araçları",
+          "en": "1–5: Search and navigation tools"
+        },
+        "blocks": [
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "#",
+                "Araç",
+                "Ne yapar?",
+                "Örnek komut"
+              ],
+              "en": [
+                "#",
+                "Tool",
+                "What it does",
+                "Example command"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "1",
+                  "fzf",
+                  "Dosya, geçmiş ve listelerde bulanık (fuzzy) arama",
+                  "`ls | fzf` veya `Ctrl+R`"
+                ],
+                [
+                  "2",
+                  "ripgrep (rg)",
+                  "Kod ve metin dosyalarında çok hızlı regex arama",
+                  "`rg -n \"TODO\" src/`"
+                ],
+                [
+                  "3",
+                  "fd",
+                  "Basit sözdizimli, hızlı dosya ve dizin bulma",
+                  "`fd -e .md -x wc -l`"
+                ],
+                [
+                  "4",
+                  "zoxide",
+                  "Ziyaret ettiğiniz dizinleri öğrenip akıllı `cd` yapar",
+                  "`z proje` veya `zi`"
+                ],
+                [
+                  "5",
+                  "tldr",
+                  "Komutlar için kısa, örnekli topluluk sayfaları",
+                  "`tldr tar`"
+                ]
+              ],
+              "en": [
+                [
+                  "1",
+                  "fzf",
+                  "Fuzzy search in files, history and lists",
+                  "`ls | fzf` or `Ctrl+R`"
+                ],
+                [
+                  "2",
+                  "ripgrep (rg)",
+                  "Very fast regex search in code and text",
+                  "`rg -n \"TODO\" src/`"
+                ],
+                [
+                  "3",
+                  "fd",
+                  "Fast file and directory finding with simple syntax",
+                  "`fd -e .md -x wc -l`"
+                ],
+                [
+                  "4",
+                  "zoxide",
+                  "Learns visited directories and gives a smarter `cd`",
+                  "`z project` or `zi`"
+                ],
+                [
+                  "5",
+                  "tldr",
+                  "Short, example-based community pages for commands",
+                  "`tldr tar`"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Arama ve gezinme örnekleri",
+              "en": "Search and navigation examples"
+            },
+            "text": "# Interactive file picker; press Enter to open in $EDITOR\nfzf --preview 'bat --color=always {}'\n\n# Search code with line numbers while respecting .gitignore\nrg -n --hidden --glob '!*.lock' 'fetch\\(' src/\n\n# Find Markdown files modified in the last 7 days\nfd -e md --changed-within 7d\n\n# Jump to a frequently used directory by a fragment of its name\nz dotfiles\n\n# Get practical examples for a command instead of a long manual\ntldr rsync",
+            "note": {
+              "tr": "fzf'yi `Ctrl+R` geçmiş araması ve `Ctrl+T` dosya seçimi için kabuk betiğinizle etkinleştirmeniz gerekir (çoğu paket otomatik yapar). `rg` varsayılan olarak gizli dosyaları ve `.gitignore` içindekileri atlar; gizli dosyalar için `--hidden` ekleyin.",
+              "en": "Enable fzf's `Ctrl+R` history and `Ctrl+T` file finder in your shell config (most packages do this automatically). `rg` skips hidden files and `.gitignore` entries by default; add `--hidden` to include hidden files."
+            }
+          }
+        ]
+      },
+      {
+        "id": "read-format",
+        "icon": "file-text",
+        "title": {
+          "tr": "6–10: Okuma, listeleme ve veri işleme",
+          "en": "6–10: Reading, listing and data processing"
+        },
+        "blocks": [
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "#",
+                "Araç",
+                "Ne yapar?",
+                "Örnek komut"
+              ],
+              "en": [
+                "#",
+                "Tool",
+                "What it does",
+                "Example command"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "6",
+                  "bat",
+                  "Dosyaları renkli, satır numaralı ve Git değişiklikleriyle gösterir",
+                  "`bat README.md`"
+                ],
+                [
+                  "7",
+                  "eza",
+                  "Modern `ls`: ikonlar, ağaç görünümü, izinler, Git durumu",
+                  "`eza -lah --tree`"
+                ],
+                [
+                  "8",
+                  "glow",
+                  "Markdown dosyalarını terminalde okunaklı gösterir",
+                  "`glow README.md`"
+                ],
+                [
+                  "9",
+                  "jq",
+                  "JSON sorgulama, filtreleme ve biçimlendirme",
+                  "`jq '.items[].name' data.json`"
+                ],
+                [
+                  "10",
+                  "yq",
+                  "YAML, JSON ve XML sorgulama (mikefarah/yq)",
+                  "`yq '.services.web.image' compose.yml`"
+                ]
+              ],
+              "en": [
+                [
+                  "6",
+                  "bat",
+                  "Shows files with colours, line numbers and Git changes",
+                  "`bat README.md`"
+                ],
+                [
+                  "7",
+                  "eza",
+                  "Modern `ls`: icons, tree view, permissions, Git status",
+                  "`eza -lah --tree`"
+                ],
+                [
+                  "8",
+                  "glow",
+                  "Renders Markdown files readably in the terminal",
+                  "`glow README.md`"
+                ],
+                [
+                  "9",
+                  "jq",
+                  "JSON querying, filtering and formatting",
+                  "`jq '.items[].name' data.json`"
+                ],
+                [
+                  "10",
+                  "yq",
+                  "YAML, JSON and XML querying (mikefarah/yq)",
+                  "`yq '.services.web.image' compose.yml`"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Okuma ve JSON/YAML örnekleri",
+              "en": "Reading and JSON/YAML examples"
+            },
+            "text": "# Read a file with syntax highlighting and plain output when piping\nbat --plain config.yaml\n\n# Long listing with icons, git status and a two-level tree\neza -lah --icons --git --tree --level=2\n\n# Render Markdown in the terminal\nglow -p README.md\n\n# Extract fields from JSON and format output compactly\njq -r '.items[] | select(.active == true) | .name' users.json\n\n# Read and update a YAML field (mikefarah yq syntax)\nyq '.services.app.environment.DEBUG = \"false\"' compose.yml",
+            "note": {
+              "tr": "Debian'da `bat` komutu `batcat`, `fd` komutu `fdfind` olabilir; kabuğunuzda `alias bat=batcat` ve `alias fd=fdfind` tanımlayabilirsiniz. `yq` dünyasında iki farklı proje vardır; buradaki sözdizimi mikefarah/yq içindir.",
+              "en": "On Debian the `bat` binary may be `batcat` and `fd` may be `fdfind`; define `alias bat=batcat` and `alias fd=fdfind`. There are two different `yq` projects; the syntax here is for mikefarah/yq."
+            }
+          }
+        ]
+      },
+      {
+        "id": "system-disks",
+        "icon": "activity",
+        "title": {
+          "tr": "11–14: Sistem ve disk izleme",
+          "en": "11–14: System and disk monitoring"
+        },
+        "blocks": [
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "#",
+                "Araç",
+                "Ne yapar?",
+                "Örnek komut"
+              ],
+              "en": [
+                "#",
+                "Tool",
+                "What it does",
+                "Example command"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "11",
+                  "btop",
+                  "CPU, RAM, disk, ağ ve süreçleri güzel bir TUI'de izler",
+                  "`btop`"
+                ],
+                [
+                  "12",
+                  "duf",
+                  "Bağlı diskleri ve boş alanı tablo halinde gösterir",
+                  "`duf`"
+                ],
+                [
+                  "13",
+                  "dust",
+                  "Dizinleri boyuta göre sıralı ve görsel gösterir",
+                  "`dust`"
+                ],
+                [
+                  "14",
+                  "ncdu",
+                  "Disk kullanımını etkileşimli tarar, büyük klasörleri bulur",
+                  "`ncdu /var`"
+                ]
+              ],
+              "en": [
+                [
+                  "11",
+                  "btop",
+                  "Monitors CPU, RAM, disks, network and processes in a TUI",
+                  "`btop`"
+                ],
+                [
+                  "12",
+                  "duf",
+                  "Shows mounted disks and free space in a table",
+                  "`duf`"
+                ],
+                [
+                  "13",
+                  "dust",
+                  "Shows directories by size in an ordered visual tree",
+                  "`dust`"
+                ],
+                [
+                  "14",
+                  "ncdu",
+                  "Interactive disk usage scanner for large folders",
+                  "`ncdu /var`"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sistem ve disk inceleme",
+              "en": "System and disk inspection"
+            },
+            "text": "# Interactive resource monitor; press q to quit\nbtop\n\n# Show filesystem usage in a readable table\nduf -hide-fs tmpfs,devtmpfs\n\n# Find the largest directories under the current folder\ndust -d 2\n\n# Scan a directory interactively and sort by size; press ? for help\nncdu -x /var",
+            "note": {
+              "tr": "`ncdu` ve `dust` büyük dizinlerde birkaç saniye sürebilir; `ncdu -x` tek dosya sisteminde kalır. Salt okunur büyük dizinleri taramak için `sudo` gerekebilir.",
+              "en": "`ncdu` and `dust` may take a few seconds on large trees; `ncdu -x` stays on one filesystem. Scanning large read-only directories may require `sudo`."
+            }
+          }
+        ]
+      },
+      {
+        "id": "dev-git",
+        "icon": "git-branch",
+        "title": {
+          "tr": "15–19: Geliştirme, Git ve proje araçları",
+          "en": "15–19: Development, Git and project tools"
+        },
+        "blocks": [
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "#",
+                "Araç",
+                "Ne yapar?",
+                "Örnek komut"
+              ],
+              "en": [
+                "#",
+                "Tool",
+                "What it does",
+                "Example command"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "15",
+                  "lazygit",
+                  "Git işlemlerini terminalde görsel TUI ile yönetir",
+                  "`lazygit`"
+                ],
+                [
+                  "16",
+                  "delta (git-delta)",
+                  "Git diff çıktısını renkli ve okunaklı gösterir",
+                  "`git diff | delta`"
+                ],
+                [
+                  "17",
+                  "gh",
+                  "GitHub depoları, PR'ları, issue'ları ve workflow'ları CLI'dan yönetir",
+                  "`gh pr list`"
+                ],
+                [
+                  "18",
+                  "just",
+                  "Proje görevlerini ve komut kısayollarını çalıştırır",
+                  "`just build`"
+                ],
+                [
+                  "19",
+                  "direnv",
+                  "Dizine girince ortam değişkenlerini otomatik yükler",
+                  "`echo 'export API_URL=...' > .envrc && direnv allow`"
+                ]
+              ],
+              "en": [
+                [
+                  "15",
+                  "lazygit",
+                  "Manages Git operations in a visual terminal TUI",
+                  "`lazygit`"
+                ],
+                [
+                  "16",
+                  "delta (git-delta)",
+                  "Renders Git diffs with colour and readability",
+                  "`git diff | delta`"
+                ],
+                [
+                  "17",
+                  "gh",
+                  "Manages GitHub repos, PRs, issues and workflows from the CLI",
+                  "`gh pr list`"
+                ],
+                [
+                  "18",
+                  "just",
+                  "Runs project tasks and command shortcuts",
+                  "`just build`"
+                ],
+                [
+                  "19",
+                  "direnv",
+                  "Loads per-directory environment variables automatically",
+                  "`echo 'export API_URL=...' > .envrc && direnv allow`"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Git ve geliştirme akışı örnekleri",
+              "en": "Git and development workflow examples"
+            },
+            "text": "# Open an interactive Git interface\nlazygit\n\n# Use delta as Git's pager for readable diffs\ngit config --global core.pager delta\ngit config --global interactive.diffFilter 'delta --color-only'\ngit diff\n\n# Authenticate GitHub CLI once, then list pull requests\ngh auth login\ngh pr list --state open\n\n# justfile example:\n# build:\n#   go build -o app ./cmd/app\njust build\n\n# direnv loads .envrc after you approve the file\necho 'export APP_ENV=development' > .envrc\ndirenv allow",
+            "note": {
+              "tr": "`direnv allow` o dizindeki `.envrc` dosyasının kabuğunuzda çalışmasına izin verir; kaynağı bilinmeyen depolarda `.envrc` içeriğini önce okuyun. `gh auth login` kimlik bilgilerinizi sistem anahtarlığında saklar.",
+              "en": "`direnv allow` permits `.envrc` in that directory to run in your shell; read `.envrc` before allowing it in untrusted repositories. `gh auth login` stores credentials in your system keyring."
+            }
+          }
+        ]
+      },
+      {
+        "id": "workflow-terminal",
+        "icon": "sparkles",
+        "title": {
+          "tr": "20–25: Oturum, istem ve günlük iş akışı",
+          "en": "20–25: Sessions, prompts and daily workflow"
+        },
+        "blocks": [
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "#",
+                "Araç",
+                "Ne yapar?",
+                "Örnek komut"
+              ],
+              "en": [
+                "#",
+                "Tool",
+                "What it does",
+                "Example command"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "20",
+                  "tmux",
+                  "Terminal oturumlarını böler, ayırır ve yeniden bağlar",
+                  "`tmux new -s work`"
+                ],
+                [
+                  "21",
+                  "zellij",
+                  "Modern, kullanıcı dostu terminal çoklayıcı",
+                  "`zellij`"
+                ],
+                [
+                  "22",
+                  "starship",
+                  "Kabuk istemini Git, dil sürümü ve durum bilgisiyle gösterir",
+                  "`. ~/.bashrc` içine `eval \"$(starship init bash)\"`"
+                ],
+                [
+                  "23",
+                  "hyperfine",
+                  "Komutları tekrar çalıştırıp süreleri karşılaştırır",
+                  "`hyperfine 'fd pattern' 'find . -name pattern'`"
+                ],
+                [
+                  "24",
+                  "entr",
+                  "Dosyalar değişince komutu yeniden çalıştırır",
+                  "`fd -e py | entr -c pytest`"
+                ],
+                [
+                  "25",
+                  "xh",
+                  "Kullanımı kolay, hızlı HTTP istemcisi",
+                  "`xh GET https://example.com`"
+                ]
+              ],
+              "en": [
+                [
+                  "20",
+                  "tmux",
+                  "Splits, detaches and reattaches terminal sessions",
+                  "`tmux new -s work`"
+                ],
+                [
+                  "21",
+                  "zellij",
+                  "Modern, user-friendly terminal multiplexer",
+                  "`zellij`"
+                ],
+                [
+                  "22",
+                  "starship",
+                  "Shows Git, language version and status in the shell prompt",
+                  "`eval \"$(starship init bash)\"`"
+                ],
+                [
+                  "23",
+                  "hyperfine",
+                  "Benchmarks commands and compares their runtimes",
+                  "`hyperfine 'fd pattern' 'find . -name pattern'`"
+                ],
+                [
+                  "24",
+                  "entr",
+                  "Re-runs a command when files change",
+                  "`fd -e py | entr -c pytest`"
+                ],
+                [
+                  "25",
+                  "xh",
+                  "Fast, friendly HTTP client",
+                  "`xh GET https://example.com`"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Oturum, istem ve otomatik örnekler",
+              "en": "Session, prompt and automation examples"
+            },
+            "text": "# Start a named tmux session, detach with Ctrl+B then d, reattach later\ntmux new -s work\ntmux attach -t work\n\n# Start zellij and let it restore or manage panes\nzellij\n\n# Add starship to your shell startup file (choose your shell)\necho 'eval \"$(starship init bash)\"' >> ~/.bashrc\n\n# Compare two commands and run each three times\nhyperfine --runs 3 'rg TODO' 'grep -R TODO .'\n\n# Watch Python files and run tests when they change\nfd -e py | entr -c pytest\n\n# Send a JSON request with xh\nxh POST https://httpbin.org/post name=Alex role=admin",
+            "note": {
+              "tr": "Kabuk başlangıç dosyanızı değiştirmeden önce yedekleyin (`cp ~/.bashrc ~/.bashrc.bak`). `entr` komutu borudan gelen dosya adlarını izler; ilk çalıştırmada `-r` ile mevcut süreci sonlandırabilirsiniz.",
+              "en": "Back up your shell startup file before editing (`cp ~/.bashrc ~/.bashrc.bak`). `entr` watches file names from stdin; use `-r` if you want it to terminate the running process on change."
+            }
+          }
+        ]
+      },
+      {
+        "id": "shell-integration",
+        "icon": "terminal",
+        "title": {
+          "tr": "Kabuk entegrasyonu, alias'lar ve kısayollar",
+          "en": "Shell integration, aliases and shortcuts"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu araçların çoğu ilk kurulumdan sonra kabuk başlangıç dosyanıza birkaç satır eklenmesini ister. Örneğin zoxide `z` komutunu, starship istem satırını, fzf ise `Ctrl+R`/`Ctrl+T` kısayollarını başlangıç dosyasından yükler. Aynı işi yapan komutlar için alias tanımlamak (örneğin `alias fd=fdfind`) Debian/Ubuntu'daki ad farklarını gizler. Değişikliklerden sonra yeni bir terminal açın veya `source ~/.bashrc` çalıştırın.",
+              "en": "Most of these tools add a few lines to your shell startup file after installation. For example zoxide loads the `z` command, starship the prompt line, and fzf the `Ctrl+R`/`Ctrl+T` shortcuts. Defining aliases for renamed binaries (for example `alias fd=fdfind`) hides Debian/Ubuntu naming differences. After changes, open a new terminal or run `source ~/.bashrc`."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Güvenli kabuk yapılandırması örneği",
+              "en": "Safe shell configuration example"
+            },
+            "text": "# Back up your shell config before editing\ncp ~/.bashrc ~/.bashrc.backup\n\n# Debian/Ubuntu binary-name aliases\nalias fd=fdfind\nalias bat=batcat\n\n# Shell integrations (add only the lines for tools you installed)\neval \"$(zoxide init bash)\"\neval \"$(starship init bash)\"\neval \"$(direnv hook bash)\"\n\n# fzf key bindings and completion (Ubuntu/Debian package path example)\n[ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && \\\n  source /usr/share/doc/fzf/examples/key-bindings.bash\n\n# Reload the configuration in the current shell\nsource ~/.bashrc",
+            "note": {
+              "tr": "Bu satırların hepsini tek seferde eklemeyin; aracı kurdukça ekleyin. Hata alırsanız `bashrc.backup` dosyasına geri dönün ve hata mesajını inceleyin.",
+              "en": "Do not add every line at once; add them as you install each tool. If something errors, restore `bashrc.backup` and inspect the error message."
+            }
+          }
+        ]
+      },
+      {
+        "id": "safety",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Güvenli kullanım, tuzağa düşmeme ve geri dönüş",
+          "en": "Safe usage, avoiding traps and rollback"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Terminal araçları güçlüdür ama yanlış kullanıldığında veri kaybına yol açabilir. `curl | bash` ile gelen kurulum betikleri, rastgele GitHub depolarından indirilen ikili dosyalar ve kaynağı bilinmeyen kabuk eklentileri zararlı olabilir. Aliases ve `rm` gibi yıkıcı komutları genişletmeden önce ne yaptığını okuyun. Özellikle `ncdu` ile gezinirken silme tuşlarına dikkat edin; yanlışlıkla büyük bir klasörü silebilirsiniz.",
+              "en": "Terminal tools are powerful but can cause data loss when misused. `curl | bash` installers, binaries from random GitHub repos and shell plugins from unknown sources can be malicious. Read what destructive aliases and commands such as `rm` do before using them. Pay attention to delete keys while navigating with `ncdu`; you can accidentally remove a large folder."
+            }
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "tr": "İndirdiğiniz dosyaların sağlama toplamını (SHA-256) ve kaynağını doğrulayın.",
+                "en": "Verify the checksum (SHA-256) and source of downloaded files."
+              },
+              {
+                "tr": "`~/.bashrc` veya `~/.zshrc` dosyalarını düzenlemeden önce yedekleyin.",
+                "en": "Back up `~/.bashrc` or `~/.zshrc` before editing them."
+              },
+              {
+                "tr": "`sudo` ile çalıştırılacak komutları önce `sudo` olmadan deneyin.",
+                "en": "Try commands without `sudo` before running them with `sudo`."
+              },
+              {
+                "tr": "`git` gibi hassas dizinlerde `direnv` dosyalarını çalıştırmadan önce içeriğini okuyun.",
+                "en": "Read `direnv` files before allowing them in sensitive directories."
+              },
+              {
+                "tr": "Yeni bir aracı tek başına kurup denedikten sonra diğerine geçin.",
+                "en": "Install and test one new tool at a time before moving to the next."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "`curl | bash` kolaylığı riski gizler",
+              "en": "The convenience of `curl | bash` hides risk"
+            },
+            "text": {
+              "tr": "Bir projenin resmî kurulum betiğini çalıştırsanız bile önce indirip içini okuyun: `curl -fsSL URL -o install.sh`, `less install.sh`, sonra `bash install.sh`. Bu alışkanlık, hesabınıza veya sisteminize zararlı kod çalıştırma riskini büyük ölçüde azaltır.",
+              "en": "Even for an official install script, download and read it first: `curl -fsSL URL -o install.sh`, `less install.sh`, then `bash install.sh`. This habit greatly reduces the risk of running malicious code on your account or system."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist",
+        "icon": "list",
+        "title": {
+          "tr": "25 araç kontrol listesi ve sonraki adımlar",
+          "en": "25 tools checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Ara ve gez: fzf, ripgrep, fd, zoxide, tldr kuruldu ve denendi.",
+                "en": "Search and navigate: fzf, ripgrep, fd, zoxide and tldr are installed and tested."
+              },
+              {
+                "tr": "Oku ve biçimlendir: bat, eza, glow, jq, yq çalışıyor.",
+                "en": "Read and format: bat, eza, glow, jq and yq work."
+              },
+              {
+                "tr": "İzle: btop, duf, dust, ncdu ile disk ve kaynakları kontrol ettim.",
+                "en": "Monitor: I checked disks and resources with btop, duf, dust and ncdu."
+              },
+              {
+                "tr": "Geliştir: lazygit, delta, gh, just, direnv kuruldu; `.envrc` güvenliği kontrol edildi.",
+                "en": "Develop: lazygit, delta, gh, just and direnv are installed; `.envrc` safety was reviewed."
+              },
+              {
+                "tr": "Günlük iş: tmux, zellij, starship, hyperfine, entr, xh denendi.",
+                "en": "Daily work: tmux, zellij, starship, hyperfine, entr and xh were tested."
+              },
+              {
+                "tr": "Kabuk yapılandırması yedeklendi ve yalnızca kurulu araçların satırları eklendi.",
+                "en": "Shell config is backed up and only installed tools were added."
+              },
+              {
+                "tr": "Kurulum kaynakları ve dosya özetleri doğrulandı.",
+                "en": "Install sources and file checksums were verified."
+              },
+              {
+                "tr": "Hangi araçların gerçekten işime yaradığını seçip diğerlerini kaldırmayı düşündüm.",
+                "en": "I chose which tools actually help me and considered removing the rest."
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "title": {
+              "tr": "İlgili PickFOSS rehberleri",
+              "en": "Related PickFOSS guides"
+            },
+            "items": [
+              {
+                "href": "article.html?id=linux-terminal-guide",
+                "external": false,
+                "label": {
+                  "tr": "Linux terminal rehberi",
+                  "en": "Linux terminal guide"
+                },
+                "text": {
+                  "tr": "Temel komutlar, izinler, boru hatları, paket yöneticileri ve betik yazımı",
+                  "en": "Basic commands, permissions, pipes, package managers and scripting"
+                }
+              },
+              {
+                "href": "article.html?id=docker-and-containers-guide",
+                "external": false,
+                "label": {
+                  "tr": "Docker ve konteynerler",
+                  "en": "Docker and containers"
+                },
+                "text": {
+                  "tr": "Konteynerları komut satırından yönetmek için devam rehberi",
+                  "en": "Follow-up guide to managing containers from the command line"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Videolu kaynaklar ve rehberler",
+          "en": "Video sources and guides"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak izleyicilerin önerdiği 12 harika komut satırı aracını tanıtır; ikinci video Türkçe olarak günlük işlerde işinize yarayacak 51 Linux komutunu hızlıca gösterir.",
+              "en": "Use the two videos below to follow the written steps visually. The first introduces 12 great command-line programs recommended by viewers in English; the second quickly demonstrates 51 Linux commands useful in daily work in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "nCS4BtJ34-o",
+                "url": "https://www.youtube.com/watch?v=nCS4BtJ34-o",
+                "title": {
+                  "tr": "12 GREAT command line programs YOU recommended!",
+                  "en": "12 GREAT command line programs YOU recommended!"
+                },
+                "source": {
+                  "tr": "The Linux Experiment (İngilizce)",
+                  "en": "The Linux Experiment (English)"
+                },
+                "description": {
+                  "tr": "Topluluk önerileriyle seçilmiş modern ve kullanışlı komut satırı programlarını tanıtır.",
+                  "en": "Introduces modern, useful command-line programs selected from community recommendations."
+                }
+              },
+              {
+                "id": "qqO2Kf3l-wM",
+                "url": "https://www.youtube.com/watch?v=qqO2Kf3l-wM",
+                "title": {
+                  "tr": "Mutlaka Bilmen Gereken 51 Linux Komutu (10 Dakikada)",
+                  "en": "Mutlaka Bilmen Gereken 51 Linux Komutu (10 Dakikada)"
+                },
+                "source": {
+                  "tr": "Yusuf İpek (Türkçe)",
+                  "en": "Yusuf İpek (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe olarak günlük hayatta sık kullanılan Linux terminal komutlarını hızlıca gösterir.",
+                  "en": "Quickly demonstrates frequently used Linux terminal commands in Turkish."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İki ek kaynak: ilki İngilizce olarak terminalde çalışma şeklini gerçekten değiştiren 10 CLI uygulamasını anlatır; ikincisi Türkçe olarak tmux ile daha verimli bir konsol kullanımını gösterir.",
+              "en": "Two extras: the first covers 10 CLI apps that genuinely improve terminal workflows in English; the second demonstrates more productive terminal use with tmux in Turkish."
+            },
+            "items": [
+              {
+                "id": "EJ6uvqhKR4M",
+                "url": "https://www.youtube.com/watch?v=EJ6uvqhKR4M",
+                "title": {
+                  "tr": "10 CLI apps that have actually improved the way I work in the terminal",
+                  "en": "10 CLI apps that have actually improved the way I work in the terminal"
+                },
+                "source": {
+                  "tr": "Dreams of Code (İngilizce)",
+                  "en": "Dreams of Code (English)"
+                },
+                "description": {
+                  "tr": "Günlük terminal iş akışını iyileştiren 10 modern CLI uygulamasını uygulamalı tanıtır.",
+                  "en": "Hands-on introduction to 10 modern CLI apps that improve daily terminal workflows."
+                }
+              },
+              {
+                "id": "QH28fOQaJdo",
+                "url": "https://www.youtube.com/watch?v=QH28fOQaJdo",
+                "title": {
+                  "tr": "Daha Verimli Bir Konsol: tmux | linuxdersleri.net",
+                  "en": "Daha Verimli Bir Konsol: tmux | linuxdersleri.net"
+                },
+                "source": {
+                  "tr": "Taylan Bildik (Türkçe)",
+                  "en": "Taylan Bildik (Turkish)"
+                },
+                "description": {
+                  "tr": "Türkçe olarak tmux oturumları, bölmeler ve verimli konsol kullanımını anlatır.",
+                  "en": "Explains tmux sessions, panes and productive terminal usage in Turkish."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Araçların resmî belgelerine, kurulum notlarına ve örnek kullanımlarına ulaşmak için aşağıdaki sekiz güvenilir bağlantıyı kullanabilirsiniz. Her aracı kendi resmî deposundan veya dağıtım paketinden kurmayı tercih edin.",
+              "en": "Use the eight trusted links below to reach official documentation, installation notes and examples. Prefer installing each tool from its official repository or distribution package."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://github.com/ibraheemdev/modern-unix",
+                "external": true,
+                "label": "Modern Unix",
+                "text": {
+                  "tr": "Klasik Unix komutlarının modern açık kaynak alternatiflerini toplayan liste.",
+                  "en": "A curated list of modern open-source alternatives to classic Unix commands."
+                }
+              },
+              {
+                "href": "https://github.com/junegunn/fzf",
+                "external": true,
+                "label": "fzf (GitHub)",
+                "text": {
+                  "tr": "Bulanık arama aracının resmî deposu, kurulum ve kabuk entegrasyonu.",
+                  "en": "Official repository, installation and shell integration for the fuzzy finder."
+                }
+              },
+              {
+                "href": "https://github.com/BurntSushi/ripgrep",
+                "external": true,
+                "label": "ripgrep (GitHub)",
+                "text": {
+                  "tr": "Hızlı regex arama aracının resmî belgeleri ve kullanım örnekleri.",
+                  "en": "Official documentation and usage examples for the fast regex search tool."
+                }
+              },
+              {
+                "href": "https://github.com/sharkdp/bat",
+                "external": true,
+                "label": "bat (GitHub)",
+                "text": {
+                  "tr": "Renkli dosya okuyucusunun resmî deposu ve yapılandırması.",
+                  "en": "Official repository and configuration for the syntax-highlighting file viewer."
+                }
+              },
+              {
+                "href": "https://github.com/eza-community/eza",
+                "external": true,
+                "label": "eza (GitHub)",
+                "text": {
+                  "tr": "Modern ls alternatifinin resmî deposu ve seçenekleri.",
+                  "en": "Official repository and options for the modern ls alternative."
+                }
+              },
+              {
+                "href": "https://github.com/ajeetdsouza/zoxide",
+                "external": true,
+                "label": "zoxide (GitHub)",
+                "text": {
+                  "tr": "Akıllı cd aracının resmî deposu ve kabuk kurulumları.",
+                  "en": "Official repository and shell setup for the smarter cd tool."
+                }
+              },
+              {
+                "href": "https://github.com/jesseduffield/lazygit",
+                "external": true,
+                "label": "lazygit (GitHub)",
+                "text": {
+                  "tr": "Terminal Git arayüzünün resmî deposu ve kısayolları.",
+                  "en": "Official repository and shortcuts for the terminal Git interface."
+                }
+              },
+              {
+                "href": "https://github.com/tldr-pages/tldr",
+                "external": true,
+                "label": "tldr pages (GitHub)",
+                "text": {
+                  "tr": "Komutlar için kısa ve örnekli topluluk sayfaları.",
+                  "en": "Short, example-based community pages for commands."
                 }
               }
             ]

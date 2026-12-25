@@ -461,6 +461,35 @@ LP.ui = (function () {
     );
   }
 
+  var ARTICLE_CATEGORY_KEYS = {
+    "install-hardware": "articles.categoryInstall",
+    "terminal-containers": "articles.categoryTerminal",
+    "network-server": "articles.categoryNetwork",
+    "privacy-security": "articles.categoryPrivacy",
+    "ai": "articles.categoryAi",
+    "office-public": "articles.categoryOffice",
+    "gaming": "articles.categoryGaming"
+  };
+
+  function articleCategoryLabel(id) {
+    if (id === "all") return t("articles.categoryAll");
+    var key = ARTICLE_CATEGORY_KEYS[id];
+    return key ? t(key) : String(id || "");
+  }
+
+  function articleCategories() {
+    return [
+      { id: "all", label: articleCategoryLabel("all") },
+      { id: "install-hardware", label: articleCategoryLabel("install-hardware") },
+      { id: "terminal-containers", label: articleCategoryLabel("terminal-containers") },
+      { id: "network-server", label: articleCategoryLabel("network-server") },
+      { id: "privacy-security", label: articleCategoryLabel("privacy-security") },
+      { id: "ai", label: articleCategoryLabel("ai") },
+      { id: "office-public", label: articleCategoryLabel("office-public") },
+      { id: "gaming", label: articleCategoryLabel("gaming") }
+    ];
+  }
+
   function articleDate(iso) {
     var value = String(iso || "");
     if (!value) return "";
@@ -495,6 +524,12 @@ LP.ui = (function () {
         '<span class="visually-hidden">' +
         esc(t("articles.pinnedLabel")) +
         "</span>" +
+        "</span>";
+    }
+    if (article.category) {
+      badges +=
+        '<span class="badge badge-muted article-card-category">' +
+        esc(articleCategoryLabel(article.category)) +
         "</span>";
     }
     if (level) {
@@ -542,6 +577,10 @@ LP.ui = (function () {
       (featured ? " article-card-featured" : "") +
       '" href="' +
       LP.routes.href("article", article.id, LP.i18n.lang) +
+      '" data-article-id="' +
+      esc(article.id) +
+      '" data-category="' +
+      esc(article.category || "") +
       '">' +
       '<div class="article-card-top">' +
       '<span class="article-icon" data-tone="' +
@@ -600,6 +639,8 @@ LP.ui = (function () {
     listLabels: listLabels,
     emptyState: emptyState,
     articleDate: articleDate,
-    articleCard: articleCard
+    articleCard: articleCard,
+    articleCategoryLabel: articleCategoryLabel,
+    articleCategories: articleCategories
   };
 })();

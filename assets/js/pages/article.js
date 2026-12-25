@@ -402,6 +402,16 @@ LP.pages.article = (function () {
         "</span>" +
         "</span>";
     }
+    if (article.category) {
+      badgeHtml +=
+        '<a class="badge badge-link article-category-link" href="' +
+        LP.routes.href("articles", null, LP.i18n.lang) +
+        "?category=" +
+        encodeURIComponent(article.category) +
+        '">' +
+        esc(LP.ui.articleCategoryLabel(article.category)) +
+        "</a>";
+    }
     if (level) {
       badgeHtml += '<span class="badge">' + esc(level) + "</span>";
     }

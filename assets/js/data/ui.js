@@ -56,7 +56,7 @@ LP.data.setUi({
       articles: {
         title: "Yazılar ve Rehberler — PickFOSS",
         description:
-          "Linux kurulumu, kurulum sonrası ilk adımlar, kamu kurumları için açık kaynak geçişi, dağıtım seçimi, açık kaynak yazılımlar, kendi bilgisayarınıza yapay zeka kurma, kendi sunucunuzu barındırma, Steam, Proton, Lutris, Wine ile Heroic üzerinden Linux'ta oyun oynama, BIOS/UEFI firmware'ini ayrıntılı kullanma ve veriden donanıma gizlilik hakkında adım adım, uygulamalı rehberler."
+          "Linux kurulumu, güvenlik duvarı ve ağ temelleri, 25 modern terminal aracı, Docker, kendi sunucu ve VPN kurulumu, Microsoft Office'ten LibreOffice'ye geçiş, yerel yapay zekâ ve görsel üretimi, Windows oyunlarını Linux'ta oynama, oyun konsolu, gizlilik, BIOS/UEFI ve kamu kurumları için açık kaynak rehberleri."
       },
       article: {
         title: "Rehber — PickFOSS",
@@ -186,7 +186,7 @@ LP.data.setUi({
       eyebrow: "Rehberler",
       title: "Yazılar ve Rehberler",
       lead:
-        "Linux'a geçişten günlük kullanıma, kamu kurumlarında açık kaynak dönüşümünden kendi bilgisayarınızda yapay zeka çalıştırmaya, kendi sunucunuzu kurmaya ve Linux'ta oyun oynamaya kadar ihtiyaç duyduğunuz konuları adım adım anlatan rehberler. Kurulumdan kurulum sonrası ilk adımlara, kamu kurumları için geçiş yol haritasından açık kaynak yerel LLM kurulumuna, oradan kendi ev sunucunuza ve Steam, Proton, Wine, Lutris ile Heroic eşliğinde kurduğunuz oyun düzeninize uzanın; BIOS/UEFI firmware'ini ayrıntılı kullanın ve veriden donanıma gizlilik ipuçlarıyla dijital yaşamınızı güçlendirin.",
+        "Linux'a geçişten günlük kullanıma, güvenlik duvarı ve ağ temellerinden kendi VPN sunucunuza, Microsoft Office'ten LibreOffice'ye geçişten yerel yapay zekâ görsel üretimine, Windows oyunlarını Linux'ta oynamaktan oyun konsoluna ve 25 modern terminal aracına kadar ihtiyaç duyduğunuz konuları adım adım anlatan rehberler.",
       metaCount: "{n} rehber",
       metaPinned: "{n} sabit yazı",
       metaLevel: "Başlangıçtan ileri seviyeye",
@@ -197,6 +197,21 @@ LP.data.setUi({
       readingTime: "{n} dk okuma",
       readGuide: "Rehberi oku",
       readPinned: "Sabitlenmiş rehberi oku",
+      searchLabel: "Rehberlerde ara",
+      searchPlaceholder: "Rehberlerde ara: oyun, VPN, LibreOffice, yapay zekâ...",
+      filterLabel: "Kategorilere göre filtrele",
+      resultsCount: "{shown} / {total} rehber",
+      noResultsTitle: "Eşleşen rehber bulunamadı",
+      noResultsText: "Farklı bir kelime deneyin veya kategori filtresini temizleyin.",
+      clearFilters: "Filtreleri temizle",
+      categoryAll: "Tümü",
+      categoryInstall: "Kurulum ve Donanım",
+      categoryTerminal: "Terminal ve Konteynerler",
+      categoryNetwork: "Ağ, Sunucu ve VPN",
+      categoryPrivacy: "Gizlilik ve Güvenlik",
+      categoryAi: "Yapay Zekâ",
+      categoryOffice: "Ofis, Kamu ve Dijital Egemenlik",
+      categoryGaming: "Oyun",
       emptyTitle: "Henüz rehber yok",
       emptyText:
         "Yeni rehberler hazırlandığında bu sayfada yayımlanacak.",
@@ -1417,7 +1432,7 @@ LP.data.setUi({
       articles: {
         title: "Article & Guides — PickFOSS",
         description:
-          "Step-by-step, practical guides on installing Linux, post-install setup, open-source migration for public institutions, choosing a distribution, open-source software, running open-source AI on your own computer, building your own home server, gaming on Linux with Steam, Proton, Lutris, Wine, and Heroic, using BIOS/UEFI firmware in detail, and protecting your privacy from data to hardware."
+          "Step-by-step guides on Linux installation, firewalls and networking, 25 modern terminal tools, Docker, home servers and self-hosted VPNs, Microsoft Office to LibreOffice migration, local AI and image generation, playing Windows games on Linux, console setups, privacy, BIOS/UEFI and public-sector open source."
       },
       article: {
         title: "Guide — PickFOSS",
@@ -1547,7 +1562,7 @@ LP.data.setUi({
       eyebrow: "Guides",
       title: "Article & Guides",
       lead:
-        "Step-by-step guides for moving to Linux, settling in after installation, planning open-source migration in public institutions, running open-source AI on your own computer, building your own home server, and gaming on Linux. Start with installation, continue with the first 10 steps, explore the public-sector roadmap, set up a local LLM, build your own home server, get your games running with Steam, Proton, Lutris, Wine, and Heroic, learn BIOS/UEFI firmware in detail, and protect your privacy from data to hardware.",
+        "Step-by-step guides covering everything from moving to Linux and firewall and networking basics to self-hosted VPNs, Microsoft Office to LibreOffice migration, local AI image generation, playing Windows games on Linux, turning Linux into a game console, and 25 modern terminal tools.",
       metaCount: "{n} guides",
       metaPinned: "{n} pinned",
       metaLevel: "Beginner to advanced",
@@ -1558,6 +1573,21 @@ LP.data.setUi({
       readingTime: "{n} min read",
       readGuide: "Read the guide",
       readPinned: "Read the pinned guide",
+      searchLabel: "Search guides",
+      searchPlaceholder: "Search guides: games, VPN, LibreOffice, AI...",
+      filterLabel: "Filter by category",
+      resultsCount: "{shown} / {total} guides",
+      noResultsTitle: "No matching guides",
+      noResultsText: "Try another keyword or clear the category filter.",
+      clearFilters: "Clear filters",
+      categoryAll: "All",
+      categoryInstall: "Installation & Hardware",
+      categoryTerminal: "Terminal & Containers",
+      categoryNetwork: "Networking, Servers & VPN",
+      categoryPrivacy: "Privacy & Security",
+      categoryAi: "AI & LLMs",
+      categoryOffice: "Office, Public Sector & Digital Sovereignty",
+      categoryGaming: "Gaming",
       emptyTitle: "No guides yet",
       emptyText: "New guides will be published on this page when they are ready.",
       ctaTitle: "Wondering whether an app is available on Linux?",
