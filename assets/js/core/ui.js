@@ -391,12 +391,16 @@ LP.ui = (function () {
 
   var DISTRO_PNG_ICONS = { "chimera-linux": true, "oracle-linux": true };
 
+  function distroLogoSrc(distro) {
+    var id = String((distro && distro.id) || "");
+    var ext = DISTRO_PNG_ICONS[id] ? ".png" : ".svg";
+    return "/assets/img/distros/" + encodeURIComponent(id) + ext;
+  }
+
   function distroMark(distro, extraClass) {
     var color = safeColor(distro.color);
-    var id = String(distro.id || "");
     var cls = "distro-mark" + (extraClass ? " " + extraClass : "");
-    var ext = DISTRO_PNG_ICONS[id] ? ".png" : ".svg";
-    var src = "/assets/img/distros/" + encodeURIComponent(id) + ext;
+    var src = distroLogoSrc(distro);
     return (
       '<span class="' +
       cls +
@@ -589,6 +593,7 @@ LP.ui = (function () {
     metaList: metaList,
     copyText: copyText,
     copyFeedback: copyFeedback,
+    distroLogoSrc: distroLogoSrc,
     distroMark: distroMark,
     easeName: easeName,
     easeMeter: easeMeter,

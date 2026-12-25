@@ -45,6 +45,20 @@
   background: var(--surface-2);
 }
 
+.btn-accent-2 {
+  background: var(--accent-2);
+  color: var(--accent-contrast);
+  box-shadow: 0 6px 16px -8px rgba(180, 86, 43, 0.55);
+}
+
+.btn-accent-2:hover {
+  background: var(--accent-2-hover);
+}
+
+[data-theme="dark"] .btn-accent-2 {
+  box-shadow: none;
+}
+
 .btn-sm {
   height: 32px;
   padding: 0 11px;
@@ -86,6 +100,12 @@
   background: var(--surface-2);
   border-color: transparent;
   color: var(--text-3);
+}
+
+.badge-accent-2 {
+  border-color: transparent;
+  background: var(--accent-2-soft);
+  color: var(--accent-2-text);
 }
 
 .tag-row {
@@ -6020,6 +6040,24 @@ input[type="search"]::-webkit-search-cancel-button {
   border-color: var(--accent);
   background: linear-gradient(160deg, var(--accent-soft), var(--surface) 62%);
   box-shadow: 0 0 0 1px var(--accent), var(--shadow-sm);
+}
+
+.chooser-mode-card.is-secondary {
+  border-color: var(--accent-2);
+  background: linear-gradient(160deg, var(--accent-2-soft), var(--surface) 62%);
+  box-shadow: 0 0 0 1px var(--accent-2), var(--shadow-sm);
+}
+
+.chooser-mode-card.is-primary .chooser-mode-icon {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.chooser-mode-card.is-secondary .chooser-mode-icon {
+  border-color: var(--accent-2);
+  background: var(--accent-2-soft);
+  color: var(--accent-2-text);
 }
 
 .chooser-mode-head {

@@ -801,7 +801,7 @@ LP.pages.chooser = (function () {
     var esc = LP.ui.esc;
     return (
       '<section class="chooser-card chooser-mode-card' +
-      (primary ? " is-primary" : "") +
+      (primary ? " is-primary" : " is-secondary") +
       '" data-mode="' +
       esc(mode) +
       '">' +
@@ -809,7 +809,9 @@ LP.pages.chooser = (function () {
       '<span class="chooser-mode-icon" aria-hidden="true">' +
       LP.icon(icon) +
       "</span>" +
-      '<span class="badge badge-muted">' +
+      '<span class="badge ' +
+      (primary ? "badge-accent" : "badge-accent-2") +
+      '">' +
       esc(mode === "simple" ? t("chooser.simpleLabel") : t("chooser.detailedLabel")) +
       "</span>" +
       "</div>" +
@@ -826,7 +828,7 @@ LP.pages.chooser = (function () {
       "</span></p>" +
       '<div class="hero-actions">' +
       '<button type="button" class="btn ' +
-      (primary ? "btn-primary" : "btn-secondary") +
+      (primary ? "btn-primary" : "btn-accent-2") +
       ' chooser-start-btn" data-chooser-start="' +
       esc(mode) +
       '" id="chooser-start-' +
@@ -1386,7 +1388,52 @@ LP.pages.chooser = (function () {
     return cut + "…";
   }
 
-  function drawShareCard() {
+  function loadShareImages(results) {
+    if (typeof Image !== "function" || !results.length) return Promise.resolve({});
+    var seen = {};
+    var jobs = [];
+    results.forEach(function (result) {
+      var distro = result && result.distro;
+      var id = distro && distro.id ? String(distro.id) : "";
+      if (!id || seen[id]) return;
+      seen[id] = true;
+      var src =
+        typeof LP.ui.distroLogoSrc === "function"
+          ? LP.ui.distroLogoSrc(distro)
+          : "/assets/img/distros/" + encodeURIComponent(id) + ".svg";
+      jobs.push(
+        new Promise(function (resolve) {
+          var img = new Image();
+          var done = false;
+          var timer = setTimeout(function () {
+            finish(false);
+          }, 3000);
+          function finish(ok) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            resolve(ok ? [id, img] : null);
+          }
+          img.onload = function () {
+            finish(Boolean(img.naturalWidth || img.width));
+          };
+          img.onerror = function () {
+            finish(false);
+          };
+          img.src = src;
+        })
+      );
+    });
+    return Promise.all(jobs).then(function (entries) {
+      var map = {};
+      entries.forEach(function (entry) {
+        if (entry) map[entry[0]] = entry[1];
+      });
+      return map;
+    });
+  }
+
+  function drawShareCard(shareImages) {
     var canvas = document.createElement("canvas");
     canvas.width = 1080;
     canvas.height = 1350;
@@ -1496,15 +1543,31 @@ LP.pages.chooser = (function () {
       ctx.font = "700 24px 'JetBrains Mono', monospace";
       ctx.fillText("0" + (index + 1), 88, y + 64);
 
-      ctx.beginPath();
-      ctx.arc(160, y + 81, 38, 0, Math.PI * 2);
-      ctx.fillStyle = result.distro.color || "#2a5c55";
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "800 34px Inter, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(String(result.distro.name || "?").charAt(0).toUpperCase(), 160, y + 94);
-      ctx.textAlign = "left";
+      var logo = shareImages ? shareImages[result.distro.id] : null;
+      if (logo) {
+        roundRect(ctx, 122, y + 43, 76, 76, 20);
+        ctx.fillStyle = "#faf5e7";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(80,76,40,0.2)";
+        ctx.stroke();
+        try {
+          ctx.drawImage(logo, 134, y + 55, 52, 52);
+        } catch (_) {
+          logo = null;
+        }
+      }
+      if (!logo) {
+        ctx.beginPath();
+        ctx.arc(160, y + 81, 38, 0, Math.PI * 2);
+        ctx.fillStyle = result.distro.color || "#2a5c55";
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 34px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(String(result.distro.name || "?").charAt(0).toUpperCase(), 160, y + 94);
+        ctx.textAlign = "left";
+      }
 
       ctx.fillStyle = "#f6eedc";
       ctx.font = "700 32px Inter, sans-serif";
@@ -1569,27 +1632,30 @@ LP.pages.chooser = (function () {
 
   function prepareShare() {
     state.shareBusy = true;
+    var results = Array.isArray(state.results) ? state.results.slice(0, 5) : [];
     var finish = function () {
-      try {
-        var canvas = drawShareCard();
-        if (!canvas || typeof canvas.toBlob !== "function") {
-          state.shareBusy = false;
-          LP.boot.render("chooser");
-          return;
-        }
-        canvas.toBlob(function (blob) {
-          if (blob && typeof URL !== "undefined" && URL.createObjectURL) {
-            releaseShareImage();
-            state.shareObjectUrl = URL.createObjectURL(blob);
-            state.shareImage = state.shareObjectUrl;
+      loadShareImages(results).then(function (images) {
+        try {
+          var canvas = drawShareCard(images);
+          if (!canvas || typeof canvas.toBlob !== "function") {
+            state.shareBusy = false;
+            LP.boot.render("chooser");
+            return;
           }
+          canvas.toBlob(function (blob) {
+            if (blob && typeof URL !== "undefined" && URL.createObjectURL) {
+              releaseShareImage();
+              state.shareObjectUrl = URL.createObjectURL(blob);
+              state.shareImage = state.shareObjectUrl;
+            }
+            state.shareBusy = false;
+            LP.boot.render("chooser");
+          }, "image/png");
+        } catch (_) {
           state.shareBusy = false;
           LP.boot.render("chooser");
-        }, "image/png");
-      } catch (_) {
-        state.shareBusy = false;
-        LP.boot.render("chooser");
-      }
+        }
+      });
     };
     var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : null;
     if (fonts && typeof fonts.then === "function") {
