@@ -337,13 +337,13 @@ LP.data.setUi({
         "Açık kaynak yazılımın sahipliğini değil, kullanıcının denetimini merkeze alır. Bunun günlük hayatta altı somut karşılığı vardır:",
       benefit1Title: "Şeffaflık ve güvenlik",
       benefit1Text:
-        "Kaynağı açık kod bağımsız incelemeye açıktır. Güvenlik açıkları daha hızlı görülür, raporlanır ve düzeltilir; arka kapıların gizlenmesi zorlaşır.",
+        "Kaynağı açık kod bağımsız incelemeye açıktır. Güvenlik açıkları kamuya açık raporlanır, düzeltmeler hızla yayımlanır; arka kapıları gizlemek zorlaşır. Güvenlik tek bir şirketin sözüne değil, herkesin denetlediği şeffaf bir sürece dayanır.",
       benefit2Title: "Bağımsızlık",
       benefit2Text:
         "Bir şirket ürünü durdurduğunda ya da fiyatı değiştirdiğinde kilitli kalmazsınız. Kodu inceleyebilir, kopyalayabilir veya topluluğun sürdürdüğü bir çatalla devam edebilirsiniz. Bu bağımsızlık bireyler kadar kamu kurumları ve devletler için de stratejiktir.",
       benefit3Title: "Topluluk ve ortak emek",
       benefit3Text:
-        "Dünyanın dört bir yanından geliştiriciler, çevirmenler ve belge yazarları aynı projeye katkı verir. Ürün, tek bir ekibin değil topluluğun ortak emeğiyle büyür.",
+        "Dünyanın dört bir yanından geliştiriciler, çevirmenler ve belge yazarları aynı projeye katkı verir. Hatalar birlikte bulunur, yeni fikirler denenir, bilgi paylaşılır. Ürün tek bir ekibin değil, farklı becerileri birleştiren topluluğun ortak emeğiyle büyür.",
       benefit4Title: "Veri üzerinde kontrol",
       benefit4Text:
         "Açık kaynak araçların çoğu verilerinizi kendi bilgisayarınızda tutar. Hangi verinin toplandığını kodun içinde görebilir, istemediğiniz parçaları kapatabilirsiniz.",
@@ -1885,13 +1885,13 @@ LP.data.setUi({
         "Open source puts control in the hands of users rather than vendors. In everyday life it has six concrete benefits:",
       benefit1Title: "Transparency and security",
       benefit1Text:
-        "Open code is open to independent review. Vulnerabilities are found, reported, and fixed faster, and backdoors are harder to hide.",
+        "Open code is open to independent review by experts worldwide. Security flaws are reported publicly and fixes are released quickly, and backdoors are harder to hide. Security then rests on a transparent process anyone can verify, not on one company's promise.",
       benefit2Title: "Independence",
       benefit2Text:
         "You are not locked in when a company discontinues a product or changes its pricing. You can inspect the code, copy it, or continue with a community fork. That independence is strategic for individuals as well as public institutions and governments.",
       benefit3Title: "Community and shared effort",
       benefit3Text:
-        "Developers, translators, and writers from around the world contribute to the same project. The product grows through collective work, not a single team.",
+        "Developers, translators, and writers from around the world contribute to the same project. Bugs are found together, new ideas are tested, and knowledge is shared openly. The product grows through the collective work of a community, not a single team.",
       benefit4Title: "Control over your data",
       benefit4Text:
         "Most open-source tools keep your data on your own computer. You can see in the code what is collected and disable what you do not want.",
