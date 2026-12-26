@@ -3636,7 +3636,7 @@ LP.data.addArticles([
   {
     id: "run-open-source-ai-locally",
     category: "ai",
-    order: 5,
+    order: 11,
     icon: "cpu",
     tone: "ink",
     published: "2026-12-23",
@@ -4828,7 +4828,7 @@ LP.data.addArticles([
   {
     id: "build-your-own-home-server",
     category: "network-server",
-    order: 12,
+    order: 7,
     icon: "server",
     tone: "teal",
     published: "2026-12-23",
@@ -8530,7 +8530,7 @@ LP.data.addArticles([
   {
     id: "bios-uefi-guide",
     category: "install-hardware",
-    order: 14,
+    order: 15,
     icon: "cpu",
     tone: "plum",
     published: "2026-12-25",
@@ -9831,7 +9831,7 @@ LP.data.addArticles([
   {
     id: "privacy-and-security-guide",
     category: "privacy-security",
-    order: 25,
+    order: 16,
     icon: "lock",
     tone: "ink",
     published: "2026-12-25",
@@ -12085,7 +12085,7 @@ LP.data.addArticles([
   {
     id: "linux-terminal-guide",
     category: "terminal-containers",
-    order: 23,
+    order: 26,
     icon: "terminal",
     tone: "ink",
     published: "2026-12-25",
@@ -13698,7 +13698,7 @@ LP.data.addArticles([
 {
     id: "best-40-open-source-llms",
     category: "ai",
-    order: 4,
+    order: 9,
     icon: "zap",
     tone: "ink",
     published: "2026-12-25",
@@ -14898,7 +14898,7 @@ LP.data.addArticles([
   {
     "id": "free-your-phone-android-guide",
     "category": "privacy-security",
-    "order": 22,
+    "order": 20,
     "icon": "smartphone",
     "tone": "teal",
     "published": "2026-12-26",
@@ -16825,7 +16825,7 @@ LP.data.addArticles([
   {
     "id": "docker-and-containers-guide",
     "category": "terminal-containers",
-    "order": 16,
+    "order": 29,
     "icon": "box",
     "tone": "ink",
     "published": "2026-12-26",
@@ -17985,7 +17985,7 @@ LP.data.addArticles([
   {
     "id": "revive-old-laptop-linux-guide",
     "category": "install-hardware",
-    "order": 24,
+    "order": 4,
     "icon": "monitor",
     "tone": "amber",
     "published": "2026-12-26",
@@ -21138,7 +21138,7 @@ LP.data.addArticles([
   {
     "id": "linux-firewall-and-networking-basics",
     "category": "network-server",
-    "order": 7,
+    "order": 23,
     "icon": "shield-check",
     "tone": "teal",
     "published": "2026-12-26",
@@ -22492,7 +22492,7 @@ LP.data.addArticles([
   {
     "id": "microsoft-office-to-libreoffice-migration",
     "category": "office-public",
-    "order": 9,
+    "order": 22,
     "icon": "file-text",
     "tone": "amber",
     "published": "2026-12-26",
@@ -23918,7 +23918,7 @@ LP.data.addArticles([
   {
     "id": "build-your-own-vpn-server",
     "category": "network-server",
-    "order": 11,
+    "order": 19,
     "icon": "lock",
     "tone": "ink",
     "published": "2026-12-26",
@@ -25428,7 +25428,7 @@ LP.data.addArticles([
   {
     "id": "public-sector-open-source-office-document-management",
     "category": "office-public",
-    "order": 28,
+    "order": 24,
     "icon": "briefcase",
     "tone": "plum",
     "published": "2026-12-26",
@@ -26810,7 +26810,7 @@ LP.data.addArticles([
   },
   {
     "id": "windows-games-on-linux",
-    "order": 21,
+    "order": 25,
     "category": "gaming",
     "icon": "gamepad-2",
     "tone": "amber",
@@ -28117,7 +28117,7 @@ LP.data.addArticles([
   },
   {
     "id": "linux-game-console",
-    "order": 26,
+    "order": 21,
     "category": "gaming",
     "icon": "monitor",
     "tone": "teal",
@@ -29282,7 +29282,7 @@ LP.data.addArticles([
   },
   {
     "id": "local-ai-image-generation",
-    "order": 20,
+    "order": 13,
     "category": "ai",
     "icon": "image",
     "tone": "ink",
@@ -31739,7 +31739,7 @@ LP.data.addArticles([
   {
     "id": "virtual-machines-kvm-qemu-gpu-passthrough",
     "category": "install-hardware",
-    "order": 10,
+    "order": 12,
     "icon": "cpu",
     "tone": "teal",
     "published": "2026-12-26",
@@ -32954,7 +32954,7 @@ LP.data.addArticles([
   {
     "id": "linux-backup-and-data-recovery",
     "category": "privacy-security",
-    "order": 15,
+    "order": 28,
     "icon": "hard-drive",
     "tone": "ink",
     "published": "2026-12-26",
@@ -34240,7 +34240,7 @@ LP.data.addArticles([
   {
     "id": "self-hosted-email-server",
     "category": "network-server",
-    "order": 27,
+    "order": 14,
     "icon": "mail",
     "tone": "teal",
     "published": "2026-12-26",
@@ -35601,7 +35601,7 @@ LP.data.addArticles([
   {
     "id": "linux-hardware-drivers-troubleshooting",
     "category": "install-hardware",
-    "order": 13,
+    "order": 10,
     "icon": "cpu",
     "tone": "teal",
     "published": "2026-12-26",
@@ -36556,7 +36556,7 @@ LP.data.addArticles([
   {
     "id": "network-security-and-pentest-basics",
     "category": "network-server",
-    "order": 19,
+    "order": 8,
     "icon": "network",
     "tone": "ink",
     "published": "2026-12-26",
@@ -37825,7 +37825,7 @@ LP.data.addArticles([
   {
     "id": "linux-desktop-audio-video-production",
     "category": "install-hardware",
-    "order": 8,
+    "order": 27,
     "icon": "film",
     "tone": "plum",
     "published": "2026-12-26",
@@ -38635,6 +38635,2272 @@ LP.data.addArticles([
                 "text": {
                   "tr": "PipeWire kurulumu, sorun giderme, düşük gecikme ve Bluetooth notları.",
                   "en": "PipeWire setup, troubleshooting, low-latency, and Bluetooth notes."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "linux-automation-bash-systemd-ansible",
+    "category": "terminal-containers",
+    "order": 30,
+    "icon": "code",
+    "tone": "teal",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 37,
+    "level": {
+      "tr": "Orta",
+      "en": "Intermediate"
+    },
+    "title": {
+      "tr": "Linux Otomasyonu ve Yapılandırma Yönetimi: Bash, systemd, Zamanlayıcılar ve Ansible",
+      "en": "Linux Automation and Configuration Management: Bash, systemd, Timers, and Ansible"
+    },
+    "summary": {
+      "tr": "Orta seviye, uygulamalı bir Linux otomasyon rehberi: güvenli Bash betikleri, hata yönetimi ve kilitler, systemd servisleri ve zamanlayıcıları, günlükler ve sorun giderme, Ansible ile ajansız yapılandırma yönetimi, playbook'lar, roller, Vault ve gerçek dünya tarifleri.",
+      "en": "An intermediate, hands-on Linux automation guide: safe Bash scripts, error handling and locks, systemd services and timers, logs and troubleshooting, agentless configuration management with Ansible, playbooks, roles, Vault, and real-world recipes."
+    },
+    "highlights": {
+      "tr": [
+        "Hata yakalama, kilit ve günlük kaydı içeren sağlam Bash betik şablonları",
+        "systemd servisleri ve zamanlayıcılarıyla cron'un ötesinde güvenilir zamanlama",
+        "Ansible ile idempotent playbook'lar, roller, şablonlar ve Vault ile sır yönetimi",
+        "Yedekleme, kullanıcı yönetimi ve sunucu güncellemeleri için gerçek otomasyon tarifleri"
+      ],
+      "en": [
+        "Robust Bash script templates with error handling, locking, and logging",
+        "Reliable scheduling beyond cron with systemd services and timers",
+        "Idempotent playbooks, roles, templates, and secret management with Ansible Vault",
+        "Real automation recipes for backups, user management, and server updates"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Otomasyon",
+        "Bash",
+        "systemd",
+        "Ansible",
+        "Zamanlayıcılar",
+        "Yapılandırma Yönetimi"
+      ],
+      "en": [
+        "Linux",
+        "Automation",
+        "Bash",
+        "systemd",
+        "Ansible",
+        "Timers",
+        "Configuration Management"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-automation",
+        "icon": "zap",
+        "title": {
+          "tr": "Neden otomasyon? Doğru aracı seçmek ve güvenli başlamak",
+          "en": "Why automation? Choosing the right tool and starting safely"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Otomasyon, tekrar eden işleri aynı şekilde, kayıt altına alınabilir ve denetlenebilir biçimde yapmaktır. Elle yapılan her işlem bir gün unutulur, yanlış kopyalanır veya farklı bir sırayla uygulanır. Ancak otomasyon sihir değildir: yanlış kurgulanmış bir betik hatayı da otomatikleştirir. Bu yüzden iyi otomasyonun üç özelliği vardır: idempotent olmak (aynı işlemi iki kez çalıştırmak aynı sonucu vermeli), denenebilir olmak (önce --dry-run/--check veya bir test sanal makinesi) ve geri alınabilir olmak (değişiklik öncesi anlık görüntü veya yedek).",
+              "en": "Automation means doing repetitive work the same way, traceably and audibly. Any task done by hand is eventually forgotten, copied wrongly, or applied in a different order. But automation is not magic: a badly designed script automates the mistake too. Good automation has three properties: it is idempotent (running the same operation twice gives the same result), testable (first a --dry-run/--check or a test virtual machine), and reversible (a snapshot or backup before the change)."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "İhtiyaç",
+                "Uygun araç",
+                "Neden?"
+              ],
+              "en": [
+                "Need",
+                "Right tool",
+                "Why?"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Tek makinede küçük, hızlı işlem",
+                  "Bash betiği",
+                  "Kurulum gerektirmez, sistem araçlarıyla doğrudan çalışır."
+                ],
+                [
+                  "Periyodik veya olay tetiklemeli görev",
+                  "systemd servisi + timer",
+                  "Günlük, bağımlılık, kısıt ve yeniden deneme yönetimi sağlar."
+                ],
+                [
+                  "Birden çok sunucuda aynı yapılandırma",
+                  "Ansible playbook/rol",
+                  "Ajansız, idempotent, okunabilir YAML ve denetlenebilir sonuç."
+                ],
+                [
+                  "Hızlı tek seferlik sorgu",
+                  "Ansible ad-hoc",
+                  "Envanterdeki tüm sunucularda tek komutla bilgi toplar."
+                ],
+                [
+                  "Karmaşık çok adımlı iş akışı",
+                  "Bash + systemd veya Ansible",
+                  "Adımları küçük, test edilebilir parçalara bölün."
+                ]
+              ],
+              "en": [
+                [
+                  "Small, quick task on one machine",
+                  "Bash script",
+                  "No installation; works directly with system tools."
+                ],
+                [
+                  "Periodic or event-triggered job",
+                  "systemd service + timer",
+                  "Provides logging, dependencies, limits, and retry management."
+                ],
+                [
+                  "Same configuration across many servers",
+                  "Ansible playbook/role",
+                  "Agentless, idempotent, readable YAML, auditable results."
+                ],
+                [
+                  "Quick one-off query",
+                  "Ansible ad-hoc",
+                  "Gathers information across inventory hosts with one command."
+                ],
+                [
+                  "Complex multi-step workflow",
+                  "Bash + systemd or Ansible",
+                  "Split steps into small, testable pieces."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Altın kural: önce tehlikeli komutları test ortamında çalıştırın. Sanal makine anlık görüntüsü almak veya bir test kullanıcısıyla denemek, üretim sunucusunda hata ayıklamaktan çok daha hızlıdır. Betikleri ve playbook'ları Git deposunda tutun; böylece kimin neyi ne zaman değiştirdiğini görebilir, geri dönebilir ve değişiklikleri gözden geçirebilirsiniz. Sırları (parola, API anahtarı, özel anahtar) asla koda yazmayın; Ansible Vault, ortam dosyaları veya bir sır yöneticisi kullanın.",
+              "en": "The golden rule: run dangerous commands in a test environment first. Taking a virtual machine snapshot or testing with a trial user is much faster than debugging on a production server. Keep scripts and playbooks in a Git repository so you can see who changed what and when, roll back, and review changes. Never put secrets (passwords, API keys, private keys) in code; use Ansible Vault, environment files, or a secret manager."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "rm -rf, disk ve kullanıcı komutlarında önce deneme",
+              "en": "Test first with rm -rf, disk, and user commands"
+            },
+            "text": {
+              "tr": "Otomasyon betiklerinde değişken boş kaldığında 'rm -rf $DIR' gibi komutlar felakete yol açabilir. Betiklerde 'set -u' kullanın, değişkenleri tırnak içine alın ve silme işlemlerinden önce hedefi yazdırıp onay isteyin. Üretimde çalışacak her betiği önce bir test makinesinde veya anlık görüntüyle deneyin.",
+              "en": "In automation scripts, a blank variable can turn 'rm -rf $DIR' into a disaster. Use 'set -u' in scripts, quote variables, and print the target before deletion. Test every script that will run in production on a test machine or with a snapshot first."
+            }
+          }
+        ]
+      },
+      {
+        "id": "bash-scripting",
+        "icon": "terminal",
+        "title": {
+          "tr": "Güvenli Bash betikleri: katı mod, değişkenler, döngüler ve fonksiyonlar",
+          "en": "Safe Bash scripts: strict mode, variables, loops, and functions"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bash betiği, kabukta yazdığınız komutların bir dosyada toplanmış hâlidir. İyi bir betik '#!/usr/bin/env bash' satırıyla başlar ve 'set -euo pipefail' katı moduyla hataları erken yakalar: -e bir komut başarısız olunca durur, -u tanımsız değişkeni hata sayar, -o pipefail boru hattındaki herhangi bir hatayı yakalar. Değişkenleri her zaman çift tırnak içine alın ('\"$degisken\"'); boşluk içeren dosya adları ve glob karakterleri ancak böyle güvenli olur. Karmaşık işleri küçük fonksiyonlara bölün ve betiği ShellCheck ile analiz edin.",
+              "en": "A Bash script is a collection of the commands you type in the shell saved in a file. A good script starts with '#!/usr/bin/env bash' and catches errors early with the 'set -euo pipefail' strict mode: -e exits when a command fails, -u treats undefined variables as errors, and -o pipefail catches failures anywhere in a pipeline. Always put variables in double quotes ('\"$variable\"'); file names with spaces and glob characters are only safe that way. Split complex work into small functions and analyse the script with ShellCheck."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Güvenli Bash betik şablonu",
+              "en": "Safe Bash script template"
+            },
+            "text": "#!/usr/bin/env bash\n# Strict mode: stop on errors, undefined variables, and pipeline failures\nset -euo pipefail\n\n# Print help text and exit\nusage() {\n  echo \"Usage: $0 [-d|--dry-run] [-v|--verbose] <target-directory>\"\n  exit 1\n}\n\nDRY_RUN=0\nVERBOSE=0\n\n# Parse arguments safely\nwhile [[ $# -gt 0 ]]; do\n  case \"$1\" in\n    -d|--dry-run) DRY_RUN=1; shift ;;\n    -v|--verbose) VERBOSE=1; shift ;;\n    -h|--help) usage ;;\n    --) shift; break ;;\n    -*) echo \"Unknown option: $1\" >&2; usage ;;\n    *) break ;;\n  esac\ndone\n\nTARGET=\"${1:-}\"\n[[ -n \"$TARGET\" ]] || usage\n\nlog() {\n  printf '[%s] %s\\n' \"$(date '+%Y-%m-%d %H:%M:%S')\" \"$*\"\n}\n\nrun() {\n  # Execute a command, or print it when --dry-run is active\n  if [[ \"$DRY_RUN\" -eq 1 ]]; then\n    log \"DRY-RUN: $*\"\n  else\n    [[ \"$VERBOSE\" -eq 1 ]] && log \"RUN: $*\"\n    \"$@\"\n  fi\n}\n\n# Validate the target before touching anything\nif [[ ! -d \"$TARGET\" ]]; then\n  echo \"Target directory does not exist: $TARGET\" >&2\n  exit 2\nfi\n\nlog \"Starting job for: $TARGET\"\n# Example: list large files and remove temporary files older than 7 days\nrun find \"$TARGET\" -type f -name '*.tmp' -mtime +7 -print\nlog \"Finished job successfully\"",
+            "note": {
+              "tr": "Bu şablonu kendi işinize uyarlayın. 'run' fonksiyonu sayesinde aynı betik hem --dry-run hem gerçek çalıştırma modunda test edilebilir. Betiği çalıştırmadan önce 'bash -n betik.sh' ile sözdizimini, 'shellcheck betik.sh' ile olası hataları kontrol edin.",
+              "en": "Adapt this template to your own job. The 'run' helper lets the same script be tested both with --dry-run and for real. Before running the script check syntax with 'bash -n script.sh' and potential bugs with 'shellcheck script.sh'."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Döngülerde dosya adlarını satır satır okumak için 'for dosya in $(ls)' yerine 'while IFS= read -r satir' kullanın; boşluk ve yeni satır içeren isimlerde bu yöntem güvenlidir. Komut çıktısını değişkene almak için '$(...)' kullanın ama çıkış kodunu kontrol edin. Fonksiyonlar yerel değişkenlerle ('local degisken=...') yazılmalı ve hata durumunda anlamlı mesajlar üretmelidir. Kısa ve tek amaçlı betikler, yüzlerce satırlık tek parça betiklerden çok daha kolay bakım yapılır.",
+              "en": "To read file names line by line in loops use 'while IFS= read -r line' instead of 'for file in $(ls)'; this is safe with spaces and newlines in names. Capture command output with '$(...)' but check the exit status. Functions should use local variables ('local var=...') and produce meaningful error messages. Short, single-purpose scripts are far easier to maintain than one monolithic script of hundreds of lines."
+            }
+          }
+        ]
+      },
+      {
+        "id": "bash-safety",
+        "icon": "code",
+        "title": {
+          "tr": "Betik güvenliği: kilit, geçici dizin, tuzak (trap) ve gizli bilgiler",
+          "en": "Script safety: locking, temporary directories, traps, and secrets"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Aynı betiğin iki kopyasının aynı anda çalışması veri bozulmasına veya yarış koşullarına (race condition) yol açabilir. Uzun süren işlerde 'flock' ile kilit dosyası kullanın: ikinci çalışma anında kilitliyse nazikçe çıkar. Geçici dosyalar için sabit /tmp/adi yolları yerine 'mktemp -d' ile benzersiz ve izinleri kısıtlı dizin oluşturun; 'trap' ile betik hata verse bile geçici dizini ve kilidi temizleyin. Parolaları komut satırı bağımsız değişkeni olarak geçirmeyin (ps çıktısında görünür); dosyadan okuyun ve dosya izinlerini 600 yapın. Ortam değişkenlerini sırlarla doldurmayın; mümkünse stdin üzerinden verin.",
+              "en": "Two copies of the same script running at once can corrupt data or cause race conditions. For long-running jobs use a lock file with 'flock': if another run holds the lock, exit gracefully. For temporary files use 'mktemp -d' instead of fixed /tmp/name paths to create a unique directory with restricted permissions; use 'trap' to clean up the temp directory and lock even when the script fails. Do not pass passwords as command-line arguments (they appear in ps output); read them from a file with mode 600. Do not fill environment variables with secrets; pass them through stdin where possible."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Kilit, geçici dizin ve temizlik örneği",
+              "en": "Locking, temp directory, and cleanup example"
+            },
+            "text": "#!/usr/bin/env bash\nset -euo pipefail\n\nLOCK_FILE=\"/run/lock/myjob.lock\"\nTMP_DIR=\"$(mktemp -d -t myjob.XXXXXX)\"\n\ncleanup() {\n  local exit_code=$?\n  rm -rf -- \"$TMP_DIR\"\n  [[ -n \"${LOCK_FD:-}\" ]] && flock -u \"$LOCK_FD\" 2>/dev/null || true\n  exit \"$exit_code\"\n}\ntrap cleanup EXIT INT TERM\n\n# Open a lock file descriptor and fail immediately if another run holds it\nexec {LOCK_FD}>\"$LOCK_FILE\"\nif ! flock -n \"$LOCK_FD\"; then\n  echo \"Another instance is already running; exiting.\" >&2\n  exit 0\nfi\n\n# Read a password from a root-only file, never from a command-line argument\nSECRET_FILE=\"/root/.config/myjob/password\"\n[[ -r \"$SECRET_FILE\" ]] || { echo \"Cannot read $SECRET_FILE\" >&2; exit 1; }\n\necho \"Working in $TMP_DIR\"\n# Example: process a list of hosts safely, including names with spaces\nwhile IFS= read -r host; do\n  [[ -z \"$host\" || \"$host\" =~ ^# ]] && continue\n  printf 'Processing host: %s\\n' \"$host\"\ndone < /etc/myhosts.txt\n\n# Use the secret without printing it to logs\n# curl -fsS -H \"Authorization: Bearer $(<\"$SECRET_FILE\")\" https://api.example.com/health",
+            "note": {
+              "tr": "Bu betik çalışırken 'exit' çağrılırsa bile trap devreye girer ve geçici dizin temizlenir. Kilit dosyası /run/lock altında root'a yazılabilir olmalıdır; normal kullanıcı için ~/.cache veya /tmp altında bir yol seçin. Gizli bilgi içeren dosyaların yalnızca gerekli kullanıcı tarafından okunabildiğinden emin olun.",
+              "en": "Even if 'exit' is called while this script runs, the trap triggers and removes the temporary directory. The lock file must be writable under /run/lock as root; for a normal user choose a path under ~/.cache or /tmp. Make sure files containing secrets are readable only by the required user."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bash betiklerini test etmek için 'bash -n' sözdizimi kontrolü, 'shellcheck' statik analiz ve 'set -x' ayrıntılı çalışma izleme kullanın. Betiğin çıktısını log dosyasına ve gerekiyorsa syslog'a yazın; ancak loglara parola, jeton veya kişisel veri yazmamaya dikkat edin. Harici komutların varlığını 'command -v curl >/dev/null || exit 1' gibi kontrollerle doğrulayın. Kritik işleri tek bir dev betiğe tıkıştırmak yerine systemd servisi veya Ansible ile parçalara ayırmak, hata durumunda hangi adımın başarısız olduğunu görmeyi kolaylaştırır.",
+              "en": "To test Bash scripts use 'bash -n' for syntax, 'shellcheck' for static analysis, and 'set -x' for verbose execution tracing. Write script output to a log file and to syslog if required, but never write passwords, tokens, or personal data to logs. Verify external commands exist with checks such as 'command -v curl >/dev/null || exit 1'. Splitting critical jobs into systemd services or Ansible roles instead of one giant script makes it easier to see which step failed."
+            }
+          }
+        ]
+      },
+      {
+        "id": "systemd-services",
+        "icon": "server",
+        "title": {
+          "tr": "systemd servisleri: birim dosyaları, güvenlik sıkılaştırma ve yönetim",
+          "en": "systemd services: unit files, security hardening, and management"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "systemd, Linux'ta servisleri, soketleri, zamanlayıcıları ve hedefleri yönetir. Bir servis birimi (unit) üç ana bölümden oluşur: [Unit] bağımlılıklar ve açıklama, [Service] nasıl çalıştırılacağı, [Install] hangi hedefe bağlanacağı. Birim dosyaları sistem genelinde /etc/systemd/system/ altında, dağıtımın kendi dosyaları ise /usr/lib/systemd/system/ altında tutulur; kendi dosyalarınızı /etc/systemd/system/ altına koyun. Birim dosyasını değiştirdikten sonra 'sudo systemctl daemon-reload' çalıştırın. Tek seferlik işler için Type=oneshot, sürekli çalışan servisler için Type=simple (gerekirse Type=notify) kullanın.",
+              "en": "systemd manages services, sockets, timers, and targets on Linux. A service unit has three main sections: [Unit] for dependencies and description, [Service] for how it runs, and [Install] for which target it attaches to. Unit files live under /etc/systemd/system/ for the system and /usr/lib/systemd/system/ for distribution packages; place your own files under /etc/systemd/system/. After editing a unit run 'sudo systemctl daemon-reload'. Use Type=oneshot for one-off jobs and Type=simple (or Type=notify if supported) for long-running services."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sıkılaştırılmış bir systemd servis birimi",
+              "en": "A hardened systemd service unit"
+            },
+            "text": "# /etc/systemd/system/mybackup.service\n[Unit]\nDescription=Encrypted backup job for user data\nDocumentation=man:restic(1)\nAfter=network-online.target\nWants=network-online.target\nConditionPathExists=/usr/local/sbin/mybackup.sh\n\n[Service]\nType=oneshot\nUser=backup\nGroup=backup\nWorkingDirectory=/var/lib/mybackup\n# Secrets live in a root-only environment file, not in the unit itself\nEnvironmentFile=/etc/mybackup/backup.env\nExecStart=/usr/local/sbin/mybackup.sh\n# Retry a few times if the network or remote is temporarily unavailable\nRestart=on-failure\nRestartSec=5min\nTimeoutStartSec=2h\nNice=10\nIOSchedulingClass=best-effort\nIOSchedulingPriority=7\n\n# Hardening: limit what the service can read, write, and escalate\nNoNewPrivileges=true\nPrivateTmp=true\nPrivateDevices=true\nProtectSystem=strict\nProtectHome=read-only\nReadWritePaths=/var/lib/mybackup /var/backups\nProtectKernelTunables=true\nProtectKernelModules=true\nProtectControlGroups=true\nRestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX\nLockPersonality=true\nMemoryDenyWriteExecute=true\nSystemCallArchitectures=native\n\n[Install]\nWantedBy=multi-user.target",
+            "note": {
+              "tr": "ProtectSystem=strict dosya sistemini salt okunur yapar; servisin yazması gereken yolları ReadWritePaths ile açıkça belirtin. Betiğin yolu, kullanıcı adı ve ortam dosyası sizde farklıysa uyarlayın. Bir servis hata verdiğinde 'systemctl status' ve 'journalctl -u' çıktılarını birlikte okuyun.",
+              "en": "ProtectSystem=strict makes the filesystem read-only; explicitly list the paths the service must write in ReadWritePaths. Adapt the script path, username, and environment file to your setup. When a service fails, read 'systemctl status' and 'journalctl -u' together."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Servisleri test etmek ve yönetmek için 'systemctl start/stop/restart/status', 'systemctl cat' (birimin tüm parçalarını gösterir), 'systemctl show' (özellikleri) ve 'journalctl -u servisadi -f' kullanılır. Bir servisi başlamadan önce 'systemd-analyze verify /etc/systemd/system/servis.service' ile birim dosyasını doğrulayın. Sıkılaştırma ayarlarını test ederken 'systemd-analyze security servis.service' komutu servisin ne kadar açık olduğunu puanlar. Yanlış Restart ayarı, hatayı sonsuz döngüye sokabilir; bu yüzden Restart=on-failure ile birlikte RestartSec ve StartLimitBurst gibi sınırlar kullanın.",
+              "en": "To test and manage services use 'systemctl start/stop/restart/status', 'systemctl cat' (shows all fragments of a unit), 'systemctl show' (properties), and 'journalctl -u servicename -f'. Validate a unit file before starting it with 'systemd-analyze verify /etc/systemd/system/service.service'. When testing hardening settings 'systemd-analyze security service.service' scores how exposed the service is. A bad Restart setting can turn an error into an infinite loop; combine Restart=on-failure with limits such as RestartSec and StartLimitBurst."
+            }
+          }
+        ]
+      },
+      {
+        "id": "systemd-timers",
+        "icon": "calendar",
+        "title": {
+          "tr": "systemd zamanlayıcıları: cron'dan daha güvenilir zamanlama",
+          "en": "systemd timers: more reliable scheduling than cron"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "systemd zamanlayıcıları (timer), bir servisi belirli bir takvime veya başlangıçtan sonraki bir süreye göre tetikler. cron'a göre avantajları: birim dosyası olarak sürüm kontrolüne girebilir, günlükler journalctl'de toplanır, bağımlılıkları ve kaynak kısıtlarını kullanabilir, kaçırılan çalışmayı Persistent=true ile telafi edebilir ve RandomizedDelaySec ile yoğun saatlerde yükü dağıtabilir. Timer birimi, aynı ada sahip .service birimini tetikler (örn. backup.timer → backup.service). OnCalendar sözdizimini 'systemd-analyze calendar' ile test edebilirsiniz.",
+              "en": "systemd timer units trigger a service according to a calendar schedule or a delay after boot. Advantages over cron: the unit file can live in version control, logs go to journalctl, dependencies and resource limits work, missed runs can be caught up with Persistent=true, and RandomizedDelaySec spreads load at busy times. A timer unit triggers the service unit with the same name (e.g. backup.timer → backup.service). Test OnCalendar syntax with 'systemd-analyze calendar'."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Günlük yedekleme için timer birimi",
+              "en": "Timer unit for a daily backup"
+            },
+            "text": "# /etc/systemd/system/mybackup.timer\n[Unit]\nDescription=Run the encrypted backup job daily\nDocumentation=man:systemd.timer(5)\n\n[Timer]\n# Every day at 03:30 local time; test the expression first!\nOnCalendar=*-*-* 03:30:00\n# Run a missed job at the next boot if the machine was off\nPersistent=true\n# Spread simultaneous jobs over up to 15 minutes\nRandomizedDelaySec=15m\nAccuracySec=1m\nUnit=mybackup.service\n\n[Install]\nWantedBy=timers.target\n\n# Validate the unit, reload, enable, and test immediately\nsudo systemd-analyze verify /etc/systemd/system/mybackup.timer\nsudo systemctl daemon-reload\nsudo systemctl enable --now mybackup.timer\nsudo systemctl list-timers --all | grep mybackup\nsudo systemctl start mybackup.service\njournalctl -u mybackup.service -n 50 --no-pager\n\n# Check calendar expressions before deploying\nsystemd-analyze calendar '*-*-* 03:30:00'\nsystemd-analyze calendar 'Mon *-*-* 04:00:00'",
+            "note": {
+              "tr": "OnCalendar ifadesinde * her değeri, .. aralığı, , listeyi, / ise adımı belirtir. 'Persistent=true' makine kapalıyken kaçırılan zamanlamayı bir sonraki açılışta çalıştırır. Timer'ı test etmek için saatini beklemek yerine doğrudan servisi 'sudo systemctl start mybackup.service' ile çalıştırın.",
+              "en": "In OnCalendar expressions * means any value, .. a range, , a list, and / a step. 'Persistent=true' runs a schedule missed while the machine was off at the next boot. To test the timer, run the service directly with 'sudo systemctl start mybackup.service' instead of waiting for the clock."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "İhtiyaç",
+                "cron",
+                "systemd timer"
+              ],
+              "en": [
+                "Need",
+                "cron",
+                "systemd timer"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Kurulum",
+                  "crontab dosyası veya /etc/cron.d; kullanıcıya bağlı.",
+                  "İki küçük birim dosyası; sistem genelinde yönetilir."
+                ],
+                [
+                  "Günlükler",
+                  "Genellikle e-posta veya yönlendirme gerekir.",
+                  "journalctl -u ile otomatik ve ayrıntılı."
+                ],
+                [
+                  "Kaçırılan çalışma",
+                  "Anacron veya Persistent desteği sınırlı.",
+                  "Persistent=true ile yerleşik."
+                ],
+                [
+                  "Bağımlılık ve kaynak",
+                  "Sınırlı; komut içine gizlenir.",
+                  "After/Wants, CPU/IO/nice, MemoryMax gibi birim ayarları."
+                ],
+                [
+                  "Test ve doğrulama",
+                  "Dosyayı elle düzenleme.",
+                  "systemd-analyze verify/calendar ile doğrulama."
+                ]
+              ],
+              "en": [
+                [
+                  "Setup",
+                  "crontab file or /etc/cron.d; tied to a user.",
+                  "Two small unit files; managed system-wide."
+                ],
+                [
+                  "Logs",
+                  "Usually needs email or redirection.",
+                  "Automatic and detailed via journalctl -u."
+                ],
+                [
+                  "Missed runs",
+                  "Limited support through anacron.",
+                  "Built in with Persistent=true."
+                ],
+                [
+                  "Dependencies and limits",
+                  "Limited; hidden inside the command.",
+                  "Unit settings such as After/Wants, CPU/IO/nice, MemoryMax."
+                ],
+                [
+                  "Testing and validation",
+                  "Manual file editing.",
+                  "Validation with systemd-analyze verify/calendar."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Timer'ları sadece kök kullanıcı için değil, kullanıcı bazında da kullanabilirsiniz: ~/.config/systemd/user/ altında birim dosyaları oluşturup 'systemctl --user enable --now backup.timer' çalıştırın. Kullanıcı oturumu kapalıyken de çalışması için 'loginctl enable-linger kullanici' gerekir. Kullanıcı timer'ları root gerektirmeyen işler için daha güvenlidir. Zamanlanmış işlerin çıktılarını izlemek için her çalışmanın sonucunu bir izleme servisine (Healthchecks.io, ntfy veya e-posta) bildirmek sessiz hataları ortaya çıkarır.",
+              "en": "You can use timers not only for root but also per user: create unit files under ~/.config/systemd/user/ and run 'systemctl --user enable --now backup.timer'. To keep them running while the user is logged out, enable 'loginctl enable-linger username'. User timers are safer for jobs that do not need root. To monitor scheduled jobs, report each run's result to a monitoring service (Healthchecks.io, ntfy, or email) so silent failures become visible."
+            }
+          }
+        ]
+      },
+      {
+        "id": "logs-and-debugging",
+        "icon": "bug",
+        "title": {
+          "tr": "Günlükler ve hata ayıklama: journalctl, systemctl cat ve doğrulama",
+          "en": "Logs and debugging: journalctl, systemctl cat, and verification"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "systemd servislerinde sorun çözmek için önce 'systemctl status' çıkış kodunu ve son günlük satırlarını gösterir. Daha ayrıntılı bilgi için 'journalctl -u servisadi -b' (bu açılış), '-f' (canlı takip), '-p err' (yalnızca hatalar) ve '--since '10 minutes ago'' gibi seçenekler kullanın. Bir birimin gerçekte hangi dosyalardan oluştuğunu 'systemctl cat', etkin ayarlarını 'systemctl show -p ...' gösterir. 'systemd-analyze verify' birim dosyasındaki yazım ve bağımlılık hatalarını yakalar. Günlüklerin yeniden başlatmalardan sonra da kalmasını istiyorsanız /var/log/journal dizinini oluşturup 'systemd-journald' servisini yeniden başlatın.",
+              "en": "To troubleshoot systemd services, first 'systemctl status' shows the exit code and last log lines. For more detail use 'journalctl -u servicename -b' (this boot), '-f' (follow live), '-p err' (errors only), and options such as '--since '10 minutes ago''. 'systemctl cat' shows which files make up a unit, and 'systemctl show -p ...' shows effective settings. 'systemd-analyze verify' catches syntax and dependency errors in unit files. If you want logs to survive reboots, create /var/log/journal and restart systemd-journald."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "systemd tanılama komutları",
+              "en": "systemd diagnostic commands"
+            },
+            "text": "# Service state, exit code, and recent journal entries\nsystemctl status mybackup.service --no-pager\njournalctl -u mybackup.service -b --no-pager\njournalctl -u mybackup.service -f\n\n# All fragments and effective unit properties\nsystemctl cat mybackup.service\nsystemctl show mybackup.service -p ExecStart -p User -p Restart -p ActiveState\n\n# Validate units and list failed units\nsudo systemd-analyze verify /etc/systemd/system/mybackup.service\nsystemctl --failed --no-pager\n\n# Check persistent logs configuration\nls -ld /var/log/journal 2>/dev/null || echo \"Volatile journal only\"\n\n# Timer overview and next trigger times\nsystemctl list-timers --all --no-pager",
+            "note": {
+              "tr": "Bir servis 'status=203/EXEC' veya 'status=200/CHDIR' gibi kodlarla düşüyorsa betiğin yolu, çalıştırma izni veya WorkingDirectory yanlıştır. 'Permission denied' alıyorsanız ProtectSystem/ReadWritePaths ve User ayarlarını kontrol edin; günlükte 'Failed at step EXEC' satırı genellikle yanlış betik yolunu gösterir.",
+              "en": "If a service fails with codes such as 'status=203/EXEC' or 'status=200/CHDIR', the script path, execute permission, or WorkingDirectory is wrong. If you see 'Permission denied', check ProtectSystem/ReadWritePaths and User settings; the 'Failed at step EXEC' line in the log usually points to a wrong script path."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Günlükleri merkezi bir yere toplamak ve üretimde izlemek için journald'un yerel kayıtları yeterli değildir; kritik servislerin hatalarını e-posta, ntfy veya bir izleme platformuna bildirmek gerekir. 'systemd-cgtop' veya 'systemd-cgls' ile servislerin kaynak kullanımını görebilirsiniz. Bir servis sürekli yeniden başlıyorsa 'journalctl -u servis -n 200' çıktısında aynı hatayı arayın; düzeltmeden önce servisi 'systemctl stop' ile durdurun ve döngünün nedeni ortadan kalkmadan tekrar başlatmayın. Test sırasında 'systemd-run --user --pty /bin/bash' komutu geçici bir birim içinde komut çalıştırmayı sağlar.",
+              "en": "Local journald logs are not enough to collect and monitor logs in production; errors from critical services should be reported to email, ntfy, or a monitoring platform. You can see services' resource use with 'systemd-cgtop' or 'systemd-cgls'. If a service keeps restarting, look for the same error in 'journalctl -u service -n 200'; before fixing, stop the service with 'systemctl stop' and do not restart it until the cause of the loop is removed. For testing, 'systemd-run --user --pty /bin/bash' runs commands inside a transient unit."
+            }
+          }
+        ]
+      },
+      {
+        "id": "ansible-basics",
+        "icon": "layers",
+        "title": {
+          "tr": "Ansible'a giriş: ajansız yönetim, envanter ve ilk playbook",
+          "en": "Introduction to Ansible: agentless management, inventory, and the first playbook"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Ansible, hedef sunuculara bir ajan kurmadan SSH üzerinden bağlanıp görevleri çalıştıran bir yapılandırma yönetimi aracıdır. Görevler YAML biçimindeki playbook dosyalarında tanımlanır ve modüller idempotent çalışır: örneğin bir paketin kurulu olduğunu garanti eden modül, paket zaten kuruluysa hiçbir şey değiştirmez. Kontrol makinesinde yalnızca 'ansible-core' (veya dağıtımın ansible paketi) ve Python yeterlidir; hedefte SSH erişimi ve Python olmalıdır. Envanter dosyası hangi sunucuların hangi gruplarda olduğunu tanımlar.",
+              "en": "Ansible is a configuration management tool that connects to target servers over SSH without installing an agent. Tasks are defined in YAML playbooks and modules are idempotent: for example, the module that ensures a package is installed changes nothing if the package is already present. Only 'ansible-core' (or the distribution's ansible package) and Python are needed on the control machine; targets need SSH access and Python. The inventory file defines which servers belong to which groups."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Kurulum, envanter ve ilk komutlar",
+              "en": "Installation, inventory, and first commands"
+            },
+            "text": "# Install Ansible on the control node (Debian/Ubuntu)\nsudo apt update && sudo apt install -y ansible ansible-lint\n\n# Project layout\nmkdir -p ~/ansible-lab && cd ~/ansible-lab\ncat > inventory.ini <<'EOF'\n[web]\n192.0.2.10 ansible_user=deploy\n192.0.2.11 ansible_user=deploy\n\n[db]\n192.0.2.20 ansible_user=deploy\n\n[all:vars]\nansible_python_interpreter=/usr/bin/python3\nansible_ssh_common_args='-o StrictHostKeyChecking=accept-new'\nEOF\n\n# Test connectivity and facts gathering on all hosts\nansible all -i inventory.ini -m ping\nansible web -i inventory.ini -m setup -a 'filter=ansible_distribution*'\n\n# Ad-hoc package and service commands\nansible web -i inventory.ini -b -m ansible.builtin.apt -a 'name=curl state=present'\nansible web -i inventory.ini -b -m ansible.builtin.service -a 'name=ssh state=started enabled=yes'\n\n# Always test a playbook before applying it for real\n# ansible-playbook -i inventory.ini site.yml --check --diff --limit web",
+            "note": {
+              "tr": "inventory.ini içindeki IP ve kullanıcı adları örnektir; kendi test sunucularınızı yazın. İlk denemede '--check' ve '--diff' seçenekleri hiçbir değişiklik yapmadan ne değişeceğini gösterir. SSH anahtarıyla parolasız giriş kurulu değilse Ansible her seferinde parola sorar veya başarısız olur.",
+              "en": "The IPs and usernames in inventory.ini are examples; use your own test servers. On the first run '--check' and '--diff' show what would change without making changes. If passwordless SSH key login is not set up, Ansible either prompts for a password every time or fails."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Kavram",
+                "Anlamı",
+                "Örnek"
+              ],
+              "en": [
+                "Concept",
+                "Meaning",
+                "Example"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Envanter (inventory)",
+                  "Yönetilecek sunucuların listesi ve grupları.",
+                  "inventory.ini, inventory.yml"
+                ],
+                [
+                  "Playbook",
+                  "Bir veya daha fazla oyun (play) içeren YAML dosyası.",
+                  "site.yml"
+                ],
+                [
+                  "Task",
+                  "Tek bir modül çağrısı ve parametreleri.",
+                  "apt: name=nginx state=present"
+                ],
+                [
+                  "Handler",
+                  "Yalnız değişiklik olduğunda çalışan görev.",
+                  "systemd: daemon_reload=yes"
+                ],
+                [
+                  "Rol (role)",
+                  "Görev, değişken, şablon ve handler'ların düzenli paketi.",
+                  "roles/webserver/"
+                ],
+                [
+                  "Facts",
+                  "Hedef sunucudan toplanan sistem bilgileri.",
+                  "ansible_distribution, ansible_memtotal_mb"
+                ]
+              ],
+              "en": [
+                [
+                  "Inventory",
+                  "List and groups of servers to manage.",
+                  "inventory.ini, inventory.yml"
+                ],
+                [
+                  "Playbook",
+                  "A YAML file containing one or more plays.",
+                  "site.yml"
+                ],
+                [
+                  "Task",
+                  "A single module call and its parameters.",
+                  "apt: name=nginx state=present"
+                ],
+                [
+                  "Handler",
+                  "A task that runs only when something changed.",
+                  "systemd: daemon_reload=yes"
+                ],
+                [
+                  "Role",
+                  "An organised bundle of tasks, variables, templates, and handlers.",
+                  "roles/webserver/"
+                ],
+                [
+                  "Facts",
+                  "System information collected from the target.",
+                  "ansible_distribution, ansible_memtotal_mb"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "ansible-playbooks",
+        "icon": "code",
+        "title": {
+          "tr": "Playbook yazmak: idempotent görevler, şablonlar, handler'lar ve değişkenler",
+          "en": "Writing playbooks: idempotent tasks, templates, handlers, and variables"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir playbook, hangi sunucu grubunda (hosts), hangi kullanıcı ve yetkiyle (become) çalışacağını ve hangi görevleri (tasks) uygulayacağını tanımlar. Görevlerde 'state: present', 'state: started', 'state: absent' gibi idempotent durumlar kullanın; 'shell' veya 'command' modüllerini yalnızca gerçekten gerekli olduğunda ve 'creates'/'removes' ile koruyarak kullanın. Değişkenleri group_vars ve host_vars altında tutun; şablon dosyalarında Jinja2 kullanın. Bir görev değişiklik yaptığında 'notify' ile handler tetikleyin; handler'lar yalnızca değişiklik olduğunda çalışır ve oyun sonunda bir kez çalıştırılır.",
+              "en": "A playbook defines which host group it targets (hosts), which user and privilege it uses (become), and which tasks it applies. Use idempotent states such as 'state: present', 'state: started', 'state: absent' in tasks; use the 'shell' or 'command' modules only when truly needed and guard them with 'creates'/'removes'. Keep variables under group_vars and host_vars; use Jinja2 in template files. When a task makes a change, trigger a handler with 'notify'; handlers run only when something changed and run once at the end of the play."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Örnek playbook: kullanıcı, paket, servis ve zamanlayıcı",
+              "en": "Example playbook: user, package, service, and timer"
+            },
+            "text": "---\n# site.yml - configure web servers idempotently\n- name: Configure web servers\n  hosts: web\n  become: true\n  vars:\n    app_user: deploy\n    app_dir: /opt/sampleapp\n\n  tasks:\n    - name: Ensure the application user exists\n      ansible.builtin.user:\n        name: \"{{ app_user }}\"\n        shell: /bin/bash\n        create_home: true\n        state: present\n\n    - name: Install required packages\n      ansible.builtin.apt:\n        name:\n          - nginx\n          - curl\n          - unattended-upgrades\n        state: present\n        update_cache: true\n      notify: Reload nginx\n\n    - name: Deploy the configuration template\n      ansible.builtin.template:\n        src: templates/nginx-site.conf.j2\n        dest: /etc/nginx/sites-available/sampleapp.conf\n        owner: root\n        group: root\n        mode: \"0644\"\n      notify: Reload nginx\n\n    - name: Enable the site configuration\n      ansible.builtin.file:\n        src: /etc/nginx/sites-available/sampleapp.conf\n        dest: /etc/nginx/sites-enabled/sampleapp.conf\n        state: link\n      notify: Reload nginx\n\n    - name: Ensure nginx is running and enabled\n      ansible.builtin.service:\n        name: nginx\n        state: started\n        enabled: true\n\n  handlers:\n    - name: Reload nginx\n      ansible.builtin.service:\n        name: nginx\n        state: reloaded",
+            "note": {
+              "tr": "Playbook'u çalıştırmadan önce 'ansible-playbook -i inventory.ini site.yml --syntax-check' ve '--check --diff' kullanın. İlk çalıştırmada değişen görevler sarı renkte görünür; ikinci çalıştırmada aynı playbook'u tekrar çalıştırdığınızda 'changed=0' görmelisiniz. Değişiklik görünmeye devam ediyorsa görev idempotent değildir.",
+              "en": "Before running the playbook use 'ansible-playbook -i inventory.ini site.yml --syntax-check' and '--check --diff'. On the first run changed tasks appear in yellow; when you run the same playbook a second time you should see 'changed=0'. If changes still appear, the task is not idempotent."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Playbook'ları küçük tutun ve her biri tek bir işi yapsın. Bir playbook'u tüm sunuculara aynı anda uygulamak yerine '--limit' ile önce bir test sunucusunda, ardından 'serial: 1' veya 'serial: 25%' ile kademeli yayın. Hataları gördüğünüzde '--start-at-task' veya '--step' ile adım adım ilerleyin. Uzun süren görevleri arka planda çalıştırmak için 'async' ve 'poll' kullanılabilir; ancak sonuçlarını yine kontrol edin. Playbook'ların çıktısını günlüğe kaydetmek ve her çalıştırmayı bir değişiklik kaydıyla eşleştirmek denetim açısından önemlidir.",
+              "en": "Keep playbooks small and single-purpose. Instead of applying a playbook to all servers at once, use '--limit' on one test server first, then roll out gradually with 'serial: 1' or 'serial: 25%'. When you see errors, step through with '--start-at-task' or '--step'. Long-running tasks can use 'async' and 'poll', but still check their results. Logging playbook output and linking each run to a change record is important for auditing."
+            }
+          }
+        ]
+      },
+      {
+        "id": "ansible-roles-and-vault",
+        "icon": "key",
+        "title": {
+          "tr": "Ansible rolleri, değişken düzeni ve Vault ile sır yönetimi",
+          "en": "Ansible roles, variable layout, and secret management with Vault"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Rol (role), bir playbook'un içindeki görevleri, değişkenleri, şablonları, dosyaları ve handler'ları standart bir dizin yapısında toplar. 'ansible-galaxy init roles/webserver' komutu boş bir rol iskeleti oluşturur: tasks/main.yml asıl görevler, handlers/main.yml tetikleyiciler, templates/ şablonlar, defaults/main.yml varsayılan değişkenler, vars/main.yml değiştirilmesi zor sabitler, meta/main.yml bağımlılıklar. Roller sayesinde aynı yapılandırmayı farklı projelerde ve sunucu gruplarında yeniden kullanabilirsiniz. Topluluk rollerini kullanmadan önce kaynağını ve son değişiklik tarihini inceleyin.",
+              "en": "A role bundles tasks, variables, templates, files, and handlers into a standard directory structure. 'ansible-galaxy init roles/webserver' creates an empty role skeleton: tasks/main.yml holds the tasks, handlers/main.yml triggers, templates/ templates, defaults/main.yml default variables, vars/main.yml hard constants, and meta/main.yml dependencies. Roles let you reuse the same configuration across projects and host groups. Before using community roles inspect their source and last update date."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Rol yapısı ve Vault ile sır şifreleme",
+              "en": "Role structure and encrypting secrets with Vault"
+            },
+            "text": "# Create a role skeleton and show its layout\nansible-galaxy init roles/webserver\nfind roles/webserver -maxdepth 2 -type f | sort\n\n# Encrypt a single secret value for use in a playbook/vars file\nansible-vault encrypt_string 'REPLACE_WITH_STRONG_PASSWORD' --name 'db_password'\n# Paste the resulting !vault | block into group_vars/web.yml\n# Run playbooks with: ansible-playbook ... --ask-vault-pass\n\n# Or store the vault password in a root-only file (never commit it)\nchmod 600 ~/.ansible/vault-pass\nansible-vault create group_vars/web/vault.yml\nansible-vault edit group_vars/web/vault.yml\nansible-playbook -i inventory.ini site.yml --vault-password-file ~/.ansible/vault-pass\n\n# Encrypt a whole file and rekey it later if needed\nansible-vault encrypt secrets.yml\nansible-vault rekey secrets.yml\n\n# Example group_vars/web.yml referencing a vaulted variable\n# db_user: appuser\n# db_password: !vault |\n#   $ANSIBLE_VAULT;1.1;AES256\n#   6333...",
+            "note": {
+              "tr": "Vault parolasını Git deposuna koymayın; CI/CD sisteminde korumalı bir değişken veya sır yöneticisi kullanın. Şifreli değişkenleri loglarda göstermemek için görevlerde 'no_log: true' ekleyin. Rollerin varsayılan değerlerini defaults/main.yml içine koyun; böylece kullanıcılar yalnızca değiştirmek istedikleri değerleri override edebilir.",
+              "en": "Do not put the Vault password in the Git repository; use a protected CI/CD variable or a secret manager. Add 'no_log: true' to tasks to keep secret values out of logs. Put role defaults in defaults/main.yml so users only override the values they need to change."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Değişken önceliği Ansible'da önemlidir: rol varsayılanları (defaults) en düşük önceliklidir; group_vars/host_vars, play vars ve komut satırı değişkenleri giderek daha yüksek önceliğe sahiptir. Bu nedenle ortama özel değerleri group_vars/all veya group_vars/prod gibi dosyalarda tutmak ve sırları Vault ile şifrelemek iyi bir düzendir. Topluluk koleksiyonlarını ('ansible-galaxy collection install community.general') kullanmadan önce sürümü requirements.yml dosyasına sabitleyin. Rolleri test etmek için 'ansible-lint' ve mümkünse Molecule gibi araçlarla bir test kapsayıcısında çalıştırın.",
+              "en": "Variable precedence matters in Ansible: role defaults are lowest; group_vars/host_vars, play vars, and command-line variables have progressively higher precedence. Therefore keeping environment-specific values in files such as group_vars/all or group_vars/prod and encrypting secrets with Vault is good practice. Before using community collections ('ansible-galaxy collection install community.general'), pin the version in a requirements.yml file. Test roles with 'ansible-lint' and, where possible, Molecule in a test container."
+            }
+          }
+        ]
+      },
+      {
+        "id": "real-world-recipes",
+        "icon": "sparkles",
+        "title": {
+          "tr": "Gerçek dünya tarifleri: yedekleme, güncelleme ve kullanıcı yönetimi",
+          "en": "Real-world recipes: backups, updates, and user management"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Öğrendiklerinizi birleştirmenin en iyi yolu, günlük hayatta gerçekten gereken üç işi otomatikleştirmektir: şifreli yedekleme, güvenlik güncellemeleri ve kullanıcı hesaplarının tutarlı yönetimi. Bu tariflerde her adımı önce test makinesinde çalıştırın; üretimde çalıştırmadan önce anlık görüntü alın ve geri alma planınız olsun. Yedekleme betiği için sitedeki yedekleme rehberindeki restic/borg düzenini kullanabilirsiniz.",
+              "en": "The best way to combine what you learned is to automate three tasks you actually need: encrypted backups, security updates, and consistent user management. Run every step on a test machine first; before production take a snapshot and have a rollback plan. For the backup script you can use the restic/borg layout from the site's backup guide."
+            }
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "Yedekleme otomasyonu: restic yedeğini çalıştıran betiği /usr/local/sbin/backup.sh olarak yazın, ortam dosyasını 600 izinle koyun ve mybackup.service + mybackup.timer birimlerini etkinleştirin.",
+                "en": "Backup automation: write the script that runs the restic backup as /usr/local/sbin/backup.sh, keep the environment file mode 600, and enable the mybackup.service + mybackup.timer units."
+              },
+              {
+                "tr": "Güncelleme otomasyonu: Ansible ile apt/dnf güncellemelerini önce --check ile deneyin, sonra 'serial: 1' ile tek tek sunuculara uygulayın; yeniden başlatma gerekiyorsa bakım penceresinde yapın.",
+                "en": "Update automation: test apt/dnf updates with Ansible --check first, then apply them one server at a time with 'serial: 1'; reboot in a maintenance window if required."
+              },
+              {
+                "tr": "Kullanıcı yönetimi: playbook ile departman gruplarına göre kullanıcı ve SSH anahtarı ekleyin; ayrılan kullanıcıları 'state: absent' ve 'remove: true' ile kaldırın (ev dizinini arşivleyerek).",
+                "en": "User management: add users and SSH keys per department group with a playbook; remove departing users with 'state: absent' and 'remove: true' (archiving their home directory)."
+              },
+              {
+                "tr": "İzleme: her yedek ve güncelleme çalışmasının sonucunu bir izleme servisine bildirin; başarısızlıkta bildirim gelmezse iş sessizce durmuş olabilir.",
+                "en": "Monitoring: report the result of every backup and update run to a monitoring service; if no failure notifications arrive, the job may have silently stopped."
+              },
+              {
+                "tr": "Denetim ve geri alma: tüm betik ve playbook'ları Git'e koyun; değişiklik öncesi anlık görüntü alın ve her değişikliği bir kayda bağlayın.",
+                "en": "Audit and rollback: keep all scripts and playbooks in Git; take a snapshot before changes and tie each change to a record."
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Ansible ile kademeli güncelleme playbook'u",
+              "en": "Rolling update playbook with Ansible"
+            },
+            "text": "---\n# update.yml - rolling security updates, one host at a time\n- name: Apply security updates in a controlled way\n  hosts: all\n  become: true\n  serial: 1\n  max_fail_percentage: 0\n\n  tasks:\n    - name: Refresh package metadata (Debian/Ubuntu)\n      ansible.builtin.apt:\n        update_cache: true\n        cache_valid_time: 3600\n      when: ansible_os_family == \"Debian\"\n\n    - name: Install security updates only\n      ansible.builtin.apt:\n        upgrade: safe\n        only_upgrade: true\n      when: ansible_os_family == \"Debian\"\n      register: apt_result\n\n    - name: Check whether a reboot is required\n      ansible.builtin.stat:\n        path: /var/run/reboot-required\n      register: reboot_required\n\n    - name: Show reboot status\n      ansible.builtin.debug:\n        msg: \"Reboot required on {{ inventory_hostname }}\"\n      when: reboot_required.stat.exists\n\n    - name: Restart a service only if its package changed\n      ansible.builtin.service:\n        name: nginx\n        state: restarted\n      when: apt_result.changed and inventory_hostname in groups.get('web', [])\n      # In production, gate restarts behind a maintenance window",
+            "note": {
+              "tr": "Bu playbook 'serial: 1' sayesinde sunucuları tek tek günceller ve bir sunucuda hata olursa yayını durdurur. Gerçek ortamda yeniden başlatmayı otomatik yapmak yerine bakım penceresinde onaylı bir adım olarak planlayın. '--check' çıktısını okuyarak hangi paketlerin güncelleneceğini önceden görün.",
+              "en": "With 'serial: 1' this playbook updates servers one at a time and stops the rollout if one fails. In real environments plan reboots as an approved step in a maintenance window rather than doing them automatically. Read the '--check' output to see which packages would be updated beforehand."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme: betik hataları, çalışmayan birimler ve Ansible bağlantı sorunları",
+          "en": "Troubleshooting: script errors, failing units, and Ansible connection problems"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Otomasyon sorunlarında ilk adım hata mesajını okumak ve hangi katmanda olduğunu bulmaktır: kabuk/betik, systemd birimi, SSH bağlantısı, Ansible görevi veya hedef sistemin kendisi. Aşağıdaki tablo sık görülen belirtileri özetler. Her düzeltmeden sonra aynı adımı tekrar çalıştırıp hatanın gerçekten giderildiğini doğrulayın; tek seferde birden fazla değişkeni değiştirmeyin.",
+              "en": "The first step in automation problems is to read the error message and locate the layer: shell/script, systemd unit, SSH connection, Ansible task, or the target system itself. The table below summarizes common symptoms. After each fix rerun the same step to verify the error is really gone; do not change several variables at once."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "İlk çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "First fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Betik 'unbound variable' ile duruyor",
+                  "set -u açık ve değişken atanmamış.",
+                  "Değişkene varsayılan verin: ${VAR:-default}; yazım hatasını kontrol edin."
+                ],
+                [
+                  "Betik 'Permission denied' veriyor",
+                  "Dosyada çalıştırma izni yok veya yanlış shebang.",
+                  "chmod +x betik.sh; dosya biçimini (CRLF) ve shebang satırını kontrol edin."
+                ],
+                [
+                  "Servis 203/EXEC ile düşüyor",
+                  "ExecStart yolu yanlış veya dosya çalıştırılamıyor.",
+                  "systemctl cat ile yolu doğrulayın; systemd-analyze verify çalıştırın."
+                ],
+                [
+                  "Timer çalışmıyor",
+                  "Yanlış OnCalendar, timer etkin değil veya Persistent yok.",
+                  "systemd-analyze calendar, systemctl list-timers ve journalctl -u kontrol edin."
+                ],
+                [
+                  "Ansible 'UNREACHABLE'",
+                  "SSH anahtarı yok, yanlış kullanıcı/port veya güvenlik duvarı.",
+                  "ssh kullanici@sunucu ile elle deneyin; envanterdeki ansible_user/port değerlerini kontrol edin."
+                ],
+                [
+                  "Ansible 'permission denied' (become)",
+                  "sudo yetkisi yok veya parola gerekiyor.",
+                  "Hedefte sudo yetkisini doğrulayın; --ask-become-pass kullanın veya NOPASSWD sudo yapılandırın."
+                ],
+                [
+                  "Playbook her çalıştırmada 'changed' gösteriyor",
+                  "Görev idempotent değil (shell/command kullanılıyor).",
+                  "Uygun modüle geçin veya creates/changed_when ile koruyun."
+                ],
+                [
+                  "Vault parolası kabul edilmiyor",
+                  "Yanlış vault parola dosyası veya değişken.",
+                  "--vault-password-file yolunu kontrol edin; vault parolasını sıfırlamayı denemeyin (dosya kurtarılamaz)."
+                ]
+              ],
+              "en": [
+                [
+                  "Script stops with 'unbound variable'",
+                  "set -u is enabled and the variable is unset.",
+                  "Give the variable a default: ${VAR:-default}; check for typos."
+                ],
+                [
+                  "Script says 'Permission denied'",
+                  "No execute permission or wrong shebang.",
+                  "chmod +x script.sh; check the file format (CRLF) and shebang line."
+                ],
+                [
+                  "Service fails with 203/EXEC",
+                  "ExecStart path wrong or file not executable.",
+                  "Verify the path with systemctl cat; run systemd-analyze verify."
+                ],
+                [
+                  "Timer does not run",
+                  "Wrong OnCalendar, timer not enabled, or no Persistent.",
+                  "Check systemd-analyze calendar, systemctl list-timers, and journalctl -u."
+                ],
+                [
+                  "Ansible 'UNREACHABLE'",
+                  "No SSH key, wrong user/port, or firewall.",
+                  "Test manually with ssh user@server; check ansible_user/port in inventory."
+                ],
+                [
+                  "Ansible 'permission denied' (become)",
+                  "No sudo rights or password required.",
+                  "Verify sudo on target; use --ask-become-pass or configure NOPASSWD sudo."
+                ],
+                [
+                  "Playbook shows 'changed' on every run",
+                  "Task is not idempotent (shell/command used).",
+                  "Move to the proper module or guard with creates/changed_when."
+                ],
+                [
+                  "Vault password rejected",
+                  "Wrong vault password file or variable.",
+                  "Check the --vault-password-file path; do not try to reset the vault password (the file cannot be recovered)."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Otomasyon tanılama komutları",
+              "en": "Automation diagnostic commands"
+            },
+            "text": "# Bash script checks\nbash -n myscript.sh\nshellcheck myscript.sh\nbash -x myscript.sh 2>&1 | head -60\n\n# systemd checks\nsudo systemd-analyze verify /etc/systemd/system/mybackup.service\nsystemctl status mybackup.service --no-pager\njournalctl -u mybackup.service -b -n 80 --no-pager\nsystemd-analyze calendar '*-*-* 03:30:00'\n\n# Ansible checks\nansible all -i inventory.ini -m ping -vvv\nansible-playbook -i inventory.ini site.yml --syntax-check\nansible-playbook -i inventory.ini site.yml --check --diff --limit web\nansible-lint site.yml",
+            "note": {
+              "tr": "Ansible bağlantı hatalarında '-vvv' seçeneği SSH komutunu ve kimlik doğrulama denemesini ayrıntılı gösterir. Günlüklerde parola veya jeton görürseniz paylaşmadan önce maskeleyin.",
+              "en": "For Ansible connection failures the '-vvv' option shows the SSH command and authentication attempt in detail. If you see passwords or tokens in logs, mask them before sharing."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist-and-next-steps",
+        "icon": "check",
+        "title": {
+          "tr": "Kontrol listesi ve sonraki adımlar",
+          "en": "Checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Tüm betikler set -euo pipefail, tırnaklı değişkenler ve ShellCheck ile doğrulandı.",
+                "en": "All scripts use set -euo pipefail, quoted variables, and pass ShellCheck."
+              },
+              {
+                "tr": "Uzun süren betiklerde kilit, geçici dizin ve trap temizliği var; sırlar komut satırında değil.",
+                "en": "Long-running scripts have locking, temp directories, and trap cleanup; secrets are not on the command line."
+              },
+              {
+                "tr": "systemd servisleri systemd-analyze verify ve systemd-analyze security ile incelendi; sıkılaştırma ayarları uygulandı.",
+                "en": "systemd services were checked with systemd-analyze verify/security; hardening settings applied."
+              },
+              {
+                "tr": "Zamanlayıcılar OnCalendar ifadesi test edilerek etkinleştirildi; Persistent ve günlük izleme var.",
+                "en": "Timers were enabled after testing OnCalendar; Persistent and log monitoring are in place."
+              },
+              {
+                "tr": "Ansible envanteri, playbook'ları ve rolleri Git'te; sırlar Vault veya sır yöneticisinde.",
+                "en": "Ansible inventory, playbooks, and roles are in Git; secrets are in Vault or a secret manager."
+              },
+              {
+                "tr": "Playbook'lar önce --check --diff ve tek test sunucusunda denendi; kademeli yayın planlandı.",
+                "en": "Playbooks were first tested with --check --diff on a single test server; rolling rollout is planned."
+              },
+              {
+                "tr": "Her yedekleme ve güncelleme çalışması izlemeye raporlanıyor; başarısızlıkta bildirim geliyor.",
+                "en": "Every backup and update run reports to monitoring; failures trigger notifications."
+              },
+              {
+                "tr": "Değişikliklerden önce anlık görüntü/yedek alınıyor ve geri alma adımları yazılı.",
+                "en": "Snapshots/backups are taken before changes and rollback steps are documented."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu rehberdeki araçlar bir arada güçlüdür: küçük işleri Bash ile hızlıca yazın, zamanlanmış ve sürekli işleri systemd'ye emanet edin, birden çok sunucudaki yapılandırmayı Ansible ile idempotent hâle getirin. Sitedeki yedekleme rehberindeki restic/borg düzenini buradaki systemd timer'larıyla, ev sunucusu rehberindeki servisleri Ansible rollerine taşıyarak birleştirebilirsiniz. Bir sonraki adım olarak Ansible ile k3s/Kubernetes kurulumunu veya konteyner yönetimini keşfedebilirsiniz.",
+              "en": "The tools in this guide are powerful together: write small tasks quickly in Bash, hand scheduled and long-running jobs to systemd, and make multi-server configuration idempotent with Ansible. Combine the restic/borg layout from the site's backup guide with the systemd timers here, and move services from the home server guide into Ansible roles. As a next step you can explore installing k3s/Kubernetes or managing containers with Ansible."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "/articles/linux-backup-and-data-recovery/",
+                "external": false,
+                "label": "Linux'ta Yedekleme ve Veri Kurtarma",
+                "text": {
+                  "tr": "Restic/borg yedeklerini systemd zamanlayıcılarıyla otomatikleştirin.",
+                  "en": "Automate restic/borg backups with systemd timers."
+                }
+              },
+              {
+                "href": "/articles/build-your-own-home-server/",
+                "external": false,
+                "label": "Kendi Ev Sunucunu Kur",
+                "text": {
+                  "tr": "Ev sunucusu servislerini Ansible ile yönetilebilir hâle getirin.",
+                  "en": "Make home server services manageable with Ansible."
+                }
+              },
+              {
+                "href": "/articles/k3s-kubernetes-gitops-guide/",
+                "external": false,
+                "label": "k3s ve GitOps ile İleri Kubernetes",
+                "text": {
+                  "tr": "Konteyner iş yüklerini ileri seviye otomasyonla yönetin.",
+                  "en": "Manage container workloads with advanced automation."
+                }
+              }
+            ],
+            "title": {
+              "tr": "İlgili rehberler",
+              "en": "Related guides"
+            }
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Video kaynakları ve resmî belgeler",
+          "en": "Video sources and official documentation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak Bash betiklerinin temellerini kapsamlı biçimde anlatır; ikinci video Türkçe olarak sıfırdan Linux shell/Bash betiği yazmayı gösterir. Ek videolarda ise İngilizce Ansible'a başlangıç ve Türkçe systemd servis yönetimi bulunur.",
+              "en": "Use the two videos below if you want to follow the steps visually. The first covers Bash scripting basics comprehensively in English; the second shows writing Linux shell/Bash scripts from scratch in Turkish. The extra videos cover Ansible for beginners in English and systemd service management in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "PNhq_4d-5ek",
+                "url": "https://www.youtube.com/watch?v=PNhq_4d-5ek",
+                "title": {
+                  "tr": "Bash Scripting Tutorial for Beginners",
+                  "en": "Bash Scripting Tutorial for Beginners"
+                },
+                "source": {
+                  "tr": "TechWorld with Nana (İngilizce)",
+                  "en": "TechWorld with Nana (English)"
+                },
+                "description": {
+                  "tr": "Değişkenler, koşullar, döngüler, fonksiyonlar ve betik çalıştırma temellerini kapsamlı biçimde anlatır.",
+                  "en": "Covers variables, conditions, loops, functions, and script execution basics in depth."
+                }
+              },
+              {
+                "id": "1IG7kRnKa2U",
+                "url": "https://www.youtube.com/watch?v=1IG7kRnKa2U",
+                "title": {
+                  "tr": "09 - Linux Script Nedir ve Nasıl Yazılır? Sıfırdan Linux Shell/Bash Script Eğitimi",
+                  "en": "09 - Linux Script Nedir ve Nasıl Yazılır? Sıfırdan Linux Shell/Bash Script Eğitimi"
+                },
+                "source": {
+                  "tr": "Ali Doğan Aydın (Türkçe)",
+                  "en": "Ali Doğan Aydın (Turkish)"
+                },
+                "description": {
+                  "tr": "Linux shell/Bash betiğinin ne olduğunu ve sıfırdan nasıl yazılacağını Türkçe olarak gösterir.",
+                  "en": "Explains what a Linux shell/Bash script is and how to write one from scratch in Turkish."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "CMB5GCexb84",
+                "url": "https://www.youtube.com/watch?v=CMB5GCexb84",
+                "title": {
+                  "tr": "Ansible for Complete Beginners: Creating Your First Playbook",
+                  "en": "Ansible for Complete Beginners: Creating Your First Playbook"
+                },
+                "source": {
+                  "tr": "Learn Linux TV (İngilizce)",
+                  "en": "Learn Linux TV (English)"
+                },
+                "description": {
+                  "tr": "Ansible envanteri, ilk playbook ve görevlerin nasıl yazılacağını adım adım gösterir.",
+                  "en": "Shows Ansible inventory, writing your first playbook, and tasks step by step."
+                }
+              },
+              {
+                "id": "kBptk8ozSzk",
+                "url": "https://www.youtube.com/watch?v=kBptk8ozSzk",
+                "title": {
+                  "tr": "Linux Servis Yönetimi | systemd - systemctl | linuxdersleri.net",
+                  "en": "Linux Servis Yönetimi | systemd - systemctl | linuxdersleri.net"
+                },
+                "source": {
+                  "tr": "Taylan Bildik (Türkçe)",
+                  "en": "Taylan Bildik (Turkish)"
+                },
+                "description": {
+                  "tr": "systemd ve systemctl ile servisleri yönetmeyi, birim dosyalarını ve durum kontrolünü Türkçe anlatır.",
+                  "en": "Explains managing services with systemd and systemctl, unit files, and status checks in Turkish."
+                }
+              }
+            ],
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "Bash ve Ansible tarafını pekiştirmek için ilk videoları, systemd birim dosyalarını anlamak için son videoyu izleyin. Tüm örnekleri kendi test sanal makinenizde çalıştırın.",
+              "en": "Use the first pair to consolidate Bash and Ansible, and the last video to understand systemd unit files. Run all examples in your own test virtual machine."
+            }
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bash, systemd, zamanlayıcılar ve Ansible hakkında en güncel ve güvenilir bilgilere ulaşmak için aşağıdaki sekiz kaynağı kullanın. Birim dosyaları ve modül parametreleri için resmî kılavuz sayfaları, betik güvenliği için ShellCheck ve BashGuide, yapılandırma yönetimi için Ansible belgeleri temel başvurularınızdır.",
+              "en": "Use the eight resources below for the most current and reliable information on Bash, systemd, timers, and Ansible. Official manual pages for unit files and module parameters, ShellCheck and BashGuide for script safety, and Ansible documentation for configuration management are your primary references."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://mywiki.wooledge.org/BashGuide",
+                "external": true,
+                "label": "BashGuide (Wooledge)",
+                "text": {
+                  "tr": "Bash dilinin temelleri, tuzaklar ve doğru betik yazma alışkanlıkları için kapsamlı rehber.",
+                  "en": "Comprehensive guide to Bash fundamentals, pitfalls, and good scripting habits."
+                }
+              },
+              {
+                "href": "https://www.shellcheck.net/",
+                "external": true,
+                "label": "ShellCheck",
+                "text": {
+                  "tr": "Bash betiklerindeki yaygın hataları ve güvenlik sorunlarını bulan statik analiz aracı.",
+                  "en": "Static analysis tool that finds common bugs and safety issues in Bash scripts."
+                }
+              },
+              {
+                "href": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+                "external": true,
+                "label": "systemd.service",
+                "text": {
+                  "tr": "Servis birimi seçenekleri: Type, ExecStart, Restart ve sıkılaştırma ayarları.",
+                  "en": "Service unit options: Type, ExecStart, Restart, and hardening settings."
+                }
+              },
+              {
+                "href": "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html",
+                "external": true,
+                "label": "systemd.timer",
+                "text": {
+                  "tr": "OnCalendar, Persistent, RandomizedDelaySec ve timer davranışı belgeleri.",
+                  "en": "Documentation for OnCalendar, Persistent, RandomizedDelaySec, and timer behaviour."
+                }
+              },
+              {
+                "href": "https://docs.ansible.com/ansible/latest/getting_started/index.html",
+                "external": true,
+                "label": "Ansible — Getting Started",
+                "text": {
+                  "tr": "Ansible kurulumu, envanter, ilk playbook ve temel kavramlar.",
+                  "en": "Ansible installation, inventory, first playbook, and core concepts."
+                }
+              },
+              {
+                "href": "https://docs.ansible.com/ansible/latest/playbook_guide/index.html",
+                "external": true,
+                "label": "Ansible — Playbook Guide",
+                "text": {
+                  "tr": "Playbook yazımı, roller, handler'lar, değişkenler ve döngüler.",
+                  "en": "Writing playbooks, roles, handlers, variables, and loops."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/Systemd",
+                "external": true,
+                "label": "Arch Wiki — systemd",
+                "text": {
+                  "tr": "systemd birimleri, journald, zamanlayıcılar ve pratik sorun giderme notları.",
+                  "en": "systemd units, journald, timers, and practical troubleshooting notes."
+                }
+              },
+              {
+                "href": "https://man7.org/linux/man-pages/man5/crontab.5.html",
+                "external": true,
+                "label": "crontab(5) man page",
+                "text": {
+                  "tr": "Geleneksel cron sözdizimi; systemd timer'a geçişte karşılaştırma için kaynak.",
+                  "en": "Traditional cron syntax; a reference for comparing when moving to systemd timers."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k3s-kubernetes-gitops-guide",
+    "category": "terminal-containers",
+    "order": 5,
+    "icon": "layers",
+    "tone": "ink",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 48,
+    "level": {
+      "tr": "İleri",
+      "en": "Advanced"
+    },
+    "title": {
+      "tr": "k3s ve GitOps ile İleri Kubernetes: Ingress, TLS, Depolama, İzleme ve Yedekleme",
+      "en": "Advanced Kubernetes with k3s and GitOps: Ingress, TLS, Storage, Monitoring, and Backup"
+    },
+    "summary": {
+      "tr": "İleri seviye, uygulamalı bir Kubernetes rehberi: k3s kurulumu ve güvenliği, kubectl ve manifestler, Helm, Traefik Ingress ve cert-manager ile TLS, Longhorn depolama, Argo CD ile GitOps, Sealed Secrets, Prometheus/Grafana izleme, Velero ve etcd yedekleme, güncelleme ve sorun giderme.",
+      "en": "An advanced, hands-on Kubernetes guide: k3s installation and security, kubectl and manifests, Helm, Traefik Ingress and TLS with cert-manager, Longhorn storage, GitOps with Argo CD, Sealed Secrets, Prometheus/Grafana monitoring, Velero and etcd backups, upgrades, and troubleshooting."
+    },
+    "highlights": {
+      "tr": [
+        "Tek düğümden çok düğümlü kümeye k3s kurulumu, düğüm katılımı ve güvenlik temelleri",
+        "Traefik Ingress, cert-manager ile Let's Encrypt TLS ve Longhorn ile kalıcı depolama",
+        "Argo CD ile GitOps, Sealed Secrets ile şifreli sır yönetimi ve kademeli yükseltme",
+        "Prometheus/Grafana izleme, Velero ve etcd yedekleme ile felaket kurtarma ve sorun giderme"
+      ],
+      "en": [
+        "k3s installation from a single node to a multi-node cluster, node joining, and security fundamentals",
+        "Traefik Ingress, Let's Encrypt TLS with cert-manager, and persistent storage with Longhorn",
+        "GitOps with Argo CD, encrypted secret management with Sealed Secrets, and controlled upgrades",
+        "Prometheus/Grafana monitoring, disaster recovery with Velero and etcd backups, and troubleshooting"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Kubernetes",
+        "k3s",
+        "GitOps",
+        "Argo CD",
+        "Helm",
+        "Longhorn",
+        "Prometheus",
+        "İleri Seviye"
+      ],
+      "en": [
+        "Linux",
+        "Kubernetes",
+        "k3s",
+        "GitOps",
+        "Argo CD",
+        "Helm",
+        "Longhorn",
+        "Prometheus",
+        "Advanced"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-k3s",
+        "icon": "layers",
+        "title": {
+          "tr": "Neden k3s? Kubernetes temelleri ve hafif bir küme mimarisi",
+          "en": "Why k3s? Kubernetes fundamentals and a lightweight cluster architecture"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kubernetes, konteynerleştirilmiş uygulamaları birden çok sunucuda otomatik olarak dağıtmak, ölçeklemek ve iyileştirmek için kullanılan bir orkestrasyon platformudur. Pod (en küçük çalışma birimi), Deployment (sürüm ve replika yönetimi), Service (kalıcı ağ uç noktası), Ingress (HTTP yönlendirme), ConfigMap/Secret (yapılandırma ve sırlar), PersistentVolume (kalıcı depolama) ve Namespace (mantıksal ayrım) temel kavramlardır. k3s, bu API'nin üretimde kullanılabilen hafif bir dağıtımıdır: tek bir ikili dosya, gömülü containerd, varsayılan olarak Traefik Ingress, ServiceLB ve local-path depolama sağlayıcısıyla gelir; tek düğümde ya da üç düğümlü yüksek erişilebilir bir kümede çalışabilir.",
+              "en": "Kubernetes is an orchestration platform for automatically deploying, scaling, and healing containerized applications across multiple servers. Pods (the smallest unit of work), Deployments (version and replica management), Services (stable network endpoints), Ingress (HTTP routing), ConfigMaps/Secrets (configuration and secrets), PersistentVolumes (persistent storage), and Namespaces (logical separation) are the core concepts. k3s is a lightweight, production-usable distribution of that API: it ships as a single binary with embedded containerd, Traefik Ingress by default, ServiceLB, and a local-path storage provider; it runs on a single node or on a three-node high-availability cluster."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Bileşen",
+                "k3s'te karşılığı",
+                "Görevi"
+              ],
+              "en": [
+                "Component",
+                "In k3s",
+                "Role"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "API sunucusu",
+                  "k3s server süreci (6443)",
+                  "Tüm küme işlemlerinin merkezi; kubectl buraya bağlanır."
+                ],
+                [
+                  "Veri deposu",
+                  "Gömülü SQLite (tek düğüm) veya embedded etcd (HA)",
+                  "Küme durumunu saklar; yedekleme burada kritiktir."
+                ],
+                [
+                  "Konteyner çalışma zamanı",
+                  "Gömülü containerd",
+                  "Pod'ları çalıştırır; ayrı Docker kurulumu gerekmez."
+                ],
+                [
+                  "Ağ",
+                  "Flannel (VXLAN/WireGuard) + CoreDNS",
+                  "Pod ağı ve servis keşfi."
+                ],
+                [
+                  "Ingress",
+                  "Traefik (varsayılan) veya devre dışı bırakılabilir",
+                  "HTTP/HTTPS trafiğini servislere yönlendirir."
+                ],
+                [
+                  "Depolama",
+                  "local-path (varsayılan) veya Longhorn",
+                  "Pod'lara kalıcı disk sağlar."
+                ],
+                [
+                  "Yük dengeleyici",
+                  "ServiceLB (Klipper)",
+                  "LoadBalancer tipi servisleri düğüm IP'lerine açar."
+                ]
+              ],
+              "en": [
+                [
+                  "API server",
+                  "k3s server process (6443)",
+                  "Centre of all cluster operations; kubectl connects here."
+                ],
+                [
+                  "Data store",
+                  "Embedded SQLite (single node) or embedded etcd (HA)",
+                  "Stores cluster state; backups here are critical."
+                ],
+                [
+                  "Container runtime",
+                  "Embedded containerd",
+                  "Runs pods; no separate Docker install is needed."
+                ],
+                [
+                  "Network",
+                  "Flannel (VXLAN/WireGuard) + CoreDNS",
+                  "Pod network and service discovery."
+                ],
+                [
+                  "Ingress",
+                  "Traefik (default) or can be disabled",
+                  "Routes HTTP/HTTPS traffic to services."
+                ],
+                [
+                  "Storage",
+                  "local-path (default) or Longhorn",
+                  "Provides persistent disks to pods."
+                ],
+                [
+                  "Load balancer",
+                  "ServiceLB (Klipper)",
+                  "Exposes LoadBalancer services on node IPs."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu rehberdeki hedef mimari şudur: üç düğümlü bir k3s kümesi (1 server + 2 agent veya 3 server), Traefik ile dışarıya açılan servisler, cert-manager ile otomatik Let's Encrypt sertifikaları, Longhorn ile çoğaltılmış kalıcı diskler, Argo CD ile Git deposundan sürekli senkronizasyon, kube-prometheus-stack ile izleme ve Velero ile yedekleme. Küçük bir ev laboratuvarında tek düğümle de başlayabilirsiniz; ancak Longhorn'un disk çoğaltması ve yüksek erişilebilirlik için en az üç düğüm gerekir. Bu rehber ileri seviyedir; Docker ve Linux ağ temellerini bildiğiniz varsayılır.",
+              "en": "The target architecture in this guide is: a three-node k3s cluster (1 server + 2 agents or 3 servers), services exposed through Traefik, automatic Let's Encrypt certificates with cert-manager, replicated persistent volumes with Longhorn, continuous sync from a Git repository with Argo CD, monitoring with kube-prometheus-stack, and backups with Velero. You can start with a single node in a small home lab, but Longhorn replication and high availability need at least three nodes. This is an advanced guide; Docker and Linux networking fundamentals are assumed."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Öğrenmek için tek düğüm, üretim için en az üç",
+              "en": "Single node for learning, at least three for production"
+            },
+            "text": {
+              "tr": "Tek düğümlü k3s ile tüm kavramları ve manifestleri öğrenebilirsiniz. Ancak bir düğüm çöktüğünde küme tamamen durur; Longhorn varsayılan olarak 3 kopya ister. Üretim benzeri bir laboratuvar için üç sanal makine ayırın ve her birine en az 2 vCPU, 4 GB RAM, 40 GB disk verin.",
+              "en": "With single-node k3s you can learn all concepts and manifests. But if the node fails the cluster stops entirely; Longhorn asks for 3 replicas by default. For a production-like lab allocate three virtual machines with at least 2 vCPU, 4 GB RAM, and 40 GB disk each."
+            }
+          }
+        ]
+      },
+      {
+        "id": "lab-and-prerequisites",
+        "icon": "server",
+        "title": {
+          "tr": "Ön koşullar: düğümler, işletim sistemi, güvenlik duvarı ve DNS",
+          "en": "Prerequisites: nodes, operating system, firewall, and DNS"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "k3s kurmadan önce düğümlerin hazırlanması gerekir. Her düğümde benzersiz bir hostname, sabit bir IP adresi, doğru saat (NTP), cgroup v2 ve yeterli kaynak olmalıdır. Ubuntu 24.04 LTS veya Debian 12/13 gibi güncel bir dağıtım kullanın; takas (swap) bellek konusunda sorun çıkarabileceği için k3s düğümlerinde genellikle kapatılır. Düğümler arasında gerekli portlar açık olmalıdır: 6443/tcp (API), 8472/udp (Flannel VXLAN), 10250/tcp (kubelet), 51820/udp (WireGuard kullanılıyorsa), ayrıca giriş trafiği için 80/tcp ve 443/tcp. Dışarıdan erişilecek servisler için alan adınızın A/AAAA kayıtlarını (gerekirse wildcard) düğüm IP'lerine yönlendirin.",
+              "en": "Before installing k3s the nodes must be prepared. Each node needs a unique hostname, a static IP address, accurate time (NTP), cgroup v2, and sufficient resources. Use a current distribution such as Ubuntu 24.04 LTS or Debian 12/13; swap can cause memory issues and is usually disabled on k3s nodes. The required ports must be open between nodes: 6443/tcp (API), 8472/udp (Flannel VXLAN), 10250/tcp (kubelet), 51820/udp (if using WireGuard), plus 80/tcp and 443/tcp for ingress traffic. Point your domain's A/AAAA records (wildcard if needed) at the node IPs for services exposed externally."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Düğüm",
+                "Örnek IP",
+                "Rol",
+                "Asgari kaynak"
+              ],
+              "en": [
+                "Node",
+                "Example IP",
+                "Role",
+                "Minimum resources"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "k3s-1",
+                  "192.168.56.11",
+                  "Server (kontrol düzlemi)",
+                  "2 vCPU, 4 GB RAM, 40 GB SSD"
+                ],
+                [
+                  "k3s-2",
+                  "192.168.56.12",
+                  "Agent (iş yükü)",
+                  "2 vCPU, 4 GB RAM, 40 GB SSD"
+                ],
+                [
+                  "k3s-3",
+                  "192.168.56.13",
+                  "Agent (iş yükü)",
+                  "2 vCPU, 4 GB RAM, 40 GB SSD"
+                ],
+                [
+                  "DNS",
+                  "*.lab.example.com → 192.168.56.11",
+                  "Ingress",
+                  "Wildcard veya tek tek A kayıtları"
+                ],
+                [
+                  "Yedek deposu",
+                  "S3/MinIO veya NFS",
+                  "Velero/Longhorn hedefi",
+                  "Küme dışında ayrı bir konum"
+                ]
+              ],
+              "en": [
+                [
+                  "k3s-1",
+                  "192.168.56.11",
+                  "Server (control plane)",
+                  "2 vCPU, 4 GB RAM, 40 GB SSD"
+                ],
+                [
+                  "k3s-2",
+                  "192.168.56.12",
+                  "Agent (workload)",
+                  "2 vCPU, 4 GB RAM, 40 GB SSD"
+                ],
+                [
+                  "k3s-3",
+                  "192.168.56.13",
+                  "Agent (workload)",
+                  "2 vCPU, 4 GB RAM, 40 GB SSD"
+                ],
+                [
+                  "DNS",
+                  "*.lab.example.com → 192.168.56.11",
+                  "Ingress",
+                  "Wildcard or individual A records"
+                ],
+                [
+                  "Backup store",
+                  "S3/MinIO or NFS",
+                  "Velero/Longhorn target",
+                  "A separate location outside the cluster"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Düğüm hazırlığı (her düğümde çalıştırın)",
+              "en": "Node preparation (run on every node)"
+            },
+            "text": "# Static hostname and /etc/hosts entries for all cluster nodes\nsudo hostnamectl set-hostname k3s-1\nsudo tee -a /etc/hosts <<'EOF'\n192.168.56.11 k3s-1\n192.168.56.12 k3s-2\n192.168.56.13 k3s-3\nEOF\n\n# Disable swap now and after reboot (k3s nodes normally run without swap)\nsudo swapoff -a\nsudo sed -i '/ swap / s/^/#/' /etc/fstab\nfree -h\n\n# Install basic tools and keep time in sync\nsudo apt update\nsudo apt install -y curl ca-certificates jq apt-transport-https chrony\nsudo timedatectl set-timezone UTC\n\n# Firewall on the server node (adjust to your network and add agent nodes)\nsudo ufw default deny incoming\nsudo ufw allow 22/tcp\nsudo ufw allow 6443/tcp\nsudo ufw allow 8472/udp\nsudo ufw allow 10250/tcp\nsudo ufw allow 51820/udp\nsudo ufw allow 80/tcp\nsudo ufw allow 443/tcp\nsudo ufw enable\n\n# Verify cgroup v2 and kernel modules\nstat -fc %T /sys/fs/cgroup\nlsmod | grep -E 'br_netfilter|overlay' || true",
+            "note": {
+              "tr": "Buradaki IP adresleri ve hostname'ler örnektir; kendi laboratuvarınıza uyarlayın. Birden çok server düğümüyle yüksek erişilebilirlik kuracaksanız ek olarak 2379/tcp ve 2380/tcp (embedded etcd) portlarını server düğümleri arasında açın. Gerçek sunucularda UFW yerine bulut güvenlik grupları veya nftables kullanılıyor olabilir; mantık aynıdır.",
+              "en": "The IP addresses and hostnames here are examples; adapt them to your lab. If you build high availability with multiple server nodes, also open 2379/tcp and 2380/tcp (embedded etcd) between server nodes. Real servers may use cloud security groups or nftables instead of UFW; the logic is the same."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "K3s_TOKEN'ı sır olarak koruyun",
+              "en": "Protect K3S_TOKEN as a secret"
+            },
+            "text": {
+              "tr": "Agent düğümlerini kümeye katmak için kullanılan token, kümeye katılma yetkisi verir. Token'ı sohbet, e-posta veya Git deposuna yazmayın; yalnızca güvenli bir kanaldan agent düğümlerine iletin. Kümeye dışarıdan erişim gerekiyorsa API sunucusunu doğrudan internete açmak yerine VPN veya bir bastion sunucusu arkasına alın.",
+              "en": "The token used to join agent nodes to the cluster grants the right to join. Do not put the token in chat, email, or a Git repository; transfer it to agent nodes over a secure channel only. If the cluster needs external access, put the API server behind a VPN or bastion host instead of exposing it directly to the internet."
+            }
+          }
+        ]
+      },
+      {
+        "id": "install-k3s",
+        "icon": "download",
+        "title": {
+          "tr": "k3s kurulumu: server, agent katılımı ve kubectl erişimi",
+          "en": "Installing k3s: server, joining agents, and kubectl access"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "k3s kurulumu resmî get.k3s.io betiğiyle yapılır. Üretimde sürümü sabitlemek için INSTALL_K3S_VERSION ortam değişkenini kullanın ve önemli ayarları /etc/rancher/k3s/config.yaml dosyasına yazın. Server düğümünde k3s servisi başladıktan sonra /etc/rancher/k3s/k3s.yaml dosyasındaki kubeconfig ile kubectl kullanılabilir. Agent düğümleri K3S_URL ve K3S_TOKEN ile server'a bağlanır. Kurulumdan sonra düğümlerin Ready durumda olduğunu ve sistem pod'larının (CoreDNS, Traefik, local-path, metrics-server) çalıştığını doğrulayın.",
+              "en": "k3s is installed with the official get.k3s.io script. To pin a version in production use the INSTALL_K3S_VERSION environment variable and put important settings in /etc/rancher/k3s/config.yaml. Once the k3s service is running on the server node, kubectl can use the kubeconfig at /etc/rancher/k3s/k3s.yaml. Agent nodes join the server with K3S_URL and K3S_TOKEN. After installation verify the nodes are Ready and the system pods (CoreDNS, Traefik, local-path, metrics-server) are running."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Tek düğümlü server kurulumu ve doğrulama",
+              "en": "Single-node server installation and verification"
+            },
+            "text": "# Server configuration file (read by k3s on every start)\nsudo mkdir -p /etc/rancher/k3s\nsudo tee /etc/rancher/k3s/config.yaml >/dev/null <<'EOF'\n# Allow the current user to read the kubeconfig; tighten this in production\nwrite-kubeconfig-mode: \"0640\"\n# Enable secrets encryption at rest for the embedded datastore\nsecrets-encryption: true\n# Advertise the node's reachable address and add extra TLS SANs if needed\ntls-san:\n  - \"k3s-1\"\n  - \"k3s.lab.example.com\"\nEOF\n\n# Install a pinned k3s release (replace with the current stable version)\ncurl -sfL https://get.k3s.io |   INSTALL_K3S_VERSION=\"v1.32.4+k3s1\"   sh -s - server\n\n# Wait for the service and inspect the cluster\nsudo systemctl status k3s --no-pager | head -12\nsudo k3s kubectl get nodes -o wide\nsudo k3s kubectl get pods -A\n\n# Make kubectl usable for your user account\nmkdir -p ~/.kube\nsudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config\nsudo chown \"$USER\":\"$USER\" ~/.kube/config\nchmod 600 ~/.kube/config\nkubectl get nodes\nkubectl get storageclass\n\n# Show the join token (treat it as a secret!)\nsudo cat /var/lib/rancher/k3s/server/node-token",
+            "note": {
+              "tr": "Sürüm numarası örnektir; kurulumdan önce k3s sürüm notlarından güncel kararlı sürümü seçin. secrets-encryption ayarı veritabanındaki Secret nesnelerini şifreler; mevcut bir kümede etkinleştirmek ek adımlar gerektirebilir, yeni kümede baştan açmak en kolayıdır. k3s.yaml içindeki server adresi 127.0.0.1'dir; kubectl'i başka bir makineden kullanacaksanız bu adresi server düğümünün IP'si veya DNS adıyla değiştirin.",
+              "en": "The version number is an example; choose the current stable release from the k3s release notes before installing. The secrets-encryption setting encrypts Secret objects in the datastore; enabling it on an existing cluster may need extra steps, so enabling it from the start on a new cluster is easiest. The server address in k3s.yaml is 127.0.0.1; if you will use kubectl from another machine, replace it with the server node's IP or DNS name."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Agent düğümlerini kümeye katma",
+              "en": "Joining agent nodes to the cluster"
+            },
+            "text": "# Run on each agent node. Copy the token from the server securely first.\nexport K3S_URL=\"https://192.168.56.11:6443\"\nexport K3S_TOKEN=\"REPLACE_WITH_SERVER_NODE_TOKEN\"\n\ncurl -sfL https://get.k3s.io |   INSTALL_K3S_VERSION=\"v1.32.4+k3s1\"   sh -s - agent\n\n# Verify from the server node that all nodes are Ready\nkubectl get nodes -o wide\nkubectl get pods -A -o wide\n\n# Check k3s service logs on an agent if a node stays NotReady\nsudo journalctl -u k3s-agent -n 100 --no-pager\n# On the server: sudo journalctl -u k3s -n 100 --no-pager\n\n# Optional: uninstall k3s from a node (removes k3s and its data!)\n# Server: sudo /usr/local/bin/k3s-uninstall.sh\n# Agent:  sudo /usr/local/bin/k3s-agent-uninstall.sh",
+            "note": {
+              "tr": "Agent düğümünde k3s-agent servisi çalışır. Düğüm NotReady kalıyorsa önce ağ bağlantısını (6443/tcp, 8472/udp), hostname tekrarını ve saat farkını kontrol edin. Kaldırma betikleri tüm küme verisini ve pod disklerini sildiği için üretimde çalıştırmadan önce yedek alın.",
+              "en": "The k3s-agent service runs on agent nodes. If a node stays NotReady, first check network connectivity (6443/tcp, 8472/udp), duplicate hostnames, and clock skew. The uninstall scripts delete all cluster data and pod disks, so take a backup before running them in production."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yüksek erişilebilirlik için ilk server'ı '--cluster-init' ile embedded etcd kullanacak şekilde kurun; diğer server düğümleri aynı token ve K3S_URL ile katılır. Üç server düğümü çoğunluk (quorum) sağlar; iki server'lı kurulum bir düğüm kaybında yazılamaz hâle gelir. Tek server'lı kümede SQLite kullanılır ve veri /var/lib/rancher/k3s/server/db/ altında tutulur. Her iki durumda da düzenli yedekleme ve geri yükleme tatbikatı zorunludur; bu rehberin ilerleyen bölümlerinde Velero ve etcd yedeğine değineceğiz.",
+              "en": "For high availability install the first server with '--cluster-init' so it uses embedded etcd; additional server nodes join with the same token and K3S_URL. Three server nodes provide quorum; a two-server setup becomes unwritable when one node is lost. A single-server cluster uses SQLite and stores data under /var/lib/rancher/k3s/server/db/. In both cases regular backups and restore drills are mandatory; later sections cover Velero and etcd snapshots."
+            }
+          }
+        ]
+      },
+      {
+        "id": "kubectl-and-manifests",
+        "icon": "code",
+        "title": {
+          "tr": "kubectl ve bildirimsel manifestler: Deployment, Service, probe ve limitler",
+          "en": "kubectl and declarative manifests: Deployment, Service, probes, and limits"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kubernetes'te kaynaklar bildirimsel YAML dosyalarıyla tanımlanır ve 'kubectl apply' ile uygulanır. Emir vermek ('şu pod'u başlat') yerine istenen durumu yazarsınız ('bu imajdan 2 replika çalışsın, şu kaynaklarla, şu sağlık kontrolleriyle'); küme mevcut durumu istenen duruma getirir. Üretim kalitesindeki bir Deployment'ta kaynak istek ve limitleri, readiness/liveness probe'ları, güvenlik bağlamı (root olmayan kullanıcı, salt okunur kök dosya sistemi) ve açık etiketler (labels) bulunur. Service, pod'lara kalıcı bir DNS adı ve yük dengeleme sağlar.",
+              "en": "In Kubernetes resources are defined in declarative YAML files and applied with 'kubectl apply'. Instead of issuing commands ('start that pod'), you write the desired state ('run 2 replicas from this image with these resources and health checks'); the cluster brings the current state to the desired state. A production-quality Deployment includes resource requests and limits, readiness/liveness probes, a security context (non-root user, read-only root filesystem), and clear labels. A Service gives pods a stable DNS name and load balancing."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Örnek Deployment ve Service manifesti",
+              "en": "Example Deployment and Service manifest"
+            },
+            "text": "# demo.yaml - a small, production-minded application workload\napiVersion: v1\nkind: Namespace\nmetadata:\n  name: demo\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: demo\n  namespace: demo\nspec:\n  replicas: 2\n  selector:\n    matchLabels:\n      app: demo\n  template:\n    metadata:\n      labels:\n        app: demo\n    spec:\n      securityContext:\n        runAsNonRoot: true\n        runAsUser: 10001\n        seccompProfile:\n          type: RuntimeDefault\n      containers:\n        - name: demo\n          image: ghcr.io/example/demo:1.0.0\n          ports:\n            - containerPort: 8080\n          resources:\n            requests:\n              cpu: 100m\n              memory: 128Mi\n            limits:\n              cpu: 500m\n              memory: 256Mi\n          readinessProbe:\n            httpGet:\n              path: /healthz\n              port: 8080\n            initialDelaySeconds: 5\n            periodSeconds: 10\n          livenessProbe:\n            httpGet:\n              path: /healthz\n              port: 8080\n            initialDelaySeconds: 15\n            periodSeconds: 20\n          securityContext:\n            allowPrivilegeEscalation: false\n            readOnlyRootFilesystem: true\n            capabilities:\n              drop: [\"ALL\"]\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: demo\n  namespace: demo\nspec:\n  selector:\n    app: demo\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080",
+            "note": {
+              "tr": "Örnekteki ghcr.io/example/demo:1.0.0 imajı yer tutucudur; kendi uygulamanızın imajını ve portunu kullanın. 'kubectl apply -f demo.yaml' sonrasında 'kubectl -n demo get pods,svc', 'kubectl -n demo describe pod' ve 'kubectl -n demo logs deploy/demo' ile durumu izleyin. 'kubectl diff -f demo.yaml' değişikliği uygulamadan önce neyin değişeceğini gösterir.",
+              "en": "The ghcr.io/example/demo:1.0.0 image is a placeholder; use your own application's image and port. After 'kubectl apply -f demo.yaml' follow the state with 'kubectl -n demo get pods,svc', 'kubectl -n demo describe pod', and 'kubectl -n demo logs deploy/demo'. 'kubectl diff -f demo.yaml' shows what would change before you apply it."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sırlar ve yapılandırma için ConfigMap ve Secret kullanın; ancak Secret nesneleri varsayılan olarak yalnızca base64 kodlamasıdır, şifreleme değildir. Bu yüzden Secret'ları Git'e düz metin koymayın; ilerleyen bölümde Sealed Secrets ile şifreli yönetimi göreceğiz. Uygulama sürümlerini güncellemek için imaj etiketini değiştirip 'kubectl rollout status' ile izleyin; geri almak için 'kubectl rollout undo' kullanılabilir. Kaynakları düzenli olarak 'kubectl get all -A' ile izlemek tek başına yeterli değildir; Git'teki manifestler ile kümedeki durumu karşılaştıran GitOps yaklaşımı bu rehberin merkezindedir.",
+              "en": "Use ConfigMaps and Secrets for configuration and secrets; however Secret objects are base64-encoded, not encrypted, by default. Therefore do not put Secrets in Git as plain text; the later section covers encrypted management with Sealed Secrets. To update application versions change the image tag and follow 'kubectl rollout status'; to roll back use 'kubectl rollout undo'. Watching resources with 'kubectl get all -A' is not enough on its own; the GitOps approach that compares manifests in Git with the cluster state is central to this guide."
+            }
+          }
+        ]
+      },
+      {
+        "id": "helm",
+        "icon": "package",
+        "title": {
+          "tr": "Helm: paket yöneticisi, chart'lar, değerler ve geri alma",
+          "en": "Helm: package manager, charts, values, and rollback"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Helm, Kubernetes uygulamalarını chart adı verilen sürümlenmiş paketler hâlinde kurmayı, yükseltmeyi ve geri almayı sağlar. Bir chart; şablonlar (templates/), varsayılan değerler (values.yaml), bağımlılıklar (Chart.yaml) ve meta verilerden oluşur. 'helm install' ile bir sürüm (release) oluşturulur; 'helm upgrade' ile yeni değerler uygulanır; 'helm rollback' ile önceki sürüme dönülür. Üretimde chart sürümünü sabitleyin ve değerleri Git'te saklayın. Bu rehberde cert-manager, Longhorn, Argo CD, Sealed Secrets, kube-prometheus-stack ve Velero gibi bileşenleri Helm ile kuracağız.",
+              "en": "Helm installs, upgrades, and rolls back Kubernetes applications packaged as versioned charts. A chart consists of templates (templates/), default values (values.yaml), dependencies (Chart.yaml), and metadata. 'helm install' creates a release; 'helm upgrade' applies new values; 'helm rollback' returns to a previous revision. In production pin the chart version and store values in Git. In this guide we will install components such as cert-manager, Longhorn, Argo CD, Sealed Secrets, kube-prometheus-stack, and Velero with Helm."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Helm kurulumu ve temel komutlar",
+              "en": "Installing Helm and basic commands"
+            },
+            "text": "# Install Helm 3 (or use your distribution's package)\ncurl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash\nhelm version\n\n# Add a repository, search, and inspect a chart before installing\nhelm repo add jetstack https://charts.jetstack.io\nhelm repo update\nhelm search repo jetstack/cert-manager\nhelm show values jetstack/cert-manager | head -40\n\n# Render templates locally with your values and lint them\nhelm template my-release jetstack/cert-manager -n cert-manager --set crds.enabled=true >/dev/null\nhelm lint jetstack/cert-manager --set crds.enabled=true\n\n# List releases, see history, upgrade, and roll back\nhelm list -A\nhelm history cert-manager -n cert-manager\nhelm upgrade cert-manager jetstack/cert-manager -n cert-manager --reuse-values\nhelm rollback cert-manager 1 -n cert-manager\n\n# Uninstall a release (be careful with CRDs and persistent data)\n# helm uninstall cert-manager -n cert-manager",
+            "note": {
+              "tr": "Chart sürümünü sabitlemek için '--version' seçeneğini kullanın. 'helm upgrade' öncesi '--dry-run' veya 'helm diff' eklentisiyle değişiklikleri inceleyin. CRD'ler chart kaldırıldığında genellikle silinmez; bu iyi bir korumadır ama temiz kurulum için ayrıca ele alınmaları gerekir.",
+              "en": "Use the '--version' option to pin the chart version. Before 'helm upgrade' review changes with '--dry-run' or the 'helm diff' plugin. CRDs are usually not removed when a chart is uninstalled; this is a good safeguard but they need separate handling for a clean removal."
+            }
+          }
+        ]
+      },
+      {
+        "id": "ingress-and-tls",
+        "icon": "globe",
+        "title": {
+          "tr": "Ingress ve TLS: Traefik, cert-manager ve Let's Encrypt",
+          "en": "Ingress and TLS: Traefik, cert-manager, and Let's Encrypt"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "k3s varsayılan olarak Traefik'i Ingress denetleyicisi olarak kurar. Bir Ingress kaynağı, alan adı ve yol kurallarına göre dışarıdan gelen HTTP/HTTPS isteklerini içerideki Service'lere yönlendirir. TLS sertifikalarını elle yönetmek yerine cert-manager kurup bir ClusterIssuer tanımlayın; Ingress üzerine 'cert-manager.io/cluster-issuer' etiketi eklediğinizde sertifika otomatik alınır, yenilenir ve Secret olarak saklanır. Let's Encrypt kullanıyorsanız 80 portunun dışarıdan erişilebilir olması (HTTP-01) veya DNS sağlayıcınız için API bilgileri (DNS-01) gerekir.",
+              "en": "k3s installs Traefik as the ingress controller by default. An Ingress resource routes incoming HTTP/HTTPS requests to Services inside according to host and path rules. Instead of managing TLS certificates by hand, install cert-manager and define a ClusterIssuer; when you add the 'cert-manager.io/cluster-issuer' annotation to an Ingress, the certificate is obtained, renewed, and stored as a Secret automatically. If you use Let's Encrypt, port 80 must be reachable from outside (HTTP-01) or you need API credentials for your DNS provider (DNS-01)."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "cert-manager ve ClusterIssuer kurulumu",
+              "en": "Installing cert-manager and the ClusterIssuer"
+            },
+            "text": "# Install cert-manager with CRDs enabled (pin a chart version in production)\nhelm repo add jetstack https://charts.jetstack.io\nhelm repo update\nhelm install cert-manager jetstack/cert-manager   --namespace cert-manager --create-namespace   --set crds.enabled=true\n\nkubectl -n cert-manager get pods\nkubectl -n cert-manager wait --for=condition=Available deploy --all --timeout=180s\n\n# ClusterIssuer: Let's Encrypt production with HTTP-01 via Traefik\ncat > clusterissuer.yaml <<'EOF'\napiVersion: cert-manager.io/v1\nkind: ClusterIssuer\nmetadata:\n  name: letsencrypt-prod\nspec:\n  acme:\n    email: admin@example.com\n    server: https://acme-v02.api.letsencrypt.org/directory\n    privateKeySecretRef:\n      name: letsencrypt-prod-account-key\n    solvers:\n      - http01:\n          ingress:\n            class: traefik\nEOF\nkubectl apply -f clusterissuer.yaml\nkubectl get clusterissuer\nkubectl describe clusterissuer letsencrypt-prod",
+            "note": {
+              "tr": "Önce test için Let's Encrypt staging sunucusunu (acme-staging-v02.api.letsencrypt.org/directory) kullanmak oran sınırlarına takılmayı önler. admin@example.com adresini kendi e-postanızla değiştirin. Cert-manager pod'ları çalışmıyorsa kubectl -n cert-manager describe pod ve logs ile nedenini inceleyin.",
+              "en": "For testing, use the Let's Encrypt staging server first (acme-staging-v02.api.letsencrypt.org/directory) to avoid rate limits. Replace admin@example.com with your own email. If cert-manager pods are not running, inspect kubectl -n cert-manager describe pod and logs for the reason."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Ingress ile uygulamayı HTTPS üzerinden yayınlama",
+              "en": "Publishing the application over HTTPS with Ingress"
+            },
+            "text": "# ingress.yaml - expose the demo Service at demo.example.com with TLS\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: demo\n  namespace: demo\n  annotations:\n    cert-manager.io/cluster-issuer: letsencrypt-prod\nspec:\n  ingressClassName: traefik\n  tls:\n    - hosts:\n        - demo.example.com\n      secretName: demo-tls\n  rules:\n    - host: demo.example.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: demo\n                port:\n                  number: 80\n\n# Apply and watch the certificate and challenge objects\nkubectl apply -f ingress.yaml\nkubectl -n demo get ingress,certificate,challenge\nkubectl -n demo describe certificate demo-tls\n\n# Test from outside the cluster\ncurl -I https://demo.example.com/\necho | openssl s_client -connect demo.example.com:443 -servername demo.example.com 2>/dev/null | openssl x509 -noout -issuer -dates",
+            "note": {
+              "tr": "demo.example.com alan adının DNS'te Traefik'in çalıştığı düğümün IP'sine yönlendirilmiş olması gerekir; k3s'in ServiceLB'si 80/443 portlarını düğümde dinler. Sertifika 'Ready' olmuyorsa kubectl -n demo describe challenge ile ACME hatasını okuyun (DNS, port 80 veya oran sınırı olabilir).",
+              "en": "The domain demo.example.com must point in DNS to the node IP where Traefik runs; k3s's ServiceLB listens on ports 80/443 on the node. If the certificate does not become 'Ready', read the ACME error with kubectl -n demo describe challenge (DNS, port 80, or a rate limit)."
+            }
+          }
+        ]
+      },
+      {
+        "id": "storage",
+        "icon": "database",
+        "title": {
+          "tr": "Depolama: local-path ve Longhorn ile kalıcı birimler",
+          "en": "Storage: persistent volumes with local-path and Longhorn"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "k3s varsayılan olarak local-path adlı basit bir depolama sağlayıcısıyla gelir; PersistentVolumeClaim (PVC) oluşturduğunuzda düğümün yerel diskinde bir dizin ayrılır. Bu yöntem hızlı ve kurulum gerektirmez ama pod başka bir düğüme taşınamaz ve disk çoğaltması yoktur; test ve tek düğümlü kurulumlar için uygundur. Üretimde çoğaltma, anlık görüntü ve yedekleme isteyen durumlu uygulamalar için Longhorn idealdir: her birim için birden fazla düğüme dağıtılmış replikalar tutar, anlık görüntü ve S3/NFS yedeklemesi destekler. Longhorn her düğümde open-iscsi'nin kurulu ve etkin olmasını gerektirir.",
+              "en": "k3s ships with a simple storage provider called local-path by default; when you create a PersistentVolumeClaim (PVC), a directory on the node's local disk is allocated. This is fast and needs no setup, but the pod cannot move to another node and there is no replication; it suits tests and single-node installs. For stateful applications that need replication, snapshots, and backup in production, Longhorn is ideal: it keeps replicas distributed across multiple nodes for each volume and supports snapshots and S3/NFS backup. Longhorn requires open-iscsi installed and enabled on every node."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Ölçüt",
+                "local-path",
+                "Longhorn"
+              ],
+              "en": [
+                "Criterion",
+                "local-path",
+                "Longhorn"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Kurulum",
+                  "k3s ile hazır.",
+                  "Helm chart + her düğümde open-iscsi."
+                ],
+                [
+                  "Çoğaltma",
+                  "Yok (tek düğüm).",
+                  "Varsayılan 3 replika, düğüm arızasına dayanıklı."
+                ],
+                [
+                  "Anlık görüntü",
+                  "Sınırlı.",
+                  "VolumeSnapshot desteği."
+                ],
+                [
+                  "Yedekleme",
+                  "Elle kopyalama.",
+                  "S3/NFS yedek hedefleri."
+                ],
+                [
+                  "Kullanım yeri",
+                  "Tek düğüm, test, önbellek.",
+                  "Veritabanı, kalıcı uygulama verileri."
+                ]
+              ],
+              "en": [
+                [
+                  "Setup",
+                  "Ready with k3s.",
+                  "Helm chart + open-iscsi on every node."
+                ],
+                [
+                  "Replication",
+                  "None (single node).",
+                  "Default 3 replicas, survives node failure."
+                ],
+                [
+                  "Snapshot",
+                  "Limited.",
+                  "VolumeSnapshot support."
+                ],
+                [
+                  "Backup",
+                  "Manual copying.",
+                  "S3/NFS backup targets."
+                ],
+                [
+                  "Best for",
+                  "Single node, tests, caches.",
+                  "Databases, persistent application data."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Longhorn kurulumu ve PVC örneği",
+              "en": "Installing Longhorn and a PVC example"
+            },
+            "text": "# Every node: Longhorn needs the iSCSI initiator\nsudo apt install -y open-iscsi\nsudo systemctl enable --now iscsid\n# RWX volumes also need NFSv4 client: sudo apt install -y nfs-common\n\n# Install Longhorn from its official Helm repository (pin the chart version)\nhelm repo add longhorn https://charts.longhorn.io\nhelm repo update\nhelm install longhorn longhorn/longhorn   --namespace longhorn-system --create-namespace   --set defaultClassReplicaCount=3\n\nkubectl -n longhorn-system get pods\nkubectl get storageclass longhorn\n\n# PVC using the Longhorn StorageClass\ncat > pvc.yaml <<'EOF'\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: demo-data\n  namespace: demo\nspec:\n  accessModes:\n    - ReadWriteOnce\n  storageClassName: longhorn\n  resources:\n    requests:\n      storage: 10Gi\nEOF\nkubectl apply -f pvc.yaml\nkubectl -n demo get pvc demo-data\nkubectl -n longhorn-system get volumes.longhorn.io",
+            "note": {
+              "tr": "Longhorn varsayılan olarak her birimi 3 kopya tutar; tek düğümlü bir kümede replika sayısını 1 yapmanız gerekir (--set defaultClassReplicaCount=1). PVC'yi kullanan pod'un, birim bağlanırken yalnızca bir düğümde çalışabilmesi için ReadWriteOnce kullanın. Longhorn arayüzüne erişmek için 'kubectl -n longhorn-system port-forward svc/longhorn-frontend 8080:80' yeterlidir; dışarıya açmayın.",
+              "en": "Longhorn keeps 3 replicas per volume by default; on a single-node cluster set replica count to 1 (--set defaultClassReplicaCount=1). Use ReadWriteOnce for the PVC so the pod using it runs on only one node while the volume is attached. To reach the Longhorn UI, 'kubectl -n longhorn-system port-forward svc/longhorn-frontend 8080:80' is enough; do not expose it publicly."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Longhorn'un yedeğini almak için ayarlarda bir yedek hedefi (Backup Target) tanımlanır: S3 uyumlu bir depolama (MinIO, AWS S3, Backblaze B2) veya NFS. RecurringJob ile günlük anlık görüntü ve haftalık yedek planlanabilir. Bu yedekler yalnızca Longhorn birimlerini kapsar; Kubernetes nesneleri (Deployment, Service, Ingress, Secret, ConfigMap) için ayrıca Velero kullanacağız. Yedeklerin şifrelenmesi için S3 tarafında sunucu tarafı şifreleme veya Velero/Longhorn şifreleme seçeneklerini değerlendirin; yedek deposunu kümeden ayrı bir hesap/konumda tutun.",
+              "en": "To back up Longhorn, define a Backup Target in its settings: S3-compatible storage (MinIO, AWS S3, Backblaze B2) or NFS. RecurringJobs can schedule daily snapshots and weekly backups. These backups cover only Longhorn volumes; for Kubernetes objects (Deployment, Service, Ingress, Secret, ConfigMap) we will additionally use Velero. Consider encryption for backups via S3 server-side encryption or Velero/Longhorn encryption options; keep the backup store in a separate account/location from the cluster."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gitops-argocd",
+        "icon": "git-branch",
+        "title": {
+          "tr": "GitOps ve Argo CD: Git deposunu kümenin tek doğruluk kaynağı yapmak",
+          "en": "GitOps and Argo CD: making the Git repository the single source of truth"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "GitOps, kümenin istenen durumunu bir Git deposunda saklamak ve kümedeki gerçek durumu bu depoyla sürekli karşılaştıran bir denetleyiciyle senkronize etmektir. Böylece her değişiklik gözden geçirilebilir, sürümlenebilir ve geri alınabilir; kümede elle yapılan değişiklikler (drift) otomatik olarak düzeltilebilir. Argo CD, Git deposundaki manifestleri veya Helm chart'larını izleyen bir Kubernetes uygulamasıdır. Depo yapısını 'apps/' (uygulama manifestleri) ve 'clusters/' (ortam bazlı hedefler) olarak ayırmak, aynı uygulamayı farklı ortamlara farklı değerlerle kurmayı kolaylaştırır.",
+              "en": "GitOps stores the cluster's desired state in a Git repository and continuously synchronizes the actual state with it through a controller. This makes every change reviewable, versioned, and reversible; manual changes in the cluster (drift) can be corrected automatically. Argo CD is a Kubernetes application that watches manifests or Helm charts in a Git repository. Separating the repository into 'apps/' (application manifests) and 'clusters/' (environment targets) makes it easy to deploy the same application to different environments with different values."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Argo CD kurulumu ve ilk Application",
+              "en": "Installing Argo CD and the first Application"
+            },
+            "text": "# Install Argo CD (for production use the HA manifests and a pinned release)\nkubectl create namespace argocd\nkubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml\n\n# Wait for the server and controller to become ready\nkubectl -n argocd get pods\nkubectl -n argocd wait --for=condition=Available deploy --all --timeout=240s\n\n# Read the initial admin password (change it immediately!)\nkubectl -n argocd get secret argocd-initial-admin-secret   -o jsonpath=\"{.data.password}\" | base64 -d; echo\n\n# Reach the UI/API locally through port-forwarding\nkubectl -n argocd port-forward svc/argocd-server 8080:443\n\n# Connect the Git repository (HTTPS with a read-only deploy key)\nargocd repo add https://github.com/example/gitops-repo.git   --username git --password-file ./repo-token.txt 2>/dev/null || true\n\n# Application CR: sync manifests from Git to the cluster automatically\ncat > application.yaml <<'EOF'\napiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: demo\n  namespace: argocd\nspec:\n  project: default\n  source:\n    repoURL: https://github.com/example/gitops-repo.git\n    targetRevision: main\n    path: apps/demo\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: demo\n  syncPolicy:\n    automated:\n      prune: true\n      selfHeal: true\n    syncOptions:\n      - CreateNamespace=true\nEOF\nkubectl apply -f application.yaml\nkubectl -n argocd get applications",
+            "note": {
+              "tr": "repoURL ve path değerlerini kendi deponuza göre değiştirin. 'automated' bloğu silinen kaynakları temizler (prune) ve kümedeki elle değişiklikleri geri alır (selfHeal); üretimde ilk bağlantıda manuel sync ile test edip ardından otomatiğe almak daha güvenlidir. Argo CD arayüzünü internete açmayın; port-forward veya SSO korumalı bir Ingress kullanın.",
+              "en": "Change repoURL and path to your own repository. The 'automated' block cleans up deleted resources (prune) and reverts manual cluster changes (selfHeal); in production it is safer to test with manual sync on first connection and then enable automation. Do not expose the Argo CD UI to the internet; use port-forwarding or an SSO-protected Ingress."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Çok sayıda uygulamayı tek tek tanımlamak yerine 'App of Apps' deseni kullanılır: diğer Application tanımlarını da içeren bir kök uygulama, alt uygulamaları oluşturur. Ortamlar arası farklar için Helm values dosyaları veya Kustomize overlay'leri kullanın. Gizli bilgileri Git deposuna düz metin koymamak için ilerleyen bölümdeki Sealed Secrets yöntemini uygulayın. Depoya yapılan her değişiklik bir pull request ile gözden geçirilmeli; Argo CD'nin 'OutOfSync' durumu görüldüğünde depo ile küme arasındaki fark incelenmelidir.",
+              "en": "Instead of defining many applications individually, use the 'App of Apps' pattern: a root Application that contains other Application definitions creates the child applications. Use Helm values files or Kustomize overlays for differences between environments. To avoid plaintext secrets in the Git repository, apply the Sealed Secrets method in the next section. Every change to the repository should be reviewed through a pull request; when Argo CD shows 'OutOfSync', inspect the difference between the repository and the cluster."
+            }
+          }
+        ]
+      },
+      {
+        "id": "secrets-and-policy",
+        "icon": "key",
+        "title": {
+          "tr": "Sır yönetimi ve politikalar: Sealed Secrets, RBAC ve ağ politikaları",
+          "en": "Secret management and policies: Sealed Secrets, RBAC, and network policies"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kubernetes Secret kaynakları varsayılan olarak yalnızca base64 kodludur; etcd'de şifreleme ayarı açık değilse diskte okunabilir. k3s'te secrets-encryption etkinleştirmek bunu sağlar, ancak yine de Secret'ları Git deposuna düz metin koyamazsınız. Sealed Secrets, kümede çalışan bir denetleyicinin açık anahtarıyla sırları şifrelemenizi sağlar: 'kubeseal' ile ürettiğiniz SealedSecret kaynağı yalnızca o kümede çözülebilir ve güvenle Git'e konabilir. Alternatif olarak SOPS + age veya harici bir sır yöneticisi (HashiCorp Vault, External Secrets Operator) kullanılabilir.",
+              "en": "Kubernetes Secret resources are only base64-encoded by default; unless encryption at rest in etcd is enabled they are readable on disk. Enabling secrets-encryption in k3s provides that protection, but you still cannot put Secrets in a Git repository as plain text. Sealed Secrets lets you encrypt secrets with the public key of a controller running in the cluster: the SealedSecret resource you produce with 'kubeseal' can only be decrypted by that cluster and can safely go into Git. Alternatively SOPS + age or an external secret manager (HashiCorp Vault, External Secrets Operator) can be used."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sealed Secrets denetleyicisi ve kubeseal akışı",
+              "en": "Sealed Secrets controller and kubeseal workflow"
+            },
+            "text": "# Install the controller into kube-system (pin the chart version)\nhelm repo add sealed-secrets https://bitnami-labs.github.io/sealed-secrets\nhelm repo update\nhelm install sealed-secrets sealed-secrets/sealed-secrets   --namespace kube-system --set fullnameOverride=sealed-secrets-controller\n\n# Install the kubeseal CLI from the official release (choose your architecture)\ncurl -L -o kubeseal https://github.com/bitnami-labs/sealed-secrets/releases/latest/download/kubeseal-linux-amd64\nsudo install -m 755 kubeseal /usr/local/bin/kubeseal\n\n# Create a normal Secret locally and seal it for this cluster only\nkubectl create secret generic demo-db-secret   --namespace demo   --from-literal=username=appuser   --from-literal=password='REPLACE_WITH_STRONG_PASSWORD'   --dry-run=client -o yaml > secret-plain.yaml\n\nkubeseal --format yaml < secret-plain.yaml > sealed-secret.yaml\nrm -f secret-plain.yaml\nkubectl apply -f sealed-secret.yaml\n\n# Verify that the controller decrypted it into a normal Secret\nkubectl -n demo get secret demo-db-secret\nkubectl get sealedsecrets -A",
+            "note": {
+              "tr": "SealedSecret dosyası yalnızca şifrelemeyi yapan kümenin özel anahtarıyla çözülebilir; kümeyi kaybederseniz SealedSecret dosyası tek başına işe yaramaz. Denetleyicinin özel anahtarını yedekleyin veya kümeyi yeniden kurarken planlayın. Git'e yalnızca sealed-secret.yaml dosyasını koyun, secret-plain.yaml dosyasını asla commit'lemeyin.",
+              "en": "A SealedSecret file can only be decrypted with the private key of the cluster that sealed it; if you lose the cluster the SealedSecret alone is useless. Back up the controller's private key or plan for it when rebuilding the cluster. Only commit sealed-secret.yaml to Git; never commit secret-plain.yaml."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "En az yetki ilkesi Kubernetes'te RBAC (Role-Based Access Control) ile uygulanır: kullanıcılara ve servis hesaplarına yalnızca ihtiyaç duydukları kaynak ve fiiller için izin verin. Varsayılan olarak her pod'un kendi servis hesabı token'ı vardır; 'automountServiceAccountToken: false' ve dar kapsamlı Role/RoleBinding kullanın. Ağ tarafında NetworkPolicy ile ad alanları arası trafiği varsayılan olarak reddedip yalnızca gerekli bağlantılara izin verin: örneğin uygulama pod'larına yalnızca Traefik'ten gelen 8080 portunu ve dışarıya yalnızca DNS'i açın. Pod Security Standards (restricted) ve mümkünse Kyverno/OPA Gatekeeper gibi politika motorlarıyla ayrıcalıklı pod'ları engelleyin.",
+              "en": "Least privilege in Kubernetes is implemented with RBAC (Role-Based Access Control): grant users and service accounts only the resources and verbs they need. By default every pod has its own service account token; use 'automountServiceAccountToken: false' and narrowly scoped Role/RoleBinding. On the network side use NetworkPolicy to deny traffic between namespaces by default and allow only required connections: for example allow application pods only port 8080 from Traefik and DNS outbound. Block privileged pods with Pod Security Standards (restricted) and, if possible, policy engines such as Kyverno or OPA Gatekeeper."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Varsayılan red ağ politikası ve DNS izni",
+              "en": "Default-deny network policy and DNS allowance"
+            },
+            "text": "# network-policy.yaml - deny all traffic in the demo namespace, then allow DNS egress\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-all\n  namespace: demo\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-dns-egress\n  namespace: demo\nspec:\n  podSelector: {}\n  policyTypes:\n    - Egress\n  egress:\n    - to:\n        - namespaceSelector:\n            matchLabels:\n              kubernetes.io/metadata.name: kube-system\n      ports:\n        - protocol: UDP\n          port: 53\n        - protocol: TCP\n          port: 53\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-traefik-to-demo\n  namespace: demo\nspec:\n  podSelector:\n    matchLabels:\n      app: demo\n  policyTypes:\n    - Ingress\n  ingress:\n    - from:\n        - namespaceSelector:\n            matchLabels:\n              kubernetes.io/metadata.name: kube-system\n      ports:\n        - protocol: TCP\n          port: 8080",
+            "note": {
+              "tr": "Bu politika paketlerin dışarıya çıkmasını da engeller; uygulamanız harici bir API'ye bağlanacaksa ilgili hedefe ayrıca egress kuralı ekleyin. Aynı ad alanındaki pod'lar arası trafik de varsayılan reddedilir; gerekiyorsa podSelector ile izin verin. Traefik k3s'te kube-system ad alanında çalışır; farklı bir Ingress denetleyicisi kullanıyorsanız ad alanı etiketini güncelleyin.",
+              "en": "This policy also blocks pods from reaching out; if your application connects to an external API add an egress rule for that target. Traffic between pods in the same namespace is also denied by default; allow it with podSelector if needed. Traefik runs in the kube-system namespace in k3s; if you use a different ingress controller update the namespace label."
+            }
+          }
+        ]
+      },
+      {
+        "id": "observability",
+        "icon": "activity",
+        "title": {
+          "tr": "İzleme ve günlükler: Prometheus, Grafana, Alertmanager ve Loki",
+          "en": "Monitoring and logs: Prometheus, Grafana, Alertmanager, and Loki"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "k3s kümesinde ne olduğunu görmek için kubectl çıktıları yeterli değildir; metrik, günlük ve alarm gerekir. kube-prometheus-stack Helm chart'ı Prometheus, Alertmanager, Grafana, node-exporter, kube-state-metrics ve hazır panoları birlikte kurar. Prometheus metrikleri toplar, Alertmanager kurallara göre uyarı gönderir, Grafana panoları görselleştirir. Günlükler için Loki + Promtail (veya Alloy) eklenebilir. Bu yığın kaynak ister: küçük kümelerde Prometheus'a en az 1-2 GB bellek ayırın, saklama süresini kısaltın ve kalıcı disk için Longhorn PVC kullanın.",
+              "en": "kubectl output is not enough to see what is happening in a k3s cluster; you need metrics, logs, and alerts. The kube-prometheus-stack Helm chart installs Prometheus, Alertmanager, Grafana, node-exporter, kube-state-metrics, and ready-made dashboards together. Prometheus collects metrics, Alertmanager sends alerts based on rules, and Grafana visualizes dashboards. For logs you can add Loki + Promtail (or Alloy). This stack needs resources: on small clusters give Prometheus at least 1-2 GB of memory, shorten retention, and use Longhorn PVCs for persistent disks."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "kube-prometheus-stack kurulumu ve değerler dosyası",
+              "en": "Installing kube-prometheus-stack and the values file"
+            },
+            "text": "# values-monitoring.yaml - minimal persistent monitoring stack\nprometheus:\n  prometheusSpec:\n    retention: 15d\n    resources:\n      requests: { cpu: 200m, memory: 1Gi }\n      limits: { memory: 2Gi }\n    storageSpec:\n      volumeClaimTemplate:\n        spec:\n          storageClassName: longhorn\n          accessModes: [\"ReadWriteOnce\"]\n          resources:\n            requests:\n              storage: 30Gi\ngrafana:\n  enabled: true\n  adminPassword: \"REPLACE_WITH_STRONG_PASSWORD\"\n  persistence:\n    enabled: true\n    storageClassName: longhorn\n    size: 5Gi\nalertmanager:\n  alertmanagerSpec:\n    storage:\n      volumeClaimTemplate:\n        spec:\n          storageClassName: longhorn\n          accessModes: [\"ReadWriteOnce\"]\n          resources:\n            requests:\n              storage: 5Gi\n\n# Install the chart (pin --version in production; the chart is large)\nhelm repo add prometheus-community https://prometheus-community.github.io/helm-charts\nhelm repo update\nhelm install monitoring prometheus-community/kube-prometheus-stack   --namespace monitoring --create-namespace   -f values-monitoring.yaml\n\nkubectl -n monitoring get pods\nkubectl -n monitoring get svc\n# Access Grafana locally without exposing it publicly\nkubectl -n monitoring port-forward svc/monitoring-grafana 3000:80",
+            "note": {
+              "tr": "Grafana'ya http://localhost:3000 adresinden admin ve değerler dosyasındaki parolayla girebilirsiniz. Üretimde parolayı değerler dosyasına yazmak yerine mevcut bir Secret kullanın (existingSecret) ve Grafana arayüzünü Ingress ile açacaksanız SSO/yalnızca iç ağ erişimi ekleyin. Kaynak sıkıntısı varsa request/limit değerlerini küçültün ve saklama süresini kısaltın.",
+              "en": "You can reach Grafana at http://localhost:3000 with admin and the password from the values file. In production use an existing Secret (existingSecret) instead of writing the password in the values file, and if you expose Grafana through Ingress add SSO/internal-network-only access. If resources are tight lower requests/limits and shorten retention."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "İyi izleme yalnızca pano izlemek değildir; anlamlı alarm kuralları yazmaktır. Öncelikli alarmlar: düğüm erişilemez veya disk dolmak üzere, pod sürekli yeniden başlıyor (CrashLoopBackOff), sertifika 30 gün içinde sona eriyor, PVC kapasitesi %80'i geçti, yedekleme işi başarısız oldu, API sunucusu hata oranı yükseldi. Bu kuralları PrometheusRule kaynakları olarak Git'te saklayın ve Argo CD ile yönetin. Alarmları e-posta, Slack/Matrix/ntfy veya bir çağrı servisine yönlendirin; sessiz kalan bir alarm izlemeyen bir sistemden farksızdır.",
+              "en": "Good monitoring is not just watching dashboards; it is writing meaningful alert rules. Priority alerts: node unreachable or disk almost full, pod repeatedly restarting (CrashLoopBackOff), certificate expiring within 30 days, PVC usage above 80%, backup job failed, API server error rate rising. Keep these rules as PrometheusRule resources in Git and manage them with Argo CD. Route alerts to email, Slack/Matrix/ntfy, or an on-call service; an alert nobody sees is no better than no monitoring."
+            }
+          }
+        ]
+      },
+      {
+        "id": "backups-and-dr",
+        "icon": "archive",
+        "title": {
+          "tr": "Yedekleme ve felaket kurtarma: Velero, Longhorn ve etcd anlık görüntüleri",
+          "en": "Backup and disaster recovery: Velero, Longhorn, and etcd snapshots"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "GitOps yaklaşımı Kubernetes nesnelerini (Deployment, Service, Ingress, ConfigMap, SealedSecret) Git'ten yeniden oluşturabilir; ancak kalıcı veriler (PVC içerikleri), veritabanları ve Git'te olmayan küme durumu için ayrı yedek gerekir. Velero, Kubernetes kaynaklarını ve isterseniz kalıcı birim verilerini bir nesne depolamasına (S3/MinIO) yedekler; zamanlanmış yedek, seçici geri yükleme ve taşıma sağlar. Longhorn birimlerinin kendi anlık görüntü/yedekleri de tanımlanmalıdır. k3s'in embedded etcd kullanan kümelerinde 'k3s etcd-snapshot' ile küme veritabanının anlık görüntüsü alınır.",
+              "en": "The GitOps approach can recreate Kubernetes objects (Deployment, Service, Ingress, ConfigMap, SealedSecret) from Git; but persistent data (PVC contents), databases, and cluster state not in Git need separate backup. Velero backs up Kubernetes resources and optionally persistent volume data to an object store (S3/MinIO); it provides scheduled backups, selective restore, and migration. Longhorn volumes need their own snapshot/backup configuration too. On k3s clusters using embedded etcd, cluster database snapshots are taken with 'k3s etcd-snapshot'."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Velero kurulumu, zamanlanmış yedek ve geri yükleme",
+              "en": "Installing Velero, scheduled backup, and restore"
+            },
+            "text": "# Prepare S3-compatible credentials file (e.g. MinIO running outside the cluster)\ncat > credentials-velero <<'EOF'\n[default]\naws_access_key_id = REPLACE_WITH_ACCESS_KEY\naws_secret_access_key = REPLACE_WITH_SECRET_KEY\nEOF\nchmod 600 credentials-velero\n\n# Install Velero with the AWS plugin (pin a plugin version matching your Velero)\nvelero install   --provider aws   --plugins velero/velero-plugin-for-aws:v1.11.0   --bucket velero-backups   --secret-file ./credentials-velero   --backup-location-config region=minio,s3ForcePathStyle=true,s3Url=http://192.168.56.50:9000   --use-node-agent\n\nvelero status\nvelero backup-location get\n\n# Backup a namespace now and verify it completed\nvelero backup create demo-manual --include-namespaces demo --wait\nvelero backup describe demo-manual --details\nvelero backup logs demo-manual | tail -20\n\n# Daily scheduled backup, kept for 30 days (Velero TTL)\nvelero schedule create demo-daily --schedule=\"0 2 * * *\" --include-namespaces demo --ttl 720h\nvelero schedule get\n\n# Restore test into the cluster (delete the namespace first only in a test cluster!)\nvelero restore create --from-backup demo-manual --include-namespaces demo --wait\nvelero restore get",
+            "note": {
+              "tr": "S3 adresi, kova adı ve kimlik bilgileri örnektir; yedek deposunu kümeden ayrı bir sunucuda veya bulutta tutun. Geri yükleme testini üretim kümesinde silme işlemi yaparak değil, ayrı bir test kümesinde veya farklı bir ad alanına geri yükleyerek yapın. Velero, PV verileri için CSI anlık görüntülerini veya node-agent (kopia) dosya düzeyinde yedeği kullanabilir; kurulumunuzda hangisinin etkin olduğunu belgeleyin.",
+              "en": "The S3 address, bucket name, and credentials are examples; keep the backup store on a separate server or in the cloud. Run the restore test in a separate test cluster or by restoring into a different namespace rather than deleting anything in production. Velero can use CSI snapshots or node-agent (kopia) file-level backups for PV data; document which one is active in your setup."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "k3s etcd anlık görüntüsü ve geri yükleme temelleri",
+              "en": "k3s etcd snapshot and restore basics"
+            },
+            "text": "# Only for clusters using embedded etcd (installed with --cluster-init or HA)\nsudo k3s etcd-snapshot save --name pre-upgrade\nsudo k3s etcd-snapshot list\n\n# Upload snapshots to S3 automatically (configure in /etc/rancher/k3s/config.yaml)\n# etcd-s3: true\n# etcd-s3-endpoint: s3.example.com\n# etcd-s3-bucket: k3s-etcd-snapshots\n# etcd-s3-access-key: REPLACE\n# etcd-s3-secret-key: REPLACE\n# etcd-s3-region: eu-central-1\n\n# Restore from a snapshot on a stopped server (exact command depends on version)\n# sudo systemctl stop k3s\n# sudo k3s server --cluster-reset --cluster-reset-restore-path=/var/lib/rancher/k3s/server/db/snapshots/pre-upgrade\n# sudo systemctl start k3s\n\n# Single-server SQLite clusters: back up the datastore directory consistently\n# sudo systemctl stop k3s\n# sudo tar -czf /var/backups/k3s-sqlite-$(date +%F).tar.gz -C /var/lib/rancher/k3s/server db\n# sudo systemctl start k3s",
+            "note": {
+              "tr": "etcd geri yükleme komutu k3s sürümüne göre değişebilir; işlemden önce resmî k3s yedekleme belgelerini ve sürüm notlarını okuyun. SQLite yedeğini servis çalışırken kopyalamak tutarsız olabilir; ya k3s'i kısa süre durdurup kopyalayın ya da desteklenen bir anlık görüntü yöntemi kullanın. Her iki yedeği de (Velero ve etcd) düzenli olarak geri yükleme testinden geçirin.",
+              "en": "The etcd restore command can differ by k3s version; read the official k3s backup documentation and release notes before the operation. Copying an SQLite backup while the service runs can be inconsistent; either stop k3s briefly and copy, or use a supported snapshot method. Restore-test both backups (Velero and etcd) regularly."
+            }
+          }
+        ]
+      },
+      {
+        "id": "security-and-upgrades",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Güvenlik, yükseltme ve bakım: k3s kümesini güvenli tutmak",
+          "en": "Security, upgrades, and maintenance: keeping the k3s cluster secure"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir k3s kümesini güvenli tutmanın temeli en az yetki, güncelleme ve yedektir. RBAC ile insanlara ve servis hesaplarına dar roller verin; cluster-admin yetkisini günlük kullanıcılara vermeyin. Pod'ları root olmadan, salt okunur kök dosya sistemiyle ve düşürülmüş yeteneklerle çalıştırın. API sunucusuna erişimi VPN/bastion ile sınırlayın, kubeconfig dosyalarını 600 izinle koruyun ve düzenli olarak yenileyin. K3s secrets-encryption'ı açık tutun, Sealed Secrets özel anahtarını yedekleyin ve düğümlerde işletim sistemi güvenlik güncellemelerini otomatikleştirin. Denetim için k3s API denetim günlüğü (audit policy) ve merkezi günlük toplama yapılandırılabilir.",
+              "en": "The foundation of keeping a k3s cluster secure is least privilege, updates, and backups. Give people and service accounts narrow roles with RBAC; do not give cluster-admin to everyday users. Run pods without root, with a read-only root filesystem and dropped capabilities. Limit API server access with VPN/bastion, protect kubeconfig files with mode 600, and rotate them regularly. Keep k3s secrets-encryption enabled, back up the Sealed Secrets private key, and automate operating system security updates on nodes. For auditing, k3s API audit logging (audit policy) and centralized log collection can be configured."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "k3s yükseltmeleri resmî kurulum betiğinin yeni sürümle çalıştırılmasıyla yapılır; server düğümleri önce, agent düğümleri sonra yükseltilir. İşlemden önce sürüm notlarını okuyun, etcd/Velero yedeği alın ve yükseltilecek düğümü 'kubectl drain' ile boşaltın. 'kubectl drain --ignore-daemonsets --delete-emptydir-data' komutu pod'ları güvenli biçimde başka düğümlere taşır; bakım sonrası 'kubectl uncordon' ile düğümü tekrar iş yüküne açar. Üretimde bakım penceresi belirleyin ve yükseltmeyi önce test kümesinde deneyin. k3s'in otomatik güncelleme ajanı (system-upgrade-controller) ile Plan kaynakları oluşturarak yükseltmeleri GitOps ile yönetmek de mümkündür.",
+              "en": "k3s upgrades are performed by running the official install script with the new version; server nodes are upgraded first, then agent nodes. Before the operation read the release notes, take an etcd/Velero backup, and drain the node with 'kubectl drain'. 'kubectl drain --ignore-daemonsets --delete-emptydir-data' safely moves pods to other nodes; 'kubectl uncordon' returns the node to workloads after maintenance. Define a maintenance window in production and test the upgrade in a test cluster first. k3s also supports managing upgrades with GitOps through automated upgrade plans (system-upgrade-controller)."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Güvenli yükseltme ve bakım adımları",
+              "en": "Safe upgrade and maintenance steps"
+            },
+            "text": "# 1) Read release notes and take backups before any upgrade\nsudo k3s etcd-snapshot save --name pre-upgrade-$(date +%F)\nvelero backup create pre-upgrade-$(date +%F) --include-cluster-resources=true --wait\n\n# 2) Drain one node, upgrade k3s on it, then uncordon\nkubectl drain k3s-1 --ignore-daemonsets --delete-emptydir-data\n# On the server node, re-run the installer with the new pinned version:\ncurl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=\"v1.32.4+k3s1\" sh -s - server\nkubectl uncordon k3s-1\nkubectl get nodes -o wide\n\n# 3) Agents are upgraded the same way (new version, same join settings)\n# curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=\"v1.32.4+k3s1\" sh -s - agent\n# kubectl drain k3s-2 ... upgrade ... kubectl uncordon k3s-2\n\n# 4) Verify workloads and certificates after the upgrade\nkubectl get pods -A\nkubectl -n demo get certificate,ingress\nkubectl get applications -n argocd\n\n# 5) Review RBAC for overly broad bindings\nkubectl get clusterrolebindings -o wide | grep -Ei 'cluster-admin|system:masters'",
+            "note": {
+              "tr": "Buradaki yükseltme sürümü örnektir; k3s sürüm notlarına göre seçin. Çok server'lı etcd kümelerinde server düğümlerini birer birer yükseltin ve her adımda 'kubectl get nodes' ile kümenin sağlıklı olduğunu doğrulayın. 'kubectl drain' pod'ların taşınmasına izin vermek için yeterli kapasite gerektirir; yedek ve geri alma planı olmadan yükseltmeye başlamayın.",
+              "en": "The upgrade version here is an example; choose it from the k3s release notes. On multi-server etcd clusters upgrade server nodes one by one and confirm cluster health with 'kubectl get nodes' at each step. 'kubectl drain' needs enough capacity to move pods; do not start an upgrade without a backup and rollback plan."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme: NotReady düğüm, Pending pod, sertifika ve senkronizasyon hataları",
+          "en": "Troubleshooting: NotReady nodes, Pending pods, certificate and sync errors"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kubernetes sorunlarında ilk sefer 'kubectl get' ve 'kubectl describe' ile kaynağın olaylarına (Events) bakmak çoğu zaman nedeni gösterir. Pod'ların durumunu 'kubectl get pods -A', ayrıntı için 'kubectl describe pod', günlükler için 'kubectl logs' ve son olaylar için 'kubectl get events --sort-by=.lastTimestamp' kullanın. Kontrol düzlemi sorunlarında server düğümünde 'journalctl -u k3s', agent sorunlarında 'journalctl -u k3s-agent' günlüklerini inceleyin. Aşağıdaki tablo sık görülen belirtileri özetler.",
+              "en": "For Kubernetes problems the first step is usually 'kubectl get' and 'kubectl describe' to inspect the resource's Events, which often show the cause. Use 'kubectl get pods -A' for pod state, 'kubectl describe pod' for detail, 'kubectl logs' for logs, and 'kubectl get events --sort-by=.lastTimestamp' for recent events. For control-plane issues inspect 'journalctl -u k3s' on the server node and 'journalctl -u k3s-agent' for agents. The table below summarizes common symptoms."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "İlk çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "First fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Düğüm NotReady",
+                  "k3s-agent durmuş, ağ/port engelli veya hostname çakışması.",
+                  "journalctl -u k3s-agent, 6443/8472 portları ve hostname'leri kontrol edin."
+                ],
+                [
+                  "Pod Pending",
+                  "Yetersiz CPU/bellek, çözülemeyen PVC veya nodeSelector.",
+                  "kubectl describe pod olaylarını okuyun; PVC durumunu ve düğüm kaynaklarını kontrol edin."
+                ],
+                [
+                  "Pod CrashLoopBackOff",
+                  "Uygulama hatası, eksik Secret/ConfigMap veya yanlış komut.",
+                  "kubectl logs --previous ve describe pod çıktısını inceleyin."
+                ],
+                [
+                  "ImagePullBackOff",
+                  "Yanlış imaj adı, özel kayıt defteri kimliği yok.",
+                  "İmaj adını doğrulayın; imagePullSecret tanımlayın."
+                ],
+                [
+                  "Ingress 404/503",
+                  "Service portu/hedefi yanlış, ingressClassName eksik veya pod hazır değil.",
+                  "kubectl -n demo describe ingress, endpoints ve Traefik günlüklerini kontrol edin."
+                ],
+                [
+                  "Sertifika Ready değil",
+                  "DNS yanlış, 80 portu kapalı veya ACME oran sınırı.",
+                  "kubectl describe certificate/challenge çıktısını okuyun; DNS ve port 80 erişimini doğrulayın."
+                ],
+                [
+                  "PVC Pending",
+                  "StorageClass yok, open-iscsi eksik veya Longhorn pod'ları çalışmıyor.",
+                  "kubectl get storageclass,pvc; longhorn-system pod'larını ve iscsid servisini kontrol edin."
+                ],
+                [
+                  "Argo CD OutOfSync",
+                  "Git ile küme farklı veya sync hatası var.",
+                  "kubectl -n argocd describe application; argocd app diff ile farkı inceleyin."
+                ]
+              ],
+              "en": [
+                [
+                  "Node NotReady",
+                  "k3s-agent stopped, network/port blocked, or hostname conflict.",
+                  "Check journalctl -u k3s-agent, ports 6443/8472, and hostnames."
+                ],
+                [
+                  "Pod Pending",
+                  "Insufficient CPU/memory, unschedulable PVC, or nodeSelector.",
+                  "Read kubectl describe pod events; check PVC status and node resources."
+                ],
+                [
+                  "Pod CrashLoopBackOff",
+                  "Application error, missing Secret/ConfigMap, or wrong command.",
+                  "Inspect kubectl logs --previous and describe pod output."
+                ],
+                [
+                  "ImagePullBackOff",
+                  "Wrong image name or missing private registry credentials.",
+                  "Verify the image name; create an imagePullSecret."
+                ],
+                [
+                  "Ingress 404/503",
+                  "Wrong Service port/target, missing ingressClassName, or pod not ready.",
+                  "Check kubectl -n demo describe ingress, endpoints, and Traefik logs."
+                ],
+                [
+                  "Certificate not Ready",
+                  "Wrong DNS, port 80 closed, or ACME rate limit.",
+                  "Read kubectl describe certificate/challenge; verify DNS and port 80 reachability."
+                ],
+                [
+                  "PVC Pending",
+                  "Missing StorageClass, open-iscsi missing, or Longhorn pods down.",
+                  "Check kubectl get storageclass,pvc; inspect longhorn-system pods and iscsid service."
+                ],
+                [
+                  "Argo CD OutOfSync",
+                  "Git and cluster differ or sync failed.",
+                  "Check kubectl -n argocd describe application; inspect the diff with argocd app diff."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Kubernetes tanılama komutları",
+              "en": "Kubernetes diagnostic commands"
+            },
+            "text": "# Cluster and workload overview\nkubectl get nodes -o wide\nkubectl get pods -A -o wide\nkubectl get events -A --sort-by=.lastTimestamp | tail -40\n\n# Drill into one pod (replace namespace and pod name)\nkubectl -n demo describe pod -l app=demo\nkubectl -n demo logs deploy/demo --tail=100\nkubectl -n demo logs deploy/demo --previous --tail=100 2>/dev/null || true\nkubectl -n demo get endpoints\n\n# Ingress, certificates, and ACME challenges\nkubectl -n demo describe ingress demo\nkubectl get certificates,challenges -A\nkubectl -n cert-manager logs deploy/cert-manager --tail=80\n\n# Argo CD, Longhorn, and Velero health\nkubectl -n argocd get applications\nkubectl -n longhorn-system get pods,volumes.longhorn.io\nvelero backup get\nvelero restore get\n\n# k3s control-plane logs on the server and agent logs on a node\nsudo journalctl -u k3s -n 120 --no-pager\nsudo journalctl -u k3s-agent -n 120 --no-pager",
+            "note": {
+              "tr": "Kubectl komutlarında ad alanını (-n) belirtmeyi unutmayın; varsayılan ad alanı 'default'tur ve uygulamalar başka ad alanlarında çalışıyor olabilir. Sertifika sorunlarında ACME challenge kaynağı silinip yeniden oluşturulabilir; ancak Let's Encrypt oran sınırlarına dikkat edin.",
+              "en": "Do not forget the namespace (-n) in kubectl commands; the default namespace is 'default' and applications may run elsewhere. For certificate issues the ACME challenge resource can be deleted and recreated, but watch Let's Encrypt rate limits."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist-and-next-steps",
+        "icon": "check",
+        "title": {
+          "tr": "Kontrol listesi ve sonraki adımlar",
+          "en": "Checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Düğümler hazır: benzersiz hostname, sabit IP, NTP, cgroup v2, gerekli portlar açık.",
+                "en": "Nodes are ready: unique hostnames, static IPs, NTP, cgroup v2, required ports open."
+              },
+              {
+                "tr": "k3s sürümü sabitlendi; server ve agent düğümleri Ready; secrets-encryption açık.",
+                "en": "k3s version is pinned; server and agent nodes are Ready; secrets-encryption is enabled."
+              },
+              {
+                "tr": "Ingress ve TLS: Traefik Ingress, cert-manager ClusterIssuer ve Let's Encrypt sertifikası Ready.",
+                "en": "Ingress and TLS: Traefik Ingress, cert-manager ClusterIssuer, and Let's Encrypt certificate are Ready."
+              },
+              {
+                "tr": "Depolama: Uygulama verileri için Longhorn StorageClass ve PVC'ler çalışıyor; open-iscsi tüm düğümlerde etkin.",
+                "en": "Storage: Longhorn StorageClass and PVCs for application data work; open-iscsi is enabled on all nodes."
+              },
+              {
+                "tr": "GitOps: Argo CD uygulamayı Git deposundan senkronize ediyor; manuel değişiklikler selfHeal ile düzeltiliyor.",
+                "en": "GitOps: Argo CD syncs the application from the Git repository; manual changes are corrected by selfHeal."
+              },
+              {
+                "tr": "Sırlar: Sealed Secrets denetleyicisi çalışıyor; Git'te yalnızca SealedSecret dosyaları var, özel anahtar yedekli.",
+                "en": "Secrets: Sealed Secrets controller is running; Git holds only SealedSecret files, and the private key is backed up."
+              },
+              {
+                "tr": "Güvenlik: RBAC en az yetki, NetworkPolicy varsayılan red, Pod Security restricted ve güvenlik güncellemeleri açık.",
+                "en": "Security: RBAC least privilege, default-deny NetworkPolicy, restricted Pod Security, and security updates enabled."
+              },
+              {
+                "tr": "İzleme: Prometheus/Grafana/Alertmanager çalışıyor; düğüm, disk, sertifika ve yedek alarmları tanımlı.",
+                "en": "Monitoring: Prometheus/Grafana/Alertmanager run; node, disk, certificate, and backup alerts are defined."
+              },
+              {
+                "tr": "Yedekleme: Velero ve Longhorn yedekleri S3/NFS'ye gidiyor; etcd anlık görüntüsü alınıyor; geri yükleme test edildi.",
+                "en": "Backup: Velero and Longhorn backups go to S3/NFS; etcd snapshots are taken; restore was tested."
+              },
+              {
+                "tr": "Yükseltme planı: önce yedek, sonra drain, kademeli k3s yükseltmesi ve doğrulama adımları yazılı.",
+                "en": "Upgrade plan: backup first, then drain, rolling k3s upgrade, and verification steps are documented."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu rehberdeki mimari, küçük bir ekipten orta ölçekli bir üretim ortamına kadar ölçeklenebilir; ancak her bileşenin bir bedeli vardır. Tek düğümlü laboratuvarda başlayıp üç düğüme geçmek, Longhorn ve izlemeyi kaynaklarınıza göre ayarlamak ve her şeyi Git'ten yönetmek sürdürülebilirliği artırır. Konteyner temellerini tazelemek için Docker rehberine, küme düğümlerini güvenlik duvarıyla korumak için ağ güvenliği rehberine, düğümleri barındırmak için KVM rehberine ve yedekleme ilkeleri için yedekleme rehberine göz atın.",
+              "en": "The architecture in this guide scales from a small team to a mid-sized production environment; however every component has a cost. Starting with a single-node lab and moving to three nodes, tuning Longhorn and monitoring to your resources, and managing everything from Git improves sustainability. See the Docker guide to refresh container basics, the network security guide to protect cluster nodes with firewalls, the KVM guide to host nodes, and the backup guide for backup principles."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "/articles/docker-and-containers-guide/",
+                "external": false,
+                "label": "Docker ve Konteynerler Rehberi",
+                "text": {
+                  "tr": "Konteyner, imaj ve Compose temellerini pekiştirin.",
+                  "en": "Refresh container, image, and Compose fundamentals."
+                }
+              },
+              {
+                "href": "/articles/linux-firewall-and-networking-basics/",
+                "external": false,
+                "label": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                "text": {
+                  "tr": "Küme düğümlerini nftables/UFW ile koruyun.",
+                  "en": "Protect cluster nodes with nftables/UFW."
+                }
+              },
+              {
+                "href": "/articles/virtual-machines-kvm-qemu-gpu-passthrough/",
+                "external": false,
+                "label": "KVM/QEMU ile Sanal Makineler",
+                "text": {
+                  "tr": "k3s düğümlerini sanal makinelerde kurun.",
+                  "en": "Run k3s nodes in virtual machines."
+                }
+              },
+              {
+                "href": "/articles/linux-backup-and-data-recovery/",
+                "external": false,
+                "label": "Linux'ta Yedekleme ve Veri Kurtarma",
+                "text": {
+                  "tr": "Yedekleme ve geri yükleme ilkelerini gözden geçirin.",
+                  "en": "Review backup and restore principles."
+                }
+              }
+            ],
+            "title": {
+              "tr": "İlgili rehberler",
+              "en": "Related guides"
+            }
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Video kaynakları ve resmî belgeler",
+          "en": "Video sources and official documentation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak evde k3s kümesi kurmayı anlatır; ikinci video Türkçe olarak Kubernetes'e giriş yapar. Ek videolarda ise İngilizce Argo CD/GitOps eğitimi ve Türkçe Argo CD anlatımı bulunur.",
+              "en": "Use the two videos below if you want to follow the steps visually. The first shows setting up a k3s cluster at home in English; the second introduces Kubernetes in Turkish. The extra videos cover Argo CD/GitOps training in English and an Argo CD walkthrough in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "tzj59F02TFU",
+                "url": "https://www.youtube.com/watch?v=tzj59F02TFU",
+                "title": {
+                  "tr": "Stop Avoiding Kubernetes - Set Up a K3S Cluster at Home",
+                  "en": "Stop Avoiding Kubernetes - Set Up a K3S Cluster at Home"
+                },
+                "source": {
+                  "tr": "TechHut (İngilizce)",
+                  "en": "TechHut (English)"
+                },
+                "description": {
+                  "tr": "Ev laboratuvarında k3s kümesi kurmayı ve temel Kubernetes kullanımını adım adım gösterir.",
+                  "en": "Shows setting up a k3s cluster in a home lab and basic Kubernetes usage step by step."
+                }
+              },
+              {
+                "id": "noVNWBea_ug",
+                "url": "https://www.youtube.com/watch?v=noVNWBea_ug",
+                "title": {
+                  "tr": "Kubernetes'e Giriş | Kubernetes nedir?",
+                  "en": "Kubernetes'e Giriş | Kubernetes nedir?"
+                },
+                "source": {
+                  "tr": "Türkçe Kubernetes (Türkçe)",
+                  "en": "Türkçe Kubernetes (Turkish)"
+                },
+                "description": {
+                  "tr": "Kubernetes'in ne olduğunu, temel kavramlarını ve neden kullanıldığını Türkçe olarak anlatır.",
+                  "en": "Explains what Kubernetes is, its core concepts, and why it is used in Turkish."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "MeU5_k9ssrs",
+                "url": "https://www.youtube.com/watch?v=MeU5_k9ssrs",
+                "title": {
+                  "tr": "ArgoCD Tutorial for Beginners | GitOps CD for Kubernetes",
+                  "en": "ArgoCD Tutorial for Beginners | GitOps CD for Kubernetes"
+                },
+                "source": {
+                  "tr": "TechWorld with Nana (İngilizce)",
+                  "en": "TechWorld with Nana (English)"
+                },
+                "description": {
+                  "tr": "GitOps yaklaşımını ve Argo CD ile Kubernetes'e sürekli teslimi kapsamlı biçimde anlatır.",
+                  "en": "Covers GitOps and continuous delivery to Kubernetes with Argo CD in depth."
+                }
+              },
+              {
+                "id": "GuRgKNIa22E",
+                "url": "https://www.youtube.com/watch?v=GuRgKNIa22E",
+                "title": {
+                  "tr": "ARGOCD | argocd nedir, nasıl kurulur, argocd ile GITOPS nasıl yapılır",
+                  "en": "ARGOCD | argocd nedir, nasıl kurulur, argocd ile GITOPS nasıl yapılır"
+                },
+                "source": {
+                  "tr": "DevOpsDude (Türkçe)",
+                  "en": "DevOpsDude (Turkish)"
+                },
+                "description": {
+                  "tr": "Argo CD'nin ne olduğunu, kurulumunu ve GitOps akışını Türkçe olarak anlatır.",
+                  "en": "Explains what Argo CD is, how to install it, and the GitOps workflow in Turkish."
+                }
+              }
+            ],
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "k3s kurulumunu kendi laboratuvarınızda yaparken ilk videoyu, GitOps akışını kurarken ikinci bölümdeki videoları izleyin. Videolardaki komutları üretimde değil, kendi test kümenizde uygulayın.",
+              "en": "Use the first video while installing k3s in your lab and the second pair when setting up the GitOps workflow. Apply the commands in the videos in your own test cluster, not in production."
+            }
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "k3s, Kubernetes, Helm, Argo CD, Longhorn, cert-manager, Prometheus ve Velero hakkında en güncel ve güvenilir bilgilere ulaşmak için aşağıdaki sekiz resmî belgeyi kullanın. Sürüm notları ve sürüme özel davranışlar için özellikle bu kaynaklara başvurun; topluluk bloglarındaki komutlar eski sürümler için olabilir.",
+              "en": "Use the eight official documents below for the most current and reliable information on k3s, Kubernetes, Helm, Argo CD, Longhorn, cert-manager, Prometheus, and Velero. Check these sources especially for release notes and version-specific behaviour; commands in community blogs may target older versions."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://kubernetes.io/docs/home/",
+                "external": true,
+                "label": "Kubernetes Documentation",
+                "text": {
+                  "tr": "Kubernetes API'si, kavramlar, güvenlik, ağ ve depolama belgeleri.",
+                  "en": "Kubernetes API, concepts, security, networking, and storage documentation."
+                }
+              },
+              {
+                "href": "https://docs.k3s.io/",
+                "external": true,
+                "label": "k3s Documentation",
+                "text": {
+                  "tr": "k3s kurulumu, yapılandırma, yedekleme, yükseltme ve sorun giderme.",
+                  "en": "k3s installation, configuration, backup, upgrade, and troubleshooting."
+                }
+              },
+              {
+                "href": "https://helm.sh/docs/",
+                "external": true,
+                "label": "Helm Documentation",
+                "text": {
+                  "tr": "Helm chart yapısı, değerler, depolama ve eklentiler.",
+                  "en": "Helm chart structure, values, repositories, and plugins."
+                }
+              },
+              {
+                "href": "https://argo-cd.readthedocs.io/en/stable/",
+                "external": true,
+                "label": "Argo CD Documentation",
+                "text": {
+                  "tr": "Argo CD kurulumu, Application kaynakları, senkronizasyon ve RBAC.",
+                  "en": "Argo CD installation, Application resources, sync, and RBAC."
+                }
+              },
+              {
+                "href": "https://cert-manager.io/docs/",
+                "external": true,
+                "label": "cert-manager Documentation",
+                "text": {
+                  "tr": "Issuer/ClusterIssuer, Let's Encrypt, DNS-01/HTTP-01 ve sertifika yenileme.",
+                  "en": "Issuers/ClusterIssuers, Let's Encrypt, DNS-01/HTTP-01, and certificate renewal."
+                }
+              },
+              {
+                "href": "https://longhorn.io/docs/",
+                "external": true,
+                "label": "Longhorn Documentation",
+                "text": {
+                  "tr": "Longhorn mimarisi, depolama sınıfları, anlık görüntü ve yedekleme.",
+                  "en": "Longhorn architecture, storage classes, snapshots, and backups."
+                }
+              },
+              {
+                "href": "https://prometheus.io/docs/introduction/overview/",
+                "external": true,
+                "label": "Prometheus Documentation",
+                "text": {
+                  "tr": "Prometheus mimarisi, sorgulama dili PromQL ve uyarı kuralları.",
+                  "en": "Prometheus architecture, the PromQL query language, and alerting rules."
+                }
+              },
+              {
+                "href": "https://velero.io/docs/",
+                "external": true,
+                "label": "Velero Documentation",
+                "text": {
+                  "tr": "Velero kurulumu, yedekleme, geri yükleme ve zamanlanmış yedekler.",
+                  "en": "Velero installation, backup, restore, and scheduled backups."
                 }
               }
             ]
