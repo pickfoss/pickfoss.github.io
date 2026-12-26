@@ -2,6 +2,168 @@ window.LP = window.LP || {};
 
 LP.data.addMobileApps([
  {
+  "id": "com-beemdevelopment-aegis",
+  "package": "com.beemdevelopment.aegis",
+  "name": "Aegis Authenticator",
+  "nameTr": "Aegis Authenticator",
+  "categoryId": "privacy",
+  "summary": {
+   "tr": "Çevrimdışı çalışan, yedeklenebilir ve açık kaynak iki adımlı doğrulama (2FA) uygulaması.",
+   "en": "Free, secure and open-source 2FA app to manage tokens for your online services."
+  },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/beemdevelopment/Aegis",
+  "website": "https://getaegis.app",
+  "fdroid": "https://f-droid.org/packages/com.beemdevelopment.aegis/",
+  "icon": "/assets/img/mobile/apps/com-beemdevelopment-aegis.webp",
+  "lastUpdated": "2026-09-09",
+  "featured": false
+ },
+ {
+  "id": "io-ente-auth",
+  "package": "io.ente.auth",
+  "name": "Ente Auth - 2FA Authenticator",
+  "nameTr": "Ente Auth - 2FA Authenticator",
+  "categoryId": "privacy",
+  "summary": {
+   "tr": "Uçtan uca şifreli, çok cihazlı açık kaynak iki faktörlü doğrulama uygulaması.",
+   "en": "Free, cross-platform, private and open-source two-factor authenticator app."
+  },
+  "license": "AGPL-3.0-only",
+  "source": "https://github.com/ente-io/ente/",
+  "website": "https://ente.com",
+  "fdroid": "https://f-droid.org/packages/io.ente.auth/",
+  "icon": "/assets/img/mobile/apps/io-ente-auth.webp",
+  "lastUpdated": "2026-10-25",
+  "featured": false
+ },
+ {
+  "id": "ch-protonvpn-android-reproducible",
+  "package": "ch.protonvpn.android.reproducible",
+  "name": "Proton VPN - Secure and Free VPN",
+  "nameTr": "Proton VPN - Secure and Free VPN",
+  "categoryId": "privacy",
+  "summary": {
+   "tr": "İsviçre merkezli, güçlü gizlilik özellikleri sunan açık kaynak VPN istemcisi.",
+   "en": "Free Swiss VPN with advanced security and privacy features."
+  },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/ProtonVPN/android-app",
+  "website": "https://protonvpn.com/",
+  "fdroid": "https://f-droid.org/packages/ch.protonvpn.android.reproducible/",
+  "icon": "/assets/img/mobile/apps/ch-protonvpn-android-reproducible.webp",
+  "lastUpdated": "2026-12-20",
+  "featured": false
+ },
+ {
+  "id": "proton-android-pass-fdroid",
+  "package": "proton.android.pass.fdroid",
+  "name": "Proton Pass: Password Manager",
+  "nameTr": "Proton Pass: Password Manager",
+  "categoryId": "privacy",
+  "summary": {
+   "tr": "Uçtan uca şifreli parola yöneticisi, geçiş anahtarı ve e-posta takma adı aracı.",
+   "en": "Password manager from the team behind Proton Mail, with passkeys and email aliases."
+  },
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/protonpass/android-pass",
+  "website": "https://proton.me/pass",
+  "fdroid": "https://f-droid.org/packages/proton.android.pass.fdroid/",
+  "icon": "/assets/img/mobile/apps/proton-android-pass-fdroid.webp",
+  "lastUpdated": "2026-12-04",
+  "featured": false
+ },
+ {
+  "id": "proton-android-authenticator-fdroid",
+  "package": "proton.android.authenticator.fdroid",
+  "name": "Proton Authenticator",
+  "nameTr": "Proton Authenticator",
+  "categoryId": "privacy",
+  "summary": {
+   "tr": "Çevrimdışı çalışan, cihazlar arası şifreli senkronizasyon sunan 2FA uygulaması.",
+   "en": "Private, secure, offline 2FA across devices from the Proton team."
+  },
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/protonpass/android-authenticator",
+  "website": "https://proton.me/authenticator",
+  "fdroid": "https://f-droid.org/packages/proton.android.authenticator.fdroid/",
+  "icon": "/assets/img/mobile/apps/proton-android-authenticator-fdroid.webp",
+  "lastUpdated": "2026-12-20",
+  "featured": false
+ },
+ {
+  "id": "com-tailscale-ipn",
+  "package": "com.tailscale.ipn",
+  "name": "Tailscale",
+  "nameTr": "Tailscale",
+  "categoryId": "privacy",
+  "summary": {
+   "tr": "WireGuard tabanlı, yapılandırması kolay özel mesh VPN istemcisi.",
+   "en": "Mesh VPN based on WireGuard for secure access to your devices."
+  },
+  "license": "BSD-3-Clause",
+  "source": "https://github.com/tailscale/tailscale-android",
+  "website": "https://tailscale.com/",
+  "fdroid": "https://f-droid.org/packages/com.tailscale.ipn/",
+  "icon": "/assets/img/mobile/apps/com-tailscale-ipn.webp",
+  "lastUpdated": "2026-12-20",
+  "featured": false
+ },
+ {
+  "id": "com-wireguard-android",
+  "package": "com.wireguard.android",
+  "name": "WireGuard",
+  "nameTr": "WireGuard",
+  "categoryId": "privacy",
+  "summary": {
+   "tr": "Modern, hızlı ve sade açık kaynak VPN tüneli istemcisi.",
+   "en": "Modern, fast and simple open-source VPN tunnel client."
+  },
+  "license": "GPL-2.0",
+  "source": "https://github.com/WireGuard/wireguard-android",
+  "website": "https://www.wireguard.com/install/",
+  "fdroid": "",
+  "lastUpdated": "2026-03-15",
+  "featured": false,
+  "icon": "/assets/img/mobile/apps/com-wireguard-android.webp"
+ },
+ {
+  "id": "org-torproject-android",
+  "package": "org.torproject.android",
+  "name": "Orbot",
+  "nameTr": "Orbot",
+  "categoryId": "privacy",
+  "summary": {
+   "tr": "Tor ağını tüm Android uygulamalarınız için şifreli bir proxy olarak çalıştırır.",
+   "en": "Routes your Android apps through the Tor network for private, censored-free access."
+  },
+  "license": "GPL-3.0",
+  "source": "https://github.com/guardianproject/orbot-android",
+  "website": "https://orbot.app/",
+  "fdroid": "",
+  "lastUpdated": "2026-12-11",
+  "featured": false,
+  "icon": "/assets/img/mobile/apps/org-torproject-android.webp"
+ },
+ {
+  "id": "com-x8bit-bitwarden",
+  "package": "com.x8bit.bitwarden",
+  "name": "Bitwarden",
+  "nameTr": "Bitwarden",
+  "categoryId": "privacy",
+  "summary": {
+   "tr": "Parolalarınızı, geçiş anahtarlarınızı ve güvenli notlarınızı uçtan uca şifreleyen açık kaynak parola yöneticisi",
+   "en": "Open-source password manager with end-to-end encryption for passwords, passkeys and secure notes"
+  },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/bitwarden/android",
+  "website": "https://bitwarden.com/download/",
+  "fdroid": "",
+  "icon": "/assets/img/mobile/apps/com-x8bit-bitwarden.webp",
+  "lastUpdated": "2026-12-11",
+  "featured": false
+ },
+ {
   "id": "com-kunzisoft-keepass-libre",
   "package": "com.kunzisoft.keepass.libre",
   "name": "KeePassDX Passkey Vault",
@@ -195,7 +357,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ooni/probe-multiplatform",
   "website": "https://ooni.org/",
   "fdroid": "https://f-droid.org/packages/org.openobservatory.ooniprobe/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-openobservatory-ooniprobe.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -213,7 +375,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/h-mdm/hmdm-android",
   "website": "https://h-mdm.com/",
   "fdroid": "https://f-droid.org/packages/com.hmdm.launcher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-hmdm-launcher.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -231,7 +393,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/norsehorse-dev/PGPonyAndroid",
   "website": "https://pgpony.app",
   "fdroid": "https://f-droid.org/packages/com.pgpony.android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-pgpony-android.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -249,7 +411,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Yubico/yubioath-flutter",
   "website": "https://developers.yubico.com/yubioath-flutter",
   "fdroid": "https://f-droid.org/packages/com.yubico.yubioath/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-yubico-yubioath.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -267,7 +429,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/nymtech/nym-vpn-client",
   "website": "https://nym.com",
   "fdroid": "https://f-droid.org/packages/net.nymtech.nymvpn/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-nymtech-nymvpn.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -285,7 +447,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/verdettoqr/verdetto-android",
   "website": "https://verdettoqr.com",
   "fdroid": "https://f-droid.org/packages/com.verdettoqr.scanner/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-verdettoqr-scanner.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -303,7 +465,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/leonlatsch/Photok",
   "website": "",
   "fdroid": "https://f-droid.org/packages/dev.leonlatsch.photok/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-leonlatsch-photok.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -321,7 +483,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ukanth/afwall",
   "website": "https://github.com/ukanth/afwall/wiki",
   "fdroid": "https://f-droid.org/packages/dev.ukanth.ufirewall/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-ukanth-ufirewall.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -339,7 +501,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/bpellin/keepassdroid",
   "website": "http://www.keepassdroid.com",
   "fdroid": "https://f-droid.org/packages/com.android.keepass/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-android-keepass.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -357,7 +519,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/standardnotes/app",
   "website": "https://standardnotes.com",
   "fdroid": "https://f-droid.org/packages/com.standardnotes/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-standardnotes.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -375,7 +537,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/osociety/vernet",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.fsociety.vernet/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fsociety-vernet.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -429,7 +591,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/emanuele-f/PCAPdroid",
   "website": "https://emanuele-f.github.io/PCAPdroid",
   "fdroid": "https://f-droid.org/packages/com.emanuelef.remote_capture/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-emanuelef-remote-capture.webp",
   "lastUpdated": "2026-11-28",
   "featured": false
  },
@@ -447,7 +609,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/CodeDead/DeadHash-android",
   "website": "https://codedead.com/",
   "fdroid": "https://f-droid.org/packages/com.codedead.deadhash/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-codedead-deadhash.webp",
   "lastUpdated": "2026-11-25",
   "featured": false
  },
@@ -519,7 +681,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mgdx/Sceau",
   "website": "https://github.com/mgdx/Sceau",
   "fdroid": "https://f-droid.org/packages/io.github.mgdx.sceau/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-mgdx-sceau.webp",
   "lastUpdated": "2026-11-11",
   "featured": false
  },
@@ -537,7 +699,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/i2p",
   "website": "https://geti2p.net",
   "fdroid": "https://f-droid.org/packages/net.i2p.android.router/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-i2p-android-router.webp",
   "lastUpdated": "2026-11-11",
   "featured": false
  },
@@ -555,7 +717,7 @@ LP.data.addMobileApps([
   "source": "https://0xacab.org/leap/bitmask_android",
   "website": "https://bitmask.net",
   "fdroid": "https://f-droid.org/packages/se.leap.bitmaskclient/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/se-leap-bitmaskclient.webp",
   "lastUpdated": "2026-11-11",
   "featured": false
  },
@@ -573,7 +735,7 @@ LP.data.addMobileApps([
   "source": "https://0xacab.org/leap/bitmask_android",
   "website": "https://riseup.net/",
   "fdroid": "https://f-droid.org/packages/se.leap.riseupvpn/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/se-leap-riseupvpn.webp",
   "lastUpdated": "2026-11-11",
   "featured": false
  },
@@ -591,7 +753,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/ceno-app/ceno-android",
   "website": "https://ceno.app",
   "fdroid": "https://f-droid.org/packages/ie.equalit.ceno/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/ie-equalit-ceno.webp",
   "lastUpdated": "2026-11-09",
   "featured": false
  },
@@ -609,7 +771,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/OutlineFoundation/outline-apps",
   "website": "https://getoutline.org",
   "fdroid": "https://f-droid.org/packages/org.outline.android.client/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-outline-android-client.webp",
   "lastUpdated": "2026-11-09",
   "featured": false
  },
@@ -627,7 +789,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.torproject.org/tpo/applications/vpn/",
   "website": "https://www.torproject.org/",
   "fdroid": "https://f-droid.org/packages/org.torproject.vpn/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-torproject-vpn.webp",
   "lastUpdated": "2026-11-09",
   "featured": false
  },
@@ -645,7 +807,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mysteriumnetwork/mysterium-vpn-mobile",
   "website": "https://www.mysteriumvpn.com",
   "fdroid": "https://f-droid.org/packages/network.mysterium.vpn/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/network-mysterium-vpn.webp",
   "lastUpdated": "2026-10-31",
   "featured": false
  },
@@ -663,7 +825,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/olvid-io/olvid-android",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.olvid.messenger.nogoogle/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-olvid-messenger-nogoogle.webp",
   "lastUpdated": "2026-10-29",
   "featured": false
  },
@@ -681,7 +843,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/PurpleI2P/i2pd-android",
   "website": "https://i2pd.website/",
   "fdroid": "https://f-droid.org/packages/org.purplei2p.i2pd/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-purplei2p-i2pd.webp",
   "lastUpdated": "2026-10-27",
   "featured": false
  },
@@ -735,7 +897,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/ioanm/FiSSH-App",
   "website": "https://www.ioanm.dev/",
   "fdroid": "https://f-droid.org/packages/dev.ioanm.fissh/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-ioanm-fissh.webp",
   "lastUpdated": "2026-10-14",
   "featured": false
  },
@@ -753,7 +915,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/20240816/TrovePass",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.u_20240816.trovepass/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-u-20240816-trovepass.webp",
   "lastUpdated": "2026-10-14",
   "featured": false
  },
@@ -771,7 +933,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mezinster/banana_split",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.nfcarchiver.banana_split/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-nfcarchiver-banana-split.webp",
   "lastUpdated": "2026-10-02",
   "featured": false
  },
@@ -789,7 +951,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Jigsaw-Code/Intra",
   "website": "",
   "fdroid": "https://f-droid.org/packages/app.intra/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/app-intra.webp",
   "lastUpdated": "2026-09-26",
   "featured": false
  },
@@ -807,7 +969,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/hegocre/NextcloudPasswords",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.hegocre.nextcloudpasswords/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-hegocre-nextcloudpasswords.webp",
   "lastUpdated": "2026-09-16",
   "featured": false
  },
@@ -843,7 +1005,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/rust-keylock/rust-keylock-android",
   "website": "https://rust-keylock.github.io/",
   "fdroid": "https://f-droid.org/packages/org.astonbitecode.rustkeylock/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-astonbitecode-rustkeylock.webp",
   "lastUpdated": "2026-08-10",
   "featured": false
  },
@@ -861,7 +1023,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/StellarSand/IYPS",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.iyps/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-iyps.webp",
   "lastUpdated": "2026-08-03",
   "featured": false
  },
@@ -879,7 +1041,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/t895/DNSNet",
   "website": "",
   "fdroid": "https://f-droid.org/packages/dev.clombardo.dnsnet/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-clombardo-dnsnet.webp",
   "lastUpdated": "2026-07-15",
   "featured": false
  },
@@ -897,9 +1059,297 @@ LP.data.addMobileApps([
   "source": "https://github.com/doubleangels/nextdnsmanager",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.doubleangels.nextdnsmanagement/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-doubleangels-nextdnsmanagement.webp",
   "lastUpdated": "2026-07-02",
   "featured": false
+ },
+ {
+  "id": "org-chromium-chrome-fdroid",
+  "package": "org.chromium.chrome.fdroid",
+  "name": "Chromium",
+  "nameTr": "Chromium",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Chromium projesinin açık kaynak web tarayıcısı; Google Chrome bu kod tabanı üzerine kuruludur.",
+   "en": "The open-source web browser from the Chromium project that Google Chrome is built from."
+  },
+  "license": "BSD-3-Clause",
+  "source": "https://chromium.googlesource.com/chromium/src",
+  "website": "https://www.chromium.org/",
+  "fdroid": "https://f-droid.org/packages/org.chromium.chrome.fdroid/",
+  "icon": "/assets/img/mobile/apps/org-chromium-chrome-fdroid.webp",
+  "lastUpdated": "2026-12-23",
+  "featured": false
+ },
+ {
+  "id": "com-stoutner-privacybrowser-standard",
+  "package": "com.stoutner.privacybrowser.standard",
+  "name": "Privacy Browser",
+  "nameTr": "Privacy Browser",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Gizliliğe saygılı, izleyicileri ve gereksiz izinleri engelleyen hafif web tarayıcısı.",
+   "en": "A web browser that respects your privacy."
+  },
+  "license": "GPL-3.0-or-later",
+  "source": "https://gitweb.stoutner.com/?p=PrivacyBrowserAndroid.git;a=summary",
+  "website": "https://www.stoutner.com/privacy-browser-android/",
+  "fdroid": "https://f-droid.org/packages/com.stoutner.privacybrowser.standard/",
+  "icon": "/assets/img/mobile/apps/com-stoutner-privacybrowser-standard.webp",
+  "lastUpdated": "2026-04-04",
+  "featured": false
+ },
+ {
+  "id": "de-baumann-browser",
+  "package": "de.baumann.browser",
+  "name": "FOSS Browser",
+  "nameTr": "FOSS Browser",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Reklam engelleme, site bazlı kurallar ve tek elle kullanım sunan gizlilik odaklı WebView tarayıcısı.",
+   "en": "Privacy-first WebView browser with AdBlock, per-site rules and a one-handed UI."
+  },
+  "license": "GPL-3.0-or-later",
+  "source": "https://codeberg.org/Gaukler_Faun/FOSS_Browser",
+  "website": "",
+  "fdroid": "https://f-droid.org/packages/de.baumann.browser/",
+  "icon": "/assets/img/mobile/apps/de-baumann-browser.webp",
+  "lastUpdated": "2026-12-10",
+  "featured": false
+ },
+ {
+  "id": "de-monocles-browser",
+  "package": "de.monocles.browser",
+  "name": "monocles browser",
+  "nameTr": "monocles browser",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Gizliliğe saygılı, açık kaynak hafif web tarayıcısı.",
+   "en": "A web browser that respects your privacy."
+  },
+  "license": "GPL-3.0-only",
+  "source": "https://codeberg.org/Arne/monocles_browser",
+  "website": "https://monocles.de/more/",
+  "fdroid": "https://f-droid.org/packages/de.monocles.browser/",
+  "icon": "/assets/img/mobile/apps/de-monocles-browser.webp",
+  "lastUpdated": "2025-08-21",
+  "featured": false
+ },
+ {
+  "id": "eu-weblibre-gecko",
+  "package": "eu.weblibre.gecko",
+  "name": "WebLibre: The Privacy-Focused Browser",
+  "nameTr": "WebLibre: The Privacy-Focused Browser",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Yerel yapay zekâ, gelişmiş sekme yönetimi ve gizlilik odaklı arama sunan Gecko tabanlı tarayıcı.",
+   "en": "Privacy-focused Gecko browser with local AI, advanced tab management and personal search."
+  },
+  "license": "AGPL-3.0-or-later",
+  "source": "https://github.com/FaFre/WebLibre",
+  "website": "https://docs.weblibre.eu/",
+  "fdroid": "https://f-droid.org/packages/eu.weblibre.gecko/",
+  "icon": "/assets/img/mobile/apps/eu-weblibre-gecko.webp",
+  "lastUpdated": "2026-11-17",
+  "featured": false
+ },
+ {
+  "id": "io-element-android-x",
+  "package": "io.element.android.x",
+  "name": "Element X - Secure Chat & Call",
+  "nameTr": "Element X - Secure Chat & Call",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Matrix ağı üzerinde çalışan, uçtan uca şifreli modern sohbet ve arama uygulaması.",
+   "en": "Sovereign, seamless Matrix chat and calls with end-to-end encryption."
+  },
+  "license": "AGPL-3.0-or-later",
+  "source": "https://github.com/element-hq/element-x-android",
+  "website": "https://element.io/",
+  "fdroid": "https://f-droid.org/packages/io.element.android.x/",
+  "icon": "/assets/img/mobile/apps/io-element-android-x.webp",
+  "lastUpdated": "2026-12-23",
+  "featured": false
+ },
+ {
+  "id": "chat-simplex-app",
+  "package": "chat.simplex.app",
+  "name": "SimpleX Chat",
+  "nameTr": "SimpleX Chat",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Kullanıcı kimliği gerektirmeyen, uçtan uca şifreli gizli mesajlaşma uygulaması.",
+   "en": "SimpleX Chat is an end-to-end encrypted messenger without any user IDs — private by design."
+  },
+  "license": "AGPL-3.0-or-later",
+  "source": "https://github.com/simplex-chat/simplex-chat",
+  "website": "https://simplex.chat/",
+  "fdroid": "https://f-droid.org/packages/chat.simplex.app/",
+  "icon": "/assets/img/mobile/apps/chat-simplex-app.webp",
+  "lastUpdated": "2026-12-20",
+  "featured": false
+ },
+ {
+  "id": "org-localsend-localsend-app",
+  "package": "org.localsend.localsend_app",
+  "name": "LocalSend",
+  "nameTr": "LocalSend",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Wi-Fi üzerinden cihazlar arası hızlı ve güvenli dosya paylaşımı.",
+   "en": "Cross-platform file sharing solution over local Wi-Fi."
+  },
+  "license": "Apache-2.0",
+  "source": "https://github.com/localsend/localsend",
+  "website": "https://localsend.org",
+  "fdroid": "https://f-droid.org/packages/org.localsend.localsend_app/",
+  "icon": "/assets/img/mobile/apps/org-localsend-localsend-app.webp",
+  "lastUpdated": "2026-12-16",
+  "featured": false
+ },
+ {
+  "id": "org-mozilla-firefox",
+  "package": "org.mozilla.firefox",
+  "name": "Firefox",
+  "nameTr": "Firefox",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Gizlilik odaklı, geniş eklenti ekosistemine sahip açık kaynak web tarayıcısı.",
+   "en": "Privacy-focused open-source web browser with a broad extension ecosystem."
+  },
+  "license": "MPL-2.0",
+  "source": "https://github.com/mozilla-firefox/firefox",
+  "website": "https://www.mozilla.org/firefox/browsers/mobile/android/",
+  "fdroid": "",
+  "lastUpdated": "2026-12-18",
+  "featured": false,
+  "icon": "/assets/img/mobile/apps/org-mozilla-firefox.webp"
+ },
+ {
+  "id": "com-brave-browser",
+  "package": "com.brave.browser",
+  "name": "Brave",
+  "nameTr": "Brave",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Reklamları ve izleyicileri varsayılan olarak engelleyen, Chromium tabanlı gizlilik odaklı tarayıcı.",
+   "en": "Chromium-based privacy browser that blocks ads and trackers by default."
+  },
+  "license": "MPL-2.0",
+  "source": "https://github.com/brave/brave-browser",
+  "website": "https://brave.com/download/",
+  "fdroid": "",
+  "lastUpdated": "2026-12-22",
+  "featured": false,
+  "icon": "/assets/img/mobile/apps/com-brave-browser.webp"
+ },
+ {
+  "id": "org-torproject-torbrowser",
+  "package": "org.torproject.torbrowser",
+  "name": "Tor Browser",
+  "nameTr": "Tor Browser",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Tor ağı üzerinden anonim ve sansürsüz gezinme sunan, Firefox tabanlı tarayıcı.",
+   "en": "Firefox-based browser that provides anonymous and uncensored browsing over the Tor network."
+  },
+  "license": "MPL-2.0",
+  "source": "https://gitlab.torproject.org/tpo/applications/tor-browser",
+  "website": "https://www.torproject.org/download/",
+  "fdroid": "",
+  "lastUpdated": "2026-12-08",
+  "featured": false,
+  "icon": "/assets/img/mobile/apps/org-torproject-torbrowser.webp"
+ },
+ {
+  "id": "org-cromite-cromite",
+  "package": "org.cromite.cromite",
+  "name": "Cromite",
+  "nameTr": "Cromite",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Reklam engelleme ve gizlilik iyileştirmeleriyle Chromium tabanlı açık kaynak tarayıcı.",
+   "en": "Open-source Chromium-based web browser with built-in ad blocking and privacy hardening."
+  },
+  "license": "GPL-3.0",
+  "source": "https://github.com/uazo/cromite",
+  "website": "https://www.cromite.org/",
+  "fdroid": "",
+  "lastUpdated": "2026-09-15",
+  "featured": false,
+  "icon": "/assets/img/mobile/apps/org-cromite-cromite.webp"
+ },
+ {
+  "id": "org-ironfoxoss-ironfox",
+  "package": "org.ironfoxoss.ironfox",
+  "name": "IronFox",
+  "nameTr": "IronFox",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Gizlilik ve güvenlik için sertleştirilmiş, Firefox tabanlı Android tarayıcısı.",
+   "en": "Hardened Firefox-based Android web browser focused on privacy and security."
+  },
+  "license": "MPL-2.0",
+  "source": "https://gitlab.com/ironfox-oss/IronFox",
+  "website": "https://ironfoxoss.org/",
+  "fdroid": "",
+  "lastUpdated": "2026-12-19",
+  "featured": false,
+  "icon": "/assets/img/mobile/apps/org-ironfoxoss-ironfox.webp"
+ },
+ {
+  "id": "org-thoughtcrime-securesms",
+  "package": "org.thoughtcrime.securesms",
+  "name": "Signal",
+  "nameTr": "Signal",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Uçtan uca şifreli mesajlaşma ve arama için açık kaynak, gizlilik odaklı uygulama.",
+   "en": "Open-source, privacy-focused app for end-to-end encrypted messaging and calls."
+  },
+  "license": "AGPL-3.0",
+  "source": "https://github.com/signalapp/Signal-Android",
+  "website": "https://signal.org/download/",
+  "fdroid": "",
+  "lastUpdated": "2026-12-16",
+  "featured": false,
+  "icon": "/assets/img/mobile/apps/org-thoughtcrime-securesms.webp"
+ },
+ {
+  "id": "org-telegram-messenger",
+  "package": "org.telegram.messenger",
+  "name": "Telegram",
+  "nameTr": "Telegram",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Bulut tabanlı, hızlı ve açık kaynak istemciye sahip mesajlaşma uygulaması.",
+   "en": "Fast cloud-based messaging app with an open-source Android client."
+  },
+  "license": "GPL-2.0",
+  "source": "https://github.com/DrKLO/Telegram",
+  "website": "https://telegram.org/",
+  "fdroid": "",
+  "lastUpdated": "2026-12-06",
+  "featured": false,
+  "icon": "/assets/img/mobile/apps/org-telegram-messenger.webp"
+ },
+ {
+  "id": "ch-protonmail-android",
+  "package": "ch.protonmail.android",
+  "name": "Proton Mail",
+  "nameTr": "Proton Mail",
+  "categoryId": "internet",
+  "summary": {
+   "tr": "Proton'un uçtan uca şifreli, açık kaynak e-posta istemcisi.",
+   "en": "Proton's end-to-end encrypted open-source email client."
+  },
+  "license": "GPL-3.0",
+  "source": "https://github.com/ProtonMail/android-mail",
+  "website": "https://proton.me/mail",
+  "fdroid": "",
+  "lastUpdated": "2026-12-18",
+  "featured": false,
+  "icon": "/assets/img/mobile/apps/ch-protonmail-android.webp"
  },
  {
   "id": "eu-siacs-conversations",
@@ -933,7 +1383,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/deltachat/deltachat-android",
   "website": "https://delta.chat/",
   "fdroid": "https://f-droid.org/packages/com.b44t.messenger/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-b44t-messenger.webp",
   "lastUpdated": "2026-11-13",
   "featured": false
  },
@@ -951,7 +1401,7 @@ LP.data.addMobileApps([
   "source": "https://review.jami.net/plugins/gitiles/jami-client-android",
   "website": "https://jami.net/",
   "fdroid": "https://f-droid.org/packages/cx.ring/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/cx-ring.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -969,7 +1419,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/thunderbird/thunderbird-android",
   "website": "https://thunderbird.net",
   "fdroid": "https://f-droid.org/packages/net.thunderbird.android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-thunderbird-android.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -987,7 +1437,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/thunderbird/thunderbird-android",
   "website": "https://k9mail.app/",
   "fdroid": "https://f-droid.org/packages/com.fsck.k9/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-fsck-k9.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1023,7 +1473,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/tom79/Fedilab",
   "website": "https://fedilab.app/",
   "fdroid": "https://f-droid.org/packages/fr.gouv.etalab.mastodon/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/fr-gouv-etalab-mastodon.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1059,7 +1509,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/AntennaPod/AntennaPod",
   "website": "https://antennapod.org",
   "fdroid": "https://f-droid.org/packages/de.danoeh.antennapod/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-danoeh-antennapod.webp",
   "lastUpdated": "2026-11-25",
   "featured": false
  },
@@ -1070,14 +1520,14 @@ LP.data.addMobileApps([
   "nameTr": "Fennec F-Droid",
   "categoryId": "internet",
   "summary": {
-   "tr": "İnternette gezinin",
-   "en": "Browse the web"
+   "tr": "Firefox'un F-Droid için özgür yazılım bileşenleriyle derlenmiş web tarayıcısı sürümü.",
+   "en": "Firefox-based web browser built with free-software components for F-Droid."
   },
   "license": "MPL-2.0",
   "source": "https://hg.mozilla.org/mozilla-central/file/tip/mobile/android",
   "website": "https://support.mozilla.org/products/mobile",
   "fdroid": "https://f-droid.org/packages/org.mozilla.fennec_fdroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-mozilla-fennec-fdroid.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1095,7 +1545,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/FossifyOrg/Messages",
   "website": "https://www.fossify.org",
   "fdroid": "https://f-droid.org/packages/org.fossify.messages/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fossify-messages.webp",
   "lastUpdated": "2026-11-25",
   "featured": false
  },
@@ -1131,7 +1581,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/FossifyOrg/Contacts",
   "website": "https://www.fossify.org",
   "fdroid": "https://f-droid.org/packages/org.fossify.contacts/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fossify-contacts.webp",
   "lastUpdated": "2026-02-01",
   "featured": false
  },
@@ -1149,7 +1599,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/spacecowboy/Feeder",
   "website": "https://news.nononsenseapps.com/",
   "fdroid": "https://f-droid.org/packages/com.nononsenseapps.feeder/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-nononsenseapps-feeder.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1167,7 +1617,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/tusky/Tusky",
   "website": "https://tusky.app/",
   "fdroid": "https://f-droid.org/packages/com.keylesspalace.tusky/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-keylesspalace-tusky.webp",
   "lastUpdated": "2026-10-12",
   "featured": false
  },
@@ -1185,7 +1635,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mastodon/mastodon-android",
   "website": "https://joinmastodon.org",
   "fdroid": "https://f-droid.org/packages/org.joinmastodon.android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-joinmastodon-android.webp",
   "lastUpdated": "2026-11-23",
   "featured": false
  },
@@ -1203,7 +1653,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/tom79/UntrackMe",
   "website": "https://fedilab.app/wiki/nitterizeme/",
   "fdroid": "https://f-droid.org/packages/app.fedilab.nitterizeme/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/app-fedilab-nitterizeme.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1221,7 +1671,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/jocmp/capyreader",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.capyreader.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-capyreader-app.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1239,7 +1689,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/chenxiaolong/BasicSync",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.chiller3.basicsync/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-chiller3-basicsync.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1257,7 +1707,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/duckduckgo/Android",
   "website": "https://duckduckgo.com/app",
   "fdroid": "https://f-droid.org/packages/com.duckduckgo.mobile.android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-duckduckgo-mobile-android.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1275,7 +1725,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/schmidt1024/monostr",
   "website": "https://monostr.com",
   "fdroid": "https://f-droid.org/packages/com.monostr.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-monostr-app.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1293,7 +1743,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/AudileTeam/Audile",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.mrsep.musicrecognizer/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-mrsep-musicrecognizer.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1329,7 +1779,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/nonbili/meron",
   "website": "",
   "fdroid": "https://f-droid.org/packages/jp.nonbili.meron/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/jp-nonbili-meron.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1347,7 +1797,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/forkgram/forkgram-classic",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.forkgram.classic/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-forkgram-classic.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1365,7 +1815,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/bisada/OCBookmarks",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.schabi.nxbookmarks/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-schabi-nxbookmarks.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1383,7 +1833,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/AbhinavXT/debforge",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.abhinavxt.debforge/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-abhinavxt-debforge.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1419,7 +1869,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/researchxxl/syncthing-android",
   "website": "https://github.com/researchxxl/syncthing-android/wiki",
   "fdroid": "https://f-droid.org/packages/com.github.catfriend1.syncthingfork/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-github-catfriend1-syncthingfork.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1437,7 +1887,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/samuelclay/NewsBlur",
   "website": "http://newsblur.com",
   "fdroid": "https://f-droid.org/packages/com.newsblur/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-newsblur.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1455,7 +1905,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/nextcloud/talk-android",
   "website": "https://nextcloud.com/talk/",
   "fdroid": "https://f-droid.org/packages/com.nextcloud.talk2/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-nextcloud-talk2.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1473,7 +1923,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/haiwen/seadroid",
   "website": "http://seafile.com/en/download",
   "fdroid": "https://f-droid.org/packages/com.seafile.seadroid2/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-seafile-seadroid2.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1491,7 +1941,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/arditore/Seca",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.seca.messages/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-seca-messages.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1509,7 +1959,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/timkicker/hometiles",
   "website": "",
   "fdroid": "https://f-droid.org/packages/dev.kicker.hometiles/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-kicker-hometiles.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1545,7 +1995,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/nextcloud/notes-android",
   "website": "",
   "fdroid": "https://f-droid.org/packages/it.niedermann.owncloud.notes/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/it-niedermann-owncloud-notes.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1563,7 +2013,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/nonbili/Nora",
   "website": "",
   "fdroid": "https://f-droid.org/packages/jp.nonbili.nora/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/jp-nonbili-nora.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1581,7 +2031,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/knighthat/Kreate",
   "website": "https://kreate.knighthat.me",
   "fdroid": "https://f-droid.org/packages/me.knighthat.kreate/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/me-knighthat-kreate.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1599,7 +2049,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/thunderbird/thunderbird-android",
   "website": "https://thunderbird.net",
   "fdroid": "https://f-droid.org/packages/net.thunderbird.android.beta/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-thunderbird-android-beta.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1653,7 +2103,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/wikimedia/apps-android-wikipedia",
   "website": "https://www.mediawiki.org/wiki/Wikimedia_Apps",
   "fdroid": "https://f-droid.org/packages/org.wikipedia/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-wikipedia.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -1671,7 +2121,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/HackMyChurch/aelf-dailyreadings",
   "website": "https://epitre.co/",
   "fdroid": "https://f-droid.org/packages/co.epitre.aelf_lectures/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/co-epitre-aelf-lectures.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -1689,7 +2139,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/backmeupplz/meshtastic-plus",
   "website": "https://meshplus.app",
   "fdroid": "https://f-droid.org/packages/com.borodutch.meshplus/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-borodutch-meshplus.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -1707,7 +2157,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/flex3r/DankChat",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.flxrs.dankchat/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-flxrs-dankchat.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -1725,7 +2175,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/dhilipmpms/NovaDial",
   "website": "https://github.com/dhilipmpms/NovaDial",
   "fdroid": "https://f-droid.org/packages/com.novadial.phone/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-novadial-phone.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -1743,7 +2193,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/arditore/Seca",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.seca.contacts/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-seca-contacts.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -1761,7 +2211,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/arditore/Seca",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.seca.phone/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-seca-phone.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -1779,7 +2229,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/KerballOne/SpamBlocker-Extended",
   "website": "",
   "fdroid": "https://f-droid.org/packages/dev.kerballone.spamblocker/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-kerballone-spamblocker.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -1797,8 +2247,98 @@ LP.data.addMobileApps([
   "source": "https://github.com/Suzora/Karasu",
   "website": "https://suzora.github.io/Karasu/",
   "fdroid": "https://f-droid.org/packages/dev.kyu.karasu/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-kyu-karasu.webp",
   "lastUpdated": "2026-12-16",
+  "featured": false
+ },
+ {
+  "id": "org-xbmc-kodi",
+  "package": "org.xbmc.kodi",
+  "name": "Kodi",
+  "nameTr": "Kodi",
+  "categoryId": "multimedia",
+  "summary": {
+   "tr": "Film, dizi, müzik ve fotoğraflarınızı yönetip oynatan açık kaynak medya merkezi.",
+   "en": "Open-source media center for movies, TV shows, music and photos."
+  },
+  "license": "GPL-2.0-or-later",
+  "source": "https://github.com/xbmc/xbmc",
+  "website": "https://kodi.tv/",
+  "fdroid": "https://f-droid.org/packages/org.xbmc.kodi/",
+  "icon": "/assets/img/mobile/apps/org-xbmc-kodi.webp",
+  "lastUpdated": "2026-03-29",
+  "featured": false
+ },
+ {
+  "id": "org-jellyfin-mobile",
+  "package": "org.jellyfin.mobile",
+  "name": "Jellyfin",
+  "nameTr": "Jellyfin",
+  "categoryId": "multimedia",
+  "summary": {
+   "tr": "Kendi Jellyfin medya sunucunuza bağlanan resmî mobil istemci.",
+   "en": "Official mobile client for Jellyfin, the free software media system."
+  },
+  "license": "GPL-2.0-or-later",
+  "source": "https://github.com/jellyfin/jellyfin-android",
+  "website": "https://jellyfin.org/",
+  "fdroid": "https://f-droid.org/packages/org.jellyfin.mobile/",
+  "icon": "/assets/img/mobile/apps/org-jellyfin-mobile.webp",
+  "lastUpdated": "2026-09-16",
+  "featured": false
+ },
+ {
+  "id": "dev-jdtech-jellyfin",
+  "package": "dev.jdtech.jellyfin",
+  "name": "Findroid",
+  "nameTr": "Findroid",
+  "categoryId": "multimedia",
+  "summary": {
+   "tr": "Jellyfin için yerel ve hızlı üçüncü taraf Android istemcisi.",
+   "en": "Third-party native Jellyfin app for Android."
+  },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/jarnedemeulemeester/findroid",
+  "website": "",
+  "fdroid": "https://f-droid.org/packages/dev.jdtech.jellyfin/",
+  "icon": "/assets/img/mobile/apps/dev-jdtech-jellyfin.webp",
+  "lastUpdated": "2026-07-20",
+  "featured": false
+ },
+ {
+  "id": "com-github-libretube",
+  "package": "com.github.libretube",
+  "name": "LibreTube",
+  "nameTr": "LibreTube",
+  "categoryId": "multimedia",
+  "summary": {
+   "tr": "Gizliliğe odaklanan, reklamsız ve hesap gerektirmeyen YouTube ön yüzü.",
+   "en": "Alternative YouTube frontend with a focus on privacy."
+  },
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/libre-tube/LibreTube",
+  "website": "https://libre-tube.github.io",
+  "fdroid": "https://f-droid.org/packages/com.github.libretube/",
+  "icon": "/assets/img/mobile/apps/com-github-libretube.webp",
+  "lastUpdated": "2026-08-23",
+  "featured": false
+ },
+ {
+  "id": "infinityloop1309-newpipeenhanced",
+  "package": "InfinityLoop1309.NewPipeEnhanced",
+  "name": "PipePipe",
+  "nameTr": "PipePipe",
+  "categoryId": "multimedia",
+  "summary": {
+   "tr": "YouTube, BiliBili, NicoNico ve daha fazlası için özelleştirilebilir açık kaynak yayın istemcisi.",
+   "en": "A customizable streaming client for YouTube, BiliBili, NicoNico and more."
+  },
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/InfinityLoop1308/PipePipe",
+  "website": "",
+  "fdroid": "https://f-droid.org/packages/InfinityLoop1309.NewPipeEnhanced/",
+  "icon": "/assets/img/mobile/apps/infinityloop1309-newpipeenhanced.webp",
+  "lastUpdated": "2026-12-23",
   "featured": false
  },
  {
@@ -1887,7 +2427,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/FossifyOrg/Music-Player",
   "website": "https://www.fossify.org",
   "fdroid": "https://f-droid.org/packages/org.fossify.musicplayer/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fossify-musicplayer.webp",
   "lastUpdated": "2026-11-25",
   "featured": false
  },
@@ -1905,7 +2445,7 @@ LP.data.addMobileApps([
   "source": "https://sourceforge.net/p/opencamera/code",
   "website": "https://opencamera.org.uk/",
   "fdroid": "https://f-droid.org/packages/net.sourceforge.opencamera/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-sourceforge-opencamera.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -1923,7 +2463,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/markusfisch/BinaryEye",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.markusfisch.android.binaryeye/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-markusfisch-android-binaryeye.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1941,7 +2481,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Kr0oked/Metronome",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.bobek.metronome/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-bobek-metronome.webp",
   "lastUpdated": "2026-11-25",
   "featured": false
  },
@@ -1959,7 +2499,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mardous/BoomingMusic",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.mardous.booming/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-mardous-booming.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -1977,7 +2517,7 @@ LP.data.addMobileApps([
   "source": "https://invent.kde.org/network/kdeconnect-android",
   "website": "https://kdeconnect.kde.org/",
   "fdroid": "https://f-droid.org/packages/org.kde.kdeconnect_tp/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-kde-kdeconnect-tp.webp",
   "lastUpdated": "2026-12-07",
   "featured": false
  },
@@ -1995,7 +2535,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/P6g9YHK6/Miroir",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.miroir/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-miroir.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -2013,7 +2553,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/xlollx/Trackhop",
   "website": "https://trackhop.org",
   "fdroid": "https://f-droid.org/packages/com.xlollx.songport/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-xlollx-songport.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -2031,7 +2571,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/LinwoodDev/Butterfly",
   "website": "",
   "fdroid": "https://f-droid.org/packages/dev.linwood.butterfly.nightly/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-linwood-butterfly-nightly.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -2121,7 +2661,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/Atharok/BtRemote",
   "website": "https://atharok.gitlab.io/site/projects/bt-remote/",
   "fdroid": "https://f-droid.org/packages/com.atharok.btremote/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-atharok-btremote.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -2139,7 +2679,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/rajendra7169/blazify",
   "website": "https://rajendra7169.github.io/blazify/",
   "fdroid": "https://f-droid.org/packages/com.blazify.music/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-blazify-music.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -2157,7 +2697,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Dimowner/AudioRecorder",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.dimowner.audiorecorder/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-dimowner-audiorecorder.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -2283,7 +2823,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/Atharok/BarcodeScanner",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.atharok.barcodescanner/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-atharok-barcodescanner.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -2301,7 +2841,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/brandonp2412/BeatBridge",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.beatbridge/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-beatbridge.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -2319,7 +2859,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/jellyfin/jellyfin-androidtv",
   "website": "https://jellyfin.org/",
   "fdroid": "https://f-droid.org/packages/org.jellyfin.androidtv/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-jellyfin-androidtv.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -2337,7 +2877,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/deckerst/aves",
   "website": "",
   "fdroid": "https://f-droid.org/packages/deckers.thibault.aves.libre/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/deckers-thibault-aves-libre.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -2355,7 +2895,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/sosauce/Chocola",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.sosauce.cutemusic/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-sosauce-cutemusic.webp",
   "lastUpdated": "2026-12-07",
   "featured": false
  },
@@ -2373,7 +2913,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/bitplane/Microphone",
   "website": "http://bitplane.net/dev/java/microphone/",
   "fdroid": "https://f-droid.org/packages/net.bitplane.android.microphone/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-bitplane-android-microphone.webp",
   "lastUpdated": "2026-12-07",
   "featured": false
  },
@@ -2391,7 +2931,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/kaaholst/android-squeezer",
   "website": "https://kaaholst.github.io/android-squeezer",
   "fdroid": "https://f-droid.org/packages/uk.org.ngo.squeezer/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/uk-org-ngo-squeezer.webp",
   "lastUpdated": "2026-12-04",
   "featured": false
  },
@@ -2409,7 +2949,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/Berker/practice_suite",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.berkersen.practicesuite/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-berkersen-practicesuite.webp",
   "lastUpdated": "2026-11-30",
   "featured": false
  },
@@ -2427,7 +2967,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mkulesh/onpc",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.mkulesh.onpc/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-mkulesh-onpc.webp",
   "lastUpdated": "2026-11-28",
   "featured": false
  },
@@ -2445,7 +2985,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Kr0oked/Tuner",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.bobek.tuner/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-bobek-tuner.webp",
   "lastUpdated": "2026-11-25",
   "featured": false
  },
@@ -2517,7 +3057,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/LinwoodDev/Flow",
   "website": "",
   "fdroid": "https://f-droid.org/packages/dev.linwood.flow.nightly/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-linwood-flow-nightly.webp",
   "lastUpdated": "2026-11-20",
   "featured": false
  },
@@ -2535,7 +3075,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/y20k/escapepod",
   "website": "https://codeberg.org/y20k/escapepod",
   "fdroid": "https://f-droid.org/packages/org.y20k.escapepod/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-y20k-escapepod.webp",
   "lastUpdated": "2026-11-20",
   "featured": false
  },
@@ -2553,7 +3093,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/y20k/transistor",
   "website": "https://codeberg.org/y20k/transistor",
   "fdroid": "https://f-droid.org/packages/org.y20k.transistor/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-y20k-transistor.webp",
   "lastUpdated": "2026-11-20",
   "featured": false
  },
@@ -2571,7 +3111,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/xLexip/Adaptive-Theme",
   "website": "https://lexip.dev/hecate",
   "fdroid": "https://f-droid.org/packages/dev.lexip.hecate/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-lexip-hecate.webp",
   "lastUpdated": "2026-11-17",
   "featured": false
  },
@@ -2589,7 +3129,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/flackbash/AudioAnchor",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.prangesoftwaresolutions.audioanchor/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-prangesoftwaresolutions-audioanchor.webp",
   "lastUpdated": "2026-11-13",
   "featured": false
  },
@@ -2607,7 +3147,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/rcmz/chromalauncherreborn",
   "website": "https://rcmz.gitlab.io",
   "fdroid": "https://f-droid.org/packages/com.rcmz.chromalauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-rcmz-chromalauncher.webp",
   "lastUpdated": "2026-11-13",
   "featured": false
  },
@@ -2625,7 +3165,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/dozingcat/VectorCamera",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.dozingcatsoftware.vectorcamera/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-dozingcatsoftware-vectorcamera.webp",
   "lastUpdated": "2026-10-27",
   "featured": false
  },
@@ -2643,7 +3183,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/cvzi/darkmodewallpaper",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.github.cvzi.darkmodewallpaper/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-github-cvzi-darkmodewallpaper.webp",
   "lastUpdated": "2026-10-27",
   "featured": false
  },
@@ -2661,7 +3201,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Sakayorii/sakayori-music",
   "website": "https://music.sakayori.dev",
   "fdroid": "https://f-droid.org/packages/com.sakayori.music/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-sakayori-music.webp",
   "lastUpdated": "2026-10-22",
   "featured": false
  },
@@ -2679,7 +3219,7 @@ LP.data.addMobileApps([
   "source": "https://invent.kde.org/multimedia/kid3.git",
   "website": "https://kid3.kde.org/",
   "fdroid": "https://f-droid.org/packages/net.sourceforge.kid3/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-sourceforge-kid3.webp",
   "lastUpdated": "2026-10-12",
   "featured": false
  },
@@ -2699,6 +3239,42 @@ LP.data.addMobileApps([
   "fdroid": "https://f-droid.org/packages/com.iakmds.librecamera/",
   "icon": "/assets/img/mobile/apps/com-iakmds-librecamera.webp",
   "lastUpdated": "2026-09-27",
+  "featured": false
+ },
+ {
+  "id": "net-cozic-joplin",
+  "package": "net.cozic.joplin",
+  "name": "Joplin",
+  "nameTr": "Joplin",
+  "categoryId": "productivity",
+  "summary": {
+   "tr": "Markdown destekli, uçtan uca şifreli ve cihazlar arası eşitlenebilen açık kaynak not uygulaması.",
+   "en": "A note-taking and to-do app with end-to-end encryption and sync across devices."
+  },
+  "license": "MIT",
+  "source": "https://github.com/laurent22/joplin",
+  "website": "https://joplinapp.org/",
+  "fdroid": "https://f-droid.org/packages/net.cozic.joplin/",
+  "icon": "/assets/img/mobile/apps/net-cozic-joplin.webp",
+  "lastUpdated": "2026-11-23",
+  "featured": false
+ },
+ {
+  "id": "com-streetwriters-notesnook",
+  "package": "com.streetwriters.notesnook",
+  "name": "Notesnook - Private notes app",
+  "nameTr": "Notesnook - Private notes app",
+  "categoryId": "productivity",
+  "summary": {
+   "tr": "Uçtan uca şifreli, açık kaynak not alma ve günlük tutma uygulaması.",
+   "en": "A fully open-source and end-to-end encrypted note-taking app."
+  },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/streetwriters/notesnook",
+  "website": "https://notesnook.com",
+  "fdroid": "https://f-droid.org/packages/com.streetwriters.notesnook/",
+  "icon": "/assets/img/mobile/apps/com-streetwriters-notesnook.webp",
+  "lastUpdated": "2026-09-11",
   "featured": false
  },
  {
@@ -2751,7 +3327,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/FossifyOrg/Clock",
   "website": "https://www.fossify.org",
   "fdroid": "https://f-droid.org/packages/org.fossify.clock/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fossify-clock.webp",
   "lastUpdated": "2026-02-02",
   "featured": false
  },
@@ -2769,7 +3345,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/dmfs/opentasks",
   "website": "https://opentasks.app/",
   "fdroid": "https://f-droid.org/packages/org.dmfs.tasks/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-dmfs-tasks.webp",
   "lastUpdated": "2021-03-24",
   "featured": false
  },
@@ -2787,7 +3363,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Etar-Group/Etar-Calendar",
   "website": "",
   "fdroid": "https://f-droid.org/packages/ws.xsoh.etar/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/ws-xsoh-etar.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -2805,7 +3381,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/opendocument-app/OpenDocument.droid",
   "website": "https://opendocument.app/",
   "fdroid": "https://f-droid.org/packages/at.tomtasche.reader/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/at-tomtasche-reader.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -2823,7 +3399,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mtotschnig/MyExpenses",
   "website": "https://www.myexpenses.mobi",
   "fdroid": "https://f-droid.org/packages/org.totschnig.myexpenses/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-totschnig-myexpenses.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -2841,7 +3417,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/moneymanagerex/android-money-manager-ex",
   "website": "http://android.moneymanagerex.org/",
   "fdroid": "https://f-droid.org/packages/com.money.manager.ex/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-money-manager-ex.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -2859,7 +3435,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/IamAndelib/Tally-android",
   "website": "https://github.com/IamAndelib/Tally-android",
   "fdroid": "https://f-droid.org/packages/app.tally.expenses/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/app-tally-expenses.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -2895,7 +3471,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/FossifyOrg/Calculator",
   "website": "https://www.fossify.org",
   "fdroid": "https://f-droid.org/packages/org.fossify.math/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fossify-math.webp",
   "lastUpdated": "2026-02-02",
   "featured": false
  },
@@ -2913,7 +3489,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/LeoColman/Petals",
   "website": "",
   "fdroid": "https://f-droid.org/packages/br.com.colman.petals/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/br-com-colman-petals.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -2949,7 +3525,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/tempestian/Mewori",
   "website": "https://tempestian.com",
   "fdroid": "https://f-droid.org/packages/com.tempestian.mewori/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-tempestian-mewori.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -2967,7 +3543,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/horizontalsystems/unstoppable-wallet-android",
   "website": "https://horizontalsystems.io/",
   "fdroid": "https://f-droid.org/packages/io.horizontalsystems.bankwallet/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-horizontalsystems-bankwallet.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -2985,7 +3561,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/KashCal/KashCal",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.onekash.kashcal/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-onekash-kashcal.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3003,7 +3579,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/mudlej_android/mj_pdf_reader",
   "website": "https://mudlej.com/projects/mj-pdf",
   "fdroid": "https://f-droid.org/packages/com.gitlab.mudlej.MjPdfReader/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-gitlab-mudlej-mjpdfreader.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -3021,7 +3597,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/knirirr/BeeCount",
   "website": "https://knirirr.com/beecount",
   "fdroid": "https://f-droid.org/packages/com.knirirr.beecount/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-knirirr-beecount.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -3039,7 +3615,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Pat0chat/meteocompare",
   "website": "https://pat0chat.github.io/meteocompare/",
   "fdroid": "https://f-droid.org/packages/com.meteocompare.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-meteocompare-app.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -3057,7 +3633,7 @@ LP.data.addMobileApps([
   "source": "https://git.disroot.org/trougnouf/cfait",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.trougnouf.cfait/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-trougnouf-cfait.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -3093,7 +3669,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/jlmakiola/agendula",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.jeanlucmakiola.agendula/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-jeanlucmakiola-agendula.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -3111,7 +3687,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/counted-labs/counted",
   "website": "https://counted.fr",
   "fdroid": "https://f-droid.org/packages/fr.counted.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/fr-counted-app.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -3147,7 +3723,7 @@ LP.data.addMobileApps([
   "source": "https://git.comunes.org/comunes/tane",
   "website": "https://tane.comunes.org",
   "fdroid": "https://f-droid.org/packages/org.comunes.tane/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-comunes-tane.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -3165,7 +3741,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/nethical6/curbox",
   "website": "https://curbox.app",
   "fdroid": "https://f-droid.org/packages/neth.iecal.curbox/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/neth-iecal-curbox.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -3183,7 +3759,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/brandonp2412/MarketMonk",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.codesail.market_monk/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-codesail-market-monk.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -3201,7 +3777,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Darkrock-Studios/hammer-editor",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.darkrockstudios.apps.hammer.android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-darkrockstudios-apps-hammer-android.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -3219,7 +3795,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/amarradi/leafpad",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.git.amarradi.leafpad/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-git-amarradi-leafpad.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -3237,7 +3813,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/evilbunny2008/WeeWXWeatherApp",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.odiousapps.weewxweather/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-odiousapps-weewxweather.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -3255,7 +3831,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/igi0/openmoneybox",
   "website": "http://igisw-bilancio.sourceforge.net/",
   "fdroid": "https://f-droid.org/packages/com.igisw.openmoneybox/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-igisw-openmoneybox.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -3273,7 +3849,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/orgzly-revived/orgzly-android-revived",
   "website": "https://orgzlyrevived.com/",
   "fdroid": "https://f-droid.org/packages/com.orgzlyrevived/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-orgzlyrevived.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -3291,7 +3867,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/sakusaku3939/DA-Translator",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.sakusaku3939.datranslator/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-sakusaku3939-datranslator.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -3309,7 +3885,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/resolvecommunity/AwayDoomscrollin",
   "website": "https://awaydoomscrollin.com",
   "fdroid": "https://f-droid.org/packages/com.resolvecommunity.awaydoomscrollin/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-resolvecommunity-awaydoomscrollin.webp",
   "lastUpdated": "2026-12-07",
   "featured": false
  },
@@ -3399,7 +3975,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/maelchiotti/LocalMaterialNotes",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.maelchiotti.localmaterialnotes/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-maelchiotti-localmaterialnotes.webp",
   "lastUpdated": "2026-11-20",
   "featured": false
  },
@@ -3417,7 +3993,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/gergelyvagujhelyi/CalculatorM3",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.vagujhelyigergely.calculatorm3/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-vagujhelyigergely-calculatorm3.webp",
   "lastUpdated": "2026-11-20",
   "featured": false
  },
@@ -3435,7 +4011,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/lneugebauer/nextcloud-cookbook",
   "website": "https://lneugebauer.github.io/nextcloud-cookbook/",
   "fdroid": "https://f-droid.org/packages/de.lukasneugebauer.nextcloudcookbook/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-lukasneugebauer-nextcloudcookbook.webp",
   "lastUpdated": "2026-11-20",
   "featured": false
  },
@@ -3453,7 +4029,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/yosefario-dev/NClientV3",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.yosefario.nclientv3/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-yosefario-nclientv3.webp",
   "lastUpdated": "2026-11-17",
   "featured": false
  },
@@ -3471,7 +4047,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Julow/Unexpected-Keyboard",
   "website": "",
   "fdroid": "https://f-droid.org/packages/juloo.keyboard2/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/juloo-keyboard2.webp",
   "lastUpdated": "2026-11-17",
   "featured": false
  },
@@ -3489,7 +4065,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/gentlecat/counter/",
   "website": "",
   "fdroid": "https://f-droid.org/packages/me.tsukanov.counter/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/me-tsukanov-counter.webp",
   "lastUpdated": "2026-11-17",
   "featured": false
  },
@@ -3525,7 +4101,7 @@ LP.data.addMobileApps([
   "source": "https://git.libreoffice.org/core",
   "website": "https://www.libreoffice.org/download/android-and-ios/",
   "fdroid": "https://f-droid.org/packages/org.documentfoundation.libreoffice/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-documentfoundation-libreoffice.webp",
   "lastUpdated": "2026-11-09",
   "featured": false
  },
@@ -3543,7 +4119,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/osfans/trime",
   "website": "https://github.com/osfans/trime",
   "fdroid": "https://f-droid.org/packages/com.osfans.trime/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-osfans-trime.webp",
   "lastUpdated": "2026-11-04",
   "featured": false
  },
@@ -3561,7 +4137,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Vladyslav-Soldatenko/ProcrastiLearn",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.procrastilearn.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-procrastilearn-app.webp",
   "lastUpdated": "2026-11-04",
   "featured": false
  },
@@ -3597,8 +4173,80 @@ LP.data.addMobileApps([
   "source": "https://github.com/rdoeffinger/Dictionary",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.reimardoeffinger.quickdic/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-reimardoeffinger-quickdic.webp",
   "lastUpdated": "2026-10-27",
+  "featured": false
+ },
+ {
+  "id": "com-looker-droidify",
+  "package": "com.looker.droidify",
+  "name": "Droid-ify",
+  "nameTr": "Droid-ify",
+  "categoryId": "system",
+  "summary": {
+   "tr": "F-Droid depolarını kullanan modern, hızlı ve sade açık kaynak uygulama mağazası istemcisi.",
+   "en": "A clutter-free, modern open-source client for F-Droid repositories."
+  },
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/Droid-ify/client",
+  "website": "https://droidify.eu.org/",
+  "fdroid": "https://f-droid.org/packages/com.looker.droidify/",
+  "icon": "/assets/img/mobile/apps/com-looker-droidify.webp",
+  "lastUpdated": "2026-10-12",
+  "featured": false
+ },
+ {
+  "id": "dev-imranr-obtainium-fdroid",
+  "package": "dev.imranr.obtainium.fdroid",
+  "name": "Obtainium",
+  "nameTr": "Obtainium",
+  "categoryId": "system",
+  "summary": {
+   "tr": "Uygulama güncellemelerini doğrudan geliştiricilerin kaynak depolarından takip eden açık kaynak güncelleyici.",
+   "en": "Get Android app updates directly from the source."
+  },
+  "license": "GPL-3.0-only",
+  "source": "https://github.com/ImranR98/Obtainium",
+  "website": "",
+  "fdroid": "https://f-droid.org/packages/dev.imranr.obtainium.fdroid/",
+  "icon": "/assets/img/mobile/apps/dev-imranr-obtainium-fdroid.webp",
+  "lastUpdated": "2026-11-04",
+  "featured": false
+ },
+ {
+  "id": "me-zhanghai-android-files",
+  "package": "me.zhanghai.android.files",
+  "name": "Material Files",
+  "nameTr": "Material Files",
+  "categoryId": "system",
+  "summary": {
+   "tr": "Material Design arayüzlü, kök erişimi ve ağ desteği sunan açık kaynak dosya yöneticisi.",
+   "en": "Open-source Material Design file manager with root and network support."
+  },
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/zhanghai/MaterialFiles",
+  "website": "",
+  "fdroid": "https://f-droid.org/packages/me.zhanghai.android.files/",
+  "icon": "/assets/img/mobile/apps/me-zhanghai-android-files.webp",
+  "lastUpdated": "2026-09-22",
+  "featured": false
+ },
+ {
+  "id": "com-amaze-filemanager",
+  "package": "com.amaze.filemanager",
+  "name": "Amaze File Manager",
+  "nameTr": "Amaze File Manager",
+  "categoryId": "system",
+  "summary": {
+   "tr": "Arşiv, ağ ve depolama analizi özellikleriyle açık kaynak dosya yöneticisi.",
+   "en": "Open-source file manager following Material Design with archive and network support."
+  },
+  "license": "GPL-3.0-or-later",
+  "source": "https://github.com/TeamAmaze/AmazeFileManager",
+  "website": "https://teamamaze.xyz",
+  "fdroid": "https://f-droid.org/packages/com.amaze.filemanager/",
+  "icon": "/assets/img/mobile/apps/com-amaze-filemanager.webp",
+  "lastUpdated": "2026-12-02",
   "featured": false
  },
  {
@@ -3633,7 +4281,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/NeoApplications/Neo-Store",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.machiav3lli.fdroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-machiav3lli-fdroid.webp",
   "lastUpdated": "2026-10-27",
   "featured": false
  },
@@ -3651,7 +4299,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/fdroid/fdroidclient",
   "website": "https://f-droid.org",
   "fdroid": "https://f-droid.org/packages/org.fdroid.basic/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fdroid-basic.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -3669,7 +4317,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/bikram-agarwal/ObtainX",
   "website": "",
   "fdroid": "https://f-droid.org/packages/dev.bikram.obtainx/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-bikram-obtainx.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3705,7 +4353,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/nextcloud/android",
   "website": "https://nextcloud.com",
   "fdroid": "https://f-droid.org/packages/com.nextcloud.client/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-nextcloud-client.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -3723,7 +4371,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/FossifyOrg/File-Manager",
   "website": "https://www.fossify.org",
   "fdroid": "https://f-droid.org/packages/org.fossify.filemanager/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fossify-filemanager.webp",
   "lastUpdated": "2026-11-25",
   "featured": false
  },
@@ -3759,7 +4407,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Neamar/KISS",
   "website": "https://kisslauncher.com",
   "fdroid": "https://f-droid.org/packages/fr.neamar.kiss/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/fr-neamar-kiss.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3777,7 +4425,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/FossifyOrg/Launcher",
   "website": "https://www.fossify.org",
   "fdroid": "https://f-droid.org/packages/org.fossify.home/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fossify-home.webp",
   "lastUpdated": "2026-02-18",
   "featured": false
  },
@@ -3795,7 +4443,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/fr3ts0n/AndrOBD",
   "website": "https://github.com/fr3ts0n/AndrOBD/wiki",
   "fdroid": "https://f-droid.org/packages/com.fr3ts0n.ecu.gui.androbd/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-fr3ts0n-ecu-gui-androbd.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3813,7 +4461,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Futsch1/medTimer",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.futsch1.medtimer/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-futsch1-medtimer.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3831,7 +4479,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/plainhub/plain-app",
   "website": "https://plainapp.app",
   "fdroid": "https://f-droid.org/packages/com.ismartcoding.plain/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-ismartcoding-plain.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3849,7 +4497,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/LeanBitLab/LeanType",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.leanbitlab.leantype/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-leanbitlab-leantype.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3867,7 +4515,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/lihenggui/blocker",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.merxury.blocker/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-merxury-blocker.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3885,7 +4533,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/vitas/beaconloc",
   "website": "https://github.com/vitas/beaconloc/wiki",
   "fdroid": "https://f-droid.org/packages/com.samebits.beacon.locator/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-samebits-beacon-locator.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3903,7 +4551,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/RapidAppCoder/mighty-alarm-clock",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.huttersoft.mightyalarmclock/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-huttersoft-mightyalarmclock.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3921,7 +4569,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/GPLaider/KeliBoard",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.gplaider.keliboard/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-gplaider-keliboard.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3939,7 +4587,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/hddq/restoid",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.hddq.restoid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-hddq-restoid.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3957,7 +4605,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/glpi-project/android-inventory-agent",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.glpi.inventory.agent/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-glpi-inventory-agent.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3975,7 +4623,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/Sunup/android",
   "website": "https://unifiedpush.org/",
   "fdroid": "https://f-droid.org/packages/org.unifiedpush.distributor.sunup/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-unifiedpush-distributor-sunup.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -3993,7 +4641,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/fearmikey/Vectura-Garage",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.fearmikey.garage/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-fearmikey-garage.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4011,7 +4659,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/AnalogGhost/c2k",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.hackerapps.c2k/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-hackerapps-c2k.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4029,7 +4677,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/pierspad/BetterLauncher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.pierspad.betterlauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-pierspad-betterlauncher.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4047,7 +4695,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/d4rken-org/capod",
   "website": "",
   "fdroid": "https://f-droid.org/packages/eu.darken.capod/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/eu-darken-capod.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -4065,7 +4713,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/d4rken-org/sdmaid-se",
   "website": "",
   "fdroid": "https://f-droid.org/packages/eu.darken.sdmse/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/eu-darken-sdmse.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -4083,7 +4731,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/vbresan/HealthyBatteryCharging",
   "website": "",
   "fdroid": "https://f-droid.org/packages/biz.binarysolutions.healthybatterycharging/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/biz-binarysolutions-healthybatterycharging.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -4101,7 +4749,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ppareit/swiftp",
   "website": "https://ppareit.github.com/swiftp",
   "fdroid": "https://f-droid.org/packages/be.ppareit.swiftp_free/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/be-ppareit-swiftp-free.webp",
   "lastUpdated": "2026-12-04",
   "featured": false
  },
@@ -4119,7 +4767,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/BlackyHawky/Clock",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.best.deskclock/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-best-deskclock.webp",
   "lastUpdated": "2026-12-04",
   "featured": false
  },
@@ -4137,7 +4785,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/OlafDrechsler/SleepGuard",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.sleepguard/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-sleepguard.webp",
   "lastUpdated": "2026-12-04",
   "featured": false
  },
@@ -4155,7 +4803,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/monsiu/Custom-RR",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.monsiu.custom_rr/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-monsiu-custom-rr.webp",
   "lastUpdated": "2026-12-02",
   "featured": false
  },
@@ -4173,7 +4821,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/NeoApplications/Neo-Backup",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.machiav3lli.backup/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-machiav3lli-backup.webp",
   "lastUpdated": "2026-11-30",
   "featured": false
  },
@@ -4191,7 +4839,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/iamr0s/Dhizuku",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.rosan.dhizuku/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-rosan-dhizuku.webp",
   "lastUpdated": "2026-11-30",
   "featured": false
  },
@@ -4209,7 +4857,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Xeakaes/PcHWmonitor",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.Obscrum.pchwmonitor/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-obscrum-pchwmonitor.webp",
   "lastUpdated": "2026-11-28",
   "featured": false
  },
@@ -4227,7 +4875,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/butzist/ActivityLauncher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.szalkowski.activitylauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-szalkowski-activitylauncher.webp",
   "lastUpdated": "2026-11-28",
   "featured": false
  },
@@ -4245,7 +4893,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/leekleak/traffic-light",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.leekleak.trafficlight/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-leekleak-trafficlight.webp",
   "lastUpdated": "2026-11-25",
   "featured": false
  },
@@ -4263,7 +4911,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/evilbunny2008/Z2mDash",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.odiousapps.z2mdash/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-odiousapps-z2mdash.webp",
   "lastUpdated": "2026-11-25",
   "featured": false
  },
@@ -4281,7 +4929,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/adrcotfas/goodtime",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.apps.adrcotfas.goodtime/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-apps-adrcotfas-goodtime.webp",
   "lastUpdated": "2026-11-23",
   "featured": false
  },
@@ -4299,7 +4947,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/open-mpi/hwloc",
   "website": "https://www.open-mpi.org/projects/hwloc",
   "fdroid": "https://f-droid.org/packages/com.hwloc.lstopo/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-hwloc-lstopo.webp",
   "lastUpdated": "2026-11-23",
   "featured": false
  },
@@ -4317,7 +4965,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mezinster/nfcarchiver",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.nfcarchiver.nfc_archiver/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-nfcarchiver-nfc-archiver.webp",
   "lastUpdated": "2026-11-20",
   "featured": false
  },
@@ -4335,7 +4983,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/takke/cpustats",
   "website": "",
   "fdroid": "https://f-droid.org/packages/jp.takke.cpustats/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/jp-takke-cpustats.webp",
   "lastUpdated": "2026-11-20",
   "featured": false
  },
@@ -4353,7 +5001,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/CodeWorksCreativeHub/mLauncher",
   "website": "https://mlauncher.5646316.xyz/",
   "fdroid": "https://f-droid.org/packages/app.mlauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/app-mlauncher.webp",
   "lastUpdated": "2026-11-17",
   "featured": false
  },
@@ -4371,7 +5019,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/takke/DataStats",
   "website": "",
   "fdroid": "https://f-droid.org/packages/jp.takke.datastats/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/jp-takke-datastats.webp",
   "lastUpdated": "2026-11-17",
   "featured": false
  },
@@ -4389,7 +5037,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ostrya/PresencePublisher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.ostrya.presencepublisher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-ostrya-presencepublisher.webp",
   "lastUpdated": "2026-11-17",
   "featured": false
  },
@@ -4407,7 +5055,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/evilbunny2008/MX3ButtonMapper",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.odiousapps.mx3buttonmapper/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-odiousapps-mx3buttonmapper.webp",
   "lastUpdated": "2026-11-11",
   "featured": false
  },
@@ -4425,7 +5073,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/jrpie/Launcher",
   "website": "https://launcher.jrpie.de",
   "fdroid": "https://f-droid.org/packages/de.jrpie.android.launcher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-jrpie-android-launcher.webp",
   "lastUpdated": "2026-11-11",
   "featured": false
  },
@@ -4443,7 +5091,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/Freeyourgadget/Gadgetbridge",
   "website": "https://gadgetbridge.org/",
   "fdroid": "https://f-droid.org/packages/nodomain.freeyourgadget.gadgetbridge/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/nodomain-freeyourgadget-gadgetbridge.webp",
   "lastUpdated": "2026-11-11",
   "featured": false
  },
@@ -4461,7 +5109,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/gitnex/GitNex",
   "website": "https://gitnex.com",
   "fdroid": "https://f-droid.org/packages/org.mian.gitnex/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-mian-gitnex.webp",
   "lastUpdated": "2026-11-11",
   "featured": false
  },
@@ -4479,7 +5127,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/EtchDroid/EtchDroid",
   "website": "https://etchdroid.app/",
   "fdroid": "https://f-droid.org/packages/eu.depau.etchdroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/eu-depau-etchdroid.webp",
   "lastUpdated": "2026-11-09",
   "featured": false
  },
@@ -4497,8 +5145,26 @@ LP.data.addMobileApps([
   "source": "https://github.com/EXALAB/AnLinux-Adfree",
   "website": "https://exalab.github.io/",
   "fdroid": "https://f-droid.org/packages/exa.lnx.a/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/exa-lnx-a.webp",
   "lastUpdated": "2026-11-09",
+  "featured": false
+ },
+ {
+  "id": "io-homeassistant-companion-android-minimal",
+  "package": "io.homeassistant.companion.android.minimal",
+  "name": "Home Assistant",
+  "nameTr": "Home Assistant",
+  "categoryId": "life",
+  "summary": {
+   "tr": "Home Assistant örneğinizdeki tüm akıllı ev cihazlarını kontrol etmenizi sağlar.",
+   "en": "Control all your devices in your Home Assistant instance."
+  },
+  "license": "Apache-2.0",
+  "source": "https://github.com/home-assistant/android",
+  "website": "https://companion.home-assistant.io/",
+  "fdroid": "https://f-droid.org/packages/io.homeassistant.companion.android.minimal/",
+  "icon": "/assets/img/mobile/apps/io-homeassistant-companion-android-minimal.webp",
+  "lastUpdated": "2026-11-06",
   "featured": false
  },
  {
@@ -4533,7 +5199,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/osmandapp/Osmand",
   "website": "https://osmand.net",
   "fdroid": "https://f-droid.org/packages/net.osmand.plus/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-osmand-plus.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4551,7 +5217,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/MarcusWolschon/osmeditor4android",
   "website": "http://vespucci.io/",
   "fdroid": "https://f-droid.org/packages/de.blau.android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-blau-android.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -4569,7 +5235,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/iSoron/uhabits",
   "website": "https://github.com/iSoron/uhabits/wiki",
   "fdroid": "https://f-droid.org/packages/org.isoron.uhabits/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-isoron-uhabits.webp",
   "lastUpdated": "2026-10-25",
   "featured": false
  },
@@ -4587,7 +5253,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/OpenTracksApp/OpenTracks",
   "website": "https://OpenTracksApp.com",
   "fdroid": "https://f-droid.org/packages/de.dennisguse.opentracks/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-dennisguse-opentracks.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4605,7 +5271,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/enjoyingfoss/feeel",
   "website": "https://gitlab.com/enjoyingfoss/feeel/wikis",
   "fdroid": "https://f-droid.org/packages/com.enjoyingfoss.feeel/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-enjoyingfoss-feeel.webp",
   "lastUpdated": "2022-11-24",
   "featured": false
  },
@@ -4623,7 +5289,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/yairm210/Unciv",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.unciv.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-unciv-app.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -4641,7 +5307,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/abrensch/brouter",
   "website": "https://brouter.de/brouter",
   "fdroid": "https://f-droid.org/packages/btools.routingapp/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/btools-routingapp.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -4659,7 +5325,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/nextcloud/android",
   "website": "https://nextcloud.com",
   "fdroid": "https://f-droid.org/packages/com.nextcloud.android.beta/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-nextcloud-android-beta.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -4677,7 +5343,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/cortig00/OpenJump",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.openjump.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-openjump-app.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -4695,7 +5361,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/MihrabHQ/Mihrab",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.prayer_times/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-prayer-times.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -4713,7 +5379,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/jenspfahl/hylex",
   "website": "https://hylex.jepfa.de",
   "fdroid": "https://f-droid.org/packages/de.jepfa.hyle_x/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-jepfa-hyle-x.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -4731,7 +5397,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Pygmalion69/OpenTopoMapViewer",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.nitri.opentopo/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-nitri-opentopo.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -4749,7 +5415,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/NextPush/nextpush-android",
   "website": "https://unifiedpush.org/",
   "fdroid": "https://f-droid.org/packages/org.unifiedpush.distributor.nextpush/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-unifiedpush-distributor-nextpush.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -4767,7 +5433,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/woheller69/gptassist",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.woheller69.gptassist/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-woheller69-gptassist.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -4785,7 +5451,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/woheller69/whoBIRD",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.woheller69.whobird/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-woheller69-whobird.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -4803,7 +5469,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/onestepb/dart-checker",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.DartChecker/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-dartchecker.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4821,7 +5487,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/OpenTracksApp/OpenTracks",
   "website": "https://OpenTracksApp.com",
   "fdroid": "https://f-droid.org/packages/de.dennisguse.opentracks.playstore/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-dennisguse-opentracks-playstore.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4839,7 +5505,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/streetcomplete/StreetComplete",
   "website": "https://github.com/streetcomplete/StreetComplete/wiki",
   "fdroid": "https://f-droid.org/packages/de.westnordost.streetcomplete/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-westnordost-streetcomplete.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4857,7 +5523,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/richsmith/sexytopo",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.hwyl.sexytopo/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-hwyl-sexytopo.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4875,7 +5541,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/JohnLines/mediclog",
   "website": "https://github.com/JohnLines/mediclog/wiki",
   "fdroid": "https://f-droid.org/packages/org.paladyn.mediclog/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-paladyn-mediclog.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4893,7 +5559,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/hrydgard/ppsspp",
   "website": "https://www.ppsspp.org/",
   "fdroid": "https://f-droid.org/packages/org.ppsspp.ppsspp/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-ppsspp-ppsspp.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4911,7 +5577,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/23rd/Scrib",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.scrib.transcriber/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-scrib-transcriber.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4929,7 +5595,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/woheller69/ttsengine",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.woheller69.ttsengine/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-woheller69-ttsengine.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4947,7 +5613,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/XCSoar/XCSoar",
   "website": "https://www.xcsoar.org",
   "fdroid": "https://f-droid.org/packages/org.xcsoar/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-xcsoar.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4965,7 +5631,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/ninelima/kwikEFIS",
   "website": "https://ninelima.org/efis/",
   "fdroid": "https://f-droid.org/packages/player.efis.pfd/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/player-efis-pfd.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -4983,7 +5649,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/AshkanRafiee/Libre-Contacts-Backup",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.ashkanrafiee.librecontactsbackup/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-ashkanrafiee-librecontactsbackup.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -5001,7 +5667,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/sky-map-team/stardroid",
   "website": "https://sky-map-team.github.io/stardroid/",
   "fdroid": "https://f-droid.org/packages/com.google.android.stardroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-google-android-stardroid.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -5019,7 +5685,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/oliexdev/openScale",
   "website": "https://github.com/oliexdev/openScale/wiki",
   "fdroid": "https://f-droid.org/packages/com.health.openscale/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-health-openscale.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -5037,7 +5703,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/PaulWoitaschek/Voice",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.ph1b.audiobook/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-ph1b-audiobook.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -5055,7 +5721,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/brandonp2412/BlockDrop",
   "website": "https://github.com/brandonp2412/BlockDrop",
   "fdroid": "https://f-droid.org/packages/com.blockdrop.game/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-blockdrop-game.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -5073,7 +5739,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/aradar46/Mooneva-Cycle-Private-Period-Tracker",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.mooneva.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-mooneva-app.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -5091,7 +5757,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/brandonp2412/Flex",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.presley.flexify/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-presley-flexify.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -5109,7 +5775,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/thefraggle/mapflip",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.goork.mapflip/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-goork-mapflip.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -5127,7 +5793,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mgdx/RoueLibre",
   "website": "https://github.com/mgdx/RoueLibre",
   "fdroid": "https://f-droid.org/packages/io.github.mgdx.rouelibre/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-mgdx-rouelibre.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -5145,7 +5811,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Kr0oked/Compass",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.bobek.compass/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-bobek-compass.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -5163,7 +5829,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/kirilan/SoloForge",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.kbul.spicycrab/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-kbul-spicycrab.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -5181,7 +5847,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/kylecorry31/Trail-Sense",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.kylecorry.trail_sense/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-kylecorry-trail-sense.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -5199,7 +5865,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/phyphox/phyphox-android",
   "website": "https://phyphox.org",
   "fdroid": "https://f-droid.org/packages/de.rwth_aachen.phyphox/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-rwth-aachen-phyphox.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -5217,7 +5883,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/jcarolus/android-chess",
   "website": "https://www.jwtc.nl/",
   "fdroid": "https://f-droid.org/packages/jwtc.android.chess/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/jwtc-android-chess.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -5235,7 +5901,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/crawl/crawl",
   "website": "https://crawl.develz.org/",
   "fdroid": "https://f-droid.org/packages/org.develz.crawl/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-develz-crawl.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -5253,7 +5919,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/navit-gps/navit",
   "website": "https://www.navit-project.org/",
   "fdroid": "https://f-droid.org/packages/org.navitproject.navit/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-navitproject-navit.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -5271,7 +5937,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/llaske/Sugarizer",
   "website": "https://sugarizer.org/",
   "fdroid": "https://f-droid.org/packages/org.olpc_france.sugarizer/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-olpc-france-sugarizer.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -5289,7 +5955,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/PROTO-fish/slashfacts",
   "website": "https://slashfacts.proto.fish",
   "fdroid": "https://f-droid.org/packages/fish.proto.slashfacts/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/fish-proto-slashfacts.webp",
   "lastUpdated": "2026-12-07",
   "featured": false
  },
@@ -5307,7 +5973,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/OpenTracksApp/OSMDashboard",
   "website": "https://OpenTracksApp.com",
   "fdroid": "https://f-droid.org/packages/de.storchp.opentracks.osmplugin/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-storchp-opentracks-osmplugin.webp",
   "lastUpdated": "2026-12-02",
   "featured": false
  },
@@ -5325,7 +5991,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/labexp/osmtracker-android",
   "website": "https://github.com/labexp/osmtracker-android/wiki",
   "fdroid": "https://f-droid.org/packages/net.osmtracker/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-osmtracker.webp",
   "lastUpdated": "2026-12-02",
   "featured": false
  },
@@ -5343,7 +6009,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/shlomif/PySolFC",
   "website": "https://pysolfc.sourceforge.io/",
   "fdroid": "https://f-droid.org/packages/org.lufebe16.pysolfc/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-lufebe16-pysolfc.webp",
   "lastUpdated": "2026-12-02",
   "featured": false
  },
@@ -5361,7 +6027,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/barbeau/gpstest",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.android.gpstest.osmdroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-android-gpstest-osmdroid.webp",
   "lastUpdated": "2026-11-30",
   "featured": false
  },
@@ -5379,7 +6045,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/gvtulder/tessel",
   "website": "https://play.tessel.at/",
   "fdroid": "https://f-droid.org/packages/net.vantulder.tessel/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-vantulder-tessel.webp",
   "lastUpdated": "2026-11-30",
   "featured": false
  },
@@ -5397,7 +6063,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/oeffi/oeffi",
   "website": "https://oeffi.schildbach.de",
   "fdroid": "https://f-droid.org/packages/de.schildbach.oeffi/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-schildbach-oeffi.webp",
   "lastUpdated": "2026-11-28",
   "featured": false
  },
@@ -5415,7 +6081,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mo271/guessaday",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.goltzkiste.guessaday/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-goltzkiste-guessaday.webp",
   "lastUpdated": "2026-11-20",
   "featured": false
  },
@@ -5433,7 +6099,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/AndorsTrailRelease/andors-trail",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.gpl.rpg.AndorsTrail/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-gpl-rpg-andorstrail.webp",
   "lastUpdated": "2026-11-17",
   "featured": false
  },
@@ -5451,7 +6117,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/zenorogue/hyperrogue",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.roguetemple.hyperroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-roguetemple-hyperroid.webp",
   "lastUpdated": "2026-11-11",
   "featured": false
  },
@@ -5469,7 +6135,7 @@ LP.data.addMobileApps([
   "source": "https://invent.kde.org/education/gcompris",
   "website": "",
   "fdroid": "https://f-droid.org/packages/net.gcompris.full/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-gcompris-full.webp",
   "lastUpdated": "2026-09-29",
   "featured": false
  },
@@ -5487,7 +6153,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/stastnypremysl/Mines3D",
   "website": "",
   "fdroid": "https://f-droid.org/packages/cos.premy.mines/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/cos-premy-mines.webp",
   "lastUpdated": "2026-09-16",
   "featured": false
  },
@@ -5505,7 +6171,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/vcmi/vcmi",
   "website": "",
   "fdroid": "https://f-droid.org/packages/is.xyz.vcmi/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/is-xyz-vcmi.webp",
   "lastUpdated": "2026-08-17",
   "featured": false
  },
@@ -5523,7 +6189,7 @@ LP.data.addMobileApps([
   "source": "http://xwords.sourceforge.net/source.php",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.eehouse.android.xw4/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-eehouse-android-xw4.webp",
   "lastUpdated": "2026-07-19",
   "featured": false
  },
@@ -5541,7 +6207,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/dozingcat/Vector-Pinball",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.dozingcatsoftware.bouncy/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-dozingcatsoftware-bouncy.webp",
   "lastUpdated": "2026-07-01",
   "featured": false
  },
@@ -5559,7 +6225,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/flareteam/flare-engine",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.flare.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-flare-app.webp",
   "lastUpdated": "2026-05-27",
   "featured": false
  },
@@ -5613,7 +6279,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/agateau/pixelwheels",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.agateau.tinywheels.android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-agateau-tinywheels-android.webp",
   "lastUpdated": "2025-12-22",
   "featured": false
  },
@@ -5649,7 +6315,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/SecUSo/privacy-friendly-2048",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.secuso.privacyfriendly2048/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-secuso-privacyfriendly2048.webp",
   "lastUpdated": "2025-07-28",
   "featured": false
  },
@@ -5667,7 +6333,7 @@ LP.data.addMobileApps([
   "source": "https://sourceforge.net/p/solitairecg/code",
   "website": "",
   "fdroid": "https://f-droid.org/packages/net.sourceforge.solitaire_cg/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-sourceforge-solitaire-cg.webp",
   "lastUpdated": "2025-05-02",
   "featured": false
  },
@@ -5685,7 +6351,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/ar-/apple-flinger",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.gitlab.ardash.appleflinger.android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-gitlab-ardash-appleflinger-android.webp",
   "lastUpdated": "2025-03-23",
   "featured": false
  },
@@ -5703,7 +6369,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/deepdaikon/Xeonjia/tree/HEAD",
   "website": "",
   "fdroid": "https://f-droid.org/packages/xyz.deepdaikon.xeonjia/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/xyz-deepdaikon-xeonjia.webp",
   "lastUpdated": "2024-11-05",
   "featured": false
  },
@@ -5793,7 +6459,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/deepdaikon/Zoysii/tree/HEAD",
   "website": "",
   "fdroid": "https://f-droid.org/packages/xyz.deepdaikon.zoysii/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/xyz-deepdaikon-zoysii.webp",
   "lastUpdated": "2024-08-26",
   "featured": false
  },
@@ -5811,7 +6477,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/deepdaikon/Quinb/tree/HEAD",
   "website": "",
   "fdroid": "https://f-droid.org/packages/xyz.deepdaikon.quinb/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/xyz-deepdaikon-quinb.webp",
   "lastUpdated": "2024-08-26",
   "featured": false
  },
@@ -5829,7 +6495,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/retrowars/retrowars",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.serwylo.retrowars/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-serwylo-retrowars.webp",
   "lastUpdated": "2024-08-21",
   "featured": false
  },
@@ -5865,7 +6531,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/emileb/Freedoom-for-Android",
   "website": "",
   "fdroid": "https://f-droid.org/packages/net.nullsum.freedoom/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-nullsum-freedoom.webp",
   "lastUpdated": "2024-05-14",
   "featured": false
  },
@@ -5901,7 +6567,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/alaskalinuxuser/app_JustChess",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.alaskalinuxuser.justchess/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-alaskalinuxuser-justchess.webp",
   "lastUpdated": "2023-10-20",
   "featured": false
  },
@@ -5919,7 +6585,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/SecUSo/privacy-friendly-solitaire",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.secuso.privacyfriendlysolitaire/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-secuso-privacyfriendlysolitaire.webp",
   "lastUpdated": "2023-10-08",
   "featured": false
  },
@@ -5955,7 +6621,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/ar-/lato",
   "website": "",
   "fdroid": "https://f-droid.org/packages/ardash.lato/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/ardash-lato.webp",
   "lastUpdated": "2023-06-25",
   "featured": false
  },
@@ -5973,7 +6639,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ligi/gobandroid-ai-gnugo",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.ligi.gobandroidhd.ai.gnugo/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-ligi-gobandroidhd-ai-gnugo.webp",
   "lastUpdated": "2023-02-09",
   "featured": false
  },
@@ -6027,7 +6693,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/jpriebe/hotdeath",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.smorgasbork.hotdeath/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-smorgasbork-hotdeath.webp",
   "lastUpdated": "2022-01-07",
   "featured": false
  },
@@ -6045,7 +6711,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/KaeruCT/GLXY",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.kaeruct.glxy/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-kaeruct-glxy.webp",
   "lastUpdated": "2021-07-05",
   "featured": false
  },
@@ -6063,7 +6729,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/lufte/lona",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.lufte.lona/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-lufte-lona.webp",
   "lastUpdated": "2021-04-23",
   "featured": false
  },
@@ -6081,7 +6747,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Webierta/ahorcandroid",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.ahorcado/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-ahorcado.webp",
   "lastUpdated": "2021-04-23",
   "featured": false
  },
@@ -6099,7 +6765,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/EasyRPG/Player",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.easyrpg.player/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-easyrpg-player.webp",
   "lastUpdated": "2021-02-21",
   "featured": false
  },
@@ -6117,7 +6783,7 @@ LP.data.addMobileApps([
   "source": "http://git.artsoft.org/rocksndiamonds.git",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.artsoft.rocksndiamonds/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-artsoft-rocksndiamonds.webp",
   "lastUpdated": "2021-01-12",
   "featured": false
  },
@@ -6153,7 +6819,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/asmw/sudokunst/-/tree/master",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.asmw.sudokunst/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-asmw-sudokunst.webp",
   "lastUpdated": "2020-08-31",
   "featured": false
  },
@@ -6171,7 +6837,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/subchannel13/EnchantedFortress",
   "website": "",
   "fdroid": "https://f-droid.org/packages/hr.kravarscan.enchantedfortress/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/hr-kravarscan-enchantedfortress.webp",
   "lastUpdated": "2020-08-10",
   "featured": false
  },
@@ -6189,7 +6855,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Reepeecheep/NumberGuesser",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.numguesser.tonio_rpchp.numberguesser/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-numguesser-tonio-rpchp-numberguesser.webp",
   "lastUpdated": "2020-06-20",
   "featured": false
  },
@@ -6207,7 +6873,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/drodin/TuxRider",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.drodin.tuxrider/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-drodin-tuxrider.webp",
   "lastUpdated": "2020-05-02",
   "featured": false
  },
@@ -6225,7 +6891,7 @@ LP.data.addMobileApps([
   "source": "https://archive.softwareheritage.org/browse/origin/https://github.com/OpenMW/android-port/directory/",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.libopenmw.openmw/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-libopenmw-openmw.webp",
   "lastUpdated": "2020-02-29",
   "featured": false
  },
@@ -6243,7 +6909,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/tube42/9p",
   "website": "",
   "fdroid": "https://f-droid.org/packages/se.tube42.p9.android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/se-tube42-p9-android.webp",
   "lastUpdated": "2019-12-03",
   "featured": false
  },
@@ -6261,7 +6927,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/og8org/1tox",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.og8.a1tox/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-og8-a1tox.webp",
   "lastUpdated": "2019-09-05",
   "featured": false
  },
@@ -6279,7 +6945,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Rohithkvsp/Form-N-Fun",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.formfun/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-formfun.webp",
   "lastUpdated": "2019-05-21",
   "featured": false
  },
@@ -6297,8 +6963,26 @@ LP.data.addMobileApps([
   "source": "https://github.com/VelbazhdSoftwareLLC/vitosha-blackjack",
   "website": "",
   "fdroid": "https://f-droid.org/packages/eu.veldsoft.vitosha.blackjack/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/eu-veldsoft-vitosha-blackjack.webp",
   "lastUpdated": "2019-05-02",
+  "featured": false
+ },
+ {
+  "id": "com-ichi2-anki",
+  "package": "com.ichi2.anki",
+  "name": "AnkiDroid: Flashcards",
+  "nameTr": "AnkiDroid: Flashcards",
+  "categoryId": "education",
+  "summary": {
+   "tr": "Aralıklı tekrar yöntemiyle ezber kartları oluşturup çalışabileceğiniz Anki mobil istemcisi.",
+   "en": "Memorize anything with spaced repetition flashcards on AnkiDroid."
+  },
+  "license": "AGPL-3.0-or-later",
+  "source": "https://github.com/ankidroid/Anki-Android",
+  "website": "https://ankidroid.org/docs/help.html",
+  "fdroid": "https://f-droid.org/packages/com.ichi2.anki/",
+  "icon": "/assets/img/mobile/apps/com-ichi2-anki.webp",
+  "lastUpdated": "2026-10-29",
   "featured": false
  },
  {
@@ -6351,7 +7035,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/blastrock/kakugo",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.kaqui/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-kaqui.webp",
   "lastUpdated": "2026-10-27",
   "featured": false
  },
@@ -6369,7 +7053,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/epinez/Energize/",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.flasskamp.energize/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-flasskamp-energize.webp",
   "lastUpdated": "2026-10-22",
   "featured": false
  },
@@ -6387,7 +7071,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/caarmen/poet-assistant",
   "website": "",
   "fdroid": "https://f-droid.org/packages/ca.rmen.android.poetassistant/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/ca-rmen-android-poetassistant.webp",
   "lastUpdated": "2026-10-15",
   "featured": false
  },
@@ -6405,7 +7089,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/c-base/c-beam-droid",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.c_base.c_beam/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-c-base-c-beam.webp",
   "lastUpdated": "2026-10-01",
   "featured": false
  },
@@ -6423,7 +7107,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/aeri/Nihonoari-App",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.LAPARCELA.nihonoari/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-laparcela-nihonoari.webp",
   "lastUpdated": "2026-09-29",
   "featured": false
  },
@@ -6441,7 +7125,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mannd/morbidmeter-android",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.epstudios.morbidmeter/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-epstudios-morbidmeter.webp",
   "lastUpdated": "2026-08-12",
   "featured": false
  },
@@ -6477,7 +7161,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/helloworld1/AnyMemo",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.liberty.android.fantastischmemo/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-liberty-android-fantastischmemo.webp",
   "lastUpdated": "2026-05-29",
   "featured": false
  },
@@ -6495,7 +7179,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/demokratie-live/democracy-client",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.democracydeutschland.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-democracydeutschland-app.webp",
   "lastUpdated": "2026-04-30",
   "featured": false
  },
@@ -6513,7 +7197,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/BOINC/boinc",
   "website": "",
   "fdroid": "https://f-droid.org/packages/edu.berkeley.boinc/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/edu-berkeley-boinc.webp",
   "lastUpdated": "2026-03-26",
   "featured": false
  },
@@ -6549,7 +7233,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mkulesh/microMathematics",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.mkulesh.micromath.plus/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-mkulesh-micromath-plus.webp",
   "lastUpdated": "2026-03-01",
   "featured": false
  },
@@ -6567,7 +7251,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/fossasia/pslab-app",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.pslab/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-pslab.webp",
   "lastUpdated": "2025-09-08",
   "featured": false
  },
@@ -6639,7 +7323,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/bpeel/prevo",
   "website": "",
   "fdroid": "https://f-droid.org/packages/uk.co.busydoingnothing.prevo/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/uk-co-busydoingnothing-prevo.webp",
   "lastUpdated": "2025-05-02",
   "featured": false
  },
@@ -6693,7 +7377,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/forzzzzz/Calculator-You",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.marktka.calculatorYou/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-marktka-calculatoryou.webp",
   "lastUpdated": "2025-01-22",
   "featured": false
  },
@@ -6747,7 +7431,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ManeraKai/simplytranslate_mobile",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.simplytranslate_mobile/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-simplytranslate-mobile.webp",
   "lastUpdated": "2024-04-12",
   "featured": false
  },
@@ -6801,7 +7485,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/artyommironov/nanji",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.kazufukurou.nanji/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-kazufukurou-nanji.webp",
   "lastUpdated": "2023-12-01",
   "featured": false
  },
@@ -6837,7 +7521,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/eoineoineoin/ecwt",
   "website": "",
   "fdroid": "https://f-droid.org/packages/es.eoinrul.ecwt/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/es-eoinrul-ecwt.webp",
   "lastUpdated": "2023-05-31",
   "featured": false
  },
@@ -6927,7 +7611,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Softcatala/TraductorSoftcatalaAndroid",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.softcatala.traductor/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-softcatala-traductor.webp",
   "lastUpdated": "2021-06-30",
   "featured": false
  },
@@ -6945,7 +7629,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mathbellev/StdAtmosphere",
   "website": "",
   "fdroid": "https://f-droid.org/packages/fr.bellev.stdatmosphere/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/fr-bellev-stdatmosphere.webp",
   "lastUpdated": "2021-06-18",
   "featured": false
  },
@@ -6963,7 +7647,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/gschwind/fiddle-assistant",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.github.gschwind.fiddle_assistant/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-github-gschwind-fiddle-assistant.webp",
   "lastUpdated": "2021-02-17",
   "featured": false
  },
@@ -6981,7 +7665,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/boxedtoast/vortaro",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.mcxa.vortaro/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-mcxa-vortaro.webp",
   "lastUpdated": "2020-10-19",
   "featured": false
  },
@@ -6999,7 +7683,7 @@ LP.data.addMobileApps([
   "source": "https://0xacab.org/jfriedli/your-rights-bern",
   "website": "",
   "fdroid": "https://f-droid.org/packages/ch.gassenarbeit.bern.your.rights/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/ch-gassenarbeit-bern-your-rights.webp",
   "lastUpdated": "2020-08-31",
   "featured": false
  },
@@ -7017,7 +7701,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/allgood/OpenNoteScanner",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.todobom.opennotescanner/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-todobom-opennotescanner.webp",
   "lastUpdated": "2020-07-25",
   "featured": false
  },
@@ -7035,7 +7719,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/EvanRespaut/Equate",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.llamacorp.equate/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-llamacorp-equate.webp",
   "lastUpdated": "2020-06-04",
   "featured": false
  },
@@ -7053,7 +7737,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/dgoodmaniii/dozencalc/tree/HEAD",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.example.dozencalc/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-example-dozencalc.webp",
   "lastUpdated": "2020-05-02",
   "featured": false
  },
@@ -7071,7 +7755,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/eriknellessen/user-controlled-decryption-operations",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.nellessen.usercontrolleddecryptionoperations/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-nellessen-usercontrolleddecryptionoperations.webp",
   "lastUpdated": "2019-04-06",
   "featured": false
  },
@@ -7089,7 +7773,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/JakubNeukirch/progress-tracker/tree/HEAD",
   "website": "",
   "fdroid": "https://f-droid.org/packages/pl.kuben.progressapp/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/pl-kuben-progressapp.webp",
   "lastUpdated": "2019-03-17",
   "featured": false
  },
@@ -7107,7 +7791,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/jkennethcarino/AnkiEditor",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.jkcarino.ankieditor/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-jkcarino-ankieditor.webp",
   "lastUpdated": "2019-02-05",
   "featured": false
  },
@@ -7125,7 +7809,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/seiba/PrivacyHelper",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.privacyhelper/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-privacyhelper.webp",
   "lastUpdated": "2019-01-13",
   "featured": false
  },
@@ -7143,7 +7827,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/blocklink-it/pigrid-companion-app",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.blocklink.pigrid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-blocklink-pigrid.webp",
   "lastUpdated": "2019-01-13",
   "featured": false
  },
@@ -7161,7 +7845,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/gbarre/xiaExpressAndroid",
   "website": "",
   "fdroid": "https://f-droid.org/packages/fr.ac_versailles.dane.xiaexpress/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/fr-ac-versailles-dane-xiaexpress.webp",
   "lastUpdated": "2018-11-29",
   "featured": false
  },
@@ -7179,7 +7863,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/lllllT/AtmosphereLogger",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.tamanegi.atmosphere/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-tamanegi-atmosphere.webp",
   "lastUpdated": "2018-11-17",
   "featured": false
  },
@@ -7197,7 +7881,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/quaap/Primary",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.quaap.primary/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-quaap-primary.webp",
   "lastUpdated": "2018-08-22",
   "featured": false
  },
@@ -7233,7 +7917,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/gnu-taler/taler-android/",
   "website": "",
   "fdroid": "https://f-droid.org/packages/net.taler.merchantpos/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-taler-merchantpos.webp",
   "lastUpdated": "2026-10-12",
   "featured": false
  },
@@ -7251,7 +7935,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/peercoin/peercoin_flutter",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.coinerella.peercoin/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-coinerella-peercoin.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7269,7 +7953,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/bitcoin-wallet/bitcoin-wallet",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.schildbach.wallet/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-schildbach-wallet.webp",
   "lastUpdated": "2026-04-27",
   "featured": false
  },
@@ -7323,7 +8007,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/sal0max/currencies",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.salomax.currencies/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-salomax-currencies.webp",
   "lastUpdated": "2025-07-24",
   "featured": false
  },
@@ -7341,7 +8025,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/Chaosdorf/meteroid",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.chaosdorf.meteroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-chaosdorf-meteroid.webp",
   "lastUpdated": "2025-06-15",
   "featured": false
  },
@@ -7413,7 +8097,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/AndreAle94/moneywallet",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.oriondev.moneywallet/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-oriondev-moneywallet.webp",
   "lastUpdated": "2021-11-15",
   "featured": false
  },
@@ -7431,7 +8115,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/EmmanuelMess/Simple-Accounting",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.emmanuelmess.simpleaccounting/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-emmanuelmess-simpleaccounting.webp",
   "lastUpdated": "2021-06-16",
   "featured": false
  },
@@ -7449,7 +8133,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/pokkst/crescentcash",
   "website": "",
   "fdroid": "https://f-droid.org/packages/app.crescentcash.src/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/app-crescentcash-src.webp",
   "lastUpdated": "2020-06-20",
   "featured": false
  },
@@ -7467,7 +8151,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/bradyt/cone",
   "website": "",
   "fdroid": "https://f-droid.org/packages/info.tangential.cone/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/info-tangential-cone.webp",
   "lastUpdated": "2020-03-12",
   "featured": false
  },
@@ -7485,7 +8169,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/koelleChristian/trickytripper",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.koelle.christian.trickytripper/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-koelle-christian-trickytripper.webp",
   "lastUpdated": "2020-01-29",
   "featured": false
  },
@@ -7503,7 +8187,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/greenaddress/abcore",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.greenaddress.abcore/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-greenaddress-abcore.webp",
   "lastUpdated": "2019-12-20",
   "featured": false
  },
@@ -7521,7 +8205,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/cfabio/AltcoinPrices/tree/HEAD",
   "website": "",
   "fdroid": "https://f-droid.org/packages/eu.uwot.fabio.altcoinprices/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/eu-uwot-fabio-altcoinprices.webp",
   "lastUpdated": "2019-07-05",
   "featured": false
  },
@@ -7539,7 +8223,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/pmiddend/piggybudget",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.php_tech.piggybudget/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-php-tech-piggybudget.webp",
   "lastUpdated": "2019-03-17",
   "featured": false
  },
@@ -7557,7 +8241,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/raedahgroup/simple-decred-widget",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.simpledecredwidget/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-simpledecredwidget.webp",
   "lastUpdated": "2019-01-15",
   "featured": false
  },
@@ -7575,7 +8259,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ElijaxApps-org/android-xmrig-miner/",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.elijaxapps.androidxmrigminer/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-elijaxapps-androidxmrigminer.webp",
   "lastUpdated": "2018-11-11",
   "featured": false
  },
@@ -7593,7 +8277,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/mvgorcum/minedmonero",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.vgorcum.minedmonero/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-vgorcum-minedmonero.webp",
   "lastUpdated": "2018-02-28",
   "featured": false
  },
@@ -7611,7 +8295,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/hwki/SimpleBitcoinWidget",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.brentpanther.litecoinwidget/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-brentpanther-litecoinwidget.webp",
   "lastUpdated": "2018-01-15",
   "featured": false
  },
@@ -7629,7 +8313,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/hwki/SimpleBitcoinWidget",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.brentpanther.ethereumwidget/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-brentpanther-ethereumwidget.webp",
   "lastUpdated": "2018-01-15",
   "featured": false
  },
@@ -7647,7 +8331,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/tmendes/FoodScaleDroid",
   "website": "",
   "fdroid": "https://f-droid.org/packages/tmendes.com.analyticalbalancedroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/tmendes-com-analyticalbalancedroid.webp",
   "lastUpdated": "2017-02-24",
   "featured": false
  },
@@ -7665,7 +8349,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/freitagsrunde/k4ever-android",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.k4ever.k4android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-k4ever-k4android.webp",
   "lastUpdated": "2017-01-11",
   "featured": false
  },
@@ -7683,7 +8367,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/drpout/boilr",
   "website": "",
   "fdroid": "https://f-droid.org/packages/mobi.boilr.boilr/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/mobi-boilr-boilr.webp",
   "lastUpdated": "2017-01-02",
   "featured": false
  },
@@ -7701,7 +8385,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/spesmilo/electrum",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.electrum.electrum/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-electrum-electrum.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7719,7 +8403,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/SeineEloquenz/quits",
   "website": "",
   "fdroid": "https://f-droid.org/packages/nz.eloque.quits/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/nz-eloque-quits.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7737,7 +8421,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/SeineEloquenz/fosswallet",
   "website": "",
   "fdroid": "https://f-droid.org/packages/nz.eloque.foss_wallet/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/nz-eloque-foss-wallet.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7755,7 +8439,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/pintofi/beanbook",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.pintofi.beanbook.expert/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-pintofi-beanbook-expert.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7773,7 +8457,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/PerFermat/KMySync",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.spahr.ausgaben/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-spahr-ausgaben.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7791,7 +8475,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/sidhant947/Sikka",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.sidhant.sikka/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-sidhant-sikka.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7809,7 +8493,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Limecore-Studio/nexus-command-center",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.limecore.nexus/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-limecore-nexus.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7827,7 +8511,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/invoiceninja/flutter",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.invoiceninja.admin/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-invoiceninja-admin.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7845,7 +8529,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/gorunjinian/MetroVault",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.gorunjinian.metrovault/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-gorunjinian-metrovault.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7863,7 +8547,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/emavgl/oinkoin",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.github.emavgl.piggybankpro/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-github-emavgl-piggybankpro.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7881,7 +8565,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/gemwalletcom/wallet",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.gemwallet.android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-gemwallet-android.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7899,7 +8583,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/zodl-inc/zodl-android",
   "website": "",
   "fdroid": "https://f-droid.org/packages/co.electriccoin.zcash.foss/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/co-electriccoin-zcash-foss.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7917,7 +8601,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/APECSdev/sidecoin",
   "website": "",
   "fdroid": "https://f-droid.org/packages/app.sidecoin/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/app-sidecoin.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -7935,7 +8619,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/rfmariano/denaro",
   "website": "",
   "fdroid": "https://f-droid.org/packages/it.rfmariano.denaro/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/it-rfmariano-denaro.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -7953,7 +8637,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/herrerad85/tallybook",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.herrerad85.tallybook/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-herrerad85-tallybook.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -7971,7 +8655,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/calca/caravella",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.caravella.egm/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-caravella-egm.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -7989,7 +8673,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/sidhant947/Wallet",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.sidhant.wallet/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-sidhant-wallet.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8007,7 +8691,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/appmonster007/OssWallet",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.osscabinet.ossWallet/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-osscabinet-osswallet.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8025,7 +8709,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/NeatCode-Labs/TabGreater",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.neatcode.tabgreater/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-neatcode-tabgreater.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8043,7 +8727,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/4the-people-media-group/MileLog",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.milelog/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-milelog.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8061,7 +8745,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/finanplus-web/finan_plus_android",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.finanplus/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-finanplus.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8079,7 +8763,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/AshkanRafiee/balance",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.ashkanrafiee.balance/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-ashkanrafiee-balance.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8097,7 +8781,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/Ladefuchs/ladefuchs-react-native",
   "website": "",
   "fdroid": "https://f-droid.org/packages/app.ladefuchs.android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/app-ladefuchs-android.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8115,7 +8799,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/zfdang/zSMTH-Android",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.zfdang.zsmth_android/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-zfdang-zsmth-android.webp",
   "lastUpdated": "2026-10-14",
   "featured": false
  },
@@ -8133,7 +8817,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ArtifexSoftware/mupdf-android-viewer",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.artifex.mupdf.viewer.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-artifex-mupdf-viewer-app.webp",
   "lastUpdated": "2026-09-27",
   "featured": false
  },
@@ -8151,7 +8835,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ArtifexSoftware/mupdf-android-viewer-mini",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.artifex.mupdf.mini.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-artifex-mupdf-mini-app.webp",
   "lastUpdated": "2026-09-27",
   "featured": false
  },
@@ -8169,7 +8853,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mohamedaminelouati/Feedora",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.mohamedaminelouati.feedora/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-mohamedaminelouati-feedora.webp",
   "lastUpdated": "2026-09-20",
   "featured": false
  },
@@ -8187,7 +8871,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Justwen/NGA-CLIENT-VER-OPEN-SOURCE",
   "website": "",
   "fdroid": "https://f-droid.org/packages/gov.anzong.androidnga/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/gov-anzong-androidnga.webp",
   "lastUpdated": "2026-09-03",
   "featured": false
  },
@@ -8205,7 +8889,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/nilsbraden/ttrss-reader-fork",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.ttrssreader/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-ttrssreader.webp",
   "lastUpdated": "2026-08-12",
   "featured": false
  },
@@ -8223,7 +8907,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mofosyne/tagdrop",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.github.mofosyne.tagdrop/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-github-mofosyne-tagdrop.webp",
   "lastUpdated": "2026-08-10",
   "featured": false
  },
@@ -8241,7 +8925,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/koreader/koreader",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.koreader.launcher.fdroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-koreader-launcher-fdroid.webp",
   "lastUpdated": "2026-08-03",
   "featured": false
  },
@@ -8259,7 +8943,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Ashinch/ReadYou",
   "website": "",
   "fdroid": "https://f-droid.org/packages/me.ash.reader/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/me-ash-reader.webp",
   "lastUpdated": "2026-06-04",
   "featured": false
  },
@@ -8277,7 +8961,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/MBach/LeMondeRssReader",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.mbach.lemonde/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-mbach-lemonde.webp",
   "lastUpdated": "2026-05-07",
   "featured": false
  },
@@ -8403,7 +9087,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ajlyon/zandy",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.gimranov.zandy.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-gimranov-zandy-app.webp",
   "lastUpdated": "2021-04-09",
   "featured": false
  },
@@ -8421,7 +9105,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/jfcolom/rosary",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.example.rosary/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-example-rosary.webp",
   "lastUpdated": "2020-07-07",
   "featured": false
  },
@@ -8439,7 +9123,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mschlauch/comfortreader",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.mschlauch.comfortreader/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-mschlauch-comfortreader.webp",
   "lastUpdated": "2020-01-03",
   "featured": false
  },
@@ -8457,7 +9141,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/kevinhinterlong/archwiki-viewer",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.jtmcn.archwiki.viewer/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-jtmcn-archwiki-viewer.webp",
   "lastUpdated": "2019-12-04",
   "featured": false
  },
@@ -8475,7 +9159,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/harisont/Librery",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.example.harisont.librery/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-example-harisont-librery.webp",
   "lastUpdated": "2019-01-25",
   "featured": false
  },
@@ -8493,7 +9177,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/nikhiljha/lobsters-app/tree/HEAD",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.nikhiljha.lobstersapp/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-nikhiljha-lobstersapp.webp",
   "lastUpdated": "2018-09-14",
   "featured": false
  },
@@ -8511,7 +9195,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/francescosoave/TIS_android",
   "website": "",
   "fdroid": "https://f-droid.org/packages/italian.said.fran.theitaliansaid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/italian-said-fran-theitaliansaid.webp",
   "lastUpdated": "2017-07-18",
   "featured": false
  },
@@ -8529,7 +9213,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/HugoGresse/Anecdote",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.gresse.hugo.anecdote/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-gresse-hugo-anecdote.webp",
   "lastUpdated": "2017-05-06",
   "featured": false
  },
@@ -8547,7 +9231,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/ssb22/pinyin-web-and-epub",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.ucam.ssb22.pinyinfdroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-ucam-ssb22-pinyinfdroid.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -8565,7 +9249,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/floccusaddon/floccus",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.handmadeideas.floccus/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-handmadeideas-floccus.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -8583,7 +9267,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Swappppy/Openshelf",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.ftena.openshelf/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-ftena-openshelf.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -8601,7 +9285,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/kotchwane/Arkitekturo",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.kotchwane.arkitekturo/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-kotchwane-arkitekturo.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -8619,7 +9303,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Volksverpetzer/vvp_app",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.volksverpetzer.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-volksverpetzer-app.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -8637,7 +9321,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/doen1el/calibre-web-companion",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.doen1el.calibreWebCompanion/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-doen1el-calibrewebcompanion.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -8655,7 +9339,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/vayun-mathur/Modern-Apps",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.vayunmathur.pdf/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-vayunmathur-pdf.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -8673,7 +9357,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ferlagod/Rocinante",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.ferlagod.rocinante/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-ferlagod-rocinante.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -8691,7 +9375,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/rh-id/a-news-provider",
   "website": "",
   "fdroid": "https://f-droid.org/packages/m.co.rh.id.a_news_provider/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/m-co-rh-id-a-news-provider.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8709,7 +9393,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/vitofico/quire",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.theficos.quire/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-theficos-quire.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8727,7 +9411,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/gurov/brevier",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.gurov.brevier/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-gurov-brevier.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8745,7 +9429,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/die-tageszeitung/taz-neo",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.taz.android.app.free/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-taz-android-app-free.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8763,7 +9447,7 @@ LP.data.addMobileApps([
   "source": "https://sourceforge.net/p/videlibri/code/ci/default/tree/",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.benibela.videlibri/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-benibela-videlibri.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8781,7 +9465,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/pilcrowmd/pilcrow",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.pilcrowmd/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-pilcrowmd.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8799,7 +9483,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Nyancat-Labs/whisper_feed",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.nyancatlabs.whisper/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-nyancatlabs-whisper.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8817,7 +9501,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/LiveFastEatTrashRaccoon/RaccoonForFriendica",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.livefast.eattrash.raccoonforfriendica/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-livefast-eattrash-raccoonforfriendica.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8835,7 +9519,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/hicorenational/apps-android-wikipedia",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.hicorenational.wikipedia/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-hicorenational-wikipedia.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8853,7 +9537,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/thekester/Droidrops",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.droidrops.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-droidrops-app.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8871,7 +9555,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/chmouel/liseur",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.chmouel.liseur/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-chmouel-liseur.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8889,7 +9573,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/walterfr/jotdown-android",
   "website": "",
   "fdroid": "https://f-droid.org/packages/br.com.jotdown/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/br-com-jotdown.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8907,7 +9591,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/spandan-kumar/PageDrop",
   "website": "",
   "fdroid": "https://f-droid.org/packages/app.pagedrop/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/app-pagedrop.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -8925,7 +9609,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/max-kammerer/orion-viewer",
   "website": "",
   "fdroid": "https://f-droid.org/packages/universe.constellation.orion.viewer/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/universe-constellation-orion-viewer.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -8943,7 +9627,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/kotchwane/bona-vortaro",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.kotchwane.bonavortaro/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-kotchwane-bonavortaro.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -8961,7 +9645,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ShrekBytes/waqfah",
   "website": "",
   "fdroid": "https://f-droid.org/packages/dev.shrekbytes.waqfah.fdroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-shrekbytes-waqfah-fdroid.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -8979,7 +9663,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Karna14314/Pdf_Tools",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.yourname.pdftoolkit/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-yourname-pdftoolkit.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -8997,7 +9681,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/SchweGELBin/OpenBible2",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.schwegelbin.openbible/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-schwegelbin-openbible.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -9015,7 +9699,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/tanujnotes/Olauncher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/app.olauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/app-olauncher.webp",
   "lastUpdated": "2026-10-31",
   "featured": false
  },
@@ -9033,7 +9717,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/romannurik/muzei",
   "website": "",
   "fdroid": "https://f-droid.org/packages/net.nurik.roman.muzei/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-nurik-roman-muzei.webp",
   "lastUpdated": "2026-09-09",
   "featured": false
  },
@@ -9051,7 +9735,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/falzonv/discreet-launcher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.vincent_falzon.discreetlauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-vincent-falzon-discreetlauncher.webp",
   "lastUpdated": "2026-04-13",
   "featured": false
  },
@@ -9141,7 +9825,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/markusfisch/WaveLinesWallpaper",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.markusfisch.android.wavelines/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-markusfisch-android-wavelines.webp",
   "lastUpdated": "2026-02-15",
   "featured": false
  },
@@ -9159,7 +9843,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/devmil/PaperLaunch",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.devmil.paperlaunch/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-devmil-paperlaunch.webp",
   "lastUpdated": "2025-12-31",
   "featured": false
  },
@@ -9249,7 +9933,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/TBog/TBLauncher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/rocks.tbog.tblauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/rocks-tbog-tblauncher.webp",
   "lastUpdated": "2024-05-14",
   "featured": false
  },
@@ -9267,7 +9951,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/ForgottenUmbrella/cardboardmuseum",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.example.forgottenumbrella.cardboardmuseum/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-example-forgottenumbrella-cardboardmuseum.webp",
   "lastUpdated": "2024-04-03",
   "featured": false
  },
@@ -9285,7 +9969,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/xphnx/ameixa",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.xphnx.ameixa/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-xphnx-ameixa.webp",
   "lastUpdated": "2024-03-24",
   "featured": false
  },
@@ -9303,7 +9987,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/eboudrant/net.ebt.muzei.miyazaki",
   "website": "",
   "fdroid": "https://f-droid.org/packages/net.ebt.muzei.miyazaki/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-ebt-muzei-miyazaki.webp",
   "lastUpdated": "2021-02-15",
   "featured": false
  },
@@ -9321,7 +10005,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/MalcolmScruggs/CircoIconPack",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.mookie.circo/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-mookie-circo.webp",
   "lastUpdated": "2020-07-29",
   "featured": false
  },
@@ -9339,7 +10023,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/amirzaidi/Launcher3",
   "website": "",
   "fdroid": "https://f-droid.org/packages/amirz.rootless.nexuslauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/amirz-rootless-nexuslauncher.webp",
   "lastUpdated": "2019-09-11",
   "featured": false
  },
@@ -9357,7 +10041,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/iAcn/MBEStyle",
   "website": "",
   "fdroid": "https://f-droid.org/packages/me.iacn.mbestyle/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/me-iacn-mbestyle.webp",
   "lastUpdated": "2019-06-17",
   "featured": false
  },
@@ -9375,7 +10059,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/samsumas/LivingBurger",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.sasehash.burgerwp/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-sasehash-burgerwp.webp",
   "lastUpdated": "2019-06-16",
   "featured": false
  },
@@ -9393,7 +10077,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/tobihille/SeniorLauncher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.nodomain.tobihille.seniorlauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-nodomain-tobihille-seniorlauncher.webp",
   "lastUpdated": "2019-01-08",
   "featured": false
  },
@@ -9411,7 +10095,7 @@ LP.data.addMobileApps([
   "source": "https://git.covolunablu.org/portaloffreedom/MarsWallpaper/tree/HEAD",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.covolunablu.marswallpaper/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-covolunablu-marswallpaper.webp",
   "lastUpdated": "2018-12-01",
   "featured": false
  },
@@ -9429,7 +10113,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/xphnx/icon-request-tool",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.xphnx.iconsubmit/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-xphnx-iconsubmit.webp",
   "lastUpdated": "2018-11-14",
   "featured": false
  },
@@ -9447,7 +10131,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/beli3ver/Paper-FOSS-Theme",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.kn.paper_foss_theme/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-kn-paper-foss-theme.webp",
   "lastUpdated": "2018-09-20",
   "featured": false
  },
@@ -9465,7 +10149,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/materialos/android-icon-pack",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.materialos.icons/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-materialos-icons.webp",
   "lastUpdated": "2018-05-09",
   "featured": false
  },
@@ -9483,7 +10167,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/jruesga/PhotoPhase",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.ruesga.android.wallpapers.photophase/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-ruesga-android-wallpapers-photophase.webp",
   "lastUpdated": "2018-02-20",
   "featured": false
  },
@@ -9501,7 +10185,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/urtxintxa/HexColorTime",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.eneko.hexcolortimewallpaper/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-eneko-hexcolortimewallpaper.webp",
   "lastUpdated": "2017-02-18",
   "featured": false
  },
@@ -9519,7 +10203,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/easwareapps/g2l-gesture-launcher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.easwareapps.g2l/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-easwareapps-g2l.webp",
   "lastUpdated": "2016-11-21",
   "featured": false
  },
@@ -9537,7 +10221,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/scubajeff/lespas",
   "website": "",
   "fdroid": "https://f-droid.org/packages/site.leos.apps.lespas/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/site-leos-apps-lespas.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -9555,7 +10239,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Elnix90/Dragon-Launcher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.elnix.dragonlauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-elnix-dragonlauncher.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -9573,7 +10257,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/krishnanunnir/vulcan-launcher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/dev.vulcanlauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-vulcanlauncher.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -9591,7 +10275,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/adelmonte/victoria-launcher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/dev.victorialauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-victorialauncher.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -9609,7 +10293,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/AndSni/SysReadout-Launcher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.sysreadout.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-sysreadout-app.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -9627,7 +10311,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ontola/searchlauncher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.searchlauncher.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-searchlauncher-app.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -9645,7 +10329,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Galaxy-rio/GraceLauncher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.galaxyrio.gracelauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-galaxyrio-gracelauncher.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -9663,7 +10347,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/braniik/slate",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.braniik.slate/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-braniik-slate.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -9681,7 +10365,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/breezy-weather/breezy-weather",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.breezyweather/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-breezyweather.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9699,7 +10383,7 @@ LP.data.addMobileApps([
   "source": "https://codeberg.org/BW20/last-launcher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/nl.bw20.last_launcher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/nl-bw20-last-launcher.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9717,7 +10401,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/pgaskin/windy",
   "website": "",
   "fdroid": "https://f-droid.org/packages/net.pgaskin.windy/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/net-pgaskin-windy.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9735,7 +10419,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ouj4k2q5/Minlauncher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.ouj4k2q5.minlauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-ouj4k2q5-minlauncher.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9753,7 +10437,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/msbluesnow/Cyclauncher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/dev.msbs.cyclauncher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/dev-msbs-cyclauncher.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9771,7 +10455,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/teja2495/quick-search",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.tk.quicksearch/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-tk-quicksearch.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9789,7 +10473,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/katoaapps/openminilaunch",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.katoaapps.openminilaunch/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-katoaapps-openminilaunch.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9807,7 +10491,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/patelchaitany/focus-launcher",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.focus.launcher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-focus-launcher.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9825,7 +10509,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Arcticons-Team/Arcticons",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.donnnno.arcticons.you/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-donnnno-arcticons-you.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9843,7 +10527,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Arcticons-Team/Arcticons",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.donnnno.arcticons.light/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-donnnno-arcticons-light.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9861,7 +10545,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Arcticons-Team/Arcticons",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.donnnno.arcticons.daynight/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-donnnno-arcticons-daynight.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9879,7 +10563,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Arcticons-Team/Arcticons",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.donnnno.arcticons/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-donnnno-arcticons.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -9897,8 +10581,26 @@ LP.data.addMobileApps([
   "source": "https://github.com/Scandiking/Defang",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.defang.launcher/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-defang-launcher.webp",
   "lastUpdated": "2026-12-20",
+  "featured": false
+ },
+ {
+  "id": "app-alextran-immich",
+  "package": "app.alextran.immich",
+  "name": "Immich",
+  "nameTr": "Immich",
+  "categoryId": "photo",
+  "summary": {
+   "tr": "Kendi sunucunuza yedekleme ve senkronizasyon için Immich mobil istemcisi.",
+   "en": "Client app for the self-hostable Immich photo and video server."
+  },
+  "license": "AGPL-3.0-only",
+  "source": "https://github.com/immich-app/immich",
+  "website": "https://immich.app/",
+  "fdroid": "https://f-droid.org/packages/app.alextran.immich/",
+  "icon": "/assets/img/mobile/apps/app-alextran-immich.webp",
+  "lastUpdated": "2026-12-23",
   "featured": false
  },
  {
@@ -9915,7 +10617,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/toolicious/labler",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.toolicious.labler/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-toolicious-labler.webp",
   "lastUpdated": "2026-09-03",
   "featured": false
  },
@@ -9933,7 +10635,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/SubhamTyagi/android-ocr",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.subhamtyagi.ocr/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-subhamtyagi-ocr.webp",
   "lastUpdated": "2026-08-10",
   "featured": false
  },
@@ -9951,7 +10653,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Catrobat/Paintroid",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.catrobat.paintroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-catrobat-paintroid.webp",
   "lastUpdated": "2026-08-01",
   "featured": false
  },
@@ -9969,7 +10671,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/the3deers/android-3D-model-viewer",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.andresoviedo.dddmodel2/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-andresoviedo-dddmodel2.webp",
   "lastUpdated": "2025-01-06",
   "featured": false
  },
@@ -9987,7 +10689,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Crazy-Marvin/MetadataRemover",
   "website": "",
   "fdroid": "https://f-droid.org/packages/rocks.poopjournal.metadataremover/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/rocks-poopjournal-metadataremover.webp",
   "lastUpdated": "2024-04-20",
   "featured": false
  },
@@ -10005,7 +10707,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/arpruss/sendreduced",
   "website": "",
   "fdroid": "https://f-droid.org/packages/mobi.omegacentauri.SendReduced/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/mobi-omegacentauri-sendreduced.webp",
   "lastUpdated": "2022-09-14",
   "featured": false
  },
@@ -10023,7 +10725,7 @@ LP.data.addMobileApps([
   "source": "https://gitpull.it/source/acrylic-paint/",
   "website": "",
   "fdroid": "https://f-droid.org/packages/anupam.acrylic/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/anupam-acrylic.webp",
   "lastUpdated": "2020-11-22",
   "featured": false
  },
@@ -10041,7 +10743,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ThibaudM/timelapse-sony",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.thibaudperso.sonycamera/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-thibaudperso-sonycamera.webp",
   "lastUpdated": "2020-08-31",
   "featured": false
  },
@@ -10059,7 +10761,7 @@ LP.data.addMobileApps([
   "source": "https://bitbucket.org/chlun/aicamera",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.lun.chin.aicamera/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-lun-chin-aicamera.webp",
   "lastUpdated": "2019-07-02",
   "featured": false
  },
@@ -10077,7 +10779,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/wrmndfzzy/Atomize",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.wrmndfzzy.atomize/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-wrmndfzzy-atomize.webp",
   "lastUpdated": "2019-05-03",
   "featured": false
  },
@@ -10095,7 +10797,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/RodrigoDavy/PixelArtist",
   "website": "",
   "fdroid": "https://f-droid.org/packages/rodrigodavy.com.github.pixelartist/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/rodrigodavy-com-github-pixelartist.webp",
   "lastUpdated": "2019-02-08",
   "featured": false
  },
@@ -10113,7 +10815,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/upost/DeltaCamera",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.uwepost.android.deltacam/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-uwepost-android-deltacam.webp",
   "lastUpdated": "2018-12-12",
   "featured": false
  },
@@ -10131,7 +10833,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Somethingweirdhere/Secure-Photo-Viewer",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.gtp.showapicturetoyourfriend/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-gtp-showapicturetoyourfriend.webp",
   "lastUpdated": "2018-11-25",
   "featured": false
  },
@@ -10167,7 +10869,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/err4nt/SwpieView",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.voidptr.swpieview/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-voidptr-swpieview.webp",
   "lastUpdated": "2017-12-15",
   "featured": false
  },
@@ -10185,7 +10887,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/rosenpin/QuickDrawEverywhere",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.tomer.draw/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-tomer-draw.webp",
   "lastUpdated": "2017-09-27",
   "featured": false
  },
@@ -10203,7 +10905,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/hypeapps/Endoscope",
   "website": "",
   "fdroid": "https://f-droid.org/packages/pl.hypeapp.endoscope/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/pl-hypeapp-endoscope.webp",
   "lastUpdated": "2017-03-17",
   "featured": false
  },
@@ -10221,7 +10923,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/muelli/barcodegen/tree/HEAD",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.cryptobitch.muelli.barcodegen/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-cryptobitch-muelli-barcodegen.webp",
   "lastUpdated": "2016-09-23",
   "featured": false
  },
@@ -10239,7 +10941,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Radiokot/photoprism-android-client",
   "website": "",
   "fdroid": "https://f-droid.org/packages/ua.com.radiokot.photoprism/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/ua-com-radiokot-photoprism.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -10257,7 +10959,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ukpratik/folio",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.ukpratik.folio/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-ukpratik-folio.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -10275,7 +10977,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/egdels/makeacopy",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.schliweb.makeacopy/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-schliweb-makeacopy.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -10293,7 +10995,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/catch-26/Screenshot-Assistant",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.paradox.screenshotassistant/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-paradox-screenshotassistant.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -10311,7 +11013,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/vayun-mathur/Modern-Apps",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.vayunmathur.camera/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-vayunmathur-camera.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -10329,7 +11031,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/raulshma/lenscast",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.raulshma.lenscast/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-raulshma-lenscast.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -10347,7 +11049,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/mudlej/mj_gallery",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.mudlej.mjgallery/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-mudlej-mjgallery.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -10365,7 +11067,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/materializr-cad/materializr",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.materializr.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-materializr-app.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -10383,7 +11085,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/k1monfared/imgedt",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.imgedt.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-imgedt-app.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -10401,7 +11103,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/konkomaji/geotagcamera",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.geotagcamera.geotagginglocationonphoto/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-geotagcamera-geotagginglocationonphoto.webp",
   "lastUpdated": "2026-12-23",
   "featured": false
  },
@@ -10419,7 +11121,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/norayr/photolightmeter/tree/android-fpc",
   "website": "",
   "fdroid": "https://f-droid.org/packages/norayr.am.photolightmeter/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/norayr-am-photolightmeter.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10437,7 +11139,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Duecki1/CalibRaw",
   "website": "",
   "fdroid": "https://f-droid.org/packages/de.duecki.calibraw/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/de-duecki-calibraw.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10455,7 +11157,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/vladpen/cams",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.vladpen.cams/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-vladpen-cams.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10473,7 +11175,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/tailgunnerx/PicCollage-Android",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.tailgunnerx.piccollage/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-tailgunnerx-piccollage.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10491,7 +11193,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/tailgunnerx/FrameExtractor",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.tailgunnerx.frameextractor/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-tailgunnerx-frameextractor.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10509,7 +11211,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/RogerioDoCarmo/mirror_app",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.rogeriodocarmo.miroji/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-rogeriodocarmo-miroji.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10527,7 +11229,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/ultranity/Pix-EzViewer",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.perol.asdpl.play.pixivez.libre/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-perol-asdpl-play-pixivez-libre.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10545,7 +11247,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/norsehorse-dev/ScrubPonyAndroid",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.norsehorse.scrubpony/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-norsehorse-scrubpony.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10563,7 +11265,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/darriousliu/PiPixiv",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.mrl.pixiv/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-mrl-pixiv.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10581,7 +11283,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/vauvenal5/yaga",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.github.vauvenal5.yaga/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-github-vauvenal5-yaga.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10599,7 +11301,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/DigitallyRefined/android-ip-camera",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.github.digitallyrefined.androidipcamera/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-github-digitallyrefined-androidipcamera.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10617,7 +11319,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Wennington123/YooFree",
   "website": "",
   "fdroid": "https://f-droid.org/packages/br.yoofree.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/br-yoofree-app.webp",
   "lastUpdated": "2026-12-20",
   "featured": false
  },
@@ -10635,7 +11337,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/legal-hkr/comfychair",
   "website": "",
   "fdroid": "https://f-droid.org/packages/sh.hnet.comfychair/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/sh-hnet-comfychair.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -10653,7 +11355,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/sigmasd/folder-camera",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.sigmasd.foldercamera/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-sigmasd-foldercamera.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -10671,7 +11373,7 @@ LP.data.addMobileApps([
   "source": "https://git.naxod.com/luca/Kompact",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.kompact/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-kompact.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -10689,7 +11391,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/hushenghao/AndroidEasterEggs",
   "website": "",
   "fdroid": "https://f-droid.org/packages/com.dede.android_eggs/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-dede-android-eggs.webp",
   "lastUpdated": "2026-12-16",
   "featured": false
  },
@@ -10707,7 +11409,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/vpilo/nanna-baby-monitor",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.vpilo.babymonitor/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-vpilo-babymonitor.webp",
   "lastUpdated": "2026-12-13",
   "featured": false
  },
@@ -10725,7 +11427,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/Munzzyy/sepia",
   "website": "",
   "fdroid": "https://f-droid.org/packages/io.github.munzzyy.sepia/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/io-github-munzzyy-sepia.webp",
   "lastUpdated": "2026-12-10",
   "featured": false
  },
@@ -10743,7 +11445,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/pshycodr/phosphor-cam",
   "website": "",
   "fdroid": "https://f-droid.org/packages/site.aroy.phosphor/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/site-aroy-phosphor.webp",
   "lastUpdated": "2026-12-04",
   "featured": false
  },
@@ -10761,7 +11463,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/pynicolas/FairScan",
   "website": "",
   "fdroid": "https://f-droid.org/packages/org.fairscan.app/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fairscan-app.webp",
   "lastUpdated": "2026-11-30",
   "featured": false
  },
@@ -10779,7 +11481,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/Woshicado/circle-to-share",
   "website": "",
   "fdroid": "https://f-droid.org/packages/eu.woshicado.circletoshare/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/eu-woshicado-circletoshare.webp",
   "lastUpdated": "2026-11-28",
   "featured": false
  },
@@ -10797,7 +11499,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/cbdm/QRCodeDisplayer",
   "website": "",
   "fdroid": "https://f-droid.org/packages/app.cbdm.qrcodedisplayer/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/app-cbdm-qrcodedisplayer.webp",
   "lastUpdated": "2026-11-28",
   "featured": false
  }

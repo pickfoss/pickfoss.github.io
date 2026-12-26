@@ -8,7 +8,7 @@
 
 **İngilizce sürüm için** yukarıdaki **English README** düğmesine bas ya da [README.md](README.md) dosyasını aç.
 
-PickFOSS açık kaynak ve özgür yazılım için bağımsız bir rehber; Linux dağıtımları, özel ROM'lar ve açık kaynak uygulamaları kapsar. İki dilli, Türkçe ve İngilizce. Şu an 660 uygulama, 60 kurulum rehberiyle birlikte 60 dağıtım, 18 yazılım kategorisi, 30 uzun rehber, 12 soruluk hızlı testiyle 22 soruluk detaylı testi olan bir Linux seçici ve 16 özel ROM, 324 desteklenen telefon, 12 kategoride 600 açık kaynak mobil uygulama ile 15 soruluk ROM seçici içeren bir Mobil bölümü var. Bu depoda sitenin kaynağı ve build sırasında her sayfayı gerçek HTML'e çeviren statik site hattı duruyor.
+PickFOSS açık kaynak ve özgür yazılım için bağımsız bir rehber; Linux dağıtımları, özel ROM'lar ve açık kaynak uygulamaları kapsar. İki dilli, Türkçe ve İngilizce. Şu an 666 uygulama, 60 kurulum rehberiyle birlikte 60 dağıtım, 18 yazılım kategorisi, 30 uzun rehber, 12 soruluk hızlı testiyle 22 soruluk detaylı testi olan bir Linux seçici ve 16 özel ROM, 324 desteklenen telefon, 12 kategoride 639 açık kaynak mobil uygulama ile 15 soruluk ROM seçici içeren bir Mobil bölümü var. Bu depoda sitenin kaynağı ve build sırasında her sayfayı gerçek HTML'e çeviren statik site hattı duruyor.
 
 Site GitHub Pages'te tamamen statik olarak yayınlanıyor. `main` dalına gelen her push'ta yeniden build alınıyor, çıktı kontrol ediliyor ve yayınlanıyor. Yeni bir rehber, uygulama ya da dağıtım eklediğinde sonraki build'de kendi prerender sayfası, sitemap kaydı, RSS öğesi ve schema.org verisi otomatik geliyor.
 
@@ -19,19 +19,19 @@ Site GitHub Pages'te tamamen statik olarak yayınlanıyor. `main` dalına gelen 
 
 | Ölçüt | Değer |
 | --- | --- |
-| Açık kaynak uygulama | 660 |
+| Açık kaynak uygulama | 666 |
 | Linux dağıtımı | 60 |
 | Yazılım kategorisi | 18 |
 | Dağıtım kurulum rehberi | 60 (her dağıtım için bir tane) |
 | Özel ROM | 16 |
 | Desteklenen telefon | 324 (25 marka, 17 POCO X modeli dahil) |
 | Mobil uygulama kategorisi | 12 |
-| Açık kaynak mobil uygulama | 600 (F-Droid dizininden seçilmiş) |
+| Açık kaynak mobil uygulama | 639 (F-Droid dizini ve resmî kaynaklardan) |
 | Linux seçici sorusu | 12 hızlı veya 22 detaylı |
 | ROM seçici sorusu | 15 |
 | Dil | 2 (İngilizce `/` altında, Türkçe `/tr/` altında) |
-| İndekslenebilir prerender URL | 2.966 (1.483 rota × 2 dil) |
-| Üretilen HTML sayfası | 2.967 (2.966 indekslenebilir sayfa ve `/404.html`) |
+| İndekslenebilir prerender URL | 3.694 (1.847 rota × 2 dil) |
+| Üretilen HTML sayfası | 3.695 (3.694 indekslenebilir sayfa ve `/404.html`) |
 | Eski URL yönlendirme sayfası | 12 |
 
 ## Site turu
@@ -42,6 +42,7 @@ Her sayfanın ne verdiğine kısa bir bakış. Her İngilizce URL'nin Türkçesi
 | --- | --- | --- | --- |
 | Ana sayfa | [`/`](https://pickfoss.github.io/) | [`/tr/`](https://pickfoss.github.io/tr/) | Kategori, uygulama ve dağıtım sayılarıyla açık kaynak sözünü gösteren canlı sayaçlar. Terminal tarzı kurulum demosu, Pardus rozeti, dağıtımlar, seçici ve uygulama araması için üç araç kartı, kategori ızgarası, Neden FOSS tanıtımı, öne çıkan uygulamalar, rehber paneli ve üç temel ilke. |
 | Kategoriler | [`/categories/`](https://pickfoss.github.io/categories/) | [`/tr/categories/`](https://pickfoss.github.io/tr/categories/) | 18 yazılım kategorisinin hepsi. Kısa açıklamalar, alt kategori dağılımı ve uygulama sayıları var. Her kart ilgili kategori sayfasına gider. |
+| Uygulamalar kataloğu | [`/apps/`](https://pickfoss.github.io/apps/) | [`/tr/apps/`](https://pickfoss.github.io/tr/apps/) | 666 açık kaynak uygulama tek sayfada. Anında arama, 18 kategorilik filtre çipleri ve uygulama detay sayfalarına bağlantılar; `?q=` ve `?category=` desteklenir. |
 | Kategori detayı | `/categories/{category-id}/` | `/tr/categories/{category-id}/` | Kategori tanıtımı, alt kategori gezinmesi ve o kategorideki tüm uygulamalar. Her uygulamada özet, lisans, tür etiketi ve detay sayfasına bağlantı var. Ayrıca boş durum ve breadcrumb da var. |
 | Uygulama detayı | `/apps/{app-id}/` | `/tr/apps/{app-id}/` | Uygulama özeti, lisans ve tür bilgisi, hızlı başlangıç adımları ve ipuçları, uygun paketleme yöntemleri için doğrulanmış kurulum komutları (APT, DNF, Flatpak, snap, pip, Cargo, Docker, betik veya kaynak), kopyalama düğmeleri, resmi site ve doküman bağlantıları, benzer uygulamalar ve `SoftwareApplication` yapılandırılmış verisi. |
 | Arama | [`/search/`](https://pickfoss.github.io/search/) | [`/tr/search/`](https://pickfoss.github.io/tr/search/) | Katalog ve Flathub üzerinde anında arama. Uygulama bilgileri, doğrulanmış ve katalog rozetleri, geliştirici ve lisans bilgisi, kurulum komutları, PickFOSS rehber sayfasına bağlantı ve tescilli araçlar için açık kaynak alternatifleri gösterilir. Flathub'a ulaşılamazsa çevrimdışı görünüme düşer. `?q=` sorguları çalışır. |
@@ -57,7 +58,7 @@ Her sayfanın ne verdiğine kısa bir bakış. Her İngilizce URL'nin Türkçesi
 | Özel ROM detayı | `/mobile/roms/{rom-id}/` | `/tr/mobile/roms/{rom-id}/` | Kaynak ve lisans atıflı gerçek ekran görüntüsü galerisi, genel bakış, artılar ve eksiler, puanlar, aranabilir desteklenen telefonlar, kurulum notu, uyarılar, bağlantılar, benzer ROM'lar ve `SoftwareApplication` yapılandırılmış verisi. |
 | Desteklenen telefonlar | [`/mobile/devices/`](https://pickfoss.github.io/mobile/devices/) | [`/tr/mobile/devices/`](https://pickfoss.github.io/tr/mobile/devices/) | Marka ikonu butonları, arama, ROM desteği filtresi ve çıkış yılı filtresiyle 324 telefon. |
 | Telefon detayı | `/mobile/devices/{device-id}/` | `/tr/mobile/devices/{device-id}/` | Ayrıntılı teknik özellikler, resmi desteklenen özel ROM'lar, atıflı gerçek cihaz görseli, kurulum uyarıları, aynı markadan telefonlar ve `Product` yapılandırılmış verisi. |
-| Mobil uygulamalar | [`/mobile/apps/`](https://pickfoss.github.io/mobile/apps/) | [`/tr/mobile/apps/`](https://pickfoss.github.io/tr/mobile/apps/) | F-Droid'den seçilmiş 12 kategoride 600 açık kaynak Android uygulaması; arama, kategori filtreleri, lisanslar, kaynak kodu bağlantıları ve F-Droid sayfaları. |
+| Mobil uygulamalar | [`/mobile/apps/`](https://pickfoss.github.io/mobile/apps/) | [`/tr/mobile/apps/`](https://pickfoss.github.io/tr/mobile/apps/) | F-Droid ve resmî kaynaklardan seçilmiş 12 kategoride 639 açık kaynak Android uygulaması; arama, kategori filtreleri, lisanslar, kaynak kodu bağlantıları ve F-Droid sayfaları. |
 | Mobil uygulama detayı | `/mobile/apps/{app-id}/` | `/tr/mobile/apps/{app-id}/` | Uygulama özeti, kategori, lisans, kaynak kodu, web sitesi, F-Droid bağlantısı, kurulum notu ve aynı kategoriden ilgili uygulamalar. |
 | ROM seçici | [`/mobile/chooser/`](https://pickfoss.github.io/mobile/chooser/) | [`/tr/mobile/chooser/`](https://pickfoss.github.io/tr/mobile/chooser/) | En uygun beş ROM'u gerekçeleriyle sıralayan 15 soruluk test; PickFOSS logolu paylaşım kartı (PNG indirme), kopyalanabilir sonuç bağlantısı ve yerel paylaşım. |
 | Mobil görsel kaynakları | [`/mobile/credits/`](https://pickfoss.github.io/mobile/credits/) | [`/tr/mobile/credits/`](https://pickfoss.github.io/tr/mobile/credits/) | Mobil bölümündeki tüm ROM ekran görüntüleri, telefon görselleri, marka ikonları ve uygulama ikonları için kaynak, yazar, lisans ve telif bildirimi. |
@@ -107,8 +108,8 @@ Rehberler İngilizce ve Türkçe olarak yayınlanıyor ve zamanla yenileri eklen
 
 - **Prerender:** her URL build sırasında tam HTML olarak yazılıyor. Arama motorları JavaScript çalıştırmadan içeriğin tamamını görüyor. Tarayıcıda görünüm aynı. CSS, fontlar, tema ve işaretleme değişmiyor.
 - **Temiz URL'ler:** normal sayfalarda sorgu dizesi yok (`/apps/firefox/`, `/categories/`). İngilizce kökte, Türkçe `/tr/` altında. Tüm yol parçaları ve slug'lar iki dilde de İngilizce.
-- **SEO:** benzersiz başlık ve meta açıklamalar, kendine referans veren canonical URL'ler, `hreflang` (`en`, `tr`, `x-default`), Open Graph ve Twitter kartları, `article:*` meta etiketleri, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, offers içeren SoftwareApplication ve Article), `robots.txt`, 2.966 URL'lik `sitemap.xml`, iki dilli RSS akışları ve `llms.txt`.
-- **Mobil bölümü:** Gerçek ekran görüntüleri ve atıflarıyla 16 özel ROM, marka ikonları ve filtreleriyle 324 telefon, F-Droid istemci ve türev bilgisiyle 12 kategoride 600 açık kaynak mobil uygulama ve indirilebilir PNG paylaşım kartı ile paylaşılabilir sonuç bağlantısı sunan 15 soruluk ROM seçici.
+- **SEO:** benzersiz başlık ve meta açıklamalar, kendine referans veren canonical URL'ler, `hreflang` (`en`, `tr`, `x-default`), Open Graph ve Twitter kartları, `article:*` meta etiketleri, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, offers içeren SoftwareApplication ve Article), `robots.txt`, 3.694 URL'lik `sitemap.xml`, iki dilli RSS akışları ve `llms.txt`.
+- **Mobil bölümü:** Gerçek ekran görüntüleri ve atıflarıyla 16 özel ROM, marka ikonları ve filtreleriyle 324 telefon, F-Droid istemci ve türev bilgisiyle 12 kategoride 639 açık kaynak mobil uygulama ve indirilebilir PNG paylaşım kartı ile paylaşılabilir sonuç bağlantısı sunan 15 soruluk ROM seçici.
 - **Tema ayarlayıcı:** üst çubuktaki palet menüsü açık ve koyu mod ile altı renk teması (Turkuaz & Kehribar, Lavanta & Gül, Okyanus & Mercan, Orman & Altın, Gül & Turkuaz, Füme & Bakır) arasında geçiş yapar. Seçim tüm sayfalarda ve iki dilde kayıtlı kalır, sayfa açılışında titreme olmaz.
 - **Eski URL desteği:** `app.html?id=...`, `category.html?k=...` ve `index.html?lang=tr` gibi eski adresler hâlâ çalışıyor. `noindex, follow` bir sayfaya düşüyor oradan temiz adrese gidiyorsun. GitHub Pages sunucu tarafında 301 gönderemediği için yönlendirme tarayıcıda oluyor.
 - **Sürekli teslim:** `main` dalına her push'ta GitHub Actions build alıyor, doğruluyor ve yayınlıyor.
@@ -122,6 +123,7 @@ Rehberler İngilizce ve Türkçe olarak yayınlanıyor ve zamanla yenileri eklen
 | --- | --- |
 | Ana sayfa | `/` |
 | Kategoriler | `/categories/` |
+| Uygulamalar kataloğu | `/apps/` (`?q=...`, `?category=...` destekler) |
 | Kategori | `/categories/{category-id}/` |
 | Uygulama | `/apps/{app-id}/` |
 | Arama | `/search/` (`?q=...` destekler) |
@@ -151,6 +153,7 @@ Türkçe `/tr/` altında ve tüm parçalar İngilizce:
 | --- | --- |
 | Ana sayfa | `/tr/` |
 | Kategoriler | `/tr/categories/` |
+| Uygulamalar kataloğu | `/tr/apps/` (`?q=...`, `?category=...` destekler) |
 | Kategori | `/tr/categories/{category-id}/` |
 | Uygulama | `/tr/apps/{app-id}/` |
 | Arama | `/tr/search/` (`?q=...` destekler) |
@@ -173,7 +176,7 @@ Türkçe `/tr/` altında ve tüm parçalar İngilizce:
 | ROM seçici | `/tr/mobile/chooser/` |
 | Mobil görsel kaynakları | `/tr/mobile/credits/` |
 
-Her sayfa iki dilde de var. 1.483 rota çarpı 2 eşittir 2.966 indekslenebilir URL. Üstüne `/404.html` ve 12 eski URL yönlendirme sayfası ekleniyor.
+Her sayfa iki dilde de var. 1.847 rota çarpı 2 eşittir 3.694 indekslenebilir URL. Üstüne `/404.html` ve 12 eski URL yönlendirme sayfası ekleniyor.
 
 ### Yönlendirmeler ve dil davranışı
 
@@ -225,7 +228,7 @@ Her sayfa iki dilde de var. 1.483 rota çarpı 2 eşittir 2.966 indekslenebilir 
 | `assets/js/core/layout.js` | Üst bilgi, alt bilgi, gezinme, dil ve tema kontrolleri. |
 | `assets/js/core/seo.js` | Meta etiketleri, canonical, hreflang, Open Graph ve JSON-LD. |
 | `assets/js/core/ui.js`, `store.js`, `theme.js`, `icons.js` | Ortak arayüz yardımcıları, depolama, tema yönetimi ve SVG simgeleri. |
-| `assets/js/data/apps/*.js` | Kategoriye göre gruplanmış uygulama kataloğu. Toplam 660 uygulama. |
+| `assets/js/data/apps/*.js` | Kategoriye göre gruplanmış uygulama kataloğu. Toplam 666 uygulama. |
 | `assets/js/data/distros.js` | Dağıtım kataloğu ve karşılaştırma verileri. 60 dağıtım. |
 | `assets/js/data/categories.js` | Alt kategorileriyle 18 kategori. |
 | `assets/js/data/articles.js` | Uzun rehberlerin iki dilli içeriği ve meta verileri. |
@@ -236,7 +239,7 @@ Her sayfa iki dilde de var. 1.483 rota çarpı 2 eşittir 2.966 indekslenebilir 
 | `assets/js/data/mobile-roms.js` | İki dilli açıklamaları, puanları, özellikleri ve atıflı gerçek ekran görüntüleriyle 16 özel ROM. |
 | `assets/js/data/mobile-devices.js` | Teknik özellikleri, gerçek cihaz görselleri, görsel atıfları ve desteklenen ROM bağlantılarıyla 324 telefon. |
 | `assets/js/data/mobile-brands.js` | İkon yolları ve ikon atıflarıyla 25 marka kaydı. |
-| `assets/js/data/mobile-apps.js`, `assets/js/data/mobile-app-categories.js` | F-Droid'den 600 açık kaynak mobil uygulama ve 12 kategorisi. |
+| `assets/js/data/mobile-apps.js`, `assets/js/data/mobile-app-categories.js` | F-Droid ve resmî kaynaklardan 639 açık kaynak mobil uygulama ve 12 kategorisi. |
 | `assets/js/data/distro-guides/*.js` | 60 Linux dağıtımının tamamı için kurulum rehberi verileri. |
 | `assets/img/mobile/` | Mobil bölümünde kullanılan gerçek ROM ekran görüntüleri, telefon görselleri, marka ikonları ve uygulama ikonları. |
 | `assets/js/pages/` | Sayfa modülleri: home, categories, category, app, search, distros, distro, distro-install, chooser, articles, article, why, about, developers, not-found, mobile, mobile-roms, mobile-rom, mobile-devices, mobile-device, mobile-apps, mobile-app, mobile-chooser ve mobile-credits. |
@@ -254,7 +257,7 @@ Her sayfa iki dilde de var. 1.483 rota çarpı 2 eşittir 2.966 indekslenebilir 
 1. **Site verisini yükleme.** `build.mjs` içeride JSDOM çalıştırıp `config.js`, `routes.js`, `store.js` ve `data/` dosyalarını okur. Sonra uygulamaları, dağıtımları, kategorileri, rehberleri, dağıtım kurulum rehberlerini ve mobil ROM, telefon, marka ve uygulama verilerini toplar.
 2. **Prerender.** Her sayfa türü ve dil için bir JSDOM penceresi açılır. Bu pencerede `history.replaceState` ve `LP.boot.render(page)` her kayıt için gerçek sayfa kodunu çalıştırır. Sonuç `document.documentElement.outerHTML` ile yazılır. Tarayıcının gördüğü işaretlemenin aynısı çıkar.
 3. **Son işlem.** Sayfa içindeki varlık yolları köke göre mutlak hale gelir (`/assets/...`). Script'lere `defer` eklenir. Eski URL yönlendirme betiği `<head>` içine konur. RSS autodiscovery bağlantıları eklenir. Artık gereksiz olan "JavaScript gerekli" `<noscript>` notu kaldırılır.
-4. **Dosyaları yazma.** `dist/` içine tüm HTML sayfaları, 2.966 URL'lik `sitemap.xml` ve `hreflang` alternatifleriyle `lastmod` değerleri, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, gerekiyorsa `CNAME`, `.nojekyll`, eski URL yönlendirme sayfaları, `legacy-redirect.js` ve `assets/` kopyası yazılır.
+4. **Dosyaları yazma.** `dist/` içine tüm HTML sayfaları, 3.694 URL'lik `sitemap.xml` ve `hreflang` alternatifleriyle `lastmod` değerleri, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, gerekiyorsa `CNAME`, `.nojekyll`, eski URL yönlendirme sayfaları, `legacy-redirect.js` ve `assets/` kopyası yazılır.
 5. **Doğrulama.** `verify.mjs` sitemap dosyalarının varlığını, canonical, hreflang, Open Graph, robots ve JSON-LD değerlerinin tutarlılığını, kırık iç bağlantı olup olmadığını, RSS ve sitemap XML'inin geçerliliğini ve statik varlıkların kaynak dosyalarla bayt bayt aynı olduğunu kontrol eder.
 
 ## Yerel geliştirme
@@ -275,7 +278,7 @@ npm run preview
 
 Birkaç not:
 
-- Build yaklaşık 35-45 saniye sürüyor ve 2.967 HTML sayfası üretiyor.
+- Build yaklaşık bir dakika sürüyor ve 3.695 HTML sayfası üretiyor.
 - Kökteki `*.html` dosyaları geliştirme şablonu. Depo kökünü sunmak yerine `dist/` çıktısını önizle.
 - Build `CNAME` dosyasını `assets/js/core/config.js` içindeki `LP.config.siteUrl` değerinden alıyor. Şu an `https://pickfoss.github.io`. Host `.github.io` ise `CNAME` dosyası hiç yazılmıyor. Başka bir alan adına geçersen bu değeri değiştir.
 - Sitemap `lastmod` değerleri rehberlerde `published` ve `updated` tarihlerinden, diğer sayfalarda git geçmişinden geliyor. `fetch-depth: 0` olmadan yapılan shallow clone build tarihine düşer. Workflow tam geçmişi çekiyor.
@@ -327,7 +330,7 @@ Her değişiklikten sonra `npm run build && npm run verify` çalıştır.
 
 `npm run verify` her build'den sonra şunlara bakıyor:
 
-- 2.967 HTML sayfası (2.966 sitemap URL'si ve 404), 121.762 iç bağlantı, 621 statik varlık ve 2.967 JSON-LD bloğu.
+- 3.695 HTML sayfası (3.694 sitemap URL'si ve 404), 157.337 iç bağlantı, 1.366 statik varlık ve 3.695 JSON-LD bloğu.
 - Her sayfada doğru `lang`, `<title>`, meta açıklama, `robots`, canonical, `hreflang` (`en`, `tr`, `x-default`), `og:url`, `og:title`, `og:description`, `og:image` ve `twitter:card`.
 - Sayfaya özel JSON-LD: `SoftwareApplication`, `Article`, `CollectionPage` ve `SearchResultsPage` gibi.
 - Sitemap `loc`, `lastmod` ve alternatif değerlerinin tutarlılığı ve dosya eşleşmesi. RSS geçerliliği. `robots.txt`. Yönlendirme sayfalarında `noindex, follow`.

@@ -41645,8 +41645,8 @@ LP.data.addArticles([
               null,
               "Mobil uygulamalar kataloğu",
               "Mobile apps catalogue",
-              "600 açık kaynak Android uygulamasını kategorilere göre keşfet.",
-              "Explore 600 open-source Android apps by category."
+              "639 açık kaynak Android uygulamasını kategorilere göre keşfet.",
+              "Explore 639 open-source Android apps by category."
             )
           ])
         ]
@@ -41679,8 +41679,8 @@ LP.data.addArticles([
               null,
               "Mobil uygulamalar",
               "Mobile apps",
-              "12 kategoride 600 açık kaynak Android uygulaması.",
-              "600 open-source Android apps in 12 categories."
+              "12 kategoride 639 açık kaynak Android uygulaması.",
+              "639 open-source Android apps in 12 categories."
             ),
             pageLink(
               "article",

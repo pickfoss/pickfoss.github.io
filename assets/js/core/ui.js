@@ -34,6 +34,16 @@ LP.ui = (function () {
 
   function appMark(app, extraClass) {
     var cls = "app-mark" + (extraClass ? " " + extraClass : "");
+    var image = LP.appIcons && app && app.id && LP.appIcons[app.id];
+    if (image) {
+      return (
+        '<span class="' +
+        cls +
+        ' has-img" aria-hidden="true"><img src="' +
+        esc(image) +
+        '" alt="" loading="lazy" width="38" height="38"></span>'
+      );
+    }
     var brand = app.icon && LP.brands[app.icon];
     var inner = brand ? LP.brandMark(app.icon) : esc(initials(app.name));
     return '<span class="' + cls + '" aria-hidden="true">' + inner + "</span>";
@@ -51,7 +61,9 @@ LP.ui = (function () {
 
     return (
       '<a class="category-card" href="' +
-      LP.routes.href("category", category.id, LP.i18n.lang) +
+      LP.routes.href("apps", null, LP.i18n.lang) +
+      "?category=" +
+      encodeURIComponent(category.id) +
       '">' +
       '<div class="category-card-top">' +
       '<span class="category-icon">' +

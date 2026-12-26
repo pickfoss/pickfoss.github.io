@@ -340,6 +340,24 @@
   height: 30px;
 }
 
+.app-mark.has-img {
+  overflow: hidden;
+  padding: 4px;
+}
+
+.app-mark.has-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.app-mark-lg.has-img {
+  padding: 8px;
+  border-radius: 16px;
+}
+
 .group {
   margin-bottom: 42px;
 }
@@ -8833,6 +8851,33 @@ input[type="search"]::-webkit-search-cancel-button {
   margin-top: 20px;
 }
 
+.category-catalog {
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+.catalog-jump-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.catalog-jump-form .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.catalog-jump-form .btn {
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .catalog-jump-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 @media (max-width: 700px) {
   .m-fdroid-panel {
     padding: 18px 16px;
@@ -9023,6 +9068,13 @@ input[type="search"]::-webkit-search-cancel-button {
   width: 1.3em;
   height: 1.3em;
   color: #3ea6f0;
+}
+
+.hero-scene-editor-logo {
+  display: block;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 4px;
 }
 
 .hero-scene-editor-file {

@@ -124,7 +124,10 @@ LP.pages.app = (function () {
       breadcrumbItems.push({ label: t("nav.categories"), href: LP.routes.href("categories", null, LP.i18n.lang) });
       breadcrumbItems.push({
         label: LP.ui.pick(category.title),
-        href: LP.routes.href("category", category.id, LP.i18n.lang)
+        href:
+          LP.routes.href("apps", null, LP.i18n.lang) +
+          "?category=" +
+          encodeURIComponent(category.id)
       });
     } else {
       breadcrumbItems.push({ label: t("nav.categories"), href: LP.routes.href("categories", null, LP.i18n.lang) });

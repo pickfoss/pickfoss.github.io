@@ -37,7 +37,7 @@ LP.data.extendUi({
    },
    "mobileapps": {
     "title": "Mobil Uygulamalar — PickFOSS",
-    "description": "F-Droid üzerindeki açık kaynak Android uygulamalarından seçilmiş 600 uygulama; 12 kategori, lisans ve kaynak bilgileri."
+    "description": "F-Droid ve resmi kaynaklardan seçilmiş 639 açık kaynak Android uygulaması; 12 kategori, lisans ve kaynak bilgileri."
    },
    "mobileapp": {
     "title": "Mobil Uygulama — PickFOSS",
@@ -686,7 +686,7 @@ LP.data.extendUi({
    },
    "apps": {
     "title": "Mobil Uygulamalar",
-    "lead": "F-Droid üzerindeki açık kaynak Android uygulamalarından seçilmiş 600 uygulama: 12 kategoride gizlilik, iletişim, multimedya, üretkenlik, sistem, yaşam, oyun, eğitim, finans, haber, temalar ve fotoğraf araçları.",
+    "lead": "F-Droid ve resmi kaynaklardan seçilmiş 639 açık kaynak Android uygulaması: 12 kategoride gizlilik, iletişim, multimedya, üretkenlik, sistem, yaşam, oyun, eğitim, finans, haber, temalar ve fotoğraf araçları.",
     "filterLabel": "Uygulama filtrele",
     "searchPlaceholder": "Uygulama veya açıklama ara...",
     "all": "Tümü",
@@ -700,7 +700,7 @@ LP.data.extendUi({
     "fdroidForksText": "F-Droid Basic resmi, sade bir istemcidir. Droid-ify ve Neo Store, F-Droid depolarını kullanan modern topluluk istemcileridir. Obtainium ise F-Droid dışındaki sürümleri de kaynak kod deposundan takip edebilen açık kaynak bir güncelleyicidir.",
     "fdroidCta": "F-Droid'i keşfet",
     "fdroidForksCta": "F-Droid istemcileri",
-    "fdroidNote": "Tüm uygulamalar açık kaynaklıdır; lisans ve kaynak kodu bilgileri F-Droid dizininden alınmıştır.",
+    "fdroidNote": "Tüm uygulamalar açık kaynaklıdır; lisans ve kaynak kodu bilgileri F-Droid dizininden ve resmi kaynaklardan alınmıştır.",
     "openFdroid": "F-Droid sayfası",
     "sourceLabel": "Kaynak kodu",
     "websiteLabel": "Web sitesi",
@@ -709,6 +709,8 @@ LP.data.extendUi({
     "backToApps": "Tüm uygulamalar",
     "installTitle": "Nasıl kurulur?",
     "installText": "Bu uygulamayı F-Droid istemcisiyle kurabilir ya da geliştiricinin kaynak kod deposundan APK indirebilirsin. Kurulumdan önce kaynak kodu ve lisansı kontrol etmek iyi bir alışkanlıktır.",
+    "directTitle": "Resmî kaynaktan kurulum",
+    "directText": "Bu uygulama F-Droid dizininde yer almaz. Güncel APK'yı geliştiricinin resmî web sitesinden veya kaynak kod deposunun sürüm sayfasından indirebilirsin.",
     "relatedTitle": "Aynı kategoriden uygulamalar",
     "detailCta": "Detaylar",
     "updatedLabel": "Son güncelleme",
@@ -752,7 +754,7 @@ LP.data.extendUi({
    },
    "mobileapps": {
     "title": "Mobile Apps — PickFOSS",
-    "description": "600 selected open-source Android apps from F-Droid across 12 categories with licences and source links."
+    "description": "639 selected open-source Android apps from F-Droid and official sources across 12 categories with licences and source links."
    },
    "mobileapp": {
     "title": "Mobile App — PickFOSS",
@@ -1401,7 +1403,7 @@ LP.data.extendUi({
    },
    "apps": {
     "title": "Mobile Apps",
-    "lead": "600 selected open-source Android apps from F-Droid across 12 categories: privacy, communication, multimedia, productivity, system, life, games, education, finance, news, themes and photo tools.",
+    "lead": "639 selected open-source Android apps from F-Droid and official sources across 12 categories: privacy, communication, multimedia, productivity, system, life, games, education, finance, news, themes and photo tools.",
     "filterLabel": "Filter apps",
     "searchPlaceholder": "Search app or description...",
     "all": "All",
@@ -1415,7 +1417,7 @@ LP.data.extendUi({
     "fdroidForksText": "F-Droid Basic is the official lightweight client. Droid-ify and Neo Store are modern community clients using F-Droid repositories. Obtainium is an open-source updater that can also track releases from source code repositories outside F-Droid.",
     "fdroidCta": "Explore F-Droid",
     "fdroidForksCta": "F-Droid clients",
-    "fdroidNote": "All apps are open source; licence and source code details come from the F-Droid index.",
+    "fdroidNote": "All apps are open source; licence and source code details come from the F-Droid index and official sources.",
     "openFdroid": "F-Droid page",
     "sourceLabel": "Source code",
     "websiteLabel": "Website",
@@ -1424,6 +1426,8 @@ LP.data.extendUi({
     "backToApps": "All apps",
     "installTitle": "How to install",
     "installText": "You can install this app with the F-Droid client or download an APK from the developer's source code repository. Checking the source code and licence before installing is a good habit.",
+    "directTitle": "Install from the official source",
+    "directText": "This app is not in the F-Droid index. You can download the latest APK from the developer's official website or the source repository's releases page.",
     "relatedTitle": "More apps in this category",
     "detailCta": "Details",
     "updatedLabel": "Last updated",

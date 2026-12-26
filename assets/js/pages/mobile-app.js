@@ -119,7 +119,9 @@ LP.pages.mobileapp = (function () {
           "</a>"
         : "",
       app.website
-        ? '<a class="btn btn-secondary" href="' +
+        ? '<a class="btn ' +
+          (app.fdroid ? "btn-secondary" : "btn-primary") +
+          '" href="' +
           esc(app.website) +
           '" target="_blank" rel="noopener noreferrer">' +
           LP.icon("globe") +
@@ -181,14 +183,23 @@ LP.pages.mobileapp = (function () {
       '<p class="m-prose">' +
       esc(t("mobile.apps.installText")) +
       "</p>" +
-      '<div class="m-callout m-callout-accent" style="margin-top:16px">' +
-      LP.icon("shield-check") +
-      "<div><strong>" +
-      esc(t("mobile.apps.fdroidTitle")) +
-      "</strong><p>" +
-      esc(t("mobile.apps.fdroidText")) +
-      "</p></div>" +
-      "</div>" +
+      (app.fdroid
+        ? '<div class="m-callout m-callout-accent" style="margin-top:16px">' +
+          LP.icon("shield-check") +
+          "<div><strong>" +
+          esc(t("mobile.apps.fdroidTitle")) +
+          "</strong><p>" +
+          esc(t("mobile.apps.fdroidText")) +
+          "</p></div>" +
+          "</div>"
+        : '<div class="m-callout m-callout-accent" style="margin-top:16px">' +
+          LP.icon("info") +
+          "<div><strong>" +
+          esc(t("mobile.apps.directTitle")) +
+          "</strong><p>" +
+          esc(t("mobile.apps.directText")) +
+          "</p></div>" +
+          "</div>") +
       "</section>" +
       (related.length
         ? '<section class="content-block m-detail-block">' +

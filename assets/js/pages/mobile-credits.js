@@ -196,7 +196,18 @@ LP.pages.mobilecredits = (function () {
             ' — <code>' +
             esc(app.package) +
             "</code> · " +
-            sourceLink(app.fdroid, "F-Droid") +
+            (app.fdroid
+              ? sourceLink(app.fdroid, "F-Droid")
+              : sourceLink(
+                  app.source || app.website,
+                  /github\.com/i.test(app.source || "")
+                    ? "GitHub"
+                    : /gitlab\.com/i.test(app.source || "")
+                    ? "GitLab"
+                    : /codeberg\.org/i.test(app.source || "")
+                    ? "Codeberg"
+                    : t("mobile.credits.sourceLabel")
+                )) +
             "</li>"
           );
         })

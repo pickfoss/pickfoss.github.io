@@ -655,6 +655,29 @@ LP.seo = (function () {
       return { "@context": "https://schema.org", "@graph": graph };
     }
 
+    if (page === "apps") {
+      var appItems = (LP.data.apps || []).map(function (item) {
+        return {
+          name: item.name,
+          url: absUrl(base, LP.routes.href("app", item.id, code))
+        };
+      });
+      graph.push(
+        webPageNode("CollectionPage", meta, url, base, {
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        listNode(appItems, base),
+        breadcrumb(
+          [
+            home,
+            { name: safeT("apps.title", "Apps") }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
     if (page === "categories") {
       var categoryItems = (LP.data.categories || []).map(function (item) {
         return {

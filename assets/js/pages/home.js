@@ -120,7 +120,7 @@ LP.pages.home = {
       '<div class="hero-scene-editor-bar">' +
       '<span class="hero-scene-lights"><i></i><i></i><i></i></span>' +
       '<span class="hero-scene-editor-app">' +
-      LP.brandMark("vscodium") +
+      '<img class="hero-scene-editor-logo" src="/assets/img/apps/vscodium.webp" alt="" loading="eager" decoding="async" width="18" height="18">' +
       "<span>VSCodium</span>" +
       "</span>" +
       '<span class="hero-scene-editor-file">pickfoss.config.js</span>' +
@@ -289,10 +289,16 @@ LP.pages.home = {
       esc(t("home.categoriesLead")) +
       "</p>" +
       "</div>" +
+      '<div class="section-links">' +
+      '<a class="section-link" href="' + LP.routes.href("apps", null, LP.i18n.lang) + '">' +
+      esc(t("home.appsCatalogLink", { n: appCount })) +
+      LP.icon("arrow-right") +
+      "</a>" +
       '<a class="section-link" href="' + LP.routes.href("categories", null, LP.i18n.lang) + '">' +
       esc(t("home.allCategories")) +
       LP.icon("arrow-right") +
       "</a>" +
+      "</div>" +
       "</div>" +
       '<div class="category-grid">' +
       categories.map(LP.ui.categoryCard).join("") +
@@ -338,7 +344,7 @@ LP.pages.home = {
       esc(t("home.featuredLead")) +
       "</p>" +
       "</div>" +
-      '<a class="section-link" href="' + LP.routes.href("categories", null, LP.i18n.lang) + '">' +
+      '<a class="section-link" href="' + LP.routes.href("apps", null, LP.i18n.lang) + '">' +
       esc(t("home.viewAll")) +
       LP.icon("arrow-right") +
       "</a>" +

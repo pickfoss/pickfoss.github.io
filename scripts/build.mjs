@@ -12,6 +12,7 @@ const DIST = path.join(ROOT, "dist");
 const TEMPLATE_OF = {
   home: "index.html",
   categories: "categories.html",
+  apps: "apps.html",
   category: "category.html",
   app: "app.html",
   search: "app-search.html",
@@ -40,6 +41,7 @@ const TEMPLATE_OF = {
 const STATIC_PAGES = [
   "home",
   "categories",
+  "apps",
   "distros",
   "chooser",
   "search",
@@ -90,6 +92,7 @@ const LEGACY_FILE_TO_PAGE = {
 const SEGMENTS = {
   categories: { en: "categories", tr: "categories" },
   app: { en: "apps", tr: "apps" },
+  apps: { en: "apps", tr: "apps" },
   search: { en: "search", tr: "search" },
   distros: { en: "distros", tr: "distros" },
   distro: { en: "distros", tr: "distros" },
@@ -599,6 +602,12 @@ async function build() {
         gitLastMod(TEMPLATE_OF[entity.page])
       );
     }
+    if (entity.page === "apps") {
+      return maxDate(
+        gitLastMod("assets/js/data/apps"),
+        gitLastMod(TEMPLATE_OF.apps)
+      );
+    }
     return gitLastMod(TEMPLATE_OF[entity.page] || "index.html");
   }
 
@@ -700,7 +709,7 @@ async function build() {
 
   const priorityOf = (page) => {
     if (page === "home") return "1.0";
-    if (page === "categories" || page === "distros" || page === "articles") return "0.9";
+    if (page === "categories" || page === "apps" || page === "distros" || page === "articles") return "0.9";
     if (page === "mobile" || page === "mobileroms" || page === "mobiledevices" || page === "mobileapps") return "0.9";
     if (page === "category") return "0.8";
     if (page === "article") return "0.8";
@@ -716,6 +725,7 @@ async function build() {
       page === "home" ||
       page === "articles" ||
       page === "categories" ||
+      page === "apps" ||
       page === "mobile" ||
       page === "mobileroms" ||
       page === "mobiledevices" ||

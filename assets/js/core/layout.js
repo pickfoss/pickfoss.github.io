@@ -20,7 +20,7 @@ LP.layout = (function () {
     '<path d="M4 7l4.5 5L4 17"></path><path d="M12 17h8"></path></svg>';
 
   function activePage(page) {
-    if (page === "category" || page === "app" || page === "categories") {
+    if (page === "category" || page === "app" || page === "categories" || page === "apps") {
       return "categories";
     }
     if (page === "distro" || page === "distroinstall") {
@@ -237,6 +237,9 @@ LP.layout = (function () {
       '<ul class="footer-links">' +
       '<li><a href="' + route("categories") + '">' +
       LP.ui.esc(LP.i18n.t("nav.categories")) +
+      "</a></li>" +
+      '<li><a href="' + route("apps") + '">' +
+      LP.ui.esc(LP.i18n.t("nav.apps")) +
       "</a></li>" +
       '<li><a href="' + route("why") + '">' +
       LP.ui.esc(LP.i18n.t("footer.whyLink")) +

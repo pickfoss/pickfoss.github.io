@@ -2894,3 +2894,210 @@ window.LP.data.addApps([
     }
   }
 ]);
+
+window.LP.data.addApps([
+  {
+    "id": "losslesscut",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "LosslessCut",
+    "license": "GPL-2.0",
+    "url": "https://losslesscut.mifi.no/",
+    "tags": [
+      "Video",
+      "Kesme",
+      "FFmpeg"
+    ],
+    "summary": {
+      "tr": "Video ve ses dosyalarını yeniden kodlamadan hızlıca kesip birleştirmenizi sağlayan açık kaynak araç.",
+      "en": "Open-source tool to quickly trim and merge video and audio files without re-encoding."
+    },
+    "description": {
+      "tr": "LosslessCut, FFmpeg tabanlıdır ve büyük video dosyalarından saniyeler içinde kalite kaybı olmadan parça kesebilir, reklamları ayıklayabilir veya parçaları birleştirebilirsiniz. Kaba kesimler ve hızlı düzenleme için idealdir.",
+      "en": "LosslessCut is powered by FFmpeg and can cut segments from large video files in seconds without losing quality, remove ads or merge clips. It is ideal for rough cuts and quick edits."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub no.mifi.losslesscut",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/mifi/lossless-cut",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Videoyu sürükleyip bırakın veya dosya menüsünden açın.",
+          "Başlangıç ve bitiş noktalarını belirleyip kesim işlemini başlatın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run no.mifi.losslesscut",
+            "desc": "LosslessCut'ı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Drag and drop a video or open it from the file menu.",
+          "Set the start and end points and run the cut."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run no.mifi.losslesscut",
+            "desc": "Starts LosslessCut"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "yt-dlp",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "yt-dlp",
+    "license": "Unlicense",
+    "url": "https://github.com/yt-dlp/yt-dlp",
+    "tags": [
+      "Video",
+      "İndirme",
+      "CLI"
+    ],
+    "summary": {
+      "tr": "YouTube ve yüzlerce siteden video, ses ve altyazı indirebilen gelişmiş komut satırı aracı.",
+      "en": "Advanced command-line downloader for video, audio and subtitles from YouTube and hundreds of other sites."
+    },
+    "description": {
+      "tr": "yt-dlp, youtube-dl projesinin aktif olarak sürdürülen çatalıdır. Biçim seçimi, ses ayıklama, altyazı indirme, çerez desteği ve siteye özel ayıklayıcılarla gelir.",
+      "en": "yt-dlp is an actively maintained fork of youtube-dl. It supports format selection, audio extraction, subtitle downloads, cookies and site-specific extractors."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install yt-dlp",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install yt-dlp",
+        "hint": "dnf"
+      },
+      {
+        "label": "pipx",
+        "cmd": "pipx install yt-dlp",
+        "hint": "pip"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/yt-dlp/yt-dlp/wiki",
+    "usage": {
+      "tr": {
+        "steps": [
+          "İndirmek istediğiniz videonun bağlantısını `yt-dlp` komutundan sonra yazın.",
+          "En iyi kalitede video ve sesi birleştirmek için varsayılan biçim seçimini kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "yt-dlp \"URL\"",
+            "desc": "Videoyu en iyi kalitede indirir"
+          },
+          {
+            "cmd": "yt-dlp -x --audio-format mp3 \"URL\"",
+            "desc": "Sesini MP3 olarak ayıklar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Pass the video URL after the `yt-dlp` command.",
+          "Use the default format selection to download and merge the best video and audio."
+        ],
+        "tips": [
+          {
+            "cmd": "yt-dlp \"URL\"",
+            "desc": "Downloads the video in the best quality"
+          },
+          {
+            "cmd": "yt-dlp -x --audio-format mp3 \"URL\"",
+            "desc": "Extracts audio as MP3"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ffmpeg",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "FFmpeg",
+    "license": "LGPL-2.1-or-later / GPL-2.0-or-later",
+    "url": "https://ffmpeg.org/",
+    "tags": [
+      "Video",
+      "Ses",
+      "Dönüştürme",
+      "CLI"
+    ],
+    "summary": {
+      "tr": "Video ve ses dönüştürme, kayıt ve yayınlama işleri için kullanılan temel açık kaynak medya araç seti.",
+      "en": "The essential open-source toolkit for converting, recording and streaming video and audio."
+    },
+    "description": {
+      "tr": "FFmpeg; biçim dönüştürme, kesme, birleştirme, sıkıştırma, altyazı ekleme ve canlı yayın gibi sayısız medya işlemini komut satırından yapar. Birçok açık kaynak medya uygulaması arka planda FFmpeg kullanır.",
+      "en": "FFmpeg performs countless media tasks from the command line, including format conversion, trimming, merging, compression, subtitle embedding and live streaming. Many open-source media applications rely on FFmpeg under the hood."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install ffmpeg",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install ffmpeg",
+        "hint": "dnf",
+        "note": {
+          "tr": "Fedora'da RPM Fusion deposu gerekebilir.",
+          "en": "On Fedora, the RPM Fusion repository may be required."
+        }
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://ffmpeg.org/documentation.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Girdi ve çıktı dosyalarını `ffmpeg -i girdi çıktı` biçiminde belirtin.",
+          "Kodlayıcı ve filtre seçeneklerini ihtiyacınıza göre ekleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "ffmpeg -i input.mp4 output.webm",
+            "desc": "Video dosyasını WebM biçimine dönüştürür"
+          },
+          {
+            "cmd": "ffmpeg -version",
+            "desc": "Kurulu sürümü ve desteklenen kodlayıcıları gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Specify input and output files as `ffmpeg -i input output`.",
+          "Add codec and filter options as needed."
+        ],
+        "tips": [
+          {
+            "cmd": "ffmpeg -i input.mp4 output.webm",
+            "desc": "Converts a video file to WebM"
+          },
+          {
+            "cmd": "ffmpeg -version",
+            "desc": "Shows the installed version and available encoders"
+          }
+        ]
+      }
+    }
+  }
+]);

@@ -8,6 +8,7 @@ LP.routes = (function () {
   var SEGMENTS = {
     categories: { en: "categories", tr: "categories" },
     app: { en: "apps", tr: "apps" },
+    apps: { en: "apps", tr: "apps" },
     search: { en: "search", tr: "search" },
     distros: { en: "distros", tr: "distros" },
     distro: { en: "distros", tr: "distros" },
@@ -109,7 +110,7 @@ LP.routes = (function () {
       if (!id) {
         var fallback =
           page === "app"
-            ? "categories"
+            ? "apps"
             : page === "distro"
             ? "distros"
             : page === "mobilerom"
@@ -208,6 +209,9 @@ LP.routes = (function () {
     if (parts.length === 1) {
       if (first === SEGMENTS.categories[lang]) {
         return { lang: lang, page: "categories", id: null };
+      }
+      if (first === SEGMENTS.apps[lang]) {
+        return { lang: lang, page: "apps", id: null };
       }
       var hubs = [
         "search",

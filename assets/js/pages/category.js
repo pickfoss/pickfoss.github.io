@@ -104,6 +104,54 @@ LP.pages.category = (function () {
 
     var content;
 
+    var appsBase = LP.routes.href("apps", null, LP.i18n.lang);
+    var catalogBar =
+      '<div class="container">' +
+      '<div class="m-controls category-catalog">' +
+      '<form class="catalog-jump-form" action="' +
+      esc(appsBase) +
+      '" method="get" role="search">' +
+      '<div class="field search-field">' +
+      '<label class="visually-hidden" for="category-catalog-search">' +
+      esc(t("apps.searchPlaceholder")) +
+      "</label>" +
+      '<span class="field-icon">' +
+      LP.icon("search") +
+      "</span>" +
+      '<input type="search" id="category-catalog-search" name="q" class="input" autocomplete="off" maxlength="80" placeholder="' +
+      esc(t("apps.searchPlaceholder")) +
+      '">' +
+      "</div>" +
+      '<input type="hidden" name="category" value="' +
+      esc(category.id) +
+      '">' +
+      '<button type="submit" class="btn btn-secondary btn-sm">' +
+      LP.icon("search") +
+      "<span>" +
+      esc(t("apps.searchButton")) +
+      "</span></button>" +
+      "</form>" +
+      '<div class="chip-row" role="group" aria-label="' +
+      esc(t("apps.filterLabel")) +
+      '">' +
+      (LP.data.categories || [])
+        .map(function (item) {
+          var active = item.id === category.id;
+          return (
+            '<a class="chip' +
+            (active ? " is-active" : "") +
+            '" href="' +
+            esc(appsBase + "?category=" + encodeURIComponent(item.id)) +
+            '">' +
+            esc(LP.ui.pick(item.title)) +
+            "</a>"
+          );
+        })
+        .join("") +
+      "</div>" +
+      "</div>" +
+      "</div>";
+
     if (!total) {
       content =
         '<div>' +
@@ -165,6 +213,7 @@ LP.pages.category = (function () {
       '<div class="container">' +
       head +
       "</div>" +
+      catalogBar +
       '<div class="container category-layout">' +
       sidebar +
       content +

@@ -2261,3 +2261,174 @@ window.LP.data.addApps([
     }
   }
 ]);
+
+window.LP.data.addApps([
+  {
+    "id": "mullvad-browser",
+    "categoryId": "internet",
+    "subcategoryId": "browsers",
+    "name": "Mullvad Browser",
+    "license": "MPL-2.0",
+    "url": "https://mullvad.net/en/browser",
+    "tags": [
+      "Tarayıcı",
+      "Gizlilik",
+      "Tor"
+    ],
+    "summary": {
+      "tr": "Mullvad ve Tor Project işbirliğiyle geliştirilen, parmak izi izlemeyi en aza indirmeye odaklanmış gizlilik tarayıcısı.",
+      "en": "A privacy-focused browser made with Mullvad and the Tor Project that minimises fingerprinting and tracking."
+    },
+    "description": {
+      "tr": "Mullvad Browser, Firefox tabanlı Tor Browser sertleştirmelerini Tor ağı olmadan kullanılabilir hale getirir. Varsayılan olarak izleyicileri, reklamları ve parmak izi toplamayı engeller; Mullvad VPN ile birlikte kullanıldığında IP adresinizi de gizler.",
+      "en": "Mullvad Browser brings Firefox-based Tor Browser hardening to a regular browser without requiring the Tor network. It blocks trackers, ads and fingerprinting by default, and hides your IP address when paired with Mullvad VPN."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub net.mullvad.MullvadBrowser",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://mullvad.net/en/help/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Tarayıcıyı uygulama menüsünden veya `mullvad-browser` komutuyla başlatın.",
+          "Gizlilik korumalarının güncel kalması için tarayıcıyı düzenli olarak güncelleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "mullvad-browser",
+            "desc": "Mullvad Browser'ı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the browser from your application menu or with the `mullvad-browser` command.",
+          "Keep the browser updated so its privacy protections stay current."
+        ],
+        "tips": [
+          {
+            "cmd": "mullvad-browser",
+            "desc": "Starts Mullvad Browser"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "waterfox",
+    "categoryId": "internet",
+    "subcategoryId": "browsers",
+    "name": "Waterfox",
+    "license": "MPL-2.0",
+    "url": "https://www.waterfox.net/",
+    "tags": [
+      "Tarayıcı",
+      "Firefox",
+      "Özelleştirme"
+    ],
+    "summary": {
+      "tr": "Firefox tabanlı, özelleştirmeye ve klasik eklenti desteğine önem veren açık kaynak tarayıcı.",
+      "en": "A Firefox-based open-source browser focused on customisation and classic extension support."
+    },
+    "description": {
+      "tr": "Waterfox, Firefox kod tabanından türetilen bağımsız bir tarayıcıdır. Menü, araç çubuğu ve gizlilik ayarlarında geniş özelleştirme seçenekleri sunar; Mozilla hesabı gerektirmeden kullanılabilir.",
+      "en": "Waterfox is an independent browser derived from the Firefox codebase. It offers deep customisation of menus, toolbars and privacy settings and can be used without a Mozilla account."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub net.waterfox.waterfox",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.waterfox.net/docs/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Tarayıcıyı uygulama menüsünden veya `waterfox` komutuyla başlatın.",
+          "Eklentileri ve gizlilik ayarlarını ihtiyacınıza göre özelleştirin."
+        ],
+        "tips": [
+          {
+            "cmd": "waterfox",
+            "desc": "Waterfox'u başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the browser from your application menu or with the `waterfox` command.",
+          "Customise extensions and privacy settings to match your needs."
+        ],
+        "tips": [
+          {
+            "cmd": "waterfox",
+            "desc": "Starts Waterfox"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vesktop",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Vesktop",
+    "license": "GPL-3.0",
+    "url": "https://vesktop.vencord.dev/",
+    "tags": [
+      "Sohbet",
+      "Discord",
+      "Vencord"
+    ],
+    "summary": {
+      "tr": "Vencord eklentileriyle gelen, hafif ve Linux'ta ekran paylaşımını iyileştiren açık kaynak Discord istemcisi.",
+      "en": "A lightweight open-source Discord client with Vencord plugins and improved screen sharing on Linux."
+    },
+    "description": {
+      "tr": "Vesktop, Discord web istemcisini Vencord ile birleştirerek düşük kaynak kullanımı, eklenti desteği ve PipeWire üzerinden daha iyi ekran paylaşımı sunar. Discord hesabınızla giriş yapabilirsiniz.",
+      "en": "Vesktop pairs the Discord web client with Vencord for low resource use, plugin support and better screen sharing through PipeWire. You can sign in with your existing Discord account."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub dev.vencord.Vesktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/Vencord/Vesktop",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı başlatın ve Discord hesabınızla giriş yapın.",
+          "Ekran paylaşımı için sisteminizde PipeWire'ın kurulu olduğundan emin olun."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.vencord.Vesktop",
+            "desc": "Vesktop'u başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app and sign in with your Discord account.",
+          "For screen sharing, make sure PipeWire is installed on your system."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.vencord.Vesktop",
+            "desc": "Starts Vesktop"
+          }
+        ]
+      }
+    }
+  }
+]);

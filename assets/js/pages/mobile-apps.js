@@ -101,14 +101,18 @@ LP.pages.mobileapps = (function () {
       if (state.category !== "all" && app.categoryId !== state.category) return false;
       if (!tokens.length) return true;
       var category = LP.data.mobileAppCategory(app.categoryId);
+      var summary = app.summary || {};
+      var categoryName = (category && category.name) || {};
       var hay = normalize(
         [
           app.name,
           app.nameTr || "",
           app.package,
-          pick(app.summary),
+          summary.tr || "",
+          summary.en || "",
           app.license,
-          category ? pick(category.name) : ""
+          categoryName.tr || "",
+          categoryName.en || ""
         ].join(" ")
       );
       return tokens.every(function (token) {
