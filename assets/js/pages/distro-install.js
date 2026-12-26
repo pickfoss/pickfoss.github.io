@@ -366,7 +366,7 @@ LP.pages.distroinstall = (function () {
       row("Geliştirici modu", "Developer mode", "sudo steamos-readonly disable", "Yalnızca gelişmiş kullanıcılar için; güncellemelerde sıfırlanır.", "For advanced users only; changes are reset by updates.");
       row("Konteyner", "Container", "distrobox create -n <ad> -i <imaj>", "Masaüstü modunda ek araçlar için konteyner kullanın.", "Use containers for extra tools in Desktop Mode.");
       return {
-        name: "SteamOS araçları",
+        name: { tr: "SteamOS araçları", en: "SteamOS tools" },
         intro: { tr: "SteamOS'ta kök dosya sistemi salt okunurdur ve A/B imajlarıyla güncellenir. Günlük kullanımda uygulamalar Flatpak (Discover), oyunlar Steam kütüphanesi üzerinden yönetilir.", en: "SteamOS uses a read-only root filesystem updated through A/B images. In everyday use applications are managed with Flatpak (Discover) and games through the Steam library." },
         rows: rows,
         tip: { tr: "Kök dosya sistemini değiştirmek yerine Flatpak ve Distrobox kullanın; aksi halde güncellemeler yaptığınız değişiklikleri geri alır.", en: "Prefer Flatpak and Distrobox over modifying the root filesystem; otherwise updates will overwrite your changes." }
@@ -381,7 +381,7 @@ LP.pages.distroinstall = (function () {
       row("VM listesi", "List VMs", "qvm-ls", "Tüm VM'leri ve durumlarını gösterir.", "Lists all VMs and their states.");
       row("Servis VM", "Service VM", "qvm-service <vm> <servis> on", "Bir VM'de servisi etkinleştirir.", "Enables a service in a VM.");
       return {
-        name: "Qubes araçları",
+        name: { tr: "Qubes araçları", en: "Qubes tools" },
         intro: { tr: "Qubes'ta kurulumlar dom0'da değil, şablon ve AppVM'lerde yapılır. Fedora tabanlı şablonlarda dnf, Debian tabanlı şablonda apt kullanılır; şablon güncellenince ona bağlı tüm VM'ler güncellenir.", en: "On Qubes, software is installed in templates and AppVMs rather than in dom0. Fedora templates use dnf and Debian templates use apt; updating a template updates every VM based on it." },
         rows: rows,
         tip: { tr: "dom0'a yalnızca zorunlu durumlarda paket kurun; günlük uygulamaları şablonlarda tutmak güvenlik sınırını korur.", en: "Install packages in dom0 only when strictly necessary; keeping everyday apps in templates preserves the security boundary." }
@@ -566,8 +566,8 @@ LP.pages.distroinstall = (function () {
     blocks.push({
       type: "p",
       text: tt(
-        "Bu rehber " + distro.name + " için " + pick(guide.method) + " yöntemini anlatır. Tahmini süre: " + pick(guide.time) + ". Önerilen disk alanı: " + pick(guide.disk) + ". Bellek gereksinimi: " + pick(guide.ram) + ".",
-        "This guide covers " + distro.name + " using " + pick(guide.method) + ". Estimated time: " + pick(guide.time) + ". Recommended disk space: " + pick(guide.disk) + ". Memory requirement: " + pick(guide.ram) + "."
+        "Bu rehberde " + distro.name + " için seçilen yöntem: " + pick(guide.method) + ". Tahmini süre: " + pick(guide.time) + ". Önerilen disk alanı: " + pick(guide.disk) + ". Bellek gereksinimi: " + pick(guide.ram) + ".",
+        "This guide uses the following method for " + distro.name + ": " + pick(guide.method) + ". Estimated time: " + pick(guide.time) + ". Recommended disk space: " + pick(guide.disk) + ". Memory requirement: " + pick(guide.ram) + "."
       )
     });
 
@@ -595,7 +595,7 @@ LP.pages.distroinstall = (function () {
       tone: "info",
       title: tt("BIOS/UEFI ayarları (özet)", "BIOS/UEFI settings (summary)"),
       text: tt(
-        "Kurulumdan önce BIOS/UEFI ayarlarında önyükleme modunu UEFI olarak sabitleyin, CSM/Legacy desteğini kapatın, disk denetleyicisini AHCI olarak bırakın ve aygıtın Secure Boot durumunu aşağıdaki nota göre ayarlayın. Bu adımların ekran görüntülü anlatımı için sitedeki BIOS/UEFI rehberine bakın. " + pick(guide.secureBoot),
+        "Kurulumdan önce BIOS/UEFI ayarlarında önyükleme modunu UEFI olarak sabitleyin, CSM/Legacy desteğini kapatın, disk denetleyicisini AHCI olarak bırakın ve aygıtın Secure Boot durumunu aşağıdaki nota göre ayarlayın. Bu adımların ayrıntılı anlatımı için sitedeki BIOS/UEFI rehberine bakın. " + pick(guide.secureBoot),
         "In BIOS/UEFI settings set the boot mode to UEFI, disable CSM/Legacy support, keep the disk controller in AHCI mode and configure Secure Boot according to the note below. For a step-by-step walkthrough, see the BIOS/UEFI guide on this site. " + pick(guide.secureBoot)
       )
     });
@@ -610,6 +610,13 @@ LP.pages.distroinstall = (function () {
     return { id: "hazirlik", icon: "shield-check", title: tt("Kurulumdan önce hazırlık", "Preparation before installation"), blocks: blocks };
   }
 
+  function isoExampleName(name) {
+    if (!name) return "dosya.iso";
+    if (name.indexOf("*") === -1) return name;
+    var match = /(\.[a-z0-9]+)$/i.exec(name);
+    return "dosya" + (match ? match[1] : ".iso");
+  }
+
   function buildDownload(distro, guide) {
     var iso = guide.iso || {};
     var isoName = iso.name || "";
@@ -621,7 +628,7 @@ LP.pages.distroinstall = (function () {
         "Download the image only from the official download page. This guide assumes " + (isoName || "the image you downloaded") + ". Do not use images from third-party sites, and verify the release number and architecture (amd64/x86_64) before downloading."
       )
     });
-    var target = isoName && isoName.indexOf("*") === -1 ? isoName : "dosya.iso";
+    var target = isoExampleName(isoName);
     blocks.push({
       type: "code",
       label: tt("İndirilen dosyanın bütünlük doğrulaması", "Integrity check of the downloaded file"),
@@ -657,7 +664,7 @@ LP.pages.distroinstall = (function () {
 
   function buildUsb(distro, guide) {
     var iso = guide.iso || {};
-    var isoName = iso.name && iso.name.indexOf("*") === -1 ? iso.name : "dosya.iso";
+    var isoName = isoExampleName(iso.name || "");
     var bootText = tt(
       "Bilgisayarı USB'den başlatmak için açılışta üreticiye göre F12, F11, F10, Esc veya Del tuşlarıyla önyükleme menüsünü açın ve USB sürücüyü seçin. UEFI yazılımlı sistemlerde menüdeki UEFI seçeneğini tercih edin.",
       "To boot from USB, open the boot menu with F12, F11, F10, Esc or Del depending on the vendor and choose the USB drive. On UEFI firmware prefer the entry marked UEFI."
@@ -680,8 +687,8 @@ LP.pages.distroinstall = (function () {
           label: tt("Terminal (Linux/macOS, dd ile yazma)", "Terminal (Linux/macOS, writing with dd)"),
           text: "lsblk -o NAME,SIZE,MODEL,TRAN\nsudo dd if=~/Downloads/" + isoName + " of=/dev/sdX bs=4M status=progress oflag=sync conv=fsync",
           note: tt(
-            "ISO_ADI ve /dev/sdX değerlerini kendi sisteminize göre değiştirin. Windows'ta Rufus'ta 'DD modu'nu seçin; macOS'ta diskutil list çıktısındaki /dev/diskN cihazını kullanın.",
-            "Replace the ISO name and /dev/sdX with your own values. On Windows choose 'DD mode' in Rufus; on macOS use the /dev/diskN device from diskutil list."
+            "Komuttaki dosya adını ve /dev/sdX değerini kendi sisteminize göre değiştirin. Windows'ta Rufus'ta 'DD modu'nu seçin; macOS'ta diskutil list çıktısındaki /dev/diskN cihazını kullanın.",
+            "Replace the file name and /dev/sdX in the command with your own values. On Windows choose 'DD mode' in Rufus; on macOS use the /dev/diskN device from diskutil list."
           )
         },
         {
@@ -791,6 +798,7 @@ LP.pages.distroinstall = (function () {
 
   function buildPackages(distro, guide) {
     var data = pkgData(guide.pkg || "apt");
+    var pkgName = pick(data.name);
     var blocks = [];
     blocks.push({ type: "p", text: pick(data.intro) });
     var rows = data.rows.map(function (row) {
@@ -818,7 +826,7 @@ LP.pages.distroinstall = (function () {
     return {
       id: "paketler",
       icon: "package",
-      title: tt("Paket yöneticisi: " + data.name, "Package manager: " + data.name),
+      title: tt("Paket yöneticisi: " + pkgName, "Package manager: " + pkgName),
       blocks: blocks
     };
   }
@@ -972,7 +980,7 @@ LP.pages.distroinstall = (function () {
 
   function autoHighlights(distro, guide) {
     if (guide.highlights && guide.highlights.length) return guide.highlights;
-    var pkgName = pkgData(guide.pkg || "apt").name;
+    var pkgName = pick(pkgData(guide.pkg || "apt").name);
     return [
       { tr: "İndirme, imza doğrulama ve USB yazma adımları", en: "Download, signature verification and USB writing steps" },
       { tr: pick(guide.method) + " ile adım adım kurulum", en: "Step-by-step installation using " + pick(guide.method) },

@@ -527,6 +527,11 @@
         ]
       },
       pkg: "guix",
+      apps: ["firefox", "libreoffice", "vlc", "gimp", "keepassxc", "vscodium", "transmission", "htop"],
+      post: [
+        L("guix pull ve sudo guix system reconfigure /etc/config.scm komutlarını düzenli çalıştırın.", "Run guix pull and sudo guix system reconfigure /etc/config.scm regularly."),
+        L("Özgür olmayan donanım için nongnu kanalını güncellemeyi unutmayın.", "Remember to update the nongnu channel for non-free hardware.")
+      ],
       problems: [
         { title: L("Kurucu ağ bulamıyor", "Installer cannot find a network"), text: L("Özgür olmayan Wi-Fi bellenimi gerekebilir; kablolu Ethernet ile kurulum yapıp nongnu kanalından bellenimi ekleyin. Kurulum sonrası aynı adımı config.scm firmware alanına uygulayın.", "Non-free Wi-Fi firmware may be required; install over Ethernet and add the firmware from the nongnu channel afterwards. Apply the same step to the firmware field in config.scm.") },
         { title: L("guix system reconfigure hata veriyor", "guix system reconfigure fails"), text: L("Hata mesajındaki paket veya servis adını düzeltin. Önceki çalışan yapılandırmaya dönmek için sudo guix system roll-back çalıştırın. Otomatik olarak oluşturulan /etc/config.scm yedeklerine bakabilirsiniz.", "Fix the package or service name in the error. Return to the previous working configuration with sudo guix system roll-back. Check the automatically saved /etc/config.scm backups.") },
@@ -1337,7 +1342,7 @@
         { label: L("Tam yükseltme", "Full upgrade"), cmd: "sudo apt update && sudo apt full-upgrade", note: L("Gateway, Workstation ve şablon VM'lerde ayrı ayrı çalıştırın.", "Run separately in Gateway, Workstation and template VMs.") },
         { label: L("Güncelleme durumu", "Update status"), cmd: "systemcheck", note: L("Gateway üzerinde Tor ve güncelleme durumunu raporlar.", "Reports Tor and update status on Gateway.") }
       ],
-      apps: ["keepassxc", "thunderbird", "element", "veracrypt", "thunderbird", "keepassxc"],
+      apps: ["keepassxc", "thunderbird", "element", "veracrypt", "transmission"],
       post: [
         L("Gateway ve Workstation'ın ikisini de güncel tutun; yalnızca birini güncellemek yeterli değildir.", "Keep both Gateway and Workstation updated; updating only one is not enough."),
         L("Whonix yedeği alıyorsanız şifreli ve çevrimdışı bir ortamda saklayın.", "If you back up Whonix store backups encrypted and offline.")

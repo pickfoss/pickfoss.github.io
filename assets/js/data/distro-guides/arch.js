@@ -776,6 +776,7 @@
         ]
       },
       pkg: "steam",
+      apps: ["firefox", "keepassxc", "thunderbird", "vscodium", "obs-studio"],
       post: [
         L("Steam Ayarları > Sistem > Yazılım Güncellemeleri'nden güncellemeleri denetleyin.", "Check for updates in Steam Settings > System > Software Updates."),
         L("Steam Deck'te microSD kartı biçimlendirip oyunları oraya kurabilirsiniz.", "On Steam Deck you can format a microSD card and install games there."),
