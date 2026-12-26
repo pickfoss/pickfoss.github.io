@@ -3636,7 +3636,7 @@ LP.data.addArticles([
   {
     id: "run-open-source-ai-locally",
     category: "ai",
-    order: 4,
+    order: 5,
     icon: "cpu",
     tone: "ink",
     published: "2026-12-23",
@@ -4828,7 +4828,7 @@ LP.data.addArticles([
   {
     id: "build-your-own-home-server",
     category: "network-server",
-    order: 5,
+    order: 22,
     icon: "server",
     tone: "teal",
     published: "2026-12-23",
@@ -8530,7 +8530,7 @@ LP.data.addArticles([
   {
     id: "bios-uefi-guide",
     category: "install-hardware",
-    order: 7,
+    order: 11,
     icon: "cpu",
     tone: "plum",
     published: "2026-12-25",
@@ -9831,7 +9831,7 @@ LP.data.addArticles([
   {
     id: "privacy-and-security-guide",
     category: "privacy-security",
-    order: 8,
+    order: 20,
     icon: "lock",
     tone: "ink",
     published: "2026-12-25",
@@ -12085,7 +12085,7 @@ LP.data.addArticles([
   {
     id: "linux-terminal-guide",
     category: "terminal-containers",
-    order: 9,
+    order: 13,
     icon: "terminal",
     tone: "ink",
     published: "2026-12-25",
@@ -13698,7 +13698,7 @@ LP.data.addArticles([
 {
     id: "best-40-open-source-llms",
     category: "ai",
-    order: 10,
+    order: 18,
     icon: "zap",
     tone: "ink",
     published: "2026-12-25",
@@ -14898,7 +14898,7 @@ LP.data.addArticles([
   {
     "id": "free-your-phone-android-guide",
     "category": "privacy-security",
-    "order": 11,
+    "order": 19,
     "icon": "smartphone",
     "tone": "teal",
     "published": "2026-12-26",
@@ -16825,7 +16825,7 @@ LP.data.addArticles([
   {
     "id": "docker-and-containers-guide",
     "category": "terminal-containers",
-    "order": 12,
+    "order": 9,
     "icon": "box",
     "tone": "ink",
     "published": "2026-12-26",
@@ -17985,7 +17985,7 @@ LP.data.addArticles([
   {
     "id": "revive-old-laptop-linux-guide",
     "category": "install-hardware",
-    "order": 13,
+    "order": 4,
     "icon": "monitor",
     "tone": "amber",
     "published": "2026-12-26",
@@ -19080,7 +19080,7 @@ LP.data.addArticles([
   {
     "id": "opsec-and-digital-privacy-guide",
     "category": "privacy-security",
-    "order": 14,
+    "order": 24,
     "icon": "shield-check",
     "tone": "plum",
     "published": "2026-12-26",
@@ -21138,7 +21138,7 @@ LP.data.addArticles([
   {
     "id": "linux-firewall-and-networking-basics",
     "category": "network-server",
-    "order": 15,
+    "order": 23,
     "icon": "shield-check",
     "tone": "teal",
     "published": "2026-12-26",
@@ -22492,7 +22492,7 @@ LP.data.addArticles([
   {
     "id": "microsoft-office-to-libreoffice-migration",
     "category": "office-public",
-    "order": 16,
+    "order": 10,
     "icon": "file-text",
     "tone": "amber",
     "published": "2026-12-26",
@@ -23918,7 +23918,7 @@ LP.data.addArticles([
   {
     "id": "build-your-own-vpn-server",
     "category": "network-server",
-    "order": 17,
+    "order": 25,
     "icon": "lock",
     "tone": "ink",
     "published": "2026-12-26",
@@ -25428,7 +25428,7 @@ LP.data.addArticles([
   {
     "id": "public-sector-open-source-office-document-management",
     "category": "office-public",
-    "order": 18,
+    "order": 16,
     "icon": "briefcase",
     "tone": "plum",
     "published": "2026-12-26",
@@ -26810,7 +26810,7 @@ LP.data.addArticles([
   },
   {
     "id": "windows-games-on-linux",
-    "order": 19,
+    "order": 8,
     "category": "gaming",
     "icon": "gamepad-2",
     "tone": "amber",
@@ -28117,7 +28117,7 @@ LP.data.addArticles([
   },
   {
     "id": "linux-game-console",
-    "order": 20,
+    "order": 7,
     "category": "gaming",
     "icon": "monitor",
     "tone": "teal",
@@ -29282,7 +29282,7 @@ LP.data.addArticles([
   },
   {
     "id": "local-ai-image-generation",
-    "order": 21,
+    "order": 12,
     "category": "ai",
     "icon": "image",
     "tone": "ink",
@@ -30670,7 +30670,7 @@ LP.data.addArticles([
   },
   {
     "id": "25-linux-terminal-tools",
-    "order": 22,
+    "order": 15,
     "category": "terminal-containers",
     "icon": "terminal",
     "tone": "teal",
@@ -31739,7 +31739,7 @@ LP.data.addArticles([
   {
     "id": "virtual-machines-kvm-qemu-gpu-passthrough",
     "category": "install-hardware",
-    "order": 23,
+    "order": 21,
     "icon": "cpu",
     "tone": "teal",
     "published": "2026-12-26",
@@ -32954,7 +32954,7 @@ LP.data.addArticles([
   {
     "id": "linux-backup-and-data-recovery",
     "category": "privacy-security",
-    "order": 24,
+    "order": 17,
     "icon": "hard-drive",
     "tone": "ink",
     "published": "2026-12-26",
@@ -34240,7 +34240,7 @@ LP.data.addArticles([
   {
     "id": "self-hosted-email-server",
     "category": "network-server",
-    "order": 25,
+    "order": 14,
     "icon": "mail",
     "tone": "teal",
     "published": "2026-12-26",
