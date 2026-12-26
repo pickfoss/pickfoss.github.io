@@ -490,19 +490,12 @@ LP.ui = (function () {
     ];
   }
 
-  function articleDate(iso) {
-    var value = String(iso || "");
-    if (!value) return "";
-    var date = new Date(value + (value.length === 10 ? "T00:00:00" : ""));
-    if (isNaN(date.getTime())) return value;
-    try {
-      return new Intl.DateTimeFormat(
-        (LP.i18n && LP.i18n.lang) === "en" ? "en-GB" : "tr-TR",
-        { day: "numeric", month: "long", year: "numeric" }
-      ).format(date);
-    } catch (_) {
-      return value;
-    }
+  function articleSectionCount(article) {
+    var sections = article && Array.isArray(article.sections) ? article.sections : [];
+    return sections.filter(function (section) {
+      var id = section && section.id;
+      return id !== "video-resources" && id !== "additional-resources";
+    }).length;
   }
 
   function articleCard(article, options) {
@@ -567,7 +560,7 @@ LP.ui = (function () {
         "</div>"
       : "";
 
-    var date = articleDate(article.updated || article.published);
+    var sectionCount = articleSectionCount(article);
     var cta =
       options.cta ||
       (featured ? t("articles.readPinned") : t("articles.readGuide"));
@@ -601,10 +594,10 @@ LP.ui = (function () {
       highlightHtml +
       tagHtml +
       '<div class="article-card-foot">' +
-      (date
-        ? '<span class="article-card-date">' +
-          LP.icon("calendar") +
-          esc(date) +
+      (sectionCount
+        ? '<span class="article-card-meta">' +
+          LP.icon("list") +
+          esc(t("articles.sectionCount", { n: sectionCount })) +
           "</span>"
         : "<span></span>") +
       '<span class="article-card-cta">' +
@@ -638,7 +631,7 @@ LP.ui = (function () {
     easeMeter: easeMeter,
     listLabels: listLabels,
     emptyState: emptyState,
-    articleDate: articleDate,
+    articleSectionCount: articleSectionCount,
     articleCard: articleCard,
     articleCategoryLabel: articleCategoryLabel,
     articleCategories: articleCategories

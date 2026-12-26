@@ -387,10 +387,6 @@ LP.pages.article = (function () {
     var tags = pick(article.tags);
     if (!Array.isArray(tags)) tags = [];
 
-    var published = article.published
-      ? LP.ui.articleDate(article.published)
-      : "";
-    var updated = article.updated ? LP.ui.articleDate(article.updated) : "";
 
     var badgeHtml = "";
     if (article.pinned) {
@@ -422,21 +418,12 @@ LP.pages.article = (function () {
         esc(t("article.readingTime", { n: article.readingTime })) +
         "</span>";
     }
-    if (published) {
+    var sectionCount = LP.ui.articleSectionCount(article);
+    if (sectionCount) {
       badgeHtml +=
         '<span class="badge">' +
-        LP.icon("calendar") +
-        esc(t("article.publishedLabel")) +
-        ": " +
-        esc(published) +
-        "</span>";
-    }
-    if (updated && updated !== published) {
-      badgeHtml +=
-        '<span class="badge">' +
-        esc(t("article.updatedLabel")) +
-        ": " +
-        esc(updated) +
+        LP.icon("list") +
+        esc(t("article.sectionCount", { n: sectionCount })) +
         "</span>";
     }
 

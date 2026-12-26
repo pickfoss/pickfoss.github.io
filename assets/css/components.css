@@ -4968,7 +4968,7 @@ input[type="search"]::-webkit-search-cancel-button {
   border-top: 0;
 }
 
-.article-card-date {
+.article-card-meta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -4976,7 +4976,7 @@ input[type="search"]::-webkit-search-cancel-button {
   color: var(--text-3);
 }
 
-.article-card-date .icon {
+.article-card-meta .icon {
   width: 14px;
   height: 14px;
 }
