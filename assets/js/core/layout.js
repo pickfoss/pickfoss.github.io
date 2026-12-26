@@ -10,6 +10,7 @@ LP.layout = (function () {
     { page: "chooser", href: "chooser.html", key: "nav.chooser" },
     { page: "search", href: "app-search.html", key: "nav.search" },
     { page: "articles", href: "articles.html", key: "nav.articles" },
+    { page: "mobile", href: "mobile.html", key: "nav.mobile" },
     { page: "about", href: "about.html", key: "nav.about" }
   ];
 
@@ -22,11 +23,22 @@ LP.layout = (function () {
     if (page === "category" || page === "app" || page === "categories") {
       return "categories";
     }
-    if (page === "distro") {
+    if (page === "distro" || page === "distroinstall") {
       return "distros";
     }
     if (page === "article") {
       return "articles";
+    }
+    if (
+      page === "mobile" ||
+      page === "mobileroms" ||
+      page === "mobilerom" ||
+      page === "mobiledevices" ||
+      page === "mobiledevice" ||
+      page === "mobilechooser" ||
+      page === "mobilecredits"
+    ) {
+      return "mobile";
     }
     return page;
   }
@@ -152,6 +164,9 @@ LP.layout = (function () {
       "</a></li>" +
       '<li><a href="' + route("articles") + '">' +
       LP.ui.esc(LP.i18n.t("nav.articles")) +
+      "</a></li>" +
+      '<li><a href="' + route("mobile") + '">' +
+      LP.ui.esc(LP.i18n.t("nav.mobile")) +
       "</a></li>" +
       '<li><a href="' + route("home") + '#featured">' +
       LP.ui.esc(LP.i18n.t("home.featuredTitle")) +

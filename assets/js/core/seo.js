@@ -45,7 +45,14 @@ LP.seo = (function () {
   }
 
   function entityIdFor(page) {
-    if (page === "app" || page === "distro" || page === "article") {
+    if (
+      page === "app" ||
+      page === "distro" ||
+      page === "article" ||
+      page === "mobilerom" ||
+      page === "mobiledevice" ||
+      page === "distroinstall"
+    ) {
       return LP.param("id") || null;
     }
     if (page === "category") {
@@ -75,6 +82,13 @@ LP.seo = (function () {
     if (page === "distro") return LP.data.distro(LP.param("id"));
     if (page === "category") return LP.data.category(LP.param("k"));
     if (page === "article") return LP.data.article(LP.param("id"));
+    if (page === "mobilerom") return LP.data.mobileRom(LP.param("id"));
+    if (page === "mobiledevice") return LP.data.mobileDevice(LP.param("id"));
+    if (page === "distroinstall") {
+      return LP.data.distroGuide(LP.param("id"))
+        ? LP.data.distro(LP.param("id"))
+        : null;
+    }
     return null;
   }
 
@@ -85,7 +99,10 @@ LP.seo = (function () {
       page === "app" ||
       page === "distro" ||
       page === "category" ||
-      page === "article"
+      page === "article" ||
+      page === "mobilerom" ||
+      page === "mobiledevice" ||
+      page === "distroinstall"
     ) {
       return !!entity(page);
     }
@@ -297,6 +314,81 @@ LP.seo = (function () {
     return node;
   }
 
+  function mobileRomNode(rom, url, base) {
+    var node = {
+      "@type": "SoftwareApplication",
+      "@id": url + "#software",
+      name: rom.name,
+      description: pick(rom.description),
+      applicationCategory: "OperatingSystem",
+      operatingSystem: "Android",
+      url: url,
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD"
+      }
+    };
+    if (rom.website) node.sameAs = rom.website;
+    if (rom.license) node.license = rom.license;
+    if (rom.android) node.softwareVersion = String(rom.android);
+    if (rom.screenshots && rom.screenshots.length) {
+      var shot = rom.screenshots[0];
+      if (shot && shot.src) {
+        node.screenshot = {
+          "@type": "ImageObject",
+          url: absUrl(base, shot.src),
+          width: shot.width || undefined,
+          height: shot.height || undefined
+        };
+      }
+    }
+    if (rom.features && rom.features.length) {
+      node.keywords = rom.features.join(", ");
+    }
+    return node;
+  }
+
+  function mobileDeviceNode(device, url, base) {
+    var node = {
+      "@type": "Product",
+      "@id": url + "#product",
+      name: device.name,
+      description: pick(device.description),
+      url: url,
+      category: "Smartphone",
+      brand: {
+        "@type": "Brand",
+        name: device.brandName || device.vendor || ""
+      }
+    };
+    if (device.image) {
+      node.image = absUrl(base, device.image);
+    }
+    var specs = device.specs || {};
+    var props = [];
+    [
+      ["SoC", specs.soc],
+      ["RAM", specs.ram],
+      ["Storage", specs.storage],
+      ["Screen", specs.screen],
+      ["Battery", specs.battery],
+      ["OS", specs.os]
+    ].forEach(function (entry) {
+      if (entry[1]) {
+        props.push({
+          "@type": "PropertyValue",
+          name: entry[0],
+          value: String(entry[1])
+        });
+      }
+    });
+    if (props.length) node.additionalProperty = props;
+    if (device.codename) node.model = device.codename;
+    return node;
+  }
+
   function listNode(items, base) {
     return {
       "@type": "ItemList",
@@ -430,6 +522,61 @@ LP.seo = (function () {
             home,
             { name: safeT("nav.distros", "Distributions"), path: routePath("distros", code) },
             { name: distro.name }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
+    if (page === "distroinstall") {
+      var installDistro = LP.data.distro(LP.param("id"));
+      var installGuide = LP.data.distroGuide(LP.param("id"));
+      if (!installDistro || !installGuide) {
+        graph.push(webPageNode("WebPage", meta, url, base));
+        return { "@context": "https://schema.org", "@graph": graph };
+      }
+      var installTitle =
+        code === "tr"
+          ? installDistro.name + " Kurulum Rehberi"
+          : installDistro.name + " Installation Guide";
+      graph.push(
+        webPageNode("WebPage", meta, url, base, {
+          mainEntity: { "@id": url + "#article" },
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        {
+          "@type": "Article",
+          "@id": url + "#article",
+          headline: installTitle,
+          description: pick(installGuide.summary),
+          inLanguage: code,
+          author: { "@id": base + "#organization" },
+          publisher: { "@id": base + "#organization" },
+          mainEntityOfPage: { "@id": url + "#webpage" },
+          isPartOf: { "@id": base + "#website" },
+          about: {
+            "@type": "SoftwareApplication",
+            name: installDistro.name,
+            applicationCategory: "OperatingSystem",
+            operatingSystem: "Linux"
+          },
+          image: {
+            "@type": "ImageObject",
+            url: base + "assets/img/og-image.png",
+            width: 1200,
+            height: 630
+          }
+        },
+        breadcrumb(
+          [
+            home,
+            { name: safeT("nav.distros", "Distributions"), path: routePath("distros", code) },
+            {
+              name: installDistro.name,
+              path: LP.routes.href("distro", installDistro.id, code)
+            },
+            { name: code === "tr" ? "Kurulum rehberi" : "Installation guide" }
           ],
           base
         )
@@ -593,6 +740,173 @@ LP.seo = (function () {
       return { "@context": "https://schema.org", "@graph": graph };
     }
 
+    if (page === "mobile") {
+      graph.push(
+        webPageNode("CollectionPage", meta, url, base, {
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        listNode(
+          (LP.data.mobileRoms || []).map(function (rom) {
+            return {
+              name: rom.name,
+              url: absUrl(base, LP.routes.href("mobilerom", rom.id, code))
+            };
+          }),
+          base
+        ),
+        breadcrumb(
+          [home, { name: safeT("nav.mobile", "Mobile") }],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
+    if (page === "mobileroms") {
+      graph.push(
+        webPageNode("CollectionPage", meta, url, base, {
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        listNode(
+          (LP.data.mobileRoms || []).map(function (rom) {
+            return {
+              name: rom.name,
+              url: absUrl(base, LP.routes.href("mobilerom", rom.id, code))
+            };
+          }),
+          base
+        ),
+        breadcrumb(
+          [
+            home,
+            { name: safeT("nav.mobile", "Mobile"), path: routePath("mobile", code) },
+            { name: safeT("mobile.navRoms", "Custom ROMs") }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
+    if (page === "mobilerom") {
+      var rom = LP.data.mobileRom(LP.param("id"));
+      if (!rom) {
+        graph.push(webPageNode("WebPage", meta, url, base));
+        return { "@context": "https://schema.org", "@graph": graph };
+      }
+      graph.push(
+        webPageNode("WebPage", meta, url, base, {
+          mainEntity: { "@id": url + "#software" },
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        mobileRomNode(rom, url, base),
+        breadcrumb(
+          [
+            home,
+            { name: safeT("nav.mobile", "Mobile"), path: routePath("mobile", code) },
+            {
+              name: safeT("mobile.navRoms", "Custom ROMs"),
+              path: routePath("mobileroms", code)
+            },
+            { name: rom.name }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
+    if (page === "mobiledevices") {
+      graph.push(
+        webPageNode("CollectionPage", meta, url, base, {
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        listNode(
+          (LP.data.mobileDevices || []).map(function (device) {
+            return {
+              name: device.name,
+              url: absUrl(base, LP.routes.href("mobiledevice", device.id, code))
+            };
+          }),
+          base
+        ),
+        breadcrumb(
+          [
+            home,
+            { name: safeT("nav.mobile", "Mobile"), path: routePath("mobile", code) },
+            { name: safeT("mobile.navDevices", "Phones") }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
+    if (page === "mobiledevice") {
+      var device = LP.data.mobileDevice(LP.param("id"));
+      if (!device) {
+        graph.push(webPageNode("WebPage", meta, url, base));
+        return { "@context": "https://schema.org", "@graph": graph };
+      }
+      graph.push(
+        webPageNode("WebPage", meta, url, base, {
+          mainEntity: { "@id": url + "#product" },
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        mobileDeviceNode(device, url, base),
+        breadcrumb(
+          [
+            home,
+            { name: safeT("nav.mobile", "Mobile"), path: routePath("mobile", code) },
+            {
+              name: safeT("mobile.navDevices", "Phones"),
+              path: routePath("mobiledevices", code)
+            },
+            { name: device.name }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
+    if (page === "mobilechooser") {
+      graph.push(
+        webPageNode("WebPage", meta, url, base, {
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        breadcrumb(
+          [
+            home,
+            { name: safeT("nav.mobile", "Mobile"), path: routePath("mobile", code) },
+            {
+              name: safeT("nav.mobileChooser", "ROM Chooser"),
+              path: routePath("mobilechooser", code)
+            }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
+    if (page === "mobilecredits") {
+      graph.push(
+        webPageNode("WebPage", meta, url, base, {
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        breadcrumb(
+          [
+            home,
+            { name: safeT("nav.mobile", "Mobile"), path: routePath("mobile", code) },
+            { name: safeT("mobile.creditsTitle", "Image credits") }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
     graph.push(webPageNode("WebPage", meta, url, base));
     return { "@context": "https://schema.org", "@graph": graph };
   }
@@ -635,7 +949,11 @@ LP.seo = (function () {
     setMeta('meta[property="og:url"]', canonical);
     setMeta(
       'meta[property="og:type"]',
-      page === "app" || page === "distro" || page === "article"
+      page === "app" ||
+        page === "distro" ||
+        page === "article" ||
+        page === "mobilerom" ||
+        page === "distroinstall"
         ? "article"
         : "website"
     );

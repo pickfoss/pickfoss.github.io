@@ -684,6 +684,7 @@ LP.pages.article = (function () {
 
   return {
     render: render,
+    renderBlocks: renderBlocks,
     wire: wire,
     meta: function () {
       var article = current();

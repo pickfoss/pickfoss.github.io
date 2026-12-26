@@ -197,6 +197,12 @@ LP.pages.distro = (function () {
       "</div>" +
       "</div>" +
       '<div class="distro-hero-actions">' +
+      '<a class="btn btn-install-cta" href="' +
+      LP.routes.href("distroinstall", distro.id, LP.i18n.lang) +
+      '">' +
+      LP.icon("download") +
+      esc(t("distro.installCta", { name: distro.name })) +
+      "</a>" +
       '<a class="btn btn-primary" href="' +
       esc(distro.website) +
       '" target="_blank" rel="noopener noreferrer">' +

@@ -7,7 +7,10 @@ LP.param = function (name) {
       name === "id" &&
       (context.page === "app" ||
         context.page === "distro" ||
-        context.page === "article")
+        context.page === "article" ||
+        context.page === "mobilerom" ||
+        context.page === "mobiledevice" ||
+        context.page === "distroinstall")
     ) {
       return context.id || "";
     }

@@ -9,11 +9,19 @@ LP.data = (function () {
   var distros = [];
   var articles = [];
   var flatpak = { popular: [], apps: [], alternatives: [] };
+  var mobileRoms = [];
+  var mobileDevices = [];
+  var mobileBrands = [];
+  var distroGuides = [];
   var ui = {};
   var categoryIndex = {};
   var appIndex = {};
   var distroIndex = {};
   var articleIndex = {};
+  var mobileRomIndex = {};
+  var mobileDeviceIndex = {};
+  var mobileBrandIndex = {};
+  var distroGuideIndex = {};
   var ready = false;
 
   function addCategories(list) {
@@ -47,11 +55,54 @@ LP.data = (function () {
     ui = dictionary;
   }
 
+  function extendUi(dictionary) {
+    function merge(target, source) {
+      if (!source || typeof source !== "object") return target;
+      Object.keys(source).forEach(function (key) {
+        var value = source[key];
+        if (
+          value &&
+          typeof value === "object" &&
+          !Array.isArray(value) &&
+          target[key] &&
+          typeof target[key] === "object" &&
+          !Array.isArray(target[key])
+        ) {
+          merge(target[key], value);
+        } else {
+          target[key] = value;
+        }
+      });
+      return target;
+    }
+    merge(ui, dictionary || {});
+  }
+
+  function addMobileRoms(list) {
+    mobileRoms = mobileRoms.concat(list || []);
+  }
+
+  function addMobileDevices(list) {
+    mobileDevices = mobileDevices.concat(list || []);
+  }
+
+  function addMobileBrands(list) {
+    mobileBrands = mobileBrands.concat(list || []);
+  }
+
+  function addDistroGuides(list) {
+    distroGuides = distroGuides.concat(list || []);
+  }
+
   function init() {
     categoryIndex = {};
     appIndex = {};
     distroIndex = {};
     articleIndex = {};
+    mobileRomIndex = {};
+    mobileDeviceIndex = {};
+    mobileBrandIndex = {};
+    distroGuideIndex = {};
 
     categories.forEach(function (category) {
       categoryIndex[category.id] = category;
@@ -67,6 +118,64 @@ LP.data = (function () {
 
     articles.forEach(function (article) {
       articleIndex[article.id] = article;
+    });
+
+    distroGuides.forEach(function (guide) {
+      distroGuideIndex[guide.id] = guide;
+    });
+
+    mobileRoms.forEach(function (rom) {
+      rom.supportedDevices = [];
+      mobileRomIndex[rom.id] = rom;
+    });
+
+    mobileBrands.forEach(function (brand) {
+      brand.deviceCount = 0;
+      mobileBrandIndex[brand.id] = brand;
+    });
+
+    mobileDevices.forEach(function (device) {
+      mobileDeviceIndex[device.id] = device;
+      device.support = Array.isArray(device.support) ? device.support : [];
+      device.support = device.support
+        .map(function (entry) {
+          if (!entry || !entry.rom) return null;
+          var rom = mobileRomIndex[entry.rom];
+          if (!rom) return null;
+          rom.supportedDevices.push({
+            deviceId: device.id,
+            status: entry.status || "unofficial"
+          });
+          return {
+            rom: entry.rom,
+            status: entry.status || "unofficial",
+            note: entry.note || null
+          };
+        })
+        .filter(Boolean);
+      var brand = mobileBrandIndex[device.brandId];
+      if (brand) {
+        brand.deviceCount++;
+        device.brandColor = brand.color || null;
+        device.brandIcon = brand.icon || null;
+      }
+    });
+
+    mobileRoms.forEach(function (rom) {
+      var official = 0;
+      var unofficial = 0;
+      rom.supportedDevices.forEach(function (entry) {
+        if (entry.status === "official") official++;
+        else unofficial++;
+      });
+      rom.officialCount = official;
+      rom.unofficialCount = unofficial;
+      rom.deviceCount = rom.supportedDevices.length;
+    });
+
+    mobileBrands.sort(function (a, b) {
+      if (b.deviceCount !== a.deviceCount) return b.deviceCount - a.deviceCount;
+      return String(a.name).localeCompare(String(b.name));
     });
 
     categories.forEach(function (category) {
@@ -98,6 +207,41 @@ LP.data = (function () {
 
   function article(id) {
     return articleIndex[id] || null;
+  }
+
+  function mobileRom(id) {
+    return mobileRomIndex[id] || null;
+  }
+
+  function distroGuide(id) {
+    return distroGuideIndex[id] || null;
+  }
+
+  function mobileDevice(id) {
+    return mobileDeviceIndex[id] || null;
+  }
+
+  function mobileBrand(id) {
+    return mobileBrandIndex[id] || null;
+  }
+
+  function mobileDevicesForRom(romId, status) {
+    var rom = mobileRomIndex[romId];
+    if (!rom) return [];
+    return rom.supportedDevices
+      .map(function (entry) {
+        var device = mobileDeviceIndex[entry.deviceId];
+        if (!device) return null;
+        if (status && status !== "all" && entry.status !== status) return null;
+        return device;
+      })
+      .filter(Boolean);
+  }
+
+  function mobileDevicesByBrand(brandId) {
+    return mobileDevices.filter(function (device) {
+      return device.brandId === brandId;
+    });
   }
 
   function sortedArticles() {
@@ -170,6 +314,11 @@ LP.data = (function () {
     addArticles: addArticles,
     setFlatpak: setFlatpak,
     setUi: setUi,
+    extendUi: extendUi,
+    addMobileRoms: addMobileRoms,
+    addMobileDevices: addMobileDevices,
+    addMobileBrands: addMobileBrands,
+    addDistroGuides: addDistroGuides,
     init: init,
     get categories() {
       return categories;
@@ -192,6 +341,18 @@ LP.data = (function () {
     get ui() {
       return ui;
     },
+    get mobileRoms() {
+      return mobileRoms;
+    },
+    get mobileDevices() {
+      return mobileDevices;
+    },
+    get mobileBrands() {
+      return mobileBrands;
+    },
+    get distroGuides() {
+      return distroGuides;
+    },
     get isReady() {
       return ready;
     },
@@ -199,6 +360,12 @@ LP.data = (function () {
     app: app,
     distro: distro,
     article: article,
+    mobileRom: mobileRom,
+    mobileDevice: mobileDevice,
+    mobileBrand: mobileBrand,
+    distroGuide: distroGuide,
+    mobileDevicesForRom: mobileDevicesForRom,
+    mobileDevicesByBrand: mobileDevicesByBrand,
     sortedArticles: sortedArticles,
     pinnedArticles: pinnedArticles,
     appsInCategory: appsInCategory,

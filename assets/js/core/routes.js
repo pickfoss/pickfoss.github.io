@@ -11,12 +11,20 @@ LP.routes = (function () {
     search: { en: "search", tr: "search" },
     distros: { en: "distros", tr: "distros" },
     distro: { en: "distros", tr: "distros" },
+    distroinstall: { en: "distros", tr: "distros" },
     chooser: { en: "chooser", tr: "chooser" },
     why: { en: "why", tr: "why" },
     about: { en: "about", tr: "about" },
     developers: { en: "developers", tr: "developers" },
     articles: { en: "articles", tr: "articles" },
-    article: { en: "articles", tr: "articles" }
+    article: { en: "articles", tr: "articles" },
+    mobile: { en: "mobile", tr: "mobile" },
+    mobileroms: { en: "mobile/roms", tr: "mobile/roms" },
+    mobilerom: { en: "mobile/roms", tr: "mobile/roms" },
+    mobiledevices: { en: "mobile/devices", tr: "mobile/devices" },
+    mobiledevice: { en: "mobile/devices", tr: "mobile/devices" },
+    mobilechooser: { en: "mobile/chooser", tr: "mobile/chooser" },
+    mobilecredits: { en: "mobile/credits", tr: "mobile/credits" }
   };
 
   var ARTICLE_ALIASES = {
@@ -84,13 +92,22 @@ LP.routes = (function () {
       return pre + "/" + SEGMENTS.categories[lang] + "/" + encodeId(id) + "/";
     }
 
-    if (page === "app" || page === "distro" || page === "article") {
+    if (page === "distroinstall") {
+      if (!id) return pre + "/" + SEGMENTS.distros[lang] + "/";
+      return pre + "/" + SEGMENTS.distros[lang] + "/" + encodeId(id) + "/install/";
+    }
+
+    if (page === "app" || page === "distro" || page === "article" || page === "mobilerom" || page === "mobiledevice") {
       if (!id) {
         var fallback =
           page === "app"
             ? "categories"
             : page === "distro"
             ? "distros"
+            : page === "mobilerom"
+            ? "mobileroms"
+            : page === "mobiledevice"
+            ? "mobiledevices"
             : "articles";
         return href(fallback, null, lang);
       }
@@ -121,9 +138,48 @@ LP.routes = (function () {
     if (pathname.indexOf("/index.html") !== -1) return null;
 
     if (!parts.length) return { lang: lang, page: "home", id: null };
-    if (parts.length > 2) return null;
 
     var first = parts[0];
+
+    if (first === SEGMENTS.mobile[lang]) {
+      if (parts.length === 1) {
+        return { lang: lang, page: "mobile", id: null };
+      }
+      if (parts.length === 2) {
+        if (parts[1] === "roms") return { lang: lang, page: "mobileroms", id: null };
+        if (parts[1] === "devices") return { lang: lang, page: "mobiledevices", id: null };
+        if (parts[1] === "chooser") return { lang: lang, page: "mobilechooser", id: null };
+        if (parts[1] === "credits") return { lang: lang, page: "mobilecredits", id: null };
+        return null;
+      }
+      if (parts.length === 3 && (parts[1] === "roms" || parts[1] === "devices")) {
+        var mobileId = "";
+        try {
+          mobileId = decodeURIComponent(parts[2]);
+        } catch (_) {
+          mobileId = parts[2];
+        }
+        if (!mobileId) return null;
+        if (parts[1] === "roms") {
+          return { lang: lang, page: "mobilerom", id: mobileId };
+        }
+        return { lang: lang, page: "mobiledevice", id: mobileId };
+      }
+      return null;
+    }
+
+    if (first === SEGMENTS.distros[lang] && parts.length === 3 && parts[2] === "install") {
+      var installId = "";
+      try {
+        installId = decodeURIComponent(parts[1]);
+      } catch (_) {
+        installId = parts[1];
+      }
+      if (!installId) return null;
+      return { lang: lang, page: "distroinstall", id: installId };
+    }
+
+    if (parts.length > 2) return null;
 
     if (parts.length === 1) {
       if (first === SEGMENTS.categories[lang]) {
@@ -244,7 +300,7 @@ LP.routes = (function () {
     var id = null;
     if (page === "category") {
       id = query.k || null;
-    } else if (page === "app" || page === "distro" || page === "article") {
+    } else if (page === "app" || page === "distro" || page === "article" || page === "mobilerom" || page === "mobiledevice") {
       id = query.id || null;
     }
     if (LEGACY_ENTITY_PAGES[page] && !id) id = null;
@@ -302,7 +358,7 @@ LP.routes = (function () {
 
     var id = null;
     if (page === "category") id = query.k || null;
-    else if (page === "app" || page === "distro" || page === "article") {
+    else if (page === "app" || page === "distro" || page === "article" || page === "mobilerom" || page === "mobiledevice") {
       id = query.id || null;
     }
     if (id) id = normalizeId(page, id);
@@ -328,7 +384,7 @@ LP.routes = (function () {
     } catch (_) {}
 
     try {
-      if (typeof sessionStorage !== "undefined" && cur.page === "chooser") {
+      if (typeof sessionStorage !== "undefined" && (cur.page === "chooser" || cur.page === "mobilechooser")) {
         sessionStorage.setItem("lp-chooser-keep", "1");
       }
     } catch (_) {}

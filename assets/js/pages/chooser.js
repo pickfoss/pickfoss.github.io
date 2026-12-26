@@ -1221,6 +1221,12 @@ LP.pages.chooser = (function () {
       "</p>" +
       "</div>" +
       '<div class="result-actions">' +
+      '<a class="btn btn-sm btn-install-cta result-install-cta" href="' +
+      LP.routes.href("distroinstall", distro.id, LP.i18n.lang) +
+      '">' +
+      LP.icon("download") +
+      esc(t("distro.installCta", { name: distro.name })) +
+      "</a>" +
       '<a class="btn btn-sm btn-primary" href="' +
       LP.routes.href("distro", distro.id, LP.i18n.lang) +
       '">' +

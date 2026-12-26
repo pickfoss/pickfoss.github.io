@@ -151,7 +151,7 @@ for (const entry of sitemapUrls) {
     const rest = segs[0] === "tr" ? segs.slice(1) : segs;
     const allowedHubs = new Set([
       "categories", "apps", "search", "distros", "chooser",
-      "why", "about", "developers", "articles"
+      "why", "about", "developers", "articles", "mobile"
     ]);
     const allowedCollections = new Set(["categories", "apps", "distros", "articles"]);
     if (!/^[a-z0-9\-/]+$/.test(u.pathname) || !u.pathname.endsWith("/")) {
@@ -159,8 +159,24 @@ for (const entry of sitemapUrls) {
     }
     if (rest.length === 0) {
       if (segs.length !== 0 && segs.length !== 1) fail(`bad home path: ${u.pathname}`);
+    } else if (rest[0] === "mobile") {
+      const okMobile =
+        rest.length === 1 ||
+        (rest.length === 2 &&
+          ["roms", "devices", "chooser", "credits"].includes(rest[1])) ||
+        (rest.length === 3 &&
+          ["roms", "devices"].includes(rest[1]) &&
+          /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rest[2]));
+      if (!okMobile) fail(`invalid mobile path: ${u.pathname}`);
     } else if (rest.length === 1) {
       if (!allowedHubs.has(rest[0])) fail(`non-English/unknown path segment: ${u.pathname}`);
+    } else if (rest.length === 3 && rest[0] === "distros") {
+      if (
+        rest[2] !== "install" ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rest[1])
+      ) {
+        fail(`invalid distro install path: ${u.pathname}`);
+      }
     } else if (rest.length === 2) {
       if (!allowedCollections.has(rest[0])) fail(`unknown entity collection: ${u.pathname}`);
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rest[1])) fail(`non-English entity slug: ${u.pathname}`);
@@ -282,6 +298,15 @@ for (const page of pages) {
         fail(`${page.loc}: JSON-LD graph lacks WebSite/Organization`);
       }
       const expectType = (() => {
+        if (/^(?:\/tr)?\/mobile\/roms\/[^/]+\/$/.test(page.pathname)) {
+          return "SoftwareApplication";
+        }
+        if (/^(?:\/tr)?\/distros\/[^/]+\/install\/$/.test(page.pathname)) {
+          return "Article";
+        }
+        if (/^(?:\/tr)?\/mobile\/devices\/[^/]+\/$/.test(page.pathname)) {
+          return "Product";
+        }
         const m = /^(?:\/tr)?\/(apps|distros|articles|categories)\/([^/]+)\/$/.exec(
           page.pathname
         );

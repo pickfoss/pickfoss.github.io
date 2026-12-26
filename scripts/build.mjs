@@ -23,6 +23,14 @@ const TEMPLATE_OF = {
   why: "why.html",
   about: "about.html",
   developers: "developers.html",
+  distroinstall: "distro-install.html",
+  mobile: "mobile.html",
+  mobileroms: "mobile-roms.html",
+  mobilerom: "mobile-rom.html",
+  mobiledevices: "mobile-devices.html",
+  mobiledevice: "mobile-device.html",
+  mobilechooser: "mobile-chooser.html",
+  mobilecredits: "mobile-credits.html",
   notfound: "404.html"
 };
 
@@ -35,7 +43,12 @@ const STATIC_PAGES = [
   "articles",
   "why",
   "about",
-  "developers"
+  "developers",
+  "mobile",
+  "mobileroms",
+  "mobiledevices",
+  "mobilechooser",
+  "mobilecredits"
 ];
 
 const LEGACY_STUBS = [
@@ -81,7 +94,15 @@ const SEGMENTS = {
   about: { en: "about", tr: "about" },
   developers: { en: "developers", tr: "developers" },
   articles: { en: "articles", tr: "articles" },
-  article: { en: "articles", tr: "articles" }
+  article: { en: "articles", tr: "articles" },
+  distroinstall: { en: "distros", tr: "distros" },
+  mobile: { en: "mobile", tr: "mobile" },
+  mobileroms: { en: "mobile/roms", tr: "mobile/roms" },
+  mobilerom: { en: "mobile/roms", tr: "mobile/roms" },
+  mobiledevices: { en: "mobile/devices", tr: "mobile/devices" },
+  mobiledevice: { en: "mobile/devices", tr: "mobile/devices" },
+  mobilechooser: { en: "mobile/chooser", tr: "mobile/chooser" },
+  mobilecredits: { en: "mobile/credits", tr: "mobile/credits" }
 };
 
 const ARTICLE_ALIASES = {
@@ -104,7 +125,8 @@ const TR_SEGMENT_ALIASES = {
   neden: "why",
   hakkimizda: "about",
   gelistiriciler: "developers",
-  makaleler: "articles"
+  makaleler: "articles",
+  mobil: "mobile"
 };
 
 const today = new Date().toISOString().slice(0, 10);
@@ -193,6 +215,10 @@ function loadSiteData() {
     categories: plain(w.LP.data.categories),
     developers: plain(w.LP.data.developers),
     articles: plain(w.LP.data.articles),
+    mobileRoms: plain(w.LP.data.mobileRoms),
+    mobileDevices: plain(w.LP.data.mobileDevices),
+    mobileBrands: plain(w.LP.data.mobileBrands),
+    distroGuides: plain(w.LP.data.distroGuides),
     routes: {
       href: (page, id, lang) => w.LP.routes.href(page, id, lang)
     },
@@ -449,7 +475,8 @@ async function build() {
   log(`PickFOSS build — origin ${origin}`);
   log(
     `Data: ${site.apps.length} apps · ${site.distros.length} distros · ` +
-      `${site.categories.length} categories · ${site.articles.length} articles`
+      `${site.categories.length} categories · ${site.articles.length} articles · ` +
+      `${site.mobileRoms.length} ROMs · ${site.mobileDevices.length} devices`
   );
 
   clearDir(DIST);
@@ -479,11 +506,20 @@ async function build() {
   for (const distro of site.distros) {
     entities.push({ page: "distro", id: distro.id, key: "distro:" + distro.id });
   }
+  for (const distro of site.distros) {
+    entities.push({ page: "distroinstall", id: distro.id, key: "distroinstall:" + distro.id });
+  }
   for (const article of site.articles) {
     entities.push({ page: "article", id: article.id, key: "article:" + article.id });
   }
   for (const app of site.apps) {
     entities.push({ page: "app", id: app.id, key: "app:" + app.id });
+  }
+  for (const rom of site.mobileRoms) {
+    entities.push({ page: "mobilerom", id: rom.id, key: "mobilerom:" + rom.id });
+  }
+  for (const device of site.mobileDevices) {
+    entities.push({ page: "mobiledevice", id: device.id, key: "mobiledevice:" + device.id });
   }
 
   const articleById = new Map(site.articles.map((a) => [a.id, a]));
@@ -509,6 +545,24 @@ async function build() {
     }
     if (entity.page === "category") {
       return gitLastMod("assets/js/data/categories.js");
+    }
+    if (entity.page === "distroinstall") {
+      return maxDate(
+        gitLastMod("assets/js/data/distros.js"),
+        gitLastMod("distro-install.html")
+      );
+    }
+    if (entity.page === "mobilerom") {
+      return gitLastMod("assets/js/data/mobile-roms.js");
+    }
+    if (entity.page === "mobiledevice") {
+      return gitLastMod("assets/js/data/mobile-devices.js");
+    }
+    if (entity.page === "mobilecredits") {
+      return maxDate(
+        gitLastMod("assets/js/data/mobile-roms.js"),
+        gitLastMod("assets/js/data/mobile-devices.js")
+      );
     }
     if (entity.page === "articles" || entity.page === "home") {
       return maxDate(
@@ -618,13 +672,26 @@ async function build() {
   const priorityOf = (page) => {
     if (page === "home") return "1.0";
     if (page === "categories" || page === "distros" || page === "articles") return "0.9";
+    if (page === "mobile" || page === "mobileroms" || page === "mobiledevices") return "0.9";
     if (page === "category") return "0.8";
     if (page === "article") return "0.8";
+    if (page === "mobilerom" || page === "mobiledevice" || page === "mobilechooser") return "0.8";
     if (page === "app" || page === "distro") return "0.7";
+    if (page === "distroinstall") return "0.7";
+    if (page === "mobilecredits") return "0.4";
     return "0.7";
   };
   const changefreqOf = (page) => {
-    if (page === "home" || page === "articles" || page === "categories") return "weekly";
+    if (
+      page === "home" ||
+      page === "articles" ||
+      page === "categories" ||
+      page === "mobile" ||
+      page === "mobileroms" ||
+      page === "mobiledevices"
+    ) {
+      return "weekly";
+    }
     return "monthly";
   };
 
