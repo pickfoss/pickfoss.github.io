@@ -197,12 +197,6 @@ LP.pages.distro = (function () {
       "</div>" +
       "</div>" +
       '<div class="distro-hero-actions">' +
-      '<a class="btn btn-install-cta" href="' +
-      LP.routes.href("distroinstall", distro.id, LP.i18n.lang) +
-      '">' +
-      LP.icon("download") +
-      esc(t("distro.installCta", { name: distro.name })) +
-      "</a>" +
       '<a class="btn btn-primary" href="' +
       esc(distro.website) +
       '" target="_blank" rel="noopener noreferrer">' +
@@ -212,6 +206,12 @@ LP.pages.distro = (function () {
       '<a class="btn btn-secondary" href="' + LP.routes.href("chooser", null, LP.i18n.lang) + '">' +
       LP.icon("sparkles") +
       esc(t("nav.chooser")) +
+      "</a>" +
+      '<a class="btn btn-install-cta" href="' +
+      LP.routes.href("distroinstall", distro.id, LP.i18n.lang) +
+      '">' +
+      LP.icon("download") +
+      esc(t("distro.installCta", { name: distro.name })) +
       "</a>" +
       "</div>" +
       "</div>" +

@@ -8266,35 +8266,49 @@ input[type="search"]::-webkit-search-cancel-button {
   gap: 8px;
   min-height: 42px;
   padding: 10px 16px;
-  border: 1px solid transparent;
+  border: 1px solid var(--accent-2);
   border-radius: var(--r-sm);
-  background: linear-gradient(135deg, #b4562b, #933d19);
-  color: #fbf6e8;
+  background: linear-gradient(160deg, var(--accent-2-soft), var(--surface) 62%);
+  color: var(--accent-2-text);
   font-size: 14px;
   font-weight: 650;
   line-height: 1.25;
   text-align: left;
   white-space: normal;
-  box-shadow: 0 8px 18px -10px rgba(120, 50, 20, 0.65);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 0 0 1px var(--accent-2), 0 6px 16px -9px rgba(180, 86, 43, 0.5),
+    0 0 18px -6px rgba(226, 163, 90, 0.55), var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease,
+    background 0.15s ease;
 }
 
 .btn-install-cta:hover {
   transform: translateY(-1px);
-  filter: brightness(1.07);
-  box-shadow: 0 12px 24px -12px rgba(120, 50, 20, 0.78);
+  border-color: var(--accent-2-hover);
+  background: linear-gradient(160deg, var(--accent-2-soft), var(--surface-2) 70%);
+  box-shadow: 0 0 0 1px var(--accent-2-hover), 0 8px 20px -8px rgba(180, 86, 43, 0.55),
+    0 0 24px -6px rgba(226, 163, 90, 0.65), var(--shadow-sm);
 }
 
 .btn-install-cta .icon {
   flex: none;
   width: 17px;
   height: 17px;
+  color: var(--accent-2-text);
 }
 
 [data-theme="dark"] .btn-install-cta {
-  background: linear-gradient(135deg, #e9ac63, #cc853c);
-  color: #1a1206;
-  box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.9);
+  border-color: var(--accent-2);
+  background: linear-gradient(160deg, var(--accent-2-soft), var(--surface) 62%);
+  color: var(--accent-2-text);
+  box-shadow: 0 0 0 1px var(--accent-2), 0 8px 20px -8px rgba(226, 163, 90, 0.4),
+    0 0 22px -6px rgba(240, 196, 107, 0.3), var(--shadow-sm);
+}
+
+[data-theme="dark"] .btn-install-cta:hover {
+  border-color: var(--accent-2-hover);
+  background: linear-gradient(160deg, var(--accent-2-soft), var(--surface-2) 70%);
+  box-shadow: 0 0 0 1px var(--accent-2-hover), 0 10px 24px -8px rgba(226, 163, 90, 0.5),
+    0 0 28px -6px rgba(240, 196, 107, 0.4), var(--shadow-sm);
 }
 
 .distro-hero-actions .btn-install-cta {
