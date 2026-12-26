@@ -1041,7 +1041,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/TeamNewPipe/NewPipe",
   "website": "https://newpipe.net",
   "fdroid": "https://f-droid.org/packages/org.schabi.newpipe/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-schabi-newpipe.png",
   "lastUpdated": "2026-11-13",
   "featured": true
  },
@@ -1815,7 +1815,7 @@ LP.data.addMobileApps([
   "source": "https://code.videolan.org/videolan/vlc-android",
   "website": "https://www.videolan.org/vlc/download-android.html",
   "fdroid": "https://f-droid.org/packages/org.videolan.vlc/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-videolan-vlc.png",
   "lastUpdated": "2026-10-16",
   "featured": true
  },
@@ -1869,7 +1869,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/FossifyOrg/Gallery",
   "website": "https://www.fossify.org",
   "fdroid": "https://f-droid.org/packages/org.fossify.gallery/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fossify-gallery.webp",
   "lastUpdated": "2026-11-25",
   "featured": true
  },
@@ -3615,7 +3615,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/fdroid/fdroidclient",
   "website": "https://f-droid.org",
   "fdroid": "https://f-droid.org/packages/org.fdroid.fdroid/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/org-fdroid-fdroid.png",
   "lastUpdated": "2026-12-20",
   "featured": true
  },
@@ -3687,7 +3687,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/termux/termux-app",
   "website": "https://termux.com",
   "fdroid": "https://f-droid.org/packages/com.termux/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-termux.png",
   "lastUpdated": "2025-05-29",
   "featured": true
  },
@@ -3741,7 +3741,7 @@ LP.data.addMobileApps([
   "source": "https://gitlab.com/AuroraOSS/AuroraStore",
   "website": "http://auroraoss.com",
   "fdroid": "https://f-droid.org/packages/com.aurora.store/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/com-aurora-store.png",
   "lastUpdated": "2026-12-20",
   "featured": true
  },
@@ -4515,7 +4515,7 @@ LP.data.addMobileApps([
   "source": "https://github.com/organicmaps/organicmaps",
   "website": "https://organicmaps.app/",
   "fdroid": "https://f-droid.org/packages/app.organicmaps/",
-  "icon": "",
+  "icon": "/assets/img/mobile/apps/app-organicmaps.png",
   "lastUpdated": "2026-12-07",
   "featured": true
  },

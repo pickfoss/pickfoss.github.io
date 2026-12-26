@@ -268,6 +268,51 @@ LP.pages.mobile = (function () {
       .slice(0, 6);
     var topBrands = brands.slice(0, 12);
 
+    var heroTiles = featuredApps
+      .filter(function (app) {
+        return app.icon;
+      })
+      .slice(0, 8)
+      .map(function (app) {
+        return (
+          '<span class="m-hub-phone-app"><img src="' +
+          esc(app.icon) +
+          '" alt="" loading="eager" decoding="async" width="40" height="40"></span>'
+        );
+      })
+      .join("");
+
+    var heroSide =
+      '<div class="m-hub-side">' +
+      '<div class="m-hub-phone" aria-hidden="true">' +
+      '<div class="m-hub-phone-screen">' +
+      '<div class="m-hub-phone-status"><span>09:41</span><span class="m-hub-phone-dots"><i></i><i></i><i></i></span></div>' +
+      '<div class="m-hub-phone-widget">' +
+      '<span class="m-hub-phone-widget-icon">' +
+      LP.icon("sparkles") +
+      "</span>" +
+      '<span class="m-hub-phone-widget-copy"><strong>PickFOSS</strong><span>' +
+      esc(t("mobile.hub.heroPhoneMeta", { r: roms.length, n: mobileApps.length })) +
+      "</span></span>" +
+      "</div>" +
+      '<div class="m-hub-phone-apps">' +
+      heroTiles +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      '<a class="m-hub-badge" href="' +
+      LP.routes.href("mobileapps", null, LP.i18n.lang) +
+      '">' +
+      '<span class="m-hub-badge-icon"><img src="/assets/img/mobile/apps/org-fdroid-fdroid.png" alt="" loading="eager" decoding="async" width="36" height="36"></span>' +
+      '<span class="m-hub-badge-copy"><strong>' +
+      esc(t("mobile.hub.heroBadgeTitle", { n: mobileApps.length })) +
+      "</strong><span>" +
+      esc(t("mobile.hub.heroBadgeText")) +
+      "</span></span>" +
+      LP.icon("arrow-right") +
+      "</a>" +
+      "</div>";
+
     var head =
       '<section class="m-hub-hero">' +
       '<div class="container">' +
@@ -275,6 +320,7 @@ LP.pages.mobile = (function () {
         { label: t("common.homeLabel"), href: LP.routes.href("home", null, LP.i18n.lang) },
         { label: t("nav.mobile") }
       ]) +
+      '<div class="m-hub-grid">' +
       '<div class="m-hub-copy">' +
       '<span class="eyebrow">' +
       LP.icon("smartphone") +
@@ -318,6 +364,8 @@ LP.pages.mobile = (function () {
       esc(t("mobile.hub.statApps")) +
       "</div></div>" +
       "</div>" +
+      "</div>" +
+      heroSide +
       "</div>" +
       "</div>" +
       "</section>";
