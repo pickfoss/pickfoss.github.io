@@ -31735,5 +31735,3867 @@ LP.data.addArticles([
         ]
       }
     ]
+  },
+  {
+    "id": "virtual-machines-kvm-qemu-gpu-passthrough",
+    "category": "install-hardware",
+    "order": 23,
+    "icon": "cpu",
+    "tone": "teal",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 59,
+    "level": {
+      "tr": "İleri",
+      "en": "Advanced"
+    },
+    "title": {
+      "tr": "Sanal Makineler ve Sanallaştırma: KVM/QEMU, libvirt ve GPU Passthrough ile Sanal Makineler",
+      "en": "Virtual Machines and Virtualization: KVM/QEMU, libvirt, and GPU Passthrough in Depth"
+    },
+    "summary": {
+      "tr": "Kolaydan zora ileri seviye bir sanallaştırma rehberi: sanallaştırmanın mantığı, donanım ve IOMMU hazırlığı, QEMU/KVM ve libvirt kurulumu, qcow2 depolama, köprü ve izole ağlar, VirtIO sürücüleri, Windows 11 ve TPM/Secure Boot, cloud-init otomasyonu, VFIO ile GPU passthrough, tek GPU ve dizüstü senaryoları, performans ayarları, güvenlik, sorun giderme ve yayın öncesi kontrol listesi.",
+      "en": "An advanced virtualization guide from beginner to expert: how virtualization works, hardware and IOMMU preparation, QEMU/KVM and libvirt setup, qcow2 storage, bridged and isolated networks, VirtIO, Windows 11 with TPM/Secure Boot, cloud-init, GPU passthrough with VFIO, single-GPU and laptop scenarios, performance, security, troubleshooting, and a checklist."
+    },
+    "highlights": {
+      "tr": [
+        "KVM, QEMU, libvirt ve VFIO arasındaki farkı netleştiren sağlam bir temel",
+        "IOMMU grupları, VFIO sürücü bağlama ve GPU passthrough için adım adım XML örnekleri",
+        "Windows 11, TPM 2.0, Secure Boot, VirtIO sürücüleri ve cloud-init ile otomasyon",
+        "Tek GPU, dizüstü hibrit grafik, CPU pinning, hugepages, güvenlik ve sorun giderme"
+      ],
+      "en": [
+        "A solid foundation that clarifies the difference between KVM, QEMU, libvirt, and VFIO",
+        "IOMMU groups, VFIO driver binding, and step-by-step XML examples for GPU passthrough",
+        "Windows 11, TPM 2.0, Secure Boot, VirtIO drivers, and automation with cloud-init",
+        "Single GPU, laptop hybrid graphics, CPU pinning, hugepages, security, and troubleshooting"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Sanallaştırma",
+        "KVM",
+        "QEMU",
+        "libvirt",
+        "GPU Passthrough",
+        "VFIO",
+        "İleri Seviye"
+      ],
+      "en": [
+        "Linux",
+        "Virtualization",
+        "KVM",
+        "QEMU",
+        "libvirt",
+        "GPU Passthrough",
+        "VFIO",
+        "Advanced"
+      ]
+    },
+    "sections": [
+      {
+        "id": "how-virtualization-works",
+        "icon": "layers",
+        "title": {
+          "tr": "Temelden başlayalım: sanallaştırma gerçekte nasıl çalışır?",
+          "en": "Start here: how does virtualization actually work?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sanal makine, fiziksel bir bilgisayarın işlemci, bellek, disk ve ağ kaynaklarını yazılımla taklit eden izole bir sistemdir. Linux dünyasında bunun standardı KVM'dir: KVM bir çekirdek modülüdür ve CPU'nun donanım sanallaştırma uzantılarını (Intel VT-x veya AMD-V) kullanarak her sanal makineyi normal bir Linux süreci gibi çalıştırır. QEMU ise bu sürece sandviç, disk, ağ kartı, USB ve ekran gibi sanal donanımları sağlar. Yani KVM hızı, QEMU ise donanım çeşitliliğini getirir.",
+              "en": "A virtual machine is an isolated system that emulates a physical computer's CPU, memory, disk, and network resources in software. On Linux the standard is KVM: it is a kernel module that uses the CPU's hardware virtualization extensions (Intel VT-x or AMD-V) to run each virtual machine as an ordinary Linux process. QEMU provides the virtual hardware around that process — disks, network cards, USB, and display. In short, KVM brings speed and QEMU brings hardware variety."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Çoğu kişi ilk kurulumda yalnızca virt-manager'ı görür; oysa altta libvirt vardır. libvirt, QEMU/KVM'yi bir API ve arka plan servisi üzerinden yönetir; sanal makinelerin XML tanımlarını, ağları, depolama havuzlarını ve anlık görüntüleri tek yerden kontrol eder. virsh komut satırı, virt-manager grafik arayüzü ve virt-install kurulum aracı bu API'yi kullanır. Bu rehberde önce arayüzle güvenle başlayacak, sonra XML ve komut satırına ineceğiz; GPU passthrough'da ise VFIO ve IOMMU devreye girecek.",
+              "en": "Most people only see virt-manager at first, but libvirt sits underneath. libvirt manages QEMU/KVM through an API and a background daemon; it controls virtual machine XML definitions, networks, storage pools, and snapshots from one place. The virsh command line, the virt-manager graphical interface, and the virt-install installer all use that API. We will start safely with the GUI and then move down to XML and the command line; for GPU passthrough, VFIO and IOMMU enter the picture."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Bileşen",
+                "Görevi",
+                "Günlük karşılığı"
+              ],
+              "en": [
+                "Component",
+                "Role",
+                "Everyday equivalent"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "KVM",
+                  "Çekirdek modülü; CPU sanallaştırma uzantılarını kullanarak makineleri hızlandırır.",
+                  "Motor: ham hız."
+                ],
+                [
+                  "QEMU",
+                  "Sanal donanımı (disk, ağ, ekran, USB) oluşturur ve emüle eder.",
+                  "Araç paneli ve gösterge tablosu."
+                ],
+                [
+                  "libvirt",
+                  "Makineleri, ağları ve depolamayı yöneten API ve servis.",
+                  "Kumanda merkezi."
+                ],
+                [
+                  "virt-manager / virt-install",
+                  "libvirt üzerinde çalışan grafik arayüz ve kurulum aracı.",
+                  "Direksiyon ve pedallar."
+                ],
+                [
+                  "virsh",
+                  "Sanal makineleri yönetmek için komut satırı aracı.",
+                  "Terminalden kumanda."
+                ],
+                [
+                  "VFIO / IOMMU",
+                  "Fiziksel aygıtları (özellikle GPU) misafir makineye güvenli biçimde aktarır.",
+                  "Cihazı doğrudan içeri bağlamak."
+                ]
+              ],
+              "en": [
+                [
+                  "KVM",
+                  "Kernel module that uses CPU virtualization extensions to accelerate machines.",
+                  "The engine: raw speed."
+                ],
+                [
+                  "QEMU",
+                  "Creates and emulates virtual hardware (disks, network, display, USB).",
+                  "The dashboard and devices."
+                ],
+                [
+                  "libvirt",
+                  "API and service that manage machines, networks, and storage.",
+                  "The control centre."
+                ],
+                [
+                  "virt-manager / virt-install",
+                  "Graphical interface and installer built on libvirt.",
+                  "The steering wheel and pedals."
+                ],
+                [
+                  "virsh",
+                  "Command-line tool for managing virtual machines.",
+                  "Remote control from a terminal."
+                ],
+                [
+                  "VFIO / IOMMU",
+                  "Safely assigns physical devices (especially a GPU) to a guest machine.",
+                  "Plugging the device straight into the guest."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "tr": "Sanal makine mi, konteyner mi?",
+              "en": "Virtual machine or container?"
+            },
+            "text": {
+              "tr": "Sanal makine kendi çekirdeğini ve sanal donanımını çalıştıran tam bir sistemdir; farklı işletim sistemleri ve oyunlar için uygundur. Konteyner ise ana çekirdeği paylaşır, daha hafif ve hızlıdır ama Windows veya tam disk şifrelemesi gibi senaryolarda sanal makinenin yerini tutmaz. İkisi rakip değil, farklı işler için kullanılan araçlardır. Konteyner tarafı için sitedeki Docker rehberine bakabilirsiniz.",
+              "en": "A virtual machine is a complete system with its own kernel and virtual hardware; it is the right tool for different operating systems and games. A container shares the host kernel, is lighter and faster, but cannot replace a VM for Windows or full-disk encryption scenarios. They are not rivals; they solve different jobs. See the site's Docker guide for the container side."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sanallaştırma desteğini kontrol edin",
+              "en": "Check virtualization support"
+            },
+            "text": "# Is CPU virtualization available? vmx = Intel, svm = AMD\ngrep -Eoc '(vmx|svm)' /proc/cpuinfo\n\n# Is the KVM device present and usable?\nls -l /dev/kvm\n\n# Show the CPU model and virtualization flags\nlscpu | grep -E 'Model name|Virtualization|Hypervisor'",
+            "note": {
+              "tr": "Sonuç sıfırsa sanallaştırma BIOS/UEFI'de kapalıdır. /dev/kvm yoksa KVM modülü yüklenmemiştir veya donanım desteği yoktur.",
+              "en": "If the count is zero, virtualization is disabled in BIOS/UEFI. If /dev/kvm is missing, the KVM module is not loaded or the hardware does not support it."
+            }
+          }
+        ]
+      },
+      {
+        "id": "hardware-and-iommu",
+        "icon": "cpu",
+        "title": {
+          "tr": "Donanım hazırlığı: BIOS, IOMMU ve çekirdek parametreleri",
+          "en": "Hardware preparation: BIOS, IOMMU, and kernel parameters"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılım kurmadan önce donanımın ve ürün yazılımının hazır olması gerekir. BIOS/UEFI ayarlarında Intel için VT-x (Virtualization Technology) ve VT-d (Directed I/O), AMD için SVM (Secure Virtual Machine) ve IOMMU etkinleştirilmelidir. Bu ayarların adı anakart üreticisine göre değişir: “SVM Mode”, “IOMMU”, “Above 4G Decoding” ve “Resizable BAR” gibi seçenekleri görebilirsiniz. Above 4G Decoding ve Resizable BAR, özellikle modern GPU'ları passthrough ederken bellek eşlemesi açısından yararlıdır; Secure Boot'u da açık tutabilirsiniz.",
+              "en": "Before installing software, the hardware and firmware must be ready. In BIOS/UEFI enable VT-x (Virtualization Technology) and VT-d (Directed I/O) on Intel, or SVM (Secure Virtual Machine) and IOMMU on AMD. The exact names vary by vendor: you may see options such as “SVM Mode”, “IOMMU”, “Above 4G Decoding”, and “Resizable BAR”. Above 4G Decoding and Resizable BAR help with memory mapping for modern GPUs during passthrough; you can also keep Secure Boot enabled."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "IOMMU, aygıtların kendi DMA alanlarını ayrı ayrı izole etmesini sağlar. GPU passthrough için zorunludur; ayrıca genel güvenlik ve bazı sürücü yetenekleri için de önemlidir. Linux çekirdeğine Intel'de intel_iommu=on, AMD'de amd_iommu=on parametresini ekleyin. iommu=pt (passthrough) parametresi, sanal makinelere verilmeyen aygıtların kimlik eşlemesi yapmadan doğrudan çalışmasına yardımcı olur ve performansı korur. Parametreyi ekledikten sonra initramfs'i güncelleyip yeniden başlatın; aksi hâlde değişiklik erken önyüklemede uygulanmaz.",
+              "en": "IOMMU isolates each device's DMA domain. It is mandatory for GPU passthrough and useful for general security and some driver features. Add intel_iommu=on on Intel or amd_iommu=on on AMD to the Linux kernel command line. The iommu=pt (passthrough) parameter lets devices not assigned to a VM work directly without identity mapping and preserves performance. After adding the parameter, rebuild the initramfs and reboot; otherwise the change is not applied early in boot."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "IOMMU'yu açmak (Intel örneği, Debian/Ubuntu)",
+              "en": "Enable IOMMU (Intel example, Debian/Ubuntu)"
+            },
+            "text": "# Add the kernel parameters to the GRUB defaults\nsudo sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=\"\\(.*\\)\"/GRUB_CMDLINE_LINUX_DEFAULT=\"\u0001 intel_iommu=on iommu=pt\"/' /etc/default/grub\n\n# Show the resulting line before applying it\ngrep GRUB_CMDLINE_LINUX_DEFAULT /etc/default/grub\n\n# Regenerate the GRUB configuration, then reboot\nsudo update-grub\nsudo reboot\n\n# After reboot, verify that IOMMU is active\nsudo dmesg | grep -iE 'DMAR|AMD-Vi|IOMMU enabled'",
+            "note": {
+              "tr": "AMD sistemlerde intel_iommu=on yerine amd_iommu=on yazın. Fedora/RHEL tarafında GRUB satırı yerine grubby kullanılır: sudo grubby --update-kernel=ALL --args='intel_iommu=on iommu=pt'.",
+              "en": "On AMD systems use amd_iommu=on instead of intel_iommu=on. On Fedora/RHEL the GRUB line is managed with grubby instead: sudo grubby --update-kernel=ALL --args='intel_iommu=on iommu=pt'."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "IOMMU gruplarını listeleyin",
+              "en": "List IOMMU groups"
+            },
+            "text": "# Walk through every IOMMU group and print the devices inside it\nfor g in /sys/kernel/iommu_groups/*; do\n  echo \"IOMMU Group ${g##*/}:\"\n  for d in \"$g\"/devices/*; do\n    printf '  %s  ' \"$(basename \"$d\")\"\n    lspci -nns \"$(basename \"$d\")\" | cut -d' ' -f2-\n  done\ndone\n\n# Show the kernel driver bound to the graphics and audio functions\nlspci -nnk | grep -A3 -Ei 'VGA|3D|Audio device'",
+            "note": {
+              "tr": "Bir GPU'nun tüm işlevleri (görüntü + HDMI ses) aynı grupta veya birbirine bağlı gruplarda olmalıdır. Grupta başka bir aygıt varsa ve gruplar çok büyükse ACS yaması gerekebilir; bu yama güvenlik açısından dikkat ister.",
+              "en": "All functions of a GPU (display + HDMI audio) should be in the same group or in groups that can be passed together. If other devices share the group and the groups are very large, an ACS override patch may be required; that patch deserves a security warning."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "IOMMU kapalıysa passthrough çalışmaz",
+              "en": "Passthrough will not work without IOMMU"
+            },
+            "text": {
+              "tr": "IOMMU etkin değilken VM başlar ama GPU passthrough ya hiç çalışmaz ya da kararsız olur. BIOS'ta VT-d/IOMMU açık, çekirdek parametresi doğru ve dmesg çıktısı temiz olmalıdır. Ayrıca sanal makineye verilecek GPU'nun ana makinede kullanılmadığından emin olun.",
+              "en": "Without IOMMU the VM may boot, but GPU passthrough either fails or becomes unstable. VT-d/IOMMU must be enabled in BIOS, the kernel parameter must be correct, and the dmesg output must be clean. Also make sure the GPU you give to a VM is not in use by the host."
+            }
+          }
+        ]
+      },
+      {
+        "id": "install-qemu-libvirt",
+        "icon": "download",
+        "title": {
+          "tr": "Kurulum: QEMU, libvirt, yönetim araçları ve ilk sanal makine",
+          "en": "Installation: QEMU, libvirt, management tools, and the first VM"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Debian ve Ubuntu'da qemu-kvm, qemu-utils, libvirt-daemon-system, libvirt-clients, virtinst, virt-manager, OVMF (UEFI yazılımı) ve swtpm (TPM 2.0 emülatörü) paketleri yeterlidir. Fedora'da @virtualization grubu, Arch Linux'ta qemu-full, libvirt, virt-manager, virt-install, edk2-ovmf ve swtpm paketleri kurulur. Kurulumdan sonra libvirtd servisini başlatın, kullanıcınızı libvirt ve kvm gruplarına ekleyin ve oturumu kapatıp açın; grup değişikliği mevcut oturumda uygulanmaz.",
+              "en": "On Debian and Ubuntu the packages qemu-kvm, qemu-utils, libvirt-daemon-system, libvirt-clients, virtinst, virt-manager, OVMF (UEFI firmware), and swtpm (TPM 2.0 emulator) are enough. On Fedora install the @virtualization group; on Arch Linux install qemu-full, libvirt, virt-manager, virt-install, edk2-ovmf, and swtpm. After installation start the libvirtd service, add your user to the libvirt and kvm groups, and log out and back in; group changes do not apply to the current session."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Debian/Ubuntu kurulumu ve doğrulama",
+              "en": "Debian/Ubuntu installation and verification"
+            },
+            "text": "# Install the virtualization stack and UEFI/TPM support\nsudo apt update\nsudo apt install -y qemu-kvm qemu-utils libvirt-daemon-system libvirt-clients   bridge-utils virtinst virt-manager ovmf swtpm\n\n# Add your user to the management groups\nsudo usermod -aG libvirt,kvm \"$USER\"\n\n# Enable the daemon and start the default NAT network\nsudo systemctl enable --now libvirtd\nsudo virsh net-autostart default\nsudo virsh net-start default\n\n# Validate the host configuration\nvirt-host-validate\n\n# Check the connection (log out and back in first)\nvirsh -c qemu:///system list --all\nvirsh -c qemu:///system net-list --all",
+            "note": {
+              "tr": "Grup değişikliği için oturumu kapatıp açmayı unutmayın. virt-host-validate çıktısında 'FAIL' satırı kalırsa kuruluma devam etmeden önce nedenini çözün.",
+              "en": "Remember to log out and back in for the group change. If virt-host-validate still shows a 'FAIL' line, resolve it before continuing the installation."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "İlk sanal makineyi virt-manager ile oluşturmak isteyenler için akış basittir: New Virtual Machine → local install media → ISO seçin → bellek ve CPU atayın → disk oluşturun → ağ olarak default NAT seçin → Finish. Bu rehberde aynı işi tekrarlanabilir olması için virt-install ile de yapacağız; grafik arayüzde yaptığınız her işlem alttaki XML tanımına ve libvirt API çağrısına karşılık gelir. Kurulum medyasını indirdiğiniz ISO'nun SHA-256 özetini doğrulamak, bütünlük için ilk ve en kolay güvenlik adımıdır.",
+              "en": "If you want to create the first VM in virt-manager, the flow is simple: New Virtual Machine → local install media → choose an ISO → assign memory and CPUs → create a disk → select the default NAT network → Finish. We will also do the same with virt-install to keep things reproducible; every action in the GUI corresponds to an XML definition and a libvirt API call underneath. Verifying the SHA-256 checksum of the ISO you downloaded is the first and easiest integrity step."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "virt-install ile hızlı bir Linux sanal makinesi",
+              "en": "A quick Linux virtual machine with virt-install"
+            },
+            "text": "# Download a current installation ISO and verify its checksum\ncd ~/Downloads\ncurl -LO https://releases.ubuntu.com/24.04/ubuntu-24.04.1-desktop-amd64.iso\nsha256sum ubuntu-24.04.1-desktop-amd64.iso\n\n# Create a VM with UEFI, VirtIO disk/network, and SPICE display\nvirt-install   --name ubuntu-test   --osinfo ubuntu24.04   --memory 4096 --vcpus 2   --machine q35 --boot uefi   --disk path=/var/lib/libvirt/images/ubuntu-test.qcow2,size=30,format=qcow2,bus=virtio   --cdrom ~/Downloads/ubuntu-24.04.1-desktop-amd64.iso   --network network=default,model=virtio   --graphics spice --video qxl   --audio pipewire   --noautoconsole",
+            "note": {
+              "tr": "Kurulum penceresi açılmazsa virt-manager'ı açıp makineyi seçin veya virsh -c qemu:///system start ubuntu-test komutundan sonra virt-manager ile bağlanın. Windows ISO'ları için osinfo değerini win11 yapın ve VirtIO sürücü diskini ekleyin.",
+              "en": "If the installation window does not open, launch virt-manager and select the machine, or run virsh -c qemu:///system start ubuntu-test and connect with virt-manager. For Windows ISOs use the win11 osinfo value and add the VirtIO driver ISO."
+            }
+          }
+        ]
+      },
+      {
+        "id": "storage-and-snapshots",
+        "icon": "hard-drive",
+        "title": {
+          "tr": "Depolama: qcow2, ham diskler, performans ve anlık görüntüler",
+          "en": "Storage: qcow2, raw disks, performance, and snapshots"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sanal diskler iki temel biçimde tutulur: raw (ham) ve qcow2. raw en yalın ve hızlı biçimdir; önceden ayırdığınızda performansı öngörülebilirdir. qcow2 ise ince sağlama (thin provisioning), anlık görüntüler ve sıkıştırma gibi özellikler sunar; varsayılan ve en esnek seçenektir. Disk veri yolu olarak virtio-blk veya virtio-scsi kullanın; SCSI denetleyicisi daha fazla aygıt ve gelişmiş özellik sunar. Anlık görüntüler yedek değildir: aynı dosya sistemi ve aynı disk üzerindeki bir hata her ikisini de etkileyebilir.",
+              "en": "Virtual disks come in two basic formats: raw and qcow2. raw is the simplest and fastest; with preallocation its performance is predictable. qcow2 offers thin provisioning, snapshots, and compression; it is the default and the most flexible option. For the disk bus use virtio-blk or virtio-scsi; the SCSI controller supports more devices and advanced features. Snapshots are not backups: a failure on the same filesystem or disk can affect both snapshots and the live disk."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Özellik",
+                "raw",
+                "qcow2"
+              ],
+              "en": [
+                "Feature",
+                "raw",
+                "qcow2"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Hız",
+                  "En yüksek, sıfır ek yük.",
+                  "Çok iyi; ön ayırma ve önbellek ayarlarıyla yaklaşır."
+                ],
+                [
+                  "İnce sağlama",
+                  "Yok; boyut baştan ayrılır.",
+                  "Var; dosya yalnızca kullanılan bloklar için büyür."
+                ],
+                [
+                  "Anlık görüntü",
+                  "Dahili yok; harici/disk üstü gerekir.",
+                  "Dahili ve harici anlık görüntü desteklenir."
+                ],
+                [
+                  "Sıkıştırma",
+                  "Yok.",
+                  "Var (qemu-img convert / -c)."
+                ],
+                [
+                  "Kullanım yeri",
+                  "Ham performans, veritabanı, özel depolama.",
+                  "Masaüstü VM'leri, test, geliştirme, anlık görüntü."
+                ]
+              ],
+              "en": [
+                [
+                  "Speed",
+                  "Fastest, zero overhead.",
+                  "Very good; approaches raw with preallocation and cache tuning."
+                ],
+                [
+                  "Thin provisioning",
+                  "None; the full size is allocated up front.",
+                  "Yes; the file grows only for blocks that are used."
+                ],
+                [
+                  "Snapshot",
+                  "No built-in support; requires external layers.",
+                  "Internal and external snapshots supported."
+                ],
+                [
+                  "Compression",
+                  "None.",
+                  "Yes (qemu-img convert / -c)."
+                ],
+                [
+                  "Best for",
+                  "Raw performance, databases, dedicated storage.",
+                  "Desktop VMs, testing, development, snapshots."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "qemu-img ve virsh ile disk işlemleri",
+              "en": "Disk operations with qemu-img and virsh"
+            },
+            "text": "# Create a 60 GB qcow2 disk with metadata preallocation\nqemu-img create -f qcow2 -o preallocation=metadata /var/lib/libvirt/images/vm.qcow2 60G\n\n# Inspect the virtual size, allocated size, and backing file\nqemu-img info /var/lib/libvirt/images/vm.qcow2\n\n# Grow an offline disk (the guest filesystem must be grown afterwards)\nqemu-img resize /var/lib/libvirt/images/vm.qcow2 +20G\n\n# List, create, revert, and delete internal snapshots\nvirsh -c qemu:///system snapshot-list vm\nvirsh -c qemu:///system snapshot-create-as vm before-upgrade \"Before package upgrade\"\nvirsh -c qemu:///system snapshot-revert vm before-upgrade\nvirsh -c qemu:///system snapshot-delete vm before-upgrade\n\n# Export the VM definition and inspect its disks before a full copy backup\nvirsh -c qemu:///system dumpxml vm > vm.xml\nvirsh -c qemu:///system domblklist vm",
+            "note": {
+              "tr": "Çalışan bir makinede disk kopyası alacaksanız önce qemu-guest-agent kurulu olsun ve dosya sistemini senkronize edin; tutarlı yedek için en güvenlisi makineyi kapatmak ya da uygulama içi yedekleme kullanmaktır. Disk dolduğunda anlık görüntüler ve VM'ler durabilir; /var/lib/libvirt/images alanını izleyin.",
+              "en": "If you copy a running VM's disk, install qemu-guest-agent and sync the filesystem first; the safest consistent backup is to shut the machine down or use application-level backups. Snapshots and VMs can stop when the disk is full, so monitor free space on /var/lib/libvirt/images."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Performans için önbellek modunu bilinçli seçin: cache=none doğrudan G/Ç ve tutarlılık için iyi bir varsayılandır; writeback daha hızlıdır ancak ana makine çökmesinde veri kaybı riski taşır; unsafe yalnızca test içindir. Disk için discard=unmap ve detect-zeroes=unmap ayarları, misafir işletim sisteminin fstrim veya otomatik TRIM ile boşalan blokları ana makineye bildirmesini sağlar. SSD üzerinde çalışıyorsanız TRIM desteği uzun vadede hem performansı hem de alan kullanımını iyileştirir. Sanal diskleri ayrı bir disk veya mantıksal birim üzerinde tutmak, ana sistem diskini doldurma riskini azaltır.",
+              "en": "Choose the cache mode deliberately: cache=none is a good default for direct I/O and consistency; writeback is faster but risks data loss on a host crash; unsafe is for testing only. For disks, discard=unmap and detect-zeroes=unmap let the guest report freed blocks to the host via fstrim or automatic TRIM. On SSDs, TRIM support improves both performance and space usage over time. Keeping virtual disks on a separate disk or logical volume reduces the risk of filling the host system disk."
+            }
+          }
+        ]
+      },
+      {
+        "id": "networking",
+        "icon": "network",
+        "title": {
+          "tr": "Ağ yapılandırması: NAT, köprü, izole ağlar ve port yönlendirme",
+          "en": "Networking: NAT, bridges, isolated networks, and port forwarding"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "libvirt'in varsayılan ağı 192.168.122.0/24 aralığında NAT kullanır: sanal makineler dışarı çıkabilir, dışarıdan içeri bağlantı ancak port yönlendirme ile olur. Ev veya ofis ağında sanal makinenin gerçek bir IP almasını istiyorsanız köprü (bridge) moduna geçin; ancak bazı kablosuz bağlantılar köprülemeyi desteklemez, bu durumda macvtap veya NAT + port yönlendirme daha pratik olur. Sunucu senaryolarında izole bir libvirt ağı oluşturup yalnızca belirli portları açmak, saldırı yüzeyini küçültür.",
+              "en": "libvirt's default network uses NAT on 192.168.122.0/24: guests can reach the internet, while inbound connections need port forwarding. If you want the VM to get a real IP on your home or office network, switch to bridged mode; however some wireless links do not support bridging, so macvtap or NAT with port forwarding is more practical there. In server scenarios, create an isolated libvirt network and expose only the ports you need to reduce the attack surface."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Ağları inceleyin ve köprü oluşturun",
+              "en": "Inspect networks and create a bridge"
+            },
+            "text": "# List libvirt networks and their details\nvirsh -c qemu:///system net-list --all\nvirsh -c qemu:///system net-dumpxml default\n\n# Check which interfaces a running VM uses\nvirsh -c qemu:///system domiflist vm\n\n# NetworkManager: create a bridge (example with Ethernet ens3)\nsudo nmcli connection add type bridge ifname br0 con-name br0 stp no\nsudo nmcli connection add type ethernet ifname ens3 master br0 con-name br0-ens3\nsudo nmcli connection up br0\n\n# Alternative: Netplan bridge configuration (Ubuntu Server, /etc/netplan/01-bridge.yaml)\n# network:\n#   version: 2\n#   ethernets:\n#     ens3: {dhcp4: no}\n#   bridges:\n#     br0:\n#       interfaces: [ens3]\n#       addresses: [192.168.1.50/24]\n#       routes:\n#         - to: default\n#           via: 192.168.1.1\n#       nameservers:\n#         addresses: [1.1.1.1, 9.9.9.9]\n#       parameters:\n#         stp: false\n#         forward-delay: 0",
+            "note": {
+              "tr": "Köprüyü yanlış yapılandırmak ana makinenin ağını kesebilir. Sunucuda çalışıyorsanız değişiklikten önce konsol, IPMI veya ekran erişiminiz olduğundan emin olun; netplan apply komutundan önce netplan try ile geri alma süresini kullanın.",
+              "en": "Misconfiguring a bridge can cut off the host's network. If you are working on a server, make sure you have console, IPMI, or physical access before changing it; use netplan try so changes roll back automatically before running netplan apply."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "NAT ağında dışarıdan erişim için iki yol vardır: libvirt'in hook mekanizmasıyla nftables/iptables DNAT kuralı yazmak ya da uygulama düzeyinde ters vekil (reverse proxy) kullanmak. Web sunucuları için Caddy veya nginx ile 80/443 portlarını ana makinede sonlandırıp sanal makineye yönlendirmek çoğu zaman en temiz çözümdür. Birden çok sanal makine arasında yük paylaşımı yapacaksanız ayrı bir DMZ köprüsü kurun ve ana makinenin kendi arayüzlerini bu köprüye taşımayın. Sanal ağ kartı modeli olarak virtio-net kullanın; çok çekirdekli yüklerde multiqueue özelliğini vCPU sayısına göre ayarlayabilirsiniz.",
+              "en": "There are two ways to expose a NAT guest to the outside: write an nftables/iptables DNAT rule through libvirt's hook mechanism, or use an application-level reverse proxy. For web servers it is usually cleanest to terminate ports 80/443 on the host with Caddy or nginx and proxy to the VM. If you need to balance load across several VMs, create a separate DMZ bridge and do not move the host's own interfaces onto it. Use virtio-net as the virtual NIC model; for multicore workloads you can tune multiqueue to the vCPU count."
+            }
+          }
+        ]
+      },
+      {
+        "id": "graphics-and-devices",
+        "icon": "monitor",
+        "title": {
+          "tr": "Ekran, ses, USB, VirtIO ve Windows 11: masaüstü deneyimi",
+          "en": "Display, audio, USB, VirtIO, and Windows 11: the desktop experience"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Grafik için iki ana seçenek vardır: SPICE ve VNC. SPICE pano paylaşımı, USB yönlendirme, çoklu monitör ve daha iyi performans sunar; VNC ise kurulumu ve uzaktan erişimi daha basittir. Linux misafirlerde virtio-gpu ve virgl 3D desteği, Windows misafirlerde ise virtio-win sürücüleri hem ekran hem disk hem ağ performansını belirgin şekilde artırır. Windows 11 için TPM 2.0 (swtpm) ve UEFI Secure Boot gerekir; bunları virt-install parametreleri veya virt-manager ayarlarıyla ekleyebilirsiniz.",
+              "en": "There are two main display options: SPICE and VNC. SPICE offers clipboard sharing, USB redirection, multiple monitors, and better performance; VNC is simpler to set up and use remotely. On Linux guests virtio-gpu with virgl provides 3D support, while on Windows guests the virtio-win drivers noticeably improve display, disk, and network performance. Windows 11 requires TPM 2.0 (swtpm) and UEFI Secure Boot; add them through virt-install options or virt-manager settings."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Windows 11: UEFI, TPM 2.0 ve VirtIO sürücüleriyle kurulum",
+              "en": "Windows 11: installation with UEFI, TPM 2.0, and VirtIO drivers"
+            },
+            "text": "# Download the VirtIO driver ISO from the Fedora project\ncurl -LO https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso\n\n# Create the VM with secure boot-capable UEFI, TPM 2.0, and VirtIO devices\nvirt-install   --name win11   --osinfo win11   --machine q35   --cpu host-passthrough   --memory 8192 --vcpus 4   --disk path=/var/lib/libvirt/images/win11.qcow2,size=80,format=qcow2,bus=virtio   --cdrom /srv/iso/Win11.iso   --disk path=/var/lib/libvirt/images/virtio-win.iso,device=cdrom   --network network=default,model=virtio   --graphics spice --video qxl   --tpm backend.type=emulator,backend.version=2.0,model=tpm-crb   --boot uefi\n\n# During Windows Setup: Load driver -> browse the virtio-win CD and pick vioscsi/virtio\n# After installation: run virtio-win-guest-tools.exe inside the guest",
+            "note": {
+              "tr": "Windows kurulumu disk listesinde disk görünmüyorsa VirtIO sürücüsünü yükleyin. Kurulumdan sonra misafir ajanını da ekleyin: virsh -c qemu:///system domifaddr win11 çıktısı ve düzgün kapanma bununla çalışır.",
+              "en": "If Windows Setup does not show the disk, load the VirtIO driver. After installation also install the guest agent: virsh -c qemu:///system domifaddr win11 and graceful shutdown depend on it."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "USB yönlendirme için SPICE ve usbredir gerekir; güvenlik kamerası, lisans dongle'ı veya telefon bağlayacaksanız ilgili USB aygıtını yalnızca misafire verin. Ses için pipewire veya pulseaudio arka ucunu seçin; kulaklık gecikmesi sorun olursa ses aygıtını USB olarak eklemek daha tutarlı olabilir. Paylaşılan klasörler için 9p (virtio-9p) veya virtiofs kullanılabilir; ancak ana makinedeki hassas dizinleri paylaşmaktan kaçının. Pano paylaşımı yalnızca SPICE ile oturum açıkken çalışır ve misafir ile ana makine arasında veri taşıdığı için güvenilir imajlarda bile dikkatli kullanılmalıdır.",
+              "en": "USB redirection needs SPICE and usbredir; if you connect a security key, licence dongle, or phone, assign only that device to the guest. For audio choose the pipewire or pulseaudio backend; if latency is a problem, a USB audio device can be more consistent. For shared folders you can use 9p (virtio-9p) or virtiofs, but avoid sharing sensitive host directories. Clipboard sharing works only during a SPICE session and moves data between guest and host, so use it carefully even with trusted images."
+            }
+          }
+        ]
+      },
+      {
+        "id": "cloud-init-and-automation",
+        "icon": "code",
+        "title": {
+          "tr": "Bulut imajları, cloud-init ve tekrarlanabilir otomasyon",
+          "en": "Cloud images, cloud-init, and reproducible automation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "ISO'dan kurulum yapmak öğrenmek için iyidir; üretimde ve tekrarlanan testlerde ise hazır bulut imajları kullanmak çok daha hızlıdır. Ubuntu, Debian ve Fedora bulut imajları ilk açılışta cloud-init ile kullanıcı, SSH anahtarı, paket ve komut tanımlarını uygular. virt-install'ın --cloud-init seçeneği ya da ayrı bir seed ISO'su bu yapılandırmayı misafire taşır. Böylece birkaç saniye içinde SSH ile erişilebilen, aynı ayarlara sahip bir sanal makine elde edersiniz.",
+              "en": "Installing from an ISO is good for learning; for production and repeatable tests, ready-made cloud images are far faster. Ubuntu, Debian, and Fedora cloud images apply user, SSH key, package, and command definitions through cloud-init on first boot. virt-install's --cloud-init option or a separate seed ISO delivers this configuration to the guest. In seconds you get a virtual machine reachable over SSH with identical settings."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "cloud-init kullanıcı verisi ve virt-install ile içe aktarma",
+              "en": "cloud-init user data and import with virt-install"
+            },
+            "text": "# cloud-init.yaml - create a sudo user and authorize an SSH key\n#cloud-config\nhostname: lab-vm\nusers:\n  - name: admin\n    sudo: ALL=(ALL) NOPASSWD:ALL\n    shell: /bin/bash\n    ssh_authorized_keys:\n      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI_REPLACE_WITH_YOUR_KEY admin@workstation\npackage_update: true\npackages:\n  - qemu-guest-agent\nruncmd:\n  - systemctl enable --now qemu-guest-agent\n\n# Download a cloud image (qcow2) and create a VM from it\ncurl -LO https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img\nsudo cp noble-server-cloudimg-amd64.img /var/lib/libvirt/images/ubuntu-cloud.qcow2\nsudo qemu-img resize /var/lib/libvirt/images/ubuntu-cloud.qcow2 30G\nvirt-install   --name ubuntu-cloud   --osinfo ubuntu24.04   --memory 2048 --vcpus 2   --disk /var/lib/libvirt/images/ubuntu-cloud.qcow2,bus=virtio   --import   --cloud-init user-data=cloud-init.yaml   --network network=default,model=virtio   --graphics none\n\n# Find the address the guest received from DHCP\nvirsh -c qemu:///system domifaddr ubuntu-cloud",
+            "note": {
+              "tr": "Gerçek ortamda ssh_authorized_keys alanına kendi açık anahtarınızı yazın ve user-data dosyasını yalnızca sahibinin okuyabildiği bir dizinde tutun. İlk açılıştan sonra cloud-init tamamlanmadan SSH bağlantısı reddedilebilir; birkaç saniye bekleyin.",
+              "en": "In real use, put your own public key in ssh_authorized_keys and keep the user-data file in a directory readable only by its owner. SSH may refuse connections for a few seconds after first boot until cloud-init finishes."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Daha ileri otomasyon için Ansible kullanın: envantere sanal makinelerin IP'lerini yazıp standart rollerinizi (kullanıcılar, güvenlik duvarı, izleme ajanı) aynı şekilde uygulayın. Terraform'un libvirt sağlayıcısı veya OpenTofu, VM tanımlarını kod hâline getirmek isteyenler için uygundur; ancak küçük laboratuvarlarda XML şablonları ve cloud-init çoğu ihtiyacı karşılar. Hangi yolu seçerseniz seçin, her sanal makinenin diskini, tanımını ve sırrını (parola, SSH anahtarı, API jetonu) aynı düzende yedeklemeyi alışkanlık hâline getirin.",
+              "en": "For deeper automation use Ansible: list VM IPs in the inventory and apply your standard roles (users, firewall, monitoring agent) identically. Terraform's libvirt provider or OpenTofu suits those who want VM definitions as code, but for small labs XML templates and cloud-init cover most needs. Whichever path you choose, make it a habit to back up each VM's disk, definition, and secrets (passwords, SSH keys, API tokens) in the same consistent layout."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gpu-passthrough-prerequisites",
+        "icon": "zap",
+        "title": {
+          "tr": "GPU Passthrough'a hazırlık: VFIO, sürücü bağlama ve IOMMU grupları",
+          "en": "Preparing for GPU passthrough: VFIO, driver binding, and IOMMU groups"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "GPU passthrough, fiziksel ekran kartını VFIO çerçevesiyle doğrudan bir sanal makineye bağlar. Misafir işletim sistemi kartı kendi sürücüsüyle kullanır; oyun, 3D, CUDA veya video kodlama performansı metaldeki seviyeye çok yaklaşır. Ancak bunun için ana makine çekirdeğinin GPU'yu kullanmaması, vfio-pci sürücüsüne bağlanması ve aygıtın IOMMU grubunun izole edilebilir olması gerekir. NVIDIA kartlarda sürücü sürümü (açık kaynak çekirdek modülleri dâhil), AMD kartlarda ise bazı modellerde görülen reset hatası passthrough'un en sık iki sürprizidir.",
+              "en": "GPU passthrough assigns the physical graphics card directly to a virtual machine through the VFIO framework. The guest uses the card with its own driver; gaming, 3D, CUDA, and video encoding come very close to bare-metal performance. But the host kernel must release the GPU, bind it to the vfio-pci driver, and the device's IOMMU group must be isolatable. On NVIDIA cards the driver version (including open kernel modules) and on some AMD cards the reset bug are the two most common surprises."
+            }
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "GPU ve HDMI ses işlevlerinin PCI kimliklerini bulun: lspci -nn | grep -Ei 'VGA|3D|Audio'.",
+                "en": "Find the PCI IDs of the GPU and HDMI audio functions: lspci -nn | grep -Ei 'VGA|3D|Audio'."
+              },
+              {
+                "tr": "IOMMU gruplarında GPU'nun yalnız başına veya yalnızca kendi ses işleviyle birlikte olduğunu doğrulayın.",
+                "en": "Verify in the IOMMU groups that the GPU is alone or grouped only with its own audio function."
+              },
+              {
+                "tr": "vfio-pci modülünü başlangıçta yükleyin ve ids= parametresiyle kartı bu sürücüye ayırın.",
+                "en": "Load the vfio-pci module at boot and bind the card to it with the ids= parameter."
+              },
+              {
+                "tr": "initramfs'i güncelleyip yeniden başlatın; lspci -nnk çıktısında 'Kernel driver in use: vfio-pci' görün.",
+                "en": "Rebuild the initramfs and reboot; confirm 'Kernel driver in use: vfio-pci' in lspci -nnk."
+              },
+              {
+                "tr": "OVMF (UEFI) ürün yazılımını ve sanal makine için ayrı bir NVRAM dosyasını hazırlayın.",
+                "en": "Prepare the OVMF (UEFI) firmware and a separate NVRAM file for the virtual machine."
+              },
+              {
+                "tr": "Karta erişimi olan ses ve USB aygıtlarını da aynı veya ilgili gruplarla birlikte planlayın.",
+                "en": "Plan any audio or USB devices wired to the card together with the same or related groups."
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "GPU'yu VFIO'ya bağlama (NVIDIA örneği)",
+              "en": "Binding a GPU to VFIO (NVIDIA example)"
+            },
+            "text": "# Identify the VGA/3D controller and its HDMI audio function\nlspci -nn | grep -Ei 'VGA|3D controller|Audio device'\n# Example output:\n# 01:00.0 VGA compatible controller [0300]: NVIDIA Corporation AD104 [10de:2684] (rev a1)\n# 01:00.1 Audio device [0403]: NVIDIA Corporation AD104 High Definition Audio [10de:22ba]\n\n# Bind both functions to vfio-pci instead of the host driver\nsudo tee /etc/modprobe.d/vfio.conf >/dev/null <<'EOF'\noptions vfio-pci ids=10de:2684,10de:22ba\nsoftdep nvidia pre: vfio-pci\nsoftdep nvidia_drm pre: vfio-pci\nsoftdep nouveau pre: vfio-pci\nEOF\n\n# Load VFIO modules early (Debian/Ubuntu: /etc/initramfs-tools/modules)\nprintf 'vfio\nvfio_iommu_type1\nvfio_pci\n' | sudo tee /etc/modules-load.d/vfio.conf\n\n# Rebuild initramfs for the running kernel, then reboot\nsudo update-initramfs -u -k all\n# Fedora/RHEL: sudo dracut -f --regenerate-all\n# Arch Linux: sudo mkinitcpio -P\nsudo reboot\n\n# Verify the driver binding after reboot\nlspci -nnk -s 01:00.0\nlspci -nnk -s 01:00.1",
+            "note": {
+              "tr": "10de:2684 ve 10de:22ba değerleri örnektir; kendi kartınızın lspci çıktısındaki köşeli parantez içi kimliklerini yazın. Ana makinede NVIDIA sürücüsü kullanıyorsanız softdep satırları vfio-pci'nin önce yüklenmesini sağlar; sürücüyü tamamen kaldırmanız gerekmez.",
+              "en": "The values 10de:2684 and 10de:22ba are examples; use the IDs in square brackets from your own lspci output. If the host uses the NVIDIA driver, the softdep lines ensure vfio-pci loads first; you do not have to remove the driver entirely."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Tek GPU'da dikkat: ana makine ekranını kaybedebilirsiniz",
+              "en": "Single-GPU warning: you can lose the host display"
+            },
+            "text": {
+              "tr": "Ana makinenin görüntü çıkışı bu GPU'daysa ve kartı önyüklerken vfio-pci'ye bağlarsanız ana makinede ekran kalmaz. Bu senaryoda ya ikinci bir ekran kartı/iGPU kullanın ya da bir sonraki bölümdeki hook yöntemiyle GPU'yu yalnızca VM açılırken serbest bırakın. SSH veya ikinci bir makineden erişim olmadan tek GPU denemesi yapmayın.",
+              "en": "If the host's display output comes from this GPU and you bind it to vfio-pci at boot, the host will have no screen. In that scenario either use a second GPU/iGPU or use the hook method in the next section to release the GPU only when the VM starts. Never try single-GPU passthrough without SSH or a second machine for access."
+            }
+          }
+        ]
+      },
+      {
+        "id": "gpu-passthrough-vm",
+        "icon": "cpu",
+        "title": {
+          "tr": "Sanal makineye GPU verme: OVMF, libvirt XML ve doğrulama",
+          "en": "Giving the GPU to a VM: OVMF, libvirt XML, and verification"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Hazırlık tamamlandıysa sanal makineyi q35 makine tipi, OVMF (UEFI) ürün yazılımı ve host-passthrough CPU ile oluşturun. Windows 11 kurulumunda VirtIO sürücülerini, TPM 2.0'ı ve Secure Boot'u unutmayın. Kurulum bittikten sonra makineyi kapatıp virsh edit ile XML'i düzenleyin; GPU ve ses işlevini hostdev olarak ekleyin. Bu adımda mutlaka kendi PCI adreslerinizi kullanın; örnekteki 01:00.0 ve 01:00.1 adresleri kartınızın lspci çıktısındaki adreslerle değişmelidir.",
+              "en": "Once preparation is done, create the VM with the q35 machine type, OVMF (UEFI) firmware, and host-passthrough CPU. For Windows 11 remember the VirtIO drivers, TPM 2.0, and Secure Boot. After installation, shut the machine down and edit the XML with virsh edit; add the GPU and audio functions as hostdev entries. Use your own PCI addresses in this step; the example addresses 01:00.0 and 01:00.1 must be replaced with those from your card's lspci output."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sanal makine XML'ine GPU ekleme",
+              "en": "Adding a GPU to the VM XML"
+            },
+            "text": "<!-- Run: virsh -c qemu:///system edit win11 -->\n<!-- Replace bus/slot/function values with your own lspci addresses -->\n<domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>\n  <name>win11</name>\n  <cpu mode='host-passthrough' check='none' migratable='on'/>\n  <memory unit='GiB'>16</memory>\n  <os>\n    <type arch='x86_64' machine='q35'>hvm</type>\n    <loader readonly='yes' type='pflash'>/usr/share/OVMF/OVMF_CODE_4M.secboot.fd</loader>\n    <nvram>/var/lib/libvirt/qemu/nvram/win11_VARS.fd</nvram>\n    <boot dev='hd'/>\n  </os>\n  <features>\n    <acpi/><apic/><hyperv mode='custom'>\n      <relaxed state='on'/><vapic state='on'/><spinlocks state='on' retries='8191'/>\n      <vpindex state='on'/><runtime state='on'/><synic state='on'/>\n      <stimer state='on'/><reset state='on'/><vendor_id state='on' value='1234567890ab'/>\n    </hyperv>\n  </features>\n  <devices>\n    <!-- GPU function 0 -->\n    <hostdev mode='subsystem' type='pci' managed='yes'>\n      <source>\n        <address domain='0x0000' bus='0x01' slot='0x00' function='0x0'/>\n      </source>\n      <rom bar='on'/>\n      <address type='pci' domain='0x0000' bus='0x06' slot='0x00' function='0x0' multifunction='on'/>\n    </hostdev>\n    <!-- HDMI audio function 1 -->\n    <hostdev mode='subsystem' type='pci' managed='yes'>\n      <source>\n        <address domain='0x0000' bus='0x01' slot='0x00' function='0x1'/>\n      </source>\n      <address type='pci' domain='0x0000' bus='0x06' slot='0x00' function='0x1'/>\n    </hostdev>\n  </devices>\n</domain>",
+            "note": {
+              "tr": "XML'i düzenledikten sonra virsh define ile kaydedilir; hata alırsanız değişiklik uygulanmaz. Önce 'virsh -c qemu:///system dumpxml win11 > yedek.xml' ile yedek alın. bus='0x06' hedef adresi boş bir PCI yuvası olmalıdır; çakışma varsa başka bir slot deneyin.",
+              "en": "After editing, virsh define saves the XML; if there is a validation error the change is not applied. Back up first with 'virsh -c qemu:///system dumpxml win11 > backup.xml'. The target bus='0x06' must be a free PCI slot; try another slot if it conflicts."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sanal makineyi başlattıktan sonra misafir içinde Windows Aygıt Yöneticisi'nde ekran kartının hatasız görünmesi gerekir. NVIDIA sürücüsünü kurduktan sonra nvidia-smi veya Görev Yöneticisi performans sekmesinden kartı doğrulayın. 'Kod 43' hatası görürseniz önce vfio-pci bağlantısını, kartın ses işlevini ekleyip eklemediğinizi ve NVIDIA sürücü sürümünüzü kontrol edin; eski kartlarda vendor-reset gerekebilir. HDMI ses gelmiyorsa Windows'ta oynatma aygıtı olarak NVIDIA HDMI çıkışını seçin; sanal ekran ile fiziksel ekran çıkışını karıştırmayın.",
+              "en": "After starting the VM, Device Manager inside Windows should show the graphics card without errors. Install the NVIDIA driver and verify the card with nvidia-smi or Task Manager's Performance tab. If you see 'Code 43', check the vfio-pci binding, whether the card's audio function is attached, and your NVIDIA driver version first; older cards may need vendor-reset. If HDMI audio is silent, choose the NVIDIA HDMI output as the playback device in Windows; do not confuse the virtual display with the physical monitor output."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Windows için doğru ayar: q35 + UEFI + host-passthrough",
+              "en": "The right setup for Windows: q35 + UEFI + host-passthrough"
+            },
+            "text": {
+              "tr": "Klasik i440fx/BIOS kombinasyonu çalışsa da modern GPU sürücüleri ve Windows 11 için q35, UEFI (OVMF) ve host-passthrough CPU çok daha uyumludur. Ayrıca Hyper-V aydınlatma ayarları (hyperv) Windows'ta zamanlayıcı ve performans davranışını iyileştirir.",
+              "en": "Although the classic i440fx/BIOS combination may work, q35, UEFI (OVMF), and host-passthrough CPU are far more compatible with modern GPU drivers and Windows 11. The Hyper-V enlightenments (hyperv) also improve timer and performance behaviour in Windows."
+            }
+          }
+        ]
+      },
+      {
+        "id": "single-gpu-and-laptops",
+        "icon": "zap",
+        "title": {
+          "tr": "Tek GPU passthrough, dizüstü hibrit grafikler ve hook betikleri",
+          "en": "Single-GPU passthrough, laptop hybrid graphics, and hook scripts"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Tek bir ekran kartınız varsa ve ana makine masaüstünü de bu kartla çalıştırıyorsanız, kartı baştan vfio-pci'ye bağlayamazsınız. Bunun yerine libvirt'in qemu hook mekanizması kullanılır: VM başlamadan hemen önce masaüstü yöneticisi durdurulur, GPU sürücüsü boşaltılır, kart vfio-pci'ye bağlanır; VM kapandıktan sonra ters işlem yapılıp masaüstü geri açılır. Bu yöntem pratikte çalışır ama kırılgandır: yanlış bir hook betiği ana makineyi ekransız bırakabilir. Bu yüzden işlemi SSH'tan veya ikinci bir cihazdan yönetin ve betiği önce test edin.",
+              "en": "If you have a single graphics card and your host desktop also uses it, you cannot bind it to vfio-pci from boot. Instead you use libvirt's qemu hook mechanism: just before the VM starts, the display manager is stopped, the GPU driver is unloaded, and the card is bound to vfio-pci; after the VM shuts down the reverse is done and the desktop is restored. This works in practice but is fragile: a bad hook script can leave the host without a screen. Manage it over SSH or from a second device and test the script first."
+            }
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "Kullanacağınız kartın PCI adresini ve mevcut sürücüsünü kaydedin: lspci -nnk -s 01:00.0.",
+                "en": "Record the PCI address and current driver of the card you will use: lspci -nnk -s 01:00.0."
+              },
+              {
+                "tr": "Masaüstü yöneticinizi öğrenin (GDM, SDDM veya LightDM) ve servis adını doğrulayın.",
+                "en": "Identify your display manager (GDM, SDDM, or LightDM) and confirm its service name."
+              },
+              {
+                "tr": "/etc/libvirt/hooks/qemu dosyasını oluşturun; prepare/begin ve release/ended olaylarını yakalayın.",
+                "en": "Create /etc/libvirt/hooks/qemu and handle the prepare/begin and release/ended events."
+              },
+              {
+                "tr": "Betiği çalıştırılabilir yapın (chmod +x) ve VM'yi SSH üzerinden başlatıp test edin.",
+                "en": "Make the script executable (chmod +x) and test it by starting the VM over SSH."
+              },
+              {
+                "tr": "VM kapanınca sürücünün geri yüklendiğini ve ekranın döndüğünü doğrulayın.",
+                "en": "After the VM stops, verify that the driver is restored and the display returns."
+              },
+              {
+                "tr": "Her başarısız denemeden sonra sistem günlüklerini (journalctl -b -u libvirtd) inceleyin.",
+                "en": "After every failed attempt inspect the system logs (journalctl -b -u libvirtd)."
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Tek GPU için libvirt hook iskeleti",
+              "en": "A libvirt hook skeleton for single-GPU passthrough"
+            },
+            "text": "#!/bin/bash\n# /etc/libvirt/hooks/qemu\n# Runs as root for every libvirt domain event. English comments only by convention.\nGUEST_NAME=\"win11\"\nGPU_PCI=\"0000:01:00.0\"\nAUDIO_PCI=\"0000:01:00.1\"\n\nif [ \"$1\" = \"$GUEST_NAME\" ]; then\n  case \"$2\" in\n    prepare/begin)\n      # Stop the display manager and unload the host GPU driver\n      systemctl stop gdm || systemctl stop sddm || systemctl stop lightdm\n      modprobe -r nvidia_drm nvidia_modeset nvidia_uvm nvidia || true\n      # Bind the GPU to vfio-pci\n      echo \"vfio-pci\" > /sys/bus/pci/devices/$GPU_PCI/driver_override\n      echo \"$GPU_PCI\" > /sys/bus/pci/drivers/vfio-pci/bind || true\n      echo \"vfio-pci\" > /sys/bus/pci/devices/$AUDIO_PCI/driver_override\n      echo \"$AUDIO_PCI\" > /sys/bus/pci/drivers/vfio-pci/bind || true\n      ;;\n    release/ended)\n      # Unbind from vfio-pci and reload the normal driver\n      echo \"$GPU_PCI\" > /sys/bus/pci/drivers/vfio-pci/unbind || true\n      echo \"$AUDIO_PCI\" > /sys/bus/pci/drivers/vfio-pci/unbind || true\n      echo > /sys/bus/pci/devices/$GPU_PCI/driver_override\n      echo > /sys/bus/pci/devices/$AUDIO_PCI/driver_override\n      modprobe nvidia_drm nvidia_modeset nvidia_uvm nvidia || true\n      systemctl start gdm || systemctl start sddm || systemctl start lightdm\n      ;;\n  esac\nfi\nexit 0",
+            "note": {
+              "tr": "Bu iskelet örnektir; sürücü adları (nvidia, amdgpu, nouveau) ve masaüstü servisiniz farklı olabilir. VM başlarken libvirt hook'u bloke edebilir; uzun süren işlemlerde (örneğin NVIDIA sürücü kaldırma sorunları) dikkatli olun ve gerekirse betiğe zaman aşımı ve günlük kaydı ekleyin.",
+              "en": "This skeleton is an example; driver names (nvidia, amdgpu, nouveau) and your desktop service may differ. libvirt waits for the hook while the VM starts, so be careful with slow operations (for example, NVIDIA driver removal issues) and add timeouts and logging if needed."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Dizüstü bilgisayarlarda genellikle iki GPU vardır: düşük güçlü bir iGPU (Intel veya AMD) ve güçlü bir dGPU (çoğunlukla NVIDIA). Harici HDMI/DisplayPort çıkışı çoğu modelde dGPU'ya bağlıdır; bu yüzden sanal makineye dGPU verirken harici monitörü doğrudan VM'ye bağlamak mümkündür. MUX anahtarı olan modellerde BIOS veya üretici aracından grafik modunu değiştirmek gerekebilir. Pil ve ısı yönetimi, sürücü uyumluluğu ve uyku/uyandırma davranışı masaüstüne göre daha kırılgandır; önce basit bir Linux misafiriyle deneme yapın.",
+              "en": "Laptops usually have two GPUs: a low-power iGPU (Intel or AMD) and a powerful dGPU (often NVIDIA). The external HDMI/DisplayPort output is wired to the dGPU on many models, so when you pass the dGPU to a VM you can connect the external monitor directly to it. Models with a MUX switch may require changing the graphics mode in BIOS or the vendor tool. Battery and thermal management, driver compatibility, and suspend/resume behaviour are more fragile than on desktops; test with a simple Linux guest first."
+            }
+          }
+        ]
+      },
+      {
+        "id": "performance-tuning",
+        "icon": "zap",
+        "title": {
+          "tr": "Performans: CPU pinning, hugepages, Hyper-V ve ölçüm",
+          "en": "Performance: CPU pinning, hugepages, Hyper-V, and measurement"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Varsayılan ayarlar çoğu iş için yeterlidir; ancak düşük gecikmeli oyun, ses üretimi veya ağır derleme işlerinde kaynakları daha bilinçli dağıtmak gerekir. CPU topolojisini misafire doğru yansıtmak (sockets, dies, cores, threads) işletim sisteminin çekirdekleri doğru görmesini sağlar. vcpupin ve emulatorpin ile sanal CPU'ları belirli fiziksel çekirdeklere sabitleyebilirsiniz; ancak çekirdek sayısı azsa bu ayar beklenmedik yavaşlamalara yol açabilir. Hugepages bellek erişimini hızlandırır, IOThread disk G/Ç'sini ana iş parçacığından ayırır.",
+              "en": "Default settings are enough for most work, but low-latency gaming, audio production, or heavy compilation benefit from distributing resources deliberately. Presenting the correct CPU topology to the guest (sockets, dies, cores, threads) lets the operating system see the cores accurately. With vcpupin and emulatorpin you can pin virtual CPUs to specific physical cores, though on machines with few cores this can cause unexpected slowdowns. Hugepages speed up memory access and IOThread separates disk I/O from the main thread."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "CPU, bellek ve disk için performans ayarları (XML)",
+              "en": "Performance settings for CPU, memory, and disk (XML)"
+            },
+            "text": "<!-- CPU topology and pinning inside the <domain> definition -->\n<vcpu placement='static'>8</vcpu>\n<cputune>\n  <vcpupin vcpu='0' cpuset='2'/>\n  <vcpupin vcpu='1' cpuset='3'/>\n  <vcpupin vcpu='2' cpuset='4'/>\n  <vcpupin vcpu='3' cpuset='5'/>\n  <vcpupin vcpu='4' cpuset='6'/>\n  <vcpupin vcpu='5' cpuset='7'/>\n  <vcpupin vcpu='6' cpuset='8'/>\n  <vcpupin vcpu='7' cpuset='9'/>\n  <emulatorpin cpuset='10-11'/>\n  <iothreadpin iothread='1' cpuset='10-11'/>\n</cputune>\n<cpu mode='host-passthrough' check='none' migratable='on'>\n  <topology sockets='1' dies='1' cores='4' threads='2'/>\n</cpu>\n\n<!-- Hugepages for lower memory overhead -->\n<memory unit='GiB'>16</memory>\n<memoryBacking>\n  <hugepages/>\n</memoryBacking>\n\n<!-- virtio-scsi disk with a dedicated IOThread -->\n<controller type='scsi' index='0' model='virtio-scsi'>\n  <driver iothread='1'/>\n</controller>\n<disk type='file' device='disk'>\n  <driver name='qemu' type='qcow2' cache='none' io='native' discard='unmap'/>\n  <source file='/var/lib/libvirt/images/win11.qcow2'/>\n  <target dev='sda' bus='scsi'/>\n</disk>",
+            "note": {
+              "tr": "cpuset numaralarını lscpu -e çıktısına göre kendi sisteminize uyarlayın. Hugepages için ana makinede ayrılmış sayfa sayısı yeterli değilse VM başlamaz; grub satırına hugepagesz=2M hugepages=8192 gibi bir ayar eklemek gerekir. Bu ayarları ölçmeden önce ve sonra virsh domstats ile karşılaştırın.",
+              "en": "Adapt the cpuset numbers to your system using the lscpu -e output. If the host has not reserved enough hugepages, the VM will not start; add something like hugepagesz=2M hugepages=8192 to the GRUB line. Compare before and after with virsh domstats instead of guessing."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Ağ için virtio-net ve gerekirse multiqueue kullanın; disk için cache=none + io=native çoğu Linux ve Windows kurulumunda iyi dengeyi verir. Windows'ta Hyper-V aydınlatmaları (time, vpindex, runtime, synic, stimer, reset, vendor_id) ve doğru saat kaynağı performansı ve kararlılığı artırır. Misafir içinde qemu-guest-agent çalıştırın; dışarıdan balonlaşan bellek (ballooning) veya düşük bellek uyarılarını izleyin. Ölçüm yapmadan 'hızlandırma' ayarı eklemeyin: aynı senaryoyu iki kez çalıştırıp sonuçları karşılaştırmak, forumlardan kopyalanan ayarlardan daha değerlidir.",
+              "en": "Use virtio-net for networking and multiqueue when needed; cache=none + io=native gives a good balance for most Linux and Windows guests. In Windows the Hyper-V enlightenments (time, vpindex, runtime, synic, stimer, reset, vendor_id) and the right timer source improve performance and stability. Run qemu-guest-agent inside the guest and watch for ballooning or low-memory warnings. Never add a 'speed-up' setting without measuring: running the same scenario twice and comparing the results is worth more than settings copied from forums."
+            }
+          }
+        ]
+      },
+      {
+        "id": "security-and-isolation",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Güvenlik: izolasyon, libvirt sVirt, ağ duvarı ve yedekleme",
+          "en": "Security: isolation, libvirt sVirt, network walls, and backup"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sanal makineler kolayca izole edilebilir ama varsayılan olarak sihirli bir güvenlik duvarı yoktur. libvirt, QEMU süreçlerini AppArmor veya SELinux profilleriyle (sVirt) sınırlar; bu korumayı açık tutun ve ana makinede libvirt'i yalnızca güvenilir kullanıcıların yönetmesine izin verin. qemu:///system bağlantısı root yetkisiyle çalışır; normal kullanıcı için qemu:///session daha sınırlıdır ancak köprü ağları ve bazı aygıtlar için ek yapılandırma gerekir. Sanal makineye USB veya paylaşılan klasör verirken yalnızca gerekeni paylaşın.",
+              "en": "Virtual machines can be isolated easily, but there is no magic firewall by default. libvirt confines QEMU processes with AppArmor or SELinux profiles (sVirt); keep that protection on and let only trusted users manage libvirt on the host. The qemu:///system connection runs with root privileges; qemu:///session is more limited for regular users but needs extra configuration for bridged networks and some devices. When giving a VM USB devices or shared folders, share only what is needed."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "GPU passthrough misafire doğrudan donanım erişimi verir; IOMMU izolasyonu doğru kurulduğunda GPU kendi DMA alanından başka yere erişemez. Yine de güvenilmeyen imajları çalıştıran makineleri ayrı bir ağda tutun, ana makine dizinlerini paylaşmayın ve misafir disklerini şifreleyin (Linux'ta LUKS, Windows'ta BitLocker). Anlık görüntüler yedek değildir; düzenli olarak kapalı disk kopyası veya uygulama tutarlı yedek alın, yedekleri şifreleyin ve geri yükleme tatbikatı yapın. Sanal makinenin tanımını (dumpxml) ve varsa TPM NVRAM dosyasını da yedeklemeyi unutmayın.",
+              "en": "GPU passthrough gives the guest direct hardware access; with correct IOMMU isolation the GPU cannot reach beyond its own DMA domain. Still, keep machines running untrusted images on a separate network, do not share host directories, and encrypt guest disks (LUKS on Linux, BitLocker on Windows). Snapshots are not backups; take regular offline disk copies or application-consistent backups, encrypt the backups, and rehearse restores. Remember to back up the VM definition (dumpxml) and, if present, the TPM NVRAM file."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Risk",
+                "Önlem"
+              ],
+              "en": [
+                "Risk",
+                "Mitigation"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Güvenilmeyen ISO veya imaj",
+                  "SHA-256 doğrulaması yapın, yalnızca resmî kaynaktan indirin, gerekiyorsa ayrı ağda test edin."
+                ],
+                [
+                  "Ana makineye sızan misafir",
+                  "sVirt'i açık tutun, Güncellemeleri takip edin, paylaşımları en aza indirin; hassas işleri ayrı VM'de yapın."
+                ],
+                [
+                  "Açık kalan yönetim arayüzü",
+                  "Yönetim portlarını dışarıya açmayın; SSH anahtarı ve güvenlik duvarı kullanın."
+                ],
+                [
+                  "Fidye yazılımı",
+                  "Çevrimdışı/erişimi kısıtlı yedekler ve anlık görüntülerden ayrı kopyalar tutun."
+                ],
+                [
+                  "Kaybolan şifre veya TPM",
+                  "Kurtarma anahtarlarını ve LUKS/BitLocker kurtarma bilgilerini ayrı yerde saklayın."
+                ]
+              ],
+              "en": [
+                [
+                  "Untrusted ISO or image",
+                  "Verify SHA-256, download only from official sources, and test in a separate network if needed."
+                ],
+                [
+                  "Guest escaping to the host",
+                  "Keep sVirt enabled, track updates, minimize shares, and run sensitive work in a dedicated VM."
+                ],
+                [
+                  "Exposed management interface",
+                  "Do not expose management ports to the internet; use SSH keys and a firewall."
+                ],
+                [
+                  "Ransomware",
+                  "Keep offline or restricted-access backups and copies separate from snapshots."
+                ],
+                [
+                  "Lost passphrase or TPM",
+                  "Store recovery keys and LUKS/BitLocker recovery information in a separate safe place."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yedekleme için sanal makineyi kapatıp disk dosyasını ve XML tanımını kopyalamak en tutarlı yöntemdir; çalışan makinede yedek alacaksanız qemu-guest-agent ve dosya sistemi senkronizasyonu ya da uygulamanın kendi yedekleme aracını kullanın. Yedeklerinizi restic veya borg gibi şifreli ve sürümlemeli bir araçla ayrı bir diske veya uzak depoya gönderin; yedek dosyalarını ana makinedeki aynı LUKS/şifreli diskte tutmak fidye yazılımına karşı yeterli değildir. Bu konunun ayrıntıları için sitedeki yedekleme rehberine bakabilirsiniz.",
+              "en": "For backups, shutting down the VM and copying the disk file plus the XML definition is the most consistent method; if you back up a running machine, use qemu-guest-agent with filesystem sync or the application's own backup tool. Send your backups to a separate disk or remote store with an encrypted, versioned tool such as restic or borg; keeping backups on the same LUKS-encrypted disk as the host is not enough against ransomware. See the site's backup guide for the full details."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme: açılmayan VM, siyah ekran, Kod 43 ve IOMMU hataları",
+          "en": "Troubleshooting: VMs that will not start, black screens, Code 43, and IOMMU errors"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sorunları çözerken önce hangi katmanda olduğunuzu belirleyin: libvirt tanımı mı, QEMU süreci mi, çekirdek/IOMMU mu, yoksa misafir işletim sistemi mi? virsh, journalctl ve dmesg üçlüsü çoğu sorunu dakikalar içinde gösterir. Aşağıdaki tablo sık görülen belirtileri ve ilk kontrolleri özetler; ardından tanılama komutlarını kullanın.",
+              "en": "When diagnosing a problem, first find the layer: the libvirt definition, the QEMU process, the kernel/IOMMU, or the guest operating system? The trio of virsh, journalctl, and dmesg reveals most issues within minutes. The table below summarizes common symptoms and first checks; then use the diagnostic commands."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "İlk çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "First fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Permission denied: /dev/kvm",
+                  "Kullanıcı kvm grubunda değil veya oturum yenilenmedi.",
+                  "Grupları kontrol edin, oturumu kapatıp açın; ls -l /dev/kvm izinlerine bakın."
+                ],
+                [
+                  "Açılışta 'no bootable device'",
+                  "BIOS/UEFI uyumsuzluğu veya önyükleme sırası yanlış.",
+                  "OSINFO'yu ve --boot uefi seçeneğini kontrol edin; OVMF kurulu olsun."
+                ],
+                [
+                  "GPU passthrough'da siyah ekran",
+                  "Kart ana makinede kullanılıyor, IOMMU kapalı veya ses işlevi eklenmemiş.",
+                  "lspci -nnk ile vfio-pci bağlantısını, dmesg IOMMU satırlarını ve XML hostdev kayıtlarını kontrol edin."
+                ],
+                [
+                  "Windows'ta Kod 43",
+                  "Sürücü/bağlama sorunu, eksik ses işlevi veya reset hatası.",
+                  "Ses işlevini ekleyin, güncel NVIDIA sürücüsünü deneyin, vendor-reset ihtiyacını araştırın."
+                ],
+                [
+                  "Sanal makine çok yavaş",
+                  "CPU topolojisi yanlış, bellek yetersiz veya disk cache ayarı uygun değil.",
+                  "virsh domstats ve misafir içi görev yöneticisiyle ölçün; CPU modelini host-passthrough yapın."
+                ],
+                [
+                  "Ağ bağlantısı yok",
+                  "Köprü/NAT ağı kapalı veya güvenlik duvarı yönlendirmeyi engelliyor.",
+                  "virsh net-list, virsh domiflist ve ip a çıktılarını kontrol edin; default ağı başlatın."
+                ],
+                [
+                  "Anlık görüntü oluşturulamıyor",
+                  "Disk raw biçiminde veya yetersiz alan var.",
+                  "Disk biçimini qemu-img info ile kontrol edin; qcow2'ye geçin veya yer açın."
+                ]
+              ],
+              "en": [
+                [
+                  "Permission denied: /dev/kvm",
+                  "User is not in the kvm group or the session was not refreshed.",
+                  "Check groups, log out and in; inspect ls -l /dev/kvm permissions."
+                ],
+                [
+                  "'no bootable device' at start",
+                  "BIOS/UEFI mismatch or wrong boot order.",
+                  "Check osinfo and the --boot uefi option; make sure OVMF is installed."
+                ],
+                [
+                  "Black screen in GPU passthrough",
+                  "Card in use by host, IOMMU off, or audio function missing.",
+                  "Check vfio-pci binding with lspci -nnk, IOMMU lines in dmesg, and XML hostdev entries."
+                ],
+                [
+                  "Code 43 in Windows",
+                  "Driver/binding issue, missing audio function, or reset bug.",
+                  "Add the audio function, try a current NVIDIA driver, and research vendor-reset."
+                ],
+                [
+                  "VM is very slow",
+                  "Wrong CPU topology, insufficient memory, or unsuitable disk cache.",
+                  "Measure with virsh domstats and guest Task Manager; set CPU model to host-passthrough."
+                ],
+                [
+                  "No network connectivity",
+                  "Bridge/NAT network down or firewall blocking forwarding.",
+                  "Inspect virsh net-list, virsh domiflist, and ip a; start the default network."
+                ],
+                [
+                  "Snapshot creation fails",
+                  "Disk is raw or space is insufficient.",
+                  "Check the format with qemu-img info; switch to qcow2 or free space."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Tanılama komutları",
+              "en": "Diagnostic commands"
+            },
+            "text": "# Libvirt and VM state\nvirsh -c qemu:///system list --all\nvirsh -c qemu:///system dominfo win11\nvirsh -c qemu:///system domblklist win11\nvirsh -c qemu:///system domiflist win11\n\n# Recent libvirt and QEMU errors\nsudo journalctl -u libvirtd --since '30 minutes ago' --no-pager\nsudo journalctl -k --since '10 minutes ago' | grep -iE 'iommu|vfio|kvm|pci|dmar'\n\n# Check that the GPU is bound to vfio-pci (not nvidia/amdgpu/nouveau)\nlspci -nnk -s 01:00.0\n\n# Guest agent addresses and graceful shutdown test\nvirsh -c qemu:///system domifaddr win11 --source agent\nvirsh -c qemu:///system shutdown win11\n\n# Validate the host virtualization configuration again\nvirt-host-validate",
+            "note": {
+              "tr": "Bir sanal makine başlamıyorsa 'virsh start --debug' veya 'virsh console' yardımcı olabilir. Loglarda 'Operation not permitted' görürseniz SELinux/AppArmor (sVirt) engelliyor olabilir; test için profili kapatmak yerine denetim günlüklerini (audit.log) inceleyin.",
+              "en": "If a VM will not start, 'virsh start --debug' or 'virsh console' can help. If you see 'Operation not permitted', SELinux/AppArmor (sVirt) may be blocking it; inspect audit.log instead of disabling the profile for testing."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist-and-next-steps",
+        "icon": "check",
+        "title": {
+          "tr": "Kontrol listesi ve ileri adımlar",
+          "en": "Checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Donanım sanallaştırma (VT-x/AMD-V) ve IOMMU BIOS/UEFI'de açık; dmesg temiz.",
+                "en": "Hardware virtualization (VT-x/AMD-V) and IOMMU are enabled in BIOS/UEFI; dmesg is clean."
+              },
+              {
+                "tr": "KVM, QEMU, libvirt, OVMF, swtpm ve virt-manager kurulu; virt-host-validate geçiyor.",
+                "en": "KVM, QEMU, libvirt, OVMF, swtpm, and virt-manager are installed; virt-host-validate passes."
+              },
+              {
+                "tr": "Kullanıcı libvirt ve kvm gruplarında; default ağ otomatik başlıyor.",
+                "en": "The user is in the libvirt and kvm groups; the default network starts automatically."
+              },
+              {
+                "tr": "İlk VM UEFI + VirtIO disk/ağ ile kuruldu; qemu-guest-agent çalışıyor.",
+                "en": "The first VM is installed with UEFI + VirtIO disk/network; qemu-guest-agent is running."
+              },
+              {
+                "tr": "Depolama ve anlık görüntü politikası belirlendi; disk alanı izleniyor.",
+                "en": "Storage and snapshot policy are defined; disk space is monitored."
+              },
+              {
+                "tr": "GPU passthrough için IOMMU grupları, vfio-pci bağlantısı ve XML hostdev kayıtları doğrulandı.",
+                "en": "For GPU passthrough, IOMMU groups, vfio-pci binding, and XML hostdev entries are verified."
+              },
+              {
+                "tr": "Tek GPU veya dizüstü senaryosunda hook betiği test edildi ve geri dönüş yolu var.",
+                "en": "In a single-GPU or laptop scenario the hook script is tested and there is a rollback path."
+              },
+              {
+                "tr": "Yedek planı ve geri yükleme tatbikatı yapıldı; yedekler ana makineden ayrı ve şifreli.",
+                "en": "A backup plan and restore drill are in place; backups are separate from the host and encrypted."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu rehberi tamamladıktan sonra sıradaki adımlar: sanal makineleri kapsayıcılarla karşılaştırmak için Docker rehberine, ağ kurallarını sıkılaştırmak için Linux güvenlik duvarı rehberine, yedekleme ve şifreleme düzenini oturtmak için yedekleme rehberine göz atın. Proxmox VE veya k3s gibi üst katmanlara geçmeden önce burada öğrendiğiniz depolama, ağ ve izolasyon kavramları sağlam bir temel sağlar.",
+              "en": "After finishing this guide, the next steps are: the Docker guide to compare VMs with containers, the Linux firewall guide to tighten network rules, and the backup guide to establish your backup and encryption routine. Before moving to higher layers such as Proxmox VE or k3s, the storage, networking, and isolation concepts you learned here provide a solid foundation."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "/articles/docker-and-containers-guide/",
+                "external": true,
+                "label": "Docker ve Konteynerler Rehberi",
+                "text": {
+                  "tr": "Sanal makineler ile konteynerler arasındaki farkı ve konteyner güvenliğini inceleyin.",
+                  "en": "Compare virtual machines with containers and review container security."
+                }
+              },
+              {
+                "href": "/articles/linux-firewall-and-networking-basics/",
+                "external": true,
+                "label": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                "text": {
+                  "tr": "Köprü ve NAT ağlarınızı nftables/UFW ile sıkılaştırın.",
+                  "en": "Harden your bridged and NAT networks with nftables/UFW."
+                }
+              }
+            ],
+            "title": {
+              "tr": "İlgili rehberler",
+              "en": "Related guides"
+            }
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Video kaynakları ve resmî belgeler",
+          "en": "Video sources and official documentation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak QEMU/KVM temellerini ve ilk sanal makineyi anlatır; ikinci video Türkçe olarak sıfırdan QEMU/KVM kurulumunu, sanal makineleri ve ağ ayarlarını gösterir. Ek videolarda ise İngilizce tek GPU passthrough rehberi ile Türkçe single GPU passthrough rehberi yer alır.",
+              "en": "Use the two videos below if you want to follow the steps visually. The first explains QEMU/KVM basics and the first virtual machine in English; the second shows a from-scratch QEMU/KVM installation with virtual machines and network settings in Turkish. The extra videos cover single-GPU passthrough in English and in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "BgZHbCDFODk",
+                "url": "https://www.youtube.com/watch?v=BgZHbCDFODk",
+                "title": {
+                  "tr": "QEMU/KVM for absolute beginners",
+                  "en": "QEMU/KVM for absolute beginners"
+                },
+                "source": {
+                  "tr": "Veronica Explains (İngilizce)",
+                  "en": "Veronica Explains (English)"
+                },
+                "description": {
+                  "tr": "QEMU/KVM'nin ne olduğunu, libvirt ve virt-manager ile ilk sanal makinenin nasıl kurulacağını sade bir dille anlatır.",
+                  "en": "Explains what QEMU/KVM is and how to create the first virtual machine with libvirt and virt-manager in plain language."
+                }
+              },
+              {
+                "id": "zWYvPTJaSto",
+                "url": "https://www.youtube.com/watch?v=zWYvPTJaSto",
+                "title": {
+                  "tr": "Sıfırdan QEMU/KVM Kurulumu, Sanal Makineler ve Network Ayarları (Debian,Rocky,UbuntuServer) [2026]",
+                  "en": "Sıfırdan QEMU/KVM Kurulumu, Sanal Makineler ve Network Ayarları (Debian,Rocky,UbuntuServer) [2026]"
+                },
+                "source": {
+                  "tr": "Ahmet The Tech (Türkçe)",
+                  "en": "Ahmet The Tech (Turkish)"
+                },
+                "description": {
+                  "tr": "Debian, Rocky ve Ubuntu Server üzerinde QEMU/KVM kurulumunu, sanal makine oluşturmayı ve ağ ayarlarını uygulamalı gösterir.",
+                  "en": "Hands-on walkthrough of installing QEMU/KVM on Debian, Rocky, and Ubuntu Server, creating VMs, and configuring networking."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "eTWf5D092VY",
+                "url": "https://www.youtube.com/watch?v=eTWf5D092VY",
+                "title": {
+                  "tr": "Single GPU Passthrough Tutorial - KVM/VFIO",
+                  "en": "Single GPU Passthrough Tutorial - KVM/VFIO"
+                },
+                "source": {
+                  "tr": "BlandManStudios (İngilizce)",
+                  "en": "BlandManStudios (English)"
+                },
+                "description": {
+                  "tr": "Tek ekran kartı olan sistemde KVM/VFIO ile GPU passthrough için hook ve sürücü bağlama adımlarını gösterir.",
+                  "en": "Shows hook scripts and driver binding steps for GPU passthrough with KVM/VFIO on a single-GPU system."
+                }
+              },
+              {
+                "id": "urK-IP_tllE",
+                "url": "https://www.youtube.com/watch?v=urK-IP_tllE",
+                "title": {
+                  "tr": "Bütün Windows Uygulamalarını Çalıştır! - Single GPU Passthrough Rehberi",
+                  "en": "Bütün Windows Uygulamalarını Çalıştır! - Single GPU Passthrough Rehberi"
+                },
+                "source": {
+                  "tr": "Yusuf İpek (Türkçe)",
+                  "en": "Yusuf İpek (Turkish)"
+                },
+                "description": {
+                  "tr": "Linux'ta tek GPU ile Windows sanal makinesine ekran kartı aktarma sürecini Türkçe ve uygulamalı anlatır.",
+                  "en": "A hands-on Turkish walkthrough of passing a single GPU to a Windows virtual machine on Linux."
+                }
+              }
+            ],
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "GPU passthrough'a geçmeden önce mutlaka izleyin: ilk videoda tek GPU'da hook mantığı, ikincisinde ise Türkçe uygulamalı kurulum adımları var.",
+              "en": "Watch these before attempting passthrough: the first covers single-GPU hook logic, the second shows the setup steps in Turkish."
+            }
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Kurulum ve sorun giderme sırasında resmî belgeleri ve topluluk kaynaklarını kullanın. Aşağıdaki sekiz güvenilir bağlantı, bu rehberdeki komutların ve ayarların arkasındaki asıl kaynaklardır; sürüme özel davranışlar için önce bu belgelere bakın.",
+              "en": "Use official documentation and community references during installation and troubleshooting. The eight trusted links below are the authoritative sources behind the commands and settings in this guide; check them first for version-specific behaviour."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://www.qemu.org/docs/master/",
+                "external": true,
+                "label": "QEMU Documentation",
+                "text": {
+                  "tr": "QEMU'nun resmî kılavuzu: sanal makineler, aygıtlar, depolama ve performans seçenekleri.",
+                  "en": "Official QEMU manual: virtual machines, devices, storage, and performance options."
+                }
+              },
+              {
+                "href": "https://libvirt.org/docs.html",
+                "external": true,
+                "label": "libvirt Documentation",
+                "text": {
+                  "tr": "libvirt API'si, araçları, ağları, depolama havuzları ve yönetim belgeleri.",
+                  "en": "libvirt API, tools, networks, storage pools, and management documentation."
+                }
+              },
+              {
+                "href": "https://libvirt.org/formatdomain.html",
+                "external": true,
+                "label": "libvirt Domain XML Format",
+                "text": {
+                  "tr": "Sanal makine XML'inde CPU, bellek, disk, ağ ve hostdev ayarlarının tam referansı.",
+                  "en": "Complete reference for CPU, memory, disk, network, and hostdev settings in the domain XML."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/QEMU",
+                "external": true,
+                "label": "Arch Wiki — QEMU",
+                "text": {
+                  "tr": "Pratik kurulum notları, VirtIO, grafik ve performans ipuçları.",
+                  "en": "Practical setup notes, VirtIO, graphics, and performance tips."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF",
+                "external": true,
+                "label": "Arch Wiki — PCI passthrough via OVMF",
+                "text": {
+                  "tr": "IOMMU, VFIO, OVMF ve GPU passthrough için ayrıntılı topluluk kılavuzu.",
+                  "en": "Detailed community guide for IOMMU, VFIO, OVMF, and GPU passthrough."
+                }
+              },
+              {
+                "href": "https://docs.kernel.org/driver-api/vfio.html",
+                "external": true,
+                "label": "Linux Kernel — VFIO",
+                "text": {
+                  "tr": "VFIO çerçevesinin çekirdek belgeleri: IOMMU grupları ve aygıt bağlama.",
+                  "en": "Kernel documentation for the VFIO framework: IOMMU groups and device binding."
+                }
+              },
+              {
+                "href": "https://docs.fedoraproject.org/en-US/quick-docs/virtualization-getting-started/",
+                "external": true,
+                "label": "Fedora Docs — Virtualization",
+                "text": {
+                  "tr": "Fedora üzerinde sanallaştırma araçlarının kurulumu ve ilk adımlar.",
+                  "en": "Installing virtualization tools on Fedora and taking the first steps."
+                }
+              },
+              {
+                "href": "https://documentation.ubuntu.com/server/how-to/virtualisation/",
+                "external": true,
+                "label": "Ubuntu Server — Virtualisation",
+                "text": {
+                  "tr": "Ubuntu Server üzerinde QEMU/KVM ve sanallaştırma nasıl yapılır belgeleri.",
+                  "en": "Ubuntu Server documentation for QEMU/KVM and virtualization how-tos."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "linux-backup-and-data-recovery",
+    "category": "privacy-security",
+    "order": 24,
+    "icon": "hard-drive",
+    "tone": "ink",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 44,
+    "level": {
+      "tr": "İleri",
+      "en": "Advanced"
+    },
+    "title": {
+      "tr": "Linux'ta Yedekleme ve Veri Kurtarma: Restic, Borg, Timeshift, SnapRAID ve LUKS",
+      "en": "Backup and Data Recovery on Linux: Restic, Borg, Timeshift, SnapRAID, and LUKS"
+    },
+    "summary": {
+      "tr": "Kolaydan zora profesyonel yedekleme ve kurtarma rehberi: 3-2-1 kuralı ve tehdit modeli, restic ve borg ile şifreli artımlı uzak yedekler, Timeshift ve Btrfs anlık görüntüleri, SnapRAID ile eşlik tabanlı depolama koruması, LUKS ile disk ve yedek şifreleme, TestDisk/PhotoRec/ddrescue ile veri kurtarma, otomasyon, izleme, geri yükleme tatbikatları ve sorun giderme.",
+      "en": "A professional backup and recovery guide from beginner to expert: the 3-2-1 rule and threat modelling, encrypted incremental remote backups with restic and borg, Timeshift and Btrfs snapshots, parity-based storage protection with SnapRAID, disk and backup encryption with LUKS, data recovery with TestDisk, PhotoRec, and ddrescue, automation, monitoring, restore drills, and troubleshooting."
+    },
+    "highlights": {
+      "tr": [
+        "Restic ve Borg ile şifreli, deduplikasyonlu ve uzak hedefe otomatik yedekleme",
+        "Timeshift, Btrfs anlık görüntüleri ve SnapRAID eşlik disklerinin dürüst karşılaştırması",
+        "LUKS2, başlık yedeği, anahtar yuvaları ve kurtarma anahtarı yönetimi",
+        "TestDisk, PhotoRec, ddrescue ve fsck ile gerçek veri kurtarma adımları",
+        "systemd zamanlayıcıları, izleme, geri yükleme tatbikatı ve fidye yazılımına dayanıklı düzen"
+      ],
+      "en": [
+        "Encrypted, deduplicated, automated remote backups with Restic and Borg",
+        "An honest comparison of Timeshift, Btrfs snapshots, and SnapRAID parity disks",
+        "LUKS2, header backups, key slots, and recovery key management",
+        "Real data recovery steps with TestDisk, PhotoRec, ddrescue, and fsck",
+        "systemd timers, monitoring, restore drills, and a ransomware-resistant setup"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "Yedekleme",
+        "Veri Kurtarma",
+        "Restic",
+        "Borg",
+        "Timeshift",
+        "SnapRAID",
+        "LUKS",
+        "İleri Seviye"
+      ],
+      "en": [
+        "Linux",
+        "Backup",
+        "Data Recovery",
+        "Restic",
+        "Borg",
+        "Timeshift",
+        "SnapRAID",
+        "LUKS",
+        "Advanced"
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-backup",
+        "icon": "archive",
+        "title": {
+          "tr": "Neden yedek? 3-2-1 kuralı, tehdit modeli ve araç seçimi",
+          "en": "Why backup? The 3-2-1 rule, threat model, and choosing tools"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yedekleme, verinin bir kopyasını sizin kontrolünüzde tutmaktır. Eşitleme (sync) değildir: yanlışlıkla sildiğiniz veya fidye yazılımının şifrelediği bir dosya da eşitleme ile hedefe aynen taşınır. RAID veya SnapRAID eşliği de yedek değildir; disk arızasına karşı korur ama silme işlemini, bozulmayı veya yangını önlemez. Anlık görüntü (snapshot) ise aynı depolama üzerinde hızlı geri dönüş sağlar; depolama aygıtı tamamen bozulursa o da kaybolur. Bu rehberde bu yüzden farklı araçları birlikte kullanmayı öğreneceksiniz.",
+              "en": "A backup keeps a copy of your data under your control. It is not synchronization: a file you deleted by mistake or that ransomware encrypted is copied to the target just the same. RAID or SnapRAID parity is not a backup either; it protects against disk failure but not against deletion, corruption, or fire. A snapshot gives fast rollback on the same storage; if the storage device fails completely, the snapshot is gone too. That is why this guide teaches you to combine different tools."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Araç / Yaklaşım",
+                "Ne için iyi?",
+                "Neyi çözmez?"
+              ],
+              "en": [
+                "Tool / Approach",
+                "Best for",
+                "What it does not solve"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "rsync",
+                  "Hızlı dosya eşitleme, sunucular arası kopya, ilk büyük aktarım.",
+                  "Sürüm geçmişi, şifreleme, deduplikasyon, fidye yazılımına karşı koruma."
+                ],
+                [
+                  "Restic",
+                  "Şifreli, deduplikasyonlu, her hedefe (yerel, SFTP, S3, B2) yedek; tek dosya.",
+                  "Canlı veritabanı tutarlılığı (uygulama düzeyi döküm gerekir)."
+                ],
+                [
+                  "BorgBackup",
+                  "Çok verimli artımlı yedek, uzak SSH deposu, append-only koruma.",
+                  "Bazı bulut sağlayıcılarında doğrudan destek yok (rclone gerekir)."
+                ],
+                [
+                  "Timeshift",
+                  "Sistem dosyalarının hızlı geri dönüşü, güncelleme öncesi güvenlik ağı.",
+                  "Kullanıcı verilerinin tam yedeği, çevrimdışı/uzak kopya değildir."
+                ],
+                [
+                  "SnapRAID",
+                  "Çok diskli medya/NAS arşivlerinde disk arızasına karşı eşlik koruması.",
+                  "Silme, fidye yazılımı, ikinci disk arızası; gerçek zamanlı değildir."
+                ],
+                [
+                  "LUKS",
+                  "Diskin ve yedek diskinizin şifrelenmesi.",
+                  "Yedeğin varlığı veya çevrimdışı kopyası; anahtarını kaybederseniz veri gider."
+                ]
+              ],
+              "en": [
+                [
+                  "rsync",
+                  "Fast file synchronization, server-to-server copies, the first large transfer.",
+                  "Version history, encryption, deduplication, ransomware protection."
+                ],
+                [
+                  "Restic",
+                  "Encrypted, deduplicated backups to any target (local, SFTP, S3, B2) in one file.",
+                  "Live database consistency (application-level dumps are required)."
+                ],
+                [
+                  "BorgBackup",
+                  "Highly efficient incremental backups, remote SSH repository, append-only protection.",
+                  "Some cloud providers are not directly supported (rclone is needed)."
+                ],
+                [
+                  "Timeshift",
+                  "Fast rollback of system files, a safety net before updates.",
+                  "A full backup of user data, nor an offline/remote copy."
+                ],
+                [
+                  "SnapRAID",
+                  "Parity protection against disk failure in multi-disk media/NAS archives.",
+                  "Deletion, ransomware, a second disk failure; it is not real-time."
+                ],
+                [
+                  "LUKS",
+                  "Encrypting the disk and your backup drive.",
+                  "The existence or off-site copy of a backup; lose the key and the data is gone."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Profesyonel yaklaşım 3-2-1-1-0 kuralıdır: verinin en az 3 kopyası, 2 farklı ortam, 1 kopya başka bir konumda (off-site), 1 kopya çevrimdışı veya değiştirilemez (immutable/air-gap), ve geri yükleme testinde 0 hata. Ayrıca RPO (kabul edilebilir maksimum veri kaybı süresi) ve RTO (kabul edilebilir maksimum geri dönüş süresi) hedeflerinizi yazın: günlük 1 saatlik RPO mu, yoksa haftalık yedek yeterli mi? Bu hedefler hangi aracı, ne sıklıkta ve nereye çalıştıracağınızı belirler.",
+              "en": "The professional approach is the 3-2-1-1-0 rule: at least 3 copies of the data, 2 different media, 1 copy off-site, 1 copy offline or immutable (air-gapped), and 0 errors in a restore test. Also write down your RPO (maximum acceptable data loss) and RTO (maximum acceptable recovery time) targets: is a one-hour RPO needed, or is a weekly backup enough? These targets determine which tool runs how often and where."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Yedeklenmemiş veri yok sayılır",
+              "en": "Data that is not backed up is data you have agreed to lose"
+            },
+            "text": {
+              "tr": "Bir dosyayı yedeklediğinizi düşünmek yetmez; geri yükleyebildiğinizi kanıtlamanız gerekir. Her yedek planının son adımı, rastgele seçilen bir dosyanın temiz bir dizine geri yüklenip açıldığını doğrulamaktır. Bu tatbikatı yapmayan ekipler, ihtiyaç anında yedeğin bozuk veya eksik olduğunu öğrenir.",
+              "en": "Thinking a file is backed up is not enough; you must prove you can restore it. The last step of every backup plan is restoring a randomly chosen file into a clean directory and confirming it opens. Teams that skip this drill discover during an incident that the backup is corrupted or incomplete."
+            }
+          }
+        ]
+      },
+      {
+        "id": "backup-fundamentals",
+        "icon": "layers",
+        "title": {
+          "tr": "Yedeklemenin temelleri: türler, şifreleme, deduplikasyon ve bütünlük",
+          "en": "Backup fundamentals: types, encryption, deduplication, and integrity"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Tam yedek her seferinde tüm veriyi kopyalar; geri yüklemesi basittir ama yavaş ve pahalıdır. Artımlı yedek son yedekten sonra değişenleri, fark yedeği ise son tam yedekten sonra değişenleri alır. Restic ve Borg gibi araçlar dosyaları parçalara ayırıp içerik adresli depolama kullanır: aynı içerik ikinci kez yazılmaz (deduplikasyon), yalnızca değişen parçalar eklenir ve her anlık görüntü tam bir dosya ağacı gibi görünür. Bu sayede günlük yedekler ilk yedekten sonra çok küçük kalır ve geri yükleme 'tam + artımlı zincir' karmaşasına dönüşmez.",
+              "en": "A full backup copies all data every time; it is simple to restore but slow and expensive. An incremental backup takes what changed since the last backup, while a differential backup takes what changed since the last full backup. Tools such as Restic and Borg split files into chunks and use content-addressed storage: the same content is never written twice (deduplication), only changed chunks are added, and every snapshot looks like a complete file tree. Daily backups therefore stay very small after the first one, and restoring does not become a full-plus-incremental chain puzzle."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Şifreleme, yedek hedefi çalındığında veya bulutta durduğunda verinizin okunmasını engeller. Restic ve Borg depoları istemci tarafında şifrelenir; parola veya anahtar dosyanızı yedekten ayrı bir yerde tutun, çünkü parolayı kaybederseniz veri kurtarılamaz. Bütünlük doğrulaması da aynı derecede önemlidir: her iki araç da şifreli parçaların sağlama toplamlarını doğrulayabilir. Ancak bit düzeyinde bozulmayı yakalamak için periyodik olarak tüm veriyi okuyan bir doğrulama (restic check --read-data veya borg check --verify-data) çalıştırmalısınız; bu işlem sık ve pahalı olduğundan genellikle aylık veya çeyreklik planlanır.",
+              "en": "Encryption prevents your data from being read if the backup target is stolen or sits in the cloud. Restic and Borg repositories are encrypted on the client side; keep your password or key file in a safe place separate from the backup, because losing the password means losing the data. Integrity checking is just as important: both tools can verify checksums of encrypted chunks. But to catch bit-level corruption you must periodically run a verification that reads all data (restic check --read-data or borg check --verify-data); because this is slow and expensive it is usually scheduled monthly or quarterly."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Hangi veriler kritik? Belgeler, fotoğraflar, kod, parola yöneticisi veritabanı, tarayıcı profili, e-posta arşivi, sunucu yapılandırmaları ve veritabanı dökümleri gibi kategorilere ayırın.",
+                "en": "Which data is critical? Group it into documents, photos, code, password-manager database, browser profile, mail archive, server configurations, and database dumps."
+              },
+              {
+                "tr": "Değişim sıklığı ve RPO/RTO hedeflerini yazın; kritik veriler için günlük, arşiv için haftalık yeterli olabilir.",
+                "en": "Write down the change frequency and RPO/RTO targets; daily may be right for critical data and weekly for archives."
+              },
+              {
+                "tr": "Yedek hedeflerini belirleyin: harici disk, NAS, ikinci sunucu, bulut (S3/B2) ve çevrimdışı kopya.",
+                "en": "Choose backup targets: external disk, NAS, second server, cloud (S3/B2), and an offline copy."
+              },
+              {
+                "tr": "Parola ve anahtar yönetimini planlayın: parola yöneticisi, basılı kurtarma kodu, ayrı fiziksel kasa.",
+                "en": "Plan password and key management: a password manager, a printed recovery code, a separate physical safe."
+              },
+              {
+                "tr": "Geri yükleme tatbikatını kimin, ne zaman ve nasıl yapacağını yazılı hâle getirin.",
+                "en": "Document who will run the restore drill, when, and how."
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Sıkıştırma ve şifreleme sırası",
+              "en": "Compression and encryption order"
+            },
+            "text": {
+              "tr": "Restic ve Borg veriyi önce sıkıştırır, sonra şifreler; bu yüzden metin ve kaynak kodu yedekleri çok küçülür, zaten sıkıştırılmış video/JPEG dosyalarında kazanç sınırlıdır. Şifreli arşivleri tekrar sıkıştırmaya çalışmak boşuna zaman kaybıdır.",
+              "en": "Restic and Borg compress data first and then encrypt it; text and source-code backups therefore shrink a lot, while gains on already compressed video/JPEG files are limited. Trying to recompress encrypted archives is wasted effort."
+            }
+          }
+        ]
+      },
+      {
+        "id": "restic",
+        "icon": "package",
+        "title": {
+          "tr": "Restic: şifreli, deduplikasyonlu ve çoklu hedefe yedekleme",
+          "en": "Restic: encrypted, deduplicated backups to any target"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Restic tek bir çalıştırılabilir dosyadır, depolarını şifreli parçalara böler ve yerel disk, SFTP, REST sunucusu, Amazon S3, Backblaze B2, Azure, Google Cloud ve rclone üzerinden desteklenen diğer hedeflerle çalışır. Kurulumu son derece kolaydır; asıl dikkat edilmesi gereken nokta parola dosyasının izinleri, dışlama listesi ve düzenli prune/check bakımıdır. Restic'te her komut depo adresini ve parolayı ister; bunları ortam değişkenleri veya bir yapılandırma dosyasıyla yönetin, komut geçmişine parola yazmayın.",
+              "en": "Restic is a single executable, splits repositories into encrypted chunks, and works with a local disk, SFTP, a REST server, Amazon S3, Backblaze B2, Azure, Google Cloud, and other targets supported through rclone. Installation is very easy; the real care goes into password-file permissions, the exclusion list, and regular prune/check maintenance. Every Restic command needs the repository and the password; manage them through environment variables or a config file and never put the password in shell history."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Restic deposu oluşturma ve ilk yedek",
+              "en": "Creating a Restic repository and the first backup"
+            },
+            "text": "# Install restic (Debian/Ubuntu; Fedora: sudo dnf install restic)\nsudo apt install -y restic\n\n# Store the repository password with tight permissions\ninstall -d -m 700 ~/.config/restic\nprintf 'REPLACE_WITH_A_LONG_RANDOM_PASSPHRASE\n' > ~/.config/restic/password\nchmod 600 ~/.config/restic/password\n\n# Local repository example (use an encrypted external disk mounted at /mnt/backup)\nexport RESTIC_REPOSITORY=/mnt/backup/restic\nexport RESTIC_PASSWORD_FILE=$HOME/.config/restic/password\nrestic init\n\n# Exclude caches and virtual machine images that are backed up separately\ncat > ~/.config/restic/excludes.txt <<'EOF'\n**/.cache\n**/node_modules\n**/Downloads/*.iso\n**/.local/share/Trash\nEOF\n\n# Back up home directories with tags and one parent snapshot\nrestic backup \"$HOME/Documents\" \"$HOME/Pictures\" \"$HOME/Projects\"   --exclude-file \"$HOME/.config/restic/excludes.txt\"   --tag daily --host \"$(hostname)\"\n\n# Show snapshots and repository statistics\nrestic snapshots\nrestic stats --mode raw-data\n\n# Remote example: SFTP repository on a server you control\n# export RESTIC_REPOSITORY=sftp:backup@192.168.1.20:/srv/restic",
+            "note": {
+              "tr": "Parola dosyasını yedek deposunun kendisine koymayın; ayrı bir parola yöneticisinde veya fiziksel kasada saklayın. İlk yedek uzun sürebilir; sonraki yedekler yalnızca değişen parçaları yükler. RESTIC_REPOSITORY ve RESTIC_PASSWORD_FILE değişkenlerini kabuk profilinize yazmak yerine yedek betiğinin içinde tanımlamak daha güvenlidir.",
+              "en": "Do not store the password file on the backup repository itself; keep it in a separate password manager or a physical safe. The first backup can take a long time; later backups upload only changed chunks. Defining RESTIC_REPOSITORY and RESTIC_PASSWORD_FILE inside the backup script is safer than putting them in your shell profile."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Restic: geri yükleme, budama ve doğrulama",
+              "en": "Restic: restore, prune, and verification"
+            },
+            "text": "# List files in the latest snapshot\nrestic snapshots --latest 1\nrestic ls latest\nrestic find \"important-report.pdf\"\n\n# Restore a single file or a whole snapshot to a clean directory\nrestic restore latest --target /tmp/restore --include /home/$USER/Documents/report.pdf\nrestic restore latest --target /tmp/restore-full\n\n# Show what changed between two snapshots\nrestic diff latest~1 latest\n\n# Retention policy: keep 7 daily, 4 weekly, 6 monthly, 2 yearly\nrestic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --keep-yearly 2 --prune\n\n# Verify repository structure and read a sample of data blocks\nrestic check\nrestic check --read-data-subset=10%\n\n# Browse backups read-only over FUSE (needs fuse3 installed)\nmkdir -p /mnt/restic\nrestic mount /mnt/restic\n# In another terminal: ls /mnt/restic/snapshots/latest/home\n# Press Ctrl+C in the mount terminal to unmount",
+            "note": {
+              "tr": "restic forget yalnızca anlık görüntüleri işaretler; asıl boşaltma işlemini --prune yapar ve bu işlem depoyu geçici olarak kilitler. Uzun süren prune sırasında başka bir yedek başlatmayın. Aylık bir kez check --read-data-subset=%10 çalıştırmak, yılda tüm verinin doğrulanması anlamına gelir.",
+              "en": "restic forget only marks snapshots; the actual cleanup happens with --prune, which temporarily locks the repository. Do not start another backup during a long prune. Running check --read-data-subset=10% monthly verifies the entire dataset once a year."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Restic'i çalışan bir sunucuda kullanırken veritabanlarını (PostgreSQL, MySQL, SQLite) dosya olarak kopyalamak tutarsız yedek üretir. Önce pg_dump, mysqldump veya sqlite3 .backup ile tutarlı döküm alın, dökümü geçici bir dizine veya restic'in --stdin özelliğiyle doğrudan depoya gönderin; ardından dosya yedeklerini alın. Örneğin: pg_dump -Fc mydb | restic backup --stdin --stdin-filename mydb.dump. Uygulama verisiyle birlikte yapılandırma dosyalarının (/etc, systemd unit'leri, cron) da yedeklendiğinden emin olun.",
+              "en": "Using Restic on a running server, copying databases (PostgreSQL, MySQL, SQLite) as files produces inconsistent backups. Take a consistent dump first with pg_dump, mysqldump, or sqlite3 .backup, then send it to a temporary directory or directly into the repository through restic's --stdin feature; after that back up the files. For example: pg_dump -Fc mydb | restic backup --stdin --stdin-filename mydb.dump. Make sure configuration files (/etc, systemd units, cron) are backed up alongside application data."
+            }
+          }
+        ]
+      },
+      {
+        "id": "borgbackup",
+        "icon": "server",
+        "title": {
+          "tr": "BorgBackup: verimli artımlı yedekler ve append-only uzak depolar",
+          "en": "BorgBackup: efficient incremental backups and append-only remote repositories"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "BorgBackup, Restic'e benzer şekilde içerik adresli parçalar ve deduplikasyon kullanır; ek olarak olgun bir ekosisteme, hızlı ve düşük bellek kullanımına ve uzak SSH depolarında append-only moduna sahiptir. Append-only mod, ele geçirilmiş bir istemcinin eski yedekleri silmesini veya değiştirmesini engeller; fidye yazılımına karşı güçlü bir savunmadır. Borg depoları her komutta kilit kullanır; işlem yarıda kalırsa borg break-lock gerekebilir. Vorta gibi grafik arayüzler veya systemd zamanlayıcıları ile günlük kullanıma uygundur.",
+              "en": "BorgBackup, like Restic, uses content-addressed chunks and deduplication; in addition it has a mature ecosystem, high speed and low memory use, and an append-only mode for remote SSH repositories. Append-only mode prevents a compromised client from deleting or modifying old backups, a strong defence against ransomware. Borg repositories use a lock on every operation; if a job is interrupted, borg break-lock may be needed. Desktop GUIs such as Vorta or systemd timers make it suitable for daily use."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Borg deposu oluşturma, yedekleme ve budama",
+              "en": "Creating a Borg repository, backing up, and pruning"
+            },
+            "text": "# Install borgbackup (Debian/Ubuntu; Fedora: sudo dnf install borgbackup)\nsudo apt install -y borgbackup\n\n# Encrypted repository with key material stored in the repository (repokey)\nexport BORG_REPO=/mnt/backup/borg\nexport BORG_PASSCOMMAND='cat /home/USER/.config/borg/passphrase'\nborg init --encryption=repokey-blake2 \"$BORG_REPO\"\n\n# Create a consistent, compressed, deduplicated archive\nborg create --stats --compression zstd,10   \"::$(hostname)-{now:%Y-%m-%d_%H:%M}\"   \"$HOME/Documents\" \"$HOME/Pictures\" \"$HOME/Projects\"   --exclude '**/.cache' --exclude '**/node_modules'\n\n# List archives and contents of the latest archive\nborg list\nborg list \"$(borg list --short | tail -n 1)\"\n\n# Keep 7 daily, 4 weekly, 6 monthly archives, then free space\nborg prune --list --keep-daily=7 --keep-weekly=4 --keep-monthly=6\nborg compact\n\n# Verify repository integrity (and optionally all data)\nborg check\nborg check --verify-data\n\n# Export the repository key to an offline location\nborg key export --paper \"$BORG_REPO\" ~/borg-key-backup.txt",
+            "note": {
+              "tr": "repokey modunda anahtar depo içinde şifreli olarak saklanır; passphrase'i ayrıca kaydedin. Anahtar dosyasını da çevrimdışı bir kasada tutmak, depo bozulduğunda veya yanlışlıkla silindiğinde kurtarma şansı verir. --paper çıktısını güvenli bir yerde saklayın.",
+              "en": "In repokey mode the key is stored encrypted inside the repository; store the passphrase separately as well. Keeping an offline copy of the key gives you a recovery chance if the repository is damaged or accidentally deleted. Keep the --paper output in a safe place."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Borg: uzak SSH deposu, geri yükleme ve append-only koruma",
+              "en": "Borg: remote SSH repository, restore, and append-only protection"
+            },
+            "text": "# Remote repository over SSH (key-based login recommended)\nexport BORG_REPO='ssh://backup@203.0.113.10:22/./srv/borg/$(hostname)'\nborg init --encryption=repokey-blake2 \"$BORG_REPO\"\n\n# Backup to the remote repository\nborg create --stats \"::manual-{now:%Y-%m-%d}\" \"$HOME/Documents\"\n\n# Restore the Documents folder from an archive into a clean directory\nmkdir -p /tmp/borg-restore\ncd /tmp/borg-restore\nborg extract --list ::manual-2026-12-26 home/USER/Documents\n\n# Mount an archive read-only and copy only the file you need\nmkdir -p /mnt/borg\nborg mount ::manual-2026-12-26 /mnt/borg\nls /mnt/borg/home/USER/Documents\nborg umount /mnt/borg\n\n# On the backup server: append-only SSH key for the client, e.g. in ~/.ssh/authorized_keys\n# command=\"borg serve --append-only --restrict-to-path /srv/borg\",restrict ssh-ed25519 AAAA...",
+            "note": {
+              "tr": "append-only modda istemci yeni arşiv ekleyebilir ve mevcut arşivleri okuyabilir ama silemez; budama işlemini güvenilir bir yönetim oturumunda ayrı bir anahtarla yapın. Uzak depo sunucusunda disk alanını izleyin, aksi hâlde yedekler sessizce başarısız olur.",
+              "en": "In append-only mode the client can add new archives and read existing ones but cannot delete them; run pruning from a trusted administrative session with a separate key. Monitor disk space on the remote repository server, otherwise backups fail silently."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Ölçüt",
+                "Restic",
+                "BorgBackup"
+              ],
+              "en": [
+                "Criterion",
+                "Restic",
+                "BorgBackup"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Hedef çeşitliliği",
+                  "Yerel, SFTP, S3, B2, Azure, GCP, rclone; çok geniş.",
+                  "Yerel, SSH, rclone; bulut için rclone köprüsü gerekir."
+                ],
+                [
+                  "Kurulum",
+                  "Tek ikili dosya, çok basit.",
+                  "Paket + Python bağımlılıkları; dağıtım paketleriyle gelir."
+                ],
+                [
+                  "Hız / bellek",
+                  "İyi; büyük veri kümelerinde bellek kullanımı artabilir.",
+                  "Genellikle çok hızlı ve düşük bellek kullanımı."
+                ],
+                [
+                  "Fidye koruması",
+                  "Yalnızca depo erişimi ve harici önlemlerle.",
+                  "Yerleşik append-only uzak depo modu."
+                ],
+                [
+                  "Geri yükleme",
+                  "restore, mount, dump komutları.",
+                  "extract, mount, extract --stdout."
+                ]
+              ],
+              "en": [
+                [
+                  "Target variety",
+                  "Local, SFTP, S3, B2, Azure, GCP, rclone; very broad.",
+                  "Local, SSH, rclone; cloud needs an rclone bridge."
+                ],
+                [
+                  "Installation",
+                  "Single binary, very simple.",
+                  "Package plus Python dependencies; shipped by distros."
+                ],
+                [
+                  "Speed / memory",
+                  "Good; memory use can grow with very large datasets.",
+                  "Usually very fast with low memory use."
+                ],
+                [
+                  "Ransomware protection",
+                  "Only through repository access controls and external measures.",
+                  "Built-in append-only remote repository mode."
+                ],
+                [
+                  "Restore",
+                  "restore, mount, dump commands.",
+                  "extract, mount, extract --stdout."
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "timeshift",
+        "icon": "hard-drive",
+        "title": {
+          "tr": "Timeshift: sistem anlık görüntüleri ve güncelleme öncesi güvenlik ağı",
+          "en": "Timeshift: system snapshots and a pre-upgrade safety net"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Timeshift, işletim sisteminin dosyalarını belirli aralıklarla anlık görüntüler; sürücü güncellemesi, yükseltme veya hatalı bir yapılandırmadan sonra sistemi birkaç dakikada geri almak için idealdir. İki modu vardır: Btrfs modu alt birim anlık görüntülerini kullanır ve anlıktır; RSYNC modu dosyaları sabit bağlantılarla (hardlink) kopyalar ve ext4 gibi dosya sistemlerinde de çalışır. Timeshift bir yedekleme aracı değildir: varsayılan olarak kullanıcı ana dizinini ve harici verileri korumaz, depolama aygıtı bozulursa anlık görüntüler de kaybolur.",
+              "en": "Timeshift snapshots operating-system files at intervals; it is ideal for rolling the system back within minutes after a driver update, upgrade, or bad configuration. It has two modes: Btrfs mode uses subvolume snapshots and is instant; RSYNC mode copies files with hardlinks and works on filesystems such as ext4. Timeshift is not a backup tool: by default it does not protect the user home directory and external data, and if the storage device fails the snapshots disappear with it."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Timeshift kurulumu ve komut satırı kullanımı",
+              "en": "Timeshift installation and command-line usage"
+            },
+            "text": "# Install Timeshift (Debian/Ubuntu; Fedora: sudo dnf install timeshift)\nsudo apt install -y timeshift\n\n# List existing snapshots and the current configuration\nsudo timeshift --list\nsudo timeshift --list-devices\n\n# Create a snapshot with a comment before a risky change\nsudo timeshift --create --comments \"Before GPU driver update\"\n\n# Restore a specific snapshot from the command line (use a live USB if the system will not boot)\nsudo timeshift --restore --snapshot '2026-12-26_10-00-00' --skip-grub\n\n# Exclude large directories in the GUI: Settings -> Filters -> + /home/USER/Videos\n# Schedule daily snapshots: Settings -> Schedule -> Daily, keep 5 snapshots",
+            "note": {
+              "tr": "RSYNC modu yeterli disk alanı ister ve her anlık görüntü ilk kopyaya göre fark içerir. Sistem açılmıyorsa Timeshift'i canlı USB'den başlatıp hedef bölümü seçerek geri yükleyin. Geri yükleme sırasında /home gibi ayrı bölümlerin seçimini dikkatlice kontrol edin.",
+              "en": "RSYNC mode needs enough disk space and each snapshot stores differences relative to the first copy. If the system will not boot, start Timeshift from a live USB and choose the target partition to restore. Carefully check the selection of separate partitions such as /home during the restore."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Timeshift'i tek yedek sanmayın",
+              "en": "Do not treat Timeshift as your only backup"
+            },
+            "text": {
+              "tr": "Timeshift yalnızca sistem dosyalarını geri alır; belgeleriniz, fotoğraflarınız ve projeleriniz için restic, borg veya en azından düzenli çevrimdışı kopya şarttır. Ayrıca anlık görüntüleri ana diskte tuttuğu için disk arızasına, hırsızlığa veya fidye yazılımına karşı koruma sağlamaz.",
+              "en": "Timeshift only rolls back system files; documents, photos, and projects still need restic, borg, or at least regular offline copies. Because it keeps snapshots on the main disk, it does not protect against disk failure, theft, or ransomware."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Btrfs kullanıyorsanız Timeshift'in anlık görüntüleri alt birim düzeyinde çalışır; /@ ve /@home gibi ayrı alt birimleriniz varsa @home'un yedeklenip yedeklenmeyeceğini ayarlardan seçin. Snapper veya Btrfs Assistant gibi araçlar daha ayrıntılı politika, otomatik temizleme ve GRUB snapshot menüsü sunar. Hangi aracı kullanırsanız kullanın, güncellemeden önce elle bir anlık görüntü alıp açıklama yazmak, sorun çıktığında doğru noktaya dönmeyi kolaylaştırır.",
+              "en": "If you use Btrfs, Timeshift snapshots work at the subvolume level; if you have separate subvolumes such as /@ and /@home, choose in the settings whether @home is included. Tools such as Snapper or Btrfs Assistant offer finer policies, automatic cleanup, and a GRUB snapshot menu. Whichever tool you use, taking a manual snapshot with a comment before an upgrade makes it easy to return to the right point when something breaks."
+            }
+          }
+        ]
+      },
+      {
+        "id": "snapraid",
+        "icon": "layers",
+        "title": {
+          "tr": "SnapRAID: çok diskli arşivler için eşlik tabanlı koruma",
+          "en": "SnapRAID: parity-based protection for multi-disk archives"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "SnapRAID, bir veya iki eşlik diski kullanarak birden fazla veri diskinde eşlik bilgisi tutar. RAID'ten farkı gerçek zamanlı olmamasıdır: eşlik ancak snapraid sync komutu çalıştığında güncellenir ve bir disk arızalandığında snapraid fix ile veriler kurtarılabilir. Disklerin boyutu farklı olabilir; eşlik diski en büyük veri diskinden küçük olmamalıdır. Medya arşivleri ve değişimi az olan büyük dosya depoları için uygundur; veritabanları, sanal makine diskleri ve sürekli yazılan dosyalar için uygun değildir. Silme veya bozulma eşliğe de yansıdığı için SnapRAID yedek yerine geçmez.",
+              "en": "SnapRAID uses one or two parity disks to keep parity information across several data disks. Unlike RAID it is not real-time: parity is updated only when snapraid sync runs, and when a disk fails the data can be recovered with snapraid fix. Disks can be different sizes; the parity disk must be at least as large as the largest data disk. It suits media archives and large, rarely changing file stores; it is not suitable for databases, virtual machine disks, or continuously written files. Deletions and corruption propagate to parity, so SnapRAID does not replace a backup."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "SnapRAID yapılandırması (/etc/snapraid.conf)",
+              "en": "SnapRAID configuration (/etc/snapraid.conf)"
+            },
+            "text": "# /etc/snapraid.conf - example with two data disks and one parity disk\n# Install: sudo apt install snapraid (Debian/Ubuntu)\n# Data disks (labels d1, d2) and their mount points\ndata d1 /mnt/disk1\ndata d2 /mnt/disk2\n\n# Parity file must be on a separate disk, at least as large as the largest data disk\nparity /mnt/parity/snapraid.parity\n\n# Content files store the index; keep at least two copies on different disks\ncontent /mnt/disk1/.snapraid.content\ncontent /mnt/disk2/.snapraid.content\n\n# Exclude temporary and parity/index files\nexclude *.tmp\nexclude *.part\nexclude .snapraid.*\nexclude lost+found/\nexclude '*.unrecoverable'\n\n# Block size and automatic saving\nblocksize 256\nautosave 0\n\n# Use all CPU cores for sync/scrub\n# (set in snapraid.conf or via the -n option on the command line)",
+            "note": {
+              "tr": "Disk etiketlerini (d1, d2) siz tanımlarsınız; snapraid fix -d d1 komutunda bu etiketi kullanırsınız. Eşlik diskinin veri disklerinden biriyle aynı fiziksel diskte olmaması gerekir. MergerFS gibi bir katmanla diskleri tek klasörde birleştirebilirsiniz; ancak birleştirilmiş görünüm SnapRAID'in eşlik mantığını değiştirmez.",
+              "en": "You define the disk labels (d1, d2) and use that label in snapraid fix -d d1. The parity disk must not be on the same physical disk as a data disk. You can pool the disks under one folder with a layer such as MergerFS, but the pooled view does not change SnapRAID's parity logic."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "SnapRAID: eşitleme, tarama, onarım ve izleme",
+              "en": "SnapRAID: sync, scrub, repair, and monitoring"
+            },
+            "text": "# Show what changed since the last sync (no writes yet)\nsudo snapraid diff\n\n# Update parity; run after large writes or on a schedule\nsudo snapraid sync\n\n# Verify a percentage of the data against parity over several runs\nsudo snapraid scrub -p 10 -o 0\n\n# Check disk health and parity status\nsudo snapraid status\nsudo snapraid smart\ncat /proc/mdstat >/dev/null 2>&1 || true\n\n# Recover a failed or replaced data disk using the parity information\nsudo snapraid fix -d d1\n\n# Command-line equivalent of the main config options (for testing)\nsnapraid -c /etc/snapraid.conf status",
+            "note": {
+              "tr": "sync işlemi veri disklerindeki yeni/blok değişimlerini işler; silinen dosyalar da eşliğe işlenir. Bu yüzden yanlışlıkla silinen bir dosyayı SnapRAID'den kurtarmak mümkün değildir; bunun için ayrı bir yedek (restic/borg) gerekir. fix yalnızca arızalanan veya bozulan disk değiştirildikten sonra çalıştırılmalıdır; birden fazla disk arızalandıysa eşlik yetmez.",
+              "en": "sync processes new or changed blocks on the data disks; deleted files are also written into parity. That is why SnapRAID cannot recover a file you deleted by mistake; a separate backup (restic/borg) is required for that. Run fix only after a failed or corrupted disk has been replaced; if more than one disk fails, parity is not enough."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Ölçüt",
+                "Klasik RAID (mdadm/ZFS)",
+                "SnapRAID"
+              ],
+              "en": [
+                "Criterion",
+                "Classic RAID (mdadm/ZFS)",
+                "SnapRAID"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Gerçek zamanlı",
+                  "Evet; yazma anında eşlik güncellenir.",
+                  "Hayır; sync ile toplu güncellenir."
+                ],
+                [
+                  "Farklı disk boyutları",
+                  "Sınırlı; kullanılmayan alan boşa gidebilir.",
+                  "Evet; eşlik en büyük disk kadar olmalıdır."
+                ],
+                [
+                  "Yazma performansı",
+                  "Parite hesaplaması nedeniyle düşebilir.",
+                  "Dosya yazma doğrudan diske gider, hızlıdır."
+                ],
+                [
+                  "Anlık arıza güvenliği",
+                  "Yüksek; tek disk arızasında veri erişilebilir kalır.",
+                  "Arıza sonrası fix çalıştırılana kadar veri erişilemez."
+                ],
+                [
+                  "Uygun olduğu senaryo",
+                  "İşletim sistemi, veritabanı, sürekli yazma.",
+                  "Medya arşivi, yedek deposu, nadir değişen dosyalar."
+                ]
+              ],
+              "en": [
+                [
+                  "Real-time",
+                  "Yes; parity is updated during writes.",
+                  "No; updated in batches with sync."
+                ],
+                [
+                  "Mixed disk sizes",
+                  "Limited; unused space may be wasted.",
+                  "Yes; parity must be as large as the largest disk."
+                ],
+                [
+                  "Write performance",
+                  "Can drop due to parity calculation.",
+                  "File writes go straight to the disk and are fast."
+                ],
+                [
+                  "Protection at failure",
+                  "High; data remains accessible after one disk failure.",
+                  "Data is unavailable until fix runs after a failure."
+                ],
+                [
+                  "Best scenario",
+                  "Operating system, databases, continuous writes.",
+                  "Media archive, backup store, rarely changing files."
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "luks-encryption",
+        "icon": "lock",
+        "title": {
+          "tr": "LUKS: diskleri ve yedek depolarını şifrelemek, başlığı korumak",
+          "en": "LUKS: encrypting disks and backup stores and protecting the header"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "LUKS (Linux Unified Key Setup), disk bölümlerini ve dosya kapsayıcılarını şifrelemek için standarttır. LUKS2 varsayılan olarak Argon2id anahtar türetme kullanır ve birden fazla anahtar yuvası (keyslot) destekler. Şifreli bir aygıtı açmak için parola veya anahtar dosyası kullanılır; açıldıktan sonra üzerine ext4, Btrfs veya XFS gibi bir dosya sistemi kurulur. Yedek diskinizi de LUKS ile şifrelemek, disk çalındığında yedeklerinizin okunmasını engeller; ancak anahtar yönetimi artık hayati bir parçanızdır.",
+              "en": "LUKS (Linux Unified Key Setup) is the standard for encrypting disk partitions and file containers. LUKS2 uses Argon2id key derivation by default and supports multiple key slots. Opening an encrypted device requires a password or key file; after opening, you put a filesystem such as ext4, Btrfs, or XFS on it. Encrypting your backup disk with LUKS also prevents backups from being read if the disk is stolen; however, key management now becomes a critical part of your plan."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "LUKS2 ile yedek diski oluşturma ve açma",
+              "en": "Creating and opening a LUKS2 backup disk"
+            },
+            "text": "# Install cryptsetup (Debian/Ubuntu; Fedora: sudo dnf install cryptsetup)\nsudo apt install -y cryptsetup\n\n# WARNING: this erases the whole target partition/device. Check the device name twice!\nlsblk -f\nsudo cryptsetup luksFormat --type luks2 --pbkdf argon2id --label backup-crypt /dev/sdX1\n\n# Open the encrypted container under /dev/mapper/backup-crypt\nsudo cryptsetup open /dev/sdX1 backup-crypt\n\n# Create a filesystem and mount it (only on first use)\nsudo mkfs.ext4 -L backup-data /dev/mapper/backup-crypt\nsudo mkdir -p /mnt/backup\nsudo mount /dev/mapper/backup-crypt /mnt/backup\n\n# Add a second passphrase (for example a recovery key kept offline)\nsudo cryptsetup luksAddKey /dev/sdX1\n\n# Inspect keyslots and metadata\nsudo cryptsetup luksDump /dev/sdX1\n\n# Back up the LUKS header to a SEPARATE encrypted/offline location\nsudo cryptsetup luksHeaderBackup /dev/sdX1 --header-backup-file ~/luks-backup-header.img\nchmod 600 ~/luks-backup-header.img",
+            "note": {
+              "tr": "Başlık yedeği şifrelenmiş verinizin anahtarlarını içerir; bu dosyayı da başkasının erişemeyeceği bir yerde saklayın. Başlığı kaybederseniz parolanızı bilseniz bile veri kurtarılamaz. luksFormat komutunu çalıştırmadan önce lsblk çıktısından doğru aygıtı seçtiğinizden emin olun; yanlış aygıt geri dönüşü olmayan veri kaybına yol açar.",
+              "en": "The header backup contains the keys to your encrypted data; keep this file where nobody else can access it too. If you lose the header, the data is unrecoverable even if you know the password. Before running luksFormat, confirm the correct device from lsblk; the wrong device causes irreversible data loss."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "LUKS: başlık geri yükleme, kapatma ve açılışta otomatik bağlama",
+              "en": "LUKS: restoring the header, closing, and mounting at boot"
+            },
+            "text": "# Close the container cleanly when finished\nsudo umount /mnt/backup\nsudo cryptsetup close backup-crypt\n\n# Restore a damaged header from the backup copy (device must be closed)\nsudo cryptsetup luksHeaderRestore /dev/sdX1 --header-backup-file ~/luks-backup-header.img\n\n# /etc/crypttab entry for a secondary backup disk (UUID from blkid)\n# backup-crypt UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx none luks,discard\n\n# /etc/fstab entry (mount only when the key is available, e.g. with nofail)\n# /dev/mapper/backup-crypt /mnt/backup ext4 defaults,nofail 0 2\n\n# Check the filesystem and SMART health of the device\nsudo cryptsetup status backup-crypt\nsudo smartctl -a /dev/sdX | grep -Ei 'health|reallocated|pending'",
+            "note": {
+              "tr": "Sunucularda açılışta parola sorulmadan açılan diskler için systemd-cryptenroll ile TPM2 veya FIDO2 anahtarı eklenebilir; ancak TPM'e güveniyorsanız kurtarma parolasını yine ayrı bir yerde tutun. Otomatik açılan bir yedek diski, çalınan sunucuda verinin de açılması anlamına gelebilir; tehdit modelinize göre karar verin.",
+              "en": "On servers, you can add a TPM2 or FIDO2 key with systemd-cryptenroll so disks open at boot without a password; but if you trust the TPM, still keep a recovery passphrase elsewhere. An automatically unlocked backup disk may mean the data unlocks on a stolen server too; decide according to your threat model."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Yedek parola kaybı = veri kaybı",
+              "en": "Lost backup password = lost data"
+            },
+            "text": {
+              "tr": "Şifreli yedeklerin parolasını yalnızca o bilgisayarda veya o yedek diskinde saklamayın. Parola yöneticinizin kurtarma kodu, kâğıda yazılmış bir kurtarma parolası veya fiziksel kasa gibi ikinci bir kanal olsun. Parola yöneticisini yedeklerken veritabanı dosyasını ve kurtarma kodunu ayrı ayrı koruyun.",
+              "en": "Never keep the password of an encrypted backup only on that computer or that backup disk. Have a second channel such as your password manager's recovery code, a written recovery passphrase, or a physical safe. When backing up the password manager, protect the database file and the recovery code separately."
+            }
+          }
+        ]
+      },
+      {
+        "id": "data-recovery",
+        "icon": "circle-help",
+        "title": {
+          "tr": "Veri kurtarma: silinen dosyalar, bozuk diskler ve kurtarma araçları",
+          "en": "Data recovery: deleted files, failing disks, and recovery tools"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Veri kurtarmada ilk kural, hedef aygıta yazmayı hemen durdurmaktır: silinen dosyanın blokları yeni veriler tarafından ezilebilir. İkinci kural, mümkünse önce ham disk imajı almaktır; böylece orijinal aygıta dokunmadan birden fazla kurtarma denemesi yapabilirsiniz. Üçüncü kural, bozuk disklerde ddrescue kullanmaktır; okunamayan sektörlerde takılıp kalmadan harita dosyası tutarak kopyalama yapar. TestDisk bölüm tablolarını ve önyükleme kayıtlarını onarır, PhotoRec ise dosya sistemi yapısına bakmadan imzalardan dosya kurtarır.",
+              "en": "In data recovery the first rule is to stop writing to the target device immediately: the blocks of a deleted file can be overwritten by new data. The second rule is to take a raw disk image first when possible, so you can attempt recovery several times without touching the original device. The third rule is to use ddrescue on failing disks; it copies with a map file instead of getting stuck on unreadable sectors. TestDisk repairs partition tables and boot records, while PhotoRec carves files from signatures without relying on filesystem structures."
+            }
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "Aygıtı salt okunur bağlayın veya yazmayı durdurun; mümkünse başka bir bilgisayardan canlı USB ile çalışın.",
+                "en": "Mount the device read-only or stop writes; if possible work from another computer using a live USB."
+              },
+              {
+                "tr": "Aygıtı ddrescue ile bir imaj dosyasına kopyalayın ve harita dosyasını saklayın.",
+                "en": "Copy the device to an image file with ddrescue and keep the map file."
+              },
+              {
+                "tr": "İmaj üzerinde testdisk çalıştırıp bölümleri analiz edin; gerekirse yedek bölüm tablosunu diske yazın.",
+                "en": "Run testdisk on the image to analyse partitions; write a backup partition table if needed."
+              },
+              {
+                "tr": "PhotoRec ile imajdan dosya türlerine göre kurtarma yapın; çıktıyı başka bir diske yazın.",
+                "en": "Use PhotoRec on the image to recover by file type; write the output to another disk."
+              },
+              {
+                "tr": "Şifreli disklerde önce LUKS başlığını ve anahtarları doğrulayın; başlık yoksa veri kurtarılamaz.",
+                "en": "For encrypted disks verify the LUKS header and keys first; without the header the data cannot be recovered."
+              },
+              {
+                "tr": "Kurtarılan dosyaları farklı bir diskte açıp bütünlüğünü doğrulayın; kurtarılan diski hemen yedekleyin.",
+                "en": "Open the recovered files on a different disk to verify integrity; back up the recovered data immediately."
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "ddrescue, TestDisk ve PhotoRec temelleri",
+              "en": "ddrescue, TestDisk, and PhotoRec basics"
+            },
+            "text": "# Install the tools (Debian/Ubuntu)\nsudo apt install -y gddrescue testdisk smartmontools\n\n# Inspect the failing drive before touching it\nsudo smartctl -a /dev/sdX | less\n\n# Make a raw image, retrying bad areas; keep the map file\nsudo ddrescue -d -r3 /dev/sdX /mnt/rescue/disk.img /mnt/rescue/disk.map\n\n# Interactive partition recovery on the image (never write to the original first)\nsudo testdisk /mnt/rescue/disk.img\n# Inside TestDisk: Analyse -> Quick Search -> Deeper Search -> write table if correct\n\n# Carve files by signature from the image into a separate output directory\nsudo photorec /mnt/rescue/disk.img\n# Choose the output directory on another disk; do not recover onto the same device\n\n# Read-only filesystem check on a copy (never run fsck on a mounted RW filesystem)\nsudo fsck.ext4 -n /mnt/rescue/disk.img\n\n# Ext4 undelete tools for recently deleted files on a clean filesystem\n# sudo apt install extundelete ext4magic\n# sudo extundelete /dev/sdX1 --restore-all --output-dir /mnt/rescue/extundelete",
+            "note": {
+              "tr": "Kurtarma çıktısını her zaman başka bir diske yazın. SSD'lerde TRIM silinen blokları anında temizleyebilir; bu yüzden SSD'de silinen dosyaların kurtarma şansı HDD'ye göre çok daha düşüktür. Disk fiziksel ses çıkarıyor veya SMART değerleri kritikse (Reallocated/Pending Sectors) kendi başınıza zorlamayın; profesyonel laboratuvara başvurun.",
+              "en": "Always write recovery output to a different disk. On SSDs TRIM can erase deleted blocks immediately, so the chance of recovering deleted files is much lower than on HDDs. If the disk makes physical noise or SMART values are critical (Reallocated/Pending Sectors), do not push it yourself; contact a professional lab."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Silinmiş dosyalar için adli kopya ve zamanında müdahale önemlidir; ancak çoğu 'veri kurtarma' ihtiyacı aslında yedekten geri yükleme, yanlış silinen dosyayı anlık görüntüden alma veya bozuk bir yapılandırmayı geri alma işidir. Düzenli restic/borg yedekleri ve Timeshift anlık görüntüleri, bu tür sorunların çoğunu veri kurtarma yazılımına başvurmadan çözer. Yine de kritik bir olayda panik yapmayın: önce olayı yazın, aygıtı çıkarın, güvenilir bir makineden imaj alın ve adımları sırayla uygulayın.",
+              "en": "Forensic copies and acting fast matter for deleted files, but most 'data recovery' needs are really restoring from a backup, pulling a mistakenly deleted file from a snapshot, or rolling back a broken configuration. Regular restic/borg backups and Timeshift snapshots solve most of these without turning to recovery software. Still, in a critical incident do not panic: first write down what happened, remove the device, image it from a trusted machine, and follow the steps in order."
+            }
+          }
+        ]
+      },
+      {
+        "id": "strategy-and-policy",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Strateji: 3-2-1-1-0 kuralıyla kendi yedek planınızı kurun",
+          "en": "Strategy: build your own backup plan with the 3-2-1-1-0 rule"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Herkesin ihtiyacı farklıdır ama iyi planların ortak noktası katmanlı olmasıdır. Kişisel bir dizüstü için günlük restic yedeği (harici şifreli disk) + haftalık uzak depo (SFTP veya S3) + aylık çevrimdışı kopya ve Timeshift sistemi güvenlik ağı yeterlidir. Küçük bir ev sunucusu için gecelik restic/borg yedeği, veritabanı dökümleri, SnapRAID ile medya arşivi koruması ve ayda bir çevrimdışı disk eklenebilir. Kurumsal ortamda ise yedeklerin şifrelenmesi, erişim ayrılığı (backup operatörü ile sistem yöneticisinin ayrılması), değiştirilemez depolama, denetim günlükleri ve düzenli tatbikatlar zorunludur.",
+              "en": "Everyone's needs differ, but good plans share one thing: layers. For a personal laptop, daily restic backups to an encrypted external disk + a weekly remote store (SFTP or S3) + a monthly offline copy and Timeshift as a system safety net is enough. For a small home server you can add nightly restic/borg backups, database dumps, SnapRAID protection for the media archive, and an offline disk once a month. In an organization, encryption of backups, separation of duties (backup operators vs. system administrators), immutable storage, audit logs, and regular drills are mandatory."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Katman",
+                "Araç",
+                "Örnek sıklık",
+                "Koruma"
+              ],
+              "en": [
+                "Layer",
+                "Tool",
+                "Example schedule",
+                "Protects against"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Sistem geri dönüşü",
+                  "Timeshift / Btrfs snapshot",
+                  "Güncellemeden önce + günlük",
+                  "Hatalı güncelleme, yanlış yapılandırma"
+                ],
+                [
+                  "Birincil yedek",
+                  "Restic / Borg (yerel şifreli disk)",
+                  "Günlük",
+                  "Yanlış silme, dosya bozulması, disk arızası"
+                ],
+                [
+                  "Uzak kopya",
+                  "Restic (SFTP/S3) / Borg (SSH)",
+                  "Haftalık",
+                  "Hırsızlık, yangın, disk arızası"
+                ],
+                [
+                  "Çevrimdışı kopya",
+                  "Şifreli disk veya bant, kasada",
+                  "Aylık",
+                  "Fidye yazılımı, hesap ele geçirme, doğal afet"
+                ],
+                [
+                  "Depolama koruması",
+                  "SnapRAID / RAID",
+                  "Sürekli / zamanlanmış sync",
+                  "Tek disk arızası (medya arşivi)"
+                ]
+              ],
+              "en": [
+                [
+                  "System rollback",
+                  "Timeshift / Btrfs snapshot",
+                  "Before updates + daily",
+                  "Bad update, wrong configuration"
+                ],
+                [
+                  "Primary backup",
+                  "Restic / Borg (local encrypted disk)",
+                  "Daily",
+                  "Accidental deletion, file corruption, disk failure"
+                ],
+                [
+                  "Remote copy",
+                  "Restic (SFTP/S3) / Borg (SSH)",
+                  "Weekly",
+                  "Theft, fire, disk failure"
+                ],
+                [
+                  "Offline copy",
+                  "Encrypted disk or tape in a safe",
+                  "Monthly",
+                  "Ransomware, account takeover, natural disaster"
+                ],
+                [
+                  "Storage protection",
+                  "SnapRAID / RAID",
+                  "Continuous / scheduled sync",
+                  "Single disk failure (media archive)"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Fidye yazılımına karşı en etkili önlem, yedek deposunun istemciden ayrı ve değiştirilemez olmasıdır. Bunun için Borg'un append-only uzak deposu, S3 Object Lock / B2 Object Lock gibi özellikler veya fiziksel olarak çıkarılmış çevrimdışı disk kullanın. Yedekleme istemcisinin erişebildiği bir depo, aynı istemci ele geçirildiğinde silinebilir veya şifrelenebilir. Ayrıca parolaları, SSH anahtarlarını ve kurtarma kodlarını yedekten ayrı bir kanalda tutun; aksi hâlde felaket anında depoyu açamazsınız.",
+              "en": "The most effective defence against ransomware is a backup store that is separate from the client and immutable. Use Borg's append-only remote repository, features such as S3 Object Lock / B2 Object Lock, or a physically removed offline disk. A store that the backup client can reach can be deleted or encrypted when that same client is compromised. Also keep passwords, SSH keys, and recovery codes on a channel separate from the backup; otherwise you cannot open the repository during a disaster."
+            }
+          },
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Veri envanteri çıkarıldı ve her kategori için RPO/RTO hedefi yazıldı.",
+                "en": "A data inventory exists and RPO/RTO targets are written for each category."
+              },
+              {
+                "tr": "Kritik veriler için restic veya borg ile düzenli, şifreli yedek çalışıyor.",
+                "en": "Regular encrypted backups with restic or borg are running for critical data."
+              },
+              {
+                "tr": "En az bir kopya farklı ortamda, bir kopya başka konumda, bir kopya çevrimdışı.",
+                "en": "At least one copy is on different media, one is off-site, and one is offline."
+              },
+              {
+                "tr": "Uzak depo append-only veya Object Lock ile korunuyor.",
+                "en": "The remote repository is protected with append-only mode or Object Lock."
+              },
+              {
+                "tr": "Parolalar ve kurtarma anahtarları yedekten ayrı, güvenli bir kanalda.",
+                "en": "Passwords and recovery keys are on a secure channel separate from the backup."
+              },
+              {
+                "tr": "Her ay en az bir dosya gerçekten geri yüklenip açılarak doğrulandı.",
+                "en": "Every month at least one file is actually restored and opened to verify it."
+              },
+              {
+                "tr": "Yedek diskler LUKS ile şifreli ve başlık yedekleri alınmış durumda.",
+                "en": "Backup disks are encrypted with LUKS and header backups have been taken."
+              },
+              {
+                "tr": "Sunucu veritabanları uygulama düzeyinde tutarlı dökümlerle yedekleniyor.",
+                "en": "Server databases are backed up with application-consistent dumps."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "automation-and-monitoring",
+        "icon": "code",
+        "title": {
+          "tr": "Otomasyon, izleme ve geri yükleme tatbikatı",
+          "en": "Automation, monitoring, and restore drills"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Elle çalıştırılan yedek, unutulmaya mahkûmdur. Restic veya Borg'u systemd servisi ve zamanlayıcısıyla düzenli çalıştırın; cron'dan farklı olarak systemd günlükleri, başarısızlık durumlarını ve kaynak kısıtlarını daha iyi yönetir. Betiğiniz yalnızca yedek almakla kalmamalı, çıkış kodunu kontrol etmeli ve başarısızlıkta size haber vermelidir (e-posta, ntfy, Healthchecks.io gibi bir izleme servisi veya yerel günlük). Parolaları betiğin içine gömmek yerine root izinli ayrı bir dosyadan okuyun.",
+              "en": "A backup you run by hand is doomed to be forgotten. Run Restic or Borg on a schedule with a systemd service and timer; unlike cron, systemd handles logs, failure states, and resource limits better. Your script should not just take the backup, it should check the exit code and notify you on failure (email, ntfy, a monitoring service such as Healthchecks.io, or a local log). Read passwords from a separate root-only file instead of embedding them in the script."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "systemd servisi ve zamanlayıcısı ile günlük Restic yedeği",
+              "en": "Daily Restic backup with a systemd service and timer"
+            },
+            "text": "# /usr/local/sbin/backup-home.sh (chmod 700, owned by root)\n#!/bin/bash\nset -euo pipefail\nexport RESTIC_REPOSITORY=\"sftp:backup@192.168.1.20:/srv/restic/$(hostname)\"\nexport RESTIC_PASSWORD_FILE=\"/root/.config/restic/password\"\nexport RESTIC_CACHE_DIR=\"/var/cache/restic\"\n\n# 1) Back up user data, 2) prune old snapshots, 3) verify repository structure\nrestic backup /home /etc /srv   --exclude-file /etc/restic/excludes.txt --tag systemd --host \"$(hostname)\"\nrestic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune\nrestic check\n# Notify an external monitor on success (optional)\ncurl -fsS -m 10 https://hc-ping.com/REPLACE-WITH-UUID >/dev/null || true\n\n# /etc/systemd/system/restic-home.service\n# [Unit]\n# Description=Encrypted home backup with restic\n# After=network-online.target\n# Wants=network-online.target\n# [Service]\n# Type=oneshot\n# ExecStart=/usr/local/sbin/backup-home.sh\n# Nice=10\n# IOSchedulingClass=best-effort\n# IOSchedulingPriority=7\n# [Install]\n# WantedBy=multi-user.target\n\n# /etc/systemd/system/restic-home.timer\n# [Unit]\n# Description=Run the restic backup daily\n# [Timer]\n# OnCalendar=*-*-* 03:30:00\n# Persistent=true\n# RandomizedDelaySec=15m\n# [Install]\n# WantedBy=timers.target\n\n# Enable and test the timer (logs go to the journal)\nsudo systemctl daemon-reload\nsudo systemctl enable --now restic-home.timer\nsystemctl list-timers --all | grep restic\nsudo systemctl status restic-home.service --no-pager",
+            "note": {
+              "tr": "Betiği ilk kez elle çalıştırıp çıktısını kontrol edin. Yedeklerin başarısız olduğunu en sık gösteren durum, disk dolu veya ağ yokken betiğin hata vermesidir; bu yüzden 'ExecStart' çıkış kodunu izleyen bir izleme kullanın. Root izinli dosyaları yedeklerken dosya izinlerini koruyun ve dışlama dosyasında hassas geçici dosyaları atlayın.",
+              "en": "Run the script manually once and inspect its output. Backup failures most often show up when the disk is full or the network is down and the script fails; that is why you should use monitoring that tracks the ExecStart exit code. Preserve file permissions when backing up root-owned files and exclude sensitive temporary files in the exclude list."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Geri yükleme tatbikatı: yedeğin gerçekten çalıştığını kanıtlayın",
+              "en": "Restore drill: prove the backup actually works"
+            },
+            "text": "# Restore the latest snapshot into a temporary directory (never overwrite live data)\nexport RESTIC_REPOSITORY=/mnt/backup/restic\nexport RESTIC_PASSWORD_FILE=$HOME/.config/restic/password\nrm -rf /tmp/restore-test && mkdir -p /tmp/restore-test\nrestic restore latest --target /tmp/restore-test --include /home/$USER/Documents\n\n# Compare a sample file against the live copy\ndiff -q \"$HOME/Documents/important.txt\" \"/tmp/restore-test/home/$USER/Documents/important.txt\"\n\n# Check repository integrity and list snapshots with sizes\nrestic check\nrestic snapshots --compact\n\n# Record the result: date, snapshot ID, restored file, elapsed time (RTO)\ndate -Iseconds > /tmp/restore-test/result.txt\necho \"Restore drill OK: $(date -Iseconds)\" | sudo tee -a /var/log/backup-drills.log",
+            "note": {
+              "tr": "Tatbikatı ayda bir veya planınızda belirlediğiniz sıklıkta yapın ve sonucu bir yere yazın. Geri yüklemenin süresini ölçmek, felaket anında RTO hedefinizin gerçekçi olup olmadığını gösterir. Yalnızca 'restic check' çalıştırmak yetmez; gerçek bir dosyanın açıldığını da doğrulayın.",
+              "en": "Run the drill monthly or at the interval in your plan and write down the result. Measuring the restore time tells you whether your RTO target is realistic during a disaster. Running only 'restic check' is not enough; also confirm that a real file opens."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme: kilitli depolar, yanlış parola, dolan diskler ve kurtarma hataları",
+          "en": "Troubleshooting: locked repositories, wrong passwords, full disks, and recovery failures"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yedekleme sistemlerinde karşılaşılan sorunların çoğu parola/anahtar, izinler, disk alanı, ağ kesintisi veya yarıda kalan işlemlerle ilgilidir. Aşağıdaki tablo sık görülen durumları özetler; logları okumadan depoyu silmeye veya yeniden oluşturmaya karar vermeyin. Özellikle LUKS başlığı ve anahtar dosyaları kaybolduysa veri kurtarılamayabilir; bu durumda aygıta yazmadan önce uzman desteği alın.",
+              "en": "Most problems with backup systems involve passwords/keys, permissions, disk space, network interruptions, or interrupted jobs. The table below summarizes common cases; do not delete or recreate a repository before reading the logs. In particular, if the LUKS header and key files are lost the data may be unrecoverable; in that case get expert help before writing to the device."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "Çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "Fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "restic: 'wrong password or no key found'",
+                  "Parola dosyası yanlış veya satır sonu/boşluk sorunu.",
+                  "Parola dosyasını hexdump ile kontrol edin; başka bir parola dosyasını deneyin."
+                ],
+                [
+                  "restic: 'repository is already locked'",
+                  "Önceki işlem çökmüş veya hâlâ çalışıyor.",
+                  "Çalışan işlemi kontrol edin; emin olunca restic unlock --remove-all çalıştırın."
+                ],
+                [
+                  "borg: 'Failed to create/acquire the lock'",
+                  "Yarıda kalan işlem veya eşzamanlı çalışma.",
+                  "İşlem bittiğinden emin olun; depoda borg break-lock çalıştırın."
+                ],
+                [
+                  "Disk dolu / prune yavaş",
+                  "Eski anlık görüntüler ve veri parçaları yer kaplıyor.",
+                  "Boş alan açın, prune/compact çalıştırın; yedekleri ayrı diske taşıyın."
+                ],
+                [
+                  "Timeshift: 'not enough disk space'",
+                  "RSYNC modunda yeterli alan yok veya anlık görüntü sayısı fazla.",
+                  "Eski anlık görüntüleri silin, filtreleri düzenleyin, Btrfs modunu değerlendirin."
+                ],
+                [
+                  "SnapRAID sync hataları",
+                  "Bir disk çevrimdışı veya dosya sistemi bozuk.",
+                  "Disk bağlantısını ve smartctl sonuçlarını kontrol edin; scrubbing sonuçlarını inceleyin."
+                ],
+                [
+                  "LUKS: 'Device does not exist' / açılmıyor",
+                  "Yanlış aygıt, eksik başlık veya yanlış parola.",
+                  "lsblk ve cryptsetup luksDump çalıştırın; başlık yedeğini geri yüklemeyi deneyin."
+                ],
+                [
+                  "Geri yükleme dosyaları bozuk",
+                  "Yedek sırasında disk/ağ hatası veya tutarsız canlı kopya.",
+                  "check --read-data çalıştırın; veritabanı dökümlerini uygulama düzeyinde alın."
+                ]
+              ],
+              "en": [
+                [
+                  "restic: 'wrong password or no key found'",
+                  "Wrong password file or a newline/whitespace issue.",
+                  "Inspect the password file with hexdump; try another password file."
+                ],
+                [
+                  "restic: 'repository is already locked'",
+                  "A previous job crashed or is still running.",
+                  "Check running processes; once sure, run restic unlock --remove-all."
+                ],
+                [
+                  "borg: 'Failed to create/acquire the lock'",
+                  "Interrupted job or concurrent run.",
+                  "Make sure no job is running; run borg break-lock in the repository."
+                ],
+                [
+                  "Disk full / prune is slow",
+                  "Old snapshots and data chunks take up space.",
+                  "Free space, run prune/compact, and move backups to a separate disk."
+                ],
+                [
+                  "Timeshift: 'not enough disk space'",
+                  "Not enough space in RSYNC mode or too many snapshots.",
+                  "Delete old snapshots, adjust filters, and evaluate Btrfs mode."
+                ],
+                [
+                  "SnapRAID sync errors",
+                  "A disk is offline or a filesystem is damaged.",
+                  "Check disk connections and smartctl results; inspect scrub results."
+                ],
+                [
+                  "LUKS: 'Device does not exist' / cannot open",
+                  "Wrong device, missing header, or wrong password.",
+                  "Run lsblk and cryptsetup luksDump; try restoring the header backup."
+                ],
+                [
+                  "Restored files are corrupt",
+                  "Disk/network error during backup or an inconsistent live copy.",
+                  "Run check --read-data; take application-level database dumps."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Yedekleme tanılama komutları",
+              "en": "Backup diagnostic commands"
+            },
+            "text": "# Inspect the password file for trailing spaces or CRLF\nxxd ~/.config/restic/password | tail -n 3\n\n# Restic: list locks, unlock a stale repository, inspect cache\nrestic list locks\nrestic unlock\nrestic cache --cleanup\ndu -sh ~/.cache/restic\n\n# Borg: repository info, archive list, consistency check\nexport BORG_REPO=/mnt/backup/borg\nexport BORG_PASSCOMMAND='cat /home/USER/.config/borg/passphrase'\nborg info\nborg list\nborg check --verify-data\n\n# Check disk health and free space before blaming the tools\ndf -h /mnt/backup /var/lib/libvirt/images\nsudo smartctl -H /dev/sdX\nsudo journalctl -u restic-home.service --no-pager -n 50",
+            "note": {
+              "tr": "Loglarda 'No space left on device' görürseniz önce df -h ve df -i (inode) çıktısına bakın. Ağ hatasında yedek yarıda kalabilir; sonraki çalıştırmada kaldığı yerden devam etmek yerine yeni bir anlık görüntü oluşturur, eski yarım parçalar prune sırasında temizlenir.",
+              "en": "If the logs show 'No space left on device', check df -h and df -i (inodes) first. A network failure can leave a backup unfinished; the next run creates a new snapshot instead of resuming, and leftover partial chunks are cleaned up during prune."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist-and-next-steps",
+        "icon": "check",
+        "title": {
+          "tr": "Kontrol listesi ve ileri adımlar",
+          "en": "Checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Kritik veriler listelendi; her biri için RPO/RTO ve saklama süresi belirlendi.",
+                "en": "Critical data is listed; RPO/RTO and retention are defined for each."
+              },
+              {
+                "tr": "Restic veya Borg deposu oluşturuldu; parola ayrı ve güvenli bir yerde saklanıyor.",
+                "en": "A Restic or Borg repository exists; the password is stored separately and securely."
+              },
+              {
+                "tr": "İlk yedek alındı ve en az bir dosya gerçekten geri yüklenip açıldı.",
+                "en": "The first backup is complete and at least one file was actually restored and opened."
+              },
+              {
+                "tr": "Yedekler 3-2-1-1-0 kuralına uygun: yerel, uzak, çevrimdışı ve doğrulanmış kopyalar var.",
+                "en": "Backups follow the 3-2-1-1-0 rule: local, remote, offline, and verified copies exist."
+              },
+              {
+                "tr": "Uzak depo append-only veya Object Lock gibi değiştirilemez korumaya sahip.",
+                "en": "The remote repository has immutable protection such as append-only mode or Object Lock."
+              },
+              {
+                "tr": "Timeshift veya Btrfs anlık görüntüleri sistem güncellemelerinden önce alınıyor.",
+                "en": "Timeshift or Btrfs snapshots are taken before system updates."
+              },
+              {
+                "tr": "Yedek diskler LUKS2 ile şifreli; başlık yedeği ve kurtarma anahtarı ayrı yerde.",
+                "en": "Backup disks are encrypted with LUKS2; the header backup and recovery key are stored separately."
+              },
+              {
+                "tr": "systemd zamanlayıcısı çalışıyor ve başarısızlıklar izleniyor.",
+                "en": "The systemd timer is running and failures are monitored."
+              },
+              {
+                "tr": "Aylık geri yükleme tatbikatı yapılıyor ve sonuçları kaydediliyor.",
+                "en": "A monthly restore drill is performed and its results are recorded."
+              },
+              {
+                "tr": "Veritabanları ve sanal makineler uygulama/tutarlılık kurallarına uygun yedekleniyor.",
+                "en": "Databases and virtual machines are backed up according to application/consistency rules."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bu rehberdeki araçları birleştirerek kendi ihtiyacınıza göre bir plan oluşturun: günlük restic veya borg yedeği, uzak ve çevrimdışı kopyalar, sistem için Timeshift, medya arşivi için SnapRAID ve tüm diskler için LUKS. Yedekleme, güvenlik duvarı ve gizlilik rehberleri birbirini tamamlar; aynı sunucuda birden fazlasını kullanıyorsanız erişim izinlerini ve yedek depolarının ayrı hesaplarda olduğundan emin olun.",
+              "en": "Combine the tools in this guide into a plan that fits your needs: a daily restic or borg backup, remote and offline copies, Timeshift for the system, SnapRAID for the media archive, and LUKS for all disks. The backup, firewall, and privacy guides complement each other; if you use several on the same server, make sure access permissions and backup repositories live under separate accounts."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "/articles/privacy-and-security-guide/",
+                "external": false,
+                "label": "Gizlilik ve Güvenlik Rehberi",
+                "text": {
+                  "tr": "Tehdit modeli, şifreleme ve hesap güvenliğiyle yedek planınızı bütünleştirin.",
+                  "en": "Integrate your backup plan with threat modelling, encryption, and account security."
+                }
+              },
+              {
+                "href": "/articles/linux-firewall-and-networking-basics/",
+                "external": true,
+                "label": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                "text": {
+                  "tr": "Uzak yedek sunucunuzu ve yedek portlarını güvenlik duvarıyla koruyun.",
+                  "en": "Protect your remote backup server and backup ports with a firewall."
+                }
+              },
+              {
+                "href": "/articles/virtual-machines-kvm-qemu-gpu-passthrough/",
+                "external": false,
+                "label": "KVM/QEMU ve GPU Passthrough Rehberi",
+                "text": {
+                  "tr": "Sanal makinelerin disklerini ve tanımlarını tutarlı biçimde yedekleyin.",
+                  "en": "Back up virtual machine disks and definitions consistently."
+                }
+              }
+            ],
+            "title": {
+              "tr": "İlgili rehberler",
+              "en": "Related guides"
+            }
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Video kaynakları ve resmî belgeler",
+          "en": "Video sources and official documentation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak Linux'ta Restic ile yedeklemeyi anlatır; ikinci video Türkçe olarak Timeshift ile yedekleme ve geri yüklemeyi gösterir. Ek videolarda ise İngilizce BorgBackup eğitimi ve Türkçe TestDisk/PhotoRec veri kurtarma rehberi bulunur.",
+              "en": "Use the two videos below if you want to follow the steps visually. The first covers backups with Restic on Linux in English; the second shows backup and restore with Timeshift in Turkish. The extra videos are a BorgBackup tutorial in English and a TestDisk/PhotoRec data recovery guide in Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "MzJbSf7GQ1E",
+                "url": "https://www.youtube.com/watch?v=MzJbSf7GQ1E",
+                "title": {
+                  "tr": "Restic Backup for Linux",
+                  "en": "Restic Backup for Linux"
+                },
+                "source": {
+                  "tr": "DeAndre Wilson (İngilizce)",
+                  "en": "DeAndre Wilson (English)"
+                },
+                "description": {
+                  "tr": "Linux'ta Restic deposu oluşturmayı, yedek almayı ve temel geri yükleme adımlarını gösterir.",
+                  "en": "Shows creating a Restic repository, taking backups, and basic restore steps on Linux."
+                }
+              },
+              {
+                "id": "B2myuePDtg8",
+                "url": "https://www.youtube.com/watch?v=B2myuePDtg8",
+                "title": {
+                  "tr": "Timeshift: Linuxta Yedekleme Almak",
+                  "en": "Timeshift: Linuxta Yedekleme Almak"
+                },
+                "source": {
+                  "tr": "Yusuf İpek (Türkçe)",
+                  "en": "Yusuf İpek (Turkish)"
+                },
+                "description": {
+                  "tr": "Linux'ta Timeshift kurulumunu, anlık görüntü almayı ve yedekten geri dönmeyi Türkçe anlatır.",
+                  "en": "Explains Timeshift installation, taking snapshots, and rolling back in Turkish."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "lw4_jJsFUy8",
+                "url": "https://www.youtube.com/watch?v=lw4_jJsFUy8",
+                "title": {
+                  "tr": "Master BorgBackup 1.4.0: Init, Create, Prune, Remote SSH, and More!",
+                  "en": "Master BorgBackup 1.4.0: Init, Create, Prune, Remote SSH, and More!"
+                },
+                "source": {
+                  "tr": "DJ Ware (İngilizce)",
+                  "en": "DJ Ware (English)"
+                },
+                "description": {
+                  "tr": "BorgBackup'ta depo başlatma, arşiv oluşturma, budama ve uzak SSH yedeklemeyi ayrıntılı gösterir.",
+                  "en": "A detailed walkthrough of BorgBackup repository setup, archive creation, pruning, and remote SSH backups."
+                }
+              },
+              {
+                "id": "qxkcbZKBPJI",
+                "url": "https://www.youtube.com/watch?v=qxkcbZKBPJI",
+                "title": {
+                  "tr": "TestDisk & PhotoRec ile Silinen Dosyaları Geri Getirme (2026) | %100 Ücretsiz Veri Kurtarma",
+                  "en": "TestDisk & PhotoRec ile Silinen Dosyaları Geri Getirme (2026) | %100 Ücretsiz Veri Kurtarma"
+                },
+                "source": {
+                  "tr": "Teknoloji Kafası (Türkçe)",
+                  "en": "Teknoloji Kafası (Turkish)"
+                },
+                "description": {
+                  "tr": "Silinen dosya ve bölümleri TestDisk ve PhotoRec ile kurtarma adımlarını Türkçe ve uygulamalı gösterir.",
+                  "en": "A hands-on Turkish guide to recovering deleted files and partitions with TestDisk and PhotoRec."
+                }
+              }
+            ],
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "Restic ve Borg tarafını derinleştirmek için ilk video, veri kurtarma tarafı için ikinci video faydalıdır. Kurtarma denemelerini her zaman bir kopya üzerinde yapın.",
+              "en": "The first video deepens the Restic and Borg side, while the second helps with data recovery. Always run recovery attempts on a copy."
+            }
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Komutların ayrıntıları, sürüme özel davranışlar ve kurtarma prosedürleri için aşağıdaki sekiz güvenilir kaynağı kullanın. Yedekleme ve şifreleme araçlarının resmî belgeleri ile topluluk kılavuzları, bu rehberdeki önerilerin arkasındaki temel kaynaklardır.",
+              "en": "Use the eight trusted resources below for command details, version-specific behaviour, and recovery procedures. The official documentation of the backup and encryption tools plus community references are the sources behind the recommendations in this guide."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://restic.readthedocs.io/en/stable/",
+                "external": true,
+                "label": "Restic Documentation",
+                "text": {
+                  "tr": "Restic'in resmî kılavuzu: depolar, yedekleme, geri yükleme, budama ve API.",
+                  "en": "Official Restic manual: repositories, backup, restore, pruning, and API."
+                }
+              },
+              {
+                "href": "https://borgbackup.readthedocs.io/en/stable/",
+                "external": true,
+                "label": "BorgBackup Documentation",
+                "text": {
+                  "tr": "Borg'un resmî belgeleri: şifreleme modları, append-only depolar ve kurtarma.",
+                  "en": "Official Borg documentation: encryption modes, append-only repositories, and recovery."
+                }
+              },
+              {
+                "href": "https://github.com/linuxmint/timeshift",
+                "external": true,
+                "label": "Timeshift (GitHub)",
+                "text": {
+                  "tr": "Timeshift kaynak kodu, komut satırı seçenekleri ve sorun kayıtları.",
+                  "en": "Timeshift source code, command-line options, and issue tracker."
+                }
+              },
+              {
+                "href": "https://www.snapraid.it/manual",
+                "external": true,
+                "label": "SnapRAID Manual",
+                "text": {
+                  "tr": "SnapRAID yapılandırması, sync/scrub/fix komutları ve eşlik mantığı.",
+                  "en": "SnapRAID configuration, sync/scrub/fix commands, and parity logic."
+                }
+              },
+              {
+                "href": "https://gitlab.com/cryptsetup/cryptsetup/-/wikis/FrequentlyAskedQuestions",
+                "external": true,
+                "label": "cryptsetup FAQ",
+                "text": {
+                  "tr": "LUKS başlıkları, anahtar yönetimi, yedekleme ve kurtarma hakkında kapsamlı SSS.",
+                  "en": "Comprehensive FAQ on LUKS headers, key management, backup, and recovery."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system",
+                "external": true,
+                "label": "Arch Wiki — Dm-crypt",
+                "text": {
+                  "tr": "Tam disk şifreleme, LUKS2, crypttab ve önyükleme entegrasyonu.",
+                  "en": "Full-disk encryption, LUKS2, crypttab, and boot integration."
+                }
+              },
+              {
+                "href": "https://www.cgsecurity.org/wiki/TestDisk",
+                "external": true,
+                "label": "TestDisk",
+                "text": {
+                  "tr": "Bölüm tablosu ve önyükleme kaydı kurtarma aracının resmî belgeleri.",
+                  "en": "Official documentation for the partition table and boot sector recovery tool."
+                }
+              },
+              {
+                "href": "https://www.cgsecurity.org/wiki/PhotoRec",
+                "external": true,
+                "label": "PhotoRec",
+                "text": {
+                  "tr": "Dosya imzalarından veri kurtarma aracının resmî belgeleri ve adım adım rehberi.",
+                  "en": "Official documentation and step-by-step guide for the file-carving recovery tool."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "self-hosted-email-server",
+    "category": "network-server",
+    "order": 25,
+    "icon": "mail",
+    "tone": "teal",
+    "published": "2026-12-26",
+    "updated": "2026-12-26",
+    "readingTime": 51,
+    "level": {
+      "tr": "İleri",
+      "en": "Advanced"
+    },
+    "title": {
+      "tr": "Kendi E-posta Sunucunuzu Kurun: Postfix, Dovecot, DNS, DKIM/DMARC ve Spam Koruması",
+      "en": "Run Your Own Email Server: Postfix, Dovecot, DNS, DKIM/DMARC, and Spam Protection"
+    },
+    "summary": {
+      "tr": "Kolaydan zora bir e-posta sunucusu rehberi: barındırma gerçekleri ve itibar yönetimi, VPS ve alan adı hazırlığı, DNS (A/MX/SPF/DKIM/DMARC) kayıtları, sunucu sıkılaştırma, Postfix ile SMTP, Dovecot ile IMAP/LMTP ve kullanıcılar, Let's Encrypt TLS, Rspamd ile DKIM ve spam filtresi, webmail, gelen kutusuna düşme, kuyruk yönetimi, yedekleme, sorun giderme ve kontrol listesi.",
+      "en": "A complete email server guide from beginner to expert: hosting realities and reputation management, VPS and domain preparation, DNS (A/MX/SPF/DKIM/DMARC) records, server hardening, SMTP with Postfix, IMAP/LMTP and users with Dovecot, Let's Encrypt TLS, DKIM signing and spam filtering with Rspamd, webmail, inbox deliverability, queue management, backups, troubleshooting, and a pre-launch checklist."
+    },
+    "highlights": {
+      "tr": [
+        "Kendi e-posta sunucunuzu kurmadan önce bilmeniz gereken itibar, port 25 ve barındırma gerçekleri",
+        "Postfix, Dovecot ve Rspamd için çalışan yapılandırma dosyaları ve İngilizce yorumlu komutlar",
+        "SPF, DKIM, DMARC, PTR, MTA-STS ve TLS-RPT kayıtlarının doğru kurulumu ve doğrulanması",
+        "Kuyruk yönetimi, yedekleme, güvenlik, sorun giderme ve yayın öncesi ayrıntılı kontrol listesi"
+      ],
+      "en": [
+        "Reputation, port 25, and hosting realities you must know before running your own email server",
+        "Working configuration files and English-commented commands for Postfix, Dovecot, and Rspamd",
+        "Correct setup and verification of SPF, DKIM, DMARC, PTR, MTA-STS, and TLS-RPT records",
+        "Queue management, backups, security, troubleshooting, and a detailed pre-launch checklist"
+      ]
+    },
+    "tags": {
+      "tr": [
+        "Linux",
+        "E-posta",
+        "Postfix",
+        "Dovecot",
+        "Rspamd",
+        "DKIM",
+        "DMARC",
+        "Sunucu",
+        "İleri Seviye"
+      ],
+      "en": [
+        "Linux",
+        "Email",
+        "Postfix",
+        "Dovecot",
+        "Rspamd",
+        "DKIM",
+        "DMARC",
+        "Server",
+        "Advanced"
+      ]
+    },
+    "sections": [
+      {
+        "id": "reality-check",
+        "icon": "mail",
+        "title": {
+          "tr": "Başlamadan önce: kendi e-posta sunucunuzu kurmak gerçekten mantıklı mı?",
+          "en": "Before you start: is running your own email server really a good idea?"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "E-posta, açık standartlara dayanan en eski internet hizmetlerinden biridir; bu yüzden kendi sunucunuzu kurmak teknik olarak mümkündür. Ancak işin zor kısmı Postfix ve Dovecot'u ayağa kaldırmak değil, gelen kutusuna düşmek ve orada kalmaktır. Gmail, Outlook ve diğer büyük sağlayıcılar gönderen IP'nin itibarına, PTR kaydına, SPF/DKIM/DMARC uyumuna ve şikâyet oranına bakar. Yeni bir VPS IP'si genellikle sıfır itibarla başlar; yavaş ısıtma ve temiz yapılandırma gerekir.",
+              "en": "Email is one of the oldest internet services built on open standards, so running your own server is technically possible. But the hard part is not getting Postfix and Dovecot running; it is landing in the inbox and staying there. Gmail, Outlook, and other large providers look at the sending IP's reputation, PTR record, SPF/DKIM/DMARC alignment, and complaint rate. A fresh VPS IP usually starts with zero reputation; slow warming and clean configuration are required."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "İkinci gerçek: birçok ev bağlantısı ve bazı ucuz VPS sağlayıcıları 25 numaralı porta giden trafiği engeller. Giden e-posta için 25/tcp'nin açık olması zorunludur; sağlayıcınızla önceden görüşün veya port 25'e izin veren bir VPS seçin. Ayrıca e-posta sunucusu 7/24 bakım ister: güvenlik güncellemeleri, kara liste takibi, sertifika yenileme, disk alanı, yedekler ve kullanıcı destekleri. Yalnızca birkaç kişisel adres için uğraşmaya değmez; kurumsal kontrol, gizlilik veya öğrenme amacı varsa mantıklıdır. İsterseniz Mailcow gibi paketli çözümlerle başlangıç yapabilirsiniz; bu rehber elle kurulumu ve her katmanın mantığını öğretir.",
+              "en": "The second reality: many home connections and some cheap VPS providers block traffic to port 25. Outbound email requires 25/tcp to be open; talk to your provider in advance or choose a VPS that allows it. An email server also needs 24/7 care: security updates, blocklist monitoring, certificate renewal, disk space, backups, and user support. For just a few personal addresses it is rarely worth the effort; it makes sense for organizational control, privacy, or learning. You can start with packaged solutions such as Mailcow if you prefer; this guide teaches the manual setup and the logic of every layer."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Seçenek",
+                "Kurulum",
+                "Kontrol / Gizlilik",
+                "Bakım yükü"
+              ],
+              "en": [
+                "Option",
+                "Setup",
+                "Control / Privacy",
+                "Maintenance effort"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Elle Postfix + Dovecot",
+                  "Yüksek; her bileşeni siz anlarsınız.",
+                  "Tam kontrol, veri sizde.",
+                  "Yüksek: güncelleme, itibar, spam, kuyruk."
+                ],
+                [
+                  "Mailcow (Docker)",
+                  "Orta; resmî kurulum betiği ve arayüz.",
+                  "Tam kontrol, veri sizde.",
+                  "Orta: konteyner güncellemeleri ve yedekler."
+                ],
+                [
+                  "iRedMail",
+                  "Orta; otomatik kurulum.",
+                  "Tam kontrol, veri sizde.",
+                  "Orta-yüksek."
+                ],
+                [
+                  "Yönetilen e-posta",
+                  "Düşük; birkaç ayar.",
+                  "Veri sağlayıcıda.",
+                  "Düşük."
+                ]
+              ],
+              "en": [
+                [
+                  "Manual Postfix + Dovecot",
+                  "High; you understand every component.",
+                  "Full control, data stays with you.",
+                  "High: updates, reputation, spam, queue."
+                ],
+                [
+                  "Mailcow (Docker)",
+                  "Medium; official installer and web UI.",
+                  "Full control, data stays with you.",
+                  "Medium: container updates and backups."
+                ],
+                [
+                  "iRedMail",
+                  "Medium; automated installer.",
+                  "Full control, data stays with you.",
+                  "Medium-high."
+                ],
+                [
+                  "Managed email",
+                  "Low; a few settings.",
+                  "Data at the provider.",
+                  "Low."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "Alan adı, temiz IP ve sabır olmadan başlamayın",
+              "en": "Do not start without a domain, a clean IP, and patience"
+            },
+            "text": {
+              "tr": "Kendi e-posta sunucunuz için kendi alan adınız, PTR kaydı ayarlanabilen bir IP ve temiz bir itibar gerekir. Dinamik ev IP'si, CGNAT veya 25 portu kapalı bir VPS ile başlamak saatler kaybettirir. Ayrıca yeni IP'den ilk gün yüzlerce e-posta göndermeyin; ısınma sürecine saygı gösterin.",
+              "en": "Your own email server needs your own domain, an IP where you can set the PTR record, and a clean reputation. Starting with a dynamic home IP, CGNAT, or a VPS with port 25 blocked wastes hours. Also do not send hundreds of emails from a fresh IP on day one; respect the warm-up process."
+            }
+          }
+        ]
+      },
+      {
+        "id": "architecture-and-prerequisites",
+        "icon": "globe",
+        "title": {
+          "tr": "Mimari ve ön koşullar: VPS, alan adı, PTR ve portlar",
+          "en": "Architecture and prerequisites: VPS, domain, PTR, and ports"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Hedef mimariyi netleştirelim: Postfix gelen ve giden SMTP trafiğini yönetir, Dovecot kullanıcı posta kutularını (IMAP/POP3) sunar ve Postfix'ten gelen postayı LMTP ile teslim eder, Rspamd ise spam kontrolü ve DKIM imzalama yapar. Kullanıcı hesapları sanal (virtual) olarak tutulur; her kullanıcının posta kutusu /var/vmail altında ayrı bir dizindedir. Sertifikalar Let's Encrypt'ten alınır, DNS kayıtları alan adı sağlayıcınızda yönetilir.",
+              "en": "Let us clarify the target architecture: Postfix handles inbound and outbound SMTP, Dovecot serves user mailboxes (IMAP/POP3) and delivers mail from Postfix over LMTP, while Rspamd performs spam checks and DKIM signing. User accounts are virtual; each user's mailbox is a separate directory under /var/vmail. Certificates come from Let's Encrypt and DNS records are managed at your domain provider."
+            }
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "tr": "Alan adınızı seçin ve bir VPS kiralayın: 1-2 vCPU, 2 GB RAM, 40 GB SSD başlangıç için yeterlidir; IPv4 ve tercihen IPv6 olsun.",
+                "en": "Choose your domain and rent a VPS: 1-2 vCPU, 2 GB RAM, 40 GB SSD is enough to start; include IPv4 and preferably IPv6."
+              },
+              {
+                "tr": "VPS sağlayıcısının paneline IP adresiniz için PTR (reverse DNS) kaydını mail.alanadiniz.com olarak ayarlayın.",
+                "en": "In the VPS provider's panel, set the PTR (reverse DNS) record for your IP to mail.yourdomain.com."
+              },
+              {
+                "tr": "Alan adı DNS panelinde mail.alanadiniz.com için A (ve varsa AAAA) kaydını VPS IP'sine yönlendirin.",
+                "en": "In your domain DNS panel, point the A (and AAAA if used) record for mail.yourdomain.com to the VPS IP."
+              },
+              {
+                "tr": "MX kaydını mail.alanadiniz.com'a, öncelik 10 olacak şekilde ekleyin.",
+                "en": "Add an MX record for mail.yourdomain.com with priority 10."
+              },
+              {
+                "tr": "Sunucuda hostname'i mail.alanadiniz.com yapın ve /etc/hosts dosyasına FQDN ile IP'yi yazın.",
+                "en": "Set the hostname on the server to mail.yourdomain.com and add the FQDN and IP to /etc/hosts."
+              },
+              {
+                "tr": "Port 25'in dışarıdan erişilebilir olduğunu başka bir makineden doğrulayın; değilse sağlayıcıya destek talebi açın.",
+                "en": "Verify from another machine that port 25 is reachable from outside; if not, open a support ticket with your provider."
+              },
+              {
+                "tr": "IP'nin kara listelerde olmadığını kontrol edin; yeni IP'de temiz itibar için ısınma planı yapın.",
+                "en": "Check that the IP is not on blocklists; plan IP warming for a clean reputation."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Kayıt / Ayar",
+                "Değer",
+                "Not"
+              ],
+              "en": [
+                "Record / Setting",
+                "Value",
+                "Note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "A",
+                  "mail.example.com → 203.0.113.10",
+                  "Posta sunucusunun IPv4 adresi."
+                ],
+                [
+                  "AAAA",
+                  "mail.example.com → 2001:db8::10",
+                  "IPv6 kullanıyorsanız; yoksa eklemeyin veya dikkatli test edin."
+                ],
+                [
+                  "MX",
+                  "example.com → mail.example.com (öncelik 10)",
+                  "Gelen posta bu sunucuya yönlenir."
+                ],
+                [
+                  "PTR",
+                  "203.0.113.10 → mail.example.com",
+                  "VPS panelinden ayarlanır; SPF ve itibar için önemlidir."
+                ],
+                [
+                  "SPF (TXT)",
+                  "v=spf1 mx -all",
+                  "Yalnızca MX'teki sunucu gönderim yapabilir; ek gönderenler varsa include ekleyin."
+                ],
+                [
+                  "DKIM (TXT)",
+                  "mail._domainkey.example.com → v=DKIM1; k=rsa; p=...",
+                  "Rspamd anahtar ürettikten sonra eklenecek."
+                ],
+                [
+                  "DMARC (TXT)",
+                  "_dmarc.example.com → v=DMARC1; p=none; rua=...",
+                  "Önce p=none ile rapor toplayıp sonra sıkılaştırın."
+                ],
+                [
+                  "CAA",
+                  "example.com → 0 issue \"letsencrypt.org\"",
+                  "Sertifika veren kuruluşu sınırlar."
+                ]
+              ],
+              "en": [
+                [
+                  "A",
+                  "mail.example.com → 203.0.113.10",
+                  "IPv4 address of the mail server."
+                ],
+                [
+                  "AAAA",
+                  "mail.example.com → 2001:db8::10",
+                  "Only if you use IPv6; otherwise omit or test carefully."
+                ],
+                [
+                  "MX",
+                  "example.com → mail.example.com (priority 10)",
+                  "Inbound mail is routed to this server."
+                ],
+                [
+                  "PTR",
+                  "203.0.113.10 → mail.example.com",
+                  "Set in the VPS panel; important for SPF and reputation."
+                ],
+                [
+                  "SPF (TXT)",
+                  "v=spf1 mx -all",
+                  "Only the MX host may send; add include entries for other senders."
+                ],
+                [
+                  "DKIM (TXT)",
+                  "mail._domainkey.example.com → v=DKIM1; k=rsa; p=...",
+                  "Added after Rspamd generates the key."
+                ],
+                [
+                  "DMARC (TXT)",
+                  "_dmarc.example.com → v=DMARC1; p=none; rua=...",
+                  "Collect reports with p=none first, then tighten."
+                ],
+                [
+                  "CAA",
+                  "example.com → 0 issue \"letsencrypt.org\"",
+                  "Restricts which CA can issue certificates."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sunucu ve DNS ön kontrolleri",
+              "en": "Server and DNS pre-flight checks"
+            },
+            "text": "# Set the hostname and verify the kernel sees it\nsudo hostnamectl set-hostname mail.example.com\nhostnamectl --static\ncat /etc/hostname\n\n# Debian/Ubuntu: make sure the FQDN resolves to the public IP in /etc/hosts\n# 203.0.113.10 mail.example.com mail\nsudo tee -a /etc/hosts <<'EOF'\n203.0.113.10 mail.example.com mail\nEOF\n\n# Check time synchronization (TLS and SPF/DKIM need accurate time)\ntimedatectl status\n\n# From your workstation: verify DNS, MX, PTR, and port 25 reachability\ndig +short A mail.example.com\ndig +short MX example.com\ndig +short -x 203.0.113.10\nnc -zv mail.example.com 25\n\n# Check whether the IP appears on major DNS blocklists (example service)\ncurl -s \"https://api.blocklist.de/api.php?ip=203.0.113.10\" || true",
+            "note": {
+              "tr": "Örneklerdeki example.com ve 203.0.113.10 değerlerini kendi alan adınız ve IP'nizle değiştirin. DNS kayıtlarının yayılması birkaç dakika ile birkaç saat sürebilir; TTL değerini geçiş öncesinde düşük tutmak yararlıdır.",
+              "en": "Replace example.com and 203.0.113.10 in the examples with your own domain and IP. DNS propagation can take minutes to hours; keeping the TTL low before migration helps."
+            }
+          }
+        ]
+      },
+      {
+        "id": "dns-records",
+        "icon": "network",
+        "title": {
+          "tr": "DNS kayıtları: MX, SPF, DKIM, DMARC ve zone dosyası örneği",
+          "en": "DNS records: MX, SPF, DKIM, DMARC, and an example zone file"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "E-posta teslimi neredeyse tamamen DNS'e bağlıdır. MX kaydı gelen postanın hangi sunucuya gideceğini söyler. SPF, alan adınız adına hangi sunucuların posta gönderebileceğini listeler. DKIM, giden postayı özel anahtarla imzalar ve alıcı sunucu açık anahtarla doğrular. DMARC ise SPF ve DKIM sonuçlarına göre doğrulama başarısız olduğunda ne yapılacağını (hiçbir şey, karantina veya reddetme) ve raporların nereye gideceğini tanımlar. Bu dördü birlikte çalışmadığında e-postalarınız spam'e düşer veya sessizce kaybolur.",
+              "en": "Email delivery depends almost entirely on DNS. The MX record tells senders which server receives mail. SPF lists which servers may send mail on behalf of your domain. DKIM signs outbound mail with a private key and the recipient verifies it with the public key. DMARC defines what happens when SPF and DKIM fail (nothing, quarantine, or reject) and where reports go. When these four do not work together, your messages land in spam or disappear silently."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Örnek DNS zone parçası (BIND biçimi)",
+              "en": "Example DNS zone snippet (BIND format)"
+            },
+            "text": "; Replace example.com with your domain and 203.0.113.10 with your IP\n$TTL 3600\n@       IN  SOA ns1.example.com. admin.example.com. (\n            2026122601 ; serial - increase after every change\n            3600       ; refresh\n            900        ; retry\n            1209600    ; expire\n            300 )      ; minimum TTL\n\n@       IN  NS      ns1.example.com.\n@       IN  NS      ns2.example.com.\n@       IN  A       203.0.113.10\nmail    IN  A       203.0.113.10\n\n; Optional IPv6 record (only add if IPv6 works end-to-end)\n; mail  IN  AAAA    2001:db8::10\n\n@       IN  MX      10 mail.example.com.\n\n; SPF: only the hosts in the MX record may send for this domain\n@       IN  TXT     \"v=spf1 mx -all\"\n\n; DKIM public key (generated later by rspamadm dkim_keygen)\nmail._domainkey IN TXT \"v=DKIM1; k=rsa; p=REPLACE_WITH_PUBLIC_KEY\"\n\n; DMARC: start with monitoring, then move to quarantine and reject\n_dmarc  IN  TXT     \"v=DMARC1; p=none; rua=mailto:dmarc@example.com; ruf=mailto:dmarc@example.com; fo=1; adkim=s; aspf=s\"\n\n; Optional TLS reporting and MTA-STS\n_smtp._tls IN TXT   \"v=TLSRPTv1; rua=mailto:tlsrpt@example.com\"\n\n; Restrict certificate issuance to Let's Encrypt\n@       IN  CAA     0 issue \"letsencrypt.org\"\n\n; Common aliases (forward to the real mailbox)\npostmaster IN CNAME example.com.\n",
+            "note": {
+              "tr": "Cloudflare gibi panellerde kayıt adları alan adına göre otomatik tamamlanır (mail, _dmarc, mail._domainkey). Posta trafiği için turuncu bulut (proxy) kapalı olmalıdır. Zone dosyasını sağlayıcınızın arayüzünden de girebilirsiniz; biçim farklıdır ama değerler aynıdır.",
+              "en": "In panels such as Cloudflare, record names are completed relative to the domain (mail, _dmarc, mail._domainkey). The orange cloud (proxy) must be off for mail traffic. You can enter the same values through your provider's UI; the format differs but the values are the same."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "SPF'te 10 DNS sorgu sınırı vardır; include, a, mx, ptr ve exists mekanizmaları bu sınıra dâhildir. Gereksiz include eklemek veya birden fazla SPF kaydı bırakmak doğrulamayı bozar. Geçiş döneminde ~all (softfail) kullanılabilir ama yayına çıktıktan sonra -all (hardfail) ile yalnızca yetkili sunucuları bırakmak daha güvenlidir. DMARC'ı doğrudan p=reject ile başlatmayın; önce p=none ile raporları toplayın, alan adınızı kullanan meşru gönderenleri (fatura servisi, pazarlama aracı, form bildirimleri) tespit edip SPF/DKIM'e ekleyin, ardından p=quarantine ve p=reject aşamalarına geçin.",
+              "en": "SPF has a 10-DNS-lookup limit; include, a, mx, ptr, and exists mechanisms count toward it. Unnecessary includes or multiple SPF records break validation. Using ~all (softfail) during migration is fine, but after launch -all (hardfail) is safer because it leaves only authorized servers. Do not start DMARC with p=reject; collect reports with p=none first, find legitimate senders using your domain (billing service, marketing tool, form notifications), add them to SPF/DKIM, then move to p=quarantine and p=reject."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": {
+              "tr": "SPF ve DMARC'ta en sık yapılan hatalar",
+              "en": "The most common SPF and DMARC mistakes"
+            },
+            "text": {
+              "tr": "Aynı alan adında iki farklı SPF TXT kaydı bırakmak, +all kullanmak, DMARC'ı rapor adresi olmadan hemen reject yapmak ve Cloudflare'de mail kaydının proxied açık kalması en sık görülen hatalardır. Her değişiklikten sonra dig ile TXT kayıtlarını doğrulayın ve eski kayıtları temizleyin.",
+              "en": "Leaving two different SPF TXT records on the same domain, using +all, jumping straight to DMARC reject without a reporting address, and leaving the mail record proxied in Cloudflare are the most common mistakes. After every change verify TXT records with dig and clean up old records."
+            }
+          }
+        ]
+      },
+      {
+        "id": "server-hardening",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Sunucuyu hazırlamak: işletim sistemi, SSH, güvenlik duvarı ve güncellemeler",
+          "en": "Preparing the server: operating system, SSH, firewall, and updates"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Debian 12/13 veya Ubuntu 24.04 LTS gibi güncel destekli bir sürüm kullanın. İlk iş olarak root ile parola girişini kapatıp SSH anahtarıyla girişe geçin, güncellemeleri yükleyin ve yalnızca gerekli portları açın. E-posta sunucusu internete açık bir servistir; SSH'ta parola doğrulaması ve root girişi açık bırakmak gereksiz risktir. Ayrıca zaman dilimini UTC yapmak, günlüklerde ve kuyruk yönetiminde karışıklığı önler.",
+              "en": "Use a current supported release such as Debian 12/13 or Ubuntu 24.04 LTS. The first job is to disable root and password SSH login in favour of SSH keys, install updates, and open only the required ports. An email server is an internet-facing service; leaving password authentication and root login enabled on SSH is unnecessary risk. Setting the timezone to UTC also avoids confusion in logs and queue management."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Temel sunucu sıkılaştırma ve portlar",
+              "en": "Basic server hardening and ports"
+            },
+            "text": "# Update the system first\nsudo apt update && sudo apt full-upgrade -y\n\n# Create a sudo user for administration (run from root only once)\nadduser deploy\nusermod -aG sudo deploy\nrsync --archive --chown=deploy:deploy ~/.ssh /home/deploy/\n\n# On your workstation: copy your public key, then test login BEFORE disabling passwords\nssh-copy-id deploy@203.0.113.10\nssh deploy@203.0.113.10\n\n# Harden SSH: key-only login, no root login (test in a second terminal!)\nsudo tee /etc/ssh/sshd_config.d/99-hardening.conf <<'EOF'\nPermitRootLogin no\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPubkeyAuthentication yes\nMaxAuthTries 3\nAllowUsers deploy\nEOF\nsudo sshd -t && sudo systemctl reload ssh\n\n# Firewall: allow SSH and the mail/submission ports only\nsudo apt install -y ufw\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw allow 22/tcp\nsudo ufw allow 25/tcp\nsudo ufw allow 587/tcp\nsudo ufw allow 465/tcp\nsudo ufw allow 993/tcp\nsudo ufw allow 143/tcp\nsudo ufw allow 80/tcp\nsudo ufw enable\nsudo ufw status numbered\n\n# Automatic security updates and accurate time\nsudo apt install -y unattended-upgrades chrony\nsudo timedatectl set-timezone UTC\nsudo dpkg-reconfigure -plow unattended-upgrades",
+            "note": {
+              "tr": "SSH ayarlarını değiştirdikten sonra mevcut oturumu kapatmadan ikinci bir terminalde yeni girişi test edin. 25/465/587 giden trafik için de açık olmalıdır; ufw varsayılan olarak giden trafiğe izin verir. 80 portu yalnızca Let's Encrypt doğrulaması ve isteğe bağlı webmail için gereklidir; kullanmıyorsanız kapatın.",
+              "en": "After changing SSH settings, test a new login in a second terminal without closing the current session. Outbound traffic on 25/465/587 must also be allowed; ufw allows outgoing traffic by default. Port 80 is needed only for Let's Encrypt validation and optional webmail; close it if unused."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "İsteğe bağlı olarak fail2ban kurup SSH ve posta servislerine başarısız giriş denemelerini sınırlayabilirsiniz. Ancak dikkat: yanlış fail2ban ayarı kendi IP'nizi veya meşru istemcileri engelleyebilir. Önce beyaz liste (ignoreip) tanımlayın, jail ayarlarını günlüklerde gözlemleyerek yapın. E-posta istemcileri sık sık yeniden bağlandığı için IMAP/SMTP jail'lerini agresif yapmayın; önce yalnızca SSH için sshd jail'ini etkinleştirmek iyi bir başlangıçtır.",
+              "en": "Optionally install fail2ban to rate-limit failed logins on SSH and mail services. Be careful: a bad fail2ban configuration can block your own IP or legitimate clients. Define ignoreip first and observe the logs before tightening jails. Mail clients reconnect often, so do not make IMAP/SMTP jails aggressive; enabling only the sshd jail is a good start."
+            }
+          }
+        ]
+      },
+      {
+        "id": "postfix",
+        "icon": "server",
+        "title": {
+          "tr": "Postfix: alan adınız için SMTP, sanal posta kutuları ve submission",
+          "en": "Postfix: SMTP for your domain, virtual mailboxes, and submission"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Postfix'i kurarken kurulum sihirbazında 'Internet Site' seçin ve sistem posta adı olarak mail.alanadiniz.com yazın. Kurulumdan sonra sanal posta kutusu altyapısını hazırlayın: vmail kullanıcısını 5000 kimliğiyle oluşturun, /var/vmail dizinini yaratın, alan adınızı virtual_mailbox_domains'e ekleyin ve teslimi Dovecot'un LMTP soketine yönlendirin. Bu yapıda Linux sistem kullanıcısı açmanız gerekmez; her e-posta adresi Dovecot tarafından yönetilen sanal bir kullanıcıdır.",
+              "en": "When installing Postfix choose 'Internet Site' in the wizard and enter mail.yourdomain.com as the system mail name. After installation prepare the virtual mailbox infrastructure: create the vmail user with ID 5000, create /var/vmail, add your domain to virtual_mailbox_domains, and route delivery to Dovecot's LMTP socket. In this design you do not create Linux system users; every email address is a virtual user managed by Dovecot."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Sanal posta kutusu kullanıcısı ve haritaları",
+              "en": "Virtual mailbox user and maps"
+            },
+            "text": "# Install Postfix without starting the interactive wizard\nsudo DEBIAN_FRONTEND=noninteractive apt install -y postfix\n\n# Create the vmail system user with a fixed UID/GID (5000:5000)\nsudo groupadd -g 5000 vmail\nsudo useradd -g vmail -u 5000 -d /var/vmail -m -s /usr/sbin/nologin vmail\n\n# Store the domains, mailboxes, and aliases\nsudo tee /etc/postfix/vmailbox >/dev/null <<'EOF'\nuser@example.com    example.com/user/\nadmin@example.com   example.com/admin/\nEOF\n\nsudo tee /etc/postfix/virtual >/dev/null <<'EOF'\npostmaster@example.com  user@example.com\nabuse@example.com       user@example.com\ndmarc@example.com       user@example.com\nEOF\n\n# Build the indexed map files that Postfix reads\nsudo postmap /etc/postfix/vmailbox\nsudo postmap /etc/postfix/virtual\n\n# Fix permissions on the virtual mail directory\nsudo chown -R vmail:vmail /var/vmail",
+            "note": {
+              "tr": "vmailbox dosyasındaki adreslerde alan adınızı kullanın. Haritaları değiştirdikten sonra mutlaka postmap çalıştırın ve Postfix'i yeniden yükleyin; aksi hâlde eski .db dosyası kullanılmaya devam eder.",
+              "en": "Use your own domain in the addresses in the vmailbox file. After editing the maps always run postmap and reload Postfix; otherwise the old .db file keeps being used."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Postfix ana yapılandırması (/etc/postfix/main.cf)",
+              "en": "Postfix main configuration (/etc/postfix/main.cf)"
+            },
+            "text": "# Hide the exact Postfix version and identify this server\nsmtpd_banner = $myhostname ESMTP\nbiff = no\nappend_dot_mydomain = no\ncompatibility_level = 3.6\n\n# Identity of this mail server\nmyhostname = mail.example.com\nmydomain = example.com\nmyorigin = $mydomain\nmydestination = $myhostname, localhost.$mydomain, localhost\n\n# Listen on all interfaces; disable IPv6 if your AAAA/PTR setup is not ready\ninet_interfaces = all\ninet_protocols = ipv4\n\n# Only localhost is trusted to relay without authentication\nmynetworks = 127.0.0.0/8\n\n# TLS certificates (obtained later with certbot)\nsmtpd_tls_cert_file = /etc/letsencrypt/live/mail.example.com/fullchain.pem\nsmtpd_tls_key_file = /etc/letsencrypt/live/mail.example.com/privkey.pem\nsmtpd_tls_security_level = may\nsmtpd_tls_auth_only = yes\nsmtpd_tls_protocols = >=TLSv1.2\nsmtpd_tls_mandatory_protocols = >=TLSv1.2\nsmtpd_tls_mandatory_ciphers = high\nsmtpd_tls_loglevel = 1\nsmtpd_tls_received_header = yes\nsmtp_tls_security_level = may\nsmtp_tls_loglevel = 1\n\n# SASL authentication is delegated to Dovecot\nsmtpd_sasl_type = dovecot\nsmtpd_sasl_path = private/auth\nsmtpd_sasl_auth_enable = yes\nsmtpd_sasl_security_options = noanonymous\nsmtpd_sasl_local_domain = $myhostname\nbroken_sasl_auth_clients = yes\n\n# Reject open relay: authenticated users and localhost only\nsmtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination\nsmtpd_recipient_restrictions = permit_sasl_authenticated, reject_unauth_destination\n\n# Virtual mailboxes delivered to Dovecot over LMTP\nvirtual_mailbox_domains = example.com\nvirtual_mailbox_base = /var/vmail\nvirtual_mailbox_maps = hash:/etc/postfix/vmailbox\nvirtual_alias_maps = hash:/etc/postfix/virtual\nvirtual_uid_maps = static:5000\nvirtual_gid_maps = static:5000\nvirtual_transport = lmtp:unix:private/dovecot-lmtp\n\n# Reasonable message size limits\nmessage_size_limit = 52428800\nmailbox_size_limit = 0\n\n# Rspamd milter (enabled after Rspamd is configured)\nsmtpd_milters = inet:127.0.0.1:11332\nnon_smtpd_milters = inet:127.0.0.1:11332\nmilter_protocol = 6\nmilter_default_action = accept",
+            "note": {
+              "tr": "Yukarıdaki blok main.cf dosyasının tamamı değil, değiştirilecek/eklenecek satırlardır; mevcut satırların üzerine yazmayın. certbot sertifikaları henüz yoksa Postfix başlamayabilir: önce bir sonraki bölümdeki sertifika adımını yapın veya geçici olarak smtpd_tls_security_level = none kullanın.",
+              "en": "The block above is not the whole main.cf but the lines to change or add; do not overwrite existing lines. If the certbot certificates do not exist yet, Postfix may fail to start: do the certificate step in the next section first or temporarily set smtpd_tls_security_level = none."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Postfix submission (587) ve SMTPS (465) ayarları (/etc/postfix/master.cf)",
+              "en": "Postfix submission (587) and SMTPS (465) settings (/etc/postfix/master.cf)"
+            },
+            "text": "# Add or uncomment these service definitions (keep existing indentation rules)\nsubmission inet n       -       y       -       -       smtpd\n  -o syslog_name=postfix/submission\n  -o smtpd_tls_security_level=encrypt\n  -o smtpd_sasl_auth_enable=yes\n  -o smtpd_relay_restrictions=permit_sasl_authenticated,reject\n  -o smtpd_recipient_restrictions=permit_sasl_authenticated,reject\n  -o milter_macro_daemon_name=ORIGINATING\n\nsmtps     inet n       -       y       -       -       smtpd\n  -o syslog_name=postfix/smtps\n  -o smtpd_tls_wrappermode=yes\n  -o smtpd_tls_security_level=encrypt\n  -o smtpd_sasl_auth_enable=yes\n  -o smtpd_relay_restrictions=permit_sasl_authenticated,reject\n  -o smtpd_recipient_restrictions=permit_sasl_authenticated,reject\n  -o milter_macro_daemon_name=ORIGINATING\n\n# After editing, validate and reload\nsudo postfix check\nsudo systemctl restart postfix\nsudo systemctl status postfix --no-pager",
+            "note": {
+              "tr": "587 portu STARTTLS kullanır (istemciler önce düz bağlanıp TLS'e yükseltir); 465 portu ise baştan SMTPS/TLS'tir. Modern istemcilerde 587 + STARTTLS önerilir; 465'i de desteklemek uyumluluk sağlar. Dovecot ve Rspamd hazır olmadan Postfix'i test etmek için auth/milter satırlarını geçici olarak kapatabilirsiniz.",
+              "en": "Port 587 uses STARTTLS (clients connect plain and upgrade to TLS); port 465 is SMTPS/TLS from the start. Port 587 with STARTTLS is recommended for modern clients; supporting 465 as well improves compatibility. To test Postfix before Dovecot and Rspamd are ready, temporarily disable the auth/milter lines."
+            }
+          }
+        ]
+      },
+      {
+        "id": "dovecot",
+        "icon": "mail",
+        "title": {
+          "tr": "Dovecot: sanal kullanıcılar, IMAP/POP3, LMTP teslimi ve SASL",
+          "en": "Dovecot: virtual users, IMAP/POP3, LMTP delivery, and SASL"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Dovecot, kullanıcıların posta kutularına IMAP veya POP3 ile erişmesini sağlar, Postfix'ten gelen postayı LMTP ile teslim eder ve submission portunda kullanıcı adı/parola doğrulaması için Postfix'e SASL hizmeti verir. Sanal kullanıcılar /etc/dovecot/users dosyasında kullanıcı adı ve şifreli parola olarak tutulur; her kullanıcının posta kutusu /var/vmail/alanadi/kullanici altında Maildir biçiminde saklanır. Şifreler asla düz metin olarak tutulmaz; doveadm pw ile SHA512-CRYPT özeti üretilir.",
+              "en": "Dovecot lets users access their mailboxes over IMAP or POP3, delivers mail from Postfix over LMTP, and provides SASL authentication to Postfix on the submission port. Virtual users are stored in /etc/dovecot/users as usernames and hashed passwords; each user's mailbox lives under /var/vmail/domain/user in Maildir format. Passwords are never stored in plain text; generate a SHA512-CRYPT hash with doveadm pw."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Dovecot temel yapılandırması (/etc/dovecot/conf.d/)",
+              "en": "Dovecot base configuration (/etc/dovecot/conf.d/)"
+            },
+            "text": "# Install the required Dovecot modules\nsudo apt install -y dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd\n\n# /etc/dovecot/dovecot.conf\nprotocols = imap pop3 lmtp\n!include conf.d/*.conf\n\n# /etc/dovecot/conf.d/10-mail.conf\nmail_location = maildir:/var/vmail/%d/%n/Maildir\nmail_privileged_group = vmail\nfirst_valid_uid = 5000\nlast_valid_uid = 5000\nmail_uid = vmail\nmail_gid = vmail\n\n# /etc/dovecot/conf.d/10-auth.conf\ndisable_plaintext_auth = yes\nauth_mechanisms = plain login\n!include auth-passwdfile.conf.ext\n\n# /etc/dovecot/conf.d/auth-passwdfile.conf.ext\npassdb {\n  driver = passwd-file\n  args = username_format=%u /etc/dovecot/users\n}\nuserdb {\n  driver = static\n  args = uid=vmail gid=vmail home=/var/vmail/%d/%n\n}",
+            "note": {
+              "tr": "Dovecot 2.4'te bazı yapılandırma dosyaları ve sözdizimi farklıdır; kurduğunuz sürümü dovecot --version ile kontrol edin ve resmî belgelerdeki sürüm notlarına bakın. Aşağıdaki 10-master.conf bloğu 2.3 ailesi içindir.",
+              "en": "Some configuration files and syntax differ in Dovecot 2.4; check your installed version with dovecot --version and consult the version notes in the official documentation. The 10-master.conf block below is for the 2.3 family."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Dovecot servisleri, LMTP ve Postfix için SASL soketi",
+              "en": "Dovecot services, LMTP, and the SASL socket for Postfix"
+            },
+            "text": "# /etc/dovecot/conf.d/10-master.conf (merge with existing file)\nservice imap-login {\n  inet_listener imap {\n    port = 143\n  }\n  inet_listener imaps {\n    port = 993\n    ssl = yes\n  }\n}\nservice pop3-login {\n  inet_listener pop3 {\n    port = 110\n  }\n  inet_listener pop3s {\n    port = 995\n    ssl = yes\n  }\n}\nservice lmtp {\n  unix_listener /var/spool/postfix/private/dovecot-lmtp {\n    mode = 0600\n    user = postfix\n    group = postfix\n  }\n}\nservice auth {\n  # SASL authentication socket used by Postfix submission/smtpd\n  unix_listener /var/spool/postfix/private/auth {\n    mode = 0660\n    user = postfix\n    group = postfix\n  }\n  unix_listener auth-userdb {\n    mode = 0600\n    user = vmail\n  }\n}\nservice auth-worker {\n  user = vmail\n}\n\n# /etc/dovecot/conf.d/10-ssl.conf (certificates from Let's Encrypt)\nssl = required\nssl_cert = </etc/letsencrypt/live/mail.example.com/fullchain.pem\nssl_key = </etc/letsencrypt/live/mail.example.com/privkey.pem\nssl_min_protocol = TLSv1.2",
+            "note": {
+              "tr": "Soket yolları Postfix'in chroot'u nedeniyle /var/spool/postfix/private/ altındadır; Postfix tarafında private/auth ve private/dovecot-lmtp olarak görünür. Dovecot başlamadan Postfix'teki SASL ve LMTP çalışmaz; her iki servisi birlikte test edin.",
+              "en": "The socket paths live under /var/spool/postfix/private/ because of Postfix's chroot; from Postfix they appear as private/auth and private/dovecot-lmtp. SASL and LMTP in Postfix do not work until Dovecot is running; test both services together."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "İlk kullanıcıyı oluşturma ve Dovecot'u doğrulama",
+              "en": "Creating the first user and verifying Dovecot"
+            },
+            "text": "# Generate a hashed password (never store the plain password in the file)\nHASH=$(doveadm pw -s SHA512-CRYPT -p 'REPLACE_WITH_STRONG_PASSWORD')\necho \"$HASH\"\n\n# Add the user: username:hash:uid:gid:gecos:home:shell\nsudo tee /etc/dovecot/users >/dev/null <<EOF\nuser@example.com:${HASH}:5000:5000::/var/vmail/example.com/user::\nEOF\nsudo chown root:dovecot /etc/dovecot/users\nsudo chmod 640 /etc/dovecot/users\n\n# Match the directory ownership and validate the configuration\nsudo mkdir -p /var/vmail/example.com\nsudo chown -R vmail:vmail /var/vmail\nsudo doveconf -n >/dev/null && echo \"Dovecot configuration OK\"\nsudo systemctl restart dovecot dovecot-lmtpd\nsudo systemctl status dovecot --no-pager\n\n# Test authentication and list mailboxes\ndoveadm auth test user@example.com 'REPLACE_WITH_STRONG_PASSWORD'\ndoveadm mailbox list -u user@example.com\n\n# Check that the sockets exist\nls -l /var/spool/postfix/private/auth /var/spool/postfix/private/dovecot-lmtp",
+            "note": {
+              "tr": "Parola örneğini gerçek güçlü bir parolayla değiştirin ve kabuk geçmişine düz parola yazmamak için doveadm pw -s SHA512-CRYPT komutunu etkileşimli kullanın. Kullanıcı ekledikten sonra Postfix'teki vmailbox haritasına da aynı adresi eklemeyi unutmayın.",
+              "en": "Replace the example password with a real strong one, and run doveadm pw -s SHA512-CRYPT interactively so the plain password does not enter shell history. After adding a user, do not forget to add the same address to Postfix's vmailbox map."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Dovecot'ta kullanıcı başına kota, otomatik oluşturulan klasörler (Sent, Drafts, Trash, Junk) ve Sieve filtreleri ayrıca yapılandırılabilir. Kota için 10-quota.conf içinde quota = maildir:User quota ve quota_rule = *:storage=5G gibi kurallar tanımlanır; 20-imap.conf içinde imap_quota eklentisi etkinleştirilir. Sieve için dovecot-pigeonhole paketi ve managesieve servisi gerekir; istemci tarafında filtre kuralı yazmak isteyen kullanıcılar için yararlıdır ama zorunlu değildir.",
+              "en": "Dovecot can also be configured with per-user quotas, auto-created folders (Sent, Drafts, Trash, Junk), and Sieve filters. For quotas set rules such as quota = maildir:User quota and quota_rule = *:storage=5G in 10-quota.conf, and enable the imap_quota plugin in 20-imap.conf. Sieve needs the dovecot-pigeonhole package and the managesieve service; it is useful for users who want server-side filter rules but not mandatory."
+            }
+          }
+        ]
+      },
+      {
+        "id": "tls-certificates",
+        "icon": "key",
+        "title": {
+          "tr": "Let's Encrypt ile TLS sertifikaları ve otomatik yenileme",
+          "en": "TLS certificates with Let's Encrypt and automatic renewal"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Posta sunucuları arasında şifreleme artık isteğe bağlı değil, beklenen bir standarttır. Let's Encrypt'ten mail.alanadiniz.com için ücretsiz sertifika alın; 80 portu boşsa standalone doğrulama en basitidir, web sunucusu çalışıyorsa webroot yöntemini kullanın. Sertifika yenilendiğinde Postfix ve Dovecot'un yeni dosyaları okuması için bir deploy hook ile servisleri yeniden yükleyin. Aksi hâlde sertifika süresi dolduğunda istemciler bağlantıyı reddeder.",
+              "en": "Encryption between mail servers is no longer optional; it is expected. Get a free certificate for mail.yourdomain.com from Let's Encrypt; standalone validation is simplest when port 80 is free, and use the webroot method if a web server is running. When the certificate renews, reload the services through a deploy hook so Postfix and Dovecot read the new files. Otherwise clients reject connections once the certificate expires."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Certbot ile sertifika alma ve yenileme",
+              "en": "Obtaining and renewing certificates with Certbot"
+            },
+            "text": "# Install Certbot (Debian/Ubuntu)\nsudo apt install -y certbot\n\n# Port 80 must be free for standalone validation; stop any web server first\nsudo certbot certonly --standalone   -d mail.example.com   --preferred-challenges http   --deploy-hook \"systemctl reload postfix; systemctl restart dovecot\"\n\n# Verify the certificate files exist and inspect the expiry date\nsudo ls -l /etc/letsencrypt/live/mail.example.com/\nsudo openssl x509 -in /etc/letsencrypt/live/mail.example.com/fullchain.pem -noout -dates -subject\n\n# Test the renewal process without actually renewing\nsudo certbot renew --dry-run\n\n# Check the timer that runs renewal twice a day\nsystemctl list-timers | grep certbot\n\n# Test TLS on IMAP and submission ports from your workstation\nopenssl s_client -connect mail.example.com:993 -servername mail.example.com </dev/null 2>/dev/null | openssl x509 -noout -dates\nopenssl s_client -starttls smtp -connect mail.example.com:587 -servername mail.example.com </dev/null 2>/dev/null | openssl x509 -noout -subject",
+            "note": {
+              "tr": "Postfix ve Dovecot sertifika dosyalarını okumadan önce sertifikanın gerçekten var olması gerekir. certbot başarısız olursa Let's Encrypt'in aynı alan adı için haftalık deneme sınırlarına dikkat edin; test için --dry-run veya staging ortamını kullanın.",
+              "en": "The certificate must exist before Postfix and Dovecot can read the certificate files. If certbot fails, watch Let's Encrypt's weekly rate limits for the same domain; use --dry-run or the staging environment for testing."
+            }
+          },
+          {
+            "type": "callout",
+            "tone": "tip",
+            "title": {
+              "tr": "Sertifika sonrası servisleri yeniden başlatın",
+              "en": "Reload the services after the certificate"
+            },
+            "text": {
+              "tr": "TLS ayarlarını main.cf ve 10-ssl.conf içine yazdıktan sonra systemctl restart postfix dovecot çalıştırın. Servisler başlamıyorsa journalctl -u postfix veya journalctl -u dovecot çıktısında sertifika dosyası izinlerini ve yollarını kontrol edin; Let's Encrypt dizinine yalnızca root erişebilir, postfix kullanıcısı ise dosyaları okumak için gerekli gruba dâhil olmalıdır.",
+              "en": "After adding the TLS settings to main.cf and 10-ssl.conf, run systemctl restart postfix dovecot. If the services fail to start, check certificate file permissions and paths in journalctl -u postfix or journalctl -u dovecot; only root can traverse the Let's Encrypt directory, and the postfix user must belong to the group that can read the files."
+            }
+          }
+        ]
+      },
+      {
+        "id": "dkim-and-dmarc",
+        "icon": "shield-check",
+        "title": {
+          "tr": "DKIM imzalama ve DMARC: Rspamd ile anahtar üretimi ve politikayı sıkılaştırma",
+          "en": "DKIM signing and DMARC: generating keys and tightening policy with Rspamd"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Giden postaların DKIM ile imzalanması için Rspamd'i kullanacağız; aynı Rspamd süreci spam filtresini de yapacak, böylece iki ayrı milter çalıştırmaya gerek kalmayacak. Önce Rspamd'i kurun, DKIM anahtarını üretin, local.d/dkim_signing.conf dosyasında alan adınızı ve seçici adını (selector, örnekte mail) tanımlayın, ardından açık anahtarı DNS'teki mail._domainkey kaydına ekleyin. DMARC'ı p=none ile başlatıp raporları okuduktan sonra kademeli olarak sıkılaştırın.",
+              "en": "We will use Rspamd to DKIM-sign outbound mail; the same Rspamd process performs spam filtering, so there is no need to run two separate milters. Install Rspamd first, generate the DKIM key, define your domain and selector (selector name mail in the example) in local.d/dkim_signing.conf, then publish the public key in the mail._domainkey DNS record. Start DMARC at p=none, read the reports, and then tighten it step by step."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Rspamd: DKIM anahtarı ve imzalama yapılandırması",
+              "en": "Rspamd: DKIM key and signing configuration"
+            },
+            "text": "# Install Rspamd and its admin tools\nsudo apt install -y rspamd rspamadm\n\n# Generate a 2048-bit DKIM key; keep the private key readable by rspamd only\nsudo mkdir -p /var/lib/rspamd/dkim\nsudo rspamadm dkim_keygen -s mail -d example.com -b 2048   -k /var/lib/rspamd/dkim/example.com.mail.key   > /var/lib/rspamd/dkim/example.com.mail.txt\nsudo chown -R _rspamd:_rspamd /var/lib/rspamd/dkim\nsudo chmod 600 /var/lib/rspamd/dkim/example.com.mail.key\n\n# Show the DNS TXT record to publish (name: mail._domainkey.example.com)\ncat /var/lib/rspamd/dkim/example.com.mail.txt\n\n# /etc/rspamd/local.d/dkim_signing.conf\n# enabled = true;\n# selector = \"mail\";\n# path = \"/var/lib/rspamd/dkim/$domain.$selector.key\";\n# sign_authenticated = true;\n# sign_local = true;\n\n# /etc/rspamd/local.d/options.inc (optional but recommended for a mail server)\n# DNS servers are taken from /etc/resolv.conf by default\n\n# Restart Rspamd and check that the milter port is listening\nsudo systemctl enable --now rspamd\nsudo systemctl restart rspamd\nsudo ss -lntp | grep -E '11332|11333|11334'\nsudo rspamadm configtest",
+            "note": {
+              "tr": "Anahtar üretimi çıktısındaki p=... değerini DNS TXT kaydına eksiksiz kopyalayın; satır sonlarını ve parantezleri eklemeyin, çoğu DNS paneli değeri tek parça kabul eder. Özel anahtarı yedeklemeyi unutmayın: anahtarı kaybederseniz mevcut DKIM imzaları doğrulanamaz, yeni bir seçici (selector) ile yeni anahtar üretmeniz gerekir.",
+              "en": "Copy the p=... value from the key generation output completely into the DNS TXT record; do not add line breaks or parentheses, most DNS panels expect one string. Remember to back up the private key: if you lose it, existing DKIM signatures cannot be verified and you must generate a new key with a new selector."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Postfix'i Rspamd milter'ine bağlama ve DKIM testi",
+              "en": "Connecting Postfix to the Rspamd milter and testing DKIM"
+            },
+            "text": "# Ensure the milter lines are present in /etc/postfix/main.cf\nsudo postconf -e 'smtpd_milters = inet:127.0.0.1:11332'\nsudo postconf -e 'non_smtpd_milters = inet:127.0.0.1:11332'\nsudo postconf -e 'milter_protocol = 6'\nsudo postconf -e 'milter_default_action = accept'\n\n# Validate and restart Postfix\nsudo postfix check\nsudo systemctl restart postfix\n\n# Verify the DNS records again from outside the server\ndig +short TXT mail._domainkey.example.com\ndig +short TXT _dmarc.example.com\ndig +short TXT example.com | grep spf\n\n# Send a test message and inspect the DKIM-Signature header\nsudo apt install -y swaks\nswaks --to you@example.org --from user@example.com   --server 127.0.0.1:587 --auth LOGIN --auth-user user@example.com   --tls --header 'Subject: DKIM test' --body 'Test message from my mail server'\n# Inspect the received message headers in your test mailbox for DKIM-Signature",
+            "note": {
+              "tr": "Rspamd milter'i çalışmıyorsa Postfix 11332 portuna bağlanamaz ve milter_default_action = accept sayesinde posta yine de iletilir; bu yüzden milterin çalıştığını ss ve journalctl -u rspamd ile doğrulayın. Test mesajını harici bir adrese (Gmail vb.) gönderip ham başlıklarda 'dkim=pass' ve 'spf=pass' sonuçlarını görün.",
+              "en": "If the Rspamd milter is down, Postfix cannot connect to port 11332 and, thanks to milter_default_action = accept, mail is still delivered; verify the milter with ss and journalctl -u rspamd. Send the test message to an external address (Gmail, etc.) and check the raw headers for 'dkim=pass' and 'spf=pass'."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "DMARC politikasını sıkılaştırırken raporları gerçekten okuyun: rua adresine gelen XML raporları (veya dmdmarc gibi araçların özetleri) hangi IP'lerin alan adınız adına posta gönderdiğini gösterir. Meşru gönderenlerin SPF ve DKIM imzalarını ekledikten sonra p=none → p=quarantine (pct=25, 50, 100) → p=reject adımlarını izleyin. Kritik iş e-postası için reject aşamasına geçmeden önce en az iki hafta rapor toplamanız önerilir. DMARC'ı tüm alt alan adlarını kapsayacak şekilde sp=reject ile de tanımlayabilirsiniz.",
+              "en": "When tightening the DMARC policy actually read the reports: XML reports arriving at the rua address (or summaries from tools such as dmarcian) show which IPs send mail on behalf of your domain. After adding SPF and DKIM for legitimate senders, follow p=none → p=quarantine (pct=25, 50, 100) → p=reject. For critical business email, collect reports for at least two weeks before moving to reject. You can also cover all subdomains with sp=reject."
+            }
+          }
+        ]
+      },
+      {
+        "id": "spam-and-antivirus",
+        "icon": "shield-check",
+        "title": {
+          "tr": "Spam, antivirüs ve ek korumalar: Rspamd, ClamAV, hız sınırı ve Sieve",
+          "en": "Spam, antivirus, and extra protections: Rspamd, ClamAV, rate limits, and Sieve"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Rspamd, gelen postaları SPF, DKIM, DMARC, DNS kara listeleri, itibar ve içerik kurallarına göre puanlar; yüksek puanlı iletileri reddeder, şüphelileri Junk klasörüne yönlendirebilir. Varsayılan ayarlar makul bir başlangıçtır; ancak ilk günlerde yanlış pozitifleri görmek için postaları doğrudan reddetmek yerine önce başlıklara Rspamd puanını ekleyip gözlem yapmak daha güvenlidir. Zararlı ekler için isteğe bağlı olarak ClamAV daemon'ı Rspamd'e bağlanabilir; bu ek bellek ve CPU tüketir, küçük VPS'lerde dikkatli olun.",
+              "en": "Rspamd scores incoming mail using SPF, DKIM, DMARC, DNS blocklists, reputation, and content rules; it rejects high-score messages and can route suspicious ones to Junk. Default settings are a reasonable start, but in the first days it is safer to add the Rspamd score to headers and observe false positives instead of rejecting outright. For malicious attachments you can optionally connect the ClamAV daemon to Rspamd; this uses extra memory and CPU, so be careful on small VPS instances."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Rspamd: spam eylemleri, ClamAV ve kullanıcı bazlı filtre",
+              "en": "Rspamd: spam actions, ClamAV, and per-user filtering"
+            },
+            "text": "# /etc/rspamd/local.d/actions.conf - tune reject/add-header thresholds\n# reject = 15; add_header = 6; greylist = 4;\n# Important: keep a copy of the defaults; only override values you need.\n\n# Optional: connect ClamAV to Rspamd (install clamav-daemon first)\nsudo apt install -y clamav-daemon\n# /etc/rspamd/local.d/antivirus.conf\n# clamav {\n#   action = \"reject\";\n#   servers = \"127.0.0.1:3310\";\n#   scan_mime_parts = true;\n#   scan_text_mime = false;\n# }\n\n# Enable and test the spam filter\nsudo systemctl restart rspamd\nsudo journalctl -u rspamd -n 50 --no-pager\n\n# Check which rules matched a test message (spam score breakdown)\n# Optionally use the Rspamd web interface on 127.0.0.1:11334 (never expose it publicly)\n# Set a controller password first: rspamadm pw\n# /etc/rspamd/local.d/worker-controller.inc\n# password = \"$2$...\";  # output of rspamadm pw\n\n# Rate-limit outbound mail per user in Postfix (basic protection)\nsudo postconf -e 'smtpd_client_connection_rate_limit = 30'\nsudo postconf -e 'anvil_rate_time_unit = 60s'\nsudo systemctl reload postfix\n\n# Dovecot quota example (add to 10-quota.conf and enable imap_quota)\n# quota = maildir:User quota\n# quota_rule = *:storage=5G\n# quota_rule2 = Trash:storage=+200M",
+            "note": {
+              "tr": "Rspamd'in web arayüzünü (11334) asla doğrudan internete açmayın; yalnızca SSH tüneliyle erişin: ssh -L 11334:127.0.0.1:11334 deploy@mail.example.com. ClamAV veritabanı ilk güncellemesini indirene kadar başlamayabilir; clamav-freshclam servisinin durumunu kontrol edin.",
+              "en": "Never expose the Rspamd web interface (11334) directly to the internet; reach it only through an SSH tunnel: ssh -L 11334:127.0.0.1:11334 deploy@mail.example.com. ClamAV may not start until it downloads its first database update; check the clamav-freshclam service status."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "İstenmeyen postaları kullanıcı tarafında azaltmak için Sieve kuralları, gelen kutusu kurallarını sunucuda çalıştırır. Örneğin belirli bir gönderenden gelen iletileri otomatik olarak bir klasöre taşıyabilir veya konu başlığına göre etiketleyebilirsiniz. Sunucu tarafında kural yazmak, istemci kapalıyken de çalışır ve mobil cihazlarda tutarlı davranış sağlar. Ancak kullanıcılara kural yazma yetkisi verirken yanlış kuralların postaları kaybetmesine yol açabileceğini hatırlatın; önemli postalar için yalnızca taşıma/etiketleme kullanın, silme kuralı yazmayın.",
+              "en": "To reduce unwanted mail on the user side, Sieve rules run inbox rules on the server. For example, messages from a specific sender can be moved to a folder automatically or labelled by subject. Server-side rules work even when the client is off and behave consistently across mobile devices. But remind users that wrong rules can lose mail; use move/label actions for important mail and avoid delete rules."
+            }
+          }
+        ]
+      },
+      {
+        "id": "webmail-and-users",
+        "icon": "layout-dashboard",
+        "title": {
+          "tr": "Webmail, istemci ayarları ve kullanıcı yönetimi",
+          "en": "Webmail, client settings, and user management"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "E-posta sunucusunu kullanmaya başlamak için mutlaka webmail kurmanız gerekmez; Thunderbird, Evolution, K-9 Mail veya telefonun yerleşik istemcisi IMAP/SMTP ile bağlanabilir. Yine de tarayıcıdan erişim istiyorsanız Roundcube veya SnappyMail gibi açık kaynak webmail'ler Dovecot'unuzla çalışır. Webmail'i aynı sunucuda barındıracaksanız arkasına bir web sunucusu (Caddy veya nginx + PHP-FPM) koyun, HTTPS'i zorunlu kılın ve yönetici paneline erişimi kısıtlayın. Webmail, e-posta parolanızı doğrudan kullanacağı için ayrı bir yönetici hesabı ve güçlü parolalar şarttır.",
+              "en": "You do not have to install webmail to start using the mail server; Thunderbird, Evolution, K-9 Mail, or your phone's built-in client can connect over IMAP/SMTP. Still, if you want browser access, open-source webmails such as Roundcube or SnappyMail work with your Dovecot. If you host webmail on the same server, put it behind a web server (Caddy or nginx + PHP-FPM), force HTTPS, and restrict access to admin panels. Webmail uses the email password directly, so a separate admin account and strong passwords are essential."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Ayar",
+                "Değer",
+                "Not"
+              ],
+              "en": [
+                "Setting",
+                "Value",
+                "Note"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "Gelen posta (IMAP)",
+                  "mail.example.com, port 993, SSL/TLS",
+                  "Kullanıcı adı tam e-posta adresi (user@example.com)."
+                ],
+                [
+                  "Giden posta (SMTP)",
+                  "mail.example.com, port 587, STARTTLS",
+                  "Kimlik doğrulama açık; kullanıcı adı tam e-posta adresi."
+                ],
+                [
+                  "Alternatif SMTP",
+                  "mail.example.com, port 465, SSL/TLS",
+                  "Bazı istemciler için yedek seçenek."
+                ],
+                [
+                  "POP3 (isteğe bağlı)",
+                  "mail.example.com, port 995, SSL/TLS",
+                  "Varsayılan olarak kapalı tutun; IMAP tercih edin."
+                ],
+                [
+                  "Webmail",
+                  "https://webmail.example.com",
+                  "Yalnızca HTTPS; yönetici paneli ayrı erişim."
+                ],
+                [
+                  "Kullanıcı adı biçimi",
+                  "user@example.com",
+                  "Dovecot username_format=%u ile tam adres beklenir."
+                ]
+              ],
+              "en": [
+                [
+                  "Incoming mail (IMAP)",
+                  "mail.example.com, port 993, SSL/TLS",
+                  "Username is the full email address (user@example.com)."
+                ],
+                [
+                  "Outgoing mail (SMTP)",
+                  "mail.example.com, port 587, STARTTLS",
+                  "Authentication enabled; username is the full email address."
+                ],
+                [
+                  "Alternative SMTP",
+                  "mail.example.com, port 465, SSL/TLS",
+                  "Fallback option for some clients."
+                ],
+                [
+                  "POP3 (optional)",
+                  "mail.example.com, port 995, SSL/TLS",
+                  "Keep off by default; prefer IMAP."
+                ],
+                [
+                  "Webmail",
+                  "https://webmail.example.com",
+                  "HTTPS only; separate admin access."
+                ],
+                [
+                  "Username format",
+                  "user@example.com",
+                  "Dovecot expects the full address with username_format=%u."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Kullanıcı ekleme, parola değiştirme ve kullanıcı silme",
+              "en": "Adding a user, changing a password, and removing a user"
+            },
+            "text": "# Add a new virtual user (run interactively; no plain password in history)\nHASH=$(doveadm pw -s SHA512-CRYPT -p \"$(read -rs -p 'New password: ' PW; echo \"$PW\")\")\necho \"user2@example.com:${HASH}:5000:5000::/var/vmail/example.com/user2::\" | sudo tee -a /etc/dovecot/users\necho \"user2@example.com    example.com/user2/\" | sudo tee -a /etc/postfix/vmailbox\nsudo postmap /etc/postfix/vmailbox\nsudo systemctl reload postfix\n\n# Create the home directory so LMTP delivery succeeds immediately\nsudo mkdir -p /var/vmail/example.com/user2\nsudo chown -R vmail:vmail /var/vmail/example.com\n\n# Test login and delivery\ndoveadm auth test user2@example.com\nswaks --to user2@example.com --from user@example.com --server 127.0.0.1 --body 'Local delivery test'\nsudo tail -n 20 /var/log/mail.log\n\n# Change a password: edit only the hash in /etc/dovecot/users, then reload Dovecot\nsudo systemctl reload dovecot\n\n# Remove a user: delete the lines from both maps, postmap, and archive the mail directory\n# sudo mv /var/vmail/example.com/user2 /var/vmail/example.com/user2-archived-$(date +%F)\n# sudo postmap /etc/postfix/vmailbox && sudo systemctl reload postfix dovecot",
+            "note": {
+              "tr": "Kullanıcı adreslerini Postfix vmailbox haritasına eklemeyi unutmayın; yalnızca Dovecot kullanıcısı oluşturmak gelen postanın kullanıcıyı bulamamasına neden olur. Kullanıcı silerken mail dizinini hemen silmeyin, önce arşivleyin; yanlışlıkla silinen hesabı geri almak mümkün olur.",
+              "en": "Remember to add user addresses to the Postfix vmailbox map; creating only the Dovecot user means incoming mail cannot find the recipient. When removing a user do not delete the mail directory immediately, archive it first so an accidentally removed account can be restored."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Mevcut bir e-posta sunucusundan taşınıyorsanız imapsync veya dovecot'un kendi araçlarıyla posta kutularını kopyalayabilirsiniz. Taşınma sırasında MX kaydını düşük TTL ile yeni sunucuya yönlendirmek, eski ve yeni sunucular arasında senkronizasyon yapmak ve DNS değişiminden sonra bir süre eski sunucuyu açık tutmak gerekir. Kullanıcıları yeni sunucuya geçiş hakkında önceden bilgilendirin ve istemci ayarlarını güncellemeleri için hazır bir kılavuz paylaşın.",
+              "en": "If you are migrating from an existing email server, you can copy mailboxes with imapsync or Dovecot's own tools. During migration, point the MX record to the new server with a low TTL, synchronize between old and new servers, and keep the old server online for a while after the DNS change. Inform users about the migration in advance and share a ready guide for updating their client settings."
+            }
+          }
+        ]
+      },
+      {
+        "id": "deliverability-and-reputation",
+        "icon": "star",
+        "title": {
+          "tr": "Gelen kutusuna düşmek: PTR, itibar, kara listeler ve test araçları",
+          "en": "Landing in the inbox: PTR, reputation, blocklists, and test tools"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Teknik olarak her şey doğru olsa bile yeni bir IP'nin itibarı düşüktür. Gmail ve Microsoft gibi sağlayıcılar yeni IP'lerden gelen postaları önce şüpheyle karşılar; bu yüzden ilk haftalarda düşük hacimle başlayıp kademeli olarak artırın. PTR kaydının A kaydıyla ve SMTP banner'ındaki hostname ile aynı olması gerekir. Toplu gönderim yapıyorsanız aynı alan adını kullanan ama farklı içerikli kampanyaları ayrı alt alan adlarına taşımak itibarı korur. Gerçek kullanıcı şikâyetleri itibarı en hızlı bozan etkendir; abonelikten çıkma bağlantıları ve makul gönderim sıklığı şarttır.",
+              "en": "Even when everything is technically correct, a new IP has low reputation. Providers such as Gmail and Microsoft treat mail from new IPs with suspicion at first; start with low volume in the first weeks and ramp up gradually. The PTR record must match the A record and the hostname in the SMTP banner. If you send bulk mail, moving campaigns with different content to separate subdomains protects reputation. Real user complaints damage reputation fastest; unsubscribe links and reasonable sending frequency are mandatory."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Kontrol",
+                "Komut / Araç",
+                "Beklenen sonuç"
+              ],
+              "en": [
+                "Check",
+                "Command / Tool",
+                "Expected result"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "PTR / rDNS",
+                  "dig +short -x 203.0.113.10",
+                  "mail.example.com"
+                ],
+                [
+                  "SPF",
+                  "dig +short TXT example.com",
+                  "Tek SPF kaydı, -all ile bitiyor"
+                ],
+                [
+                  "DKIM",
+                  "dig +short TXT mail._domainkey.example.com",
+                  "v=DKIM1; k=rsa; p=... ve imza doğrulanıyor"
+                ],
+                [
+                  "DMARC",
+                  "dig +short TXT _dmarc.example.com",
+                  "v=DMARC1; p=none/quarantine/reject; rua=..."
+                ],
+                [
+                  "Port 25 giden",
+                  "Başka bir sunucudan nc -zv mail.example.com 25",
+                  "Bağlantı açık; sağlayıcı engellemiyor"
+                ],
+                [
+                  "Giden test",
+                  "swaks ile Gmail/Outlook adresine gönderim",
+                  "Ham başlıklarda spf=pass, dkim=pass, dmarc=pass"
+                ],
+                [
+                  "Kara liste",
+                  "Spamhaus, Barracuda, MXToolbox kontrolleri",
+                  "IP ve alan adı listelerde değil"
+                ],
+                [
+                  "Puan testi",
+                  "mail-tester.com veya learndmarc.com",
+                  "Yüksek puan; eksik kayıt yok"
+                ]
+              ],
+              "en": [
+                [
+                  "PTR / rDNS",
+                  "dig +short -x 203.0.113.10",
+                  "mail.example.com"
+                ],
+                [
+                  "SPF",
+                  "dig +short TXT example.com",
+                  "Single SPF record ending with -all"
+                ],
+                [
+                  "DKIM",
+                  "dig +short TXT mail._domainkey.example.com",
+                  "v=DKIM1; k=rsa; p=... and signature verifies"
+                ],
+                [
+                  "DMARC",
+                  "dig +short TXT _dmarc.example.com",
+                  "v=DMARC1; p=none/quarantine/reject; rua=..."
+                ],
+                [
+                  "Outbound port 25",
+                  "nc -zv mail.example.com 25 from another server",
+                  "Connection open; provider is not blocking"
+                ],
+                [
+                  "Outbound test",
+                  "Send with swaks to a Gmail/Outlook address",
+                  "Raw headers show spf=pass, dkim=pass, dmarc=pass"
+                ],
+                [
+                  "Blocklist",
+                  "Spamhaus, Barracuda, MXToolbox checks",
+                  "IP and domain are not listed"
+                ],
+                [
+                  "Score test",
+                  "mail-tester.com or learndmarc.com",
+                  "High score; no missing records"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "İtibar izleme tek seferlik bir iş değildir. Google Postmaster Tools ve Microsoft SNDS gibi ücretsiz paneller alan adınızın itibarını, spam oranını ve teslim hatalarını gösterir. DMARC rapor adresinize gelen raporları düzenli okuyun; beklenmeyen gönderenler varsa SPF/DKIM'e ekleyin veya engelleyin. Kara listeye düşerseniz önce nedeni çözün (spam gönderimi, açık relay, ele geçirilmiş hesap), sonra kaldırma talebi gönderin. MTA-STS ve TLS-RPT gibi ek protokoller teslim güvenilirliğini artırır ama önce temel SPF/DKIM/DMARC'ın kusursuz çalışması gerekir.",
+              "en": "Reputation monitoring is not a one-time task. Free dashboards such as Google Postmaster Tools and Microsoft SNDS show your domain's reputation, spam rate, and delivery errors. Read the reports arriving at your DMARC reporting address regularly; add unexpected senders to SPF/DKIM or block them. If you are blocklisted, first fix the cause (spam sending, open relay, compromised account), then request removal. Extra protocols such as MTA-STS and TLS-RPT improve delivery reliability, but first the core SPF/DKIM/DMARC must work flawlessly."
+            }
+          }
+        ]
+      },
+      {
+        "id": "operations-and-backup",
+        "icon": "archive",
+        "title": {
+          "tr": "İşletim: kuyruk yönetimi, günlükler, yedekleme ve olay müdahalesi",
+          "en": "Operations: queue management, logs, backups, and incident response"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "E-posta sunucusunda günlük işlerin başında kuyruk kontrolü gelir. postqueue -p komutu bekleyen iletileri listeler; iletinin neden beklemediğini postcat -q ID ile görebilirsiniz. Geçici bir ağ sorunu nedeniyle biriken kuyruğu postqueue -f ile yeniden denemeye zorlayabilirsiniz. Var olan bir iletiyi silmek için postsuper -d ID, tüm ertelenmiş iletileri temizlemek için postsuper -d ALL deferred kullanılır. Kuyrukta görünen alıcı ve gönderen bilgileri hassas olabileceği için bu komutların çıktısını paylaşırken dikkatli olun.",
+              "en": "Daily work on an email server starts with watching the queue. postqueue -p lists pending messages; you can see why a message is waiting with postcat -q ID. A queue built up due to a temporary network issue can be retried with postqueue -f. Delete a specific message with postsuper -d ID, or clear all deferred mail with postsuper -d ALL deferred. Queue output can contain sensitive recipient and sender information, so be careful when sharing it."
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "Kuyruk, günlük ve yedekleme komutları",
+              "en": "Queue, log, and backup commands"
+            },
+            "text": "# Inspect and manage the mail queue\nsudo postqueue -p\nsudo postqueue -f\nsudo postcat -q MESSAGE_ID | head -50\nsudo postsuper -d MESSAGE_ID\nsudo postsuper -d ALL deferred\n\n# Live logs for Postfix, Dovecot, and Rspamd\nsudo journalctl -u postfix@- -f\nsudo journalctl -u dovecot -n 100 --no-pager\nsudo journalctl -u rspamd -n 100 --no-pager\nsudo journalctl -u certbot -n 50 --no-pager\n\n# Quick health checks\nsudo postfix check\nsudo doveconf -n >/dev/null && echo \"Dovecot config OK\"\nsudo postqueue -j | head -c 500\nsudo ss -lntp | grep -E ':(25|465|587|993|143|11332)'\n\n# Encrypted backup of the whole mail service (run from a separate backup host)\n# /usr/local/sbin/backup-mail.sh\n#!/bin/bash\nset -euo pipefail\nexport RESTIC_REPOSITORY=\"sftp:backup@backup.example.net:/srv/restic/mail\"\nexport RESTIC_PASSWORD_FILE=\"/root/.config/restic/password\"\nrestic backup /var/vmail /etc/postfix /etc/dovecot /etc/rspamd /etc/letsencrypt   --exclude '/var/vmail/**/tmp' --tag mail\nrestic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune\nrestic check\n\n# For Maildir consistency, stop Dovecot briefly or use doveadm backup for live mailboxes\n# doveadm backup -u user@example.com ssh://backup@backup.example.net/var/vmail/example.com/user",
+            "note": {
+              "tr": "Yedekte yalnızca /var/vmail'i değil, /etc/postfix, /etc/dovecot, Rspamd DKIM anahtarlarını ve TLS sertifikalarını da alın; aksi hâlde geri yüklemede kullanıcılar ve ayarlar olmadan posta kutuları işe yaramaz. Yedekleri şifreli ve ayrı bir hedefte tutun; bu konuda sitedeki yedekleme rehberindeki ilkeler geçerlidir.",
+              "en": "In backups include not only /var/vmail but also /etc/postfix, /etc/dovecot, the Rspamd DKIM keys, and TLS certificates; otherwise restored mailboxes are useless without users and settings. Keep backups encrypted on a separate target; the principles in the site's backup guide apply here too."
+            }
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Bir hesap ele geçirildiyse veya sunucudan izinsiz toplu posta gönderildiyse hızlı hareket edin: hesabın parolasını değiştirin, aktif oturumları kesin, postfix kuyruğunu ve günlükleri inceleyin, gerekirse giden postayı geçici olarak durdurun. Sunucunun açık relay olmadığından emin olmak için harici bir adresten test yapın. Ayrıca günlük saklama süresini ve erişim yetkilerini KVKK/GDPR gibi gizlilik yükümlülüklerinize göre belirleyin; e-posta içerikleri kişisel veri içerebilir.",
+              "en": "If an account is compromised or unauthorized bulk mail leaves the server, act fast: change the account password, terminate active sessions, inspect the Postfix queue and logs, and if needed temporarily pause outbound mail. To confirm the server is not an open relay, test from an external address. Also define log retention and access rights according to your privacy obligations (GDPR/KVKK); email contents can contain personal data."
+            }
+          }
+        ]
+      },
+      {
+        "id": "troubleshooting",
+        "icon": "bug",
+        "title": {
+          "tr": "Sorun giderme: posta gitmiyor, gelmiyor veya spam'e düşüyorsa",
+          "en": "Troubleshooting: when mail is not sent, not received, or lands in spam"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Posta sorunlarını çözerken her zaman günlüklerden başlayın: /var/log/mail.log veya journalctl -u postfix@- gelen/giden bağlantıyı, kimlik doğrulamayı ve teslim sonucunu gösterir. Aşağıdaki tablo belirtileri ve ilk kontrolleri listeler. DNS değişikliklerinin yayılmasını beklemek gerektiğini unutmayın; hemen sonuç alamamak her zaman sunucu hatası anlamına gelmez.",
+              "en": "Always start with logs when solving mail problems: /var/log/mail.log or journalctl -u postfix@- shows the inbound/outbound connection, authentication, and delivery result. The table below lists symptoms and first checks. Remember that DNS changes need time to propagate; not seeing an immediate result does not always mean a server fault."
+            }
+          },
+          {
+            "type": "table",
+            "headers": {
+              "tr": [
+                "Belirti",
+                "Olası neden",
+                "İlk çözüm"
+              ],
+              "en": [
+                "Symptom",
+                "Likely cause",
+                "First fix"
+              ]
+            },
+            "rows": {
+              "tr": [
+                [
+                  "İstemci 587/465'te bağlanamıyor",
+                  "Güvenlik duvarı portu kapalı veya servis çalışmıyor.",
+                  "ufw status ve ss -lntp ile kontrol edin; postfix servisini yeniden başlatın."
+                ],
+                [
+                  "SASL kimlik doğrulama başarısız",
+                  "Dovecot auth soketi yok veya kullanıcı adı biçimi yanlış.",
+                  "private/auth soketini, doveadm auth test sonucunu ve tam e-posta adresi kullanımını kontrol edin."
+                ],
+                [
+                  "Posta gelmiyor",
+                  "MX/PTR yanlış, port 25 kapalı veya LMTP teslimi başarısız.",
+                  "dig MX/PTR, dışarıdan nc -zv :25, /var/log/mail.log ve doveadm mailbox list çıktılarına bakın."
+                ],
+                [
+                  "Posta gitmiyor / kuyrukta bekliyor",
+                  "Giden 25 engelli, alıcı sunucu bağlantıyı reddediyor veya kara listedesiniz.",
+                  "postqueue -p ve postcat -q ID çıktısını okuyun; sağlayıcınızın 25 portu politikasını kontrol edin."
+                ],
+                [
+                  "Gmail spam'e atıyor",
+                  "SPF/DKIM/DMARC eksik veya hizalı değil, PTR yok, içerik şüpheli.",
+                  "Ham başlıklarda spf/dkim/dmarc sonuçlarını ve mail-tester puanını kontrol edin."
+                ],
+                [
+                  "DKIM imzası doğrulanmıyor",
+                  "DNS TXT kaydı eksik/yanlış veya seçici adı uyuşmuyor.",
+                  "dig TXT mail._domainkey.example.com ve rspamd dkim_signing.conf ayarlarını karşılaştırın."
+                ],
+                [
+                  "TLS hatası",
+                  "Sertifika süresi dolmuş, yanlış dosya yolu veya izin sorunu.",
+                  "openssl s_client ile sertifikayı kontrol edin; certbot renew --dry-run ve servis günlüklerine bakın."
+                ],
+                [
+                  "Açık relay uyarısı",
+                  "mynetworks çok geniş veya relay kısıtları yanlış.",
+                  "mynetworks değerini 127.0.0.0/8 yapın; harici bir adresten relay testi yapın."
+                ]
+              ],
+              "en": [
+                [
+                  "Client cannot connect on 587/465",
+                  "Firewall port closed or service not running.",
+                  "Check ufw status and ss -lntp; restart the postfix service."
+                ],
+                [
+                  "SASL authentication fails",
+                  "Dovecot auth socket missing or wrong username format.",
+                  "Check the private/auth socket, doveadm auth test output, and use the full email address."
+                ],
+                [
+                  "Mail is not received",
+                  "Wrong MX/PTR, port 25 closed, or LMTP delivery failing.",
+                  "Check dig MX/PTR, nc -zv :25 from outside, /var/log/mail.log, and doveadm mailbox list."
+                ],
+                [
+                  "Mail is not sent / stuck in queue",
+                  "Outbound 25 blocked, recipient server rejecting, or you are blocklisted.",
+                  "Read postqueue -p and postcat -q ID; check your provider's port 25 policy."
+                ],
+                [
+                  "Gmail puts it in spam",
+                  "SPF/DKIM/DMARC missing or not aligned, no PTR, suspicious content.",
+                  "Check spf/dkim/dmarc results in raw headers and the mail-tester score."
+                ],
+                [
+                  "DKIM signature does not verify",
+                  "DNS TXT record missing/wrong or selector mismatch.",
+                  "Compare dig TXT mail._domainkey.example.com with rspamd dkim_signing.conf."
+                ],
+                [
+                  "TLS error",
+                  "Certificate expired, wrong file path, or permission issue.",
+                  "Check the certificate with openssl s_client; run certbot renew --dry-run and read service logs."
+                ],
+                [
+                  "Open relay warning",
+                  "mynetworks too wide or relay restrictions wrong.",
+                  "Set mynetworks to 127.0.0.0/8; test relay from an external address."
+                ]
+              ]
+            }
+          },
+          {
+            "type": "code",
+            "label": {
+              "tr": "E-posta tanılama komutları",
+              "en": "Email diagnostic commands"
+            },
+            "text": "# Listen on the SMTP submissions and verify banner/TLS locally\nopenssl s_client -starttls smtp -connect 127.0.0.1:587 -servername mail.example.com\n\n# Manual SMTP conversation to an external recipient (look for 250/354/550 responses)\nswaks --to test@example.org --from user@example.com   --server mail.example.com:587 --auth LOGIN --auth-user user@example.com --tls\n\n# Check whether the server is an open relay (must fail with 554 Relay access denied)\n# Run from an external machine without authentication:\n# swaks --to test@example.org --from spoof@example.com --server mail.example.com:25\n\n# Verify DNS and mail-related records\ndig +short MX example.com\ndig +short TXT example.com\ndig +short TXT mail._domainkey.example.com\ndig +short TXT _dmarc.example.com\ndig +short -x 203.0.113.10\n\n# Follow the logs while sending a test message\nsudo journalctl -u postfix@- -f\nsudo journalctl -u dovecot -f",
+            "note": {
+              "tr": "'Relay access denied' hatası normal bir kullanıcı auth olmadan gönderirken beklenen davranıştır; asıl tehlike bu hatanın alıcı adresini kabul etmeden önce oluşmasıdır. 'Connection timed out' görürseniz büyük olasılıkla giden 25 portu engelli veya hedef sunucu sizi kara listeden reddediyordur.",
+              "en": "'Relay access denied' is the expected response when an unauthenticated user tries to send; the real danger is if RCPT TO is accepted before that. If you see 'Connection timed out', outbound port 25 is probably blocked or the destination refuses you because of a blocklist."
+            }
+          }
+        ]
+      },
+      {
+        "id": "checklist-and-next-steps",
+        "icon": "check",
+        "title": {
+          "tr": "Yayın öncesi kontrol listesi ve sonraki adımlar",
+          "en": "Pre-launch checklist and next steps"
+        },
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              {
+                "tr": "Alan adı, MX, A/AAAA, PTR ve CAA kayıtları doğru; DNS yayılmış durumda.",
+                "en": "Domain, MX, A/AAAA, PTR, and CAA records are correct; DNS has propagated."
+              },
+              {
+                "tr": "SPF kaydı tek ve doğru; DKIM açık anahtarı yayınlandı; DMARC en az p=none ile aktif.",
+                "en": "There is a single correct SPF record; the DKIM public key is published; DMARC is active at least with p=none."
+              },
+              {
+                "tr": "Sunucu güncel; SSH anahtar tabanlı, root girişi kapalı, güvenlik duvarı yalnızca gerekli portları açıyor.",
+                "en": "The server is updated; SSH is key-based with root login disabled, and the firewall allows only required ports."
+              },
+              {
+                "tr": "Postfix açık relay değil; test dışından 'Relay access denied' alınıyor.",
+                "en": "Postfix is not an open relay; an external test returns 'Relay access denied'."
+              },
+              {
+                "tr": "Dovecot IMAP/POP3/LMTP/SASL çalışıyor; kullanıcı oluşturma ve parola değiştirme test edildi.",
+                "en": "Dovecot IMAP/POP3/LMTP/SASL is working; user creation and password change were tested."
+              },
+              {
+                "tr": "Let's Encrypt sertifikası alındı, yenileme zamanlayıcısı çalışıyor ve servisler yeni sertifikayı alıyor.",
+                "en": "The Let's Encrypt certificate is issued, renewal timer works, and services pick up the new certificate."
+              },
+              {
+                "tr": "Rspamd milter'i çalışıyor; DKIM imzası harici bir alıcıda dkim=pass veriyor.",
+                "en": "The Rspamd milter is running; the DKIM signature returns dkim=pass at an external recipient."
+              },
+              {
+                "tr": "587 ve 465 portları istemci testleriyle doğrulandı; yanlış parola denemeleri sınırlandı.",
+                "en": "Ports 587 and 465 are verified with client tests; failed password attempts are rate-limited."
+              },
+              {
+                "tr": "Giden 25 portu açık; IP kara listelerde değil; PTR ile SMTP banner aynı.",
+                "en": "Outbound port 25 is open; the IP is not blocklisted; PTR matches the SMTP banner."
+              },
+              {
+                "tr": "Yedekleme ve geri yükleme planı hazır; /var/vmail, yapılandırmalar, DKIM ve sertifikalar yedekleniyor.",
+                "en": "The backup and restore plan is ready; /var/vmail, configurations, DKIM, and certificates are backed up."
+              },
+              {
+                "tr": "Günlük kuyruk kontrolü, kara liste takibi ve güncelleme rutini tanımlandı.",
+                "en": "A routine for daily queue checks, blocklist monitoring, and updates is defined."
+              },
+              {
+                "tr": "Kullanıcılar IMAP/SMTP ayarları ve webmail erişimi hakkında bilgilendirildi.",
+                "en": "Users are informed about IMAP/SMTP settings and webmail access."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": {
+              "tr": "Sunucu yayına alındıktan sonra ilk hafta boyunca günlükleri ve kuyruğu yakından izleyin, test hesaplarına düzenli posta gönderip teslim sonuçlarını kontrol edin. Güvenlik duvarı ve yedekleme rehberleriyle birlikte bu sunucuyu güvenli ve yedekli bir hizmete dönüştürün. Daha kolay bir yol arıyorsanız Mailcow veya benzeri paketli çözümleri değerlendirebilirsiniz; ancak bu rehberde öğrendiğiniz Postfix, Dovecot, DNS ve Rspamd bilgisi her iki durumda da sorun çözmenizi kolaylaştırır.",
+              "en": "After going live, watch logs and queue closely for the first week, send regular test mail to test accounts, and check delivery results. Combine this server with the firewall and backup guides to make it secure and backed up. If you want an easier path, evaluate packaged solutions such as Mailcow; the Postfix, Dovecot, DNS, and Rspamd knowledge from this guide makes troubleshooting easier either way."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "/articles/linux-firewall-and-networking-basics/",
+                "external": false,
+                "label": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                "text": {
+                  "tr": "Yalnızca gerekli portları açın ve sunucuyu nftables/UFW ile koruyun.",
+                  "en": "Open only the required ports and protect the server with nftables/UFW."
+                }
+              },
+              {
+                "href": "/articles/linux-backup-and-data-recovery/",
+                "external": false,
+                "label": "Linux'ta Yedekleme ve Veri Kurtarma",
+                "text": {
+                  "tr": "Posta kutularını, yapılandırmaları ve DKIM anahtarlarını şifreli yedekleyin.",
+                  "en": "Back up mailboxes, configurations, and DKIM keys with encryption."
+                }
+              },
+              {
+                "href": "/articles/privacy-and-security-guide/",
+                "external": false,
+                "label": "Gizlilik ve Güvenlik Rehberi",
+                "text": {
+                  "tr": "E-posta gizliliği, hesap güvenliği ve olay müdahalesi ilkelerini uygulayın.",
+                  "en": "Apply email privacy, account security, and incident response principles."
+                }
+              }
+            ],
+            "title": {
+              "tr": "İlgili rehberler",
+              "en": "Related guides"
+            }
+          }
+        ]
+      },
+      {
+        "id": "video-resources",
+        "icon": "clapperboard",
+        "title": {
+          "tr": "Video kaynakları ve resmî belgeler",
+          "en": "Video sources and official documentation"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yazılı adımları görsel olarak takip etmek isterseniz aşağıdaki iki videoyu kullanabilirsiniz. İlk video İngilizce olarak Ubuntu Server üzerinde temel bir e-posta sunucusu kurulumunu gösterir; ikinci video Türkçe olarak kendi mail sunucunuzu kurmayı uygulamalı anlatır. Ek videolarda ise İngilizce ve Türkçe SPF, DKIM ve DMARC anlatımları bulunur.",
+              "en": "Use the two videos below if you want to follow the steps visually. The first shows setting up a basic email server on Ubuntu Server in English; the second walks through running your own mail server in Turkish. The extra videos explain SPF, DKIM, and DMARC in English and Turkish."
+            }
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "28VZ-AE2t2I",
+                "url": "https://www.youtube.com/watch?v=28VZ-AE2t2I",
+                "title": {
+                  "tr": "How To Set Up a Basic Email Server on Ubuntu Server",
+                  "en": "How To Set Up a Basic Email Server on Ubuntu Server"
+                },
+                "source": {
+                  "tr": "Drew Howden Tech (İngilizce)",
+                  "en": "Drew Howden Tech (English)"
+                },
+                "description": {
+                  "tr": "Ubuntu Server üzerinde Postfix ve Dovecot ile temel bir e-posta sunucusu kurulumunu adım adım gösterir.",
+                  "en": "A step-by-step walkthrough of setting up a basic email server with Postfix and Dovecot on Ubuntu Server."
+                }
+              },
+              {
+                "id": "05-n3XJbKoA",
+                "url": "https://www.youtube.com/watch?v=05-n3XJbKoA",
+                "title": {
+                  "tr": "G-Mail'i Bırak Kendi Mail Sunucunu Kur!",
+                  "en": "G-Mail'i Bırak Kendi Mail Sunucunu Kur!"
+                },
+                "source": {
+                  "tr": "Yusuf İpek (Türkçe)",
+                  "en": "Yusuf İpek (Turkish)"
+                },
+                "description": {
+                  "tr": "Kendi e-posta sunucunuzu kurma sürecini Türkçe olarak uygulamalı anlatır; barındırma ve DNS adımlarına da değinir.",
+                  "en": "A hands-on Turkish walkthrough of setting up your own email server, including hosting and DNS steps."
+                }
+              }
+            ]
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "id": "Yg3QL8To6uQ",
+                "url": "https://www.youtube.com/watch?v=Yg3QL8To6uQ",
+                "title": {
+                  "tr": "SPF, DKIM, DMARC was never so simple! // EasyDMARC",
+                  "en": "SPF, DKIM, DMARC was never so simple! // EasyDMARC"
+                },
+                "source": {
+                  "tr": "Christian Lempa (İngilizce)",
+                  "en": "Christian Lempa (English)"
+                },
+                "description": {
+                  "tr": "SPF, DKIM ve DMARC kayıtlarının ne işe yaradığını ve nasıl doğru yapılandırılacağını sade örneklerle anlatır.",
+                  "en": "Explains what SPF, DKIM, and DMARC records do and how to configure them correctly with simple examples."
+                }
+              },
+              {
+                "id": "TEGP2Xzhfng",
+                "url": "https://www.youtube.com/watch?v=TEGP2Xzhfng",
+                "title": {
+                  "tr": "SPF, DKIM ve DMARC, E-posta Sahtekarlığını Önlemek İçin Nasıl Çalışır?",
+                  "en": "SPF, DKIM ve DMARC, E-posta Sahtekarlığını Önlemek İçin Nasıl Çalışır?"
+                },
+                "source": {
+                  "tr": "linuxdata.net (Türkçe)",
+                  "en": "linuxdata.net (Turkish)"
+                },
+                "description": {
+                  "tr": "E-posta sahtekarlığını önleyen SPF, DKIM ve DMARC mekanizmalarını Türkçe ve ayrıntılı biçimde açıklar.",
+                  "en": "Explains the SPF, DKIM, and DMARC mechanisms that prevent email spoofing in detail in Turkish."
+                }
+              }
+            ],
+            "title": {
+              "tr": "Ek videolar",
+              "en": "Extra videos"
+            },
+            "text": {
+              "tr": "İlk video kuruluma, ikinci video ise teslim edilebilirlik ve kimlik doğrulama ayarlarına odaklanır. Kendi alan adınızla denemeden önce videolardaki örnekleri not alın.",
+              "en": "The first video focuses on installation, while the second covers deliverability and authentication settings. Take notes from the examples before trying them with your own domain."
+            }
+          }
+        ]
+      },
+      {
+        "id": "additional-resources",
+        "icon": "link",
+        "title": {
+          "tr": "Ek kaynaklar ve güvenilir bağlantılar",
+          "en": "Additional resources and trusted links"
+        },
+        "blocks": [
+          {
+            "type": "p",
+            "text": {
+              "tr": "Yapılandırma seçenekleri, sürüme özel davranışlar ve standartların ayrıntıları için aşağıdaki sekiz güvenilir kaynağı kullanın. Postfix, Dovecot ve Rspamd resmî belgeleri ile RFC standartları, bu rehberdeki ayarların arkasındaki temel kaynaklardır.",
+              "en": "Use the eight trusted resources below for configuration options, version-specific behaviour, and standard details. The official Postfix, Dovecot, and Rspamd documentation plus the RFC standards are the primary sources behind the settings in this guide."
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "href": "https://www.postfix.org/documentation.html",
+                "external": true,
+                "label": "Postfix Documentation",
+                "text": {
+                  "tr": "Postfix'in resmî belgeleri: main.cf parametreleri, restriction sınıfları ve sorun giderme.",
+                  "en": "Official Postfix documentation: main.cf parameters, restriction classes, and troubleshooting."
+                }
+              },
+              {
+                "href": "https://doc.dovecot.org/",
+                "external": true,
+                "label": "Dovecot Documentation",
+                "text": {
+                  "tr": "Dovecot resmî kılavuzu: sanal kullanıcılar, LMTP, SASL, SSL ve Sieve.",
+                  "en": "Official Dovecot manual: virtual users, LMTP, SASL, SSL, and Sieve."
+                }
+              },
+              {
+                "href": "https://wiki.archlinux.org/title/Mail_server",
+                "external": true,
+                "label": "Arch Wiki — Mail server",
+                "text": {
+                  "tr": "Postfix ve Dovecot'u birlikte çalıştırmak için kapsamlı topluluk notları.",
+                  "en": "Comprehensive community notes on running Postfix and Dovecot together."
+                }
+              },
+              {
+                "href": "https://rspamd.com/doc/",
+                "external": true,
+                "label": "Rspamd Documentation",
+                "text": {
+                  "tr": "Rspamd modülleri, DKIM imzalama, milter ve spam kuralları.",
+                  "en": "Rspamd modules, DKIM signing, milter, and spam rules."
+                }
+              },
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7208",
+                "external": true,
+                "label": "RFC 7208 — SPF",
+                "text": {
+                  "tr": "SPF standardı: mekanizmalar, lookup sınırı ve doğrulama kuralları.",
+                  "en": "The SPF standard: mechanisms, lookup limits, and validation rules."
+                }
+              },
+              {
+                "href": "https://www.rfc-editor.org/rfc/rfc7489",
+                "external": true,
+                "label": "RFC 7489 — DMARC",
+                "text": {
+                  "tr": "DMARC politikaları, hizalama (alignment) ve raporlama standardı.",
+                  "en": "The DMARC policy, alignment, and reporting standard."
+                }
+              },
+              {
+                "href": "https://docs.mailcow.email/",
+                "external": true,
+                "label": "Mailcow Documentation",
+                "text": {
+                  "tr": "Konteyner tabanlı paketli e-posta çözümünün resmî belgeleri.",
+                  "en": "Official documentation for the container-based packaged email solution."
+                }
+              },
+              {
+                "href": "https://letsencrypt.org/docs/",
+                "external": true,
+                "label": "Let's Encrypt Documentation",
+                "text": {
+                  "tr": "Sertifika alma, otomatik yenileme ve sınırlar hakkında resmî belgeler.",
+                  "en": "Official documentation on issuing certificates, automatic renewal, and rate limits."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]);
