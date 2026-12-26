@@ -771,8 +771,8 @@ async function build() {
         : "PickFOSS — Articles & Guides";
     const feedDesc =
       code === "tr"
-        ? "PickFOSS'taki açık kaynak ve Linux rehberleri: kurulum, gizlilik, yerel yapay zeka, sunucu, oyun ve kurumlar için geçiş yol haritaları."
-        : "Open-source and Linux guides from PickFOSS: installation, privacy, local AI, home servers, gaming, and public-sector migration roadmaps.";
+        ? "PickFOSS'taki açık kaynak ve özgür yazılım rehberleri: kurulum, gizlilik, yerel yapay zeka, sunucu, oyun ve kurumlar için geçiş yol haritaları."
+        : "Open-source and free software guides from PickFOSS: installation, privacy, local AI, home servers, gaming, and public-sector migration roadmaps.";
     const latest =
       feedArticles
         .map((a) => String(a.updated || a.published || ""))

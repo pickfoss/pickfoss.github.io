@@ -1,7 +1,7 @@
 {
-  "name": "PickFOSS — Open Source & Linux Guide",
+  "name": "PickFOSS — Open Source & Free Software Guide",
   "short_name": "PickFOSS",
-  "description": "Curated open-source applications, verified install commands, and an independence-focused Linux guide for everyone from individuals to public institutions and governments.",
+  "description": "Curated open-source applications, verified install commands, and an independence-focused free software guide for everyone from individuals to public institutions and governments.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",

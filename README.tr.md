@@ -1,4 +1,4 @@
-# PickFOSS — Açık Kaynak ve Linux Rehberi
+# PickFOSS — Açık Kaynak ve Özgür Yazılım Rehberi
 
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/README-English-0A4D47?style=for-the-badge&logo=googletranslate&logoColor=white" alt="English README"></a>
@@ -8,7 +8,7 @@
 
 **İngilizce sürüm için** yukarıdaki **English README** düğmesine bas ya da [README.md](README.md) dosyasını aç.
 
-PickFOSS açık kaynak yazılım ve Linux için bağımsız bir rehber. İki dilli, Türkçe ve İngilizce. Şu an 660 uygulama, 60 kurulum rehberiyle birlikte 60 dağıtım, 18 yazılım kategorisi, 30 uzun rehber, 10 soruluk hızlı testiyle 20 soruluk detaylı testi olan bir Linux seçici ve 16 özel ROM, 324 desteklenen telefon, 12 kategoride 600 açık kaynak mobil uygulama ile 15 soruluk ROM seçici içeren bir Mobil bölümü var. Bu depoda sitenin kaynağı ve build sırasında her sayfayı gerçek HTML'e çeviren statik site hattı duruyor.
+PickFOSS açık kaynak ve özgür yazılım için bağımsız bir rehber; Linux dağıtımları, özel ROM'lar ve açık kaynak uygulamaları kapsar. İki dilli, Türkçe ve İngilizce. Şu an 660 uygulama, 60 kurulum rehberiyle birlikte 60 dağıtım, 18 yazılım kategorisi, 30 uzun rehber, 10 soruluk hızlı testiyle 20 soruluk detaylı testi olan bir Linux seçici ve 16 özel ROM, 324 desteklenen telefon, 12 kategoride 600 açık kaynak mobil uygulama ile 15 soruluk ROM seçici içeren bir Mobil bölümü var. Bu depoda sitenin kaynağı ve build sırasında her sayfayı gerçek HTML'e çeviren statik site hattı duruyor.
 
 Site GitHub Pages'te tamamen statik olarak yayınlanıyor. `main` dalına gelen her push'ta yeniden build alınıyor, çıktı kontrol ediliyor ve yayınlanıyor. Yeni bir rehber, uygulama ya da dağıtım eklediğinde sonraki build'de kendi prerender sayfası, sitemap kaydı, RSS öğesi ve schema.org verisi otomatik geliyor.
 

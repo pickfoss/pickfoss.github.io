@@ -7,6 +7,59 @@ LP.pages.home = {
     var esc = LP.ui.esc;
     var categories = LP.data.categories;
     var featured = LP.data.featured();
+    var distroCount = (LP.data.distros || []).length;
+    var romCount = (LP.data.mobileRoms || []).length;
+    var appCount = LP.data.totalApps();
+    var phoneApps = (LP.data.featuredMobileApps
+      ? LP.data.featuredMobileApps()
+      : []
+    )
+      .filter(function (app) {
+        return app.icon;
+      })
+      .slice(0, 6)
+      .map(function (app) {
+        return (
+          '<span class="hero-scene-phone-app"><img src="' +
+          esc(app.icon) +
+          '" alt="" loading="eager" decoding="async" width="32" height="32"></span>'
+        );
+      })
+      .join("");
+    var sceneDistros = [
+      "pardus",
+      "linux-mint",
+      "arch",
+      "fedora",
+      "debian",
+      "ubuntu"
+    ]
+      .map(function (id) {
+        return (
+          '<span class="hero-scene-distro"><img src="/assets/img/distros/' +
+          id +
+          '.svg" alt="" loading="eager" decoding="async" width="24" height="24"></span>'
+        );
+      })
+      .join("");
+    var sceneCode = [
+      ['<span class="c-key">const</span> <span class="c-var">pickfoss</span> = {', 0],
+      ['  <span class="c-prop">apps</span>: <span class="c-num">' + appCount + '</span>,', 0],
+      ['  <span class="c-prop">distros</span>: <span class="c-num">' + distroCount + '</span>,', 0],
+      ['  <span class="c-prop">roms</span>: <span class="c-num">' + romCount + '</span>,', 0],
+      ['  <span class="c-prop">openSource</span>: <span class="c-key">true</span>', 0],
+      ['};', 0]
+    ]
+      .map(function (line, index) {
+        return (
+          '<span class="hero-scene-code-line"><span class="hero-scene-ln">' +
+          (index + 1) +
+          '</span><span class="hero-scene-code-text">' +
+          line[0] +
+          "</span></span>"
+        );
+      })
+      .join("");
 
     var stats = [
       { value: String(categories.length), label: t("home.statCategories") },
@@ -55,28 +108,79 @@ LP.pages.home = {
       "</div>" +
       "</div>" +
       '<div class="hero-side">' +
-      '<div class="terminal">' +
-      '<div class="terminal-bar">' +
-      '<span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>' +
-      '<span class="terminal-name">' +
-      esc(t("home.terminalName")) +
+      '<div class="hero-scene-wrap">' +
+      '<div class="hero-scene" aria-hidden="true">' +
+      '<span class="hero-scene-glow hero-scene-glow-a"></span>' +
+      '<span class="hero-scene-glow hero-scene-glow-b"></span>' +
+      '<div class="hero-scene-monitor">' +
+      '<div class="hero-scene-monitor-screen">' +
+      '<div class="hero-scene-editor-bar">' +
+      '<span class="hero-scene-lights"><i></i><i></i><i></i></span>' +
+      '<span class="hero-scene-editor-app">' +
+      LP.brandMark("vscodium") +
+      "<span>VSCodium</span>" +
       "</span>" +
+      '<span class="hero-scene-editor-file">pickfoss.config.js</span>' +
       "</div>" +
-      '<div class="terminal-body">' +
-      '<span class="line note">' +
-      esc(t("home.terminalComment")) +
-      "</span>" +
-      '<span class="line"><span class="prompt">$ </span><span class="cmd">' +
-      esc(t("home.terminalInstall")) +
+      '<div class="hero-scene-editor">' +
+      '<div class="hero-scene-tabs"><span class="is-active">pickfoss.config.js</span><span>README.md</span></div>' +
+      '<div class="hero-scene-code">' +
+      sceneCode +
+      "</div>" +
+      '<div class="hero-scene-status"><span>main*</span><span>UTF-8 · LF</span></div>' +
+      "</div>" +
+      "</div>" +
+      '<span class="hero-scene-monitor-neck"></span>' +
+      '<span class="hero-scene-monitor-base"></span>' +
+      "</div>" +
+      '<div class="hero-scene-laptop">' +
+      '<div class="hero-scene-laptop-screen">' +
+      '<div class="hero-scene-laptop-bar">' +
+      '<span class="hero-scene-laptop-dots"><i></i><i></i><i></i></span>' +
+      '<span class="hero-scene-laptop-title">' +
+      LP.icon("terminal") +
+      "<span>" +
+      esc(t("home.sceneDistros", { n: distroCount })) +
       "</span></span>" +
-      '<span class="line note">' +
-      esc(t("home.terminalNote")) +
-      "</span>" +
       "</div>" +
+      '<div class="hero-scene-laptop-grid">' +
+      sceneDistros +
+      "</div>" +
+      "</div>" +
+      '<span class="hero-scene-laptop-base"></span>' +
+      "</div>" +
+      '<div class="hero-scene-phone">' +
+      '<div class="hero-scene-phone-screen">' +
+      '<span class="hero-scene-phone-widget">' +
+      '<span class="hero-scene-phone-widget-icon">' +
+      LP.icon("sparkles") +
+      "</span>" +
+      '<span class="hero-scene-phone-widget-copy"><strong>PickFOSS</strong><span>' +
+      esc(t("home.sceneApps", { n: appCount })) +
+      "</span></span>" +
+      "</span>" +
+      '<div class="hero-scene-phone-apps">' +
+      phoneApps +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      '<span class="hero-scene-roms">' +
+      '<img src="/assets/img/mobile/roms/lineageos/logo.webp" alt="" loading="eager" decoding="async" width="28" height="28">' +
+      '<img src="/assets/img/mobile/roms/grapheneos/logo.webp" alt="" loading="eager" decoding="async" width="28" height="28">' +
+      "<span>" +
+      esc(t("home.sceneRoms", { n: romCount })) +
+      "</span>" +
+      "</span>" +
+      '<span class="hero-scene-open">' +
+      LP.icon("shield-check") +
+      "<span>" +
+      esc(t("home.sceneOpen")) +
+      "</span>" +
+      "</span>" +
       "</div>" +
       '<a class="pardus-badge pardus-badge-hero" href="' + LP.routes.href("distro", "pardus", LP.i18n.lang) + '">' +
       '<span class="pardus-badge-logo">' +
-      '<img src="/assets/img/distros/pardus.svg" alt="" loading="lazy">' +
+      '<img src="/assets/img/distros/pardus.svg" alt="" loading="eager">' +
       "</span>" +
       '<span class="pardus-badge-copy">' +
       "<strong>" +
@@ -88,6 +192,7 @@ LP.pages.home = {
       "</span>" +
       LP.icon("arrow-right") +
       "</a>" +
+      "</div>" +
       "</div>" +
       "</div>" +
       "</div>" +

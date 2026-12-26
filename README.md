@@ -1,4 +1,4 @@
-# PickFOSS — Open Source & Linux Guide
+# PickFOSS — Open Source & Free Software Guide
 
 <p align="center">
   <a href="README.tr.md"><img src="https://img.shields.io/badge/README-T%C3%BCrk%C3%A7e-E30A17?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Türkçe README"></a>
@@ -8,7 +8,7 @@
 
 **Prefer Turkish?** Click the **Türkçe README** button above or open [README.tr.md](README.tr.md).
 
-PickFOSS is an independent guide to free and open source software and Linux. It speaks English and Turkish. Right now it covers 660 hand picked apps, 60 Linux distros with 60 installation guides, 18 software categories, 30 in-depth guides, a Linux chooser with a 10 question quick quiz and a 20 question detailed one, and a Mobile section with 16 custom ROMs, 324 supported phones, 600 open-source mobile apps in 12 categories and a 15 question ROM chooser. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
+PickFOSS is an independent guide to open source and free software, covering Linux distributions, custom ROMs and open-source apps. It speaks English and Turkish. Right now it covers 660 hand picked apps, 60 Linux distros with 60 installation guides, 18 software categories, 30 in-depth guides, a Linux chooser with a 10 question quick quiz and a 20 question detailed one, and a Mobile section with 16 custom ROMs, 324 supported phones, 600 open-source mobile apps in 12 categories and a 15 question ROM chooser. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
 
 The site is hosted on GitHub Pages and it's fully static. Every push to `main` rebuilds it, checks the output and deploys. Add a guide, an app or a distro and it gets its own prerendered page, sitemap entry, RSS item and schema.org data on the next build.
 

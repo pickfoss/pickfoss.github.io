@@ -203,8 +203,8 @@ LP.config = {
   name: "PickFOSS",
   siteUrl: "https://pickfoss.github.io",
   siteDescription: {
-    tr: "Bireylerden kamu kurumlarına ve devletlere kadar herkes için seçilmiş açık kaynak uygulamalar, doğrulanmış kurulum komutları ve bağımsızlık odaklı bir Linux rehberi.",
-    en: "Curated open-source applications, verified install commands, and an independence-focused Linux guide for everyone from individuals to public institutions and governments."
+    tr: "Bireylerden kamu kurumlarına ve devletlere kadar herkes için seçilmiş açık kaynak uygulamalar, doğrulanmış kurulum komutları ve bağımsızlık odaklı bir özgür yazılım rehberi.",
+    en: "Curated open-source applications, verified install commands, and an independence-focused free software guide for everyone from individuals to public institutions and governments."
   },
 
   featured: [

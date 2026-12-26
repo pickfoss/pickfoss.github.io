@@ -4,9 +4,9 @@ LP.data.setUi({
   tr: {
     meta: {
       home: {
-        title: "PickFOSS — Açık Kaynak ve Linux Rehberi",
+        title: "PickFOSS — Açık Kaynak ve Özgür Yazılım Rehberi",
         description:
-          "Bireylerden kamu kurumlarına ve devletlere kadar herkes için seçilmiş açık kaynak uygulamalar, doğrulanmış kurulum komutları ve bağımsızlık odaklı bir Linux rehberi."
+          "Bireylerden kamu kurumlarına ve devletlere kadar herkes için seçilmiş açık kaynak uygulamalar, doğrulanmış kurulum komutları ve bağımsızlık odaklı bir özgür yazılım rehberi."
       },
       categories: {
         title: "Kategoriler — PickFOSS",
@@ -115,7 +115,7 @@ LP.data.setUi({
     },
 
     home: {
-      eyebrow: "Açık kaynak ve dijital bağımsızlık rehberi",
+      eyebrow: "Açık kaynak ve özgür yazılım rehberi",
       title: "Özgür yazılımı seçmenin sade yolu.",
       lead:
         "Bireylerden kamu kurumlarına ve devletlere kadar herkes için seçilmiş açık kaynak uygulamalar; doğrulanmış kurulum komutları, kullanım notları ve karşılaştırılabilir künyelerle tek yerde.",
@@ -125,6 +125,10 @@ LP.data.setUi({
       terminalComment: "# Debian · resmî depo",
       terminalInstall: "sudo apt install libreoffice",
       terminalNote: "# 18 kategori, tek bir düzenli rehber",
+      sceneOpen: "Açık kaynak",
+      sceneDistros: "{n} dağıtım",
+      sceneRoms: "{n} ROM",
+      sceneApps: "{n} uygulama",
       statCategories: "kategori",
       statApps: "uygulama",
       statOpenSource: "açık kaynak",
@@ -472,7 +476,7 @@ LP.data.setUi({
         "PickFOSS, bireylerden kamu kurumlarına ve devletlere kadar herkesin açık kaynak yazılımı güvenle seçebilmesi için hazırlanan bağımsız ve küresel bir rehberdir.",
       introTitle: "Bu rehber nedir?",
       introP1:
-        "PickFOSS; Linux dağıtımlarında günlük işlerinizi görecek açık kaynak uygulamaları tek bir düzen içinde toplar. Her kayıt; kısa bir tanıtım, lisans bilgisi, resmî bağlantılar, dağıtıma göre kurulum komutları ve temel kullanım notları içerir.",
+        "PickFOSS; Linux dağıtımları, özel Android ROM'ları ve açık kaynak uygulamaları tek bir düzen içinde toplar. Her kayıt; kısa bir tanıtım, lisans bilgisi, resmî bağlantılar, kurulum komutları ve temel kullanım notları içerir.",
       introP2:
         "Amaç yeni bir paket deposu ya da mağaza oluşturmak değil; var olan, bakımı süren ve lisansı açık projeleri anlaşılır biçimde karşılaştırmak. Rehber; uygulama kataloğunun yanında dağıtım karşılaştırması, 10 ya da 20 soruluk dağıtım seçici ve Flathub destekli uygulama araması da sunar. Çevrimdışı da çalışır; tüm içerik ve arayüz dosyaları yereldir.",
       fossTitle: "Özgür yazılımın dört özgürlüğü",
@@ -745,7 +749,7 @@ LP.data.setUi({
       shareCardSubSimple: "10 soruluk hızlı test sonucu",
       shareCardSubDetailed: "20 soruluk detaylı test sonucu",
       shareCardFooter: "Sen de dene: pickfoss.github.io/chooser",
-      shareCardBrand: "PickFOSS — bağımsız açık kaynak ve Linux rehberi",
+      shareCardBrand: "PickFOSS — bağımsız açık kaynak ve özgür yazılım rehberi",
       shareCardMatch: "uyum",
       shareImageName: "pickfoss-linux-sonucum.png",
       promoTitle: "PickFOSS'u keşfedin",
@@ -1381,9 +1385,9 @@ LP.data.setUi({
   en: {
     meta: {
       home: {
-        title: "PickFOSS — Open Source & Linux Guide",
+        title: "PickFOSS — Open Source & Free Software Guide",
         description:
-          "Open-source applications curated for everyone from individuals to public institutions and governments, with verified install commands and an independence-focused Linux guide."
+          "Open-source applications curated for everyone from individuals to public institutions and governments, with verified install commands and an independence-focused free software guide."
       },
       categories: {
         title: "Categories — PickFOSS",
@@ -1491,7 +1495,7 @@ LP.data.setUi({
     },
 
     home: {
-      eyebrow: "Open source & digital independence guide",
+      eyebrow: "Open source & free software guide",
       title: "A clear way to choose free software.",
       lead:
         "Open-source applications curated for everyone from individuals to public institutions and governments, with verified install commands, usage notes, and consistent metadata in one place.",
@@ -1501,6 +1505,10 @@ LP.data.setUi({
       terminalComment: "# Debian · official repository",
       terminalInstall: "sudo apt install libreoffice",
       terminalNote: "# 18 categories, one orderly guide",
+      sceneOpen: "Open source",
+      sceneDistros: "{n} distros",
+      sceneRoms: "{n} ROMs",
+      sceneApps: "{n} apps",
       statCategories: "categories",
       statApps: "applications",
       statOpenSource: "open source",
@@ -1846,7 +1854,7 @@ LP.data.setUi({
         "PickFOSS is an independent, global guide that helps everyone from individuals to public institutions and governments choose open-source software with confidence.",
       introTitle: "What is this guide?",
       introP1:
-        "PickFOSS brings together open-source applications that cover everyday work on Linux distributions. Every entry includes a short summary, licence information, official links, distribution-specific install commands, and basic usage notes.",
+        "PickFOSS brings together Linux distributions, custom Android ROMs and open-source applications in one place. Every entry includes a short summary, licence information, official links, install commands, and basic usage notes.",
       introP2:
         "The goal is not to build another package repository or store, but to compare existing, maintained, openly licensed projects in a readable format. Alongside the app catalogue, the guide also offers a distribution comparison, a 10 or 20-question distro chooser, and Flathub-powered app search. It works offline too: all content and interface files are local.",
       fossTitle: "The four freedoms of free software",
@@ -2119,7 +2127,7 @@ LP.data.setUi({
       shareCardSubSimple: "Result of the 10-question quick quiz",
       shareCardSubDetailed: "Result of the 20-question detailed quiz",
       shareCardFooter: "Try it yourself: pickfoss.github.io/chooser",
-      shareCardBrand: "PickFOSS — independent open source and Linux guide",
+      shareCardBrand: "PickFOSS — independent open source and free software guide",
       shareCardMatch: "match",
       shareImageName: "pickfoss-linux-result.png",
       promoTitle: "Explore PickFOSS",

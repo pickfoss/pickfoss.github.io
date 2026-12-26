@@ -47,7 +47,7 @@ LP.seo = (function () {
   function shareImageAlt() {
     return lang() === "tr"
       ? "PickFOSS — Açık Kaynak ve Özgür Yazılım Rehberi"
-      : "PickFOSS — Independent open source and Linux guide";
+      : "PickFOSS — Open Source & Free Software Guide";
   }
 
   function siteName() {
