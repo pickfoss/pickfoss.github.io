@@ -3565,6 +3565,10 @@ input[type="search"]::-webkit-search-cancel-button {
   margin-top: 12px;
 }
 
+.why-prose + .why-benefits {
+  margin-top: 20px;
+}
+
 .why-subhead {
   display: flex;
   align-items: center;
@@ -4533,7 +4537,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 .why-pardus-badge {
-  margin-bottom: 14px;
+  margin-bottom: 22px;
 }
 
 .distros-pardus-badge {
@@ -5222,11 +5226,11 @@ input[type="search"]::-webkit-search-cancel-button {
 .articles-page {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 24px;
 }
 
 .articles-page .articles-cta {
-  margin-top: 8px;
+  margin-top: 20px;
 }
 
 .articles-cta-actions {
@@ -6631,7 +6635,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .articles-controls {
   display: grid;
   gap: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .articles-search-field {
