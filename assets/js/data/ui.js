@@ -6,7 +6,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Açık Kaynak ve Özgür Yazılım Rehberi",
         description:
-          "Bireylerden kamu kurumlarına ve devletlere kadar herkes için seçilmiş açık kaynak uygulamalar, doğrulanmış kurulum komutları ve bağımsızlık odaklı bir özgür yazılım rehberi."
+          "PickFOSS — bağımsız, iki dilli (İngilizce/Türkçe) bir özgür ve açık kaynak yazılım ve Linux dağıtımları rehberi. 550+ seçilmiş uygulama, 60 dağıtım, yazılım kategorileri, ayrıntılı rehberler ve etkileşimli bir Linux seçiciyi doğrulanmış kurulum komutları ve güvenle açık kaynağa geçmeniz için pratik ipuçlarıyla keşfedin."
       },
       categories: {
         title: "Kategoriler — PickFOSS",
@@ -1387,7 +1387,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Open Source & Free Software Guide",
         description:
-          "Open-source applications curated for everyone from individuals to public institutions and governments, with verified install commands and an independence-focused free software guide."
+          "PickFOSS — an independent, bilingual (English/Turkish) guide to free and open-source software and Linux distributions. Discover 550+ curated apps, 60 distros, software categories, in-depth guides and an interactive Linux chooser, with verified install commands and practical tips to switch to open source with confidence."
       },
       categories: {
         title: "Categories — PickFOSS",
