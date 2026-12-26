@@ -1,26 +1,26 @@
 window.LP.data.addDevelopers([
   {
-    name: "Kuzey Çolak",
+    name: "Kuzey Ç.",
     initials: "KÇ",
     role: { tr: "Proje Üyesi", en: "Project Member" }
   },
   {
-    name: "Tuğra Karakaş",
+    name: "Tuğra K.",
     initials: "TK",
     role: { tr: "Proje Üyesi", en: "Project Member" }
   },
   {
-    name: "Çınar Yılmaz",
+    name: "Çınar Y.",
     initials: "ÇY",
     role: { tr: "Proje Üyesi", en: "Project Member" }
   },
   {
-    name: "Hüseyin Mert Korkmaz",
-    initials: "HMK",
+    name: "Mert Y.",
+    initials: "MY",
     role: { tr: "Proje Üyesi", en: "Project Member" }
   },
   {
-    name: "Mikail Çırak",
+    name: "Mikail Ç.",
     initials: "MÇ",
     role: { tr: "Proje Üyesi", en: "Project Member" }
   }
