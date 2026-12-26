@@ -3101,3 +3101,255 @@ window.LP.data.addApps([
     }
   }
 ]);
+
+window.LP.data.addApps([
+  {
+    "id": "freetube",
+    "categoryId": "multimedia",
+    "subcategoryId": "players",
+    "name": "FreeTube",
+    "license": "AGPL-3.0-or-later",
+    "url": "https://freetubeapp.io/",
+    "tags": [
+      "Video",
+      "YouTube",
+      "Gizlilik"
+    ],
+    "summary": {
+      "tr": "Reklamları engelleyen ve hesap gerektirmeyen, gizlilik odaklı açık kaynak YouTube masaüstü istemcisi.",
+      "en": "Privacy-focused open-source desktop YouTube client that blocks ads and works without an account."
+    },
+    "description": {
+      "tr": "FreeTube, YouTube videolarını reklam ve izleyici takibi olmadan izlemenizi sağlar. Abonelikler, oynatma listeleri ve yerel veri depolama sunar; isteğe bağlı olarak yerel API veya Invidious ön yüzleriyle çalışabilir.",
+      "en": "FreeTube lets you watch YouTube videos without ads or tracking. It supports subscriptions, playlists and local data storage, and can optionally use the local API or Invidious instances."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.freetubeapp.FreeTube",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.freetubeapp.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açıp arama çubuğundan video veya kanal arayın.",
+          "Aboneliklerinizi içe aktarmak için Ayarlar bölümündeki içe aktarma seçeneklerini kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.freetubeapp.FreeTube",
+            "desc": "FreeTube'u başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and search for a video or channel from the search bar.",
+          "Use the import options in Settings to bring in your subscriptions."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.freetubeapp.FreeTube",
+            "desc": "Starts FreeTube"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "rhythmbox",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Rhythmbox",
+    "license": "GPL-2.0-or-later",
+    "url": "https://gnome.pages.gitlab.gnome.org/rhythmbox/",
+    "tags": [
+      "Müzik",
+      "Çalar",
+      "GNOME"
+    ],
+    "summary": {
+      "tr": "GNOME masaüstüyle bütünleşik, müzik kitaplığınızı yönetip çalabilen açık kaynak medya oynatıcı.",
+      "en": "Open-source music player integrated with the GNOME desktop for managing and playing your library."
+    },
+    "description": {
+      "tr": "Rhythmbox; yerel müzik kitaplığınızı tarar, albüm kapağı ve meta verileri gösterir, çalma listeleri oluşturmanıza izin verir. Podcast ve internet radyosu desteği de sunar.",
+      "en": "Rhythmbox scans your local music library, displays album art and metadata, and lets you create playlists. It also supports podcasts and internet radio."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install rhythmbox",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install rhythmbox",
+        "hint": "dnf"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Rhythmbox3",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gnome.pages.gitlab.gnome.org/rhythmbox/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Müzik klasörünüzü kitaplığa ekleyin.",
+          "Podcast eklemek için sol menüdeki Podcastler bölümünü kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "rhythmbox",
+            "desc": "Rhythmbox'u başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Add your music folder to the library.",
+          "Use the Podcasts section in the sidebar to add podcast feeds."
+        ],
+        "tips": [
+          {
+            "cmd": "rhythmbox",
+            "desc": "Starts Rhythmbox"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pitivi",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "Pitivi",
+    "license": "LGPL-2.0-or-later",
+    "url": "https://www.pitivi.org/",
+    "tags": [
+      "Video",
+      "Kurgu",
+      "GStreamer"
+    ],
+    "summary": {
+      "tr": "GStreamer tabanlı, basit ve sezgisel arayüze sahip açık kaynak video kurgu programı.",
+      "en": "Open-source video editor built on GStreamer with a simple, intuitive interface."
+    },
+    "description": {
+      "tr": "Pitivi; kesme, birleştirme, geçiş ve efektler gibi temel kurgu işlerini kolay bir zaman çizelgesiyle yapmanızı sağlar. GNOME masaüstüyle uyumludur ve GStreamer'nin geniş biçim desteğini kullanır.",
+      "en": "Pitivi lets you handle basic editing tasks such as cutting, joining, transitions and effects with an easy timeline. It integrates with the GNOME desktop and uses GStreamer's broad format support."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install pitivi",
+        "hint": "apt"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.pitivi.Pitivi",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.pitivi.org/manual/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Yeni bir proje oluşturup medya dosyalarınızı içe aktarın.",
+          "Klipleri zaman çizelgesine sürükleyip kesme ve geçişleri ekleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "pitivi",
+            "desc": "Pitivi'yi başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Create a new project and import your media files.",
+          "Drag clips to the timeline and add cuts and transitions."
+        ],
+        "tips": [
+          {
+            "cmd": "pitivi",
+            "desc": "Starts Pitivi"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mkvtoolnix",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "MKVToolNix",
+    "license": "GPL-2.0",
+    "url": "https://mkvtoolnix.download/",
+    "tags": [
+      "Video",
+      "Kapsayıcı",
+      "MKV"
+    ],
+    "summary": {
+      "tr": "MKV ve diğer medya kapsayıcılarını incelemek, düzenlemek, birleştirmek ve dönüştürmek için açık kaynak araç seti.",
+      "en": "Open-source toolkit for inspecting, editing, merging and remuxing MKV and other media containers."
+    },
+    "description": {
+      "tr": "MKVToolNix; video ve ses akışlarını yeniden kodlamadan farklı kapsayıcılara taşımanızı, altyazı eklemenizi, bölümleri düzenlemenizi ve dosyaları birleştirmenizi sağlar. mkvtoolnix-gui grafik arayüz sunar.",
+      "en": "MKVToolNix lets you remux video and audio streams into different containers without re-encoding, add subtitles, edit chapters and merge files. The mkvtoolnix-gui package provides a graphical interface."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install mkvtoolnix-gui",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install mkvtoolnix-gui",
+        "hint": "dnf"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.bunkus.mkvtoolnix-gui",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://mkvtoolnix.download/doc/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Dosyaları sürükleyip bırakarak akışları ve altyazıları inceleyin.",
+          "İstediğiniz düzenlemeleri yapıp çıktı dosyasını kaydedin."
+        ],
+        "tips": [
+          {
+            "cmd": "mkvmerge --version",
+            "desc": "Kurulu MKVToolNix sürümünü gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Drag and drop files to inspect streams and subtitles.",
+          "Make the desired edits and save the output file."
+        ],
+        "tips": [
+          {
+            "cmd": "mkvmerge --version",
+            "desc": "Shows the installed MKVToolNix version"
+          }
+        ]
+      }
+    }
+  }
+]);

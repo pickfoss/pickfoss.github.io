@@ -10586,6 +10586,24 @@ LP.data.addMobileApps([
   "featured": false
  },
  {
+  "id": "io-ente-photos-fdroid",
+  "package": "io.ente.photos.fdroid",
+  "name": "Ente Photos",
+  "nameTr": "Ente Photos",
+  "categoryId": "photo",
+  "summary": {
+   "tr": "Uçtan uca şifreli yedekleme ve albüm senkronizasyonu sunan açık kaynak fotoğraf uygulaması.",
+   "en": "Open-source photos app with end-to-end encrypted backup and album sync."
+  },
+  "license": "AGPL-3.0-only",
+  "source": "https://github.com/ente-io/ente",
+  "website": "https://ente.com",
+  "fdroid": "https://f-droid.org/packages/io.ente.photos.fdroid/",
+  "icon": "/assets/img/mobile/apps/io-ente-photos-fdroid.webp",
+  "lastUpdated": "2026-12-20",
+  "featured": false
+ },
+ {
   "id": "app-alextran-immich",
   "package": "app.alextran.immich",
   "name": "Immich",

@@ -2193,3 +2193,118 @@ window.LP.data.addApps([
     }
   }
 ]);
+
+window.LP.data.addApps([
+  {
+    "id": "appflowy",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "AppFlowy",
+    "license": "AGPL-3.0-only",
+    "url": "https://appflowy.io/",
+    "tags": [
+      "Not",
+      "Proje yönetimi",
+      "Kendi sunucun"
+    ],
+    "summary": {
+      "tr": "Notlar, görevler ve projeleri tek yerde yönetmenizi sağlayan açık kaynak, kendi sunucunuza kurulabilen Notion alternatifi.",
+      "en": "Open-source, self-hostable Notion alternative for managing notes, tasks and projects in one place."
+    },
+    "description": {
+      "tr": "AppFlowy; belge düzenleme, pano görünümü, takvim ve veritabanı tablolarıyla esnek çalışma alanları oluşturur. Yerel çalışabilir veya kendi sunucunuzda barındırarak ekiplerle iş birliği yapabilirsiniz.",
+      "en": "AppFlowy lets you build flexible workspaces with documents, board views, calendars and database grids. It can run locally or be self-hosted for team collaboration."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.appflowy.AppFlowy",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://appflowy.com/docs",
+    "usage": {
+      "tr": {
+        "steps": [
+          "İlk açılışta çalışma alanı oluşturun.",
+          "Yeni sayfalar ekleyip pano, takvim veya tablo görünümlerine geçin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.appflowy.AppFlowy",
+            "desc": "AppFlowy'yi başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Create a workspace on first launch.",
+          "Add new pages and switch between board, calendar or grid views."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.appflowy.AppFlowy",
+            "desc": "Starts AppFlowy"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "notesnook",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Notesnook",
+    "license": "GPL-3.0-or-later",
+    "url": "https://notesnook.com/",
+    "tags": [
+      "Not",
+      "Gizlilik",
+      "Uçtan uca şifreleme"
+    ],
+    "summary": {
+      "tr": "Uçtan uca şifreli, açık kaynak not alma ve günlük tutma uygulamasının masaüstü istemcisi.",
+      "en": "Desktop client for the open-source, end-to-end encrypted note-taking and journaling app."
+    },
+    "description": {
+      "tr": "Notesnook; notlar, kontrol listeleri ve ekleri uçtan uca şifreleyerek cihazlar arasında eşitler. Çevrimdışı çalışabilir ve isteğe bağlı olarak kendi barındırdığınız sunucuya bağlanabilir.",
+      "en": "Notesnook encrypts notes, checklists and attachments end to end and syncs them across devices. It works offline and can optionally connect to a server you host yourself."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.notesnook.Notesnook",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.notesnook.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Hesap oluşturup notlarınızı yazmaya başlayın.",
+          "Dilediğiniz not defterlerini oluşturup etiketlerle düzenleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.notesnook.Notesnook",
+            "desc": "Notesnook'u başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Create an account and start writing notes.",
+          "Create notebooks and organise them with tags."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.notesnook.Notesnook",
+            "desc": "Starts Notesnook"
+          }
+        ]
+      }
+    }
+  }
+]);

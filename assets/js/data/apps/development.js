@@ -2832,3 +2832,67 @@ window.LP.data.addApps([
     }
   }
 ]);
+
+window.LP.data.addApps([
+  {
+    "id": "thonny",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Thonny",
+    "license": "MIT",
+    "url": "https://thonny.org/",
+    "tags": [
+      "Python",
+      "IDE",
+      "Eğitim"
+    ],
+    "summary": {
+      "tr": "Yeni başlayanlar için tasarlanmış, Python öğrenmeyi ve hata ayıklamayı kolaylaştıran açık kaynak geliştirme ortamı.",
+      "en": "Open-source Python IDE designed for beginners that makes learning and debugging easier."
+    },
+    "description": {
+      "tr": "Thonny; basit bir arayüz, adım adım hata ayıklayıcı ve değişken görüntüleyiciyle Python programlamayı öğrenmeyi kolaylaştırır. Mikrodenetleyici desteğiyle ESP32 ve Raspberry Pi Pico gibi kartlarda da kullanılabilir.",
+      "en": "Thonny makes learning Python easier with a simple interface, a step-by-step debugger and a variable viewer. With microcontroller support it also works with boards such as ESP32 and Raspberry Pi Pico."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.thonny.Thonny",
+        "hint": "flatpak"
+      },
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install thonny",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/thonny/thonny/wiki",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Yeni bir Python dosyası açıp kodunuzu yazın.",
+          "Çalıştırmak için F5 tuşunu, adım adım izlemek için hata ayıklama düğmesini kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "thonny",
+            "desc": "Thonny'yi başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open a new Python file and write your code.",
+          "Press F5 to run it or use the debug button to step through it."
+        ],
+        "tips": [
+          {
+            "cmd": "thonny",
+            "desc": "Starts Thonny"
+          }
+        ]
+      }
+    }
+  }
+]);

@@ -51,12 +51,12 @@
 
   <text x="112" y="290" class="sans" font-size="44" font-weight="800" fill="#1f251c" letter-spacing="-1.4">Open Source &amp;</text>
   <text x="112" y="342" class="sans" font-size="44" font-weight="800" fill="#1f6a5b" letter-spacing="-1.4">Free Software Guide.</text>
-  <text x="112" y="388" class="sans" font-size="19" font-weight="500" fill="#3d4637">666 open-source apps, 60 Linux distributions,</text>
+  <text x="112" y="388" class="sans" font-size="19" font-weight="500" fill="#3d4637">680 open-source apps, 60 Linux distributions,</text>
   <text x="112" y="416" class="sans" font-size="19" font-weight="500" fill="#3d4637">verified install commands and detailed guides.</text>
 
   <g class="sans" font-size="14.5" font-weight="700">
     <rect x="112" y="448" width="172" height="40" rx="20" fill="#e7f0ea" stroke="#1f6a5b" stroke-width="1.5"/>
-    <text x="198" y="474" text-anchor="middle" fill="#154f45">666 apps</text>
+    <text x="198" y="474" text-anchor="middle" fill="#154f45">680 apps</text>
     <rect x="294" y="448" width="140" height="40" rx="20" fill="#f3ead5" stroke="#b5a67e" stroke-width="1.5"/>
     <text x="364" y="474" text-anchor="middle" fill="#1f251c">60 distros</text>
     <rect x="444" y="448" width="140" height="40" rx="20" fill="#f3ead5" stroke="#b5a67e" stroke-width="1.5"/>
@@ -75,7 +75,7 @@
     <text x="198" y="29" text-anchor="middle" class="mono" font-size="13" fill="#a9b8ae">pickfoss — zsh</text>
 
     <g class="mono" font-size="14.5">
-      <text x="26" y="94" fill="#8fa397"># 666 apps, one guide</text>
+      <text x="26" y="94" fill="#8fa397"># 680 apps, one guide</text>
       <text x="26" y="134" fill="#f3c17b">$</text>
       <text x="46" y="134" fill="#fbf6e8">sudo apt install libreoffice</text>
       <text x="26" y="174" fill="#f3c17b">$</text>

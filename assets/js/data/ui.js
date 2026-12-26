@@ -6,7 +6,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Açık Kaynak ve Özgür Yazılım Rehberi",
         description:
-          "PickFOSS — bağımsız, iki dilli (İngilizce/Türkçe) bir açık kaynak ve özgür yazılım rehberi. 666 seçilmiş uygulama, 60 Linux dağıtımı ve kurulum rehberi, 16 özel Android ROM'u, 324 desteklenen telefon, 639 mobil uygulama, ayrıntılı yazılar, Linux ve ROM seçicileri ile doğrulanmış kurulum komutlarını tek yerde keşfedin."
+          "PickFOSS — bağımsız, iki dilli (İngilizce/Türkçe) bir açık kaynak ve özgür yazılım rehberi. 680 seçilmiş uygulama, 60 Linux dağıtımı ve kurulum rehberi, 16 özel Android ROM'u, 324 desteklenen telefon, 640 mobil uygulama, ayrıntılı yazılar, Linux ve ROM seçicileri ile doğrulanmış kurulum komutlarını tek yerde keşfedin."
       },
       categories: {
         title: "Kategoriler — PickFOSS",
@@ -16,7 +16,7 @@ LP.data.setUi({
       apps: {
         title: "Uygulamalar — PickFOSS",
         description:
-          "666 açık kaynak uygulamayı 18 kategoride ara, filtrele ve doğrulanmış kurulum komutlarıyla incele."
+          "680 açık kaynak uygulamayı 18 kategoride ara, filtrele ve doğrulanmış kurulum komutlarıyla incele."
       },
       about: {
         title: "Hakkında — PickFOSS",
@@ -597,7 +597,7 @@ LP.data.setUi({
       featureSearchLink: "Uygulama ara",
       featureMobileLink: "Mobil bölümüne git",
       featureMobileAppsLink: "Mobil uygulamalara git",
-      mobileMeta: "16 ROM · 324 telefon · 639 mobil uygulama",
+      mobileMeta: "16 ROM · 324 telefon · 640 mobil uygulama",
       whyMoreTitle: "Açık kaynak ve Linux daha ayrıntılı",
       whyMoreText:
         "Açık kaynağın neden önemli olduğunu, Linux'un nasıl çalıştığını, kamu kurumlarından devletlere kadar neden bağımsızlık sağladığını, Pardus'un kamu sektöründeki örnek rolünü ve yeni başlayanlar için dağıtım önerilerini ayrı bir sayfada adım adım anlattık.",
@@ -1546,7 +1546,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Open Source & Free Software Guide",
         description:
-          "PickFOSS — an independent, bilingual (English/Turkish) guide to open-source and free software. Explore 666 curated apps, 60 Linux distributions with install guides, 16 custom Android ROMs, 324 supported phones, 639 mobile apps, in-depth articles, and Linux and ROM choosers with verified install commands."
+          "PickFOSS — an independent, bilingual (English/Turkish) guide to open-source and free software. Explore 680 curated apps, 60 Linux distributions with install guides, 16 custom Android ROMs, 324 supported phones, 640 mobile apps, in-depth articles, and Linux and ROM choosers with verified install commands."
       },
       categories: {
         title: "Categories — PickFOSS",
@@ -1556,7 +1556,7 @@ LP.data.setUi({
       apps: {
         title: "Apps — PickFOSS",
         description:
-          "Search 666 open-source applications across 18 categories and explore them with verified install commands."
+          "Search 680 open-source applications across 18 categories and explore them with verified install commands."
       },
       about: {
         title: "About — PickFOSS",
@@ -2112,7 +2112,7 @@ LP.data.setUi({
         "If you notice a missing application, an outdated command, or a broken link, you can get in touch with the project team. Corrections are checked against the distribution's official documentation before publication.",
       feature1Title: "Application guide",
       feature1Text:
-        "666 open-source applications across eighteen categories, each with a summary, licence, official links, distribution-specific install commands, and usage notes.",
+        "680 open-source applications across eighteen categories, each with a summary, licence, official links, distribution-specific install commands, and usage notes.",
       feature2Title: "Distribution comparison",
       feature2Text:
         "Sixty Linux distributions with their base, package manager, desktop environment, ease of use, and who they suit in one place.",
@@ -2134,7 +2134,7 @@ LP.data.setUi({
       featureSearchLink: "Search apps",
       featureMobileLink: "Go to the Mobile section",
       featureMobileAppsLink: "Go to mobile apps",
-      mobileMeta: "16 ROMs · 324 phones · 639 mobile apps",
+      mobileMeta: "16 ROMs · 324 phones · 640 mobile apps",
       whyMoreTitle: "Open source and Linux in more depth",
       whyMoreText:
         "We explain why open source matters, how Linux works, how it enables independence from public institutions to governments, where Pardus fits as a public-sector example, and which distributions suit newcomers, step by step on a separate page.",

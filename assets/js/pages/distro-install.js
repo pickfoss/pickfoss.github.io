@@ -879,11 +879,11 @@ LP.pages.distroinstall = (function () {
       title: tt("Kurulumdan sonra ne kuracağınıza karar verin", "Decide what to install after the setup"),
       text: tt(
         canUseFlatpak(distro, guide)
-          ? "PickFOSS uygulama aramasında 666'tan fazla açık kaynak uygulamanın kurulum komutlarını ve Flathub karşılıklarını bulabilirsiniz. Flatpak kurulu değilse dağıtımınızın paket yöneticisiyle ekleyebilirsiniz."
-          : "PickFOSS uygulama aramasında 666'tan fazla açık kaynak uygulamanın kurulum komutlarını ve açık kaynak alternatiflerini bulabilirsiniz.",
+          ? "PickFOSS uygulama aramasında 680'tan fazla açık kaynak uygulamanın kurulum komutlarını ve Flathub karşılıklarını bulabilirsiniz. Flatpak kurulu değilse dağıtımınızın paket yöneticisiyle ekleyebilirsiniz."
+          : "PickFOSS uygulama aramasında 680'tan fazla açık kaynak uygulamanın kurulum komutlarını ve açık kaynak alternatiflerini bulabilirsiniz.",
         canUseFlatpak(distro, guide)
-          ? "PickFOSS app search lets you look up install commands and Flathub equivalents for more than 666 open-source applications. If Flatpak is not installed, add it with your distribution's package manager."
-          : "PickFOSS app search lets you look up install commands and open-source alternatives for more than 666 open-source applications."
+          ? "PickFOSS app search lets you look up install commands and Flathub equivalents for more than 680 open-source applications. If Flatpak is not installed, add it with your distribution's package manager."
+          : "PickFOSS app search lets you look up install commands and open-source alternatives for more than 680 open-source applications."
       ),
       actions: ctaActions
     });

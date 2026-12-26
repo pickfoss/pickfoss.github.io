@@ -2432,3 +2432,352 @@ window.LP.data.addApps([
     }
   }
 ]);
+
+window.LP.data.addApps([
+  {
+    "id": "mattermost-desktop",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Mattermost",
+    "license": "Apache-2.0",
+    "url": "https://mattermost.com/",
+    "tags": [
+      "Ekip iletişimi",
+      "Sohbet",
+      "Kendi sunucun"
+    ],
+    "summary": {
+      "tr": "Kendi sunucunuzda barındırabileceğiniz açık kaynak ekip mesajlaşma ve iş birliği platformunun masaüstü istemcisi.",
+      "en": "Desktop client for the open-source team messaging and collaboration platform you can self-host."
+    },
+    "description": {
+      "tr": "Mattermost; kanallar, doğrudan mesajlar, dosya paylaşımı ve video görüşmeleri sunan Slack benzeri bir ekip iletişim aracıdır. Şirket içi ağda veya bulutta kendi sunucunuza kurulabilir; masaüstü istemcisi bildirimleri ve birden fazla hesabı destekler.",
+      "en": "Mattermost is a Slack-style team communication tool with channels, direct messages, file sharing and video calls. It can be self-hosted on-premises or in the cloud, and the desktop client supports notifications and multiple accounts."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.mattermost.Desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.mattermost.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açıp sunucu adresinizi girin ve hesabınızla giriş yapın.",
+          "Birden fazla ekip için hesap ekleyebilir, bildirim tercihlerini ayarlardan yönetebilirsiniz."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.mattermost.Desktop",
+            "desc": "Mattermost masaüstü istemcisini başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app, enter your server address and sign in with your account.",
+          "You can add accounts for multiple teams and manage notification preferences in the settings."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.mattermost.Desktop",
+            "desc": "Starts the Mattermost desktop client"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "rocketchat-desktop",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Rocket.Chat",
+    "license": "MIT",
+    "url": "https://rocket.chat/",
+    "tags": [
+      "Ekip iletişimi",
+      "Sohbet",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Kendi sunucunuza kurulabilen açık kaynak sohbet ve iş birliği platformunun resmî masaüstü istemcisi.",
+      "en": "Official desktop client for the open-source, self-hostable chat and collaboration platform."
+    },
+    "description": {
+      "tr": "Rocket.Chat; kanallar, özel gruplar, dosya paylaşımı, sesli ve görüntülü görüşme ile uygulama entegrasyonları sunar. Masaüstü istemcisi birden çok sunucuya bağlanabilir ve bildirimleri destekler.",
+      "en": "Rocket.Chat offers channels, private groups, file sharing, voice and video calls and app integrations. The desktop client can connect to multiple servers and supports notifications."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub chat.rocket.RocketChat",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.rocket.chat/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Sunucu adresinizi girip hesabınızla giriş yapın.",
+          "Birden fazla çalışma alanını tek uygulamadan yönetebilirsiniz."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run chat.rocket.RocketChat",
+            "desc": "Rocket.Chat masaüstü istemcisini başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Enter your server address and sign in with your account.",
+          "You can manage multiple workspaces from a single app."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run chat.rocket.RocketChat",
+            "desc": "Starts the Rocket.Chat desktop client"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "jitsi-meet",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Jitsi Meet",
+    "license": "Apache-2.0",
+    "url": "https://jitsi.org/",
+    "tags": [
+      "Görüntülü görüşme",
+      "Toplantı",
+      "Uçtan uca şifreleme"
+    ],
+    "summary": {
+      "tr": "Hesap gerektirmeden görüntülü toplantı yapabileceğiniz açık kaynak Jitsi Meet için masaüstü istemcisi.",
+      "en": "Desktop client for Jitsi Meet, the open-source video conferencing service you can join without an account."
+    },
+    "description": {
+      "tr": "Jitsi Meet; tarayıcıdan veya masaüstü uygulamasından hızlıca görüntülü görüşme başlatmanızı sağlar. Kendi Jitsi sunucunuza bağlanabilir, toplantı bağlantılarını paylaşabilir ve ekran paylaşımı yapabilirsiniz.",
+      "en": "Jitsi Meet lets you start video meetings quickly from a browser or desktop app. You can connect to your own Jitsi server, share meeting links and present your screen."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.jitsi.jitsi-meet",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://jitsi.github.io/handbook/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Yeni bir toplantı başlatın veya toplantı bağlantısını açın.",
+          "Katılımcılara bağlantıyı paylaşın; görüşme öncesi kamera ve mikrofon izinlerini kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.jitsi.jitsi-meet",
+            "desc": "Jitsi Meet masaüstü uygulamasını başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start a new meeting or open a meeting link.",
+          "Share the link with participants and check camera and microphone permissions before joining."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.jitsi.jitsi-meet",
+            "desc": "Starts the Jitsi Meet desktop app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zulip",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Zulip",
+    "license": "Apache-2.0",
+    "url": "https://zulip.com/apps/",
+    "tags": [
+      "Ekip iletişimi",
+      "Sohbet",
+      "Konu bazlı"
+    ],
+    "summary": {
+      "tr": "Konu başlıklarına göre düzenlenen kanallarıyla öne çıkan açık kaynak ekip sohbeti uygulamasının masaüstü istemcisi.",
+      "en": "Desktop client for the open-source team chat app known for topic-based threading in every channel."
+    },
+    "description": {
+      "tr": "Zulip, mesajları konu başlıkları altında gruplayarak kalabalık ekiplerde takibi kolaylaştırır. Kendi sunucunuza kurabilir veya barındırılan hizmeti kullanabilirsiniz; masaüstü istemcisi bildirimleri ve çoklu hesapları destekler.",
+      "en": "Zulip groups messages under topics to make large teams easier to follow. You can self-host it or use the hosted service, and the desktop client supports notifications and multiple accounts."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.zulip.Zulip",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://zulip.com/help/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kuruluşunuzun Zulip adresini girip giriş yapın.",
+          "Bildirimleri ve hesap tercihlerini ayarlardan düzenleyebilirsiniz."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.zulip.Zulip",
+            "desc": "Zulip masaüstü istemcisini başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Enter your organization's Zulip URL and sign in.",
+          "You can adjust notifications and account preferences in the settings."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.zulip.Zulip",
+            "desc": "Starts the Zulip desktop client"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gajim",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Gajim",
+    "license": "GPL-3.0-only",
+    "url": "https://gajim.org/",
+    "tags": [
+      "XMPP",
+      "Mesajlaşma",
+      "Şifreleme"
+    ],
+    "summary": {
+      "tr": "XMPP/Jabber ağı üzerinden şifreli anlık mesajlaşma ve dosya paylaşımı sunan açık kaynak istemci.",
+      "en": "Open-source XMPP/Jabber client offering encrypted instant messaging and file sharing."
+    },
+    "description": {
+      "tr": "Gajim, XMPP protokolüyle çalışan hafif bir masaüstü mesajlaşma istemcisidir. OMEMO ve OpenPGP ile uçtan uca şifreleme, grup sohbetleri, dosya aktarımı ve eklenti desteği sunar.",
+      "en": "Gajim is a lightweight desktop messaging client for the XMPP protocol. It offers end-to-end encryption with OMEMO and OpenPGP, group chats, file transfer and plugins."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gajim",
+        "hint": "apt"
+      },
+      {
+        "label": "Fedora",
+        "cmd": "sudo dnf install gajim",
+        "hint": "dnf"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gajim.Gajim",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gajim.org/docs/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Hesap ekleyip XMPP sunucu adresinizi ve kullanıcı bilgilerinizi girin.",
+          "Uçtan uca şifreleme için OMEMO eklentisini etkinleştirin."
+        ],
+        "tips": [
+          {
+            "cmd": "gajim",
+            "desc": "Gajim'i başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Add an account with your XMPP server address and credentials.",
+          "Enable the OMEMO plugin for end-to-end encryption."
+        ],
+        "tips": [
+          {
+            "cmd": "gajim",
+            "desc": "Starts Gajim"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "proton-mail",
+    "categoryId": "internet",
+    "subcategoryId": "email",
+    "name": "Proton Mail",
+    "license": "GPL-3.0",
+    "url": "https://proton.me/mail",
+    "tags": [
+      "E-posta",
+      "Gizlilik",
+      "Şifreleme"
+    ],
+    "summary": {
+      "tr": "Proton'un uçtan uca şifreli e-posta hizmetine masaüstünden erişim sağlayan resmî istemci.",
+      "en": "Official desktop client for Proton's end-to-end encrypted email service."
+    },
+    "description": {
+      "tr": "Proton Mail masaüstü uygulaması, Proton hesabınızdaki e-postaları şifreli olarak yönetmenizi sağlar. Takvim ve kişilerle birlikte çalışır; Linux, Windows ve macOS için resmî olarak sunulur.",
+      "en": "The Proton Mail desktop app lets you manage your Proton emails with end-to-end encryption. It works alongside calendar and contacts and is officially available for Linux, Windows and macOS."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub me.proton.Mail",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://proton.me/support/mail",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Proton hesabınızla giriş yapın.",
+          "Ek güvenlik için iki adımlı doğrulamayı ve kurtarma yöntemlerinizi etkinleştirin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run me.proton.Mail",
+            "desc": "Proton Mail masaüstü uygulamasını başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Sign in with your Proton account.",
+          "Enable two-factor authentication and recovery methods for extra security."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run me.proton.Mail",
+            "desc": "Starts the Proton Mail desktop app"
+          }
+        ]
+      }
+    }
+  }
+]);

@@ -37,7 +37,7 @@ LP.data.extendUi({
    },
    "mobileapps": {
     "title": "Mobil Uygulamalar — PickFOSS",
-    "description": "F-Droid ve resmi kaynaklardan seçilmiş 639 açık kaynak Android uygulaması; 12 kategori, lisans ve kaynak bilgileri."
+    "description": "F-Droid ve resmi kaynaklardan seçilmiş 640 açık kaynak Android uygulaması; 12 kategori, lisans ve kaynak bilgileri."
    },
    "mobileapp": {
     "title": "Mobil Uygulama — PickFOSS",
@@ -686,7 +686,7 @@ LP.data.extendUi({
    },
    "apps": {
     "title": "Mobil Uygulamalar",
-    "lead": "F-Droid ve resmi kaynaklardan seçilmiş 639 açık kaynak Android uygulaması: 12 kategoride gizlilik, iletişim, multimedya, üretkenlik, sistem, yaşam, oyun, eğitim, finans, haber, temalar ve fotoğraf araçları.",
+    "lead": "F-Droid ve resmi kaynaklardan seçilmiş 640 açık kaynak Android uygulaması: 12 kategoride gizlilik, iletişim, multimedya, üretkenlik, sistem, yaşam, oyun, eğitim, finans, haber, temalar ve fotoğraf araçları.",
     "filterLabel": "Uygulama filtrele",
     "searchPlaceholder": "Uygulama veya açıklama ara...",
     "all": "Tümü",
@@ -754,7 +754,7 @@ LP.data.extendUi({
    },
    "mobileapps": {
     "title": "Mobile Apps — PickFOSS",
-    "description": "639 selected open-source Android apps from F-Droid and official sources across 12 categories with licences and source links."
+    "description": "640 selected open-source Android apps from F-Droid and official sources across 12 categories with licences and source links."
    },
    "mobileapp": {
     "title": "Mobile App — PickFOSS",
@@ -1403,7 +1403,7 @@ LP.data.extendUi({
    },
    "apps": {
     "title": "Mobile Apps",
-    "lead": "639 selected open-source Android apps from F-Droid and official sources across 12 categories: privacy, communication, multimedia, productivity, system, life, games, education, finance, news, themes and photo tools.",
+    "lead": "640 selected open-source Android apps from F-Droid and official sources across 12 categories: privacy, communication, multimedia, productivity, system, life, games, education, finance, news, themes and photo tools.",
     "filterLabel": "Filter apps",
     "searchPlaceholder": "Search app or description...",
     "all": "All",

@@ -2673,3 +2673,62 @@ window.LP.data.addApps([
     }
   }
 ]);
+
+window.LP.data.addApps([
+  {
+    "id": "proton-pass",
+    "categoryId": "privacy",
+    "subcategoryId": "passwords",
+    "name": "Proton Pass",
+    "license": "GPL-3.0",
+    "url": "https://proton.me/pass",
+    "tags": [
+      "Parola yöneticisi",
+      "Geçiş anahtarı",
+      "Gizlilik"
+    ],
+    "summary": {
+      "tr": "Parolaları, geçiş anahtarlarını ve hassas bilgileri uçtan uca şifreleyen Proton'un açık kaynak parola yöneticisi.",
+      "en": "Proton's open-source password manager with end-to-end encryption for passwords, passkeys and sensitive data."
+    },
+    "description": {
+      "tr": "Proton Pass; parola kasası, geçiş anahtarı desteği, e-posta takma adları ve güvenli paylaşım özelliklerini tek uygulamada toplar. Masaüstü istemcisi tarayıcı eklentileriyle birlikte çalışır.",
+      "en": "Proton Pass combines a password vault, passkey support, email aliases and secure sharing in one app. The desktop client works together with browser extensions."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub me.proton.Pass",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://proton.me/support/pass",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Proton hesabınızla giriş yapıp kasanızı açın.",
+          "Tarayıcı eklentisini ekleyerek otomatik doldurmayı etkinleştirin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run me.proton.Pass",
+            "desc": "Proton Pass masaüstü uygulamasını başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Sign in with your Proton account and unlock your vault.",
+          "Install the browser extension to enable autofill."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run me.proton.Pass",
+            "desc": "Starts the Proton Pass desktop app"
+          }
+        ]
+      }
+    }
+  }
+]);
