@@ -15,8 +15,8 @@ window.LP.data.addDevelopers([
     role: { tr: "Proje Üyesi", en: "Project Member" }
   },
   {
-    name: "Mert Y.",
-    initials: "MY",
+    name: "Mert K.",
+    initials: "MK",
     role: { tr: "Proje Üyesi", en: "Project Member" }
   },
   {

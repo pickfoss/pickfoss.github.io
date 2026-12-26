@@ -35,6 +35,8 @@ LP.layout = (function () {
       page === "mobilerom" ||
       page === "mobiledevices" ||
       page === "mobiledevice" ||
+      page === "mobileapps" ||
+      page === "mobileapp" ||
       page === "mobilechooser" ||
       page === "mobilecredits"
     ) {

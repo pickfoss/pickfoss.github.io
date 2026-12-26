@@ -37,7 +37,7 @@ LP.data.extendUi({
    },
    "mobileapps": {
     "title": "Mobil Uygulamalar — PickFOSS",
-    "description": "F-Droid üzerindeki açık kaynak Android uygulamalarından seçilmiş 300 uygulama; 6 kategori, lisans ve kaynak bilgileri."
+    "description": "F-Droid üzerindeki açık kaynak Android uygulamalarından seçilmiş 600 uygulama; 12 kategori, lisans ve kaynak bilgileri."
    },
    "mobileapp": {
     "title": "Mobil Uygulama — PickFOSS",
@@ -78,7 +78,7 @@ LP.data.extendUi({
     "statCategories": "Kategori",
     "statApps": "Mobil uygulama",
     "categoriesTitle": "Kategoriler",
-    "categoriesLead": "6 kategoride açık kaynak mobil uygulamaları keşfet.",
+    "categoriesLead": "12 kategoride açık kaynak mobil uygulamaları keşfet.",
     "appsTitle": "Önerilen uygulamalar",
     "appsLead": "F-Droid topluluğunun sevilen, açık kaynak ve günlük hayatta işe yarayan uygulamaları.",
     "allApps": "Tüm uygulamalar",
@@ -682,7 +682,7 @@ LP.data.extendUi({
    },
    "apps": {
     "title": "Mobil Uygulamalar",
-    "lead": "F-Droid üzerindeki açık kaynak Android uygulamalarından seçilmiş 300 uygulama: 6 kategoride gizlilik, iletişim, multimedya, üretkenlik, sistem ve yaşam araçları.",
+    "lead": "F-Droid üzerindeki açık kaynak Android uygulamalarından seçilmiş 600 uygulama: 12 kategoride gizlilik, iletişim, multimedya, üretkenlik, sistem, yaşam, oyun, eğitim, finans, haber, temalar ve fotoğraf araçları.",
     "filterLabel": "Uygulama filtrele",
     "searchPlaceholder": "Uygulama veya açıklama ara...",
     "all": "Tümü",
@@ -748,7 +748,7 @@ LP.data.extendUi({
    },
    "mobileapps": {
     "title": "Mobile Apps — PickFOSS",
-    "description": "300 selected open-source Android apps from F-Droid across 6 categories with licences and source links."
+    "description": "600 selected open-source Android apps from F-Droid across 12 categories with licences and source links."
    },
    "mobileapp": {
     "title": "Mobile App — PickFOSS",
@@ -789,7 +789,7 @@ LP.data.extendUi({
     "statCategories": "Categories",
     "statApps": "Mobile apps",
     "categoriesTitle": "Categories",
-    "categoriesLead": "Explore open-source mobile apps across 6 categories.",
+    "categoriesLead": "Explore open-source mobile apps across 12 categories.",
     "appsTitle": "Recommended apps",
     "appsLead": "Beloved open-source F-Droid apps that are genuinely useful in everyday life.",
     "allApps": "All apps",
@@ -1393,7 +1393,7 @@ LP.data.extendUi({
    },
    "apps": {
     "title": "Mobile Apps",
-    "lead": "300 selected open-source Android apps from F-Droid across 6 categories: privacy, communication, multimedia, productivity, system and life tools.",
+    "lead": "600 selected open-source Android apps from F-Droid across 12 categories: privacy, communication, multimedia, productivity, system, life, games, education, finance, news, themes and photo tools.",
     "filterLabel": "Filter apps",
     "searchPlaceholder": "Search app or description...",
     "all": "All",

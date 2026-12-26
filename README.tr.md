@@ -8,7 +8,7 @@
 
 **İngilizce sürüm için** yukarıdaki **English README** düğmesine bas ya da [README.md](README.md) dosyasını aç.
 
-PickFOSS açık kaynak yazılım ve Linux için bağımsız bir rehber. İki dilli, Türkçe ve İngilizce. Şu an 660 uygulama, 60 kurulum rehberiyle birlikte 60 dağıtım, 18 yazılım kategorisi, 30 uzun rehber, 10 soruluk hızlı testiyle 20 soruluk detaylı testi olan bir Linux seçici ve 16 özel ROM, 324 desteklenen telefon, 6 kategoride 300 açık kaynak mobil uygulama ile 15 soruluk ROM seçici içeren bir Mobil bölümü var. Bu depoda sitenin kaynağı ve build sırasında her sayfayı gerçek HTML'e çeviren statik site hattı duruyor.
+PickFOSS açık kaynak yazılım ve Linux için bağımsız bir rehber. İki dilli, Türkçe ve İngilizce. Şu an 660 uygulama, 60 kurulum rehberiyle birlikte 60 dağıtım, 18 yazılım kategorisi, 30 uzun rehber, 10 soruluk hızlı testiyle 20 soruluk detaylı testi olan bir Linux seçici ve 16 özel ROM, 324 desteklenen telefon, 12 kategoride 600 açık kaynak mobil uygulama ile 15 soruluk ROM seçici içeren bir Mobil bölümü var. Bu depoda sitenin kaynağı ve build sırasında her sayfayı gerçek HTML'e çeviren statik site hattı duruyor.
 
 Site GitHub Pages'te tamamen statik olarak yayınlanıyor. `main` dalına gelen her push'ta yeniden build alınıyor, çıktı kontrol ediliyor ve yayınlanıyor. Yeni bir rehber, uygulama ya da dağıtım eklediğinde sonraki build'de kendi prerender sayfası, sitemap kaydı, RSS öğesi ve schema.org verisi otomatik geliyor.
 
@@ -25,8 +25,8 @@ Site GitHub Pages'te tamamen statik olarak yayınlanıyor. `main` dalına gelen 
 | Dağıtım kurulum rehberi | 60 (her dağıtım için bir tane) |
 | Özel ROM | 16 |
 | Desteklenen telefon | 324 (25 marka, 17 POCO X modeli dahil) |
-| Mobil uygulama kategorisi | 6 |
-| Açık kaynak mobil uygulama | 300 (F-Droid dizininden seçilmiş) |
+| Mobil uygulama kategorisi | 12 |
+| Açık kaynak mobil uygulama | 600 (F-Droid dizininden seçilmiş) |
 | Linux seçici sorusu | 10 hızlı veya 20 detaylı |
 | ROM seçici sorusu | 15 |
 | Dil | 2 (İngilizce `/` altında, Türkçe `/tr/` altında) |
@@ -52,12 +52,12 @@ Her sayfanın ne verdiğine kısa bir bakış. Her İngilizce URL'nin Türkçesi
 | Neden FOSS? | [`/why/`](https://pickfoss.github.io/why/) | [`/tr/why/`](https://pickfoss.github.io/tr/why/) | Yedi bağlantılı bölüm: `#open-source` (terimler ve tanımlar), `#why-it-matters` (dört özgürlük, faydalar ve tescilli ile açık kaynak karşılaştırması), `#linux`, `#public-sector` (bağımsızlık ve geçiş), `#pardus`, `#choosing` ve `#getting-started`. |
 | Rehberler | [`/articles/`](https://pickfoss.github.io/articles/) | [`/tr/articles/`](https://pickfoss.github.io/tr/articles/) | Rehber kütüphanesi. Sabitlenmiş rehberler en üstte. Seviye rozetleri, okuma süreleri ve öne çıkan rehber paneli var. Uygulama ve dağıtım sayfalarına bağlantı verir. |
 | Rehber detayı | `/articles/{article-id}/` | `/tr/articles/{article-id}/` | Breadcrumb, başlık, seviye, okuma süresi, yayın ve güncelleme tarihleri, öne çıkan maddeler, içindekiler, tam metin, kopyalanabilir kod blokları, tablolar, çağrı kutuları, gömülü videolar, dış kaynaklar, kaynakça, ilgili rehberler ve `Article` ile `BreadcrumbList` yapılandırılmış verisi. |
-| Mobil ve Özel ROM'lar | [`/mobile/`](https://pickfoss.github.io/mobile/) | [`/tr/mobile/`](https://pickfoss.github.io/tr/mobile/) | Canlı sayaçlar (ROM, telefon, kategori, uygulama), Mobil araçlar, F-Droid ve türev istemci bilgisi, 6 mobil uygulama kategorisi, önerilen uygulamalar, öne çıkan ROM'lar, güncel ROM'lar, marka kısayolları ve ROM seçici tanıtımı. |
+| Mobil ve Özel ROM'lar | [`/mobile/`](https://pickfoss.github.io/mobile/) | [`/tr/mobile/`](https://pickfoss.github.io/tr/mobile/) | Canlı sayaçlar (ROM, telefon, kategori, uygulama), Mobil araçlar, F-Droid ve türev istemci bilgisi, 12 mobil uygulama kategorisi, önerilen uygulamalar, öne çıkan ROM'lar, güncel ROM'lar, marka kısayolları ve ROM seçici tanıtımı. |
 | Özel ROM'lar | [`/mobile/roms/`](https://pickfoss.github.io/mobile/roms/) | [`/tr/mobile/roms/`](https://pickfoss.github.io/tr/mobile/roms/) | 16 özel ROM'un tamamı; arama ve gizlilik, güvenlik, özelleştirme, Google'sız, Pixel benzeri, oyun ve aktif projeler filtreleriyle. |
 | Özel ROM detayı | `/mobile/roms/{rom-id}/` | `/tr/mobile/roms/{rom-id}/` | Kaynak ve lisans atıflı gerçek ekran görüntüsü galerisi, genel bakış, artılar ve eksiler, puanlar, aranabilir desteklenen telefonlar, kurulum notu, uyarılar, bağlantılar, benzer ROM'lar ve `SoftwareApplication` yapılandırılmış verisi. |
 | Desteklenen telefonlar | [`/mobile/devices/`](https://pickfoss.github.io/mobile/devices/) | [`/tr/mobile/devices/`](https://pickfoss.github.io/tr/mobile/devices/) | Marka ikonu butonları, arama, ROM desteği filtresi ve çıkış yılı filtresiyle 324 telefon. |
 | Telefon detayı | `/mobile/devices/{device-id}/` | `/tr/mobile/devices/{device-id}/` | Ayrıntılı teknik özellikler, resmi desteklenen özel ROM'lar, atıflı gerçek cihaz görseli, kurulum uyarıları, aynı markadan telefonlar ve `Product` yapılandırılmış verisi. |
-| Mobil uygulamalar | [`/mobile/apps/`](https://pickfoss.github.io/mobile/apps/) | [`/tr/mobile/apps/`](https://pickfoss.github.io/tr/mobile/apps/) | F-Droid'den seçilmiş 6 kategoride 300 açık kaynak Android uygulaması; arama, kategori filtreleri, lisanslar, kaynak kodu bağlantıları ve F-Droid sayfaları. |
+| Mobil uygulamalar | [`/mobile/apps/`](https://pickfoss.github.io/mobile/apps/) | [`/tr/mobile/apps/`](https://pickfoss.github.io/tr/mobile/apps/) | F-Droid'den seçilmiş 12 kategoride 600 açık kaynak Android uygulaması; arama, kategori filtreleri, lisanslar, kaynak kodu bağlantıları ve F-Droid sayfaları. |
 | Mobil uygulama detayı | `/mobile/apps/{app-id}/` | `/tr/mobile/apps/{app-id}/` | Uygulama özeti, kategori, lisans, kaynak kodu, web sitesi, F-Droid bağlantısı, kurulum notu ve aynı kategoriden ilgili uygulamalar. |
 | ROM seçici | [`/mobile/chooser/`](https://pickfoss.github.io/mobile/chooser/) | [`/tr/mobile/chooser/`](https://pickfoss.github.io/tr/mobile/chooser/) | En uygun beş ROM'u gerekçeleriyle sıralayan 15 soruluk test; PickFOSS logolu paylaşım kartı (PNG indirme), kopyalanabilir sonuç bağlantısı ve yerel paylaşım. |
 | Mobil görsel kaynakları | [`/mobile/credits/`](https://pickfoss.github.io/mobile/credits/) | [`/tr/mobile/credits/`](https://pickfoss.github.io/tr/mobile/credits/) | Mobil bölümündeki tüm ROM ekran görüntüleri, telefon görselleri, marka ikonları ve uygulama ikonları için kaynak, yazar, lisans ve telif bildirimi. |
@@ -108,7 +108,7 @@ Rehberler İngilizce ve Türkçe olarak yayınlanıyor ve zamanla yenileri eklen
 - **Prerender:** her URL build sırasında tam HTML olarak yazılıyor. Arama motorları JavaScript çalıştırmadan içeriğin tamamını görüyor. Tarayıcıda görünüm aynı. CSS, fontlar, tema ve işaretleme değişmiyor.
 - **Temiz URL'ler:** normal sayfalarda sorgu dizesi yok (`/apps/firefox/`, `/categories/`). İngilizce kökte, Türkçe `/tr/` altında. Tüm yol parçaları ve slug'lar iki dilde de İngilizce.
 - **SEO:** benzersiz başlık ve meta açıklamalar, kendine referans veren canonical URL'ler, `hreflang` (`en`, `tr`, `x-default`), Open Graph ve Twitter kartları, `article:*` meta etiketleri, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, offers içeren SoftwareApplication ve Article), `robots.txt`, 2.966 URL'lik `sitemap.xml`, iki dilli RSS akışları ve `llms.txt`.
-- **Mobil bölümü:** Gerçek ekran görüntüleri ve atıflarıyla 16 özel ROM, marka ikonları ve filtreleriyle 324 telefon, F-Droid istemci ve türev bilgisiyle 6 kategoride 300 açık kaynak mobil uygulama ve indirilebilir PNG paylaşım kartı ile paylaşılabilir sonuç bağlantısı sunan 15 soruluk ROM seçici.
+- **Mobil bölümü:** Gerçek ekran görüntüleri ve atıflarıyla 16 özel ROM, marka ikonları ve filtreleriyle 324 telefon, F-Droid istemci ve türev bilgisiyle 12 kategoride 600 açık kaynak mobil uygulama ve indirilebilir PNG paylaşım kartı ile paylaşılabilir sonuç bağlantısı sunan 15 soruluk ROM seçici.
 - **Eski URL desteği:** `app.html?id=...`, `category.html?k=...` ve `index.html?lang=tr` gibi eski adresler hâlâ çalışıyor. `noindex, follow` bir sayfaya düşüyor oradan temiz adrese gidiyorsun. GitHub Pages sunucu tarafında 301 gönderemediği için yönlendirme tarayıcıda oluyor.
 - **Sürekli teslim:** `main` dalına her push'ta GitHub Actions build alıyor, doğruluyor ve yayınlıyor.
 - **Statik varlıklar yerinde kalıyor:** `assets/` altındaki dosyalar `dist/` içine bayt bayt kopyalanıyor. Doğrulama betiği her build'de SHA-256 kontrolü yapıyor.
@@ -235,7 +235,7 @@ Her sayfa iki dilde de var. 1.483 rota çarpı 2 eşittir 2.966 indekslenebilir 
 | `assets/js/data/mobile-roms.js` | İki dilli açıklamaları, puanları, özellikleri ve atıflı gerçek ekran görüntüleriyle 16 özel ROM. |
 | `assets/js/data/mobile-devices.js` | Teknik özellikleri, gerçek cihaz görselleri, görsel atıfları ve desteklenen ROM bağlantılarıyla 324 telefon. |
 | `assets/js/data/mobile-brands.js` | İkon yolları ve ikon atıflarıyla 25 marka kaydı. |
-| `assets/js/data/mobile-apps.js`, `assets/js/data/mobile-app-categories.js` | F-Droid'den 300 açık kaynak mobil uygulama ve 6 kategorisi. |
+| `assets/js/data/mobile-apps.js`, `assets/js/data/mobile-app-categories.js` | F-Droid'den 600 açık kaynak mobil uygulama ve 12 kategorisi. |
 | `assets/js/data/distro-guides/*.js` | 60 Linux dağıtımının tamamı için kurulum rehberi verileri. |
 | `assets/img/mobile/` | Mobil bölümünde kullanılan gerçek ROM ekran görüntüleri, telefon görselleri, marka ikonları ve uygulama ikonları. |
 | `assets/js/pages/` | Sayfa modülleri: home, categories, category, app, search, distros, distro, distro-install, chooser, articles, article, why, about, developers, not-found, mobile, mobile-roms, mobile-rom, mobile-devices, mobile-device, mobile-apps, mobile-app, mobile-chooser ve mobile-credits. |

@@ -35,6 +35,21 @@ LP.seo = (function () {
     return (LP.i18n && LP.i18n.lang) || "en";
   }
 
+  function shareImage(base) {
+    return (
+      base +
+      (lang() === "tr"
+        ? "assets/img/og-image-tr.png"
+        : "assets/img/og-image-en.png")
+    );
+  }
+
+  function shareImageAlt() {
+    return lang() === "tr"
+      ? "PickFOSS — Açık Kaynak ve Özgür Yazılım Rehberi"
+      : "PickFOSS — Independent open source and Linux guide";
+  }
+
   function siteName() {
     return (LP.config && LP.config.name) || "PickFOSS";
   }
@@ -216,7 +231,7 @@ LP.seo = (function () {
   function imageNode(base) {
     return {
       "@type": "ImageObject",
-      url: base + "assets/img/og-image-tr.png",
+      url: shareImage(base),
       width: 1200,
       height: 630
     };
@@ -306,7 +321,7 @@ LP.seo = (function () {
       isPartOf: { "@id": base + "#website" },
       image: {
         "@type": "ImageObject",
-        url: base + "assets/img/og-image-tr.png",
+        url: shareImage(base),
         width: 1200,
         height: 630
       }
@@ -589,7 +604,7 @@ LP.seo = (function () {
           },
           image: {
             "@type": "ImageObject",
-            url: base + "assets/img/og-image-tr.png",
+            url: shareImage(base),
             width: 1200,
             height: 630
           }
@@ -1013,7 +1028,7 @@ LP.seo = (function () {
     var canonical = absUrl(base, routePath(page, code));
     var enCanonical = absUrl(base, routePath(page, "en"));
     var trCanonical = absUrl(base, routePath(page, "tr"));
-    var image = base + "assets/img/og-image-tr.png";
+    var image = shareImage(base);
 
     applyLanguageToUrl();
 
@@ -1042,15 +1057,9 @@ LP.seo = (function () {
     setMeta('meta[property="og:image"]', image);
     setMeta('meta[property="og:image:width"]', "1200");
     setMeta('meta[property="og:image:height"]', "630");
-    setMeta(
-      'meta[property="og:image:alt"]',
-      siteName() + " — " + ((meta && meta.title) || "")
-    );
+    setMeta('meta[property="og:image:alt"]', shareImageAlt());
     setMeta('meta[name="twitter:image"]', image);
-    setMeta(
-      'meta[name="twitter:image:alt"]',
-      siteName() + " — " + ((meta && meta.title) || "")
-    );
+    setMeta('meta[name="twitter:image:alt"]', shareImageAlt());
 
     setLink('link[rel="alternate"][hreflang="tr"]', "alternate", trCanonical, "tr");
     setLink('link[rel="alternate"][hreflang="en"]', "alternate", enCanonical, "en");

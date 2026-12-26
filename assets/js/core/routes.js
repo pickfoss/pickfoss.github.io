@@ -402,7 +402,7 @@ LP.routes = (function () {
     try {
       var params = new URLSearchParams(window.location.search || "");
       var kept = new URLSearchParams();
-      ["q", "m", "a"].forEach(function (key) {
+      ["q", "m", "a", "brand", "rom", "year", "category"].forEach(function (key) {
         var value = params.get(key);
         if (value) kept.set(key, value);
       });

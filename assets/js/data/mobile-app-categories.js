@@ -78,5 +78,83 @@ LP.data.addMobileAppCategories([
    "tr": "Haritalar, sağlık, eğitim, kitaplar ve günlük yaşam uygulamaları.",
    "en": "Maps, health, education, books and everyday life apps."
   }
+ },
+ {
+  "id": "games",
+  "icon": "gamepad-2",
+  "color": "#5e35b1",
+  "name": {
+   "tr": "Oyunlar",
+   "en": "Games"
+  },
+  "description": {
+   "tr": "Bulmaca, kart, strateji ve retro oyunlar.",
+   "en": "Puzzles, card games, strategy and retro games."
+  }
+ },
+ {
+  "id": "education",
+  "icon": "book-open",
+  "color": "#2e7d32",
+  "name": {
+   "tr": "Eğitim ve Bilim",
+   "en": "Education & Science"
+  },
+  "description": {
+   "tr": "Öğrenme, sözlük, matematik ve bilim araçları.",
+   "en": "Learning, dictionaries, maths and science tools."
+  }
+ },
+ {
+  "id": "finance",
+  "icon": "wallet",
+  "color": "#8c5a0d",
+  "name": {
+   "tr": "Finans",
+   "en": "Finance"
+  },
+  "description": {
+   "tr": "Bütçe, kripto cüzdanları ve harcama takibi.",
+   "en": "Budgets, crypto wallets and expense tracking."
+  }
+ },
+ {
+  "id": "news",
+  "icon": "rss",
+  "color": "#c62828",
+  "name": {
+   "tr": "Haber ve Okuma",
+   "en": "News & Reading"
+  },
+  "description": {
+   "tr": "RSS okuyucular, e-kitap ve haber uygulamaları.",
+   "en": "RSS readers, e-books and news apps."
+  }
+ },
+ {
+  "id": "themes",
+  "icon": "palette",
+  "color": "#00838f",
+  "name": {
+   "tr": "Temalar ve Başlatıcılar",
+   "en": "Themes & Launchers"
+  },
+  "description": {
+   "tr": "Duvar kağıtları, simge paketleri ve başlatıcılar.",
+   "en": "Wallpapers, icon packs and launchers."
+  }
+ },
+ {
+  "id": "photo",
+  "icon": "image",
+  "color": "#ad1457",
+  "name": {
+   "tr": "Fotoğraf ve Grafik",
+   "en": "Photo & Graphics"
+  },
+  "description": {
+   "tr": "Kamera, galeri, tarama ve görsel düzenleme.",
+   "en": "Cameras, galleries, scanning and image editing."
+  }
  }
 ]);
