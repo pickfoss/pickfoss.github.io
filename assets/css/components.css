@@ -108,6 +108,18 @@
   color: var(--accent-2-text);
 }
 
+.badge-priority {
+  border-color: transparent;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.badge-depriority {
+  border-color: transparent;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
 .tag-row {
   display: flex;
   flex-wrap: wrap;
@@ -2230,14 +2242,9 @@ input[type="search"]::-webkit-search-cancel-button {
 
 .quiz-option {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 13px 15px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
-  cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease,
     box-shadow 0.15s ease;
 }
@@ -2245,6 +2252,15 @@ input[type="search"]::-webkit-search-cancel-button {
 .quiz-option:hover {
   border-color: var(--border-strong);
   background: var(--surface-2);
+}
+
+.quiz-option-select {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  padding: 13px 15px;
+  cursor: pointer;
 }
 
 .quiz-option input {
@@ -2334,6 +2350,128 @@ input[type="search"]::-webkit-search-cancel-button {
   font-size: 12.5px;
   line-height: 1.55;
   color: var(--text-2);
+}
+
+.quiz-option-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 15px 13px 46px;
+}
+
+.quiz-option-flags[hidden] {
+  display: none;
+}
+
+.quiz-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+    color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quiz-flag .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.quiz-flag:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.quiz-flag:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.quiz-flag-priority:hover {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.quiz-flag-priority[aria-pressed="true"] {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 18%, var(--surface));
+  color: var(--success);
+  box-shadow: inset 0 0 0 1px var(--success);
+}
+
+.quiz-flag-priority[aria-pressed="true"] .icon {
+  fill: currentColor;
+}
+
+.quiz-flag-depriority:hover {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.quiz-flag-depriority[aria-pressed="true"] {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 18%, var(--surface));
+  color: var(--danger);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.quiz-option.is-priority {
+  border-color: var(--success);
+  background: var(--success-soft);
+  box-shadow: 0 0 0 1px var(--success);
+}
+
+.quiz-option.is-priority:hover {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.quiz-option.is-priority .quiz-option-mark {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--surface);
+}
+
+.quiz-option.is-priority .quiz-dot {
+  background: var(--surface);
+}
+
+.quiz-option.is-depriority {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  box-shadow: 0 0 0 1px var(--danger);
+}
+
+.quiz-option.is-depriority:hover {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.quiz-option.is-depriority .quiz-option-mark {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--surface);
+}
+
+.quiz-option.is-depriority .quiz-dot {
+  background: var(--surface);
+}
+
+.quiz-priority-note {
+  margin-top: 6px;
 }
 
 .quiz-error {
@@ -3144,6 +3282,10 @@ input[type="search"]::-webkit-search-cancel-button {
 
   .quiz-options.is-multi {
     grid-template-columns: 1fr;
+  }
+
+  .quiz-option-flags {
+    padding: 0 12px 12px 12px;
   }
 
   .alt-grid {

@@ -29,7 +29,7 @@ LP.data.extendUi({
    },
    "mobilechooser": {
     "title": "ROM Seçici — PickFOSS",
-    "description": "15 soruyu yanıtla ve ihtiyaçlarına en uygun özel ROM'ları keşfet."
+    "description": "15 soruluk ROM seçiciyle önceliklerinizi işaretleyin; gizlilik, özelleştirme, oyun ve cihaz desteğine göre en uygun beş özel ROM’u gerekçeleriyle görün."
    },
    "mobilecredits": {
     "title": "Görsel Kaynakları — PickFOSS",
@@ -307,7 +307,9 @@ LP.data.extendUi({
         "label": "Stabilite ve uzun destek",
         "desc": "Sorunsuz günlük kullanım"
        }
-      ]
+      ],
+      "type": "multi",
+      "max": 3
      },
      {
       "id": "gms",
@@ -338,7 +340,9 @@ LP.data.extendUi({
         "label": "Fark etmez",
         "desc": "Ben sonradan ayarlarım"
        }
-      ]
+      ],
+      "type": "multi",
+      "max": 2
      },
      {
       "id": "experience",
@@ -425,7 +429,9 @@ LP.data.extendUi({
         "value": "any",
         "label": "Fark etmez"
        }
-      ]
+      ],
+      "type": "multi",
+      "max": 2
      },
      {
       "id": "updates",
@@ -614,7 +620,16 @@ LP.data.extendUi({
     "shareCardMatch": "eşleşme",
     "shareFor": "{name} sonucunu paylaş",
     "shareAll": "Sonucu paylaş",
-    "sharedBadge": "Paylaşılan sonuç"
+    "sharedBadge": "Paylaşılan sonuç",
+    "priorityLabel": "Öncelikli",
+    "depriorityLabel": "Önceliğim Değil",
+    "priorityAria": "Bu cevabı öncelikli olarak işaretle",
+    "depriorityAria": "Bu cevabı önceliğim değil olarak işaretle",
+    "priorityGroupLabel": "{option} için öncelik durumu",
+    "priorityNote": "Seçtiğiniz yanıtların altında Öncelikli veya Önceliğim Değil düğmeleri çıkar; bu işaretler sıralamayı doğrudan etkiler.",
+    "priorityApplied": "{n} öncelikli yanıt",
+    "depriorityApplied": "{n} önceliğim değil",
+    "priorityResultNote": "Öncelikli işaretlediğiniz yanıtlar sıralamada daha güçlü, önceliğim değil dedikleriniz ise daha hafif hesaplanır."
    },
    "credits": {
     "title": "Görsel Kaynakları ve Telif",
@@ -746,7 +761,7 @@ LP.data.extendUi({
    },
    "mobilechooser": {
     "title": "ROM Chooser — PickFOSS",
-    "description": "Answer 15 questions and discover the custom ROMs that best fit your needs."
+    "description": "Use the 15-question ROM chooser and mark your priorities to get the five best custom ROMs with reasons for privacy, customisation, gaming and device support."
    },
    "mobilecredits": {
     "title": "Image Credits — PickFOSS",
@@ -1024,7 +1039,9 @@ LP.data.extendUi({
         "label": "Stability and long support",
         "desc": "Trouble-free daily use"
        }
-      ]
+      ],
+      "type": "multi",
+      "max": 3
      },
      {
       "id": "gms",
@@ -1055,7 +1072,9 @@ LP.data.extendUi({
         "label": "Don't mind",
         "desc": "I can set it up later"
        }
-      ]
+      ],
+      "type": "multi",
+      "max": 2
      },
      {
       "id": "experience",
@@ -1142,7 +1161,9 @@ LP.data.extendUi({
         "value": "any",
         "label": "Don't mind"
        }
-      ]
+      ],
+      "type": "multi",
+      "max": 2
      },
      {
       "id": "updates",
@@ -1331,7 +1352,16 @@ LP.data.extendUi({
     "shareCardMatch": "match",
     "shareFor": "Share {name} result",
     "shareAll": "Share result",
-    "sharedBadge": "Shared result"
+    "sharedBadge": "Shared result",
+    "priorityLabel": "Priority",
+    "depriorityLabel": "Not my priority",
+    "priorityAria": "Mark this answer as a priority",
+    "depriorityAria": "Mark this answer as not my priority",
+    "priorityGroupLabel": "Priority setting for {option}",
+    "priorityNote": "Selected answers reveal Priority and Not my priority buttons; these marks directly shape the ranking.",
+    "priorityApplied": "{n} priority answers",
+    "depriorityApplied": "{n} not a priority",
+    "priorityResultNote": "Answers you mark as Priority weigh more in the ranking, while answers marked Not my priority carry less weight."
    },
    "credits": {
     "title": "Image Sources and Copyright",

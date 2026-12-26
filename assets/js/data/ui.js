@@ -52,7 +52,7 @@ LP.data.setUi({
       },
       chooser: {
         title: "Linuxunu Seç — PickFOSS",
-        description: "Birkaç kısa soruyla kullanım alışkanlıklarınıza en uygun beş Linux dağıtımını öğrenin."
+        description: "12 veya 22 soruluk Linux seçiciyle önceliklerinizi işaretleyin; kullanım alışkanlıklarınıza ve donanımınıza göre en uygun beş dağıtımı gerekçeleriyle görün."
       },
       search: {
         title: "Uygulama Ara — PickFOSS",
@@ -843,6 +843,17 @@ LP.data.setUi({
       reset: "Baştan başla",
       selectError: "Devam etmek için bir seçenek işaretleyin.",
       multiHint: "En fazla {n} seçim yapabilirsiniz.",
+      priorityLabel: "Öncelikli",
+      depriorityLabel: "Önceliğim Değil",
+      priorityAria: "Bu cevabı öncelikli olarak işaretle",
+      depriorityAria: "Bu cevabı önceliğim değil olarak işaretle",
+      priorityGroupLabel: "{option} için öncelik durumu",
+      priorityNote:
+        "Seçtiğiniz yanıtların altında Öncelikli veya Önceliğim Değil düğmeleri çıkar; bu işaretler sıralamayı doğrudan etkiler.",
+      priorityApplied: "{n} öncelikli yanıt",
+      depriorityApplied: "{n} önceliğim değil",
+      priorityResultNote:
+        "Öncelikli işaretlediğiniz yanıtlar sıralamada daha güçlü, önceliğim değil dedikleriniz ise daha hafif hesaplanır.",
       resultsTitle: "Sizin için en uygun 5 dağıtım",
       resultsLead: "{n} yanıtınıza göre hesaplandı. Sıralama, yanıtlarınızla her dağıtımın özellikleri arasındaki uyuma dayanır.",
       matchLabel: "%{n} uyum",
@@ -1591,7 +1602,7 @@ LP.data.setUi({
       },
       chooser: {
         title: "Choose Your Linux — PickFOSS",
-        description: "Answer a few short questions and discover the five Linux distributions that best suit your needs."
+        description: "Use the 12- or 22-question Linux chooser, mark your priorities and see the five distributions that best fit your needs and hardware with reasons."
       },
       search: {
         title: "Find an App — PickFOSS",
@@ -2380,6 +2391,17 @@ LP.data.setUi({
       reset: "Start over",
       selectError: "Select an option to continue.",
       multiHint: "You can choose up to {n}.",
+      priorityLabel: "Priority",
+      depriorityLabel: "Not my priority",
+      priorityAria: "Mark this answer as a priority",
+      depriorityAria: "Mark this answer as not my priority",
+      priorityGroupLabel: "Priority setting for {option}",
+      priorityNote:
+        "Selected answers reveal Priority and Not my priority buttons; these marks directly shape the ranking.",
+      priorityApplied: "{n} priority answers",
+      depriorityApplied: "{n} not a priority",
+      priorityResultNote:
+        "Answers you mark as Priority weigh more in the ranking, while answers marked Not my priority carry less weight.",
       resultsTitle: "Your top 5 distributions",
       resultsLead: "Calculated from your {n} answers. The order reflects how well each distribution's traits match your answers.",
       matchLabel: "{n}% match",

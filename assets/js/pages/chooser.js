@@ -9,6 +9,7 @@ LP.pages.chooser = (function () {
     mode: "simple",
     index: 0,
     answers: {},
+    marks: {},
     error: false,
     errorMessage: "",
     results: null,
@@ -98,6 +99,8 @@ LP.pages.chooser = (function () {
 
   var CHOOSER_STATE_KEY = "lp-chooser-state";
   var CHOOSER_KEEP_KEY = "lp-chooser-keep";
+  var PRIORITY_FACTOR = 1.7;
+  var DEPRIORITY_FACTOR = 0.35;
 
   function saveChooserState() {
     try {
@@ -105,11 +108,12 @@ LP.pages.chooser = (function () {
       sessionStorage.setItem(
         CHOOSER_STATE_KEY,
         JSON.stringify({
-          v: 2,
+          v: 3,
           mode: state.mode,
           stage: state.stage,
           index: state.index,
-          answers: state.answers || {}
+          answers: state.answers || {},
+          marks: state.marks || {}
         })
       );
     } catch (_) {}
@@ -134,18 +138,20 @@ LP.pages.chooser = (function () {
       var raw = sessionStorage.getItem(CHOOSER_STATE_KEY);
       if (!raw) return false;
       var data = JSON.parse(raw);
-      if (!data || data.v !== 2) return false;
+      if (!data || (data.v !== 2 && data.v !== 3)) return false;
       if (data.mode !== "simple" && data.mode !== "detailed") return false;
       if (data.stage !== "quiz" && data.stage !== "results") return false;
       var mode = data.mode;
       var total = questionsForMode(mode).length;
       if (!total) return false;
       var answers = sanitizeAnswers(mode, data.answers);
+      var marks = sanitizeMarks(mode, answers, data.marks);
       var index = parseInt(data.index, 10);
       if (!(index >= 0)) index = 0;
       if (index >= total) index = total - 1;
       state.mode = mode;
       state.answers = answers;
+      state.marks = marks;
       state.index = index;
       if (data.stage === "results") {
         var results = computeResults();
@@ -208,12 +214,47 @@ LP.pages.chooser = (function () {
     return Array.isArray(value) ? value : [];
   }
 
+  function answerMark(questionId, value) {
+    if (!questionId || typeof value !== "string") return "";
+    var marks = state.marks;
+    if (!marks || typeof marks !== "object") return "";
+    var bucket = marks[questionId];
+    if (!bucket || typeof bucket !== "object") return "";
+    if (!Object.prototype.hasOwnProperty.call(bucket, value)) return "";
+    var mark = bucket[value];
+    return mark === "priority" || mark === "depriority" ? mark : "";
+  }
+
+  function markFactor(questionId, value) {
+    var mark = answerMark(questionId, value);
+    if (mark === "priority") return PRIORITY_FACTOR;
+    if (mark === "depriority") return DEPRIORITY_FACTOR;
+    return 1;
+  }
+
+  function setAnswerMark(questionId, value, mark) {
+    if (!questionId || typeof value !== "string") return;
+    if (!state.marks || typeof state.marks !== "object") state.marks = {};
+    if (mark === "priority" || mark === "depriority") {
+      if (!state.marks[questionId] || typeof state.marks[questionId] !== "object") {
+        state.marks[questionId] = {};
+      }
+      state.marks[questionId][value] = mark;
+    } else {
+      var bucket = state.marks[questionId];
+      if (!bucket || typeof bucket !== "object") return;
+      delete bucket[value];
+      if (!Object.keys(bucket).length) delete state.marks[questionId];
+    }
+  }
+
   function add(row, points, reason, weight) {
-    row.score += points;
+    var factor = typeof row.factor === "number" && isFinite(row.factor) ? row.factor : 1;
+    row.score += points * factor;
     if (reason) {
       row.reasons.push({
         text: reason,
-        weight: weight == null ? points : weight
+        weight: (weight == null ? points : weight) * factor
       });
     }
   }
@@ -256,7 +297,8 @@ LP.pages.chooser = (function () {
       });
       if (q.type === "multi") {
         var seen = {};
-        var picked = list(value).filter(function (item) {
+        var source = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
+        var picked = source.filter(function (item) {
           if (typeof item !== "string" || allowed.indexOf(item) === -1) return false;
           if (seen[item]) return false;
           seen[item] = true;
@@ -266,14 +308,35 @@ LP.pages.chooser = (function () {
         if (picked.length) out[q.id] = picked;
       } else if (typeof value === "string" && allowed.indexOf(value) !== -1) {
         out[q.id] = value;
+      } else if (Array.isArray(value) && typeof value[0] === "string" && allowed.indexOf(value[0]) !== -1) {
+        out[q.id] = value[0];
       }
     });
     return out;
   }
 
-  function encodeState(mode, answers) {
+  function sanitizeMarks(mode, answers, raw) {
+    var out = {};
+    if (!raw || typeof raw !== "object") return out;
+    questionsForMode(mode).forEach(function (q) {
+      var bucket = raw[q.id];
+      if (!bucket || typeof bucket !== "object") return;
+      var selected = answers[q.id];
+      var values = Array.isArray(selected) ? selected : selected ? [selected] : [];
+      values.forEach(function (value) {
+        if (!Object.prototype.hasOwnProperty.call(bucket, value)) return;
+        var mark = bucket[value];
+        if (mark !== "priority" && mark !== "depriority") return;
+        if (!out[q.id]) out[q.id] = {};
+        out[q.id][value] = mark;
+      });
+    });
+    return out;
+  }
+
+  function encodeState(mode, answers, marks) {
     try {
-      var payload = JSON.stringify({ m: mode, a: answers || {} });
+      var payload = JSON.stringify({ m: mode, a: answers || {}, p: marks || {} });
       var binary = unescape(encodeURIComponent(payload));
       if (typeof btoa === "function") {
         return btoa(binary)
@@ -304,7 +367,9 @@ LP.pages.chooser = (function () {
   }
 
   function shareUrl() {
-    var code = encodeState(state.mode, sanitizeAnswers(state.mode, state.answers));
+    var answers = sanitizeAnswers(state.mode, state.answers);
+    var marks = sanitizeMarks(state.mode, answers, state.marks);
+    var code = encodeState(state.mode, answers, marks);
     var origin = "https://pickfoss.github.io";
     try {
       if (LP.config && LP.config.siteUrl) origin = String(LP.config.siteUrl).replace(/\/+$/g, "");
@@ -316,7 +381,9 @@ LP.pages.chooser = (function () {
   function syncUrl() {
     try {
       if (!window.history || !window.history.replaceState) return;
-      var code = encodeState(state.mode, sanitizeAnswers(state.mode, state.answers));
+      var answers = sanitizeAnswers(state.mode, state.answers);
+      var marks = sanitizeMarks(state.mode, answers, state.marks);
+      var code = encodeState(state.mode, answers, marks);
       var query =
         "?m=" + (state.mode === "simple" ? "s" : "d") + "&a=" + encodeURIComponent(code);
       window.history.replaceState(null, "", window.location.pathname + query + window.location.hash);
@@ -342,10 +409,17 @@ LP.pages.chooser = (function () {
       var mode = data.m === "simple" ? "simple" : "detailed";
       var answers = sanitizeAnswers(mode, data.a);
       if (!Object.keys(answers).length) return false;
+      var marks = sanitizeMarks(mode, answers, data.p);
       state.mode = mode;
       state.answers = answers;
+      state.marks = marks;
       var results = computeResults();
-      if (!results.length) return false;
+      if (!results.length) {
+        state.answers = {};
+        state.marks = {};
+        state.results = null;
+        return false;
+      }
       state.results = results;
       state.stage = "results";
       state.sharedLoaded = true;
@@ -401,66 +475,71 @@ LP.pages.chooser = (function () {
       var wantsCyber = explicitPurposes.indexOf("cybersecurity") !== -1;
 
       var possible = 15;
+      if (exp === "beginner") possible += 8 * markFactor("experience", exp);
+      else if (exp === "intermediate") possible += 6 * markFactor("experience", exp);
+      else if (exp === "advanced") possible += 7 * markFactor("experience", exp);
+      if (tink === "low") possible += 7 * markFactor("tinker", tink);
+      else if (tink === "mid") possible += 5 * markFactor("tinker", tink);
+      else if (tink === "high") possible += 9 * markFactor("tinker", tink);
       explicitPurposes.forEach(function (p) {
-        possible += PURPOSE_WEIGHTS[p] || 5;
+        possible += (PURPOSE_WEIGHTS[p] || 5) * markFactor("purpose", p);
       });
-      if (hasMixed) possible += MIXED_CORE_PURPOSES.length * 3 + 6;
-      if (wantsCyber) possible += 20;
-      if (hw === "low") possible += 7;
-      else if (hw === "mid" || hw === "high") possible += 4;
-      if (DESK_MAP[desk]) possible += 8;
-      if (rel === "stable") possible += 5;
-      else if (rel === "rolling") possible += 6;
-      if (pkg && pkg !== "none") possible += 6;
-      if (priv === "high") possible += 20;
-      else if (priv === "normal") possible += 3;
-      if (gaming === "competitive") possible += 10;
-      else if (gaming === "casual") possible += 4;
-      if (maintenance === "low") possible += 11;
-      else if (maintenance === "medium") possible += 2;
-      else if (maintenance === "high") possible += 8;
-      if (tink === "high") possible += 2;
-      if (support === "essential") possible += 8;
-      else if (support === "nice") possible += 4;
-      else if (support === "no") possible += 5;
-      if (atomic === "yes") possible += 7;
-      else if (atomic === "no") possible += 4;
-      else if (atomic === "either") possible += 2;
-      if (freedom === "strict") possible += 9;
-      else if (freedom === "important") possible += 7;
-      else if (freedom === "standard") possible += 2;
-      if (modern === "yes") possible += 7;
-      else if (modern === "no") possible += 4;
-      else if (modern === "either") possible += 2;
-      if (accessibility === "screenreader") possible += 9;
-      else if (accessibility === "lowvision") possible += 9;
-      if (windowsApps === "essential") possible += 6;
-      else if (windowsApps === "some") possible += 3;
-      if (localSupport === "essential") possible += 9;
-      else if (localSupport === "nice") possible += 4;
-      if (diskSpace === "tight") possible += 7;
-      if (touchDevice === "yes") possible += 6;
-      else if (touchDevice === "unsure") possible += 1;
-      if (paidSupport === "essential") possible += 10;
-      else if (paidSupport === "nice") possible += 3;
+      if (hasMixed) possible += (MIXED_CORE_PURPOSES.length * 3 + 6) * markFactor("purpose", "mixed");
+      if (wantsCyber) possible += 20 * markFactor("purpose", "cybersecurity");
+      if (hw === "low") possible += 7 * markFactor("hardware", hw);
+      else if (hw === "mid" || hw === "high") possible += 4 * markFactor("hardware", hw);
+      if (DESK_MAP[desk]) possible += 8 * markFactor("desktop", desk);
+      if (rel === "stable") possible += 5 * markFactor("release", rel);
+      else if (rel === "rolling") possible += 6 * markFactor("release", rel);
+      if (pkg && pkg !== "none") possible += 6 * markFactor("packages", pkg);
+      if (priv === "high") possible += 20 * markFactor("privacy", priv);
+      else if (priv === "normal") possible += 3 * markFactor("privacy", priv);
+      if (gaming === "competitive") possible += 10 * markFactor("gaming", gaming);
+      else if (gaming === "casual") possible += 4 * markFactor("gaming", gaming);
+      if (maintenance === "low") possible += 11 * markFactor("maintenance", maintenance);
+      else if (maintenance === "medium") possible += 2 * markFactor("maintenance", maintenance);
+      else if (maintenance === "high") possible += 8 * markFactor("maintenance", maintenance);
+      if (support === "essential") possible += 8 * markFactor("support", support);
+      else if (support === "nice") possible += 4 * markFactor("support", support);
+      else if (support === "no") possible += 5 * markFactor("support", support);
+      if (atomic === "yes") possible += 7 * markFactor("atomic", atomic);
+      else if (atomic === "no") possible += 4 * markFactor("atomic", atomic);
+      else if (atomic === "either") possible += 2 * markFactor("atomic", atomic);
+      if (freedom === "strict") possible += 9 * markFactor("freedom", freedom);
+      else if (freedom === "important") possible += 7 * markFactor("freedom", freedom);
+      else if (freedom === "standard") possible += 2 * markFactor("freedom", freedom);
+      if (modern === "yes") possible += 7 * markFactor("modernHardware", modern);
+      else if (modern === "no") possible += 4 * markFactor("modernHardware", modern);
+      else if (modern === "either") possible += 2 * markFactor("modernHardware", modern);
+      if (accessibility === "screenreader") possible += 9 * markFactor("accessibility", accessibility);
+      else if (accessibility === "lowvision") possible += 9 * markFactor("accessibility", accessibility);
+      if (windowsApps === "essential") possible += 6 * markFactor("windowsApps", windowsApps);
+      else if (windowsApps === "some") possible += 3 * markFactor("windowsApps", windowsApps);
+      if (localSupport === "essential") possible += 9 * markFactor("localSupport", localSupport);
+      else if (localSupport === "nice") possible += 4 * markFactor("localSupport", localSupport);
+      if (diskSpace === "tight") possible += 7 * markFactor("diskSpace", diskSpace);
+      if (touchDevice === "yes") possible += 6 * markFactor("touchDevice", touchDevice);
+      else if (touchDevice === "unsure") possible += 1 * markFactor("touchDevice", touchDevice);
+      if (paidSupport === "essential") possible += 10 * markFactor("paidSupport", paidSupport);
+      else if (paidSupport === "nice") possible += 3 * markFactor("paidSupport", paidSupport);
       if (base === "debian" || base === "ubuntu" || base === "arch" || base === "scratch") {
-        possible += 8;
+        possible += 8 * markFactor("base", base);
       } else if (base === "any") {
-        possible += 1;
+        possible += 1 * markFactor("base", base);
       }
       if (init === "systemd" || init === "nonsystemd" || init === "choice") {
-        possible += 8;
+        possible += 8 * markFactor("init", init);
       } else if (init === "any") {
-        possible += 1;
+        possible += 1 * markFactor("init", init);
       }
-      if (!possible || !isFinite(possible)) possible = 1;
+      if (!possible || !isFinite(possible) || possible < 1) possible = 1;
 
       var rows = distros
         .filter(function (distro) {
           return wantsCyber || CYBER_DISTROS.indexOf(distro.id) === -1;
         })
         .map(function (distro, order) {
-          var row = { distro: distro, score: 0, reasons: [], order: order };
+          var row = { distro: distro, score: 0, reasons: [], order: order, factor: 1 };
           var isCyberDistro = CYBER_DISTROS.indexOf(distro.id) !== -1;
           var ease = Math.max(1, Math.min(5, Number(distro.ease) || 1));
           var distroDesktops = list(distro.desktops);
@@ -469,6 +548,7 @@ LP.pages.chooser = (function () {
             return list(distro.purposes).indexOf(purpose) !== -1;
           };
 
+          row.factor = markFactor("experience", exp);
           if (exp === "beginner") {
             if (ease >= 5) add(row, 8, t("chooser.reasonEaseEasy"), 8);
             else if (ease === 4) add(row, 5, t("chooser.reasonEaseEasy"), 5);
@@ -483,6 +563,7 @@ LP.pages.chooser = (function () {
             else add(row, 1);
           }
 
+          row.factor = markFactor("tinker", tink);
           if (tink === "low") {
             if (ease >= 5) add(row, 7, t("chooser.reasonEaseEasy"), 7);
             else if (ease === 4) add(row, 4, t("chooser.reasonEaseEasy"), 4);
@@ -503,6 +584,7 @@ LP.pages.chooser = (function () {
 
           explicitPurposes.forEach(function (purpose) {
             var weight = PURPOSE_WEIGHTS[purpose] || 5;
+            row.factor = markFactor("purpose", purpose);
             if (has(purpose)) {
               add(
                 row,
@@ -515,12 +597,13 @@ LP.pages.chooser = (function () {
             }
           });
 
+          row.factor = markFactor("purpose", "mixed");
           if (hasMixed) {
             var mixedHits = 0;
             MIXED_CORE_PURPOSES.forEach(function (purpose) {
               if (has(purpose)) {
                 mixedHits += 1;
-                row.score += 3;
+                add(row, 3);
               }
             });
             if (mixedHits >= 4) {
@@ -533,6 +616,7 @@ LP.pages.chooser = (function () {
             }
           }
 
+          row.factor = markFactor("purpose", "cybersecurity");
           if (wantsCyber) {
             if (isCyberDistro || has("cybersecurity")) {
               add(row, 20);
@@ -541,6 +625,7 @@ LP.pages.chooser = (function () {
             }
           }
 
+          row.factor = markFactor("gaming", gaming);
           if (gaming === "competitive") {
             if (has("gaming")) {
               add(row, 5, t("chooser.reasonGamingCompetitive"), 7);
@@ -560,6 +645,7 @@ LP.pages.chooser = (function () {
             if (distro.id === "steamos") add(row, -2);
           }
 
+          row.factor = markFactor("maintenance", maintenance);
           if (maintenance === "low") {
             if (ease >= 5) add(row, 6, t("chooser.reasonLowMaintenance"), 6);
             else if (ease === 4) add(row, 3, t("chooser.reasonLowMaintenance"), 3);
@@ -578,6 +664,7 @@ LP.pages.chooser = (function () {
             if (distro.atomic) add(row, 1);
           }
 
+          row.factor = markFactor("hardware", hw);
           if (hw === "low") {
             if (distroHardware.indexOf("low") !== -1) {
               add(row, 7, t("chooser.reasonLowHardware"), 7);
@@ -595,6 +682,7 @@ LP.pages.chooser = (function () {
             }
           }
 
+          row.factor = markFactor("desktop", desk);
           if (DESK_MAP[desk]) {
             var wanted = DESK_MAP[desk];
             var hit = distroDesktops.filter(function (item) {
@@ -614,6 +702,7 @@ LP.pages.chooser = (function () {
             }
           }
 
+          row.factor = markFactor("release", rel);
           if (rel === "stable") {
             if (distro.releaseStyle === "stable") {
               add(row, 5, t("chooser.reasonStable"), 5);
@@ -628,6 +717,7 @@ LP.pages.chooser = (function () {
             }
           }
 
+          row.factor = markFactor("packages", pkg);
           if (pkg && pkg !== "none") {
             var bases = BASE_MAP[pkg] || [];
             var pmText = String(distro.packageManager || "");
@@ -646,6 +736,7 @@ LP.pages.chooser = (function () {
             }
           }
 
+          row.factor = markFactor("privacy", priv);
           if (priv === "high") {
             if (has("privacy")) {
               add(row, 8, t("chooser.reasonPrivacy"), 8);
@@ -665,6 +756,7 @@ LP.pages.chooser = (function () {
             if (has("privacy")) add(row, 3, t("chooser.reasonPrivacy"), 4);
           }
 
+          row.factor = markFactor("support", support);
           if (support === "essential") {
             if (distro.lts) add(row, 8, t("chooser.reasonSupport"), 8);
             else add(row, -3);
@@ -679,6 +771,7 @@ LP.pages.chooser = (function () {
             }
           }
 
+          row.factor = markFactor("atomic", atomic);
           if (atomic === "yes") {
             if (distro.atomic) add(row, 7, t("chooser.reasonAtomic"), 7);
             else add(row, -3);
@@ -689,6 +782,7 @@ LP.pages.chooser = (function () {
             add(row, 2);
           }
 
+          row.factor = markFactor("freedom", freedom);
           if (freedom === "strict") {
             if (distro.freeSoftware === "strict") {
               add(row, 9, t("chooser.reasonFreedomStrict"), 9);
@@ -709,6 +803,7 @@ LP.pages.chooser = (function () {
             add(row, 2);
           }
 
+          row.factor = markFactor("modernHardware", modern);
           if (modern === "yes") {
             if (distro.newHardware) add(row, 7, t("chooser.reasonNewHardware"), 7);
             else add(row, -2);
@@ -724,6 +819,7 @@ LP.pages.chooser = (function () {
             add(row, 2);
           }
 
+          row.factor = markFactor("accessibility", accessibility);
           if (accessibility === "screenreader" || accessibility === "lowvision") {
             var a11yScore = desktopBest(distroDesktops, A11Y_MAP);
             if (a11yScore > 0) {
@@ -743,6 +839,7 @@ LP.pages.chooser = (function () {
             }
           }
 
+          row.factor = markFactor("windowsApps", windowsApps);
           if (windowsApps === "essential") {
             if (has("gaming") || has("office") || has("design")) {
               add(row, 4, t("chooser.reasonWindows"), 4);
@@ -767,6 +864,7 @@ LP.pages.chooser = (function () {
             }
           }
 
+          row.factor = markFactor("localSupport", localSupport);
           if (localSupport === "essential") {
             if (distro.local) add(row, 9, t("chooser.reasonLocal"), 9);
             else if (ease >= 4) add(row, 2);
@@ -775,12 +873,14 @@ LP.pages.chooser = (function () {
             else if (ease >= 4) add(row, 1);
           }
 
+          row.factor = markFactor("diskSpace", diskSpace);
           if (diskSpace === "tight") {
             if (has("oldPc")) add(row, 5, t("chooser.reasonLight"), 5);
             if (distroHardware.indexOf("low") !== -1) add(row, 2);
             if (ease <= 2 && !has("oldPc")) add(row, -1);
           }
 
+          row.factor = markFactor("touchDevice", touchDevice);
           if (touchDevice === "yes") {
             var touchGain = desktopBest(distroDesktops, TOUCH_MAP);
             if (touchGain > 0) add(row, touchGain, t("chooser.reasonTouch"), touchGain);
@@ -789,6 +889,7 @@ LP.pages.chooser = (function () {
             add(row, 1);
           }
 
+          row.factor = markFactor("paidSupport", paidSupport);
           if (paidSupport === "essential") {
             var supportGain = 0;
             if (distro.base === "rhel") supportGain = 7;
@@ -820,6 +921,7 @@ LP.pages.chooser = (function () {
             }
           }
 
+          row.factor = markFactor("base", base);
           if (base === "any") {
             add(row, 1);
           } else if (base) {
@@ -835,6 +937,7 @@ LP.pages.chooser = (function () {
             }
           }
 
+          row.factor = markFactor("init", init);
           if (init === "any") {
             add(row, 1);
           } else if (init) {
@@ -843,7 +946,6 @@ LP.pages.chooser = (function () {
             var nonSystemd = systems.filter(function (system) {
               return system !== "systemd";
             });
-            // Missing init metadata leaves the distro neutral instead of guessing.
             if (systems.length) {
               if (init === "systemd") {
                 if (hasSystemd) add(row, 8, t("chooser.reasonInitSystemd"), 8);
@@ -1081,7 +1183,45 @@ LP.pages.chooser = (function () {
     );
   }
 
-  function optionHtml(question, option) {
+  function optionInputId(question, index) {
+    return (
+      "q-" +
+      String(question && question.id ? question.id : "q").replace(/[^a-zA-Z0-9_-]/g, "-") +
+      "-" +
+      index
+    );
+  }
+
+  function flagButtonHtml(option, flag, mark) {
+    var t = LP.ui.t;
+    var esc = LP.ui.esc;
+    var active = mark === flag;
+    var label = t(flag === "priority" ? "chooser.priorityLabel" : "chooser.depriorityLabel");
+    var hint = t(flag === "priority" ? "chooser.priorityAria" : "chooser.depriorityAria");
+    return (
+      '<button type="button" class="quiz-flag quiz-flag-' +
+      flag +
+      '" data-answer-flag="' +
+      flag +
+      '" data-answer-value="' +
+      esc(option.value) +
+      '" aria-pressed="' +
+      (active ? "true" : "false") +
+      '" aria-label="' +
+      esc(hint) +
+      '" title="' +
+      esc(hint) +
+      '">' +
+      LP.icon(flag === "priority" ? "star" : "minus") +
+      "<span>" +
+      esc(label) +
+      "</span>" +
+      "</button>"
+    );
+  }
+
+  function optionHtml(question, option, index) {
+    var t = LP.ui.t;
     var multi = question.type === "multi";
     var saved = state.answers[question.id];
     var checked = multi
@@ -1093,14 +1233,23 @@ LP.pages.chooser = (function () {
       Array.isArray(saved) &&
       saved.length >= question.max &&
       !checked;
+    var mark = checked ? answerMark(question.id, option.value) : "";
+    var inputId = optionInputId(question, index);
 
     return (
-      '<label class="quiz-option' +
+      '<div class="quiz-option' +
       (checked ? " is-checked" : "") +
       (disabled ? " is-disabled" : "") +
+      (mark === "priority" ? " is-priority" : "") +
+      (mark === "depriority" ? " is-depriority" : "") +
+      '">' +
+      '<label class="quiz-option-select" for="' +
+      LP.ui.esc(inputId) +
       '">' +
       '<input type="' +
       (multi ? "checkbox" : "radio") +
+      '" id="' +
+      LP.ui.esc(inputId) +
       '" name="q-' +
       LP.ui.esc(question.id) +
       '" value="' +
@@ -1120,7 +1269,16 @@ LP.pages.chooser = (function () {
         ? '<span class="quiz-option-desc">' + LP.ui.esc(option.desc) + "</span>"
         : "") +
       "</span>" +
-      "</label>"
+      "</label>" +
+      '<div class="quiz-option-flags"' +
+      (checked ? "" : " hidden") +
+      ' role="group" aria-label="' +
+      LP.ui.esc(t("chooser.priorityGroupLabel", { option: option.label })) +
+      '">' +
+      flagButtonHtml(option, "priority", mark) +
+      flagButtonHtml(option, "depriority", mark) +
+      "</div>" +
+      "</div>"
     );
   }
 
@@ -1177,12 +1335,17 @@ LP.pages.chooser = (function () {
           esc(t("chooser.multiHint", { n: question.max })) +
           "</span></p>"
         : "") +
+      '<p class="quiz-hint quiz-priority-note">' +
+      LP.icon("info") +
+      "<span>" +
+      esc(t("chooser.priorityNote")) +
+      "</span></p>" +
       '<div class="quiz-options' +
       (multi ? " is-multi" : "") +
       '">' +
       (question.options || [])
-        .map(function (option) {
-          return optionHtml(question, option);
+        .map(function (option, index) {
+          return optionHtml(question, option, index);
         })
         .join("") +
       "</div>" +
@@ -1334,10 +1497,24 @@ LP.pages.chooser = (function () {
     );
   }
 
+  function markSummary() {
+    var marks = sanitizeMarks(state.mode, state.answers, state.marks);
+    var counts = { priority: 0, depriority: 0 };
+    Object.keys(marks).forEach(function (questionId) {
+      var bucket = marks[questionId];
+      Object.keys(bucket).forEach(function (value) {
+        if (bucket[value] === "priority") counts.priority += 1;
+        else if (bucket[value] === "depriority") counts.depriority += 1;
+      });
+    });
+    return counts;
+  }
+
   function renderResults() {
     var t = LP.ui.t;
     var esc = LP.ui.esc;
     var results = Array.isArray(state.results) ? state.results : [];
+    var marksSummary = markSummary();
 
     if (!results.length) {
       return (
@@ -1390,6 +1567,18 @@ LP.pages.chooser = (function () {
           esc(t("chooser.sharedBadge")) +
           "</span>"
         : "") +
+      (marksSummary.priority > 0
+        ? '<span class="badge badge-priority">' +
+          LP.icon("star") +
+          esc(t("chooser.priorityApplied", { n: marksSummary.priority })) +
+          "</span>"
+        : "") +
+      (marksSummary.depriority > 0
+        ? '<span class="badge badge-depriority">' +
+          LP.icon("minus") +
+          esc(t("chooser.depriorityApplied", { n: marksSummary.depriority })) +
+          "</span>"
+        : "") +
       "</div>" +
       "</div>" +
       '<div class="results-actions">' +
@@ -1432,6 +1621,11 @@ LP.pages.chooser = (function () {
       LP.icon("info") +
       "<span>" +
       esc(t("chooser.resultNote")) +
+      "</span></p>" +
+      '<p class="results-note">' +
+      LP.icon("info") +
+      "<span>" +
+      esc(t("chooser.priorityResultNote")) +
       "</span></p>" +
       '<p class="results-note">' +
       LP.icon("info") +
@@ -1963,6 +2157,38 @@ LP.pages.chooser = (function () {
     if (firstInput && firstInput.focus) firstInput.focus();
   }
 
+  function syncOptionFlags(optionEl, questionId, value) {
+    if (!optionEl) return;
+    var mark = answerMark(questionId, value);
+    optionEl.classList.toggle("is-priority", mark === "priority");
+    optionEl.classList.toggle("is-depriority", mark === "depriority");
+    var flags = optionEl.querySelector(".quiz-option-flags");
+    if (flags) flags.hidden = !optionEl.classList.contains("is-checked");
+    Array.prototype.slice
+      .call(optionEl.querySelectorAll("[data-answer-flag]"))
+      .forEach(function (button) {
+        var flag = button.getAttribute("data-answer-flag");
+        button.setAttribute("aria-pressed", mark === flag ? "true" : "false");
+      });
+  }
+
+  function toggleOptionFlag(button, question) {
+    if (!question || !button) return;
+    var value = button.getAttribute("data-answer-value");
+    var flag = button.getAttribute("data-answer-flag");
+    if (!value || (flag !== "priority" && flag !== "depriority")) return;
+    var selected = state.answers[question.id];
+    var isSelected = Array.isArray(selected)
+      ? selected.indexOf(value) !== -1
+      : selected === value;
+    if (!isSelected) return;
+    var current = answerMark(question.id, value);
+    setAnswerMark(question.id, value, current === flag ? "" : flag);
+    var optionEl = button.closest(".quiz-option");
+    if (optionEl) syncOptionFlags(optionEl, question.id, value);
+    saveChooserState();
+  }
+
   function syncOptions(panel, question, changedInput) {
     var inputs = Array.prototype.slice.call(
       panel.querySelectorAll('input[name="q-' + question.id + '"]')
@@ -1980,26 +2206,28 @@ LP.pages.chooser = (function () {
     }
 
     if (multi) {
-      state.answers[question.id] = checked.map(function (input) {
+      var picked = checked.map(function (input) {
         return input.value;
       });
+      if (picked.length) state.answers[question.id] = picked;
+      else delete state.answers[question.id];
+    } else if (checked.length) {
+      state.answers[question.id] = checked[0].value;
     } else {
-      state.answers[question.id] = checked.length ? checked[0].value : "";
+      delete state.answers[question.id];
     }
 
     inputs.forEach(function (input) {
-      var label = input.closest(".quiz-option");
-      if (label) label.classList.toggle("is-checked", input.checked);
+      var optionEl = input.closest(".quiz-option");
+      if (!optionEl) return;
+      optionEl.classList.toggle("is-checked", input.checked);
+      if (!input.checked) setAnswerMark(question.id, input.value, "");
+      var shouldDisable =
+        multi && question.max && !input.checked && checked.length >= question.max;
+      input.disabled = Boolean(shouldDisable);
+      optionEl.classList.toggle("is-disabled", Boolean(shouldDisable));
+      syncOptionFlags(optionEl, question.id, input.value);
     });
-
-    if (multi && question.max) {
-      inputs.forEach(function (input) {
-        var shouldDisable = !input.checked && checked.length >= question.max;
-        input.disabled = shouldDisable;
-        var label = input.closest(".quiz-option");
-        if (label) label.classList.toggle("is-disabled", shouldDisable);
-      });
-    }
 
     state.error = false;
     state.errorMessage = "";
@@ -2047,6 +2275,7 @@ LP.pages.chooser = (function () {
     state.mode = mode === "detailed" ? "detailed" : "simple";
     state.index = 0;
     state.answers = {};
+    state.marks = {};
     state.error = false;
     state.errorMessage = "";
     state.results = null;
@@ -2065,6 +2294,7 @@ LP.pages.chooser = (function () {
     state.mode = "simple";
     state.index = 0;
     state.answers = {};
+    state.marks = {};
     state.error = false;
     state.errorMessage = "";
     state.results = null;
@@ -2143,6 +2373,17 @@ LP.pages.chooser = (function () {
           if (!input || input.type === "hidden") return;
           if (input.name !== "q-" + question.id) return;
           syncOptions(panel, question, input);
+        });
+        panel.addEventListener("click", function (event) {
+          var target = event.target;
+          var button =
+            target && typeof target.closest === "function"
+              ? target.closest("[data-answer-flag]")
+              : null;
+          if (!button) return;
+          event.preventDefault();
+          event.stopPropagation();
+          toggleOptionFlag(button, question);
         });
       }
 

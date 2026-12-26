@@ -5,12 +5,16 @@ LP.pages.mobilechooser = (function () {
   "use strict";
 
   var STORAGE_KEY = "lp-mobile-chooser-state";
+  var PRIORITY_FACTOR = 1.7;
+  var DEPRIORITY_FACTOR = 0.35;
 
   var state = {
     stage: "intro",
     index: 0,
     answers: {},
+    marks: {},
     error: false,
+    errorMessage: "",
     results: null,
     sharedLoaded: false,
     initialized: false,
@@ -65,6 +69,44 @@ LP.pages.mobilechooser = (function () {
     return LP.ui.pick(value);
   }
 
+  function answerMark(questionId, value) {
+    if (!questionId || typeof value !== "string") return "";
+    var marks = state.marks;
+    if (!marks || typeof marks !== "object") return "";
+    var bucket = marks[questionId];
+    if (!bucket || typeof bucket !== "object") return "";
+    if (!Object.prototype.hasOwnProperty.call(bucket, value)) return "";
+    var mark = bucket[value];
+    return mark === "priority" || mark === "depriority" ? mark : "";
+  }
+
+  function markFactor(marks, questionId, value) {
+    if (!marks || typeof marks !== "object") return 1;
+    var bucket = marks[questionId];
+    if (!bucket || typeof bucket !== "object") return 1;
+    if (!Object.prototype.hasOwnProperty.call(bucket, value)) return 1;
+    var mark = bucket[value];
+    if (mark === "priority") return PRIORITY_FACTOR;
+    if (mark === "depriority") return DEPRIORITY_FACTOR;
+    return 1;
+  }
+
+  function setAnswerMark(questionId, value, mark) {
+    if (!questionId || typeof value !== "string") return;
+    if (!state.marks || typeof state.marks !== "object") state.marks = {};
+    if (mark === "priority" || mark === "depriority") {
+      if (!state.marks[questionId] || typeof state.marks[questionId] !== "object") {
+        state.marks[questionId] = {};
+      }
+      state.marks[questionId][value] = mark;
+    } else {
+      var bucket = state.marks[questionId];
+      if (!bucket || typeof bucket !== "object") return;
+      delete bucket[value];
+      if (!Object.keys(bucket).length) delete state.marks[questionId];
+    }
+  }
+
   function questionList() {
     var list = t("mobile.chooser.questions");
     return Array.isArray(list) ? list : [];
@@ -80,28 +122,56 @@ LP.pages.mobilechooser = (function () {
 
   function sanitizeAnswers(raw) {
     var out = {};
+    if (!raw || typeof raw !== "object") return out;
     questionList().forEach(function (q) {
-      var value = raw && raw[q.id];
+      var value = raw[q.id];
       var allowed = (q.options || []).map(function (option) {
         return option.value;
       });
       if (q.type === "multi") {
-        if (!Array.isArray(value)) return;
-        var picked = value.filter(function (item, index) {
-          return allowed.indexOf(item) !== -1 && value.indexOf(item) === index;
+        var source = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
+        var picked = source.filter(function (item, index) {
+          return (
+            typeof item === "string" &&
+            allowed.indexOf(item) !== -1 &&
+            source.indexOf(item) === index
+          );
         });
         if (q.max) picked = picked.slice(0, q.max);
         if (picked.length) out[q.id] = picked;
-      } else if (allowed.indexOf(value) !== -1) {
+      } else if (typeof value === "string" && allowed.indexOf(value) !== -1) {
         out[q.id] = value;
+      } else if (Array.isArray(value) && typeof value[0] === "string" && allowed.indexOf(value[0]) !== -1) {
+        out[q.id] = value[0];
       }
     });
     return out;
   }
 
-  function encodeAnswers(answers) {
+  function sanitizeMarks(answers, raw) {
+    var out = {};
+    if (!raw || typeof raw !== "object") return out;
+    var answersMap = answers || {};
+    questionList().forEach(function (q) {
+      var bucket = raw[q.id];
+      if (!bucket || typeof bucket !== "object") return;
+      var selected = answersMap[q.id];
+      var values = Array.isArray(selected) ? selected : selected ? [selected] : [];
+      values.forEach(function (value) {
+        if (!Object.prototype.hasOwnProperty.call(bucket, value)) return;
+        var mark = bucket[value];
+        if (mark !== "priority" && mark !== "depriority") return;
+        if (!out[q.id]) out[q.id] = {};
+        out[q.id][value] = mark;
+      });
+    });
+    return out;
+  }
+
+  function encodeAnswers(answers, marks) {
     try {
-      var payload = JSON.stringify({ a: sanitizeAnswers(answers) });
+      var cleanAnswers = sanitizeAnswers(answers);
+      var payload = JSON.stringify({ a: cleanAnswers, p: sanitizeMarks(cleanAnswers, marks) });
       var binary = unescape(encodeURIComponent(payload));
       return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
     } catch (_) {
@@ -115,7 +185,10 @@ LP.pages.mobilechooser = (function () {
       while (base64.length % 4) base64 += "=";
       var json = decodeURIComponent(escape(atob(base64)));
       var data = JSON.parse(json);
-      return data && typeof data === "object" ? data.a : null;
+      if (!data || typeof data !== "object") return null;
+      var answers = sanitizeAnswers(data.a);
+      var marks = sanitizeMarks(answers, data.p);
+      return { answers: answers, marks: marks };
     } catch (_) {
       return null;
     }
@@ -129,7 +202,8 @@ LP.pages.mobilechooser = (function () {
         JSON.stringify({
           stage: state.stage,
           index: state.index,
-          answers: state.answers || {}
+          answers: state.answers || {},
+          marks: state.marks || {}
         })
       );
     } catch (_) {}
@@ -153,10 +227,10 @@ LP.pages.mobilechooser = (function () {
     } catch (_) {}
   }
 
-  function writeUrl(answers) {
+  function writeUrl(answers, marks) {
     try {
       if (!window.history || typeof window.history.replaceState !== "function") return;
-      var code = encodeAnswers(answers);
+      var code = encodeAnswers(answers, marks);
       if (!code) return;
       var next = window.location.pathname + "?a=" + encodeURIComponent(code);
       window.history.replaceState(window.history.state, "", next);
@@ -164,7 +238,7 @@ LP.pages.mobilechooser = (function () {
   }
 
   function shareUrl() {
-    var code = encodeAnswers(state.answers);
+    var code = encodeAnswers(state.answers, state.marks);
     var origin = "https://pickfoss.github.io";
     try {
       if (LP.config && LP.config.siteUrl) {
@@ -184,13 +258,16 @@ LP.pages.mobilechooser = (function () {
     } catch (_) {}
     var code = params ? params.get("a") : null;
     if (code) {
-      var answers = sanitizeAnswers(decodeAnswers(code));
-      if (Object.keys(answers).length) {
-        state.answers = answers;
-        state.results = computeResults(answers);
-        if (state.results.length) {
+      var decoded = decodeAnswers(code);
+      if (decoded && Object.keys(decoded.answers).length) {
+        var results = computeResults(decoded.answers, decoded.marks);
+        if (results.length) {
+          state.answers = decoded.answers;
+          state.marks = decoded.marks;
+          state.results = results;
           state.stage = "results";
           state.sharedLoaded = true;
+          state.error = false;
           return;
         }
       }
@@ -203,12 +280,15 @@ LP.pages.mobilechooser = (function () {
       if (!data || (data.stage !== "quiz" && data.stage !== "results")) return;
       var list = questionList();
       var restored = sanitizeAnswers(data.answers || {});
+      var restoredMarks = sanitizeMarks(restored, data.marks);
       if (data.stage === "results") {
-        var results = computeResults(restored);
-        if (results.length) {
+        var resultsStored = computeResults(restored, restoredMarks);
+        if (resultsStored.length) {
           state.answers = restored;
-          state.results = results;
+          state.marks = restoredMarks;
+          state.results = resultsStored;
           state.stage = "results";
+          state.error = false;
           return;
         }
       }
@@ -216,15 +296,18 @@ LP.pages.mobilechooser = (function () {
       if (!(index >= 0)) index = 0;
       if (index >= list.length) index = list.length - 1;
       state.answers = restored;
+      state.marks = restoredMarks;
       state.index = index;
       state.stage = "quiz";
+      state.error = false;
     } catch (_) {}
   }
 
   function brandCountsFor(rom) {
     var counts = {};
+    if (!rom) return counts;
     (rom.supportedDevices || []).forEach(function (entry) {
-      if (entry.status !== "official") return;
+      if (!entry || entry.status !== "official") return;
       var device = LP.data.mobileDevice(entry.deviceId);
       if (!device) return;
       counts[device.brandId] = (counts[device.brandId] || 0) + 1;
@@ -236,183 +319,315 @@ LP.pages.mobilechooser = (function () {
     return Array.isArray(answers[key]) ? answers[key] : [];
   }
 
-  function scoreRom(rom, answers, brandCounts) {
+  var ROM_EXTRA_WEIGHTS = {
+    ota: 0.8,
+    root: 0.8,
+    theming: 1,
+    gaming: 1.2,
+    blocker: 2,
+    "long-support": 1.2
+  };
+
+  var PRIORITY_MAX = {
+    privacy: 20.2,
+    freedom: 10,
+    custom: 13.5,
+    pixel: 9.5,
+    performance: 15,
+    stability: 14.3
+  };
+
+  var GMS_FIT = {
+    none: { none: 4, sandboxed: 2.8, microg: 1.2, optional: 1, gapps: -2.2 },
+    sandboxed: { sandboxed: 4.5, none: 2, microg: 1.8, optional: 2, gapps: 0.5 },
+    microg: { microg: 4.5, sandboxed: 1.8, none: 1.8, optional: 1.5, gapps: 0 },
+    gapps: { gapps: 4.5, optional: 3, microg: 0.5, sandboxed: 0, none: -2.5 },
+    any: { none: 0, sandboxed: 0, microg: 0, optional: 0, gapps: 0 }
+  };
+
+  function weightedAverage(items) {
+    if (!items.length) return { value: 0, max: 0 };
+    var value = 0;
+    var max = 0;
+    items.forEach(function (item) {
+      var weight = item.weight;
+      value += item.value * weight;
+      max += item.max * weight;
+    });
+    return { value: value / items.length, max: max / items.length };
+  }
+
+  function priorityValue(rom, key, r, features) {
+    var value = 0;
+    if (key === "privacy") {
+      value += (r.privacy || 0) * 2.2 + (r.security || 0) * 1.2;
+      if (features.indexOf("blocker") !== -1) value += 1.2;
+      if (rom.gms === "none") value += 1.5;
+      else if (rom.gms === "sandboxed") value += 1.4;
+      else if (rom.gms === "microg") value += 0.8;
+      else if (rom.gms === "gapps") value -= 2;
+    } else if (key === "freedom") {
+      if (rom.gms === "none") value += 5;
+      else if (rom.gms === "microg") value += 3.6;
+      else if (rom.gms === "sandboxed") value += 3;
+      else if (rom.gms === "optional") value += 2;
+      value += (r.privacy || 0) * 0.8;
+      if (features.indexOf("degoogled") !== -1) value += 1;
+    } else if (key === "custom") {
+      value += (r.customization || 0) * 2 + (r.performance || 0) * 0.5;
+      if (features.indexOf("theming") !== -1) value += 1;
+    } else if (key === "pixel") {
+      if (rom.pixelLike) value += 4;
+      if (rom.materialYou) value += 1;
+      value += (r.stability || 0) * 0.7;
+      if (rom.gms === "gapps") value += 1;
+    } else if (key === "performance") {
+      value += (r.performance || 0) * 2.4 + (r.battery || 0) * 0.3;
+      if (features.indexOf("gaming") !== -1) value += 1.5;
+    } else if (key === "stability") {
+      value += (r.stability || 0) * 2.2 + (r.battery || 0) * 0.5;
+      if (features.indexOf("long-support") !== -1 || features.indexOf("ota") !== -1) value += 0.8;
+    }
+    return value;
+  }
+
+  function uiValue(rom, r, key) {
+    if (key === "pixel") return { value: rom.pixelLike ? 2.5 : 0, max: 2.5 };
+    if (key === "material") return { value: rom.materialYou ? 2 : 0, max: 2 };
+    if (key === "custom") return { value: (r.customization || 0) >= 4 ? 2.5 : 0, max: 2.5 };
+    if (key === "aosp") return { value: !rom.pixelLike ? 1.6 : 0, max: 1.6 };
+    return { value: 0, max: 0 };
+  }
+
+  function scoreRom(rom, answers, brandCounts, marks) {
     var r = rom.ratings || {};
     var features = rom.features || [];
     var score = 0;
+    var possible = 0;
     if (rom.status === "discontinued") score -= 5;
-    else score += 0.6;
+    else {
+      score += 0.6;
+      possible += rom.featured ? 0.75 : 0.6;
+    }
     if (rom.featured) score += 0.15;
 
-    var priority = answers.priority;
-    if (priority === "privacy") {
-      score += (r.privacy || 0) * 2.2 + (r.security || 0) * 1.2;
-      if (features.indexOf("blocker") !== -1) score += 1.2;
-      if (rom.gms === "none") score += 1.5;
-      else if (rom.gms === "sandboxed") score += 1.4;
-      else if (rom.gms === "microg") score += 0.8;
-      else if (rom.gms === "gapps") score -= 2;
-    } else if (priority === "freedom") {
-      if (rom.gms === "none") score += 5;
-      else if (rom.gms === "microg") score += 3.6;
-      else if (rom.gms === "sandboxed") score += 3;
-      else if (rom.gms === "optional") score += 2;
-      else score += 0;
-      score += (r.privacy || 0) * 0.8;
-      if (features.indexOf("degoogled") !== -1) score += 1;
-    } else if (priority === "custom") {
-      score += (r.customization || 0) * 2 + (r.performance || 0) * 0.5;
-      if (features.indexOf("theming") !== -1) score += 1;
-    } else if (priority === "pixel") {
-      if (rom.pixelLike) score += 4;
-      if (rom.materialYou) score += 1;
-      score += (r.stability || 0) * 0.7;
-      if (rom.gms === "gapps") score += 1;
-    } else if (priority === "performance") {
-      score += (r.performance || 0) * 2.4 + (r.battery || 0) * 0.3;
-      if (features.indexOf("gaming") !== -1) score += 1.5;
-    } else if (priority === "stability") {
-      score += (r.stability || 0) * 2.2 + (r.battery || 0) * 0.5;
-      if (features.indexOf("long-support") !== -1 || features.indexOf("ota") !== -1) score += 0.8;
+    function add(questionId, value, points, max) {
+      var factor = markFactor(marks, questionId, value);
+      score += points * factor;
+      possible += (max || 0) * factor;
     }
 
-    if (answers.gms === "none") {
-      if (rom.gms === "none") score += 4;
-      else if (rom.gms === "sandboxed") score += 2.8;
-      else if (rom.gms === "microg") score += 1.2;
-      else if (rom.gms === "optional") score += 1;
-      else score -= 2.2;
-    } else if (answers.gms === "sandboxed") {
-      if (rom.gms === "sandboxed") score += 4.5;
-      else if (rom.gms === "none") score += 2;
-      else if (rom.gms === "microg") score += 1.8;
-      else if (rom.gms === "optional") score += 2;
-      else score += 0.5;
-    } else if (answers.gms === "microg") {
-      if (rom.gms === "microg") score += 4.5;
-      else if (rom.gms === "sandboxed" || rom.gms === "none") score += 1.8;
-      else if (rom.gms === "optional") score += 1.5;
-      else score += 0;
-    } else if (answers.gms === "gapps") {
-      if (rom.gms === "gapps") score += 4.5;
-      else if (rom.gms === "optional") score += 3;
-      else if (rom.gms === "microg") score += 0.5;
-      else if (rom.gms === "none") score -= 2.5;
+    var priorities = answerMulti(answers, "priority");
+    if (priorities.length) {
+      var priorityItems = priorities.map(function (key) {
+        return {
+          value: priorityValue(rom, key, r, features),
+          max: PRIORITY_MAX[key] || 12,
+          weight: markFactor(marks, "priority", key)
+        };
+      });
+      var priorityPair = weightedAverage(priorityItems);
+      score += priorityPair.value;
+      possible += priorityPair.max;
+    }
+
+    var gmsPrefs = answerMulti(answers, "gms");
+    if (gmsPrefs.length) {
+      var gmsBest = -Infinity;
+      var gmsMax = 0;
+      var gmsMaxTable = { none: 4, sandboxed: 4.5, microg: 4.5, gapps: 4.5, any: 0 };
+      gmsPrefs.forEach(function (pref) {
+        var factor = markFactor(marks, "gms", pref);
+        var row = GMS_FIT[pref] || GMS_FIT.any;
+        var candidate = (row[rom.gms] || 0) * factor;
+        if (candidate > gmsBest) gmsBest = candidate;
+        var maxCandidate = (gmsMaxTable[pref] || 0) * factor;
+        if (maxCandidate > gmsMax) gmsMax = maxCandidate;
+      });
+      score += gmsBest;
+      possible += gmsMax;
     }
 
     if (answers.experience === "beginner") {
-      score += (r.ease || 0) * 1.2;
-      if ((r.ease || 0) <= 2) score -= 2;
+      var ease = r.ease || 0;
+      add("experience", answers.experience, ease * 1.2 - (ease <= 2 ? 2 : 0), 6);
     } else if (answers.experience === "intermediate") {
-      score += (r.ease || 0) * 0.5;
+      add("experience", answers.experience, (r.ease || 0) * 0.5, 2.5);
     } else if (answers.experience === "advanced") {
-      score += (r.ease || 0) * 0.2 + (r.customization || 0) * 0.3;
+      add(
+        "experience",
+        answers.experience,
+        (r.ease || 0) * 0.2 + (r.customization || 0) * 0.3,
+        2.5
+      );
     }
 
-    if (answers.bootloader === "no") score -= 6;
-    else if (answers.bootloader === "unknown") score -= 1;
+    if (answers.bootloader === "no") add("bootloader", answers.bootloader, -6, 0);
+    else if (answers.bootloader === "unknown") add("bootloader", answers.bootloader, -1, 0);
 
     var brand = answers.brand;
     if (brand && brand !== "other" && brand !== "unknown") {
-      if ((brandCounts[rom.id] || {})[brand] > 0) score += 3;
+      add("brand", brand, (brandCounts[rom.id] || {})[brand] > 0 ? 3 : 0, 3);
     }
 
-    if (answers.deviceAge === "newPixel") {
-      if (rom.pixelLike) score += 1.2;
-      if (rom.relock) score += 1;
-      if (rom.id === "grapheneos" || rom.id === "calyxos") score += 1;
-    } else if (answers.deviceAge === "old") {
-      if (features.indexOf("long-support") !== -1) score += 1.5;
-      if ((rom.officialCount || 0) >= 100) score += 1.2;
-      if (rom.id === "lineageos") score += 0.8;
+    if (answers.deviceAge) {
+      var agePoints = 0;
+      var ageMax = 0;
+      if (answers.deviceAge === "newPixel") {
+        if (rom.pixelLike) agePoints += 1.2;
+        if (rom.relock) agePoints += 1;
+        if (rom.id === "grapheneos" || rom.id === "calyxos") agePoints += 1;
+        ageMax = 3.2;
+      } else if (answers.deviceAge === "old") {
+        if (features.indexOf("long-support") !== -1) agePoints += 1.5;
+        if ((rom.officialCount || 0) >= 100) agePoints += 1.2;
+        if (rom.id === "lineageos") agePoints += 0.8;
+        ageMax = 3.5;
+      }
+      add("deviceAge", answers.deviceAge, agePoints, ageMax);
     }
 
-    if (answers.ui === "pixel" && rom.pixelLike) score += 2.5;
-    else if (answers.ui === "material" && rom.materialYou) score += 2;
-    else if (answers.ui === "custom" && (r.customization || 0) >= 4) score += 2.5;
-    else if (answers.ui === "aosp" && !rom.pixelLike) score += 1.6;
+    var uiPrefs = answerMulti(answers, "ui");
+    if (uiPrefs.length) {
+      var uiItems = uiPrefs.map(function (key) {
+        var entry = uiValue(rom, r, key);
+        return {
+          value: entry.value,
+          max: entry.max,
+          weight: markFactor(marks, "ui", key)
+        };
+      });
+      var uiPair = weightedAverage(uiItems);
+      score += uiPair.value;
+      possible += uiPair.max;
+    }
 
-    if (answers.updates === "fast") {
-      if (rom.updateCadence === "fast") score += 2.4;
-      else if (rom.updateCadence === "regular") score += 1;
-      else score -= 0.8;
-    } else if (answers.updates === "regular") {
-      if (rom.updateCadence === "regular") score += 2;
-      else if (rom.updateCadence === "fast") score += 1.2;
-      else score += 0.5;
-    } else if (answers.updates === "slow") {
-      if (rom.updateCadence === "slow") score += 1;
-      else if (rom.updateCadence === "regular") score += 0.6;
-      else score += 0.3;
+    if (answers.updates) {
+      var updatePoints = 0;
+      var updateMax = 0;
+      if (answers.updates === "fast") {
+        updateMax = 2.4;
+        if (rom.updateCadence === "fast") updatePoints = 2.4;
+        else if (rom.updateCadence === "regular") updatePoints = 1;
+        else updatePoints = -0.8;
+      } else if (answers.updates === "regular") {
+        updateMax = 2;
+        if (rom.updateCadence === "regular") updatePoints = 2;
+        else if (rom.updateCadence === "fast") updatePoints = 1.2;
+        else updatePoints = 0.5;
+      } else if (answers.updates === "slow") {
+        updateMax = 1;
+        if (rom.updateCadence === "slow") updatePoints = 1;
+        else if (rom.updateCadence === "regular") updatePoints = 0.6;
+        else updatePoints = 0.3;
+      }
+      add("updates", answers.updates, updatePoints, updateMax);
     }
 
     var extras = answerMulti(answers, "extras");
-    var extraWeights = {
-      ota: 0.8,
-      root: 0.8,
-      theming: 1,
-      gaming: 1.2,
-      blocker: 2,
-      "long-support": 1.2
-    };
     extras.forEach(function (extra) {
-      if (features.indexOf(extra) !== -1) score += extraWeights[extra] || 0.6;
+      var weight = ROM_EXTRA_WEIGHTS[extra] || 0.6;
+      var points = features.indexOf(extra) !== -1 ? weight : 0;
+      add("extras", extra, points, weight);
     });
 
-    if (answers.gaming === "high") {
-      score += (r.performance || 0) * 1.8;
-      if (features.indexOf("gaming") !== -1) score += 1.5;
-    } else if (answers.gaming === "medium") {
-      score += (r.performance || 0) * 0.7;
-      if (features.indexOf("gaming") !== -1) score += 0.5;
+    if (answers.gaming) {
+      var gamingPoints = 0;
+      var gamingMax = 0;
+      if (answers.gaming === "high") {
+        gamingMax = 10.5;
+        gamingPoints = (r.performance || 0) * 1.8;
+        if (features.indexOf("gaming") !== -1) gamingPoints += 1.5;
+      } else if (answers.gaming === "medium") {
+        gamingMax = 4;
+        gamingPoints = (r.performance || 0) * 0.7;
+        if (features.indexOf("gaming") !== -1) gamingPoints += 0.5;
+      }
+      add("gaming", answers.gaming, gamingPoints, gamingMax);
     }
 
-    if (answers.balance === "battery") {
-      score += (r.battery || 0) * 1.8 + (r.stability || 0) * 0.4;
-    } else if (answers.balance === "performance") {
-      score += (r.performance || 0) * 1.6;
-    } else {
-      score += (r.battery || 0) * 0.6 + (r.performance || 0) * 0.8;
+    if (answers.balance) {
+      var balancePoints = 0;
+      var balanceMax = 0;
+      if (answers.balance === "battery") {
+        balanceMax = 11;
+        balancePoints = (r.battery || 0) * 1.8 + (r.stability || 0) * 0.4;
+      } else if (answers.balance === "performance") {
+        balanceMax = 8;
+        balancePoints = (r.performance || 0) * 1.6;
+      } else {
+        balanceMax = 7;
+        balancePoints = (r.battery || 0) * 0.6 + (r.performance || 0) * 0.8;
+      }
+      add("balance", answers.balance, balancePoints, balanceMax);
     }
 
-    if (answers.risk === "officialOnly") {
-      score += (r.ease || 0) * 0.4 + (r.stability || 0) * 0.8;
-      if (rom.status !== "active") score -= 3;
-      if (rom.relock) score += 0.4;
-    } else if (answers.risk === "officialOk") {
-      score += (r.stability || 0) * 0.4;
-      if (rom.status === "active") score += 0.8;
+    if (answers.risk) {
+      var riskPoints = 0;
+      var riskMax = 0;
+      if (answers.risk === "officialOnly") {
+        riskMax = 6.4;
+        riskPoints = (r.ease || 0) * 0.4 + (r.stability || 0) * 0.8;
+        if (rom.status !== "active") riskPoints -= 3;
+        if (rom.relock) riskPoints += 0.4;
+      } else if (answers.risk === "officialOk") {
+        riskMax = 2.8;
+        riskPoints = (r.stability || 0) * 0.4;
+        if (rom.status === "active") riskPoints += 0.8;
+      }
+      add("risk", answers.risk, riskPoints, riskMax);
     }
 
-    if (answers.security === "high") {
-      score += (r.security || 0) * 1.6 + (r.privacy || 0) * 0.5;
-      if (rom.relock) score += 1.6;
-      if (features.indexOf("security") !== -1) score += 1.2;
-    } else if (answers.security === "medium") {
-      score += (r.security || 0) * 0.5;
-    } else if (answers.security === "low") {
-      score += (r.customization || 0) * 0.5;
+    if (answers.security) {
+      var securityPoints = 0;
+      var securityMax = 0;
+      if (answers.security === "high") {
+        securityMax = 13.3;
+        securityPoints = (r.security || 0) * 1.6 + (r.privacy || 0) * 0.5;
+        if (rom.relock) securityPoints += 1.6;
+        if (features.indexOf("security") !== -1) securityPoints += 1.2;
+      } else if (answers.security === "medium") {
+        securityMax = 2.5;
+        securityPoints = (r.security || 0) * 0.5;
+      } else if (answers.security === "low") {
+        securityMax = 2.5;
+        securityPoints = (r.customization || 0) * 0.5;
+      }
+      add("security", answers.security, securityPoints, securityMax);
     }
 
-    if (answers.root === "yes") {
-      if (features.indexOf("root") !== -1) score += 2.2;
-      else score -= 1.2;
-      score += (r.customization || 0) * 0.4;
-    } else if (answers.root === "maybe" && features.indexOf("root") !== -1) {
-      score += 0.8;
+    if (answers.root) {
+      var rootPoints = 0;
+      var rootMax = 0;
+      if (answers.root === "yes") {
+        rootMax = 4.2;
+        rootPoints = features.indexOf("root") !== -1 ? 2.2 : -1.2;
+        rootPoints += (r.customization || 0) * 0.4;
+      } else if (answers.root === "maybe" && features.indexOf("root") !== -1) {
+        rootMax = 0.8;
+        rootPoints = 0.8;
+      }
+      add("root", answers.root, rootPoints, rootMax);
     }
 
-    if (answers.support === "wide") {
-      if ((rom.officialCount || 0) >= 100) score += 1.6;
-      else if ((rom.officialCount || 0) >= 30) score += 0.6;
-      if (features.indexOf("long-support") !== -1) score += 0.8;
-    } else if (answers.support === "active") {
-      if (rom.featured) score += 0.6;
-      if (rom.updateCadence === "fast" || rom.updateCadence === "regular") score += 1.2;
-      if ((rom.officialCount || 0) >= 20) score += 0.4;
+    if (answers.support) {
+      var supportPoints = 0;
+      var supportMax = 0;
+      if (answers.support === "wide") {
+        supportMax = 2.4;
+        if ((rom.officialCount || 0) >= 100) supportPoints += 1.6;
+        else if ((rom.officialCount || 0) >= 30) supportPoints += 0.6;
+        if (features.indexOf("long-support") !== -1) supportPoints += 0.8;
+      } else if (answers.support === "active") {
+        supportMax = 2.2;
+        if (rom.featured) supportPoints += 0.6;
+        if (rom.updateCadence === "fast" || rom.updateCadence === "regular") supportPoints += 1.2;
+        if ((rom.officialCount || 0) >= 20) supportPoints += 0.4;
+      }
+      add("support", answers.support, supportPoints, supportMax);
     }
 
-    return score;
+    return { score: score, possible: possible };
   }
 
   function reasonsFor(rom, answers, brandCounts) {
@@ -420,30 +635,33 @@ LP.pages.mobilechooser = (function () {
     var features = rom.features || [];
     var list = [];
     var extras = answerMulti(answers, "extras");
+    var priorities = answerMulti(answers, "priority");
+    var gmsPrefs = answerMulti(answers, "gms");
+    var uiPrefs = answerMulti(answers, "ui");
     function add(key) {
       if (list.indexOf(key) === -1) list.push(key);
     }
-    if ((answers.priority === "privacy" && (r.privacy || 0) >= 4) || (r.privacy || 0) >= 5) add("privacy");
-    if ((r.security || 0) >= 4 && (answers.priority === "privacy" || answers.priority === "freedom" || answers.priority === "stability")) add("security");
-    if (answers.priority === "freedom" && (rom.gms === "none" || rom.gms === "microg" || rom.gms === "sandboxed")) add("nogoogle");
-    if (answers.gms === "gapps" && (rom.gms === "gapps" || rom.gms === "optional")) add("gapps");
-    if (answers.gms === "microg" && rom.gms === "microg") add("microg");
-    if (answers.gms === "sandboxed" && rom.gms === "sandboxed") add("sandboxed");
-    if (answers.gms === "none" && rom.gms === "none") add("vanilla");
-    if ((answers.priority === "custom" || answers.ui === "custom") && (r.customization || 0) >= 4) add("custom");
-    if ((answers.priority === "pixel" || answers.ui === "pixel") && rom.pixelLike) add("pixel");
-    if ((r.performance || 0) >= 4 && (answers.priority === "performance" || answers.gaming === "high")) add("performance");
-    if (features.indexOf("gaming") !== -1 && answers.gaming !== "low") add("gaming");
-    if ((r.stability || 0) >= 4 && (answers.priority === "stability" || answers.risk === "officialOnly")) add("stability");
+    if ((priorities.indexOf("privacy") !== -1 && (r.privacy || 0) >= 4) || (r.privacy || 0) >= 5) add("privacy");
+    if ((r.security || 0) >= 4 && (priorities.indexOf("privacy") !== -1 || priorities.indexOf("freedom") !== -1 || priorities.indexOf("stability") !== -1)) add("security");
+    if (priorities.indexOf("freedom") !== -1 && (rom.gms === "none" || rom.gms === "microg" || rom.gms === "sandboxed")) add("nogoogle");
+    if (gmsPrefs.indexOf("gapps") !== -1 && (rom.gms === "gapps" || rom.gms === "optional")) add("gapps");
+    if (gmsPrefs.indexOf("microg") !== -1 && rom.gms === "microg") add("microg");
+    if (gmsPrefs.indexOf("sandboxed") !== -1 && rom.gms === "sandboxed") add("sandboxed");
+    if (gmsPrefs.indexOf("none") !== -1 && rom.gms === "none") add("vanilla");
+    if ((priorities.indexOf("custom") !== -1 || uiPrefs.indexOf("custom") !== -1) && (r.customization || 0) >= 4) add("custom");
+    if ((priorities.indexOf("pixel") !== -1 || uiPrefs.indexOf("pixel") !== -1) && rom.pixelLike) add("pixel");
+    if ((r.performance || 0) >= 4 && (priorities.indexOf("performance") !== -1 || answers.gaming === "high")) add("performance");
+    if (features.indexOf("gaming") !== -1 && (answers.gaming === "high" || answers.gaming === "medium")) add("gaming");
+    if ((r.stability || 0) >= 4 && (priorities.indexOf("stability") !== -1 || answers.risk === "officialOnly")) add("stability");
     if ((r.ease || 0) >= 4 && answers.experience === "beginner") add("easy");
-    if ((rom.officialCount || 0) >= 100 && (answers.deviceAge === "old" || answers.priority === "stability")) add("wideSupport");
+    if ((rom.officialCount || 0) >= 100 && (answers.deviceAge === "old" || priorities.indexOf("stability") !== -1)) add("wideSupport");
     if (features.indexOf("long-support") !== -1 && answers.deviceAge === "old") add("longSupport");
     if (features.indexOf("blocker") !== -1 && extras.indexOf("blocker") !== -1) add("blocker");
     if (answers.updates === "fast" && rom.updateCadence === "fast") add("fastUpdates");
     if (answers.updates === "regular" && rom.updateCadence !== "slow") add("regularUpdates");
     if (rom.relock && answers.bootloader === "yes" && rom.pixelLike) add("relock");
-    if (answers.ui === "material" && rom.materialYou) add("material");
-    if (answers.ui === "aosp" && !rom.pixelLike) add("aosp");
+    if (uiPrefs.indexOf("material") !== -1 && rom.materialYou) add("material");
+    if (uiPrefs.indexOf("aosp") !== -1 && !rom.pixelLike) add("aosp");
     if (rom.status === "discontinued") add("archived");
     if (answers.security === "high" && ((r.security || 0) >= 4 || rom.relock)) add("hardened");
     if (answers.root === "yes" && features.indexOf("root") !== -1) add("root");
@@ -457,18 +675,22 @@ LP.pages.mobilechooser = (function () {
     });
   }
 
-  function computeResults(answers) {
+  function computeResults(answers, marks) {
     answers = sanitizeAnswers(answers || state.answers);
+    marks = sanitizeMarks(answers, marks === undefined ? state.marks : marks);
     var roms = LP.data.mobileRoms || [];
+    if (!roms.length) return [];
     var brandCounts = {};
     roms.forEach(function (rom) {
       brandCounts[rom.id] = brandCountsFor(rom);
     });
     var scored = roms
       .map(function (rom, index) {
+        var result = scoreRom(rom, answers, brandCounts, marks);
         return {
           rom: rom,
-          score: scoreRom(rom, answers, brandCounts),
+          score: result.score,
+          possible: result.possible,
           index: index
         };
       })
@@ -484,9 +706,11 @@ LP.pages.mobilechooser = (function () {
     if (!scored.length) return [];
     var top = scored[0].score || 1;
     return scored.map(function (entry) {
-      var match = Math.round((entry.score / top) * 96);
-      if (match > 98) match = 98;
-      if (match < 40) match = 40;
+      var raw = Math.max(0, Math.min(1, entry.score / Math.max(entry.possible, 1)));
+      var relative = Math.max(0, Math.min(1, entry.score / top));
+      var match = Math.round(100 * (0.45 * raw + 0.55 * relative));
+      if (match > 97) match = 97;
+      if (match < 38) match = 38;
       return {
         rom: entry.rom,
         score: entry.score,
@@ -604,7 +828,42 @@ LP.pages.mobilechooser = (function () {
     );
   }
 
-  function optionHtml(question, option, selected) {
+  function optionInputId(question, index) {
+    return (
+      "mq-" +
+      String(question && question.id ? question.id : "q").replace(/[^a-zA-Z0-9_-]/g, "-") +
+      "-" +
+      index
+    );
+  }
+
+  function flagButtonHtml(option, flag, mark) {
+    var active = mark === flag;
+    var label = t(flag === "priority" ? "mobile.chooser.priorityLabel" : "mobile.chooser.depriorityLabel");
+    var hint = t(flag === "priority" ? "mobile.chooser.priorityAria" : "mobile.chooser.depriorityAria");
+    return (
+      '<button type="button" class="quiz-flag quiz-flag-' +
+      flag +
+      '" data-answer-flag="' +
+      flag +
+      '" data-answer-value="' +
+      esc(option.value) +
+      '" aria-pressed="' +
+      (active ? "true" : "false") +
+      '" aria-label="' +
+      esc(hint) +
+      '" title="' +
+      esc(hint) +
+      '">' +
+      LP.icon(flag === "priority" ? "star" : "minus") +
+      "<span>" +
+      esc(label) +
+      "</span>" +
+      "</button>"
+    );
+  }
+
+  function optionHtml(question, option, selected, index) {
     var multi = question.type === "multi";
     var picked = multi
       ? Array.isArray(selected) && selected.indexOf(option.value) !== -1
@@ -615,13 +874,22 @@ LP.pages.mobilechooser = (function () {
       Array.isArray(selected) &&
       selected.length >= question.max &&
       !picked;
+    var mark = picked ? answerMark(question.id, option.value) : "";
+    var inputId = optionInputId(question, index);
     return (
-      '<label class="quiz-option' +
+      '<div class="quiz-option' +
       (picked ? " is-checked" : "") +
       (disabled ? " is-disabled" : "") +
+      (mark === "priority" ? " is-priority" : "") +
+      (mark === "depriority" ? " is-depriority" : "") +
+      '">' +
+      '<label class="quiz-option-select" for="' +
+      esc(inputId) +
       '">' +
       '<input type="' +
       (multi ? "checkbox" : "radio") +
+      '" id="' +
+      esc(inputId) +
       '" name="mq-' +
       esc(question.id) +
       '" value="' +
@@ -641,7 +909,16 @@ LP.pages.mobilechooser = (function () {
         ? '<span class="quiz-option-desc">' + esc(option.desc) + "</span>"
         : "") +
       "</span>" +
-      "</label>"
+      "</label>" +
+      '<div class="quiz-option-flags"' +
+      (picked ? "" : " hidden") +
+      ' role="group" aria-label="' +
+      esc(t("mobile.chooser.priorityGroupLabel", { option: option.label })) +
+      '">' +
+      flagButtonHtml(option, "priority", mark) +
+      flagButtonHtml(option, "depriority", mark) +
+      "</div>" +
+      "</div>"
     );
   }
 
@@ -692,12 +969,17 @@ LP.pages.mobilechooser = (function () {
           esc(t("mobile.chooser.multiHint", { n: question.max })) +
           "</span></p>"
         : "") +
+      '<p class="quiz-hint quiz-priority-note">' +
+      LP.icon("info") +
+      "<span>" +
+      esc(t("mobile.chooser.priorityNote")) +
+      "</span></p>" +
       '<div class="quiz-options' +
       (multi ? " is-multi" : "") +
       '" id="m-quiz-options">' +
       question.options
-        .map(function (option) {
-          return optionHtml(question, option, selected);
+        .map(function (option, index) {
+          return optionHtml(question, option, selected, index);
         })
         .join("") +
       "</div>" +
@@ -706,7 +988,7 @@ LP.pages.mobilechooser = (function () {
       ' role="alert">' +
       LP.icon("alert-circle") +
       "<span>" +
-      esc(t("mobile.chooser.selectError")) +
+      esc(state.errorMessage || t("mobile.chooser.selectError")) +
       "</span></p>" +
       '<div class="quiz-nav">' +
       '<button type="button" class="btn btn-secondary" id="m-quiz-back"' +
@@ -824,9 +1106,23 @@ LP.pages.mobilechooser = (function () {
     );
   }
 
+  function markSummary() {
+    var marks = sanitizeMarks(state.answers, state.marks);
+    var counts = { priority: 0, depriority: 0 };
+    Object.keys(marks).forEach(function (questionId) {
+      var bucket = marks[questionId];
+      Object.keys(bucket).forEach(function (value) {
+        if (bucket[value] === "priority") counts.priority += 1;
+        else if (bucket[value] === "depriority") counts.depriority += 1;
+      });
+    });
+    return counts;
+  }
+
   function renderResults() {
     var results = Array.isArray(state.results) ? state.results : [];
     if (!results.length) return renderError();
+    var marksSummary = markSummary();
     var answered = Object.keys(state.answers || {}).filter(function (key) {
       var value = state.answers[key];
       return Array.isArray(value) ? value.length > 0 : Boolean(value);
@@ -854,6 +1150,18 @@ LP.pages.mobilechooser = (function () {
       LP.icon("sparkles") +
       esc(t("mobile.chooser.title")) +
       "</span>" +
+      (marksSummary.priority > 0
+        ? '<span class="badge badge-priority">' +
+          LP.icon("star") +
+          esc(t("mobile.chooser.priorityApplied", { n: marksSummary.priority })) +
+          "</span>"
+        : "") +
+      (marksSummary.depriority > 0
+        ? '<span class="badge badge-depriority">' +
+          LP.icon("minus") +
+          esc(t("mobile.chooser.depriorityApplied", { n: marksSummary.depriority })) +
+          "</span>"
+        : "") +
       "</div>" +
       "</div>" +
       '<div class="results-actions">' +
@@ -879,6 +1187,11 @@ LP.pages.mobilechooser = (function () {
       LP.icon("info") +
       "<span>" +
       esc(t("mobile.chooser.resultNote")) +
+      "</span></p>" +
+      '<p class="results-note">' +
+      LP.icon("info") +
+      "<span>" +
+      esc(t("mobile.chooser.priorityResultNote")) +
       "</span></p>" +
       '<p class="results-note">' +
       LP.icon("info") +
@@ -1414,7 +1727,9 @@ LP.pages.mobilechooser = (function () {
     state.stage = "intro";
     state.index = 0;
     state.answers = {};
+    state.marks = {};
     state.error = false;
+    state.errorMessage = "";
     state.results = null;
     state.sharedLoaded = false;
     state.copied = false;
@@ -1427,18 +1742,62 @@ LP.pages.mobilechooser = (function () {
     rerender();
   }
 
-  function showError() {
+  function showError(message) {
     state.error = true;
+    state.errorMessage = message || t("mobile.chooser.selectError");
     var el = document.getElementById("quiz-error");
-    if (el) el.hidden = false;
+    if (el) {
+      el.hidden = false;
+      var textEl = el.querySelector("span");
+      if (textEl) textEl.textContent = state.errorMessage;
+    }
+  }
+
+  function clearError() {
+    state.error = false;
+    state.errorMessage = "";
+    var el = document.getElementById("quiz-error");
+    if (el) el.hidden = true;
+  }
+
+  function syncOptionFlags(optionEl, questionId, value) {
+    if (!optionEl) return;
+    var mark = answerMark(questionId, value);
+    optionEl.classList.toggle("is-priority", mark === "priority");
+    optionEl.classList.toggle("is-depriority", mark === "depriority");
+    var flags = optionEl.querySelector(".quiz-option-flags");
+    if (flags) flags.hidden = !optionEl.classList.contains("is-checked");
+    Array.prototype.slice
+      .call(optionEl.querySelectorAll("[data-answer-flag]"))
+      .forEach(function (button) {
+        var flag = button.getAttribute("data-answer-flag");
+        button.setAttribute("aria-pressed", mark === flag ? "true" : "false");
+      });
+  }
+
+  function toggleOptionFlag(button, question) {
+    if (!question || !button) return;
+    var value = button.getAttribute("data-answer-value");
+    var flag = button.getAttribute("data-answer-flag");
+    if (!value || (flag !== "priority" && flag !== "depriority")) return;
+    var selected = state.answers[question.id];
+    var isSelected = Array.isArray(selected)
+      ? selected.indexOf(value) !== -1
+      : selected === value;
+    if (!isSelected) return;
+    var current = answerMark(question.id, value);
+    setAnswerMark(question.id, value, current === flag ? "" : flag);
+    var optionEl = button.closest(".quiz-option");
+    if (optionEl) syncOptionFlags(optionEl, question.id, value);
+    persist();
   }
 
   function updateOptionsUi(question) {
     var selected = state.answers[question.id];
     var wrap = document.getElementById("m-quiz-options");
     if (!wrap) return;
-    Array.prototype.slice.call(wrap.querySelectorAll(".quiz-option")).forEach(function (label) {
-      var input = label.querySelector("input");
+    Array.prototype.slice.call(wrap.querySelectorAll(".quiz-option")).forEach(function (optionEl) {
+      var input = optionEl.querySelector("input");
       if (!input) return;
       var value = input.value;
       var checked =
@@ -1446,7 +1805,8 @@ LP.pages.mobilechooser = (function () {
           ? Array.isArray(selected) && selected.indexOf(value) !== -1
           : selected === value;
       input.checked = checked;
-      label.classList.toggle("is-checked", checked);
+      optionEl.classList.toggle("is-checked", checked);
+      if (!checked) setAnswerMark(question.id, value, "");
       var disabled =
         question.type === "multi" &&
         question.max &&
@@ -1454,7 +1814,8 @@ LP.pages.mobilechooser = (function () {
         selected.length >= question.max &&
         !checked;
       input.disabled = Boolean(disabled);
-      label.classList.toggle("is-disabled", Boolean(disabled));
+      optionEl.classList.toggle("is-disabled", Boolean(disabled));
+      syncOptionFlags(optionEl, question.id, value);
     });
   }
 
@@ -1466,7 +1827,9 @@ LP.pages.mobilechooser = (function () {
         state.stage = "quiz";
         state.index = 0;
         state.answers = {};
+        state.marks = {};
         state.error = false;
+        state.errorMessage = "";
         state.results = null;
         persist();
         rerender();
@@ -1503,11 +1866,20 @@ LP.pages.mobilechooser = (function () {
         } else {
           state.answers[question.id] = input.value;
         }
-        state.error = false;
-        var err = document.getElementById("quiz-error");
-        if (err) err.hidden = true;
+        clearError();
         updateOptionsUi(question);
         persist();
+      });
+      optionsWrap.addEventListener("click", function (event) {
+        var target = event.target;
+        var button =
+          target && typeof target.closest === "function"
+            ? target.closest("[data-answer-flag]")
+            : null;
+        if (!button) return;
+        event.preventDefault();
+        event.stopPropagation();
+        toggleOptionFlag(button, question);
       });
     }
 
@@ -1516,7 +1888,7 @@ LP.pages.mobilechooser = (function () {
       back.addEventListener("click", function () {
         if (state.index <= 0) return;
         state.index--;
-        state.error = false;
+        clearError();
         persist();
         rerender();
       });
@@ -1533,25 +1905,24 @@ LP.pages.mobilechooser = (function () {
           return;
         }
         if (state.index >= list.length - 1) {
-          var results = computeResults(state.answers);
+          var results = computeResults(state.answers, state.marks);
           if (!results.length) {
-            state.stage = "intro";
-            rerender();
+            showError(t("mobile.chooser.emptyError"));
             return;
           }
           state.results = results;
           state.stage = "results";
-          state.error = false;
+          clearError();
           state.copied = false;
           state.copyError = false;
           state.shareOpen = false;
           state.shareFocus = null;
-          writeUrl(state.answers);
+          writeUrl(state.answers, state.marks);
           persist();
           rerender();
         } else {
           state.index++;
-          state.error = false;
+          clearError();
           persist();
           rerender();
         }
