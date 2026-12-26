@@ -887,10 +887,95 @@
 }
 
 .dev-card {
+  --dev-tone: var(--accent);
+  --dev-ink: var(--accent-text);
+  position: relative;
+  overflow: hidden;
   padding: 22px;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  background: var(--surface);
+  background:
+    radial-gradient(
+      130% 105% at 100% 0%,
+      color-mix(in srgb, var(--dev-tone) 11%, transparent),
+      transparent 62%
+    ),
+    var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.dev-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--dev-tone), transparent 88%);
+  opacity: 0.6;
+}
+
+.dev-card:nth-child(3n + 2) {
+  --dev-tone: var(--accent-2);
+  --dev-ink: var(--accent-2-text);
+}
+
+.dev-card:nth-child(3n) {
+  --dev-tone: var(--ink-tone);
+  --dev-ink: var(--text);
+}
+
+.dev-card:hover {
+  border-color: color-mix(in srgb, var(--dev-tone) 55%, var(--border));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.dev-card.dev-card-featured {
+  --dev-tone: var(--accent);
+  --dev-ink: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background:
+    radial-gradient(130% 105% at 100% 0%, var(--accent-soft), transparent 60%),
+    radial-gradient(90% 75% at 0% 100%, var(--accent-2-soft), transparent 62%),
+    var(--surface);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent),
+    var(--shadow-sm);
+}
+
+.dev-card.dev-card-featured::before {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent-2) 55%,
+    transparent
+  );
+  opacity: 1;
+}
+
+.dev-card.dev-card-featured:hover {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent),
+    var(--shadow-md);
+}
+
+.dev-index {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  transition: color 0.18s ease;
+}
+
+.dev-card:hover .dev-index,
+.dev-card.dev-card-featured .dev-index {
+  color: var(--dev-ink);
 }
 
 .dev-avatar {
@@ -898,17 +983,36 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--dev-tone) 42%, var(--border));
   border-radius: 50%;
-  background: var(--surface-2);
+  background: color-mix(in srgb, var(--dev-tone) 12%, var(--surface-2));
   font-size: 13px;
   font-weight: 650;
-  color: var(--text-2);
+  color: var(--dev-ink);
   letter-spacing: 0.01em;
+  transition: border-color 0.18s ease, background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.dev-card:hover .dev-avatar {
+  border-color: color-mix(in srgb, var(--dev-tone) 68%, var(--border));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dev-tone) 10%, transparent);
+}
+
+.dev-card.dev-card-featured .dev-avatar {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent-2-soft));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 11%, transparent);
+}
+
+.dev-card.dev-card-featured:hover .dev-avatar {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .dev-name {
   margin-top: 16px;
+  padding-right: 24px;
   font-size: 15.5px;
   font-weight: 600;
 }

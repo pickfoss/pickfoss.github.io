@@ -19,10 +19,15 @@ LP.pages.developers = {
     });
 
     var cards = developers
-      .map(function (dev) {
+      .map(function (dev, index) {
         var role = dev.role ? LP.ui.pick(dev.role) : t("developers.role");
         return (
-          '<article class="dev-card">' +
+          '<article class="dev-card' +
+          (dev.featured ? " dev-card-featured" : "") +
+          '">' +
+          '<span class="dev-index" aria-hidden="true">' +
+          esc("0" + (index + 1)) +
+          "</span>" +
           '<div class="dev-avatar" aria-hidden="true">' +
           esc(dev.initials || LP.ui.initials(dev.name)) +
           "</div>" +
