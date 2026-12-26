@@ -907,6 +907,10 @@
   letter-spacing: -0.025em;
 }
 
+.about-body h2[id] {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
 .about-body h2:first-child {
   margin-top: 0;
 }
@@ -1554,6 +1558,35 @@ input[type="search"]::-webkit-search-cancel-button {
 
 .tool-card:hover .tool-link .icon {
   transform: translateX(3px);
+}
+
+.mobile-promo-section {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.mobile-promo-eyebrow {
+  gap: 7px;
+  color: var(--accent-text);
+}
+
+.mobile-promo-eyebrow::before {
+  display: none;
+}
+
+.mobile-promo-eyebrow .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.mobile-promo-head .section-title {
+  margin-top: 10px;
+}
+
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
 }
 
 .distro-mark {

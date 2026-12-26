@@ -203,8 +203,8 @@ LP.config = {
   name: "PickFOSS",
   siteUrl: "https://pickfoss.github.io",
   siteDescription: {
-    tr: "PickFOSS — bağımsız, iki dilli (İngilizce/Türkçe) bir özgür ve açık kaynak yazılım ve Linux dağıtımları rehberi. 550+ seçilmiş uygulama, 60 dağıtım, yazılım kategorileri, ayrıntılı rehberler ve etkileşimli bir Linux seçiciyi doğrulanmış kurulum komutları ve güvenle açık kaynağa geçmeniz için pratik ipuçlarıyla keşfedin.",
-    en: "PickFOSS — an independent, bilingual (English/Turkish) guide to free and open-source software and Linux distributions. Discover 550+ curated apps, 60 distros, software categories, in-depth guides and an interactive Linux chooser, with verified install commands and practical tips to switch to open source with confidence."
+    tr: "PickFOSS — bağımsız, iki dilli (İngilizce/Türkçe) bir açık kaynak ve özgür yazılım rehberi. 660 seçilmiş uygulama, 60 Linux dağıtımı ve kurulum rehberi, 16 özel Android ROM'u, 324 desteklenen telefon, 600 mobil uygulama, ayrıntılı yazılar, Linux ve ROM seçicileri ile doğrulanmış kurulum komutlarını tek yerde keşfedin.",
+    en: "PickFOSS — an independent, bilingual (English/Turkish) guide to open-source and free software. Explore 660 curated apps, 60 Linux distributions with install guides, 16 custom Android ROMs, 324 supported phones, 600 mobile apps, in-depth articles, and Linux and ROM choosers with verified install commands."
   },
 
   featured: [

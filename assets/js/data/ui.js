@@ -6,7 +6,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Açık Kaynak ve Özgür Yazılım Rehberi",
         description:
-          "PickFOSS — bağımsız, iki dilli (İngilizce/Türkçe) bir özgür ve açık kaynak yazılım ve Linux dağıtımları rehberi. 550+ seçilmiş uygulama, 60 dağıtım, yazılım kategorileri, ayrıntılı rehberler ve etkileşimli bir Linux seçiciyi doğrulanmış kurulum komutları ve güvenle açık kaynağa geçmeniz için pratik ipuçlarıyla keşfedin."
+          "PickFOSS — bağımsız, iki dilli (İngilizce/Türkçe) bir açık kaynak ve özgür yazılım rehberi. 660 seçilmiş uygulama, 60 Linux dağıtımı ve kurulum rehberi, 16 özel Android ROM'u, 324 desteklenen telefon, 600 mobil uygulama, ayrıntılı yazılar, Linux ve ROM seçicileri ile doğrulanmış kurulum komutlarını tek yerde keşfedin."
       },
       categories: {
         title: "Kategoriler — PickFOSS",
@@ -16,7 +16,7 @@ LP.data.setUi({
       about: {
         title: "Hakkında — PickFOSS",
         description:
-          "PickFOSS rehberinin amacı; bireyler ve kamu kurumları için açık kaynağın dört özgürlüğü, dijital bağımsızlık, dağıtım seçimi ve içerik yöntemi."
+          "PickFOSS rehberinin amacı; bireyler ve kamu kurumları için açık kaynağın dört özgürlüğü, dijital bağımsızlık, dağıtım seçimi, mobil özel ROM'lar ve içerik yöntemi."
       },
       app: {
         title: "Uygulama — PickFOSS",
@@ -184,6 +184,24 @@ LP.data.setUi({
       guidesRead: "Rehberi oku",
       guidesAll: "Tüm rehberler",
       guidesCount: "{n} rehber",
+      mobileEyebrow: "Mobil ve Özel ROM'lar",
+      mobileTitle: "Telefonunu özgürleştir",
+      mobileLead:
+        "{r} özel Android ROM'u, {d} desteklenen telefon ve F-Droid'den seçilmiş {a} açık kaynak mobil uygulamayı tek yerde keşfedin; sana uygun ROM'u 15 soruluk seçiciyle bulun.",
+      mobileAppsLink: "{n} mobil uygulama",
+      mobileAll: "Mobil bölümü",
+      toolRomsTitle: "Özel ROM'lar",
+      toolRomsText:
+        "{r} popüler ROM'u özellikleri, gerçek ekran görüntüleri, artıları ve eksileriyle karşılaştır; hangi telefonları desteklediğini gör.",
+      toolRomsCta: "ROM'ları keşfet",
+      toolPhonesTitle: "Desteklenen Telefonlar",
+      toolPhonesText:
+        "{b} markadan {d} telefonu marka, ROM desteği ve çıkış yılına göre filtrele; teknik özellikleri ve desteklenen ROM'ları incele.",
+      toolPhonesCta: "Telefonları gör",
+      toolRomChooserTitle: "ROM Seçici",
+      toolRomChooserText:
+        "15 kısa soruda kullanım alışkanlıklarını ve gizlilik beklentini yanıtla; en uygun beş ROM'u eşleşme oranı, gerekçeleri ve paylaşılabilir kartla gör.",
+      toolRomChooserCta: "Testi başlat",
     },
 
     articles: {
@@ -478,7 +496,7 @@ LP.data.setUi({
       introP1:
         "PickFOSS; Linux dağıtımları, özel Android ROM'ları ve açık kaynak uygulamaları tek bir düzen içinde toplar. Her kayıt; kısa bir tanıtım, lisans bilgisi, resmî bağlantılar, kurulum komutları ve temel kullanım notları içerir.",
       introP2:
-        "Amaç yeni bir paket deposu ya da mağaza oluşturmak değil; var olan, bakımı süren ve lisansı açık projeleri anlaşılır biçimde karşılaştırmak. Rehber; uygulama kataloğunun yanında dağıtım karşılaştırması, 10 ya da 20 soruluk dağıtım seçici ve Flathub destekli uygulama araması da sunar. Çevrimdışı da çalışır; tüm içerik ve arayüz dosyaları yereldir.",
+        "Amaç yeni bir paket deposu ya da mağaza oluşturmak değil; var olan, bakımı süren ve lisansı açık projeleri anlaşılır biçimde karşılaştırmak. Rehber; uygulama kataloğunun yanında dağıtım karşılaştırması, 10 ya da 20 soruluk dağıtım seçici, Flathub destekli uygulama araması ve özel Android ROM'ları, desteklenen telefonlar, ROM seçici ile açık kaynak mobil uygulamalardan oluşan bir Mobil bölümü de sunar. Çevrimdışı da çalışır; tüm içerik ve arayüz dosyaları yereldir.",
       fossTitle: "Özgür yazılımın dört özgürlüğü",
       fossP1:
         "Özgür yazılım bir fiyat değil, bir özgürlük meselesidir. Free Software Foundation'ın tanımına göre bir programın özgür sayılması için dört temel özgürlüğü sağlaması gerekir:",
@@ -524,10 +542,19 @@ LP.data.setUi({
       feature4Title: "Uygulama Ara",
       feature4Text:
         "Flathub dizininde canlı arama; bulunamayan uygulamalar için açık kaynak alternatifler ve kopyalanabilir kurulum komutları.",
+      feature5Title: "Özel ROM'lar ve telefonlar",
+      feature5Text:
+        "16 özel Android ROM'u, desteklenen telefonlar, gerçek ekran görüntüleri ve 15 soruluk ROM seçici; hangi ROM'un telefonuna ve ihtiyaçlarına uygun olduğunu gör.",
+      feature6Title: "Mobil uygulamalar",
+      feature6Text:
+        "F-Droid dizininden seçilmiş, 12 kategoride açık kaynak Android uygulamaları; lisans, kaynak kodu ve mağaza bağlantılarıyla.",
       featureAppsLink: "Kategorilere git",
       featureDistrosLink: "Dağıtımlara git",
       featureChooserLink: "Testi başlat",
       featureSearchLink: "Uygulama ara",
+      featureMobileLink: "Mobil bölümüne git",
+      featureMobileAppsLink: "Mobil uygulamalara git",
+      mobileMeta: "16 ROM · 324 telefon · 600 mobil uygulama",
       whyMoreTitle: "Açık kaynak ve Linux daha ayrıntılı",
       whyMoreText:
         "Açık kaynağın neden önemli olduğunu, Linux'un nasıl çalıştığını, kamu kurumlarından devletlere kadar neden bağımsızlık sağladığını, Pardus'un kamu sektöründeki örnek rolünü ve yeni başlayanlar için dağıtım önerilerini ayrı bir sayfada adım adım anlattık.",
@@ -539,6 +566,15 @@ LP.data.setUi({
         "Ubuntu geniş topluluğu ve zengin belgeleriyle rehberde yer almaya devam eder; ancak Canonical bağlantısı nedeniyle öneri sıralamalarında ikinci planda tutulur. Böylece yeni kullanıcılar farklı masaüstlerine ve topluluklara da açılabilir.",
       distrosCta: "Dağıtımları karşılaştır",
       chooserCta: "Hangisi bana uygun? Testi çöz",
+      mobileTitle: "Mobil: özel ROM'lar ve açık kaynak telefon uygulamaları",
+      mobileP1:
+        "PickFOSS'un Mobil bölümü, Android telefonunu özgürleştirmek isteyenler için ayrı bir alan sunar. 16 özel ROM; özellikleri, artıları ve eksileri, gerçek ekran görüntüleri, kaynak ve lisans bilgileriyle karşılaştırılır. Desteklenen telefonlar marka, ROM desteği ve çıkış yılına göre filtrelenebilir; her cihazın teknik özellikleri ve resmi olarak desteklediği ROM'lar listelenir.",
+      mobileP2:
+        "Hangi ROM'un sana uygun olduğuna karar vermek için 15 soruluk ROM seçici; gizlilik, güvenlik, özelleştirme ve cihaz desteğine göre en iyi beş eşleşmeyi gerekçeleriyle sıralar ve sonucu paylaşılabilir bir kartla sunar. Aynı bölümde F-Droid dizininden seçilmiş, 12 kategoride açık kaynak mobil uygulamalar da yer alır; tüm görsellerin kaynağı ve lisansı Görsel Kaynakları sayfasında belirtilir.",
+      mobileRomsCta: "Özel ROM'ları keşfet",
+      mobileChooserCta: "ROM seçiciyi başlat",
+      mobileAppsCta: "Mobil uygulamaları gör",
+      mobileCreditsCta: "Görsel kaynakları",
       pardusSite: "Resmî Pardus sitesi",
       pardusDetail: "Pardus'u rehberde incele",
       referencesTitle: "Kaynaklar ve referanslar",
@@ -563,6 +599,7 @@ LP.data.setUi({
       refDpg: "Digital Public Goods Alliance",
       refDpgText: "Kamu yararına açık dijital çözümler için küresel iş birliği",
       tocDistros: "Dağıtım seçimi",
+      tocMobile: "Mobil ve ROM'lar",
       tocReferences: "Kaynaklar",
       tocContribute: "Katkı",
       asideTitle: "İçindekiler",
@@ -1387,7 +1424,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Open Source & Free Software Guide",
         description:
-          "PickFOSS — an independent, bilingual (English/Turkish) guide to free and open-source software and Linux distributions. Discover 550+ curated apps, 60 distros, software categories, in-depth guides and an interactive Linux chooser, with verified install commands and practical tips to switch to open source with confidence."
+          "PickFOSS — an independent, bilingual (English/Turkish) guide to open-source and free software. Explore 660 curated apps, 60 Linux distributions with install guides, 16 custom Android ROMs, 324 supported phones, 600 mobile apps, in-depth articles, and Linux and ROM choosers with verified install commands."
       },
       categories: {
         title: "Categories — PickFOSS",
@@ -1397,7 +1434,7 @@ LP.data.setUi({
       about: {
         title: "About — PickFOSS",
         description:
-          "The purpose of the PickFOSS guide: the four freedoms of free software, digital independence for individuals and public institutions, distribution choice, and editorial method."
+          "The purpose of the PickFOSS guide: the four freedoms of free software, digital independence for individuals and public institutions, distribution choice, custom mobile ROMs, and editorial method."
       },
       app: {
         title: "Application — PickFOSS",
@@ -1564,6 +1601,24 @@ LP.data.setUi({
       guidesRead: "Read the guide",
       guidesAll: "All guides",
       guidesCount: "{n} guides",
+      mobileEyebrow: "Mobile & Custom ROMs",
+      mobileTitle: "Free your phone",
+      mobileLead:
+        "Explore {r} custom Android ROMs, {d} supported phones, and {a} open-source mobile apps from F-Droid in one place — and find the ROM that suits you with a 15-question chooser.",
+      mobileAppsLink: "{n} mobile apps",
+      mobileAll: "Mobile section",
+      toolRomsTitle: "Custom ROMs",
+      toolRomsText:
+        "Compare {r} popular ROMs with their features, real screenshots, pros and cons, and see which phones they support.",
+      toolRomsCta: "Explore ROMs",
+      toolPhonesTitle: "Supported Phones",
+      toolPhonesText:
+        "Filter {d} phones from {b} brands by brand, ROM support, and release year; check specs and supported ROMs.",
+      toolPhonesCta: "Browse phones",
+      toolRomChooserTitle: "ROM Chooser",
+      toolRomChooserText:
+        "Answer 15 short questions about how you use your phone and what you expect for privacy; get your top five ROMs with match scores, reasons, and a shareable card.",
+      toolRomChooserCta: "Start the quiz",
     },
 
     articles: {
@@ -1856,7 +1911,7 @@ LP.data.setUi({
       introP1:
         "PickFOSS brings together Linux distributions, custom Android ROMs and open-source applications in one place. Every entry includes a short summary, licence information, official links, install commands, and basic usage notes.",
       introP2:
-        "The goal is not to build another package repository or store, but to compare existing, maintained, openly licensed projects in a readable format. Alongside the app catalogue, the guide also offers a distribution comparison, a 10 or 20-question distro chooser, and Flathub-powered app search. It works offline too: all content and interface files are local.",
+        "The goal is not to build another package repository or store, but to compare existing, maintained, openly licensed projects in a readable format. Alongside the app catalogue, the guide also offers a distribution comparison, a 10 or 20-question distro chooser, Flathub-powered app search, and a Mobile section with custom Android ROMs, supported phones, a ROM chooser, and open-source mobile apps. It works offline too: all content and interface files are local.",
       fossTitle: "The four freedoms of free software",
       fossP1:
         "Free software is about liberty, not price. According to the Free Software Foundation, a program is free software if it grants four essential freedoms:",
@@ -1902,10 +1957,19 @@ LP.data.setUi({
       feature4Title: "Find an App",
       feature4Text:
         "Live search across the Flathub index, with open-source alternatives for missing apps and copyable install commands.",
+      feature5Title: "Custom ROMs and phones",
+      feature5Text:
+        "16 custom Android ROMs, supported phones, real screenshots, and a 15-question ROM chooser to find the ROM that fits your phone and your needs.",
+      feature6Title: "Mobile apps",
+      feature6Text:
+        "Open-source Android apps selected from the F-Droid index across 12 categories, with licences, source code links, and store pages.",
       featureAppsLink: "Go to categories",
       featureDistrosLink: "Go to distributions",
       featureChooserLink: "Start the quiz",
       featureSearchLink: "Search apps",
+      featureMobileLink: "Go to the Mobile section",
+      featureMobileAppsLink: "Go to mobile apps",
+      mobileMeta: "16 ROMs · 324 phones · 600 mobile apps",
       whyMoreTitle: "Open source and Linux in more depth",
       whyMoreText:
         "We explain why open source matters, how Linux works, how it enables independence from public institutions to governments, where Pardus fits as a public-sector example, and which distributions suit newcomers, step by step on a separate page.",
@@ -1917,6 +1981,15 @@ LP.data.setUi({
         "Ubuntu remains in the guide with its large community and extensive documentation, but its Canonical ties keep it in the background in recommendation rankings. That way newcomers can also discover different desktops and communities.",
       distrosCta: "Compare distributions",
       chooserCta: "Which one suits me? Take the quiz",
+      mobileTitle: "Mobile: custom ROMs and open-source phone apps",
+      mobileP1:
+        "PickFOSS's Mobile section is a dedicated space for anyone who wants to free their Android phone. Compare 16 custom ROMs by features, pros and cons, real screenshots, source and licence information. Supported phones can be filtered by brand, ROM support, and release year; each device lists its specs and the ROMs it officially supports.",
+      mobileP2:
+        "A 15-question ROM chooser helps you decide which ROM suits you: it ranks the top five matches with reasons based on privacy, security, customisation, and device support, and presents the result as a shareable card. The same section also features open-source mobile apps from the F-Droid index across 12 categories; sources and licences for every image are listed on the Image credits page.",
+      mobileRomsCta: "Explore custom ROMs",
+      mobileChooserCta: "Start the ROM chooser",
+      mobileAppsCta: "Browse mobile apps",
+      mobileCreditsCta: "Image credits",
       pardusSite: "Official Pardus website",
       pardusDetail: "View Pardus in the guide",
       referencesTitle: "Sources and references",
@@ -1941,6 +2014,7 @@ LP.data.setUi({
       refDpg: "Digital Public Goods Alliance",
       refDpgText: "A global collaboration for open digital solutions in the public interest",
       tocDistros: "Choosing a distro",
+      tocMobile: "Mobile and ROMs",
       tocReferences: "References",
       tocContribute: "Contributing",
       asideTitle: "Contents",

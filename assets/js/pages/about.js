@@ -61,7 +61,8 @@ LP.pages.about = (function () {
         t("categories.countLabel", {
           c: LP.data.categories.length,
           a: LP.data.totalApps()
-        })
+        }),
+        t("about.mobileMeta")
       ]
     });
 
@@ -93,6 +94,20 @@ LP.pages.about = (function () {
         text: t("about.feature4Text"),
         cta: t("about.featureSearchLink"),
         href: LP.routes.href("search", null, LP.i18n.lang)
+      },
+      {
+        icon: "smartphone",
+        title: t("about.feature5Title"),
+        text: t("about.feature5Text"),
+        cta: t("about.featureMobileLink"),
+        href: LP.routes.href("mobile", null, LP.i18n.lang)
+      },
+      {
+        icon: "grid-2x2",
+        title: t("about.feature6Title"),
+        text: t("about.feature6Text"),
+        cta: t("about.featureMobileAppsLink"),
+        href: LP.routes.href("mobileapps", null, LP.i18n.lang)
       }
     ]
       .map(featureCard)
@@ -243,6 +258,33 @@ LP.pages.about = (function () {
       esc(t("about.chooserCta")) +
       "</a>" +
       "</div>" +
+      '<h2 id="mobile">' +
+      esc(t("about.mobileTitle")) +
+      "</h2>" +
+      "<p>" +
+      esc(t("about.mobileP1")) +
+      "</p>" +
+      "<p>" +
+      esc(t("about.mobileP2")) +
+      "</p>" +
+      '<div class="about-actions">' +
+      '<a class="btn btn-sm btn-primary" href="' + LP.routes.href("mobilechooser", null, LP.i18n.lang) + '">' +
+      LP.icon("sparkles") +
+      esc(t("about.mobileChooserCta")) +
+      "</a>" +
+      '<a class="btn btn-sm btn-secondary" href="' + LP.routes.href("mobileroms", null, LP.i18n.lang) + '">' +
+      LP.icon("layers") +
+      esc(t("about.mobileRomsCta")) +
+      "</a>" +
+      '<a class="btn btn-sm btn-secondary" href="' + LP.routes.href("mobileapps", null, LP.i18n.lang) + '">' +
+      LP.icon("grid-2x2") +
+      esc(t("about.mobileAppsCta")) +
+      "</a>" +
+      '<a class="btn btn-sm btn-secondary" href="' + LP.routes.href("mobilecredits", null, LP.i18n.lang) + '">' +
+      LP.icon("image") +
+      esc(t("about.mobileCreditsCta")) +
+      "</a>" +
+      "</div>" +
       '<h2 id="methodology">' +
       esc(t("about.methodologyTitle")) +
       "</h2>" +
@@ -283,6 +325,7 @@ LP.pages.about = (function () {
       { href: "#foss", label: t("about.tocFreedoms") },
       { href: "#pardus", label: t("about.tocPardus") },
       { href: "#distros", label: t("about.tocDistros") },
+      { href: "#mobile", label: t("about.tocMobile") },
       { href: "#methodology", label: t("about.tocMethod") },
       { href: "#references", label: t("about.tocReferences") },
       { href: "#credits", label: t("about.tocCredits") },

@@ -9,6 +9,9 @@ LP.pages.home = {
     var featured = LP.data.featured();
     var distroCount = (LP.data.distros || []).length;
     var romCount = (LP.data.mobileRoms || []).length;
+    var deviceCount = (LP.data.mobileDevices || []).length;
+    var brandCount = (LP.data.mobileBrands || []).length;
+    var mobileAppCount = (LP.data.mobileApps || []).length;
     var appCount = LP.data.totalApps();
     var phoneApps = (LP.data.featuredMobileApps
       ? LP.data.featuredMobileApps()
@@ -392,6 +395,93 @@ LP.pages.home = {
       "</div>" +
       "</section>";
 
+    var mobileTools = [
+      {
+        icon: "layers",
+        tone: "teal",
+        title: t("home.toolRomsTitle"),
+        text: t("home.toolRomsText", { r: romCount }),
+        cta: t("home.toolRomsCta"),
+        href: LP.routes.href("mobileroms", null, LP.i18n.lang)
+      },
+      {
+        icon: "smartphone",
+        tone: "amber",
+        title: t("home.toolPhonesTitle"),
+        text: t("home.toolPhonesText", { d: deviceCount, b: brandCount }),
+        cta: t("home.toolPhonesCta"),
+        href: LP.routes.href("mobiledevices", null, LP.i18n.lang)
+      },
+      {
+        icon: "sparkles",
+        tone: "ink",
+        title: t("home.toolRomChooserTitle"),
+        text: t("home.toolRomChooserText"),
+        cta: t("home.toolRomChooserCta"),
+        href: LP.routes.href("mobilechooser", null, LP.i18n.lang)
+      }
+    ]
+      .map(function (tool, index) {
+        return (
+          '<a class="tool-card tool-card-' +
+          tool.tone +
+          '" href="' +
+          tool.href +
+          '">' +
+          '<span class="tool-index">' +
+          esc("0" + (index + 1)) +
+          "</span>" +
+          '<span class="tool-icon">' +
+          LP.icon(tool.icon) +
+          "</span>" +
+          '<h3 class="tool-title">' +
+          esc(tool.title) +
+          "</h3>" +
+          '<p class="tool-text">' +
+          esc(tool.text) +
+          "</p>" +
+          '<span class="tool-link">' +
+          esc(tool.cta) +
+          LP.icon("arrow-right") +
+          "</span>" +
+          "</a>"
+        );
+      })
+      .join("");
+
+    var mobileSection =
+      '<section class="section mobile-promo-section" id="mobile" aria-labelledby="home-mobile-title">' +
+      '<div class="container">' +
+      '<div class="section-head mobile-promo-head">' +
+      "<div>" +
+      '<span class="eyebrow mobile-promo-eyebrow">' +
+      LP.icon("smartphone") +
+      esc(t("home.mobileEyebrow")) +
+      "</span>" +
+      '<h2 class="section-title" id="home-mobile-title">' +
+      esc(t("home.mobileTitle")) +
+      "</h2>" +
+      '<p class="section-lead">' +
+      esc(t("home.mobileLead", { r: romCount, d: deviceCount, a: mobileAppCount })) +
+      "</p>" +
+      "</div>" +
+      '<div class="section-links">' +
+      '<a class="section-link" href="' + LP.routes.href("mobileapps", null, LP.i18n.lang) + '">' +
+      esc(t("home.mobileAppsLink", { n: mobileAppCount })) +
+      LP.icon("arrow-right") +
+      "</a>" +
+      '<a class="section-link" href="' + LP.routes.href("mobile", null, LP.i18n.lang) + '">' +
+      esc(t("home.mobileAll")) +
+      LP.icon("arrow-right") +
+      "</a>" +
+      "</div>" +
+      "</div>" +
+      '<div class="tool-grid">' +
+      mobileTools +
+      "</div>" +
+      "</div>" +
+      "</section>";
+
     var principles = [
       { icon: "package", title: t("home.principle1Title"), text: t("home.principle1Text") },
       { icon: "monitor", title: t("home.principle2Title"), text: t("home.principle2Text") },
@@ -457,6 +547,7 @@ LP.pages.home = {
       categorySection +
       featuredSection +
       guidesSection +
+      mobileSection +
       principleSection +
       ctaSection
     );
