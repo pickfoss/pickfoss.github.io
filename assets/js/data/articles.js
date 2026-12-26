@@ -6317,6 +6317,7 @@ LP.data.addArticles([
   {
     id: "linux-gaming-guide",
     category: "gaming",
+    pinned: true,
     order: 6,
     icon: "gamepad-2",
     tone: "amber",
