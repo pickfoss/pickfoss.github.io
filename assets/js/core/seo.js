@@ -216,7 +216,7 @@ LP.seo = (function () {
   function imageNode(base) {
     return {
       "@type": "ImageObject",
-      url: base + "assets/img/og-image.png",
+      url: base + "assets/img/og-image-tr.png",
       width: 1200,
       height: 630
     };
@@ -306,7 +306,7 @@ LP.seo = (function () {
       isPartOf: { "@id": base + "#website" },
       image: {
         "@type": "ImageObject",
-        url: base + "assets/img/og-image.png",
+        url: base + "assets/img/og-image-tr.png",
         width: 1200,
         height: 630
       }
@@ -589,7 +589,7 @@ LP.seo = (function () {
           },
           image: {
             "@type": "ImageObject",
-            url: base + "assets/img/og-image.png",
+            url: base + "assets/img/og-image-tr.png",
             width: 1200,
             height: 630
           }
@@ -1013,7 +1013,7 @@ LP.seo = (function () {
     var canonical = absUrl(base, routePath(page, code));
     var enCanonical = absUrl(base, routePath(page, "en"));
     var trCanonical = absUrl(base, routePath(page, "tr"));
-    var image = base + "assets/img/og-image.png";
+    var image = base + "assets/img/og-image-tr.png";
 
     applyLanguageToUrl();
 
