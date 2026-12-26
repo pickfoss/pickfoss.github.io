@@ -15,6 +15,7 @@ LP.data = (function () {
   var mobileApps = [];
   var mobileAppCategories = [];
   var distroGuides = [];
+  var romGuides = [];
   var ui = {};
   var categoryIndex = {};
   var appIndex = {};
@@ -26,6 +27,7 @@ LP.data = (function () {
   var mobileAppIndex = {};
   var mobileAppCategoryIndex = {};
   var distroGuideIndex = {};
+  var romGuideIndex = {};
   var ready = false;
 
   function addCategories(list) {
@@ -98,6 +100,10 @@ LP.data = (function () {
     distroGuides = distroGuides.concat(list || []);
   }
 
+  function addRomGuides(list) {
+    romGuides = romGuides.concat(list || []);
+  }
+
   function addMobileApps(list) {
     mobileApps = mobileApps.concat(list || []);
   }
@@ -117,6 +123,7 @@ LP.data = (function () {
     mobileAppIndex = {};
     mobileAppCategoryIndex = {};
     distroGuideIndex = {};
+    romGuideIndex = {};
 
     categories.forEach(function (category) {
       categoryIndex[category.id] = category;
@@ -136,6 +143,10 @@ LP.data = (function () {
 
     distroGuides.forEach(function (guide) {
       distroGuideIndex[guide.id] = guide;
+    });
+
+    romGuides.forEach(function (guide) {
+      romGuideIndex[guide.id] = guide;
     });
 
     mobileRoms.forEach(function (rom) {
@@ -240,6 +251,10 @@ LP.data = (function () {
 
   function distroGuide(id) {
     return distroGuideIndex[id] || null;
+  }
+
+  function romGuide(id) {
+    return romGuideIndex[id] || null;
   }
 
   function mobileDevice(id) {
@@ -371,6 +386,7 @@ LP.data = (function () {
     addMobileApps: addMobileApps,
     addMobileAppCategories: addMobileAppCategories,
     addDistroGuides: addDistroGuides,
+    addRomGuides: addRomGuides,
     init: init,
     get categories() {
       return categories;
@@ -411,6 +427,9 @@ LP.data = (function () {
     get distroGuides() {
       return distroGuides;
     },
+    get romGuides() {
+      return romGuides;
+    },
     get isReady() {
       return ready;
     },
@@ -426,6 +445,7 @@ LP.data = (function () {
     mobileAppsInCategory: mobileAppsInCategory,
     featuredMobileApps: featuredMobileApps,
     distroGuide: distroGuide,
+    romGuide: romGuide,
     mobileDevicesForRom: mobileDevicesForRom,
     mobileDevicesByBrand: mobileDevicesByBrand,
     sortedArticles: sortedArticles,

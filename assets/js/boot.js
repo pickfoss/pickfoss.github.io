@@ -195,6 +195,7 @@ LP.boot = (function () {
       if (
         !event.key ||
         event.key === "lp-theme" ||
+        event.key === "lp-palette" ||
         event.key === "lp-lang"
       ) {
         syncPrefs();

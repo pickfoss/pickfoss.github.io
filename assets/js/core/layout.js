@@ -33,6 +33,7 @@ LP.layout = (function () {
       page === "mobile" ||
       page === "mobileroms" ||
       page === "mobilerom" ||
+      page === "rominstall" ||
       page === "mobiledevices" ||
       page === "mobiledevice" ||
       page === "mobileapps" ||
@@ -77,12 +78,93 @@ LP.layout = (function () {
     );
   }
 
+  function paletteLabel(id) {
+    return LP.i18n.t("theme.palettes." + id);
+  }
+
+  function swatchStyle(id, theme) {
+    for (var i = 0; i < LP.theme.palettes.length; i++) {
+      var item = LP.theme.palettes[i];
+      if (item.id !== id) continue;
+      var colors = item.swatch[theme] || item.swatch.dark;
+      return (
+        "--sw1:" +
+        colors[0] +
+        ";--sw2:" +
+        colors[1] +
+        ";--sw3:" +
+        colors[2] +
+        ";"
+      );
+    }
+    return "";
+  }
+
+  function themePanel(theme, palette) {
+    var swatches = LP.theme.palettes
+      .map(function (item) {
+        var label = LP.ui.esc(paletteLabel(item.id));
+        return (
+          '<button type="button" class="theme-swatch" data-palette-choice="' +
+          item.id +
+          '" aria-pressed="' +
+          (item.id === palette) +
+          '" aria-label="' +
+          label +
+          '" title="' +
+          label +
+          '" style="' +
+          swatchStyle(item.id, theme) +
+          '">' +
+          '<span class="theme-swatch-fill" aria-hidden="true"></span>' +
+          "</button>"
+        );
+      })
+      .join("");
+
+    return (
+      '<div class="theme-panel" id="theme-panel" role="dialog" aria-label="' +
+      LP.ui.esc(LP.i18n.t("theme.menu")) +
+      '" hidden>' +
+      '<div class="theme-panel-title">' +
+      LP.ui.esc(LP.i18n.t("theme.appearance")) +
+      "</div>" +
+      '<div class="theme-mode" role="group" aria-label="' +
+      LP.ui.esc(LP.i18n.t("theme.appearance")) +
+      '">' +
+      '<button type="button" class="theme-mode-btn" data-theme-choice="light" aria-pressed="' +
+      (theme === "light") +
+      '">' +
+      LP.icon("sun") +
+      "<span>" +
+      LP.ui.esc(LP.i18n.t("theme.light")) +
+      "</span>" +
+      "</button>" +
+      '<button type="button" class="theme-mode-btn" data-theme-choice="dark" aria-pressed="' +
+      (theme === "dark") +
+      '">' +
+      LP.icon("moon") +
+      "<span>" +
+      LP.ui.esc(LP.i18n.t("theme.dark")) +
+      "</span>" +
+      "</button>" +
+      "</div>" +
+      '<div class="theme-panel-divider"></div>' +
+      '<div class="theme-panel-title">' +
+      LP.ui.esc(LP.i18n.t("theme.colors")) +
+      "</div>" +
+      '<div class="theme-swatches" role="group" aria-label="' +
+      LP.ui.esc(LP.i18n.t("theme.colors")) +
+      '">' +
+      swatches +
+      "</div>" +
+      "</div>"
+    );
+  }
+
   function header(page) {
     var lang = LP.i18n.lang;
-    var themeLabel =
-      LP.theme.current === "dark"
-        ? LP.i18n.t("common.themeToLight")
-        : LP.i18n.t("common.themeToDark");
+    var themeLabel = LP.ui.esc(LP.i18n.t("theme.menu"));
 
     return (
       '<div class="container header-inner">' +
@@ -103,13 +185,17 @@ LP.layout = (function () {
       (lang === "en") +
       '">EN</button>' +
       "</div>" +
-      '<button type="button" class="icon-btn" id="theme-toggle" aria-label="' +
-      LP.ui.esc(themeLabel) +
+      '<div class="theme-menu">' +
+      '<button type="button" class="icon-btn theme-menu-btn" id="theme-menu-toggle" ' +
+      'aria-haspopup="dialog" aria-expanded="false" aria-controls="theme-panel" aria-label="' +
+      themeLabel +
       '" title="' +
-      LP.ui.esc(themeLabel) +
+      themeLabel +
       '">' +
-      LP.icon(LP.theme.current === "dark" ? "sun" : "moon") +
+      LP.icon("palette") +
       "</button>" +
+      themePanel(LP.theme.current, LP.theme.palette) +
+      "</div>" +
       '<button type="button" class="icon-btn menu-toggle" id="menu-toggle" ' +
       'aria-expanded="false" aria-controls="mobile-menu" aria-label="' +
       LP.ui.esc(LP.i18n.t("common.menu")) +
@@ -237,8 +323,62 @@ LP.layout = (function () {
     );
   }
 
+  function setThemePanelOpen(open) {
+    var panel = document.getElementById("theme-panel");
+    var btn = document.getElementById("theme-menu-toggle");
+    if (!panel || !btn) return;
+    if (open) {
+      var menuBtn = document.getElementById("menu-toggle");
+      var menu = document.getElementById("mobile-menu");
+      if (menu && menu.getAttribute("data-open") === "true" && menuBtn) {
+        menu.setAttribute("data-open", "false");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.innerHTML = LP.icon("menu");
+      }
+      panel.removeAttribute("hidden");
+      btn.setAttribute("aria-expanded", "true");
+    } else {
+      panel.setAttribute("hidden", "");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function closeThemePanel() {
+    var panel = document.getElementById("theme-panel");
+    if (!panel || panel.hasAttribute("hidden")) return;
+    setThemePanelOpen(false);
+  }
+
+  function updateThemePanel() {
+    var panel = document.getElementById("theme-panel");
+    var btn = document.getElementById("theme-menu-toggle");
+    if (btn) {
+      var label = LP.i18n.t("theme.menu");
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    }
+    if (!panel) return;
+    var theme = LP.theme.current;
+    var palette = LP.theme.palette;
+    panel.querySelectorAll("[data-theme-choice]").forEach(function (item) {
+      item.setAttribute(
+        "aria-pressed",
+        String(item.getAttribute("data-theme-choice") === theme)
+      );
+    });
+    panel.querySelectorAll("[data-palette-choice]").forEach(function (item) {
+      var id = item.getAttribute("data-palette-choice");
+      item.setAttribute("aria-pressed", String(id === palette));
+      item.setAttribute("style", swatchStyle(id, theme));
+      var title = paletteLabel(id);
+      item.setAttribute("aria-label", title);
+      item.setAttribute("title", title);
+    });
+  }
+
   function wire() {
-    var themeBtn = document.getElementById("theme-toggle");
+    var themeMenuBtn = document.getElementById("theme-menu-toggle");
+    var themePanelEl = document.getElementById("theme-panel");
     var menuBtn = document.getElementById("menu-toggle");
     var menu = document.getElementById("mobile-menu");
 
@@ -253,15 +393,30 @@ LP.layout = (function () {
       });
     });
 
-    if (themeBtn) {
-      themeBtn.addEventListener("click", function () {
-        LP.theme.toggle();
+    if (themeMenuBtn && themePanelEl) {
+      themeMenuBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        var open = themePanelEl.hasAttribute("hidden");
+        setThemePanelOpen(open);
+      });
+      themePanelEl.querySelectorAll("[data-theme-choice]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          LP.theme.setTheme(btn.getAttribute("data-theme-choice"));
+          updateThemePanel();
+        });
+      });
+      themePanelEl.querySelectorAll("[data-palette-choice]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          LP.theme.setPalette(btn.getAttribute("data-palette-choice"));
+          updateThemePanel();
+        });
       });
     }
 
     if (menuBtn && menu) {
       menuBtn.addEventListener("click", function () {
         var open = menu.getAttribute("data-open") === "true";
+        if (!open) setThemePanelOpen(false);
         menu.setAttribute("data-open", String(!open));
         menuBtn.setAttribute("aria-expanded", String(!open));
         menuBtn.innerHTML = LP.icon(open ? "menu" : "x");
@@ -276,19 +431,7 @@ LP.layout = (function () {
       });
     }
 
-    updateThemeButton();
-  }
-
-  function updateThemeButton() {
-    var btn = document.getElementById("theme-toggle");
-    if (!btn) return;
-    var isDark = LP.theme.current === "dark";
-    var label = isDark
-      ? LP.i18n.t("common.themeToLight")
-      : LP.i18n.t("common.themeToDark");
-    btn.innerHTML = LP.icon(isDark ? "sun" : "moon");
-    btn.setAttribute("aria-label", label);
-    btn.setAttribute("title", label);
+    updateThemePanel();
   }
 
   function mount() {
@@ -313,7 +456,24 @@ LP.layout = (function () {
     document.dispatchEvent(new CustomEvent("lp:layoutrefresh"));
   }
 
-  document.addEventListener("lp:themechange", updateThemeButton);
+  document.addEventListener("lp:themechange", updateThemePanel);
+
+  document.addEventListener("click", function (event) {
+    var wrap = document.querySelector(".theme-menu");
+    if (!wrap) return;
+    var panel = document.getElementById("theme-panel");
+    if (!panel || panel.hasAttribute("hidden")) return;
+    if (!wrap.contains(event.target)) closeThemePanel();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    var panel = document.getElementById("theme-panel");
+    if (!panel || panel.hasAttribute("hidden")) return;
+    closeThemePanel();
+    var btn = document.getElementById("theme-menu-toggle");
+    if (btn) btn.focus();
+  });
 
   return {
     mount: mount,

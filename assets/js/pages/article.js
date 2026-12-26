@@ -259,9 +259,12 @@ LP.pages.article = (function () {
           var links = (block.items || [])
             .map(function (item) {
               var external = Boolean(item.external);
+              var linkHref = item.page
+                ? LP.routes.href(item.page, item.id || null, LP.i18n.lang)
+                : LP.routes.legacyToClean(item.href);
               return (
                 '<a class="article-link-item" href="' +
-                esc(LP.routes.legacyToClean(item.href)) +
+                esc(linkHref) +
                 '"' +
                 (external
                   ? ' target="_blank" rel="noopener noreferrer"'
@@ -336,11 +339,14 @@ LP.pages.article = (function () {
             .map(function (action) {
               var kind =
                 action.kind === "secondary" ? "btn-secondary" : "btn-primary";
+              var actionHref = action.page
+                ? LP.routes.href(action.page, action.id || null, LP.i18n.lang)
+                : LP.routes.legacyToClean(action.href);
               return (
                 '<a class="btn ' +
                 kind +
                 '" href="' +
-                esc(LP.routes.legacyToClean(action.href)) +
+                esc(actionHref) +
                 '">' +
                 (action.icon ? LP.icon(action.icon) : "") +
                 esc(pick(action.label)) +

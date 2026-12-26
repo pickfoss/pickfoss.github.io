@@ -1061,6 +1061,20 @@ LP.pages.mobilechooser = (function () {
     var results = Array.isArray(state.results) ? state.results.slice(0, 5) : [];
     var W = 1080;
     var H = 1350;
+    function shareColor(hex, alpha) {
+      var value = String(hex || "").replace("#", "");
+      if (value.length === 3) {
+        value = value[0] + value[0] + value[1] + value[1] + value[2] + value[2];
+      }
+      if (value.length !== 6) return "rgba(95,201,189," + alpha + ")";
+      var r = parseInt(value.slice(0, 2), 16);
+      var g = parseInt(value.slice(2, 4), 16);
+      var b = parseInt(value.slice(4, 6), 16);
+      return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+    }
+    var rootStyle = getComputedStyle(document.documentElement);
+    var accent = rootStyle.getPropertyValue("--accent-vivid").trim() || "#5fc9bd";
+    var accent2 = rootStyle.getPropertyValue("--accent-2-vivid").trim() || "#e2a35a";
 
     var bg = ctx.createLinearGradient(0, 0, W, H);
     bg.addColorStop(0, "#07110f");
@@ -1070,14 +1084,14 @@ LP.pages.mobilechooser = (function () {
     ctx.fillRect(0, 0, W, H);
 
     var glow1 = ctx.createRadialGradient(880, 120, 20, 880, 120, 540);
-    glow1.addColorStop(0, "rgba(95,201,189,0.3)");
-    glow1.addColorStop(1, "rgba(95,201,189,0)");
+    glow1.addColorStop(0, shareColor(accent, 0.3));
+    glow1.addColorStop(1, shareColor(accent, 0));
     ctx.fillStyle = glow1;
     ctx.fillRect(0, 0, W, H);
 
     var glow2 = ctx.createRadialGradient(120, 1260, 20, 120, 1260, 540);
-    glow2.addColorStop(0, "rgba(226,163,90,0.2)");
-    glow2.addColorStop(1, "rgba(226,163,90,0)");
+    glow2.addColorStop(0, shareColor(accent2, 0.2));
+    glow2.addColorStop(1, shareColor(accent2, 0));
     ctx.fillStyle = glow2;
     ctx.fillRect(0, 0, W, H);
 
@@ -1109,19 +1123,19 @@ LP.pages.mobilechooser = (function () {
     ctx.font = "800 38px Inter, sans-serif";
     ctx.fillText("Pick", 150, 98);
     var pickWidth = ctx.measureText("Pick").width;
-    ctx.fillStyle = "#5fc9bd";
+    ctx.fillStyle = accent;
     ctx.fillText("FOSS", 150 + pickWidth, 98);
 
     var badge = t("mobile.chooser.title");
     ctx.font = "600 22px Inter, sans-serif";
     var badgeWidth = ctx.measureText(badge).width + 44;
     roundRect(ctx, W - 64 - badgeWidth, 62, badgeWidth, 50, 25);
-    ctx.fillStyle = "rgba(95,201,189,0.14)";
+    ctx.fillStyle = shareColor(accent, 0.14);
     ctx.fill();
-    ctx.strokeStyle = "rgba(95,201,189,0.55)";
+    ctx.strokeStyle = shareColor(accent, 0.55);
     ctx.lineWidth = 2;
     ctx.stroke();
-    ctx.fillStyle = "#8fe3d6";
+    ctx.fillStyle = accent;
     ctx.fillText(badge, W - 64 - badgeWidth + 22, 94);
 
     ctx.fillStyle = "#f6eedc";
@@ -1139,17 +1153,17 @@ LP.pages.mobilechooser = (function () {
       var y = startY + index * (rowH + gap);
       var focused = state.shareFocus === rom.id;
       roundRect(ctx, 56, y, W - 112, rowH, 26);
-      ctx.fillStyle = focused ? "rgba(226,163,90,0.14)" : "rgba(255,255,255,0.055)";
+      ctx.fillStyle = focused ? shareColor(accent2, 0.14) : "rgba(255,255,255,0.055)";
       ctx.fill();
       ctx.lineWidth = focused ? 3 : 2;
       ctx.strokeStyle = focused
-        ? "rgba(226,163,90,0.9)"
+        ? shareColor(accent2, 0.9)
         : index === 0
-          ? "rgba(95,201,189,0.65)"
+          ? shareColor(accent, 0.65)
           : "rgba(255,255,255,0.08)";
       ctx.stroke();
 
-      ctx.fillStyle = index === 0 ? "#e2a35a" : "#7f938f";
+      ctx.fillStyle = index === 0 ? accent2 : "#7f938f";
       ctx.font = "700 24px 'JetBrains Mono', monospace";
       ctx.fillText("0" + (index + 1), 88, y + 64);
 
@@ -1186,7 +1200,7 @@ LP.pages.mobilechooser = (function () {
       ctx.fillText(fitText(ctx, tagline, 500), 222, y + 106);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = index === 0 ? "#e2a35a" : "#5fc9bd";
+      ctx.fillStyle = index === 0 ? accent2 : accent;
       ctx.font = "800 44px Inter, sans-serif";
       ctx.fillText(result.match + "%", W - 84, y + 74);
       ctx.fillStyle = "#9fb0ab";
@@ -1201,7 +1215,7 @@ LP.pages.mobilechooser = (function () {
       ctx.fillStyle = "rgba(255,255,255,0.1)";
       ctx.fill();
       roundRect(ctx, bx, by, Math.max(8, (barWidth * result.match) / 100), 8, 4);
-      ctx.fillStyle = index === 0 ? "#e2a35a" : "#5fc9bd";
+      ctx.fillStyle = index === 0 ? accent2 : accent;
       ctx.fill();
     });
 
@@ -1212,7 +1226,7 @@ LP.pages.mobilechooser = (function () {
     ctx.lineTo(W - 64, 1234);
     ctx.stroke();
 
-    ctx.fillStyle = "#8fe3d6";
+    ctx.fillStyle = accent;
     ctx.font = "700 24px 'JetBrains Mono', monospace";
     ctx.fillText(fitText(ctx, t("mobile.chooser.shareCardFooter"), W - 300), 64, 1284);
     ctx.fillStyle = "#9fb0ab";

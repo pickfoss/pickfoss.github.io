@@ -89,6 +89,22 @@ LP.data.setUi({
       goHome: "Ana sayfaya dön"
     },
 
+    theme: {
+      menu: "Tema ve renkler",
+      appearance: "Görünüm",
+      light: "Açık",
+      dark: "Koyu",
+      colors: "Renk teması",
+      palettes: {
+        teal: "Turkuaz & Kehribar",
+        violet: "Lavanta & Gül",
+        ocean: "Okyanus & Mercan",
+        forest: "Orman & Altın",
+        rose: "Gül & Turkuaz",
+        slate: "Füme & Bakır"
+      }
+    },
+
     nav: {
       primary: "Ana menü",
       mobile: "Mobil",
@@ -168,7 +184,7 @@ LP.data.setUi({
       toolDistrosText: "Masaüstü ve sunucu için 60 dağıtımın tanıtımı; tabanı, paket yöneticisi, masaüstü ortamı, kolaylık düzeyi ve kimler için uygun olduğu.",
       toolDistrosCta: "Dağıtımları incele",
       toolChooserTitle: "Linuxunu Seç",
-      toolChooserText: "10 soruluk hızlı test ya da 20 soruluk detaylı test. Sonuçta en uygun beş dağıtım, uyum oranı, gerekçeleri ve paylaşılabilir kartıyla.",
+      toolChooserText: "12 soruluk hızlı test ya da 22 soruluk detaylı test. Sonuçta en uygun beş dağıtım, uyum oranı, gerekçeleri ve paylaşılabilir kartıyla.",
       toolChooserCta: "Testi başlat",
       toolSearchTitle: "Uygulama Ara",
       toolSearchText: "Bir uygulamanın adını yazın; Flathub dizininde olup olmadığını, kurulum komutunu ve varsa açık kaynak alternatiflerini görün.",
@@ -421,7 +437,7 @@ LP.data.setUi({
       chooseNote:
         "Ubuntu da geniş topluluğu ve zengin belgeleriyle güçlü bir seçenektir. Ancak Canonical bağlantısı nedeniyle PickFOSS önerilerinde ikinci planda tutulur; dağıtımlar listesinde yer almaya devam eder.",
       chooseCta: "Dağıtımları karşılaştır",
-      chooserCta: "10 ya da 20 soruda sana uygun olanı bul",
+      chooserCta: "12 ya da 22 soruda sana uygun olanı bul",
       chooseDistroCta: "İncele",
       startEyebrow: "İlk adımlar",
       startTitle: "Özgür yazılıma nasıl başlanır?",
@@ -437,7 +453,7 @@ LP.data.setUi({
         "Bir uygulamanın Linux'ta olup olmadığını merak ederseniz Uygulama Ara sayfasında arayın; yoksa özgür alternatiflerini görün.",
       ctaTitle: "Özgür yazılımı keşfetmeye hazır mısınız?",
       ctaText:
-        "Kategorilerden günlük işlerinize uygun uygulamaları bulun, dağıtımları karşılaştırın veya 10 ya da 20 soruluk seçiciyle size en yakın Linux'u öğrenin.",
+        "Kategorilerden günlük işlerinize uygun uygulamaları bulun, dağıtımları karşılaştırın veya 12 ya da 22 soruluk seçiciyle size en yakın Linux'u öğrenin.",
       ctaPrimary: "Kategorilere göz at",
       ctaSecondary: "Linuxunu Seç",
       ctaTertiary: "Uygulama Ara"
@@ -496,7 +512,7 @@ LP.data.setUi({
       introP1:
         "PickFOSS; Linux dağıtımları, özel Android ROM'ları ve açık kaynak uygulamaları tek bir düzen içinde toplar. Her kayıt; kısa bir tanıtım, lisans bilgisi, resmî bağlantılar, kurulum komutları ve temel kullanım notları içerir.",
       introP2:
-        "Amaç yeni bir paket deposu ya da mağaza oluşturmak değil; var olan, bakımı süren ve lisansı açık projeleri anlaşılır biçimde karşılaştırmak. Rehber; uygulama kataloğunun yanında dağıtım karşılaştırması, 10 ya da 20 soruluk dağıtım seçici, Flathub destekli uygulama araması ve özel Android ROM'ları, desteklenen telefonlar, ROM seçici ile açık kaynak mobil uygulamalardan oluşan bir Mobil bölümü de sunar. Çevrimdışı da çalışır; tüm içerik ve arayüz dosyaları yereldir.",
+        "Amaç yeni bir paket deposu ya da mağaza oluşturmak değil; var olan, bakımı süren ve lisansı açık projeleri anlaşılır biçimde karşılaştırmak. Rehber; uygulama kataloğunun yanında dağıtım karşılaştırması, 12 ya da 22 soruluk dağıtım seçici, Flathub destekli uygulama araması ve özel Android ROM'ları, desteklenen telefonlar, ROM seçici ile açık kaynak mobil uygulamalardan oluşan bir Mobil bölümü de sunar. Çevrimdışı da çalışır; tüm içerik ve arayüz dosyaları yereldir.",
       fossTitle: "Özgür yazılımın dört özgürlüğü",
       fossP1:
         "Özgür yazılım bir fiyat değil, bir özgürlük meselesidir. Free Software Foundation'ın tanımına göre bir programın özgür sayılması için dört temel özgürlüğü sağlaması gerekir:",
@@ -538,7 +554,7 @@ LP.data.setUi({
         "Altmış Linux dağıtımının tabanı, paket yöneticisi, masaüstü ortamı, kolaylık düzeyi ve kimlere uygun olduğu tek yerde.",
       feature3Title: "Linuxunu Seç",
       feature3Text:
-        "10 soruluk hızlı ya da 20 soruluk detaylı testle en uygun beş dağıtımı gerekçeleriyle sıralayan, sonucu paylaşılabilir kartla sunan seçici.",
+        "12 soruluk hızlı ya da 22 soruluk detaylı testle en uygun beş dağıtımı gerekçeleriyle sıralayan, sonucu paylaşılabilir kartla sunan seçici.",
       feature4Title: "Uygulama Ara",
       feature4Text:
         "Flathub dizininde canlı arama; bulunamayan uygulamalar için açık kaynak alternatifler ve kopyalanabilir kurulum komutları.",
@@ -746,22 +762,22 @@ LP.data.setUi({
 
     chooser: {
       title: "Linuxunu Seç",
-      lead: "Kullanım alışkanlıklarınıza ve donanımınıza göre size en uygun Linux dağıtımını bulun. İsterseniz 10 soruluk hızlı testi, isterseniz 20 soruluk detaylı testi çözün; sonunda en yüksek uyumu yakalayan beş dağıtım gerekçeleriyle listelenir.",
+      lead: "Kullanım alışkanlıklarınıza ve donanımınıza göre size en uygun Linux dağıtımını bulun. İsterseniz 12 soruluk hızlı testi, isterseniz 22 soruluk detaylı testi çözün; sonunda en yüksek uyumu yakalayan beş dağıtım gerekçeleriyle listelenir.",
       introTitle: "Nasıl çalışır?",
-      introPoint1: "Hızlı test 10 soru, detaylı test 20 soru.",
+      introPoint1: "Hızlı test 12 soru, detaylı test 22 soru.",
       introPoint2: "Yanıtlar yalnızca tarayıcınızda işlenir; siz paylaşmadıkça hiçbir yere gönderilmez.",
       introPoint3: "Sonunda en uygun beş dağıtımı uyum yüzdesi ve gerekçeleriyle görürsünüz; sonucu tek tıkla paylaşabilirsiniz.",
       start: "Testi başlat",
       startSimple: "Teste başla",
-      startSimpleMeta: "10 soru · yaklaşık 2 dakika",
+      startSimpleMeta: "12 soru · yaklaşık 2 dakika",
       simpleTitle: "Hızlı test",
       simpleDesc: "Birkaç temel soruyla hızlıca size en uygun beş dağıtımı görün.",
       startDetailed: "Detaylı teste başla",
-      startDetailedMeta: "20 soru · yaklaşık 5 dakika",
+      startDetailedMeta: "22 soru · yaklaşık 5 dakika",
       detailedTitle: "Detaylı test",
       detailedDesc: "Paket yöneticisi, özelleştirme, özgür yazılım, erişilebilirlik ve daha fazlasıyla daha isabetli bir sonuç alın.",
-      modeSimpleBadge: "Hızlı test · 10 soru",
-      modeDetailedBadge: "Detaylı test · 20 soru",
+      modeSimpleBadge: "Hızlı test · 12 soru",
+      modeDetailedBadge: "Detaylı test · 22 soru",
       simpleLabel: "Hızlı test",
       detailedLabel: "Detaylı test",
       sharedLoaded: "Paylaşılan sonuç yüklendi.",
@@ -783,8 +799,8 @@ LP.data.setUi({
       shareNote: "Bağlantıyı açan kişi aynı yanıtlarla aynı sonucu görür. Yanıtlarınız sunucuya gönderilmez.",
       shareCardAlt: "PickFOSS Linux seçici sonuç kartı",
       shareCardHeadline: "Sana en uygun 5 Linux dağıtımı",
-      shareCardSubSimple: "10 soruluk hızlı test sonucu",
-      shareCardSubDetailed: "20 soruluk detaylı test sonucu",
+      shareCardSubSimple: "12 soruluk hızlı test sonucu",
+      shareCardSubDetailed: "22 soruluk detaylı test sonucu",
       shareCardFooter: "Sen de dene: pickfoss.github.io/chooser",
       shareCardBrand: "PickFOSS — bağımsız açık kaynak ve özgür yazılım rehberi",
       shareCardMatch: "uyum",
@@ -844,13 +860,35 @@ LP.data.setUi({
       reasonPaidSupport: "Kurumsal destek ve uzun süreli bakım seçenekleri vardır.",
       reasonFreeSoftware: "Özgür yazılım tercihinize uyar.",
       reasonMatureHardware: "Mevcut veya eski donanımda kararlı ve hafif çalışır.",
+      reasonBase: "Tercih ettiğiniz {base} tabanı üzerine kuruludur.",
+      reasonBaseScratch: "Bağımsız, sıfırdan geliştirilen bir tabana sahiptir.",
+      reasonInitSystemd: "systemd ile gelir.",
+      reasonInitNoSystemd: "systemd yerine {init} kullanır.",
+      reasonInitChoice: "İnit sistemini kurulumda veya açılışta seçebilirsiniz.",
+      baseNames: {
+        debian: "Debian",
+        ubuntu: "Ubuntu",
+        arch: "Arch"
+      },
+      initLabels: {
+        systemd: "systemd",
+        openrc: "OpenRC",
+        runit: "runit",
+        sysvinit: "SysVinit",
+        busybox: "BusyBox init",
+        dinit: "dinit",
+        s6: "s6",
+        shepherd: "GNU Shepherd"
+      },
       computeError: "Sonuçlar şu anda hesaplanamadı. Lütfen testi baştan başlatıp yeniden deneyin.",
       simpleQuestionIds: [
         "experience",
         "purpose",
+        "base",
         "hardware",
         "desktop",
         "release",
+        "init",
         "privacy",
         "support",
         "gaming",
@@ -944,6 +982,37 @@ LP.data.setUi({
               value: "mixed",
               label: "Karma",
               desc: "Hem iş (ağ, yazılım, kamu), hem oyun hem de günlük kullanım birlikte."
+            }
+          ]
+        },
+        {
+          id: "base",
+          title: "Hangi taban üzerine kurulu bir dağıtım istersiniz?",
+          options: [
+            {
+              value: "debian",
+              label: "Debian tabanlı",
+              desc: "Debian ve türevleri (Pardus, MX Linux, Kali gibi)."
+            },
+            {
+              value: "ubuntu",
+              label: "Ubuntu tabanlı",
+              desc: "Ubuntu ve türevleri (Linux Mint, Pop!_OS, Zorin OS gibi)."
+            },
+            {
+              value: "arch",
+              label: "Arch tabanlı",
+              desc: "Arch Linux ve türevleri (Manjaro, EndeavourOS, CachyOS gibi)."
+            },
+            {
+              value: "scratch",
+              label: "Sıfırdan / bağımsız",
+              desc: "Debian, Fedora, NixOS, Void, Gentoo gibi bağımsız bir tabana sahip dağıtımlar."
+            },
+            {
+              value: "any",
+              label: "Fark etmez",
+              desc: "Taban dağıtım benim için önemli değil."
             }
           ]
         },
@@ -1063,6 +1132,32 @@ LP.data.setUi({
               value: "none",
               label: "Hiçbiri / fark etmez",
               desc: "Grafik mağaza veya Flatpak kullanmayı tercih ederim."
+            }
+          ]
+        },
+        {
+          id: "init",
+          title: "Init sistemi (açılış ve servis yöneticisi) tercihiniz nedir?",
+          options: [
+            {
+              value: "systemd",
+              label: "systemd olsun",
+              desc: "systemd ile gelen yaygın dağıtımları tercih ederim."
+            },
+            {
+              value: "nonsystemd",
+              label: "systemd olmasın",
+              desc: "OpenRC, runit, SysVinit, dinit veya shepherd gibi alternatif init sistemleri."
+            },
+            {
+              value: "choice",
+              label: "İnit sistemini ben seçeyim",
+              desc: "Kurulumda veya açılışta farklı init sistemlerinden birini seçmeme izin veren dağıtımlar."
+            },
+            {
+              value: "any",
+              label: "Fark etmez",
+              desc: "Init sistemi benim için belirleyici değil."
             }
           ]
         },
@@ -1506,6 +1601,22 @@ LP.data.setUi({
       goHome: "Back to home"
     },
 
+    theme: {
+      menu: "Theme & colors",
+      appearance: "Appearance",
+      light: "Light",
+      dark: "Dark",
+      colors: "Color theme",
+      palettes: {
+        teal: "Turquoise & Amber",
+        violet: "Lavender & Rose",
+        ocean: "Ocean & Coral",
+        forest: "Forest & Gold",
+        rose: "Rose & Turquoise",
+        slate: "Slate & Copper"
+      }
+    },
+
     nav: {
       primary: "Main menu",
       mobile: "Mobile",
@@ -1585,7 +1696,7 @@ LP.data.setUi({
       toolDistrosText: "Sixty distributions for desktop and server: their base, package manager, desktop environment, ease of use, and who they suit.",
       toolDistrosCta: "Browse distributions",
       toolChooserTitle: "Choose Your Linux",
-      toolChooserText: "A 10-question quick quiz or a 20-question detailed one. The result lists your top five distros with match scores, reasons, and a shareable card.",
+      toolChooserText: "A 12-question quick quiz or a 22-question detailed one. The result lists your top five distros with match scores, reasons, and a shareable card.",
       toolChooserCta: "Start the quiz",
       toolSearchTitle: "Find an App",
       toolSearchText: "Type an app name to check whether it is on the Flathub index, copy its install command, and see open-source alternatives when it is not.",
@@ -1836,7 +1947,7 @@ LP.data.setUi({
       chooseNote:
         "Ubuntu is also a strong option with a large community and extensive documentation. However, because of its Canonical ties it is kept in the background in PickFOSS suggestions; it remains available in the distributions list.",
       chooseCta: "Compare distributions",
-      chooserCta: "Find your match in 10 or 20 questions",
+      chooserCta: "Find your match in 12 or 22 questions",
       chooseDistroCta: "Explore",
       startEyebrow: "First steps",
       startTitle: "How do you get started with free software?",
@@ -1852,7 +1963,7 @@ LP.data.setUi({
         "If you wonder whether an app is available on Linux, search for it on the Find an App page; if it is not, see the free alternatives.",
       ctaTitle: "Ready to explore free software?",
       ctaText:
-        "Find applications for your daily work in the categories, compare distributions, or take the 10 or 20-question quiz to see which Linux fits you best.",
+        "Find applications for your daily work in the categories, compare distributions, or take the 12 or 22-question quiz to see which Linux fits you best.",
       ctaPrimary: "Browse categories",
       ctaSecondary: "Choose Your Linux",
       ctaTertiary: "Find an App"
@@ -1911,7 +2022,7 @@ LP.data.setUi({
       introP1:
         "PickFOSS brings together Linux distributions, custom Android ROMs and open-source applications in one place. Every entry includes a short summary, licence information, official links, install commands, and basic usage notes.",
       introP2:
-        "The goal is not to build another package repository or store, but to compare existing, maintained, openly licensed projects in a readable format. Alongside the app catalogue, the guide also offers a distribution comparison, a 10 or 20-question distro chooser, Flathub-powered app search, and a Mobile section with custom Android ROMs, supported phones, a ROM chooser, and open-source mobile apps. It works offline too: all content and interface files are local.",
+        "The goal is not to build another package repository or store, but to compare existing, maintained, openly licensed projects in a readable format. Alongside the app catalogue, the guide also offers a distribution comparison, a 12 or 22-question distro chooser, Flathub-powered app search, and a Mobile section with custom Android ROMs, supported phones, a ROM chooser, and open-source mobile apps. It works offline too: all content and interface files are local.",
       fossTitle: "The four freedoms of free software",
       fossP1:
         "Free software is about liberty, not price. According to the Free Software Foundation, a program is free software if it grants four essential freedoms:",
@@ -1953,7 +2064,7 @@ LP.data.setUi({
         "Sixty Linux distributions with their base, package manager, desktop environment, ease of use, and who they suit in one place.",
       feature3Title: "Choose Your Linux",
       feature3Text:
-        "A chooser with a 10-question quick quiz and a 20-question detailed quiz that ranks your best five distributions with reasons and offers a shareable result card.",
+        "A chooser with a 12-question quick quiz and a 22-question detailed quiz that ranks your best five distributions with reasons and offers a shareable result card.",
       feature4Title: "Find an App",
       feature4Text:
         "Live search across the Flathub index, with open-source alternatives for missing apps and copyable install commands.",
@@ -2161,22 +2272,22 @@ LP.data.setUi({
 
     chooser: {
       title: "Choose Your Linux",
-      lead: "Find the Linux distribution that fits your habits and hardware. Take the 10-question quick quiz or the 20-question detailed one and get your five closest matches with the reasons behind them.",
+      lead: "Find the Linux distribution that fits your habits and hardware. Take the 12-question quick quiz or the 22-question detailed one and get your five closest matches with the reasons behind them.",
       introTitle: "How it works",
-      introPoint1: "The quick quiz has 10 questions and the detailed one has 20.",
+      introPoint1: "The quick quiz has 12 questions and the detailed one has 22.",
       introPoint2: "Answers are processed only in your browser and are never sent anywhere unless you share them.",
       introPoint3: "At the end you see your top five distributions with match scores and reasons, and you can share the result in one click.",
       start: "Start the quiz",
       startSimple: "Start the quiz",
-      startSimpleMeta: "10 questions · about 2 minutes",
+      startSimpleMeta: "12 questions · about 2 minutes",
       simpleTitle: "Quick quiz",
       simpleDesc: "Answer a few key questions and quickly see your five closest matches.",
       startDetailed: "Start the detailed quiz",
-      startDetailedMeta: "20 questions · about 5 minutes",
+      startDetailedMeta: "22 questions · about 5 minutes",
       detailedTitle: "Detailed quiz",
       detailedDesc: "Get a more accurate result with package manager, customisation, free software, accessibility and more.",
-      modeSimpleBadge: "Quick quiz · 10 questions",
-      modeDetailedBadge: "Detailed quiz · 20 questions",
+      modeSimpleBadge: "Quick quiz · 12 questions",
+      modeDetailedBadge: "Detailed quiz · 22 questions",
       simpleLabel: "Quick quiz",
       detailedLabel: "Detailed quiz",
       sharedLoaded: "Shared result loaded.",
@@ -2198,8 +2309,8 @@ LP.data.setUi({
       shareNote: "Whoever opens the link sees the same result from the same answers. Your answers are never sent to a server.",
       shareCardAlt: "PickFOSS Linux chooser result card",
       shareCardHeadline: "Your top 5 Linux distributions",
-      shareCardSubSimple: "Result of the 10-question quick quiz",
-      shareCardSubDetailed: "Result of the 20-question detailed quiz",
+      shareCardSubSimple: "Result of the 12-question quick quiz",
+      shareCardSubDetailed: "Result of the 22-question detailed quiz",
       shareCardFooter: "Try it yourself: pickfoss.github.io/chooser",
       shareCardBrand: "PickFOSS — independent open source and free software guide",
       shareCardMatch: "match",
@@ -2259,13 +2370,35 @@ LP.data.setUi({
       reasonPaidSupport: "Offers enterprise support and long-term maintenance options.",
       reasonFreeSoftware: "Matches your free-software preference.",
       reasonMatureHardware: "Runs reliably and lightly on existing or older hardware.",
+      reasonBase: "Built on your preferred {base} base.",
+      reasonBaseScratch: "Has an independent base built from scratch.",
+      reasonInitSystemd: "Ships with systemd.",
+      reasonInitNoSystemd: "Uses {init} instead of systemd.",
+      reasonInitChoice: "Lets you choose the init system during setup or at boot.",
+      baseNames: {
+        debian: "Debian",
+        ubuntu: "Ubuntu",
+        arch: "Arch"
+      },
+      initLabels: {
+        systemd: "systemd",
+        openrc: "OpenRC",
+        runit: "runit",
+        sysvinit: "SysVinit",
+        busybox: "BusyBox init",
+        dinit: "dinit",
+        s6: "s6",
+        shepherd: "GNU Shepherd"
+      },
       computeError: "Results could not be calculated right now. Please start the quiz over and try again.",
       simpleQuestionIds: [
         "experience",
         "purpose",
+        "base",
         "hardware",
         "desktop",
         "release",
+        "init",
         "privacy",
         "support",
         "gaming",
@@ -2359,6 +2492,37 @@ LP.data.setUi({
               value: "mixed",
               label: "Mixed",
               desc: "Work (networking, software, public sector), gaming, and everyday use together."
+            }
+          ]
+        },
+        {
+          id: "base",
+          title: "Which base would you prefer the distribution to be built on?",
+          options: [
+            {
+              value: "debian",
+              label: "Debian-based",
+              desc: "Debian and derivatives (Pardus, MX Linux, Kali, and more)."
+            },
+            {
+              value: "ubuntu",
+              label: "Ubuntu-based",
+              desc: "Ubuntu and derivatives (Linux Mint, Pop!_OS, Zorin OS, and more)."
+            },
+            {
+              value: "arch",
+              label: "Arch-based",
+              desc: "Arch Linux and derivatives (Manjaro, EndeavourOS, CachyOS, and more)."
+            },
+            {
+              value: "scratch",
+              label: "From scratch / independent",
+              desc: "Distributions with an independent base, such as Debian, Fedora, NixOS, Void, and Gentoo."
+            },
+            {
+              value: "any",
+              label: "No preference",
+              desc: "The underlying base does not matter to me."
             }
           ]
         },
@@ -2478,6 +2642,32 @@ LP.data.setUi({
               value: "none",
               label: "None / no preference",
               desc: "I prefer a graphical store or Flatpak."
+            }
+          ]
+        },
+        {
+          id: "init",
+          title: "What is your init system (boot and service manager) preference?",
+          options: [
+            {
+              value: "systemd",
+              label: "Use systemd",
+              desc: "I prefer the common distributions that ship with systemd."
+            },
+            {
+              value: "nonsystemd",
+              label: "No systemd",
+              desc: "Alternative init systems such as OpenRC, runit, SysVinit, dinit, or shepherd."
+            },
+            {
+              value: "choice",
+              label: "Let me choose the init system",
+              desc: "Distributions that let me pick between different init systems during setup or at boot."
+            },
+            {
+              value: "any",
+              label: "No preference",
+              desc: "The init system is not a deciding factor for me."
             }
           ]
         },

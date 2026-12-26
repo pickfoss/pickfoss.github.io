@@ -27,6 +27,7 @@ const TEMPLATE_OF = {
   mobile: "mobile.html",
   mobileroms: "mobile-roms.html",
   mobilerom: "mobile-rom.html",
+  rominstall: "mobile-rom-install.html",
   mobiledevices: "mobile-devices.html",
   mobiledevice: "mobile-device.html",
   mobilechooser: "mobile-chooser.html",
@@ -102,6 +103,7 @@ const SEGMENTS = {
   mobile: { en: "mobile", tr: "mobile" },
   mobileroms: { en: "mobile/roms", tr: "mobile/roms" },
   mobilerom: { en: "mobile/roms", tr: "mobile/roms" },
+  rominstall: { en: "mobile/roms", tr: "mobile/roms" },
   mobiledevices: { en: "mobile/devices", tr: "mobile/devices" },
   mobiledevice: { en: "mobile/devices", tr: "mobile/devices" },
   mobilechooser: { en: "mobile/chooser", tr: "mobile/chooser" },
@@ -525,6 +527,7 @@ async function build() {
   }
   for (const rom of site.mobileRoms) {
     entities.push({ page: "mobilerom", id: rom.id, key: "mobilerom:" + rom.id });
+    entities.push({ page: "rominstall", id: rom.id, key: "rominstall:" + rom.id });
   }
   for (const device of site.mobileDevices) {
     entities.push({ page: "mobiledevice", id: device.id, key: "mobiledevice:" + device.id });
@@ -565,6 +568,18 @@ async function build() {
     }
     if (entity.page === "mobilerom") {
       return gitLastMod("assets/js/data/mobile-roms.js");
+    }
+    if (entity.page === "rominstall") {
+      return maxDate(
+        maxDate(
+          gitLastMod("assets/js/data/mobile-roms.js"),
+          gitLastMod("assets/js/data/rom-guides.js")
+        ),
+        maxDate(
+          gitLastMod("mobile-rom-install.html"),
+          gitLastMod("assets/js/pages/mobile-rom-install.js")
+        )
+      );
     }
     if (entity.page === "mobiledevice") {
       return gitLastMod("assets/js/data/mobile-devices.js");
@@ -692,6 +707,7 @@ async function build() {
     if (page === "mobilerom" || page === "mobiledevice" || page === "mobileapp" || page === "mobilechooser") return "0.8";
     if (page === "app" || page === "distro") return "0.7";
     if (page === "distroinstall") return "0.7";
+    if (page === "rominstall") return "0.7";
     if (page === "mobilecredits") return "0.4";
     return "0.7";
   };

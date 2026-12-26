@@ -11,7 +11,8 @@ LP.param = function (name) {
         context.page === "mobilerom" ||
         context.page === "mobiledevice" ||
         context.page === "mobileapp" ||
-        context.page === "distroinstall")
+        context.page === "distroinstall" ||
+        context.page === "rominstall")
     ) {
       return context.id || "";
     }

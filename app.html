@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-palette="teal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -147,6 +147,9 @@
       try {
         var savedTheme = stored("lp-theme");
         document.documentElement.setAttribute("data-theme", savedTheme === "light" ? "light" : "dark");
+        var savedPalette = stored("lp-palette");
+        var paletteIds = ["teal", "violet", "ocean", "forest", "rose", "slate"];
+        document.documentElement.setAttribute("data-palette", paletteIds.indexOf(savedPalette) !== -1 ? savedPalette : "teal");
         var savedLang = stored("lp-lang");
         var legacyPath = /\.html?$/.test(window.location.pathname || "");
         if (legacyPath) {

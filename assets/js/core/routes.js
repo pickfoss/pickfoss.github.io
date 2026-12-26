@@ -21,6 +21,7 @@ LP.routes = (function () {
     mobile: { en: "mobile", tr: "mobile" },
     mobileroms: { en: "mobile/roms", tr: "mobile/roms" },
     mobilerom: { en: "mobile/roms", tr: "mobile/roms" },
+    rominstall: { en: "mobile/roms", tr: "mobile/roms" },
     mobiledevices: { en: "mobile/devices", tr: "mobile/devices" },
     mobiledevice: { en: "mobile/devices", tr: "mobile/devices" },
     mobilechooser: { en: "mobile/chooser", tr: "mobile/chooser" },
@@ -99,6 +100,11 @@ LP.routes = (function () {
       return pre + "/" + SEGMENTS.distros[lang] + "/" + encodeId(id) + "/install/";
     }
 
+    if (page === "rominstall") {
+      if (!id) return pre + "/" + SEGMENTS.mobileroms[lang] + "/";
+      return pre + "/" + SEGMENTS.mobileroms[lang] + "/" + encodeId(id) + "/install/";
+    }
+
     if (page === "app" || page === "distro" || page === "article" || page === "mobilerom" || page === "mobiledevice" || page === "mobileapp") {
       if (!id) {
         var fallback =
@@ -156,6 +162,16 @@ LP.routes = (function () {
         if (parts[1] === "credits") return { lang: lang, page: "mobilecredits", id: null };
         if (parts[1] === "apps") return { lang: lang, page: "mobileapps", id: null };
         return null;
+      }
+      if (parts.length === 4 && parts[1] === "roms" && parts[3] === "install") {
+        var romInstallId = "";
+        try {
+          romInstallId = decodeURIComponent(parts[2]);
+        } catch (_) {
+          romInstallId = parts[2];
+        }
+        if (!romInstallId) return null;
+        return { lang: lang, page: "rominstall", id: romInstallId };
       }
       if (parts.length === 3 && (parts[1] === "roms" || parts[1] === "devices" || parts[1] === "apps")) {
         var mobileId = "";

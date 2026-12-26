@@ -67,7 +67,8 @@ LP.seo = (function () {
       page === "mobilerom" ||
       page === "mobiledevice" ||
       page === "mobileapp" ||
-      page === "distroinstall"
+      page === "distroinstall" ||
+      page === "rominstall"
     ) {
       return LP.param("id") || null;
     }
@@ -106,6 +107,11 @@ LP.seo = (function () {
         ? LP.data.distro(LP.param("id"))
         : null;
     }
+    if (page === "rominstall") {
+      return LP.data.romGuide(LP.param("id"))
+        ? LP.data.mobileRom(LP.param("id"))
+        : null;
+    }
     return null;
   }
 
@@ -120,7 +126,8 @@ LP.seo = (function () {
       page === "mobilerom" ||
       page === "mobiledevice" ||
       page === "mobileapp" ||
-      page === "distroinstall"
+      page === "distroinstall" ||
+      page === "rominstall"
     ) {
       return !!entity(page);
     }
@@ -803,6 +810,65 @@ LP.seo = (function () {
       return { "@context": "https://schema.org", "@graph": graph };
     }
 
+    if (page === "rominstall") {
+      var installRom = LP.data.mobileRom(LP.param("id"));
+      var installRomGuide = LP.data.romGuide(LP.param("id"));
+      if (!installRom || !installRomGuide) {
+        graph.push(webPageNode("WebPage", meta, url, base));
+        return { "@context": "https://schema.org", "@graph": graph };
+      }
+      var romGuideTitle =
+        code === "tr"
+          ? installRom.name + " Kurulum Rehberi"
+          : installRom.name + " Installation Guide";
+      graph.push(
+        webPageNode("WebPage", meta, url, base, {
+          mainEntity: { "@id": url + "#article" },
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        {
+          "@type": "Article",
+          "@id": url + "#article",
+          headline: romGuideTitle,
+          description: pick(installRomGuide.summary),
+          inLanguage: code,
+          author: { "@id": base + "#organization" },
+          publisher: { "@id": base + "#organization" },
+          mainEntityOfPage: { "@id": url + "#webpage" },
+          isPartOf: { "@id": base + "#website" },
+          about: {
+            "@type": "SoftwareApplication",
+            name: installRom.name,
+            applicationCategory: "OperatingSystem",
+            operatingSystem: "Android"
+          },
+          image: {
+            "@type": "ImageObject",
+            url: shareImage(base),
+            width: 1200,
+            height: 630
+          }
+        },
+        breadcrumb(
+          [
+            home,
+            { name: safeT("nav.mobile", "Mobile"), path: routePath("mobile", code) },
+            {
+              name: safeT("mobile.navRoms", "Custom ROMs"),
+              path: routePath("mobileroms", code)
+            },
+            {
+              name: installRom.name,
+              path: LP.routes.href("mobilerom", installRom.id, code)
+            },
+            { name: code === "tr" ? "Kurulum rehberi" : "Installation guide" }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
     if (page === "mobileroms") {
       graph.push(
         webPageNode("CollectionPage", meta, url, base, {
@@ -1048,7 +1114,8 @@ LP.seo = (function () {
         page === "distro" ||
         page === "article" ||
         page === "mobilerom" ||
-        page === "distroinstall"
+        page === "distroinstall" ||
+        page === "rominstall"
         ? "article"
         : "website"
     );

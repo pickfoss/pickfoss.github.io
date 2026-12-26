@@ -23,7 +23,7 @@
 .btn-primary {
   background: var(--accent);
   color: var(--accent-contrast);
-  box-shadow: 0 6px 16px -8px rgba(15, 107, 99, 0.55);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 .btn-primary:hover {
@@ -48,7 +48,7 @@
 .btn-accent-2 {
   background: var(--accent-2);
   color: var(--accent-contrast);
-  box-shadow: 0 6px 16px -8px rgba(180, 86, 43, 0.55);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--accent-2) 55%, transparent);
 }
 
 .btn-accent-2:hover {
@@ -1494,13 +1494,9 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 .tool-card-ink {
-  --tool-tone: #4b5d63;
+  --tool-tone: var(--ink-tone);
   --tool-soft: var(--surface-2);
   --tool-text: var(--text);
-}
-
-[data-theme="dark"] .tool-card-ink {
-  --tool-tone: #bfa88f;
 }
 
 .tool-index {
@@ -6903,7 +6899,11 @@ input[type="search"]::-webkit-search-cancel-button {
   right: 10px;
   width: 270px;
   height: 270px;
-  background: radial-gradient(circle, rgba(95, 201, 189, 0.34), transparent 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent-vivid) 34%, transparent),
+    transparent 70%
+  );
 }
 
 .m-hub-side::after {
@@ -6911,7 +6911,11 @@ input[type="search"]::-webkit-search-cancel-button {
   left: 4px;
   width: 230px;
   height: 230px;
-  background: radial-gradient(circle, rgba(226, 163, 90, 0.32), transparent 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent-2-vivid) 32%, transparent),
+    transparent 70%
+  );
 }
 
 .m-hub-phone {
@@ -6922,8 +6926,8 @@ input[type="search"]::-webkit-search-cancel-button {
   border-radius: 38px;
   background: linear-gradient(160deg, #1e2b2d, #0c1214 55%, #22343a);
   box-shadow: 0 28px 54px -26px rgba(10, 22, 20, 0.7),
-    0 0 0 6px rgba(95, 201, 189, 0.1),
-    0 0 42px -12px rgba(226, 163, 90, 0.35);
+    0 0 0 6px color-mix(in srgb, var(--accent-vivid) 10%, transparent),
+    0 0 42px -12px color-mix(in srgb, var(--accent-2-vivid) 35%, transparent);
   transform: rotate(-2deg);
 }
 
@@ -6946,9 +6950,9 @@ input[type="search"]::-webkit-search-cancel-button {
   overflow: hidden;
   padding: 14px 13px 16px;
   border-radius: 29px;
-  background: radial-gradient(circle at 18% 12%, rgba(243, 193, 123, 0.78), transparent 42%),
-    radial-gradient(circle at 88% 16%, rgba(95, 201, 189, 0.85), transparent 46%),
-    radial-gradient(circle at 25% 95%, rgba(154, 110, 230, 0.7), transparent 52%),
+  background: radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--accent-2-vivid) 78%, transparent), transparent 42%),
+    radial-gradient(circle at 88% 16%, color-mix(in srgb, var(--accent-vivid) 85%, transparent), transparent 46%),
+    radial-gradient(circle at 25% 95%, color-mix(in srgb, var(--accent-3-vivid) 70%, transparent), transparent 52%),
     linear-gradient(160deg, #163c37 0%, #1a2d45 52%, #34264d 100%);
   color: #fff;
 }
@@ -6975,15 +6979,15 @@ input[type="search"]::-webkit-search-cancel-button {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #f3c17b;
+  background: var(--accent-2-vivid);
 }
 
 .m-hub-phone-dots i:nth-child(2) {
-  background: #8ff0a4;
+  background: var(--accent-vivid);
 }
 
 .m-hub-phone-dots i:nth-child(3) {
-  background: #b9a4ff;
+  background: var(--accent-3-vivid);
 }
 
 .m-hub-phone-widget {
@@ -7004,7 +7008,7 @@ input[type="search"]::-webkit-search-cancel-button {
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #f3c17b, #e2865b);
+  background: linear-gradient(135deg, var(--accent-2-vivid), var(--accent-2));
   color: #2a1b10;
 }
 
@@ -7147,8 +7151,8 @@ input[type="search"]::-webkit-search-cancel-button {
 
 [data-theme="dark"] .m-hub-phone {
   box-shadow: 0 30px 58px -24px rgba(0, 0, 0, 0.85),
-    0 0 0 6px rgba(95, 201, 189, 0.12),
-    0 0 44px -10px rgba(226, 163, 90, 0.32);
+    0 0 0 6px color-mix(in srgb, var(--accent-vivid) 12%, transparent),
+    0 0 44px -10px color-mix(in srgb, var(--accent-2-vivid) 32%, transparent);
 }
 
 .m-section {
@@ -7476,6 +7480,26 @@ input[type="search"]::-webkit-search-cancel-button {
 
 .m-rom-hero-actions {
   flex: none;
+}
+
+.m-rom-hero-actions .btn-install-cta {
+  flex: 1 1 100%;
+}
+
+@media (max-width: 900px) {
+  .m-rom-hero-actions {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .m-rom-hero-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .m-rom-hero-actions .btn-install-cta {
+    flex: 1 1 100%;
+  }
 }
 
 .m-rom-facts {
@@ -8590,8 +8614,10 @@ input[type="search"]::-webkit-search-cancel-button {
   line-height: 1.25;
   text-align: left;
   white-space: normal;
-  box-shadow: 0 0 0 1px var(--accent-2), 0 6px 16px -9px rgba(180, 86, 43, 0.5),
-    0 0 18px -6px rgba(226, 163, 90, 0.55), var(--shadow-sm);
+  box-shadow: 0 0 0 1px var(--accent-2),
+    0 6px 16px -9px color-mix(in srgb, var(--accent-2) 50%, transparent),
+    0 0 18px -6px color-mix(in srgb, var(--accent-2-vivid) 55%, transparent),
+    var(--shadow-sm);
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease,
     background 0.15s ease;
 }
@@ -8600,8 +8626,10 @@ input[type="search"]::-webkit-search-cancel-button {
   transform: translateY(-1px);
   border-color: var(--accent-2-hover);
   background: linear-gradient(160deg, var(--accent-2-soft), var(--surface-2) 70%);
-  box-shadow: 0 0 0 1px var(--accent-2-hover), 0 8px 20px -8px rgba(180, 86, 43, 0.55),
-    0 0 24px -6px rgba(226, 163, 90, 0.65), var(--shadow-sm);
+  box-shadow: 0 0 0 1px var(--accent-2-hover),
+    0 8px 20px -8px color-mix(in srgb, var(--accent-2) 55%, transparent),
+    0 0 24px -6px color-mix(in srgb, var(--accent-2-vivid) 65%, transparent),
+    var(--shadow-sm);
 }
 
 .btn-install-cta .icon {
@@ -8615,15 +8643,19 @@ input[type="search"]::-webkit-search-cancel-button {
   border-color: var(--accent-2);
   background: linear-gradient(160deg, var(--accent-2-soft), var(--surface) 62%);
   color: var(--accent-2-text);
-  box-shadow: 0 0 0 1px var(--accent-2), 0 8px 20px -8px rgba(226, 163, 90, 0.4),
-    0 0 22px -6px rgba(240, 196, 107, 0.3), var(--shadow-sm);
+  box-shadow: 0 0 0 1px var(--accent-2),
+    0 8px 20px -8px color-mix(in srgb, var(--accent-2) 40%, transparent),
+    0 0 22px -6px color-mix(in srgb, var(--accent-2-vivid) 30%, transparent),
+    var(--shadow-sm);
 }
 
 [data-theme="dark"] .btn-install-cta:hover {
   border-color: var(--accent-2-hover);
   background: linear-gradient(160deg, var(--accent-2-soft), var(--surface-2) 70%);
-  box-shadow: 0 0 0 1px var(--accent-2-hover), 0 10px 24px -8px rgba(226, 163, 90, 0.5),
-    0 0 28px -6px rgba(240, 196, 107, 0.4), var(--shadow-sm);
+  box-shadow: 0 0 0 1px var(--accent-2-hover),
+    0 10px 24px -8px color-mix(in srgb, var(--accent-2) 50%, transparent),
+    0 0 28px -6px color-mix(in srgb, var(--accent-2-vivid) 40%, transparent),
+    var(--shadow-sm);
 }
 
 .distro-hero-actions .btn-install-cta {
@@ -8883,7 +8915,11 @@ input[type="search"]::-webkit-search-cancel-button {
   right: -2em;
   width: 25em;
   height: 25em;
-  background: radial-gradient(circle, rgba(31, 106, 91, 0.2), transparent 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 20%, transparent),
+    transparent 70%
+  );
 }
 
 .hero-scene-glow-b {
@@ -8891,15 +8927,27 @@ input[type="search"]::-webkit-search-cancel-button {
   left: -2em;
   width: 21em;
   height: 21em;
-  background: radial-gradient(circle, rgba(180, 86, 43, 0.18), transparent 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent-2) 18%, transparent),
+    transparent 70%
+  );
 }
 
 [data-theme="dark"] .hero-scene-glow-a {
-  background: radial-gradient(circle, rgba(95, 201, 189, 0.26), transparent 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 26%, transparent),
+    transparent 70%
+  );
 }
 
 [data-theme="dark"] .hero-scene-glow-b {
-  background: radial-gradient(circle, rgba(226, 163, 90, 0.2), transparent 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent-2) 20%, transparent),
+    transparent 70%
+  );
 }
 
 .hero-scene-monitor {
@@ -8917,14 +8965,14 @@ input[type="search"]::-webkit-search-cancel-button {
   border-radius: 1.5em;
   background: linear-gradient(155deg, #29393d, #10181b 55%, #1c2a2f);
   box-shadow: 0 2.4em 4.4em -2.4em rgba(10, 22, 20, 0.65),
-    0 0 0 0.5em rgba(95, 201, 189, 0.09),
-    0 0 4em -1em rgba(226, 163, 90, 0.28);
+    0 0 0 0.5em color-mix(in srgb, var(--accent-vivid) 9%, transparent),
+    0 0 4em -1em color-mix(in srgb, var(--accent-2-vivid) 28%, transparent);
 }
 
 [data-theme="dark"] .hero-scene-monitor-screen {
   box-shadow: 0 2.6em 4.8em -2.2em rgba(0, 0, 0, 0.9),
-    0 0 0 0.5em rgba(95, 201, 189, 0.11),
-    0 0 4.4em -0.8em rgba(226, 163, 90, 0.3);
+    0 0 0 0.5em color-mix(in srgb, var(--accent-vivid) 11%, transparent),
+    0 0 4.4em -0.8em color-mix(in srgb, var(--accent-2-vivid) 30%, transparent);
 }
 
 .hero-scene-editor-bar {
@@ -9104,12 +9152,12 @@ input[type="search"]::-webkit-search-cancel-button {
   border-radius: 1.2em 1.2em 0.35em 0.35em;
   background: linear-gradient(155deg, #29393d, #10181b 58%, #1b282d);
   box-shadow: 0 2em 3.8em -2em rgba(10, 22, 20, 0.65),
-    0 0 0 0.4em rgba(95, 201, 189, 0.07);
+    0 0 0 0.4em color-mix(in srgb, var(--accent-vivid) 7%, transparent);
 }
 
 [data-theme="dark"] .hero-scene-laptop-screen {
   box-shadow: 0 2.2em 4em -1.8em rgba(0, 0, 0, 0.9),
-    0 0 0 0.4em rgba(95, 201, 189, 0.09);
+    0 0 0 0.4em color-mix(in srgb, var(--accent-vivid) 9%, transparent);
 }
 
 .hero-scene-laptop-screen > * {
@@ -9141,7 +9189,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .hero-scene-laptop-title .icon {
   width: 1.2em;
   height: 1.2em;
-  color: #8fe3d6;
+  color: var(--accent-vivid);
 }
 
 .hero-scene-laptop-grid {
@@ -9150,8 +9198,8 @@ input[type="search"]::-webkit-search-cancel-button {
   gap: 0.55em;
   padding: 0.65em 0.55em 0.6em;
   border-radius: 0 0 0.55em 0.55em;
-  background: radial-gradient(circle at 20% 0%, rgba(95, 201, 189, 0.2), transparent 55%),
-    radial-gradient(circle at 90% 100%, rgba(226, 163, 90, 0.18), transparent 55%),
+  background: radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--accent-vivid) 20%, transparent), transparent 55%),
+    radial-gradient(circle at 90% 100%, color-mix(in srgb, var(--accent-2-vivid) 18%, transparent), transparent 55%),
     #0d151a;
 }
 
@@ -9210,15 +9258,15 @@ input[type="search"]::-webkit-search-cancel-button {
   border-radius: 2.3em;
   background: linear-gradient(160deg, #24353a, #0c1316 55%, #1f3037);
   box-shadow: 0 2.2em 4em -2em rgba(10, 22, 20, 0.7),
-    0 0 0 0.45em rgba(95, 201, 189, 0.08),
-    0 0 3.6em -0.8em rgba(154, 110, 230, 0.45);
+    0 0 0 0.45em color-mix(in srgb, var(--accent-vivid) 8%, transparent),
+    0 0 3.6em -0.8em color-mix(in srgb, var(--accent-3-vivid) 45%, transparent);
   transform: rotate(3deg);
 }
 
 [data-theme="dark"] .hero-scene-phone {
   box-shadow: 0 2.4em 4.2em -1.8em rgba(0, 0, 0, 0.9),
-    0 0 0 0.45em rgba(95, 201, 189, 0.1),
-    0 0 3.8em -0.6em rgba(154, 110, 230, 0.4);
+    0 0 0 0.45em color-mix(in srgb, var(--accent-vivid) 10%, transparent),
+    0 0 3.8em -0.6em color-mix(in srgb, var(--accent-3-vivid) 40%, transparent);
 }
 
 .hero-scene-phone::before {
@@ -9242,9 +9290,9 @@ input[type="search"]::-webkit-search-cancel-button {
   overflow: hidden;
   padding: 1.4em 0.8em 0.9em;
   border-radius: 1.85em;
-  background: radial-gradient(circle at 18% 12%, rgba(243, 193, 123, 0.8), transparent 45%),
-    radial-gradient(circle at 88% 16%, rgba(95, 201, 189, 0.88), transparent 48%),
-    radial-gradient(circle at 25% 95%, rgba(154, 110, 230, 0.75), transparent 55%),
+  background: radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--accent-2-vivid) 80%, transparent), transparent 45%),
+    radial-gradient(circle at 88% 16%, color-mix(in srgb, var(--accent-vivid) 88%, transparent), transparent 48%),
+    radial-gradient(circle at 25% 95%, color-mix(in srgb, var(--accent-3-vivid) 75%, transparent), transparent 55%),
     linear-gradient(160deg, #163c37 0%, #1a2d45 52%, #34264d 100%);
   color: #fff;
 }
@@ -9266,7 +9314,7 @@ input[type="search"]::-webkit-search-cancel-button {
   width: 2.1em;
   height: 2.1em;
   border-radius: 0.6em;
-  background: linear-gradient(135deg, #f3c17b, #e2865b);
+  background: linear-gradient(135deg, var(--accent-2-vivid), var(--accent-2));
   color: #2a1b10;
 }
 

@@ -392,6 +392,12 @@ LP.pages.mobilerom = (function () {
       LP.icon("sparkles") +
       esc(t("mobile.chooser.title")) +
       "</a>" +
+      '<a class="btn btn-install-cta" href="' +
+      LP.routes.href("rominstall", rom.id, LP.i18n.lang) +
+      '">' +
+      LP.icon("download") +
+      esc(t("mobile.rom.installCta", { name: rom.name })) +
+      "</a>" +
       "</div>" +
       "</div>" +
       '<dl class="m-rom-facts">' +

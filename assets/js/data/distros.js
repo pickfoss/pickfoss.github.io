@@ -70,7 +70,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": true
+    "local": true,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "ubuntu",
@@ -141,7 +143,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "linux-mint",
@@ -212,7 +216,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "debian",
@@ -287,7 +293,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "important",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "fedora",
@@ -357,7 +365,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "opensuse-leap",
@@ -428,7 +438,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "opensuse-tumbleweed",
@@ -498,7 +510,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "arch",
@@ -570,7 +584,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "manjaro",
@@ -641,7 +657,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "endeavouros",
@@ -712,7 +730,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "pop-os",
@@ -780,7 +800,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "elementary-os",
@@ -848,7 +870,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "zorin-os",
@@ -915,7 +939,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "kde-neon",
@@ -981,7 +1007,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "kali",
@@ -1047,7 +1075,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "mx-linux",
@@ -1117,7 +1147,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["sysvinit", "systemd"],
+    "initChoice": true
   },
   {
     "id": "garuda",
@@ -1186,7 +1218,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "nobara",
@@ -1253,7 +1287,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "nixos",
@@ -1323,7 +1359,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "important",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "void",
@@ -1393,7 +1431,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["runit"],
+    "initChoice": false
   },
   {
     "id": "gentoo",
@@ -1462,7 +1502,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["openrc", "systemd"],
+    "initChoice": true
   },
   {
     "id": "alpine",
@@ -1530,7 +1572,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["openrc"],
+    "initChoice": false
   },
   {
     "id": "rocky",
@@ -1596,7 +1640,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "almalinux",
@@ -1662,7 +1708,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "raspberry-pi-os",
@@ -1728,7 +1776,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "steamos",
@@ -1793,7 +1843,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "tails",
@@ -1857,7 +1909,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "important",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "qubes",
@@ -1920,7 +1974,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "important",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "antix",
@@ -1989,7 +2045,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["sysvinit", "runit"],
+    "initChoice": true
   },
   {
     "id": "lubuntu",
@@ -2057,7 +2115,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "cachyos",
@@ -2129,7 +2189,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "kubuntu",
@@ -2198,7 +2260,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "xubuntu",
@@ -2267,7 +2331,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "centos-stream",
@@ -2333,7 +2399,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "deepin",
@@ -2401,7 +2469,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "puppy-linux",
@@ -2469,7 +2539,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["busybox"],
+    "initChoice": false
   },
   {
     "id": "slackware",
@@ -2539,7 +2611,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "important",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["sysvinit"],
+    "initChoice": false
   },
   {
     "id": "solus",
@@ -2611,7 +2685,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "devuan",
@@ -2686,7 +2762,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "important",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["sysvinit", "runit", "openrc"],
+    "initChoice": true
   },
   {
     "id": "bazzite",
@@ -2754,7 +2832,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "parrot-os",
@@ -2825,7 +2905,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "vanilla-os",
@@ -2892,7 +2974,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "ubuntu-budgie",
@@ -2961,7 +3045,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "ubuntu-mate",
@@ -3030,7 +3116,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "artix",
@@ -3103,7 +3191,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["openrc", "runit", "s6", "dinit"],
+    "initChoice": true
   },
   {
     "id": "ubuntu-studio",
@@ -3170,7 +3260,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "trisquel",
@@ -3239,7 +3331,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "strict",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "pureos",
@@ -3308,7 +3402,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "strict",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "whonix",
@@ -3373,7 +3469,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "strict",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "guix-system",
@@ -3444,7 +3542,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "strict",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["shepherd"],
+    "initChoice": false
   },
   {
     "id": "bedrock-linux",
@@ -3513,7 +3613,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd", "openrc", "runit", "sysvinit", "s6", "dinit", "shepherd"],
+    "initChoice": true
   },
   {
     "id": "kaisen-linux",
@@ -3581,7 +3683,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "athena-os",
@@ -3647,7 +3751,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "blackarch",
@@ -3714,7 +3820,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "oracle-linux",
@@ -3780,7 +3888,9 @@ LP.data.addDistros([
     "lts": true,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "clear-linux",
@@ -3848,7 +3958,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "chimera-linux",
@@ -3918,7 +4030,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["dinit"],
+    "initChoice": false
   },
   {
     "id": "aurora",
@@ -3986,7 +4100,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "bluefin",
@@ -4054,7 +4170,9 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": true,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   },
   {
     "id": "kodachi",
@@ -4118,6 +4236,8 @@ LP.data.addDistros([
     "lts": false,
     "freeSoftware": "standard",
     "newHardware": false,
-    "local": false
+    "local": false,
+    "init": ["systemd"],
+    "initChoice": false
   }
 ]);

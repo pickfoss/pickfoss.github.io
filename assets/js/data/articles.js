@@ -40910,3 +40910,1726 @@ LP.data.addArticles([
     ]
   }
 ]);
+
+(function () {
+  "use strict";
+
+  function L(tr, en) {
+    return { tr: tr, en: en };
+  }
+
+  function p(tr, en) {
+    return { type: "p", text: L(tr, en) };
+  }
+
+  function list(items) {
+    return {
+      type: "list",
+      items: items.map(function (item) {
+        return L(item[0], item[1]);
+      })
+    };
+  }
+
+  function checklist(items) {
+    return {
+      type: "checklist",
+      items: items.map(function (item) {
+        return L(item[0], item[1]);
+      })
+    };
+  }
+
+  function steps(items) {
+    return {
+      type: "steps",
+      items: items.map(function (item) {
+        return L(item[0], item[1]);
+      })
+    };
+  }
+
+  function code(labelTr, labelEn, text, noteTr, noteEn) {
+    return {
+      type: "code",
+      label: L(labelTr, labelEn),
+      text: text,
+      note: L(noteTr || "", noteEn || "")
+    };
+  }
+
+  function callout(tone, titleTr, titleEn, textTr, textEn) {
+    return {
+      type: "callout",
+      tone: tone,
+      title: L(titleTr, titleEn),
+      text: L(textTr, textEn)
+    };
+  }
+
+  function table(headersTr, headersEn, rowsTr, rowsEn) {
+    return {
+      type: "table",
+      headers: L(headersTr, headersEn),
+      rows: L(rowsTr, rowsEn)
+    };
+  }
+
+  function ext(href, label, textTr, textEn) {
+    return {
+      href: href,
+      external: true,
+      label: label,
+      text: L(textTr, textEn)
+    };
+  }
+
+  function pageLink(page, id, labelTr, labelEn, textTr, textEn) {
+    var item = { page: page, label: L(labelTr, labelEn), text: L(textTr, textEn) };
+    if (id) item.id = id;
+    return item;
+  }
+
+  function links(titleTr, titleEn, items) {
+    var block = { type: "links", items: items };
+    if (titleTr || titleEn) block.title = L(titleTr, titleEn);
+    return block;
+  }
+
+  function videos(titleTr, titleEn, textTr, textEn, items) {
+    var block = { type: "videos", items: items };
+    if (titleTr || titleEn) block.title = L(titleTr, titleEn);
+    if (textTr || textEn) block.text = L(textTr, textEn);
+    return block;
+  }
+
+  function video(id, titleTr, titleEn, sourceTr, sourceEn, descTr, descEn) {
+    return {
+      id: id,
+      url: "https://www.youtube.com/watch?v=" + id,
+      title: L(titleTr, titleEn),
+      source: L(sourceTr, sourceEn),
+      description: L(descTr, descEn)
+    };
+  }
+
+  function section(id, icon, titleTr, titleEn, blocks) {
+    return {
+      id: id,
+      icon: icon,
+      title: L(titleTr, titleEn),
+      blocks: blocks
+    };
+  }
+
+  function romGuideLink(id, name, methodTr, methodEn, noteTr, noteEn) {
+    return pageLink(
+      "rominstall",
+      id,
+      name + " kurulum rehberi",
+      name + " installation guide",
+      methodTr + " — " + noteTr,
+      methodEn + " — " + noteEn
+    );
+  }
+
+  var installGuide = {
+    id: "custom-rom-installation-guide",
+    category: "install-hardware",
+    order: 10.5,
+    icon: "download",
+    tone: "amber",
+    published: "2026-12-26",
+    updated: "2026-12-26",
+    readingTime: 42,
+    level: L("Orta", "Intermediate"),
+    title: L(
+      "Detaylı Custom ROM Kurma Rehberi: Önyükleyici Kilidinden İlk Açılışa",
+      "Detailed Custom ROM Installation Guide: From Bootloader Unlock to First Boot"
+    ),
+    summary: L(
+      "Android telefonlara özel ROM kurmanın eksiksiz yol haritası: doğru codename ve firmware seçimi, önyükleyici kilidi, ADB/fastboot araçları, recovery ve slot mantığı, imza doğrulama, sideload, GApps, ilk açılış ve sitedeki 16 ROM için özel kurulum rehberleri.",
+      "A complete roadmap for installing custom ROMs on Android phones: picking the right codename and firmware, bootloader unlock, ADB/fastboot tools, recovery and slot logic, signature checks, sideload, GApps, first boot, and dedicated installation guides for all 16 ROMs on the site."
+    ),
+    highlights: L(
+      [
+        "Cihaz codename'i, firmware ve anti-rollback kontrolleri",
+        "Önyükleyici kilidi, ADB/fastboot ve recovery/slot mantığı",
+        "Tüm 16 ROM için kurulum yöntemi ve özel notlar",
+        "GApps, ilk açılış, sorun giderme ve resmi kaynaklar"
+      ],
+      [
+        "Device codename, firmware and anti-rollback checks",
+        "Bootloader unlock, ADB/fastboot and recovery/slot logic",
+        "Installation method and specific notes for all 16 ROMs",
+        "GApps, first boot, troubleshooting and official sources"
+      ]
+    ),
+    tags: L(
+      ["Android", "Custom ROM", "LineageOS", "GrapheneOS", "Önyükleyici", "ADB", "fastboot"],
+      ["Android", "Custom ROM", "LineageOS", "GrapheneOS", "Bootloader", "ADB", "fastboot"]
+    ),
+    sections: [
+      section(
+        "kapsam",
+        "circle-help",
+        "Bu rehber neyi kapsıyor, neden dikkatli olmalısınız?",
+        "What does this guide cover and why should you be careful?",
+        [
+          p(
+            "Özel ROM kurmak tek bir dosyayı telefona kopyalamak değildir; cihazın önyükleyicisini açmak, doğru kurtarma ortamını yüklemek, veri bölümünü biçimlendirmek ve ilk açılıştan sonra uygulama kaynaklarını yeniden kurmak birbirine bağlı adımlardan oluşur. Bu rehber orta seviye bir kullanıcının izleyebileceği ortak kurulum mantığını, komutları ve karar noktalarını anlatır. Sitedeki 16 ROM'un her biri için ayrı kurulum sayfası da hazırlandı; buradaki bilgiler o sayfaların ortak temelidir.",
+            "Installing a custom ROM is not copying a single file to the phone; unlocking the bootloader, flashing the right recovery environment, formatting the data partition and rebuilding app sources after first boot are connected steps. This guide explains the shared installation logic, commands and decision points for an intermediate user. Every one of the 16 ROMs on the site also has a dedicated installation page; the material here is the common foundation for those pages."
+          ),
+          p(
+            "Kurulum sırasında en sık yapılan hata yanlış cihaz imajı seçmek, firmware gereksinimini atlamak veya veri biçimlendirmeden ROM flash'lamaktır. Bu üç hata açılış döngüsüne, kamera ve modem sorunlarına ya da cihazın kullanılamaz hale gelmesine yol açabilir. Her adımda dosya adını, SHA-256 özetini ve resmi kurulum sayfasını kontrol edin.",
+            "The most common mistakes are choosing an image for the wrong device, skipping a firmware requirement or flashing a ROM without formatting data. These three mistakes can cause boot loops, camera and modem failures or an unusable phone. At every step verify the file name, SHA-256 digest and official installation page."
+          ),
+          callout(
+            "warn",
+            "Tek telefonunuzu riske atmayın",
+            "Do not risk your only phone",
+            "İlk kurulumu ana telefonunuzda veya yedek cihazınız yokken yapmayın. En az bir hafta boyunca stok yazılıma dönebileceğiniz bir geri dönüş planınız olsun; önemli hesaplar ve bankacılık uygulamaları için yedek bir yönteminiz hazır olsun.",
+            "Do not do your first installation on your main phone without a spare device. Keep a rollback plan to stock software for at least a week and have a fallback for important accounts and banking apps."
+          ),
+          links("Bu rehberle birlikte okuyun", "Read together with this guide", [
+            pageLink(
+              "article",
+              "free-your-phone-android-guide",
+              "Telefonunu özgürleştir rehberi",
+              "Free your phone guide",
+              "TWRP, GSI ROM'lar, uyumluluk ve Play Integrity hakkında geniş arka plan.",
+              "Wider background on TWRP, GSI ROMs, compatibility and Play Integrity."
+            ),
+            pageLink(
+              "article",
+              "custom-rom-root-customization-guide",
+              "Custom ROM ve Root ile telefon özelleştirme",
+              "Customising your phone with custom ROMs and root",
+              "Kurulumdan sonra Magisk, KernelSU, modüller ve performans ayarları.",
+              "Magisk, KernelSU, modules and performance tuning after installation."
+            ),
+            pageLink(
+              "mobile",
+              null,
+              "Mobil bölümü",
+              "Mobile section",
+              "ROM'lar, desteklenen telefonlar, ROM seçici ve mobil uygulamalar.",
+              "ROMs, supported phones, ROM chooser and mobile apps."
+            )
+          ])
+        ]
+      ),
+      section(
+        "cihaz-uyumluluk",
+        "smartphone",
+        "Cihaz uyumluluğu: codename, model ve firmware",
+        "Device compatibility: codename, model and firmware",
+        [
+          p(
+            "Aynı pazarlama adıyla satılan telefonlar farklı bölgesel kodlara, farklı çipler, farklı önyükleyici politikalarına ve hatta farklı bölüm düzenine sahip olabilir. Örneğin bir Xiaomi modelinin Global, Hindistan ve Çin sürümleri farklı codename'ler kullanabilir. ROM dosyaları pazarlama adına göre değil codename'e göre yayınlanır; bu yüzden indirmeden önce cihazın tam codename'ini doğrulamak zorunludur.",
+            "Phones sold under the same marketing name can have different regional codes, chips, bootloader policies and even partition layouts. For example, the Global, Indian and Chinese versions of a Xiaomi model may use different codenames. ROM files are published by codename rather than marketing name, so verifying the exact device codename before downloading is mandatory."
+          ),
+          p(
+            "Birçok ROM belirli bir stok firmware sürümü ister. Xiaomi cihazlarda anti-rollback koruması eski yazılıma dönüşü kalıcı olarak engelleyebilir; Samsung cihazlarda binary sürümü düşük firmware yüklemek cihazı tuğlalaştırabilir. Kurulumdan önce ayarlardaki yapı numarasını, güvenlik yaması tarihini ve ROM'un resmi kurulum sayfasındaki firmware gereksinimini yan yana karşılaştırın.",
+            "Many ROMs require a specific stock firmware version. On Xiaomi devices anti-rollback protection can permanently block downgrades; on Samsung phones flashing firmware with a lower binary version can brick the device. Before installation compare the build number, security patch date and the firmware requirement on the ROM's official installation page."
+          ),
+          code(
+            "Cihaz kimliğini ve yazılım sürümünü okuma",
+            "Reading device identity and software version",
+            "# Enable USB debugging and connect the phone\nadb devices\n\n# Exact codename, model and Android version\nadb shell getprop ro.product.device\nadb shell getprop ro.product.model\nadb shell getprop ro.build.version.release\nadb shell getprop ro.build.version.security_patch\n\n# Active slot and Treble/GSI properties\nadb shell getprop ro.boot.slot_suffix\nadb shell getprop ro.treble.enabled\nadb shell getprop ro.build.type",
+            "ro.product.device çıktısı ROM indirme sayfasındaki codename ile birebir aynı olmalı. Emin değilseniz ayarlardan yapı numarasını da not edin; bazı üreticiler aynı model için farklı codename kullanır.",
+            "The ro.product.device output must exactly match the codename on the ROM download page. If unsure, note the build number from settings as well; some vendors use different codenames for the same model."
+          ),
+          table(
+            ["Kontrol", "Neden önemli?", "Nasıl öğrenilir?"],
+            ["Check", "Why it matters", "How to find it"],
+            [
+              ["Codename", "Yanlış imaj açılmama veya tuğlalaşma yapar.", "adb shell getprop ro.product.device veya ROM indirme listesi."],
+              ["Bölge / model kodu", "Aynı isimli modeller farklı firmware ve bölüm kullanabilir.", "Ayarlar > Telefon hakkında veya kutu etiketi."],
+              ["Firmware / güvenlik yaması", "Birçok ROM belirli bir stok sürüm ister.", "Yapı numarası ve güvenlik yaması tarihi."],
+              ["Slot ve bölüm yapısı", "A/B cihazlarda yanlış slot veya eksik init_boot sorun çıkarır.", "ro.boot.slot_suffix ve resmi kurulum notları."],
+              ["Önyükleyici kilidi", "Kilit açılamıyorsa özel ROM kurulamaz.", "Geliştirici seçeneklerinde OEM kilidini açma ve marka politikası."]
+            ],
+            [
+              ["Codename", "A wrong image causes boot failure or a brick.", "adb shell getprop ro.product.device or the ROM download list."],
+              ["Region / model code", "Same-name models can use different firmware and partitions.", "Settings > About phone or the box label."],
+              ["Firmware / security patch", "Many ROMs require a specific stock version.", "Build number and security patch date."],
+              ["Slot and partition layout", "Wrong slot or missing init_boot breaks A/B devices.", "ro.boot.slot_suffix and official installation notes."],
+              ["Bootloader unlock", "No custom ROM can be installed if it cannot be unlocked.", "OEM unlocking in developer options and the brand policy."]
+            ]
+          ),
+          callout(
+            "warn",
+            "Başka modelin imajını denemeyin",
+            "Never try an image for another model",
+            "Bir ROM'un başka bir modele ait dosyasını flash'lamak bölüm tablosunu bozabilir, IMEI/modem verisini kaybettirebilir veya cihazı kalıcı olarak açılmaz hale getirebilir. Codename eşleşmiyorsa durun ve doğru derlemeyi bulun.",
+            "Flashing a file for another model can corrupt the partition table, lose IMEI/modem data or permanently make the phone unbootable. If the codename does not match, stop and find the correct build."
+          )
+        ]
+      ),
+      section(
+        "rom-secimi",
+        "layers",
+        "Hangi ROM, hangi kurulum ailesi?",
+        "Which ROM and which installation family?",
+        [
+          p(
+            "PickFOSS'taki 16 ROM dört kurulum yaklaşımına ayrılır. GrapheneOS, CalyxOS, /e/OS ve iodéOS kendi grafik veya komut satırı yükleyicilerini sunar; LineageOS resmi cihaz wiki'sindeki Lineage Recovery adımlarını izler; PixelOS, crDroid, Evolution X, DerpFest, Project Elixir, AlphaDroid, RisingOS, VoltageOS, Infinity-X, OmniROM ve Nameless AOSP özel recovery ve ADB sideload ile kurulur. Kurulum öncesi hangi aileye girdiğini bilmek hangi araçları indireceğini belirler.",
+            "The 16 ROMs on PickFOSS fall into four installation approaches. GrapheneOS, CalyxOS, /e/OS and iodéOS provide their own graphical or command-line installers; LineageOS follows the Lineage Recovery steps on its official device wiki; PixelOS, crDroid, Evolution X, DerpFest, Project Elixir, AlphaDroid, RisingOS, VoltageOS, Infinity-X, OmniROM and Nameless AOSP use custom recovery with ADB sideload. Knowing which family a ROM belongs to before starting determines which tools you need."
+          ),
+          table(
+            ["ROM", "Taban", "Google servisleri", "Kurulum yolu"],
+            ["ROM", "Base", "Google services", "Installation path"],
+            [
+              ["LineageOS", "AOSP", "Yok (isteğe bağlı GApps)", "Resmi wiki + Lineage Recovery"],
+              ["GrapheneOS", "Sertleştirilmiş AOSP", "Sandboxed Play (isteğe bağlı)", "Web yükleyici veya CLI"],
+              ["CalyxOS", "AOSP + gizlilik yamaları", "microG (isteğe bağlı)", "device-flasher veya manuel fastboot"],
+              ["/e/OS", "LineageOS / AOSP", "microG dahil", "Easy Installer veya cihaz rehberi"],
+              ["PixelOS", "AOSP + Pixel özellikleri", "Dahil", "Recovery + sideload"],
+              ["crDroid", "LineageOS tabanlı", "Vanilla veya GApps", "crDroid recovery + sideload"],
+              ["Evolution X", "AOSP + Pixel özellikleri", "Dahil", "Recovery + sideload (temiz kurulum)"],
+              ["DerpFest", "AOSP + Pixel özellikleri", "Dahil", "Recovery + sideload"],
+              ["Project Elixir", "AOSP + Pixel özellikleri", "Dahil", "Recovery + sideload"],
+              ["AlphaDroid", "LineageOS / crDroid tabanlı", "GApps veya vanilla", "Recovery + sideload"],
+              ["RisingOS Revived", "AOSP + LineageOS özellikleri", "GApps veya vanilla", "Recovery + sideload"],
+              ["VoltageOS", "AOSP + Pixel özellikleri", "Yok (vanilla)", "Recovery + sideload"],
+              ["Nameless AOSP", "AOSP + Pixel (arşiv)", "Dahil", "Recovery + sideload"],
+              ["Infinity-X", "AOSP", "GApps veya vanilla", "Recovery + sideload"],
+              ["OmniROM", "AOSP", "Yok (vanilla)", "Recovery + sideload"],
+              ["iodéOS", "LineageOS tabanlı", "Yok, engelleyici dahil", "iodéOS yükleyici veya manuel"]
+            ],
+            [
+              ["LineageOS", "AOSP", "None (optional GApps)", "Official wiki + Lineage Recovery"],
+              ["GrapheneOS", "Hardened AOSP", "Sandboxed Play (optional)", "Web installer or CLI"],
+              ["CalyxOS", "AOSP + privacy patches", "microG (optional)", "device-flasher or manual fastboot"],
+              ["/e/OS", "LineageOS / AOSP", "microG included", "Easy Installer or device guide"],
+              ["PixelOS", "AOSP + Pixel features", "Included", "Recovery + sideload"],
+              ["crDroid", "LineageOS-based", "Vanilla or GApps", "crDroid recovery + sideload"],
+              ["Evolution X", "AOSP + Pixel features", "Included", "Recovery + sideload (clean install)"],
+              ["DerpFest", "AOSP + Pixel features", "Included", "Recovery + sideload"],
+              ["Project Elixir", "AOSP + Pixel features", "Included", "Recovery + sideload"],
+              ["AlphaDroid", "LineageOS / crDroid-based", "GApps or vanilla", "Recovery + sideload"],
+              ["RisingOS Revived", "AOSP + LineageOS features", "GApps or vanilla", "Recovery + sideload"],
+              ["VoltageOS", "AOSP + Pixel features", "None (vanilla)", "Recovery + sideload"],
+              ["Nameless AOSP", "AOSP + Pixel (archived)", "Included", "Recovery + sideload"],
+              ["Infinity-X", "AOSP", "GApps or vanilla", "Recovery + sideload"],
+              ["OmniROM", "AOSP", "None (vanilla)", "Recovery + sideload"],
+              ["iodéOS", "LineageOS-based", "None, blocker included", "iodéOS installer or manual"]
+            ]
+          ),
+          p(
+            "Hangi ROM'u seçeceğinden emin değilsen önce ROM Seçici'yi kullanabilir, ardından ROM sayfasında artıları, eksileri, desteklenen cihazları ve güncelleme temposunu inceleyebilirsin. Günlük telefon ve bankacılık için güncel güvenlik yamaları olan aktif bir ROM seçmek; arşivlenmiş Nameless AOSP gibi projeleri yalnızca eski cihazları canlandırma amacıyla düşünmek daha güvenlidir.",
+            "If you are unsure which ROM to choose, start with the ROM Chooser and then review pros, cons, supported devices and update cadence on the ROM page. For daily phone and banking use, pick an active ROM with current security patches; consider archived projects such as Nameless AOSP only to revive older devices."
+          ),
+          links("Seçim araçları", "Choice tools", [
+            pageLink(
+              "mobilechooser",
+              null,
+              "ROM Seçici",
+              "ROM Chooser",
+              "15 soruda kullanımına ve gizlilik beklentine uygun ROM'ları bul.",
+              "Find ROMs matching your usage and privacy expectations in 15 questions."
+            ),
+            pageLink(
+              "mobileroms",
+              null,
+              "Tüm özel ROM'lar",
+              "All custom ROMs",
+              "16 ROM'u özelliklerine, puanlarına ve desteklenen cihazlara göre karşılaştır.",
+              "Compare 16 ROMs by features, ratings and supported devices."
+            ),
+            pageLink(
+              "mobiledevices",
+              null,
+              "Desteklenen telefonlar",
+              "Supported phones",
+              "Telefonunun hangi ROM'lar tarafından resmi olarak desteklendiğini gör.",
+              "See which ROMs officially support your phone."
+            )
+          ])
+        ]
+      ),
+      section(
+        "hazirlik-ve-yedek",
+        "archive",
+        "Hazırlık ve yedekleme: her şey silinecek",
+        "Preparation and backup: everything will be erased",
+        [
+          p(
+            "Önyükleyici kilidini açmak ve veri bölümünü biçimlendirmek ortak depolamadaki her şeyi, uygulama verilerini ve hesap oturumlarını siler. En sık kaybedilenler fotoğraflardan önce iki faktörlü doğrulama uygulamalarının tohumları, Signal yedeği, WhatsApp sohbetleri, tarayıcı oturumları ve eSIM profilidir. Yedeklerini telefonun kendi hesabından bağımsız, bilgisayarda ayrı bir klasörde veya şifreli bir diskte tut.",
+            "Unlocking the bootloader and formatting the data partition erases everything in shared storage, app data and account sessions. What people miss most before photos are two-factor authentication seeds, Signal backups, WhatsApp chats, browser sessions and the eSIM profile. Keep backups independent of the phone account, in a separate folder on your computer or on an encrypted disk."
+          ),
+          code(
+            "Ortak depolamayı ve uygulama listesini yedekleme",
+            "Backing up shared storage and the app list",
+            "# Confirm the device is connected and authorised\nadb devices\n\n# Keep a list of installed packages for reference\nadb shell pm list packages -f > installed-packages.txt\n\n# Copy photos, downloads and documents to a local folder\nmkdir -p backup/DCIM backup/Download backup/Documents\nadb pull /sdcard/DCIM backup/DCIM\nadb pull /sdcard/Download backup/Download\nadb pull /sdcard/Documents backup/Documents",
+            "adb pull uygulama verilerini kopyalamaz; bankacılık, mesajlaşma ve kimlik doğrulama uygulamalarının kendi dışa aktarma veya yedekleme özelliklerini ayrıca kullanın.",
+            "adb pull does not copy app data; also use the export or backup features of banking, messaging and authenticator apps separately."
+          ),
+          checklist([
+            ["Fotoğraf, video, belge ve indirilenler güvenli bir diske kopyalandı.", "Photos, videos, documents and downloads are copied to a safe drive."],
+            ["Kişiler, mesajlar, arama geçmişi ve 2FA yedek kodları dışa aktarıldı.", "Contacts, messages, call history and 2FA backup codes were exported."],
+            ["Signal, WhatsApp ve diğer mesaj uygulamalarının yedeği alındı.", "Backups of Signal, WhatsApp and other messaging apps were taken."],
+            ["eSIM profilinin operatör tarafından yeniden indirilebileceği doğrulandı.", "It was verified that the eSIM profile can be re-downloaded from the carrier."],
+            ["Google ve Xiaomi gibi hesaplardan çıkış yapıldı; ekran kilidi ve parmak izi kaldırıldı.", "Signed out of Google and Xiaomi accounts; screen lock and fingerprints removed."],
+            ["Pil en az %60, şarj adaptörü ve orijinal USB kablo hazır.", "Battery is at least 60%, charger and original USB cable are ready."]
+          ]),
+          callout(
+            "warn",
+            "FRP ve hesap kilidi",
+            "FRP and account lock",
+            "Kurulumdan önce Google, Xiaomi, Samsung veya Huawei hesabından çıkış yapmak Factory Reset Protection kilidini önler. Bazı ROM'larda ilk açılışta hesap doğrulaması istenebilir; hesap bilgilerini yedekte tutun.",
+            "Signing out of Google, Xiaomi, Samsung or Huawei accounts before installation prevents Factory Reset Protection lockouts. Some ROMs may ask for account verification on first boot; keep account details in your backup."
+          ),
+          links("Yedekleme rehberleri", "Backup guides", [
+            pageLink(
+              "article",
+              "free-your-phone-android-guide",
+              "Telefonunu özgürleştir: yedekleme bölümü",
+              "Free your phone: backup section",
+              "TWRP yedeği, IMEI/EFS uyarıları ve veri taşıma.",
+              "TWRP backup, IMEI/EFS warnings and data migration."
+            ),
+            pageLink(
+              "article",
+              "linux-backup-and-data-recovery",
+              "Yedekleme ve veri kurtarma rehberi",
+              "Backup and data recovery guide",
+              "3-2-1 kuralı ve güvenilir yedekleme araçları.",
+              "The 3-2-1 rule and reliable backup tools."
+            )
+          ])
+        ]
+      ),
+      section(
+        "araclar",
+        "terminal",
+        "Araç kutusu: ADB, fastboot ve sürücüler",
+        "Toolbox: ADB, fastboot and drivers",
+        [
+          p(
+            "Android platform-tools paketindeki adb ve fastboot, bilgisayar ile telefon arasındaki tüm kurulum işlemlerinin temelidir. Linux'ta dağıtımın paket yöneticisinden, Windows ve macOS'ta Google'ın Android Developer sitesindeki resmi platform-tools zip dosyasından kurulur. Üçüncü taraf adı bilinmeyen araçları veya eski sürümleri kullanmayın.",
+            "adb and fastboot from the Android platform-tools package are the foundation of every installation step between the computer and phone. On Linux install them from your distribution's package manager; on Windows and macOS use the official platform-tools zip from Google's Android Developer site. Avoid unknown third-party tools or outdated versions."
+          ),
+          code(
+            "Platform araçlarını kurma",
+            "Installing platform tools",
+            "# Debian / Ubuntu / Linux Mint\nsudo apt install android-tools-adb android-tools-fastboot\n\n# Fedora\nsudo dnf install android-tools\n\n# Arch Linux\nsudo pacman -S android-tools\n\n# macOS (Homebrew)\nbrew install --cask android-platform-tools\n\n# Verify the tools\nadb version\nfastboot --version",
+            "Windows'ta platform-tools zip dosyasını C:\\platform-tools gibi kısa bir yola çıkarın ve komut istemini o klasörde açın. Linux'ta cihaz bağlanmıyorsa üretici USB kimliği için udev kurallarını ekleyin.",
+            "On Windows extract the platform-tools zip to a short path such as C:\\platform-tools and open a terminal in that folder. If the device is not detected on Linux add udev rules for the vendor USB ID."
+          ),
+          table(
+            ["Komut", "Ne yapar?", "Ne zaman kullanılır?"],
+            ["Command", "What it does", "When to use it"],
+            [
+              ["adb devices", "Bağlı ve yetkili cihazları listeler.", "Başlamadan önce bağlantıyı doğrulamak için."],
+              ["adb reboot bootloader", "Cihazı fastboot/bootloader moduna yeniden başlatır.", "Kilit açma, recovery veya imaj yazma öncesi."],
+              ["fastboot devices", "Fastboot modundaki cihazı listeler.", "Her fastboot komutundan önce."],
+              ["fastboot getvar current-slot", "A/B cihazlarda etkin slotu gösterir.", "Slot değiştirmeden veya imaj yazmadan önce."],
+              ["fastboot reboot fastboot", "Cihazı fastbootd moduna geçirir.", "Dinamik bölümler (super, system) için."],
+              ["adb sideload <dosya>.zip", "Kurtarma modunda ZIP paketini kurar.", "ROM veya GApps yüklerken."],
+              ["fastboot reboot", "Cihazı normal açılışa yeniden başlatır.", "İmaj yazma tamamlandıktan sonra."]
+            ],
+            [
+              ["adb devices", "Lists connected and authorised devices.", "To confirm the connection before starting."],
+              ["adb reboot bootloader", "Reboots the phone into fastboot/bootloader mode.", "Before unlocking, recovery or flashing images."],
+              ["fastboot devices", "Lists the device in fastboot mode.", "Before every fastboot command."],
+              ["fastboot getvar current-slot", "Shows the active slot on A/B devices.", "Before switching slots or flashing images."],
+              ["fastboot reboot fastboot", "Switches the phone into fastbootd mode.", "For dynamic partitions (super, system)."],
+              ["adb sideload <file>.zip", "Installs a ZIP package from recovery.", "When flashing a ROM or GApps."],
+              ["fastboot reboot", "Reboots the phone to normal boot.", "After flashing images."]
+            ]
+          ),
+          p(
+            "Telefonda Geliştirici seçeneklerini açmak için Ayarlar > Telefon hakkında bölümündeki yapı numarasına yedi kez dokunun. Ardından Geliştirici seçeneklerinde USB hata ayıklama ve OEM kilidini açma seçeneklerini etkinleştirin. Telefonu bilgisayara bağladığınızda ekranda çıkan RSA parmak izi onayını kabul edin.",
+            "To enable Developer options on the phone tap the build number seven times in Settings > About phone. Then enable USB debugging and OEM unlocking in Developer options. Accept the RSA fingerprint prompt on the phone when connecting it to the computer."
+          ),
+          callout(
+            "warn",
+            "Bağlantı sorunlarında paniğe kapılmayın",
+            "Do not panic over connection problems",
+            "Windows'ta üretici USB sürücüsü gerekebilir; Linux'ta udev kuralları ve kullanıcı grubu izinleri önemlidir. Kablo yalnızca şarj kablosuysa veri aktarımı yapmaz. Farklı bir USB 2.0 portu ve orijinal kablo çoğu sorunu çözer.",
+            "On Windows a vendor USB driver may be required; on Linux udev rules and user group permissions matter. A charge-only cable cannot transfer data. A different USB 2.0 port and the original cable solve most issues."
+          )
+        ]
+      ),
+      section(
+        "onyukleyici-kilidi",
+        "key",
+        "Önyükleyici kilidini açma ve marka politikaları",
+        "Unlocking the bootloader and brand policies",
+        [
+          p(
+            "Özel ROM, kurtarma veya root yüklemenin ilk teknik şartı önyükleyici kilidini açmaktır. Kilit açma tüm verileri siler, bazı üreticilerde garantiyi geçersiz kılar ve Knox sayacı gibi kalıcı izler bırakabilir. Markalar arasında politika farkları büyüktür; aşağıdaki tablo genel bir özettir, cihazının resmi kaynağını her zaman esas al.",
+            "The first technical requirement for installing a custom ROM, recovery or root is unlocking the bootloader. Unlocking erases all data, can void the warranty on some brands and may leave permanent traces such as the Knox counter. Policies vary widely between brands; the table below is a general summary, always rely on your device's official source."
+          ),
+          table(
+            ["Marka / aile", "Kilit açma durumu", "Dikkat edilecekler"],
+            ["Brand / family", "Unlock status", "Things to watch"],
+            [
+              ["Google Pixel", "fastboot ile açılır", "OEM kilidini açma açık olmalı; veriler silinir."],
+              ["Xiaomi / POCO / Redmi", "Mi Unlock hesabı ve bekleme süresi", "Bekleme süresi modele ve bölgeye göre değişir; hesaptan çıkış yapmayın."],
+              ["Samsung", "Bölgeye göre değişir; Odin/Download modu", "Knox sayacı kalıcı olarak artar; bazı modellerde kilit açılamaz."],
+              ["OnePlus", "Çoğu modelde fastboot", "Yeni bölgesel modellerde kısıt olabilir."],
+              ["Motorola", "Resmi kilit açma kodu", "Kod Motorola sitesinden cihaz kimliğiyle istenir."],
+              ["Nothing / Fairphone", "Geliştirici dostu", "Resmi adımları izleyin; veriler silinir."],
+              ["Oppo / Realme / vivo", "Sınırlı veya kapalı", "Birçok modelde resmi kilit açma yok; satın almadan önce doğrulayın."],
+              ["Huawei / Honor", "Çoğu modelde kapalı", "Resmi kilit açma desteği çoğunlukla yoktur."]
+            ],
+            [
+              ["Google Pixel", "Unlocked with fastboot", "OEM unlocking must be enabled; data is erased."],
+              ["Xiaomi / POCO / Redmi", "Mi Unlock account and waiting period", "Waiting time varies by model and region; do not sign out of the account."],
+              ["Samsung", "Varies by region; Odin/Download mode", "Knox counter is permanently tripped; some models cannot be unlocked."],
+              ["OnePlus", "fastboot on most models", "Newer regional models may be restricted."],
+              ["Motorola", "Official unlock code", "Code is requested on Motorola's site with the device ID."],
+              ["Nothing / Fairphone", "Developer friendly", "Follow the official steps; data is erased."],
+              ["Oppo / Realme / vivo", "Limited or unavailable", "Many models have no official unlock; verify before buying."],
+              ["Huawei / Honor", "Locked on most models", "Official unlock support is mostly absent."]
+            ]
+          ),
+          code(
+            "Pixel ve fastboot destekli cihazlarda tipik kilit açma akışı",
+            "Typical unlock flow on Pixel and fastboot-capable devices",
+            "# 1) Enable Developer options, OEM unlocking and USB debugging\n# 2) Confirm the computer is authorised\nadb devices\n\n# 3) Reboot to bootloader\nadb reboot bootloader\nfastboot devices\n\n# 4) Unlock (this wipes all user data)\nfastboot flashing unlock\n\n# 5) Confirm on the phone with the volume keys, then reboot\nfastboot reboot",
+            "Xiaomi'de Mi Unlock Tool ve Mi hesabı gerekir; Samsung'ta Download modu ve Odin kullanılır. Komutları cihazına özel resmi talimattan doğrulamadan çalıştırmayın.",
+            "Xiaomi requires Mi Unlock Tool and a Mi account; Samsung uses Download mode and Odin. Do not run commands without verifying them against your device's official instructions."
+          ),
+          callout(
+            "warn",
+            "Kilidi keyfi olarak kapatmayın",
+            "Do not relock the bootloader casually",
+            "GrapheneOS dışındaki çoğu ROM'da önyükleyici açık kalmalıdır. İmzası doğrulanmamış bir imajla 'fastboot flashing lock' çalıştırmak cihazı açılmaz hale getirebilir. Yeniden kilitleme yalnızca ROM resmi olarak destekliyorsa ve resmi adımlarla yapılmalıdır.",
+            "The bootloader must stay unlocked with most ROMs other than GrapheneOS. Running 'fastboot flashing lock' with an unverified image can make the phone unbootable. Re-lock only when the ROM officially supports it and only through the official steps."
+          )
+        ]
+      ),
+      section(
+        "kurtarma-ve-slotlar",
+        "hard-drive",
+        "Recovery, A/B slotları ve fastbootd mantığı",
+        "Recovery, A/B slots and fastbootd logic",
+        [
+          p(
+            "Kurtarma (recovery) bölümü telefon açılmadığında veya yeni bir sistem yüklemek istediğinizde çalışan küçük bir ortamdır. Stok kurtarma yalnızca üreticinin imzalı güncellemelerini kabul eder; Lineage Recovery, crDroid recovery, Evolution X recovery, TWRP ve OrangeFox gibi özel kurtarmalar ROM paketlerini ve ek paketleri yükleyebilir. Modern cihazlarda kurtarma ayrı bir bölüm olmayabilir; A/B slotlu cihazlarda kurtarma önyükleme imajının içinde yer alır ve init_boot veya vendor_boot gibi ek bölümler kullanılabilir.",
+            "The recovery partition is a small environment that runs when the phone will not boot or when you want to install a new system. Stock recovery accepts only vendor-signed updates; custom recoveries such as Lineage Recovery, crDroid recovery, Evolution X recovery, TWRP and OrangeFox can install ROM packages and add-ons. On modern devices recovery may not be a separate partition; on A/B devices it lives inside the boot image and extra partitions such as init_boot or vendor_boot may be used."
+          ),
+          p(
+            "A/B slotlu cihazlarda sistem iki kopya halinde tutulur (slot A ve slot B) ve güncellemeler etkin olmayan slota yazılır. Yanlış slota imaj yazmak veya slotu zorla değiştirmek açılış sorunlarına yol açar. Kurulumdan önce etkin slotu okumak ve resmi adımlarda hangi bölümlerin yazılacağını görmek gerekir. Dinamik bölümlerde (super) bazı işlemler bootloader yerine fastbootd içinde yapılır.",
+            "A/B slot devices keep two copies of the system (slot A and slot B) and updates are written to the inactive slot. Flashing the wrong slot or forcing a slot change causes boot issues. Read the active slot before installation and check which partitions the official steps write. On dynamic partitions (super) some operations run inside fastbootd instead of the bootloader."
+          ),
+          code(
+            "Slot, kurtarma ve sideload kontrolleri",
+            "Slot, recovery and sideload checks",
+            "# Read the active slot before touching any partition\nfastboot getvar current-slot\n\n# Enter fastbootd when the instructions require it for dynamic partitions\nfastboot reboot fastboot\n\n# Flash a recovery image (only if your device uses a separate recovery partition)\nfastboot flash recovery recovery.img\n\n# Boot into recovery from fastboot without flashing (not supported on every device)\nfastboot boot recovery.img\n\n# Sideload the ROM ZIP from recovery's Apply from ADB menu\nadb sideload rom.zip",
+            "fastboot boot her cihazda desteklenmez; bazı üreticiler bu komutu engeller. Recovery menüsünden çıkmadan önce işlemin tamamlandığından emin olun; yazma sırasında kabloyu çekmeyin.",
+            "fastboot boot is not supported on every device; some vendors block it. Make sure the operation has finished before leaving the recovery menu; do not unplug while writing."
+          ),
+          callout(
+            "info",
+            "Gereksiz yere iki slota da yazmayın",
+            "Do not flash both slots unless instructed",
+            "Bazı ROM'lar (örneğin magisk yamalı önyükleme imajı) her iki slota yazmayı ister; bazıları ise yalnızca etkin slota yazılmasını söyler. Komutları cihazının resmi kurulum sayfasından kopyalayın, tahmin etmeyin.",
+            "Some ROMs (for example a Magisk-patched boot image) require writing to both slots; others say to write only to the active slot. Copy commands from your device's official installation page instead of guessing."
+          )
+        ]
+      ),
+      section(
+        "indirme-ve-dogrulama",
+        "download",
+        "Resmi kaynaktan indirme ve dosya doğrulama",
+        "Downloading from official sources and verifying files",
+        [
+          p(
+            "Kurulum için tipik olarak dört dosya türü gerekir: ROM ZIP paketi, recovery veya boot imajı, gerekirse firmware paketi ve isteğe bağlı GApps. Dosyaları yalnızca projenin resmi indirme sayfasından, resmi GitHub/GitLab deposundan veya resmi topluluk kanalından alın. Üçüncü taraf sitelerden gelen yeniden paketlenmiş dosyalar reklam, zararlı yazılım veya uyumsuz firmware içerebilir.",
+            "Installation typically needs four file types: the ROM ZIP package, a recovery or boot image, a firmware package if required and optional GApps. Get files only from the project's official download page, official GitHub/GitLab repository or official community channel. Repackaged files from third-party sites can contain ads, malware or incompatible firmware."
+          ),
+          p(
+            "İndirme sonrası dosyaların SHA-256 özetini resmi sayfadaki değerle karşılaştırın. Proje GPG imzası yayınlıyorsa imzayı da doğrulayın. Eşleşmeyen veya yarım inmiş bir dosyayı kullanmak kurulumun yarıda kalmasına ya da güvenlik açığı oluşmasına yol açar. Arşivden çıkarılan dosyaların adlarını da resmi talimatla karşılaştırın.",
+            "After downloading, compare each file's SHA-256 digest with the value on the official page. If the project publishes a GPG signature, verify that as well. Using a mismatched or partial file can abort the installation or introduce a security risk. Also compare the extracted file names with the official instructions."
+          ),
+          code(
+            "İndirilen dosyaların özetini ve imzasını doğrulama",
+            "Verifying the digest and signature of downloaded files",
+            "# Compare the SHA-256 hash with the official download page\nsha256sum lineage-*.zip recovery.img\n\n# When the project provides a checksum file\nsha256sum -c checksums.sha256\n\n# When a detached GPG signature is available\ngpg --verify recovery.img.sig recovery.img",
+            "Dosya adlarını kendi indirdiğiniz dosyalarla değiştirin. Windows'ta PowerShell'de Get-FileHash -Algorithm SHA256 <dosya> kullanılabilir.",
+            "Replace the file names with the files you downloaded. On Windows PowerShell you can use Get-FileHash -Algorithm SHA256 <file>."
+          ),
+          callout(
+            "warn",
+            "Anti-rollback ve eski firmware tuzağı",
+            "The anti-rollback and old firmware trap",
+            "Xiaomi gibi üreticilerde anti-rollback koruması, daha eski bir firmware'e dönmeyi kalıcı olarak engeller. ROM'un istediği firmware sürümünden eski veya yeni bir stok yazılımla kurulum yapmak açılış sorunlarına neden olabilir. Resmi kurulum sayfasındaki firmware uyarılarını atlamayın.",
+            "On vendors such as Xiaomi anti-rollback protection permanently blocks downgrading to older firmware. Installing on top of stock software older or newer than the ROM requires can cause boot problems. Do not skip firmware warnings on the official installation page."
+          ),
+          links("Resmi doğrulama kaynakları", "Official verification sources", [
+            ext("https://wiki.lineageos.org/", "LineageOS Wiki", "Cihaz sayfaları, imajlar ve imza doğrulama adımları.", "Device pages, images and signature verification steps."),
+            ext("https://grapheneos.org/install/", "GrapheneOS Installation", "Web yükleyici ve komut satırı kurulum belgeleri.", "Web installer and command-line installation documentation."),
+            ext("https://grapheneos.org/install/cli", "GrapheneOS CLI install", "Sürüm imzaları ve komut satırı doğrulama adımları.", "Release signatures and command-line verification steps."),
+            ext("https://developers.google.com/android/images", "Google Pixel Factory Images", "Stok yazılıma dönüş ve fabrika imajı doğrulaması.", "Returning to stock and factory image verification.")
+          ])
+        ]
+      ),
+      section(
+        "kurulum-akisi",
+        "package",
+        "Evrensel kurulum akışı ve yükleyiciler",
+        "Universal installation flow and installers",
+        [
+          p(
+            "Aşağıdaki sıra özel recovery ve sideload kullanan ROM'lar için ortak akıştır. GrapheneOS, CalyxOS, /e/OS ve iodéOS gibi kendi yükleyicisini sunan ROM'larda dosya indirme, kilidi açma ve imaj yazma adımlarının çoğunu yükleyici yapar; yine de cihazın codename'ini, firmware gereksinimini ve ilk açılış ayarlarını kontrol etmek size kalır.",
+            "The sequence below is the shared flow for ROMs that use custom recovery and sideload. ROMs with their own installer (GrapheneOS, CalyxOS, /e/OS and iodéOS) handle most of downloading, unlocking and flashing through the installer; checking the device codename, firmware requirement and first-boot settings is still up to you."
+          ),
+          steps([
+            ["Codename'i, model bölgesini ve firmware gereksinimini doğrula.", "Verify the codename, model region and firmware requirement."],
+            ["Yedekleri al, hesaplardan çıkış yap ve ekran kilidini kaldır.", "Take backups, sign out of accounts and remove the screen lock."],
+            ["Önyükleyici kilidini aç ve ADB/fastboot bağlantısını doğrula.", "Unlock the bootloader and verify ADB/fastboot connectivity."],
+            ["Resmi talimata göre recovery/boot/vendor_boot imajını yükle.", "Flash the recovery/boot/vendor_boot image according to the official instructions."],
+            ["Kurtarma moduna başlat ve tüm verileri biçimlendir (Format data).", "Boot into recovery and format all data (Format data)."],
+            ["ROM ZIP'ini Apply from ADB üzerinden sideload et.", "Sideload the ROM ZIP through Apply from ADB."],
+            ["Gerekliyse uygun GApps paketini ilk açılıştan önce sideload et.", "If needed, sideload the matching GApps package before first boot."],
+            ["Sistemi yeniden başlat ve ilk açılışın tamamlanmasını bekle.", "Reboot to system and wait for first boot to complete."],
+            ["Ağ, kamera, arama ve OTA güncellemesini kontrol et; uygulama kaynaklarını kur.", "Check network, camera, calls and OTA updates; set up app sources."]
+          ]),
+          code(
+            "Recovery kurulumunun ortak iskeleti",
+            "Common skeleton of a recovery-based installation",
+            "# Boot the phone into bootloader mode and confirm detection\nadb reboot bootloader\nfastboot devices\n\n# Flash the recovery image for your exact codename\nfastboot flash recovery recovery.img\n\n# Reboot into recovery (use the key combination or fastboot boot if supported)\n# Inside recovery: Factory reset > Format data / format data\n#                    Apply update > Apply from ADB\nadb sideload rom.zip\n\n# Optional: sideload GApps or other add-ons before the first reboot\n# adb sideload gapps-arm64.zip\n\n# Reboot to system and wait for the first boot\nfastboot reboot",
+            "Her ROM'un recovery dosya adı ve yükleme komutu farklı olabilir. Buradaki rom.zip, recovery.img ve gapps-arm64.zip adlarını kendi dosyalarınızla değiştirin ve cihaz sayfasındaki sırayı izleyin.",
+            "Each ROM's recovery file name and flashing command can differ. Replace rom.zip, recovery.img and gapps-arm64.zip with your own files and follow the order on the device page."
+          ),
+          p(
+            "Kendi yükleyicisini sunan ROM'larda akış daha kısadır: GrapheneOS web yükleyicisi masaüstü tarayıcıda WebUSB ile çalışır ve imajları doğrulayıp önyükleyiciyi sonunda yeniden kilitler. CalyxOS device-flasher komut satırından çalışan yönlendirmeli bir araçtır. /e/OS Easy Installer ve iodéOS yükleyicisi grafik arayüz sunar; yine de önyükleyici kilidini açma onaylarını telefonda sizin vermeniz gerekir.",
+            "ROMs with their own installers have a shorter flow: the GrapheneOS web installer runs in a desktop browser with WebUSB, verifies the images and re-locks the bootloader at the end. The CalyxOS device-flasher is a guided command-line tool. The /e/OS Easy Installer and iodéOS installer offer graphical interfaces; you still approve bootloader unlock prompts on the phone."
+          ),
+          callout(
+            "tip",
+            "İlk açılış sabır ister",
+            "First boot takes patience",
+            "İlk açılış yeni şifreleme anahtarlarının oluşturulması nedeniyle 5–15 dakika sürebilir. Bu süre boyunca telefonu kapatmayın, düğmelerle kesmeyin ve şarjda tutun. Ekran bir süre açılış logosunda kalabilir; bu normaldir.",
+            "First boot can take 5–15 minutes while new encryption keys are generated. Do not power off or interrupt with buttons during this time and keep the phone charging. The boot logo may stay on screen for a while; this is normal."
+          )
+        ]
+      ),
+      section(
+        "rom-ozel-ornekler",
+        "smartphone",
+        "Sitedeki 16 ROM için kurulum örnekleri ve özel notlar",
+        "Installation examples and specific notes for all 16 ROMs on the site",
+        [
+          p(
+            "Aşağıdaki tablo her ROM'un kurulum yöntemini ve en kritik uyarısını özetler. Her ROM için ayrıntılı adımlar, kod örnekleri, sorun giderme ve resmi bağlantılar PickFOSS'taki kurulum rehberi sayfasında yer alır. Bir ROM'a başlamadan önce kendi rehberini açın ve cihazınızın codename'ini oradaki notlarla doğrulayın.",
+            "The table below summarises each ROM's installation method and its most critical warning. Detailed steps, code examples, troubleshooting and official links for each ROM are on its dedicated installation guide page on PickFOSS. Before starting with a ROM, open its guide and verify your device codename against the notes there."
+          ),
+          table(
+            ["ROM", "Kurulum yöntemi", "Kritik not"],
+            ["ROM", "Installation method", "Critical note"],
+            [
+              ["LineageOS", "Lineage Recovery + sideload", "Cihaz wiki'si esas alınmalı; GApps ilk açılıştan önce eklenmeli."],
+              ["GrapheneOS", "Web yükleyici / CLI", "Yalnızca resmi destekli Pixel; sonunda önyükleyici yeniden kilitlenir."],
+              ["CalyxOS", "device-flasher / fastboot", "Resmi destek listesi; microG ilk açılışta seçilir."],
+              ["/e/OS", "Easy Installer / cihaz rehberi", "Model ve stok firmware sürümü eşleşmeli; microG dahil."],
+              ["PixelOS", "Recovery + sideload", "Belirli stok firmware ister; GApps dahil."],
+              ["crDroid", "crDroid recovery + sideload", "Vanilla ve GApps varyantından doğru olanı seç."],
+              ["Evolution X", "Recovery + sideload", "Temiz kurulum önerilir; GApps dahil."],
+              ["DerpFest", "Recovery + sideload", "Aynı modelin varyantlarına dikkat; cihaz sayfasını izle."],
+              ["Project Elixir", "Recovery + sideload", "Önerilen firmware ve recovery şart; GApps dahil."],
+              ["AlphaDroid", "Recovery + sideload", "GApps veya vanilla varyantı; Android 16 tabanlı."],
+              ["RisingOS Revived", "Recovery + sideload", "Cihaza özel stabilite ve şifreleme uyarılarını oku."],
+              ["VoltageOS", "Recovery + sideload", "Google servisi yok (vanilla); SourceForge resmi derlemesi."],
+              ["Nameless AOSP", "Recovery + sideload", "Arşiv derlemesi, Android 14; günlük kullanımda riskli."],
+              ["Infinity-X", "Recovery + sideload", "GApps/vanilla varyantı ve firmware uyumu kontrol edilmeli."],
+              ["OmniROM", "Recovery + sideload", "Vanilla; güncelleme temposu yavaş."],
+              ["iodéOS", "iodéOS yükleyici / manuel", "Resmi destek listesi; reklam ve izleyici engelleyici dahil."]
+            ],
+            [
+              ["LineageOS", "Lineage Recovery + sideload", "Follow the device wiki; add GApps before first boot."],
+              ["GrapheneOS", "Web installer / CLI", "Officially supported Pixel only; bootloader re-locks at the end."],
+              ["CalyxOS", "device-flasher / fastboot", "Official support list; microG chosen on first boot."],
+              ["/e/OS", "Easy Installer / device guide", "Model and stock firmware must match; microG included."],
+              ["PixelOS", "Recovery + sideload", "Requires a specific stock firmware; GApps included."],
+              ["crDroid", "crDroid recovery + sideload", "Choose the correct vanilla or GApps variant."],
+              ["Evolution X", "Recovery + sideload", "Clean install recommended; GApps included."],
+              ["DerpFest", "Recovery + sideload", "Watch variants of the same model; follow the device page."],
+              ["Project Elixir", "Recovery + sideload", "Recommended firmware and recovery required; GApps included."],
+              ["AlphaDroid", "Recovery + sideload", "GApps or vanilla variant; Android 16-based."],
+              ["RisingOS Revived", "Recovery + sideload", "Read device-specific stability and encryption warnings."],
+              ["VoltageOS", "Recovery + sideload", "No Google services (vanilla); official SourceForge build."],
+              ["Nameless AOSP", "Recovery + sideload", "Archived Android 14 build; risky for daily use."],
+              ["Infinity-X", "Recovery + sideload", "Check GApps/vanilla variant and firmware compatibility."],
+              ["OmniROM", "Recovery + sideload", "Vanilla; slow update cadence."],
+              ["iodéOS", "iodéOS installer / manual", "Official support list; ad and tracker blocker included."]
+            ]
+          ),
+          p(
+            "Kurulum ailelerine göre pratik farklar: LineageOS'ta her cihazın wiki sayfası ek bölümler (vendor_boot, dtbo) isteyebilir; GrapheneOS'ta işlemi web yükleyicisi yürütür ve yeniden kilitler; CalyxOS, /e/OS ve iodéOS'ta önyükleyici kilidini yükleyici yönlendirir; PixelOS, Evolution X, DerpFest, Project Elixir ve Nameless AOSP Google uygulamalarıyla gelir; crDroid, AlphaDroid, RisingOS ve Infinity-X'te doğru varyantı seçmek gerekir; VoltageOS ve OmniROM Google'sız gelir; Nameless AOSP arşivlenmiştir ve güncel güvenlik yamaları almaz.",
+            "Practical differences by installation family: on LineageOS each device wiki may require extra partitions (vendor_boot, dtbo); on GrapheneOS the web installer performs and re-locks the process; on CalyxOS, /e/OS and iodéOS the installer guides the unlock; PixelOS, Evolution X, DerpFest, Project Elixir and Nameless AOSP ship with Google apps; crDroid, AlphaDroid, RisingOS and Infinity-X require picking the right variant; VoltageOS and OmniROM are de-Googled; Nameless AOSP is archived and receives no current security patches."
+          ),
+          links("16 ROM'un ayrıntılı kurulum rehberi", "Detailed installation guide for each of the 16 ROMs", [
+            romGuideLink("lineageos", "LineageOS", "Lineage wiki + Lineage Recovery", "Lineage wiki + Lineage Recovery", "sideload ve isteğe bağlı GApps.", "sideload and optional GApps."),
+            romGuideLink("grapheneos", "GrapheneOS", "Web yükleyici veya CLI", "Web installer or CLI", "sandboxed Play ve yeniden kilitleme.", "sandboxed Play and re-locking."),
+            romGuideLink("calyxos", "CalyxOS", "device-flasher veya fastboot", "device-flasher or fastboot", "microG tercihi ve OTA.", "microG choice and OTA."),
+            romGuideLink("eos", "/e/OS", "Easy Installer veya cihaz rehberi", "Easy Installer or device guide", "microG, App Lounge ve gizlilik.", "microG, App Lounge and privacy."),
+            romGuideLink("pixelos", "PixelOS", "Recovery + sideload", "Recovery + sideload", "firmware kontrolü ve Pixel deneyimi.", "firmware check and Pixel experience."),
+            romGuideLink("crdroid", "crDroid", "crDroid recovery + sideload", "crDroid recovery + sideload", "vanilla/GApps varyantı ve özelleştirme.", "vanilla/GApps variant and customisation."),
+            romGuideLink("evolutionx", "Evolution X", "Recovery + sideload", "Recovery + sideload", "temiz kurulum ve Evolver menüsü.", "clean install and Evolver menu."),
+            romGuideLink("derpfest", "DerpFest", "Recovery + sideload", "Recovery + sideload", "cihaz varyantı ve Pixel özellikleri.", "device variants and Pixel features."),
+            romGuideLink("projectelixir", "Project Elixir", "Recovery + sideload", "Recovery + sideload", "önerilen firmware ve Elixir ayarları.", "recommended firmware and Elixir settings."),
+            romGuideLink("alphadroid", "AlphaDroid", "Recovery + sideload", "Recovery + sideload", "GApps/vanilla varyantı ve Material You.", "GApps/vanilla variant and Material You."),
+            romGuideLink("risingos", "RisingOS Revived", "Recovery + sideload", "Recovery + sideload", "stabilite notları ve oyun araçları.", "stability notes and gaming tools."),
+            romGuideLink("voltageos", "VoltageOS", "Recovery + sideload", "Recovery + sideload", "Google'sız kurulum ve SourceForge derlemesi.", "de-Googled install and SourceForge build."),
+            romGuideLink("nameless", "Nameless AOSP", "Recovery + sideload", "Recovery + sideload", "arşiv derlemesi ve risk uyarıları.", "archived build and risk warnings."),
+            romGuideLink("infinityx", "Infinity-X", "Recovery + sideload", "Recovery + sideload", "varyant seçimi, tema ve oyun ayarları.", "variant choice, theme and gaming settings."),
+            romGuideLink("omnirom", "OmniROM", "Recovery + sideload", "Recovery + sideload", "vanilla kurulum ve güncelleme uyarısı.", "vanilla install and update warning."),
+            romGuideLink("iodeos", "iodéOS", "iodéOS yükleyici veya manuel", "iodéOS installer or manual", "engelleyici ve gizlilik ayarları.", "blocker and privacy settings.")
+          ])
+        ]
+      ),
+      section(
+        "gapps-ve-uyumluluk",
+        "sparkles",
+        "Google servisleri, varyantlar ve Play Integrity",
+        "Google services, variants and Play Integrity",
+        [
+          p(
+            "ROM'lar Google servisleri konusunda farklı tercihler sunar. LineageOS, VoltageOS ve OmniROM Google servisleri olmadan gelir (vanilla); GrapheneOS sandboxed Google Play'i isteğe bağlı sunar; CalyxOS ve /e/OS microG kullanır; PixelOS, Evolution X, DerpFest, Project Elixir ve Nameless AOSP Google uygulamaları dahil gelir; crDroid, AlphaDroid, RisingOS ve Infinity-X ise GApps ve vanilla varyantlarını ayrı ayrı yayınlar. iodéOS Google servisleri olmadan kendi engelleyicisiyle gelir.",
+            "ROMs make different choices about Google services. LineageOS, VoltageOS and OmniROM ship without Google services (vanilla); GrapheneOS offers sandboxed Google Play optionally; CalyxOS and /e/OS use microG; PixelOS, Evolution X, DerpFest, Project Elixir and Nameless AOSP include Google apps; crDroid, AlphaDroid, RisingOS and Infinity-X publish separate GApps and vanilla variants. iodéOS ships without Google services with its own blocker."
+          ),
+          table(
+            ["Google servisleri", "Ne sağlar?", "Sitedeki ROM'lar"],
+            ["Google services", "What it provides", "ROMs on the site"],
+            [
+              ["Yok (vanilla)", "Google bağımlılığı olmadan temel AOSP deneyimi; uygulamalar F-Droid/Aurora ile kurulur.", "LineageOS (isteğe bağlı GApps), VoltageOS, OmniROM, iodéOS"],
+              ["Sandboxed Play", "Google Play uygulamalarını normal hesap kurulumu olmadan kum havuzunda çalıştırır.", "GrapheneOS"],
+              ["microG", "Google servislerinin açık kaynak yeniden uygulaması; push ve konum gibi API'ler.", "CalyxOS (isteğe bağlı), /e/OS (dahil)"],
+              ["GApps dahil", "Pixel/Google uygulamaları ve Play Store ilk açılışta hazırdır.", "PixelOS, Evolution X, DerpFest, Project Elixir, Nameless AOSP"],
+              ["GApps veya vanilla varyantı", "İndirme sayfasında iki ayrı derleme; doğru olanı seçmek gerekir.", "crDroid, AlphaDroid, RisingOS Revived, Infinity-X"]
+            ],
+            [
+              ["None (vanilla)", "Base AOSP experience without Google dependencies; apps come from F-Droid/Aurora.", "LineageOS (optional GApps), VoltageOS, OmniROM, iodéOS"],
+              ["Sandboxed Play", "Runs Google Play apps inside a sandbox without a normal Google account setup.", "GrapheneOS"],
+              ["microG", "Open-source reimplementation of Google services; APIs such as push and location.", "CalyxOS (optional), /e/OS (included)"],
+              ["GApps included", "Pixel/Google apps and Play Store are ready on first boot.", "PixelOS, Evolution X, DerpFest, Project Elixir, Nameless AOSP"],
+              ["GApps or vanilla variant", "Two separate builds on the download page; you must pick the right one.", "crDroid, AlphaDroid, RisingOS Revived, Infinity-X"]
+            ]
+          ),
+          p(
+            "GApps paketi ROM'un Android sürümü, mimarisi (genellikle arm64) ve boyutuyla uyumlu olmalıdır. LineageOS gibi vanilla ROM'larda GApps paketi ROM ile aynı kurtarma oturumunda, ilk açılıştan önce sideload edilir; sonradan eklemek veri silmeyi gerektirir. Aşırı büyük GApps paketleri (stock/full) sistem uygulamalarıyla çakışabilir; MindTheGapps veya küçük bir NikGapps paketi daha güvenlidir.",
+            "The GApps package must match the ROM's Android version, architecture (usually arm64) and size. On vanilla ROMs such as LineageOS, GApps is sideloaded in the same recovery session before first boot; adding it later requires wiping data. Overly large GApps packages (stock/full) can conflict with system apps; MindTheGapps or a small NikGapps package is safer."
+          ),
+          callout(
+            "warn",
+            "Play Integrity ve bankacılık",
+            "Play Integrity and banking",
+            "Önyükleyici kilidi açık cihazlarda bankacılık, ödeme ve bazı kurumsal uygulamalar Play Integrity kontrolünü geçemeyebilir. Root kullanmıyorsanız bile bu durum ROM'dan ROM'a değişir. Kurulumdan sonra bankacılık uygulamalarını hemen test edin; root kullanacaksanız ikinci rehberdeki root gizleme bölümüne bakın.",
+            "On devices with an unlocked bootloader banking, payment and some enterprise apps may fail Play Integrity checks. Even without root this varies from ROM to ROM. Test banking apps right after installation; if you plan to use root, read the root hiding section in the second guide."
+          ),
+          links("İlgili rehberler", "Related guides", [
+            pageLink(
+              "article",
+              "custom-rom-root-customization-guide",
+              "Custom ROM ve Root ile telefon özelleştirme",
+              "Customising your phone with custom ROMs and root",
+              "Root gizleme, Play Integrity ve modül yönetimi.",
+              "Root hiding, Play Integrity and module management."
+            ),
+            pageLink(
+              "article",
+              "free-your-phone-android-guide",
+              "Telefonunu özgürleştir: uygulama kaynakları",
+              "Free your phone: app sources",
+              "F-Droid, Aurora Store, Obtainium ve Play Integrity notları.",
+              "F-Droid, Aurora Store, Obtainium and Play Integrity notes."
+            ),
+            pageLink(
+              "mobileapps",
+              null,
+              "Mobil uygulamalar kataloğu",
+              "Mobile apps catalogue",
+              "600 açık kaynak Android uygulamasını kategorilere göre keşfet.",
+              "Explore 600 open-source Android apps by category."
+            )
+          ])
+        ]
+      ),
+      section(
+        "ilk-acilis-ve-sonrasi",
+        "shield-check",
+        "İlk açılış ve kurulum sonrası kontrol listesi",
+        "First boot and post-install checklist",
+        [
+          p(
+            "İlk açılış tamamlandıktan sonra telefonu hemen günlük kullanıma açmadan önce temel donanım ve ağ işlevlerini doğrulayın. Kablosuz ağ, mobil veri, arama, SMS, kamera, hoparlör, mikrofon, GPS ve sensörleri sırayla test edin. VoLTE ve Wi-Fi arama operatöre ve ROM'a göre çalışmayabilir; bu durumu sonradan fark etmek yerine baştan bilmek plan yapmayı kolaylaştırır.",
+            "After first boot, verify basic hardware and network functions before moving the phone to daily use. Test Wi-Fi, mobile data, calls, SMS, camera, speaker, microphone, GPS and sensors in turn. VoLTE and Wi-Fi calling may not work depending on carrier and ROM; knowing this early makes planning easier than discovering it later."
+          ),
+          checklist([
+            ["Wi-Fi, mobil veri, arama, SMS, kamera, ses ve sensörler test edildi.", "Wi-Fi, mobile data, calls, SMS, camera, audio and sensors were tested."],
+            ["Ayarlar > Güncelleme bölümünden OTA güncellemesi kontrol edildi.", "Checked for an OTA update in Settings > Updates."],
+            ["F-Droid, Aurora Store veya Obtainium gibi uygulama kaynakları kuruldu.", "App sources such as F-Droid, Aurora Store or Obtainium are installed."],
+            ["Banka, kimlik ve kurumsal uygulamalarda Play Integrity davranışı test edildi.", "Play Integrity behaviour was tested in banking, identity and enterprise apps."],
+            ["Yedekler geri yüklendi ve yeni bir yedekleme planı kuruldu.", "Backups were restored and a new backup routine is in place."],
+            ["Ekran kilidi, SIM PIN'i ve cihaz bulma özelliği etkinleştirildi.", "Screen lock, SIM PIN and device finding are enabled."]
+          ]),
+          p(
+            "Kurulum sonrası uygulama ihtiyacını F-Droid'deki açık kaynak kataloğundan veya PickFOSS Mobil Uygulamalar sayfasından karşılayabilirsin. Google Play gerektiren uygulamalar için ROM'un sunduğu yönteme (GApps, sandboxed Play, microG veya Aurora Store) uygun hesap ve izin ayarlarını yap. Gereksiz izinleri kapatmak ve yalnızca güvendiğin kaynaklardan uygulama kurmak telefonun güvenliğini belirleyen en önemli adımdır.",
+            "You can meet your app needs after installation from the F-Droid open-source catalogue or the PickFOSS Mobile Apps page. For apps that require Google Play, configure accounts and permissions according to the ROM's method (GApps, sandboxed Play, microG or Aurora Store). Turning off unnecessary permissions and installing apps only from trusted sources are the most important steps for phone security."
+          ),
+          links("Kurulum sonrası adımlar", "Post-install steps", [
+            pageLink(
+              "mobileapps",
+              null,
+              "Mobil uygulamalar",
+              "Mobile apps",
+              "12 kategoride 600 açık kaynak Android uygulaması.",
+              "600 open-source Android apps in 12 categories."
+            ),
+            pageLink(
+              "article",
+              "custom-rom-root-customization-guide",
+              "Root ve özelleştirme rehberi",
+              "Root and customisation guide",
+              "Kurulumdan sonra cihazını daha ileri seviyede özelleştir.",
+              "Customise your phone further after installation."
+            ),
+            pageLink(
+              "article",
+              "privacy-and-security-guide",
+              "Gizlilik ve güvenlik rehberi",
+              "Privacy and security guide",
+              "İzinler, ağ, hesap güvenliği ve yedekleme.",
+              "Permissions, network, account security and backups."
+            )
+          ])
+        ]
+      ),
+      section(
+        "sorun-giderme",
+        "alert-circle",
+        "Sorun giderme: açılmama, algılanmama ve yanlış slot",
+        "Troubleshooting: boot failure, detection and wrong slot",
+        [
+          p(
+            "Kurulum sırasında sorun çıktığında panik yapmadan son değişikliği tespit edin: hangi dosyayı yazdınız, hangi slot etkindi, cihazın firmware sürümü neydi? Çoğu sorun yanlış firmware, uyumsuz recovery, atlanmış veri biçimlendirmesi veya eksik dosya nedeniyle oluşur. Telefonu hemen başka bir ROM'la düzeltmeye çalışmak yerine önce hatanın kaynağını daraltın.",
+            "When a problem occurs during installation, calmly identify the last change: which file did you flash, which slot was active, what firmware version was installed? Most problems come from wrong firmware, incompatible recovery, skipped data formatting or a missing file. Instead of immediately trying another ROM, first narrow down the source of the error."
+          ),
+          table(
+            ["Belirti", "Olası neden", "İlk deneme"],
+            ["Symptom", "Likely cause", "First thing to try"],
+            [
+              ["Açılış döngüsü (bootloop)", "Yanlış firmware, eksik veri biçimlendirme, uyumsuz GApps.", "Recovery'de Format data; doğru firmware ile ROM'u yeniden kur."],
+              ["fastboot cihazı görmüyor", "Sürücü, kablo, USB portu veya udev kuralı.", "Kablo/port değiştir, sürücüyü veya udev kuralını kur."],
+              ["Recovery imza hatası veriyor", "Bozuk veya uyumsuz ROM ZIP'i.", "SHA-256 özetini doğrula, dosyayı yeniden indir."],
+              ["Açılış sihirbazı çöküyor", "Yanlış GApps sürümü veya mimarisi.", "Doğru GApps paketiyle veriyi biçimlendirip yeniden kur."],
+              ["Banka uygulamaları açılmıyor", "Play Integrity / kilit açık / root.", "Play Integrity durumunu kontrol et; root rehberine bak."],
+              ["Kamera veya VoLTE çalışmıyor", "Eksik firmware veya modem uyumsuzluğu.", "Resmi firmware sürümüne dönüp ROM'u yeniden kur."],
+              ["Cihaz fastbootd'ye girmiyor", "Cihaz desteklemiyor veya yanlış komut.", "Resmi cihaz talimatındaki bölüm yazma yöntemini kullan."]
+            ],
+            [
+              ["Boot loop", "Wrong firmware, skipped data format, incompatible GApps.", "Format data in recovery; reinstall with correct firmware."],
+              ["fastboot does not see the phone", "Driver, cable, USB port or udev rule.", "Change cable/port, install driver or udev rule."],
+              ["Recovery reports a signature error", "Corrupt or mismatched ROM ZIP.", "Verify SHA-256 and download the file again."],
+              ["Setup wizard crashes", "Wrong GApps version or architecture.", "Format data and reinstall with the correct GApps package."],
+              ["Banking apps do not open", "Play Integrity / unlocked bootloader / root.", "Check Play Integrity status; read the root guide."],
+              ["Camera or VoLTE not working", "Missing firmware or modem mismatch.", "Return to the official firmware version and reinstall."],
+              ["Phone cannot enter fastbootd", "Unsupported device or wrong command.", "Use the partition flashing method in the official device guide."]
+            ]
+          ),
+          code(
+            "Slot kontrolü ve stok yazılıma dönüş",
+            "Slot check and returning to stock",
+            "# List the device in bootloader mode\nfastboot devices\n\n# Read the active slot; never guess\nfastboot getvar current-slot\n\n# Switch to the other slot only if the official guide says so\n# fastboot --set-active=_a\n\n# Return to stock with the official factory image or vendor tool\n# Google Pixel: run flash-all.sh / flash-all.bat from the extracted image\n# Xiaomi: use Mi Flash with the fastboot ROM for your codename\n# Samsung: use Odin with the matching firmware",
+            "Stok yazılıma dönmek için yalnızca üreticinin resmi fabrika imajını veya aracını kullanın. Yanlış modelin firmware'i kalıcı hasara yol açabilir; anti-rollback koruması olan cihazlarda eski sürüme dönmeye çalışmayın.",
+            "Use only the manufacturer's official factory image or tool to return to stock. Firmware for the wrong model can cause permanent damage; do not attempt downgrades on devices with anti-rollback protection."
+          ),
+          callout(
+            "warn",
+            "Ücretli uzaktan kilit açma tekliflerine dikkat",
+            "Beware of paid remote unlock offers",
+            "Forumlarda veya mesaj uygulamalarında cihaz kimliği ve uzaktan bağlantı isteyen ücretli kilit açma hizmetleri cihazınızı ele geçirebilir. Resmi üretici araçları ve projenin kendi belgeleri dışında kimseye IMEI, seri numarası veya uzaktan erişim vermeyin.",
+            "Paid unlock services asking for device IDs and remote access on forums or chat apps can compromise your phone. Never give IMEI, serial numbers or remote access to anyone outside the manufacturer's official tools and the project's own documentation."
+          ),
+          links("Sorun giderme rehberleri", "Troubleshooting guides", [
+            pageLink(
+              "article",
+              "free-your-phone-android-guide",
+              "Telefonunu özgürleştir: sorun giderme",
+              "Free your phone: troubleshooting",
+              "Açılmama, fastboot algılanmama ve tuğla kurtarma.",
+              "Bootloop, fastboot detection and brick recovery."
+            ),
+            pageLink(
+              "mobiledevices",
+              null,
+              "Cihaz desteğini kontrol et",
+              "Check device support",
+              "Telefonunun hangi ROM'lar tarafından desteklendiğini doğrula.",
+              "Verify which ROMs support your phone."
+            )
+          ])
+        ]
+      ),
+      section(
+        "video-resources",
+        "clapperboard",
+        "Videolu kaynaklar ve rehberler",
+        "Video sources and guides",
+        [
+          p(
+            "Aşağıdaki iki ana video, bu rehberdeki adımları görsel olarak takip etmenize yardımcı olur. İlk video İngilizce olarak Pixel cihazda LineageOS kurulumunu baştan sona gösterir; ikincisi İngilizce olarak Xiaomi cihazda önyükleyici kilidini açma, recovery ve özel ROM flash'lama akışını anlatır. Ek videolar bölümünde Türkçe iki kaynak yer alır: biri custom ROM kavramlarını, diğeri Samsung bir cihazda özel ROM kurulumunu anlatır.",
+            "The two main videos below help you follow the steps visually. The first is in English and shows a complete LineageOS installation on a Pixel; the second is in English and covers bootloader unlocking, recovery and custom ROM flashing on a Xiaomi device. The extra-videos section adds two Turkish resources: one explains custom ROM concepts and the other demonstrates a custom ROM installation on a Samsung phone."
+          ),
+          videos("", "", "", "", [
+            video(
+              "-qTCv48yakA",
+              "Install Lineage OS On Your Android Device // BEST Android 16 Custom ROM INSTALL GUIDE",
+              "Install Lineage OS On Your Android Device // BEST Android 16 Custom ROM INSTALL GUIDE",
+              "Ksk Royal (İngilizce)",
+              "Ksk Royal (English)",
+              "Pixel 7a üzerinde platform-tools kurulumu, önyükleyici kilidi, Lineage Recovery, sideload ve isteğe bağlı GApps adımlarını gösterir.",
+              "Demonstrates platform-tools setup, bootloader unlock, Lineage Recovery, sideload and optional GApps on a Pixel 7a."
+            ),
+            video(
+              "by9t-NlFdrA",
+              "How To Flash Any Custom ROM In Xiaomi Device | Android 17 Guide",
+              "How To Flash Any Custom ROM In Xiaomi Device | Android 17 Guide",
+              "Technical Krish (İngilizce)",
+              "Technical Krish (English)",
+              "Xiaomi cihazda önyükleyici kilidi, recovery, PixelOS benzeri ROM flash'lama ve açılış döngüsü çözümünü adım adım anlatır.",
+              "Walks through bootloader unlock, recovery, flashing a PixelOS-style ROM and fixing a bootloop on a Xiaomi device."
+            )
+          ]),
+          videos(
+            "Ek videolar",
+            "Extra videos",
+            "Türkçe iki ek kaynak: Yusuf İpek custom ROM kavramlarını ve dikkat edilmesi gerekenleri anlatırken HardReset_tr Samsung Galaxy A52 üzerinde özel ROM kurulumunu uygulamalı gösterir. Videolardaki cihaz ve dosya adları örnektir; kendi cihazının codename'ini doğrula.",
+            "Two extra Turkish resources: Yusuf İpek explains custom ROM concepts and cautions, while HardReset_tr demonstrates a custom ROM installation on a Samsung Galaxy A52. Device and file names in videos are examples; verify your own device codename.",
+            [
+              video(
+                "rPCOs2M3cKA",
+                "Custom ROM Hakkında Bilmeniz Gereken Her Şey",
+                "Custom ROM Hakkında Bilmeniz Gereken Her Şey",
+                "Yusuf İpek (Türkçe)",
+                "Yusuf İpek (Turkish)",
+                "Custom ROM nedir, avantajları ve riskleri nelerdir, kurulum öncesi nelere dikkat edilmeli sorularını kavramsal olarak yanıtlar.",
+                "Conceptually answers what a custom ROM is, its benefits and risks, and what to watch before installing."
+              ),
+              video(
+                "Kz5bvGeWfD8",
+                "SAMSUNG Galaxy A52 4G – Özel ROM (Custom ROM) Yükleme",
+                "SAMSUNG Galaxy A52 4G – Özel ROM (Custom ROM) Yükleme",
+                "HardReset_tr (Türkçe)",
+                "HardReset_tr (Turkish)",
+                "Model kontrolü, gerekli dosyalar, kurtarma ve custom ROM yükleme adımlarını Samsung Galaxy A52 üzerinde gösterir.",
+                "Shows model verification, required files, recovery and custom ROM installation steps on a Samsung Galaxy A52."
+              )
+            ]
+          )
+        ]
+      ),
+      section(
+        "additional-resources",
+        "link",
+        "Ek kaynaklar ve güvenilir bağlantılar",
+        "Extra resources and trusted links",
+        [
+          p(
+            "Kurulum öncesi cihaz uyumluluğunu, imaj doğrulamasını ve kurtarma adımlarını kontrol etmek için aşağıdaki sekiz güvenilir kaynağı kullanabilirsiniz. Üçüncü taraf bloglar veya rastgele forum mesajları yerine bu projelerin resmî belgelerini esas alın.",
+            "Use the eight trusted resources below to verify device compatibility, image signatures and recovery steps before installation. Rely on these projects' official documentation rather than third-party blogs or random forum posts."
+          ),
+          links("", "", [
+            ext("https://wiki.lineageos.org/", "LineageOS Wiki", "Cihaz codename'leri, resmi destek listesi, kurulum ve güncelleme kılavuzları.", "Device codenames, official support list, installation and update guides."),
+            ext("https://grapheneos.org/install/", "GrapheneOS — Installation", "Desteklenen Pixel modelleri, web yükleyicisi ve komut satırı kurulumu için resmi adımlar.", "Official steps for supported Pixel models, the web installer and command-line installation."),
+            ext("https://calyxos.org/", "CalyxOS", "Gizlilik odaklı Android dağıtımı, desteklenen cihazlar ve kurulum yönergeleri.", "Privacy-focused Android distribution, supported devices and installation instructions."),
+            ext("https://doc.e.foundation/", "/e/OS Documentation", "Desteklenen cihazlar, Easy Installer ve cihaza özel kurulum belgeleri.", "Supported devices, Easy Installer and device-specific installation documentation."),
+            ext("https://twrp.me/", "Team Win Recovery Project (TWRP)", "Desteklenen cihazlar ve resmi TWRP imajları; resmi olmayan derlemeleri doğrulayın.", "Supported devices and official TWRP images; verify unofficial builds carefully."),
+            ext("https://developer.android.com/tools/releases/platform-tools", "Android SDK Platform-Tools", "adb ve fastboot araçlarının resmi indirme ve sürüm notları.", "Official downloads and release notes for adb and fastboot."),
+            ext("https://developers.google.com/android/images", "Google — Pixel Factory Images", "Pixel cihazları stok yazılıma döndürmek veya yeniden kilitlemek için resmî fabrika imajları.", "Official factory images for returning Pixel devices to stock or relocking the bootloader."),
+            ext("https://f-droid.org/", "F-Droid", "Kurulum sonrası uygulamalar için özgür ve açık kaynak Android uygulamalarının imzalı mağazası.", "The signed store for free and open-source Android apps after installation.")
+          ])
+        ]
+      )
+    ]
+  };
+
+  LP.data.addArticles([installGuide]);
+})();
+
+(function () {
+  "use strict";
+
+  function L(tr, en) {
+    return { tr: tr, en: en };
+  }
+
+  function p(tr, en) {
+    return { type: "p", text: L(tr, en) };
+  }
+
+  function checklist(items) {
+    return {
+      type: "checklist",
+      items: items.map(function (item) {
+        return L(item[0], item[1]);
+      })
+    };
+  }
+
+  function steps(items) {
+    return {
+      type: "steps",
+      items: items.map(function (item) {
+        return L(item[0], item[1]);
+      })
+    };
+  }
+
+  function code(labelTr, labelEn, text, noteTr, noteEn) {
+    return {
+      type: "code",
+      label: L(labelTr, labelEn),
+      text: text,
+      note: L(noteTr || "", noteEn || "")
+    };
+  }
+
+  function callout(tone, titleTr, titleEn, textTr, textEn) {
+    return {
+      type: "callout",
+      tone: tone,
+      title: L(titleTr, titleEn),
+      text: L(textTr, textEn)
+    };
+  }
+
+  function table(headersTr, headersEn, rowsTr, rowsEn) {
+    return {
+      type: "table",
+      headers: L(headersTr, headersEn),
+      rows: L(rowsTr, rowsEn)
+    };
+  }
+
+  function ext(href, label, textTr, textEn) {
+    return {
+      href: href,
+      external: true,
+      label: label,
+      text: L(textTr, textEn)
+    };
+  }
+
+  function pageLink(page, id, labelTr, labelEn, textTr, textEn) {
+    var item = { page: page, label: L(labelTr, labelEn), text: L(textTr, textEn) };
+    if (id) item.id = id;
+    return item;
+  }
+
+  function links(titleTr, titleEn, items) {
+    var block = { type: "links", items: items };
+    if (titleTr || titleEn) block.title = L(titleTr, titleEn);
+    return block;
+  }
+
+  function videos(titleTr, titleEn, textTr, textEn, items) {
+    var block = { type: "videos", items: items };
+    if (titleTr || titleEn) block.title = L(titleTr, titleEn);
+    if (textTr || textEn) block.text = L(textTr, textEn);
+    return block;
+  }
+
+  function video(id, titleTr, titleEn, sourceTr, sourceEn, descTr, descEn) {
+    return {
+      id: id,
+      url: "https://www.youtube.com/watch?v=" + id,
+      title: L(titleTr, titleEn),
+      source: L(sourceTr, sourceEn),
+      description: L(descTr, descEn)
+    };
+  }
+
+  function section(id, icon, titleTr, titleEn, blocks) {
+    return {
+      id: id,
+      icon: icon,
+      title: L(titleTr, titleEn),
+      blocks: blocks
+    };
+  }
+
+  function romLink(id, name, noteTr, noteEn) {
+    return pageLink(
+      "rominstall",
+      id,
+      name + " kurulum rehberi",
+      name + " installation guide",
+      noteTr,
+      noteEn
+    );
+  }
+
+  var rootGuide = {
+    id: "custom-rom-root-customization-guide",
+    category: "privacy-security",
+    order: 23.5,
+    icon: "terminal",
+    tone: "plum",
+    published: "2026-12-26",
+    updated: "2026-12-26",
+    readingTime: 80,
+    level: L("İleri", "Advanced"),
+    title: L(
+      "Custom ROM ve Root ile Telefon Özelleştirme: Detaylı Rehber",
+      "Customising Your Phone with Custom ROMs and Root: A Detailed Guide"
+    ),
+    summary: L(
+      "Root'lu Android telefonlarda ileri seviye özelleştirme: Magisk, KernelSU ve APatch karşılaştırması, systemless modüller, LSPosed, Play Integrity ve root gizleme, sitedeki 16 ROM'un özelleştirme seçenekleri, performans, güvenlik, yedekleme ve sorun giderme.",
+      "Advanced customisation on rooted Android phones: Magisk, KernelSU and APatch compared, systemless modules, LSPosed, Play Integrity and root hiding, customisation options for all 16 ROMs on the site, performance, security, backup and troubleshooting."
+    ),
+    highlights: L(
+      [
+        "Magisk, KernelSU ve APatch arasında bilinçli seçim",
+        "Boot imajı yamalama, modül yönetimi ve LSPosed",
+        "Play Integrity, bankacılık uygulamaları ve root gizleme",
+        "16 ROM'un özelleştirme seçenekleri, performans ve güvenlik"
+      ],
+      [
+        "An informed choice between Magisk, KernelSU and APatch",
+        "Boot image patching, module management and LSPosed",
+        "Play Integrity, banking apps and root hiding",
+        "Customisation options for 16 ROMs, performance and security"
+      ]
+    ),
+    tags: L(
+      ["Android", "Root", "Magisk", "KernelSU", "APatch", "LSPosed", "Özelleştirme"],
+      ["Android", "Root", "Magisk", "KernelSU", "APatch", "LSPosed", "Customisation"]
+    ),
+    sections: [
+      section(
+        "root-nedir",
+        "circle-help",
+        "Root nedir, ne değildir? Özelleştirme ve risk dengesi",
+        "What is root and what is it not? The balance of customisation and risk",
+        [
+          p(
+            "Önyükleyici kilidini açmak, özel ROM kurmak ve root atmak birbirinden farklı işlemlerdir. Özel ROM işletim sisteminin kendisini değiştirir; root ise çalışan sistemde en yüksek ayrıcalıklı kullanıcı (superuser) erişimi sağlar. Root'lu bir telefonda sistem dosyalarını değiştirebilir, uygulamalara ayrıcalık verebilir, çekirdek parametreleriyle oynayabilir ve sistemless modüller yükleyebilirsiniz. Karşılığında güvenlik yüzeyi genişler, bazı uygulamalar çalışmayı reddeder ve güncelleme süreci karmaşıklaşır.",
+            "Unlocking the bootloader, installing a custom ROM and rooting are different operations. A custom ROM replaces the operating system itself; root grants the highest privileged user (superuser) access on the running system. On a rooted phone you can modify system files, grant privileges to apps, tune kernel parameters and load systemless modules. In return the attack surface grows, some apps refuse to run and the update process becomes more complex."
+          ),
+          p(
+            "Root kararı bir tehdit modeli sorusudur: Telefonunuzda bankacılık, kurumsal e-posta veya kimlik doğrulama uygulamaları varsa root'un sağladığı özelleştirmeler bu risklere değer mi? Yalnızca reklam engelleme, yedekleme veya birkaç ince ayar istiyorsanız root gerektirmeyen çözümler (Shizuku, özel DNS, ROM'un kendi ayarları, F-Droid uygulamaları) çoğu zaman yeterlidir. Root'u yalnızca gerçekten ihtiyaç duyduğunuzda ve bilinçli bir geri dönüş planıyla kullanın.",
+            "The root decision is a threat-model question: if your phone holds banking, enterprise email or identity apps, are the customisations root enables worth those risks? If you only want ad blocking, backups or a few tweaks, root-free options (Shizuku, private DNS, the ROM's own settings, F-Droid apps) are often enough. Use root only when you genuinely need it and with a deliberate rollback plan."
+          ),
+          callout(
+            "warn",
+            "Root bir güvenlik sınırını kaldırır",
+            "Root removes a security boundary",
+            "Root izni verdiğiniz her uygulama ve modül sistemin tamamına erişebilir. Güvenilmeyen modüller, rastgele Telegram gruplarından indirilen ZIP'ler veya kaynağı belirsiz uygulamalar cihazınızı ve hesaplarınızı ele geçirebilir. Modülleri yalnızca projenin resmi GitHub/GitLab deposundan kurun ve gereksiz modülleri kaldırın.",
+            "Every app and module you grant root access can reach the entire system. Untrusted modules, ZIP files from random Telegram groups or apps of unknown origin can compromise your device and accounts. Install modules only from the project's official GitHub/GitLab repository and remove modules you do not need."
+          ),
+          links("Önce kurulumu tamamlayın", "Complete the installation first", [
+            pageLink(
+              "article",
+              "custom-rom-installation-guide",
+              "Detaylı Custom ROM kurma rehberi",
+              "Detailed custom ROM installation guide",
+              "Önyükleyici, recovery, sideload ve tüm ROM'lar için ortak kurulum akışı.",
+              "Bootloader, recovery, sideload and the shared install flow across every ROM."
+            ),
+            pageLink(
+              "article",
+              "free-your-phone-android-guide",
+              "Telefonunu özgürleştir rehberi",
+              "Free your phone guide",
+              "Root, Play Integrity ve bankacılık uygulamaları hakkında arka plan.",
+              "Background on root, Play Integrity and banking apps."
+            ),
+            pageLink(
+              "article",
+              "privacy-and-security-guide",
+              "Gizlilik ve güvenlik rehberi",
+              "Privacy and security guide",
+              "Tehdit modeli, izinler, ağ güvenliği ve hesap koruması.",
+              "Threat modelling, permissions, network security and account protection."
+            )
+          ])
+        ]
+      ),
+      section(
+        "hazirlik",
+        "shield-check",
+        "Root öncesi hazırlık, yedek ve geri dönüş planı",
+        "Preparation, backup and rollback plan before root",
+        [
+          p(
+            "Root işlemi genellikle önyükleyicinin açık olmasını gerektirir; bu da verilerin silinmesi, garantinin etkilenmesi ve cihaz bütünlüğü uyarıları anlamına gelir. Root'tan önce kurduğunuz ROM'un tam sürümünü ve boot/init_boot imajını elinizde bulundurun. Güncelleme geldiğinde root'un kaybolmaması veya sorunsuz geri alınabilmesi için stok önyükleme imajının yedeği şarttır.",
+            "Rooting usually requires an unlocked bootloader, which means data erasure, warranty implications and device integrity warnings. Before rooting, keep the exact version of the ROM you use and its boot/init_boot image. A backup of the stock boot image is essential so that updates do not silently remove root or leave you unable to restore."
+          ),
+          p(
+            "Magisk veya KernelSU yamalı imajı yazmak veri bölümünü silmez, ancak yine de güncel bir yedek alın. Modül denemeleri sırasında açılış döngüsüne girmek yaygındır; hangi modülü en son eklediğinizi not etmek ve gerektiğinde modülleri devre dışı bırakabileceğiniz bir yöntemi bilmek kurtarma süresini kısaltır.",
+            "Flashing a Magisk- or KernelSU-patched image does not erase the data partition, but take a current backup anyway. Boot loops are common while testing modules; noting which module you added last and knowing how to disable modules if needed shortens recovery time."
+          ),
+          checklist([
+            ["Kurulu ROM sürümü, derleme numarası ve güvenlik yaması not edildi.", "Installed ROM version, build number and security patch were recorded."],
+            ["ROM ZIP'i ve orijinal boot/init_boot imajı bilgisayarda yedeklendi.", "ROM ZIP and the original boot/init_boot image are backed up on the computer."],
+            ["Fotoğraf, mesaj, 2FA ve uygulama verilerinin güncel yedeği alındı.", "A current backup of photos, messages, 2FA and app data was taken."],
+            ["ADB/fastboot araçları, orijinal USB kablo ve %60 üzeri pil hazır.", "ADB/fastboot tools, original USB cable and battery above 60% are ready."],
+            ["Hangi root çözümünü (Magisk, KernelSU veya APatch) neden seçtiğiniz netleşti.", "You have decided which root solution (Magisk, KernelSU or APatch) to use and why."],
+            ["Banka/kimlik uygulamaları için rootsuz bir alternatif cihaz veya yöntem planlandı.", "A root-free alternative device or method is planned for banking/identity apps."]
+          ]),
+          callout(
+            "tip",
+            "Önce tek bir değişiklik yapın",
+            "Make one change at a time",
+            "Root'u kurduktan sonra önce 24 saat modülsüz kullanın; sistemin kararlı olduğundan emin olun. Ardından modülleri tek tek ekleyip her adımda yeniden başlatarak sorun çıkaran modülü kolayca bulun.",
+            "After installing root, use the phone without modules for 24 hours first and confirm the system is stable. Then add modules one at a time and reboot after each so you can easily identify any problematic module."
+          )
+        ]
+      ),
+      section(
+        "root-cozumleri",
+        "layers",
+        "Magisk, KernelSU ve APatch: hangisi kime uygun?",
+        "Magisk, KernelSU and APatch: which one fits whom?",
+        [
+          p(
+            "Android'de günümüzde üç yaygın root yaklaşımı vardır. Magisk önyükleme imajını yamalayarak systemless root sağlar ve en geniş modül ekosistemine sahiptir. KernelSU çekirdek içinde çalışır ve uyumlu bir çekirdek (genellikle GKI) gerektirir; bazı cihazlarda özel çekirdek derlemesi gerekir. APatch ise çekirdek imajını yamalayarak çekirdek seviyesinde ayrıcalık sunar ve hem Magisk hem KernelSU modüllerini desteklemeyi hedefler. Hangisinin cihazınızda desteklendiği ROM'a, çekirdeğe ve Android sürümüne bağlıdır.",
+            "Three common root approaches exist on Android today. Magisk provides systemless root by patching the boot image and has the widest module ecosystem. KernelSU runs inside the kernel and requires a compatible kernel (usually GKI); some devices need a custom kernel build. APatch patches the kernel image to provide kernel-level privilege and aims to support both Magisk and KernelSU modules. Which one is supported on your device depends on the ROM, kernel and Android version."
+          ),
+          table(
+            ["Çözüm", "Nasıl çalışır?", "Güçlü yanları", "Dikkat edilecekler"],
+            ["Solution", "How it works", "Strengths", "Things to watch"],
+            [
+              ["Magisk", "boot/init_boot imajını yamalar (systemless).", "En yaygın; geniş modül ve dokümantasyon; DenyList ve Zygisk.", "Yamalı imaj her ROM güncellemesinde yeniden yüklenmeli; cihaz bazlı uyumluluk."],
+              ["KernelSU", "Çekirdek içi (kernel-based) root; uyumlu GKI veya özel çekirdek ister.", "Daha düşük kullanıcı alanı izi; temiz modül yönetimi; bazı cihazlarda güçlü gizleme.", "Çekirdek desteği şart; her ROM/çekirdekte yok; Zygisk için ek modül gerekebilir."],
+              ["APatch", "Çekirdek imajını (boot) KP ile yamalar.", "KernelSU benzeri yetenekler; Magisk modülleriyle kısmi uyumluluk.", "Daha yeni ve gelişen proje; cihaz/çekirdek uyumu ve modül uyumluluğu değişken."]
+            ],
+            [
+              ["Magisk", "Patches boot/init_boot image (systemless).", "Most common; broad module support and docs; DenyList and Zygisk.", "Patched image must be re-flashed after ROM updates; device-specific compatibility."],
+              ["KernelSU", "Kernel-based root; needs a compatible GKI or custom kernel.", "Lower userspace footprint; clean module management; strong hiding on some devices.", "Kernel support required; not on every ROM/kernel; may need extra Zygisk module."],
+              ["APatch", "Patches the kernel image (boot) with KP.", "KernelSU-like capabilities; partial Magisk module compatibility.", "Newer evolving project; device/kernel and module compatibility varies."]
+            ]
+          ),
+          callout(
+            "info",
+            "Cihazının desteklediğini doğrula",
+            "Verify what your device supports",
+            "GrapheneOS gibi güvenlik odaklı sistemlerde root önerilmez ve doğrulanmış önyükleme modelini zayıflatır. CalyxOS, /e/OS ve iodéOS gibi ROM'larda root resmi olarak desteklenmeyebilir. Kurduğun ROM'un kurulum rehberinde root ile ilgili uyarıları kontrol et.",
+            "Root is discouraged on security-focused systems such as GrapheneOS and weakens the verified boot model. On ROMs such as CalyxOS, /e/OS and iodéOS root may not be officially supported. Check root-related warnings in your ROM's installation guide."
+          )
+        ]
+      ),
+      section(
+        "magisk-kurulum",
+        "terminal",
+        "Magisk ile adım adım root: boot imajını yamalama",
+        "Step-by-step root with Magisk: patching the boot image",
+        [
+          p(
+            "Magisk'in modern yöntemi önyükleme imajını telefon içinde yamalamaktır. Önce ROM ZIP'inin veya resmi fabrika imajının içinden cihazına ait boot.img (bazı cihazlarda init_boot.img) dosyasını çıkarıp telefona kopyalarsın. Magisk uygulamasında Install > Select and Patch a File ile bu imajı yamalar, oluşan magisk_patched dosyasını fastboot ile etkin slota yazarsın. A/B cihazlarda yamalı imajı her iki slota yazmak güncelleme sonrası root'un kaybolmamasını sağlar.",
+            "The modern Magisk method patches the boot image on the phone. First extract boot.img (or init_boot.img on some devices) for your device from the ROM ZIP or official factory image and copy it to the phone. In the Magisk app choose Install > Select and Patch a File, then flash the resulting magisk_patched file with fastboot to the active slot. On A/B devices flashing the patched image to both slots prevents root from disappearing after updates."
+          ),
+          code(
+            "Yamalı önyükleme imajını fastboot ile yükleme",
+            "Flashing the patched boot image with fastboot",
+            "# Copy magisk_patched-*.img from the phone to the computer, then:\nadb devices\nadb reboot bootloader\nfastboot devices\n\n# Read the slot layout first; never guess\nfastboot getvar current-slot\n\n# Flash the patched boot image to the active slot\nfastboot flash boot magisk_patched.img\n\n# On A/B devices flash both slots when the ROM notes recommend it\n# fastboot flash boot_a magisk_patched.img\n# fastboot flash boot_b magisk_patched.img\n\n# Reboot and open Magisk to confirm installation\nfastboot reboot",
+            "init_boot kullanan cihazlarda komut fastboot flash init_boot magisk_patched.img olur. Yanlış imajı yazmak cihazı açılmaz hale getirebilir; işlem öncesi orijinal boot imajını mutlaka saklayın.",
+            "On devices using init_boot the command is fastboot flash init_boot magisk_patched.img. Flashing the wrong image can make the phone unbootable; always keep the original boot image before starting."
+          ),
+          code(
+            "Root kurulumunu doğrulama",
+            "Verifying the root installation",
+            "# Reboot the phone, open Magisk and check 'Installed'\n# Then verify from a terminal on the computer\nadb shell su -c 'id'\n# Expected output includes uid=0(root)\n\n# Check the Magisk version from a root shell\nadb shell su -c 'magisk --version'",
+            "Magisk uygulaması 'Installed' göstermiyorsa yanlış imaj yazılmış veya cihaz init_boot kullanıyor olabilir. Kurulumu doğrulamadan modül yüklemeyin.",
+            "If the Magisk app does not show 'Installed', the wrong image may have been flashed or the device may use init_boot. Do not install modules before verifying root."
+          ),
+          callout(
+            "warn",
+            "OTA güncellemelerinde root kaybolur",
+            "Root is lost on OTA updates",
+            "Magisk kurulu bir cihazda OTA güncellemesi stok önyükleme imajının üzerine yazar. Güncellemeden önce Magisk uygulamasındaki Restore Images seçeneğiyle orijinal imajı geri yükleyip güncellemeyi uygulamak, ardından boş slota yeniden Magisk yamalamak gerekir. Adımları Magisk belgelerindeki OTA akışından doğrulayın.",
+            "An OTA update on a rooted device overwrites the stock boot image. Before updating, restore the original image with the Restore Images option in the Magisk app, install the update, then re-patch the inactive slot. Verify the steps in the Magisk documentation's OTA flow."
+          )
+        ]
+      ),
+      section(
+        "kernelsu-apatch",
+        "cpu",
+        "KernelSU ve APatch: çekirdek tabanlı root",
+        "KernelSU and APatch: kernel-based root",
+        [
+          p(
+            "KernelSU, root yetkisini kullanıcı alanındaki bir yamadan ziyade çekirdek içindeki bir sürücüyle yönetir. Bu nedenle çekirdeğin KernelSU desteğiyle derlenmiş olması veya cihazına uygun resmi bir KernelSU çekirdeğinin kurulması gerekir. GKI (Generic Kernel Image) kullanan cihazlarda uyumlu çekirdek imajı indirilip fastboot ile yüklenebilir; bazı cihazlarda ise ROM'un çekirdeği zaten destekliyordur. Kurulumdan sonra KernelSU Manager uygulamasıyla root izinleri ve modüller yönetilir.",
+            "KernelSU manages root privilege through a driver inside the kernel rather than a userspace patch. The kernel must therefore be built with KernelSU support or an official KernelSU kernel for your device must be installed. On devices using GKI (Generic Kernel Image), a compatible kernel image can be downloaded and flashed with fastboot; on some devices the ROM kernel already supports it. After installation, the KernelSU Manager app manages root permissions and modules."
+          ),
+          p(
+            "APatch, çekirdek imajını KP (KernelPatch) ile yamalayarak benzer bir yetenek sunar ve Magisk modüllerini de yüklemeyi hedefler. Her iki çözümde de cihazına uygun imajı resmi sürüm sayfasından indirmek ve cihazın çekirdek sürümünü doğrulamak zorunludur. Yanlış çekirdek imajı cihazı açılmaz hale getirebilir; bu nedenle orijinal boot/çekirdek imajının yedeği olmadan bu adımlara başlamayın.",
+            "APatch offers similar capabilities by patching the kernel image with KP (KernelPatch) and aims to load Magisk modules as well. With both solutions you must download the image for your exact device from the official release page and verify your kernel version. A wrong kernel image can make the device unbootable, so do not start these steps without a backup of the original boot/kernel image."
+          ),
+          code(
+            "Cihazın çekirdek sürümünü ve mimarisini doğrulama",
+            "Verifying device kernel version and architecture",
+            "# Kernel version and ABI\nadb shell uname -a\nadb shell uname -r\nadb shell getprop ro.product.cpu.abi\n\n# Android version and security patch level\nadb shell getprop ro.build.version.release\nadb shell getprop ro.build.version.security_patch\n\n# Backup the current boot image before flashing anything\n# (use the official ROM/factory image for your exact build)",
+            "KernelSU ve APatch sürümleri belirli çekirdek aralıklarını destekler; indirdiğin imajın cihazının çekirdek sürümüyle eşleştiğini resmi sürüm notlarından doğrula.",
+            "KernelSU and APatch releases support specific kernel ranges; verify from the official release notes that the image you download matches your device's kernel version."
+          ),
+          callout(
+            "info",
+            "KernelSU mu Magisk mi?",
+            "KernelSU or Magisk?",
+            "Cihazının ROM'u için resmi KernelSU çekirdeği varsa ve Zygisk tabanlı modüllere ihtiyacın yoksa KernelSU daha temiz bir yapı sunabilir. En geniş modül uyumluluğu ve dokümantasyon için Magisk hâlâ en güvenli başlangıçtır. APatch'i yalnızca resmi destek ve yeterli topluluk geri bildirimi varsa dene.",
+            "If an official KernelSU kernel exists for your ROM and you do not need Zygisk-based modules, KernelSU may offer a cleaner setup. For the widest module compatibility and documentation, Magisk remains the safest starting point. Try APatch only when there is official support and enough community feedback."
+          )
+        ]
+      ),
+      section(
+        "root-gizleme",
+        "lock",
+        "Root gizleme, Play Integrity ve bankacılık uygulamaları",
+        "Root hiding, Play Integrity and banking apps",
+        [
+          p(
+            "Root'lu cihazlarda bankacılık, ödeme, kurumsal ve DRM uygulamaları Google Play Integrity API'sini veya kendi tespit yöntemlerini kullanarak cihazın bütünlüğünü sorgular. Açık önyükleyici, yamalı çekirdek veya root izinleri bu kontrolleri başarısız kılabilir. Magisk'te Zygisk ve DenyList, KernelSU'da ise uygulama bazlı root gizleme ve ek modüller bu tespiti zorlaştırmak için kullanılır; ancak hiçbir yöntem kalıcı olarak garantili değildir ve uygulama güncellemeleriyle bozulabilir.",
+            "On rooted phones banking, payment, enterprise and DRM apps query device integrity via the Google Play Integrity API or their own detection methods. An unlocked bootloader, patched kernel or root permissions can fail these checks. Zygisk and DenyList on Magisk, and per-app root hiding plus extra modules on KernelSU, are used to make detection harder; however no method is permanently guaranteed and app updates can break it."
+          ),
+          table(
+            ["Kontrol / belirti", "Neyi tespit eder?", "Pratik yaklaşım"],
+            ["Check / symptom", "What it detects", "Practical approach"],
+            [
+              ["BASIC integrity", "Temel sistem bütünlüğü ve root izinleri.", "DenyList/Zygisk ile bankacılık uygulamasını root'tan gizle; gerekirse Play Integrity Fix modülünü resmi deposundan değerlendir."],
+              ["DEVICE integrity", "Önyükleyici durumu ve doğrulanmış önyükleme.", "Kilit açıkken genellikle başarısız; root gizleme tek başına yetmez."],
+              ["STRONG integrity", "Donanım destekli anahtar kanıtı ve imzalı sistem.", "Kilit açık cihazlarda çoğu zaman mümkün değil; garanti beklemeyin."],
+              ["Uygulama kendi tespiti", "Root dosyaları, Magisk izleri, modüller, geliştirici ayarları.", "Yalnızca gereken uygulamalara root izni ver; gereksiz modülleri kaldır; uygulamayı DenyList'e ekle."],
+              ["Play Store 'Device is not certified'", "Cihaz sertifikası / GSF kimliği.", "ROM'un GApps sürümünü kullan; ROM notlarında belirtilen kayıt adımlarını izle."]
+            ],
+            [
+              ["BASIC integrity", "Basic system integrity and root permissions.", "Hide the banking app from root with DenyList/Zygisk; if needed evaluate a Play Integrity Fix module from its official repository."],
+              ["DEVICE integrity", "Bootloader state and verified boot.", "Usually fails while unlocked; root hiding alone is not enough."],
+              ["STRONG integrity", "Hardware-backed key attestation and signed system.", "Often impossible on unlocked devices; do not expect it."],
+              ["App-specific detection", "Root files, Magisk traces, modules, developer settings.", "Grant root only to apps that need it; remove unused modules; add the app to DenyList."],
+              ["Play Store 'Device is not certified'", "Device certification / GSF ID.", "Use the ROM's GApps build; follow registration steps in the ROM notes."]
+            ]
+          ),
+          code(
+            "Root ortamını ve gizleme durumunu kontrol etme",
+            "Checking root environment and hiding status",
+            "# Confirm which root manager is active\nadb shell su -c 'magisk --version'\n\n# List installed Magisk modules (when su is available)\nadb shell su -c 'ls /data/adb/modules'\n\n# Check whether Zygisk is enabled in the Magisk app settings\n# Enable DenyList and add only the apps that must not see root",
+            "Play Integrity Fix gibi modüller Google'ın anahtarlarına ve sürekli değişen imza kurallarına bağlıdır; geliştirici depotsuz sürümleri kullanmayın. Bankacılık ve ödeme için kritikse root'lu cihazı ana cihaz yapmamak en güvenli yoldur.",
+            "Modules such as Play Integrity Fix depend on Google keys and constantly changing attestation rules; avoid builds without a developer repository. If banking and payments are critical, keeping the rooted phone as your main device is not the safest option."
+          ),
+          callout(
+            "warn",
+            "Güvenlik açıklarını 'geçmek' için sahte kimlik kullanmayın",
+            "Do not use fake identities to 'pass' security checks",
+            "Play Integrity'yi aşmak için kullanılan bazı modüller cihaz kimliği veya anahtar taklidi yapar ve hesap kısıtlamasına yol açabilir. Bankacılık uygulamalarının kullanım şartlarını ihlal etmeyin; mümkünse hassas işlemleri rootsuz bir cihazda veya resmi web kanallarında yapın.",
+            "Some modules used to bypass Play Integrity spoof device identities or keys and can lead to account restrictions. Do not violate banking app terms of service; where possible perform sensitive operations on a root-free device or through official web channels."
+          )
+        ]
+      ),
+      section(
+        "moduller",
+        "package",
+        "Systemless modüller, LSPosed ve modül hijyeni",
+        "Systemless modules, LSPosed and module hygiene",
+        [
+          p(
+            "Modüller root çerçevesinin en güçlü ve en riskli parçasıdır. Magisk modülleri sistem dosyalarını değiştirmeden ekleme yapar; bir modülü kaldırdığınızda değişiklikler büyük ölçüde geri alınır. LSPosed ise Zygisk üzerinden çalışan bir Xposed çerçevesidir ve uygulamaların davranışını kanca (hook) ile değiştiren modüller çalıştırır. KernelSU'da modül desteği vardır; Zygisk tabanlı modüller için ZygiskNext gibi ek bir uyumluluk modülü gerekebilir. Her modül sistemin tamamına erişebileceği için kaynağı doğrulanmamış hiçbir ZIP'i yüklemeyin.",
+            "Modules are the most powerful and riskiest part of a root framework. Magisk modules overlay changes without modifying system files; removing a module largely reverts its changes. LSPosed is an Xposed framework running through Zygisk that runs modules hooking app behaviour. KernelSU supports modules; Zygisk-based modules may need an extra compatibility module such as ZygiskNext. Because every module can access the whole system, never install a ZIP whose source you cannot verify."
+          ),
+          table(
+            ["Modül / araç", "Ne işe yarar?", "Kaynak / not"],
+            ["Module / tool", "What it does", "Source / note"],
+            [
+              ["Play Integrity Fix", "Play Integrity kontrolü için temel/cihaz bütünlüğü düzeltmeleri sunar.", "Resmi GitHub deposundan indir; sık güncellenir, kırılabilir."],
+              ["LSPosed", "Zygisk üzerinden Xposed modüllerini çalıştırır.", "Resmi GitHub deposu (LSPosed/LSPosed); Android sürümüyle uyumluluğu kontrol et."],
+              ["Shamiko / root gizleme", "DenyList dışında ek root gizleme katmanı sağlar.", "Yalnızca resmi depo; bankacılık tespitini tamamen engellemez."],
+              ["Systemless hosts", "Reklam engelleme için hosts dosyasını sistemless günceller.", "AdAway gibi açık kaynak uygulamalarla birlikte kullanılır."],
+              ["AccA / pil koruma", "Pil şarjını belirli aralıkta tutmaya yardımcı olur.", "Cihaz ve çekirdek desteğini kontrol et."],
+              ["ZygiskNext / uyumluluk", "KernelSU/APatch altında Zygisk modüllerini çalıştırmak için.", "Resmi deposundan; yalnızca gerekiyorsa kur."]
+            ],
+            [
+              ["Play Integrity Fix", "Provides basic/device integrity fixes for Play Integrity checks.", "Install from the official GitHub repository; updates frequently and can break."],
+              ["LSPosed", "Runs Xposed modules through Zygisk.", "Official GitHub repository (LSPosed/LSPosed); check Android version compatibility."],
+              ["Shamiko / root hiding", "Adds an extra root hiding layer beyond DenyList.", "Official repo only; does not fully defeat banking detection."],
+              ["Systemless hosts", "Updates the hosts file systemlessly for ad blocking.", "Used with open-source apps such as AdAway."],
+              ["AccA / battery care", "Helps keep charging within a set range.", "Check device and kernel support."],
+              ["ZygiskNext / compatibility", "Runs Zygisk modules under KernelSU/APatch.", "From its official repository; install only if needed."]
+            ]
+          ),
+          code(
+            "Modül listesini inceleme ve bir modülü devre dışı bırakma",
+            "Listing modules and disabling a module",
+            "# List installed module folders (requires root)\nadb shell su -c 'ls /data/adb/modules'\n\n# A module folder can contain a disable flag to turn it off safely\n# adb shell su -c 'touch /data/adb/modules/<module-id>/disable'\n\n# Reboot to apply the change\nadb reboot",
+            "Modül kaynaklı açılış döngüsünde telefonu kurtarmak için modülleri devre dışı bırakmak gerekir. Dosya yolları ve komutlar Magisk sürümüne göre değişebilir; önce resmi belgeyi okuyun.",
+            "Disabling modules is needed to recover from a module-caused boot loop. File paths and commands may vary by Magisk version; read the official documentation first."
+          ),
+          callout(
+            "warn",
+            "Modül hijyeni",
+            "Module hygiene",
+            "Aynı anda onlarca modül kurmak çakışmalara, pil tüketimine ve gizlilik sızıntılarına yol açar. Her modül için neden gerekli olduğunu yaz; kullanmadığın modülleri kaldır. Özellikle 'root gizleme', 'hızlandırma' veya 'pil iyileştirme' vaat eden kaynağı belirsiz modüllerden kaçın.",
+            "Installing dozens of modules at once causes conflicts, battery drain and privacy leaks. Write down why each module is needed and remove unused ones. In particular, avoid untrusted modules promising 'root hiding', 'speed boosts' or 'battery improvements'."
+          )
+        ]
+      ),
+      section(
+        "rom-ozellestirme",
+        "palette",
+        "Sitedeki 16 ROM'da özelleştirme seçenekleri ve root notları",
+        "Customisation options and root notes across all 16 ROMs on the site",
+        [
+          p(
+            "Root'a başlamadan önce ROM'un kendi ayarlarında nelerin zaten mümkün olduğunu görmek çoğu zaman daha güvenlidir. Aşağıdaki tablo her ROM'un öne çıkan özelleştirme alanını ve root ile ilgili temel notunu özetler. Ayrıntılı kurulum, GApps/vanilla seçimi ve sorun giderme için her ROM'un kendi kurulum rehberini kullan.",
+            "Before starting with root, check what is already possible in the ROM's own settings, which is often safer. The table below summarises each ROM's main customisation area and a basic root note. Use each ROM's dedicated installation guide for detailed setup, GApps/vanilla choice and troubleshooting."
+          ),
+          table(
+            ["ROM", "Öne çıkan özelleştirme", "Root / modül notu"],
+            ["ROM", "Main customisation", "Root / module note"],
+            [
+              ["LineageOS", "Sade AOSP deneyimi, tema ve arayüz ayarları, haftalık/aylık güncellemeler.", "Magisk yamalı boot imajı yaygındır; vanilla olduğu için modül seçimine dikkat."],
+              ["GrapheneOS", "Minimal ayarlar; gizlilik ve güvenlik odaklı varsayılanlar.", "Root önerilmez; doğrulanmış önyükleme ve yeniden kilitli önyükleyici modelini zayıflatır."],
+              ["CalyxOS", "microG tercihi, gizlilik göstergeleri ve sade arayüz.", "Resmi root desteği yok; çoğu cihazda önyükleyici açık kalır."],
+              ["/e/OS", "microG, App Lounge, gizlilik göstergeleri ve izleyici engelleme.", "Root resmi olarak desteklenmez; günlük kullanım için önerilmez."],
+              ["PixelOS", "Pixel launcher, Material You, Pixel kamera özellikleri.", "Magisk ile köklenebilir; OTA sonrası yamalı önyükleme imajı yeniden gerekir."],
+              ["crDroid", "Durum çubuğu, hızlı ayarlar, kilit ekranı, jestler ve performans profilleri.", "Magisk/KernelSU modülleri yaygın; özelleştirme ayarları çakışmasın diye az modül kullan."],
+              ["Evolution X", "Evolver menüsü: saat, pil, bildirim, tema, oyun ayarları.", "Temiz kurulum sonrası root; OTA öncesi stok imajı geri yükle."],
+              ["DerpFest", "Pixel deneyimi + ek özelleştirmeler ve oyun araçları.", "Modül uyumluluğu ROM sürümüne bağlı; önce güncel sürümü kontrol et."],
+              ["Project Elixir", "Elixir ayarları: tema, saat, bildirim, hareket.", "Root mümkün; firmware ve ROM sürümüyle uyumlu boot imajı kullan."],
+              ["AlphaDroid", "Material You, renk paleti ve tema seçenekleri.", "GApps/vanilla varyantına göre root adımları değişir; doğru boot imajını al."],
+              ["RisingOS Revived", "Yoğun arayüz ayarları, animasyonlar ve oyun araçları.", "Modüller kararsızlığı artırabilir; tek tek ekle ve güvenli modu bil."],
+              ["VoltageOS", "Sade Pixel benzeri özellikler ve gizlilik/güvenlik yamaları.", "Vanilla; root gizleme ihtiyacı GApps yoksa daha az, bankacılık yine de riskli."],
+              ["Nameless AOSP", "Pixel arayüzü ve OnePlus kamera desteği (arşiv).", "Eski Android 14 tabanı; modern root modülleri uyumsuz olabilir."],
+              ["Infinity-X", "Tema motoru, oyun ayarları ve geniş özelleştirme.", "Modül eklemeden önce ROM'un kendi oyun/tema ayarlarını dene."],
+              ["OmniROM", "Sade AOSP ve temel özelleştirmeler.", "Hafif yapı; gereksiz modüllerden kaçın, güncelleme temposunu takip et."],
+              ["iodéOS", "Yerleşik reklam/izleyici engelleyici ve gizlilik ayarları.", "Root resmi olarak desteklenmez; engelleyiciyi bozacak modüllerden kaçın."]
+            ],
+            [
+              ["LineageOS", "Minimal AOSP experience, theme and interface settings, weekly/monthly updates.", "Magisk-patched boot image is common; be careful with module choice on vanilla."],
+              ["GrapheneOS", "Minimal settings; privacy and security focused defaults.", "Root is discouraged; weakens verified boot and re-locked bootloader model."],
+              ["CalyxOS", "microG choice, privacy indicators and a clean interface.", "No official root support; bootloader stays unlocked on most devices."],
+              ["/e/OS", "microG, App Lounge, privacy indicators and tracker blocking.", "Root is not officially supported; not recommended for daily use."],
+              ["PixelOS", "Pixel launcher, Material You, Pixel camera features.", "Can be rooted with Magisk; patched boot image is needed again after OTA."],
+              ["crDroid", "Status bar, quick settings, lock screen, gestures and performance profiles.", "Magisk/KernelSU modules are common; use few modules to avoid settings conflicts."],
+              ["Evolution X", "Evolver menu: clock, battery, notifications, theme, gaming settings.", "Root after a clean install; restore stock image before OTA."],
+              ["DerpFest", "Pixel experience plus extra customisations and gaming tools.", "Module compatibility depends on ROM version; check the current build first."],
+              ["Project Elixir", "Elixir settings: theme, clock, notification, gestures.", "Root is possible; use a boot image matching firmware and ROM version."],
+              ["AlphaDroid", "Material You, colour palette and theme options.", "Root steps differ by GApps/vanilla variant; get the right boot image."],
+              ["RisingOS Revived", "Heavy interface settings, animations and gaming tools.", "Modules may increase instability; add one at a time and know safe mode."],
+              ["VoltageOS", "Clean Pixel-like features and privacy/security patches.", "Vanilla; less need for root hiding without GApps, but banking is still at risk."],
+              ["Nameless AOSP", "Pixel interface and OnePlus camera support (archived).", "Old Android 14 base; modern root modules may be incompatible."],
+              ["Infinity-X", "Theme engine, gaming settings and broad customisation.", "Try the ROM's own gaming/theme settings before adding modules."],
+              ["OmniROM", "Minimal AOSP and basic customisations.", "Lightweight base; avoid unnecessary modules and track update cadence."],
+              ["iodéOS", "Built-in ad/tracker blocker and privacy settings.", "Root is not officially supported; avoid modules that break the blocker."]
+            ]
+          ),
+          p(
+            "Özelleştirmenin büyük kısmı root olmadan ROM ayarlarından yapılabilir: crDroid, Evolution X, RisingOS, Project Elixir, AlphaDroid ve Infinity-X'te arayüz, renk, animasyon ve oyun seçenekleri zaten geniştir. Root'u daha çok sistem seviyesinde konfor (reklam engelleme, yedekleme, otomasyon, tema kancaları) için düşünün. GrapheneOS gibi güvenlik odaklı ROM'larda ise özelleştirme ihtiyacını ROM dışına taşımadan, modül eklemeden çözmek daha sağlıklıdır.",
+            "Most customisation is available in ROM settings without root: crDroid, Evolution X, RisingOS, Project Elixir, AlphaDroid and Infinity-X already offer broad interface, colour, animation and gaming options. Think of root for system-level conveniences (ad blocking, backups, automation, theme hooks). On security-focused ROMs such as GrapheneOS it is healthier to satisfy customisation needs without adding modules outside the ROM."
+          ),
+          links("ROM kurulum rehberleri", "ROM installation guides", [
+            romLink("lineageos", "LineageOS", "Lineage Recovery ve sideload adımları.", "Lineage Recovery and sideload steps."),
+            romLink("grapheneos", "GrapheneOS", "Web yükleyici, sandboxed Play ve yeniden kilitleme.", "Web installer, sandboxed Play and re-locking."),
+            romLink("calyxos", "CalyxOS", "device-flasher, microG ve OTA.", "device-flasher, microG and OTA."),
+            romLink("eos", "/e/OS", "Easy Installer, microG ve App Lounge.", "Easy Installer, microG and App Lounge."),
+            romLink("pixelos", "PixelOS", "Recovery, firmware ve Pixel özellikleri.", "Recovery, firmware and Pixel features."),
+            romLink("crdroid", "crDroid", "Varyant seçimi ve özelleştirme ayarları.", "Variant choice and customisation settings."),
+            romLink("evolutionx", "Evolution X", "Temiz kurulum ve Evolver menüsü.", "Clean install and Evolver menu."),
+            romLink("derpfest", "DerpFest", "Cihaz varyantı ve Pixel özellikleri.", "Device variant and Pixel features."),
+            romLink("projectelixir", "Project Elixir", "Firmware, recovery ve Elixir ayarları.", "Firmware, recovery and Elixir settings."),
+            romLink("alphadroid", "AlphaDroid", "GApps/vanilla varyantı ve Material You.", "GApps/vanilla variant and Material You."),
+            romLink("risingos", "RisingOS Revived", "Stabilite notları ve oyun araçları.", "Stability notes and gaming tools."),
+            romLink("voltageos", "VoltageOS", "Google'sız kurulum ve SourceForge derlemesi.", "De-Googled install and SourceForge build."),
+            romLink("nameless", "Nameless AOSP", "Arşiv derlemesi ve risk uyarıları.", "Archived build and risk warnings."),
+            romLink("infinityx", "Infinity-X", "Tema motoru, varyant ve oyun ayarları.", "Theme engine, variant and gaming settings."),
+            romLink("omnirom", "OmniROM", "Vanilla kurulum ve güncelleme uyarısı.", "Vanilla install and update warning."),
+            romLink("iodeos", "iodéOS", "Engelleyici ve gizlilik ayarları.", "Blocker and privacy settings.")
+          ])
+        ]
+      ),
+      section(
+        "sistem-araclari",
+        "layout-dashboard",
+        "Root'lu telefon için açık kaynak araçlar ve otomasyon",
+        "Open-source tools and automation for a rooted phone",
+        [
+          p(
+            "Root'lu bir telefonu verimli kullanmanın yolu mümkün olduğunca az sayıda güvenilir araç kullanmaktır. F-Droid ve resmi GitHub depoları açık kaynak uygulamalar için güvenli kaynaklardır. Aşağıdaki tablo yaygın ihtiyaçları açık kaynak araçlarla eşleştirir; her aracın kendi izin ve güvenlik modelini okumadan kurmayın.",
+            "The way to use a rooted phone effectively is to rely on as few trusted tools as possible. F-Droid and official GitHub repositories are safer sources for open-source apps. The table below maps common needs to open-source tools; read each tool's permission and security model before installing."
+          ),
+          table(
+            ["İhtiyaç", "Açık kaynak araç / yöntem", "Not"],
+            ["Need", "Open-source tool / method", "Note"],
+            [
+              ["Terminal ve komut satırı", "Termux (F-Droid veya GitHub)", "Root komutlarını dikkatle çalıştır; kaynağı doğrulanmamış komut dosyalarını çalıştırma."],
+              ["Uygulama ve izin yönetimi", "App Manager, Shizuku", "Shizuku ADB veya root ile ayrıcalıklı API erişimi sağlar; root gerektirmeyen çözümler için idealdir."],
+              ["Reklam ve izleyici engelleme", "AdAway, RethinkDNS", "Systemless hosts modülü veya yerel VPN ile çalışır; bankacılık uygulamalarını etkilemediğini test et."],
+              ["Yedekleme", "Neo Backup, Seedvault (ROM desteğine bağlı)", "Uygulama verilerini yedekler; yedeği şifreli sakla."],
+              ["Uygulama güncellemeleri", "Obtainium, F-Droid, Aurora Store", "Yalnızca resmi kaynaklardan güncelleme takibi yap."],
+              ["Sistem bilgisi ve süreçler", "Termux + top/htop, Sysinfo uygulamaları", "Gereksiz arka plan servislerini tespit et."]
+            ],
+            [
+              ["Terminal and command line", "Termux (F-Droid or GitHub)", "Run root commands carefully; never execute scripts of unknown origin."],
+              ["App and permission management", "App Manager, Shizuku", "Shizuku grants privileged API access via ADB or root; ideal for root-free workflows."],
+              ["Ad and tracker blocking", "AdAway, RethinkDNS", "Works via systemless hosts or local VPN; test that banking apps are unaffected."],
+              ["Backup", "Neo Backup, Seedvault (ROM-dependent)", "Backs up app data; store the backup encrypted."],
+              ["App updates", "Obtainium, F-Droid, Aurora Store", "Track updates only from official sources."],
+              ["System info and processes", "Termux + top/htop, Sysinfo apps", "Identify unnecessary background services."]
+            ]
+          ),
+          code(
+            "Termux ile temel sistem kontrolü",
+            "Basic system inspection with Termux",
+            "# On the phone inside Termux (root prompt is granted by the root manager)\nsu -c 'id'\nsu -c 'df -h'\nsu -c 'ps -A | head -40'\n\n# List active wake locks and battery-related info via Android tools\nadb shell dumpsys batterystats | head -60",
+            "Termux'a root izni verirken yalnızca güvendiğin komutları çalıştır. İnternetten kopyalanan 'hızlandırma' veya 'pil' betikleri sistem dosyalarını değiştirebilir.",
+            "Only run commands you trust when granting root to Termux. 'Speed' or 'battery' scripts copied from the internet can modify system files."
+          ),
+          callout(
+            "tip",
+            "Shizuku ile rootsuz çözümleri deneyin",
+            "Try root-free options with Shizuku",
+            "Sadece izin yönetimi, uygulama devre dışı bırakma veya ADB tabanlı bazı araçlar için root gerekmez; Shizuku bilgisayardan ADB ile başlatılarak bu yetenekleri rootsuz sunabilir. Önce bu yolu denemek cihazınızın güvenlik bütünlüğünü korur.",
+            "Some tools for permission management, disabling apps or ADB-based automation do not need root; Shizuku started via ADB from a computer can provide these capabilities without root. Trying this path first preserves your device's security integrity."
+          )
+        ]
+      ),
+      section(
+        "performans-pil",
+        "zap",
+        "Performans ve pil: ayarlar, profiller ve çekirdek ince ayarları",
+        "Performance and battery: settings, profiles and kernel tuning",
+        [
+          p(
+            "Root'lu cihazlarda performans ve pil süresini iyileştirmek için önce ROM'un kendi ayarlarını kullanın: crDroid ve Evolution X performans profilleri, RisingOS ve Infinity-X oyun araçları, Android'in pil tasarrufu ve uygulama uyku ayarları. Çekirdek yöneticileriyle hız aşırtma (overclock), CPU governor veya grafik ayarlarını değiştirmek ısı ve kararsızlık riskini artırır; özellikle günlük kullanılan cihazda küçük adımlarla ilerleyin.",
+            "To improve performance and battery life on a rooted phone, start with the ROM's own settings: performance profiles in crDroid and Evolution X, gaming tools in RisingOS and Infinity-X, and Android's battery saver and app standby settings. Changing overclocking, CPU governors or GPU settings through kernel managers increases heat and instability risk; proceed in small steps, especially on a daily device."
+          ),
+          table(
+            ["Amaç", "Güvenli yaklaşım", "Riskli / kaçınılması gereken"],
+            ["Goal", "Safer approach", "Risky / avoid"],
+            [
+              ["Daha uzun pil ömrü", "Uygulama uyku ayarları, gereksiz servisleri kapatma, düşük güç modu.", "Agresif governor değişiklikleri, bilinmeyen 'pil sihri' modülleri."],
+              ["Oyun performansı", "ROM'un oyun modu, dokunma hassasiyeti ve animasyon ölçeği ayarları.", "Kalıcı hız aşırtma, voltaj değişiklikleri, kaynağı belirsiz tweak modülleri."],
+              ["Isı kontrolü", "Şarj sırasında oyun oynamamak, kılıfı çıkarmak, çekirdek termal profilleri.", "Termal korumayı devre dışı bırakan modüller."],
+              ["Depolama alanı", "Uygulama önbelleğini temizleme, yedek alıp eski dosyaları silme.", "Sistem bölümlerine rastgele dosya yazan betikler."]
+            ],
+            [
+              ["Longer battery life", "App standby settings, disabling unused services, power saving mode.", "Aggressive governor changes, unknown 'battery magic' modules."],
+              ["Gaming performance", "ROM gaming mode, touch sensitivity and animation scale settings.", "Permanent overclocking, voltage changes, untrusted tweak modules."],
+              ["Thermal control", "Avoid gaming while charging, remove the case, kernel thermal profiles.", "Modules that disable thermal protection."],
+              ["Storage space", "Clear app caches, back up and delete old files.", "Scripts that write random files to system partitions."]
+            ]
+          ),
+          callout(
+            "warn",
+            "Kararlılık önce gelir",
+            "Stability comes first",
+            "Herhangi bir performans ayarı telefonu kararsız hale getiriyorsa hemen geri alın. Günlük kullanılan cihazda 'en hızlı' ayarlar yerine kararlı ve öngörülebilir ayarları tercih edin. Çekirdek değiştirdiyseniz orijinal boot imajını saklayın.",
+            "Revert any performance setting that makes the phone unstable immediately. On a daily device prefer stable and predictable settings over the 'fastest' ones. If you changed the kernel, keep the original boot image."
+          )
+        ]
+      ),
+      section(
+        "gizlilik-guvenlik",
+        "shield-check",
+        "Root'lu cihazı sertleştirme ve güvenlik dengesi",
+        "Hardening a rooted phone and the security balance",
+        [
+          p(
+            "Root'lu bir telefon otomatik olarak daha az güvenli değildir; ancak saldırı yüzeyi daha geniştir. Güvenliği korumak için modül sayısını sınırlayın, her uygulamaya root izni vermeyin, root yöneticisinde izinleri düzenli gözden geçirin ve ROM güncellemelerini geciktirmeyin. Bankacılık, kurumsal e-posta ve kimlik doğrulama uygulamaları gibi hassas uygulamalarda root'u mümkünse hiç etkinleştirmeyin veya bu işlemleri rootsuz bir cihazda yapın.",
+            "A rooted phone is not automatically less secure, but the attack surface is wider. To keep security, limit the number of modules, do not grant root to every app, review permissions in the root manager regularly and do not delay ROM updates. For sensitive apps such as banking, enterprise email and identity, avoid enabling root for them where possible or perform those operations on a root-free device."
+          ),
+          checklist([
+            ["Root izni yalnızca gerçekten ihtiyaç duyan uygulamalara verildi.", "Root access is granted only to apps that genuinely need it."],
+            ["Tüm modüller resmi kaynaklardan kuruldu ve güncel.", "All modules are installed from official sources and kept up to date."],
+            ["Ekran kilidi, biyometri ve SIM PIN'i etkin; cihaz bulma açık.", "Screen lock, biometrics and SIM PIN are enabled; device finding is on."],
+            ["Banka ve kimlik uygulamaları için rootsuz alternatif planlandı.", "A root-free alternative is planned for banking and identity apps."],
+            ["Yedekler şifreli ve düzenli alınıyor.", "Backups are encrypted and taken regularly."],
+            ["ROM ve güvenlik yamaları düzenli kontrol ediliyor.", "ROM and security patches are checked regularly."]
+          ]),
+          p(
+            "Gizlilik açısından da aynı ilke geçerlidir: gereksiz izinler, arka plan erişimi ve reklam kimliği gibi ayarlar root'tan bağımsız olarak gözden geçirilmelidir. PickFOSS'un gizlilik ve güvenlik rehberi izin yönetimi, ağ güvenliği, hesap koruması ve yedekleme konularını ayrıntılı ele alır; root rehberi bu temelin üzerine eklenen ileri seviye bir katmandır.",
+            "The same principle applies to privacy: unnecessary permissions, background access and advertising ID settings should be reviewed independently of root. PickFOSS's privacy and security guide covers permission management, network security, account protection and backups in detail; the root guide is an advanced layer on top of that foundation."
+          ),
+          links("Gizlilik ve güvenlik rehberleri", "Privacy and security guides", [
+            pageLink(
+              "article",
+              "privacy-and-security-guide",
+              "Gizlilik ve güvenlik rehberi",
+              "Privacy and security guide",
+              "Tehdit modeli, izinler, ağ ve hesap güvenliği.",
+              "Threat modelling, permissions, network and account security."
+            ),
+            pageLink(
+              "article",
+              "opsec-and-digital-privacy-guide",
+              "OpSec ve dijital mahremiyet rehberi",
+              "OpSec and digital privacy guide",
+              "İz bırakmadan çalışma ve hesap ayrımı.",
+              "Low-footprint operations and account separation."
+            ),
+            pageLink(
+              "article",
+              "free-your-phone-android-guide",
+              "Telefonunu özgürleştir: güvenlik bölümü",
+              "Free your phone: security section",
+              "Play Integrity, bankacılık ve günlük güvenlik alışkanlıkları.",
+              "Play Integrity, banking and everyday security habits."
+            )
+          ])
+        ]
+      ),
+      section(
+        "yedekleme-geri-donus",
+        "archive",
+        "Yedekleme, geri alma ve root'u kaldırma",
+        "Backup, rollback and removing root",
+        [
+          p(
+            "Root'lu cihazda yedekleme olmadan ileri gitmek risklidir. Kurduğun ROM'un orijinal boot/init_boot imajını, Magisk uninstaller ZIP'ini veya KernelSU/APatch için stok önyükleme imajını hazırda tut. Uygulama verileri için root destekli yedekleme araçları (örneğin Neo Backup) veya ROM'un destekliyorsa Seedvault kullanılabilir; ancak her aracın yedeği doğrulanmış ve şifreli bir konumda saklanmalıdır.",
+            "Advancing with a rooted phone without backups is risky. Keep the ROM's original boot/init_boot image, the Magisk uninstaller ZIP or the stock boot image for KernelSU/APatch ready. Root-capable backup tools (such as Neo Backup) or Seedvault if your ROM supports it can back up app data; however every backup should be stored in a verified, encrypted location."
+          ),
+          code(
+            "Orijinal önyükleme imajını yedekleme ve stok imaja dönme",
+            "Backing up the original boot image and returning to stock",
+            "# Save the original boot/init_boot image before flashing a patched one\nmkdir -p stock-backup\n# Copy the boot.img / init_boot.img extracted from your ROM or factory image here\nls -l stock-backup/\n\n# To remove root and return to the stock boot image\nadb reboot bootloader\nfastboot devices\nfastboot flash boot stock-backup/boot.img\n# fastboot flash init_boot stock-backup/init_boot.img   (if your device uses init_boot)\nfastboot reboot",
+            "fastboot flash init_boot komutu yalnızca cihazınız init_boot kullanıyorsa geçerlidir. Magisk'i kaldırmadan önce Magisk uygulamasından 'Complete Uninstall' seçeneğiyle uninstaller ZIP'ini de kullanabilirsiniz; yöntemi resmi belgeden doğrulayın.",
+            "The fastboot flash init_boot command applies only if your device uses init_boot. You can also use the uninstaller ZIP via the Magisk app's Complete Uninstall option; verify the method in the official documentation."
+          ),
+          p(
+            "ROM güncellemelerinden önce root'u geri almak ve sonra yeniden uygulamak en güvenli yoldur. Magisk kurulu bir cihazda OTA öncesi Restore Images, güncelleme sonrası ise boş slota Install to Inactive Slot adımlarını izleyin. KernelSU ve APatch'te güncelleme önyüklemeyi veya çekirdeği değiştireceği için güncelleme sonrası root'un korunup korunmadığını kontrol edin; gerekirse resmi kurulum adımlarını yineleyin.",
+            "Removing root before ROM updates and re-applying it afterwards is safest. On a Magisk device follow Restore Images before the OTA and Install to Inactive Slot after it. With KernelSU and APatch the update may replace the boot or kernel image, so check whether root survives the update and repeat the official steps if necessary."
+          ),
+          callout(
+            "warn",
+            "Yedekleri test edin",
+            "Test your backups",
+            "Hiç açılmamış bir yedek yedek değildir. Önemli verilerin bir kısmını yedekten geri yükleyerek çalıştığını doğrulayın. Özellikle 2FA uygulaması yedekleri olmadan hesap kurtarma süreci günler sürebilir.",
+            "An untested backup is not a backup. Restore a small part of your important data to confirm it works. Account recovery without 2FA app backups can take days."
+          )
+        ]
+      ),
+      section(
+        "sorun-giderme",
+        "alert-circle",
+        "Sorun giderme: bootloop, modül çakışması ve güncelleme sonrası root",
+        "Troubleshooting: bootloop, module conflicts and root after updates",
+        [
+          p(
+            "Root ve modül denemelerinde en sık sorun açılış döngüsü, uygulama çökmeleri ve Play Integrity hatalarıdır. Telefon açılmıyorsa son eklediğiniz modülü hatırlayın; çoğu durumda sorunlu modülü devre dışı bırakmak veya kaldırmak yeterlidir. Cihazı kurtarma moduna alıp ADB ile modül bayrağı ekleyebilir ya da stok önyükleme imajına dönebilirsiniz.",
+            "The most common issues when testing root and modules are boot loops, app crashes and Play Integrity errors. If the phone will not boot, recall the last module you added; disabling or removing the problematic module is often enough. You can boot into recovery and add a module disable flag via ADB or return to the stock boot image."
+          ),
+          table(
+            ["Belirti", "Olası neden", "İlk deneme"],
+            ["Symptom", "Likely cause", "First thing to try"],
+            [
+              ["Modülden sonra bootloop", "Uyumsuz veya çakışan modül.", "Kurtarma/ADB ile modül klasörüne disable bayrağı koy veya modülleri kaldır."],
+              ["Güncellemeden sonra root yok", "OTA stok önyükleme imajını geri yazdı.", "Magisk ile boş slota yeniden yamala veya resmi root adımını yinele."],
+              ["Play Integrity başarısız", "Açık önyükleyici, root izleri veya modül.", "DenyList/Zygisk yapılandır; güncel Play Integrity Fix sürümünü resmi depodan kontrol et."],
+              ["Uygulama açılmıyor / çöküyor", "Modül veya LSPosed kancası uyumsuz.", "Sorunlu uygulamaya ait kancaları kapat; güncellemeyi geri al."],
+              ["Sistem yavaş / pil tükeniyor", "Fazla modül veya arka plan servisi.", "Modülleri tek tek kapatıp pil istatistiklerini incele."]
+            ],
+            [
+              ["Bootloop after a module", "Incompatible or conflicting module.", "Add a disable flag to the module folder via recovery/ADB or remove modules."],
+              ["No root after an update", "OTA rewrote the stock boot image.", "Re-patch the inactive slot with Magisk or repeat the official root step."],
+              ["Play Integrity fails", "Unlocked bootloader, root traces or a module.", "Configure DenyList/Zygisk; check the current Play Integrity Fix release from its official repo."],
+              ["App will not open / crashes", "Incompatible module or LSPosed hook.", "Disable hooks for that app; roll back the update."],
+              ["System slow / battery drain", "Too many modules or background services.", "Disable modules one by one and inspect battery statistics."]
+            ]
+          ),
+          code(
+            "Kurtarma modunda modülleri devre dışı bırakma",
+            "Disabling modules in recovery",
+            "# Boot into recovery and enable ADB sideload/shell as needed\nadb devices\n\n# Mount /data in recovery, then create a disable flag for a module\n# adb shell touch /data/adb/modules/<module-id>/disable\n\n# Alternatively, remove all modules from a root shell\n# adb shell su -c 'magisk --remove-modules'\n\n# Reboot the phone after the change\nadb reboot",
+            "Komut yolları ve bayraklar root çözümüne ve sürüme göre değişebilir; önce Magisk/KernelSU/APatch resmi belgelerini okuyun. /data bağlı değilse kurtarma menüsündeki Mount seçeneğini kullanın.",
+            "Command paths and flags can vary by root solution and version; read the official Magisk/KernelSU/APatch documentation first. If /data is not mounted use the Mount option in recovery."
+          ),
+          callout(
+            "warn",
+            "Kurtarma seçeneklerinizi önceden öğrenin",
+            "Learn your recovery options in advance",
+            "Telefon açılmadığında hangi tuş kombinasyonunun kurtarma veya fastboot moduna girdiğini ve stok boot imajınızın nerede olduğunu önceden bilin. Panik anında yanlış dosya yazmak durumu kötüleştirir.",
+            "Before your phone fails to boot, know which key combination enters recovery or fastboot mode and where your stock boot image is stored. Flashing the wrong file in a panic makes things worse."
+          )
+        ]
+      ),
+      section(
+        "video-resources",
+        "clapperboard",
+        "Videolu kaynaklar ve rehberler",
+        "Video sources and guides",
+        [
+          p(
+            "Aşağıdaki iki ana video İngilizce olarak Magisk ile root atmayı ve modül ekosistemini anlatır. Ek videolar bölümünde Türkçe iki kaynak yer alır: Yusuf İpek Magisk kurulumunu adım adım gösterir, Tek Bilgin ise Magisk ayarları, root gizleme ve kurulum sonrası kontrolleri ele alır. Videolardaki cihaz ve sürümler örnektir; kendi cihazının boot imajını ve ROM sürümünü kullan.",
+            "The two main videos below cover rooting with Magisk and the module ecosystem in English. The extra-videos section adds two Turkish resources: Yusuf İpek demonstrates a step-by-step Magisk installation, and Tek Bilgin covers Magisk settings, root hiding and post-install checks. Devices and versions in videos are examples; use your own device's boot image and ROM version."
+          ),
+          videos("", "", "", "", [
+            video(
+              "B9bFYxaUsFc",
+              "How To Root Any Android Phone Safely | Android 14, 15, 16 | Install Magisk",
+              "How To Root Any Android Phone Safely | Android 14, 15, 16 | Install Magisk",
+              "Tech Jarves (İngilizce)",
+              "Tech Jarves (English)",
+              "Önyükleyici kilidi, boot imajını Magisk ile yamalama, tek/çift slot fastboot yüklemesi ve root doğrulamasını adım adım gösterir.",
+              "Shows bootloader unlock, patching the boot image with Magisk, single/dual-slot fastboot flashing and root verification step by step."
+            ),
+            video(
+              "9g5buXmkXr0",
+              "Magisk Modules/KernelSU Modules: All Modules are here | 2024 Edition",
+              "Magisk Modules/KernelSU Modules: All Modules are here | 2024 Edition",
+              "Everything Android (İngilizce)",
+              "Everything Android (English)",
+              "Magisk ve KernelSU modüllerinin ne yaptığını ve popüler modül kategorilerini tanıtır; modül seçerken kaynağı doğrulamanın önemini hatırlatır.",
+              "Introduces what Magisk and KernelSU modules do and popular module categories; reminds viewers to verify module sources."
+            )
+          ]),
+          videos(
+            "Ek videolar",
+            "Extra videos",
+            "Türkçe iki ek kaynak: Yusuf İpek Magisk ile root atmayı ve root gizlemeyi anlatır; Tek Bilgin Magisk ayarları ve kurulum sonrası kontrolleri ele alır.",
+            "Two extra Turkish resources: Yusuf İpek explains rooting and root hiding with Magisk; Tek Bilgin covers Magisk settings and post-install checks.",
+            [
+              video(
+                "xaiLb68FT-k",
+                "Telefona Nasıl Root Atılır? Magisk Kurulumu",
+                "Telefona Nasıl Root Atılır? Magisk Kurulumu",
+                "Yusuf İpek (Türkçe)",
+                "Yusuf İpek (Turkish)",
+                "Boot imajını Magisk ile yamalama, root atma ve uygulamalardan root'u gizleme adımlarını uygulamalı anlatır.",
+                "Practically demonstrates patching the boot image with Magisk, rooting and hiding root from apps."
+              ),
+              video(
+                "zBIGR64VTyI",
+                "Magisk Hakkında - Ayarlar ve Kurulum Sonrası Kontrol | Root Gizleme Sorunu",
+                "Magisk Hakkında - Ayarlar ve Kurulum Sonrası Kontrol | Root Gizleme Sorunu",
+                "Tek Bilgin (Türkçe)",
+                "Tek Bilgin (Turkish)",
+                "Magisk ayarları, Zygisk/DenyList kullanımı, kurulum sonrası kontroller ve root gizleme sorunlarına değinir.",
+                "Covers Magisk settings, Zygisk/DenyList usage, post-install checks and root hiding issues."
+              )
+            ]
+          )
+        ]
+      ),
+      section(
+        "additional-resources",
+        "link",
+        "Ek kaynaklar ve güvenilir bağlantılar",
+        "Extra resources and trusted links",
+        [
+          p(
+            "Root çözümlerini kurmadan ve modül eklemeden önce aşağıdaki sekiz resmi kaynağı inceleyin. Sürüm notları, bilinen sorunlar ve cihaz uyumluluğu en doğru şekilde projelerin kendi depolarında ve belgelerinde yer alır; üçüncü taraf sitelerden indirilen paketlere güvenmeyin.",
+            "Before installing root solutions or adding modules, review the eight official resources below. Release notes, known issues and device compatibility are most accurate in the projects' own repositories and documentation; do not trust packages downloaded from third-party sites."
+          ),
+          links("", "", [
+            ext("https://github.com/topjohnwu/Magisk", "Magisk (GitHub)", "Resmi kaynak kodu, sürümler ve sorun takibi.", "Official source code, releases and issue tracker."),
+            ext("https://topjohnwu.github.io/Magisk/", "Magisk Documentation", "Kurulum, OTA akışı, modüller ve geliştirici belgeleri.", "Installation, OTA flow, modules and developer documentation."),
+            ext("https://kernelsu.org/", "KernelSU", "Çekirdek tabanlı root, kurulum rehberi ve cihaz uyumluluğu.", "Kernel-based root, installation guide and device compatibility."),
+            ext("https://apatch.dev/", "APatch", "Çekirdek imajı yamalama ve KP tabanlı root belgeleri.", "Kernel image patching and KP-based root documentation."),
+            ext("https://github.com/LSPosed/LSPosed", "LSPosed (GitHub)", "Zygisk tabanlı Xposed çerçevesinin resmi deposu.", "Official repository of the Zygisk-based Xposed framework."),
+            ext("https://developer.android.com/google/play/integrity/overview", "Google Play Integrity API", "Bütünlük kontrollerinin nasıl çalıştığına dair resmi genel bakış.", "Official overview of how integrity checks work."),
+            ext("https://source.android.com/docs/security/features/verifiedboot", "Android Verified Boot", "Doğrulanmış önyükleme ve önyükleyici kilidinin güvenlik modeli.", "Security model of verified boot and bootloader locking."),
+            ext("https://f-droid.org/", "F-Droid", "Root'lu veya rootsuz cihazlar için özgür ve açık kaynak uygulama mağazası.", "Free and open-source app store for rooted or root-free devices.")
+          ])
+        ]
+      )
+    ]
+  };
+
+  LP.data.addArticles([rootGuide]);
+})();

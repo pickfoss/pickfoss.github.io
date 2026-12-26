@@ -166,6 +166,10 @@ for (const entry of sitemapUrls) {
           ["roms", "devices", "chooser", "credits", "apps"].includes(rest[1])) ||
         (rest.length === 3 &&
           ["roms", "devices", "apps"].includes(rest[1]) &&
+          /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rest[2])) ||
+        (rest.length === 4 &&
+          rest[1] === "roms" &&
+          rest[3] === "install" &&
           /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rest[2]));
       if (!okMobile) fail(`invalid mobile path: ${u.pathname}`);
     } else if (rest.length === 1) {
@@ -298,6 +302,9 @@ for (const page of pages) {
         fail(`${page.loc}: JSON-LD graph lacks WebSite/Organization`);
       }
       const expectType = (() => {
+        if (/^(?:\/tr)?\/mobile\/roms\/[^/]+\/install\/$/.test(page.pathname)) {
+          return "Article";
+        }
         if (/^(?:\/tr)?\/mobile\/roms\/[^/]+\/$/.test(page.pathname)) {
           return "SoftwareApplication";
         }

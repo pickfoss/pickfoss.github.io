@@ -34,7 +34,7 @@
   border-radius: 8px;
   background: linear-gradient(145deg, var(--accent), var(--accent-hover));
   color: var(--accent-contrast);
-  box-shadow: 0 2px 6px -2px rgba(15, 107, 99, 0.45);
+  box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .brand-box svg {
@@ -100,6 +100,189 @@
   border-color: var(--border);
   background: var(--surface);
   color: var(--accent-text);
+}
+
+.theme-menu {
+  position: relative;
+  display: flex;
+}
+
+.theme-menu-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  color: var(--text-2);
+}
+
+.theme-menu-btn::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--accent-soft) 0%,
+    color-mix(in srgb, var(--accent-2) 16%, transparent) 52%,
+    transparent 74%
+  );
+  opacity: 0.85;
+  transform: scale(1);
+  animation: themeGlow 4.8s ease-in-out infinite;
+}
+
+.theme-menu-btn .icon {
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+
+.theme-menu-btn:hover,
+.theme-menu-btn[aria-expanded="true"] {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--accent-text);
+}
+
+@keyframes themeGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+.theme-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 70;
+  width: 272px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  animation: themePanelIn 0.14s ease;
+}
+
+.theme-panel[hidden] {
+  display: none;
+}
+
+@keyframes themePanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.theme-panel-title {
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.theme-mode {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.theme-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.theme-mode-btn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.theme-mode-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.theme-mode-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.theme-panel-divider {
+  height: 1px;
+  margin: 14px 0 12px;
+  background: var(--border);
+}
+
+.theme-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.theme-swatch {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  justify-self: center;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.theme-swatch:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.theme-swatch[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.theme-swatch-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 210deg,
+    var(--sw1, var(--accent)) 0 33.333%,
+    var(--sw2, var(--accent-2)) 0 66.666%,
+    var(--sw3, var(--bg)) 0 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
 .lang-switch {
@@ -181,8 +364,8 @@
   border-bottom: 1px solid var(--border);
   background: linear-gradient(
     180deg,
-    rgba(31, 106, 91, 0.07) 0%,
-    rgba(31, 106, 91, 0) 78%
+    color-mix(in srgb, var(--accent) 7%, transparent) 0%,
+    transparent 78%
   );
 }
 
@@ -647,6 +830,13 @@
 @media (max-width: 640px) {
   :root {
     --gutter: 18px;
+  }
+
+  .theme-panel {
+    position: fixed;
+    top: calc(var(--header-h) - 2px);
+    right: 10px;
+    width: min(300px, calc(100vw - 20px));
   }
 
   .hero {
