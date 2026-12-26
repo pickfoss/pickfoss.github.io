@@ -83,6 +83,7 @@ LP.pages.mobiledevices = (function () {
       [
         device.name,
         device.codename,
+        (device.aliases || []).join(" "),
         device.vendor,
         device.brandName,
         device.releaseYear || "",

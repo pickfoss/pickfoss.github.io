@@ -176,6 +176,35 @@ LP.pages.mobilecredits = (function () {
       "</section>" +
       '<section class="content-block m-detail-block">' +
       '<h2 class="content-title">' +
+      LP.icon("smartphone") +
+      esc(t("mobile.credits.appSection")) +
+      "</h2>" +
+      '<p class="m-prose">' +
+      esc(t("mobile.credits.appIcons")) +
+      "</p>" +
+      '<ul class="m-brand-credit-list">' +
+      (LP.data.mobileApps || [])
+        .filter(function (app) {
+          return app.icon;
+        })
+        .map(function (app) {
+          return (
+            '<li><img src="' +
+            esc(app.icon) +
+            '" alt="" width="18" height="18" loading="lazy"> ' +
+            esc(app.name) +
+            ' — <code>' +
+            esc(app.package) +
+            "</code> · " +
+            sourceLink(app.fdroid, "F-Droid") +
+            "</li>"
+          );
+        })
+        .join("") +
+      "</ul>" +
+      "</section>" +
+      '<section class="content-block m-detail-block">' +
+      '<h2 class="content-title">' +
       LP.icon("image") +
       esc(t("mobile.credits.deviceSection")) +
       "</h2>" +

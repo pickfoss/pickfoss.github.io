@@ -8364,3 +8364,131 @@ input[type="search"]::-webkit-search-cancel-button {
     width: 100%;
   }
 }
+
+/* Mobile apps & F-Droid */
+.m-app-icon {
+  overflow: hidden;
+  padding: 4px;
+  background: var(--surface-2);
+}
+
+.m-app-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.m-app-icon.app-mark-lg {
+  width: 72px;
+  height: 72px;
+  padding: 8px;
+  border-radius: 16px;
+}
+
+.m-app-grid .app-row {
+  width: 100%;
+}
+
+.m-fdroid-panel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+  padding: 24px 26px;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-lg);
+  background: linear-gradient(125deg, var(--accent-soft), var(--surface) 68%);
+}
+
+.m-fdroid-panel-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  flex: 1;
+}
+
+.m-fdroid-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border: 1px solid var(--accent);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--accent-text);
+}
+
+.m-fdroid-icon .icon {
+  width: 23px;
+  height: 23px;
+}
+
+.m-fdroid-title {
+  margin: 4px 0 6px;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.m-fdroid-text {
+  margin: 0;
+  max-width: 72ch;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.m-fdroid-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.m-fdroid-forks {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.m-fdroid-forks strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.m-fdroid-forks p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.m-fdroid-panel .hero-actions {
+  margin-top: 14px;
+}
+
+.m-fdroid-panel-side {
+  flex: none;
+}
+
+.m-fdroid-section {
+  padding-top: 36px;
+}
+
+@media (max-width: 700px) {
+  .m-fdroid-panel {
+    padding: 18px 16px;
+  }
+
+  .m-fdroid-panel-main {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

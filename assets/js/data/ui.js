@@ -91,7 +91,7 @@ LP.data.setUi({
 
     nav: {
       primary: "Ana menü",
-      mobile: "Mobil menü",
+      mobile: "Mobil",
       categories: "Kategoriler",
       why: "Neden FOSS?",
       about: "Hakkında",
@@ -1467,7 +1467,7 @@ LP.data.setUi({
 
     nav: {
       primary: "Main menu",
-      mobile: "Mobile menu",
+      mobile: "Mobile",
       categories: "Categories",
       why: "Why FOSS?",
       about: "About",

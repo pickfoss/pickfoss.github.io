@@ -15,7 +15,12 @@ LP.pages.mobilechooser = (function () {
     sharedLoaded: false,
     initialized: false,
     copied: false,
-    copyError: false
+    copyError: false,
+    shareOpen: false,
+    shareFocus: null,
+    shareImage: "",
+    shareObjectUrl: null,
+    shareBusy: false
   };
 
   var REASONS = {
@@ -41,6 +46,9 @@ LP.pages.mobilechooser = (function () {
     material: { tr: "Material You ve dinamik renkler", en: "Material You and dynamic colours" },
     aosp: { tr: "Sade ve klasik AOSP deneyimi", en: "Simple, classic AOSP experience" },
     archived: { tr: "Arşiv ROM — yeni güncelleme almıyor", en: "Archived ROM — no new updates" },
+    hardened: { tr: "Güçlendirilmiş güvenlik ve gizlilik", en: "Hardened security and privacy" },
+    root: { tr: "Root ve gelişmiş sistem kontrolü destekler", en: "Supports root and advanced system control" },
+    activeCommunity: { tr: "Aktif geliştirme ve güncel derlemeler", en: "Active development and current builds" },
     brandSupport: { tr: "Cihaz markan için resmi destek var", en: "Official support for your device brand" },
     balanced: { tr: "Dengeli ve olgun bir ROM", en: "A balanced, mature ROM" }
   };
@@ -153,6 +161,18 @@ LP.pages.mobilechooser = (function () {
       var next = window.location.pathname + "?a=" + encodeURIComponent(code);
       window.history.replaceState(window.history.state, "", next);
     } catch (_) {}
+  }
+
+  function shareUrl() {
+    var code = encodeAnswers(state.answers);
+    var origin = "https://pickfoss.github.io";
+    try {
+      if (LP.config && LP.config.siteUrl) {
+        origin = String(LP.config.siteUrl).replace(/\/+$/g, "");
+      }
+    } catch (_) {}
+    var path = LP.routes.href("mobilechooser", null, LP.i18n.lang);
+    return origin + path + "?a=" + encodeURIComponent(code);
   }
 
   function initState() {
@@ -364,6 +384,34 @@ LP.pages.mobilechooser = (function () {
       if (rom.status === "active") score += 0.8;
     }
 
+    if (answers.security === "high") {
+      score += (r.security || 0) * 1.6 + (r.privacy || 0) * 0.5;
+      if (rom.relock) score += 1.6;
+      if (features.indexOf("security") !== -1) score += 1.2;
+    } else if (answers.security === "medium") {
+      score += (r.security || 0) * 0.5;
+    } else if (answers.security === "low") {
+      score += (r.customization || 0) * 0.5;
+    }
+
+    if (answers.root === "yes") {
+      if (features.indexOf("root") !== -1) score += 2.2;
+      else score -= 1.2;
+      score += (r.customization || 0) * 0.4;
+    } else if (answers.root === "maybe" && features.indexOf("root") !== -1) {
+      score += 0.8;
+    }
+
+    if (answers.support === "wide") {
+      if ((rom.officialCount || 0) >= 100) score += 1.6;
+      else if ((rom.officialCount || 0) >= 30) score += 0.6;
+      if (features.indexOf("long-support") !== -1) score += 0.8;
+    } else if (answers.support === "active") {
+      if (rom.featured) score += 0.6;
+      if (rom.updateCadence === "fast" || rom.updateCadence === "regular") score += 1.2;
+      if ((rom.officialCount || 0) >= 20) score += 0.4;
+    }
+
     return score;
   }
 
@@ -397,6 +445,10 @@ LP.pages.mobilechooser = (function () {
     if (answers.ui === "material" && rom.materialYou) add("material");
     if (answers.ui === "aosp" && !rom.pixelLike) add("aosp");
     if (rom.status === "discontinued") add("archived");
+    if (answers.security === "high" && ((r.security || 0) >= 4 || rom.relock)) add("hardened");
+    if (answers.root === "yes" && features.indexOf("root") !== -1) add("root");
+    if (answers.support === "wide" && (rom.officialCount || 0) >= 100) add("wideSupport");
+    if (answers.support === "active" && rom.status === "active" && rom.updateCadence !== "slow") add("activeCommunity");
     var brand = answers.brand;
     if (brand && brand !== "other" && brand !== "unknown" && (brandCounts[rom.id] || {})[brand] > 0) add("brandSupport");
     if (!list.length) add("balanced");
@@ -757,7 +809,11 @@ LP.pages.mobilechooser = (function () {
       esc(t("mobile.chooser.detailLink")) +
       LP.icon("arrow-right") +
       "</a>" +
-      '<button type="button" class="btn btn-sm btn-secondary" id="m-chooser-share">' +
+      '<button type="button" class="btn btn-sm btn-secondary result-share-btn" data-share-rom="' +
+      esc(rom.id) +
+      '" aria-label="' +
+      esc(t("mobile.chooser.shareFor", { name: rom.name })) +
+      '">' +
       LP.icon("share-2") +
       "<span>" +
       esc(t("mobile.chooser.shareButton")) +
@@ -775,12 +831,6 @@ LP.pages.mobilechooser = (function () {
       var value = state.answers[key];
       return Array.isArray(value) ? value.length > 0 : Boolean(value);
     }).length;
-    var feedback = "";
-    if (state.copied) {
-      feedback = '<p class="m-copy-feedback" role="status">' + esc(t("mobile.chooser.shareCopied")) + "</p>";
-    } else if (state.copyError) {
-      feedback = '<p class="m-copy-feedback is-error" role="alert">' + esc(t("mobile.chooser.shareError")) + "</p>";
-    }
     return (
       head() +
       '<div class="container page-body">' +
@@ -807,9 +857,9 @@ LP.pages.mobilechooser = (function () {
       "</div>" +
       "</div>" +
       '<div class="results-actions">' +
-      '<button type="button" class="btn btn-primary" id="m-chooser-share">' +
+      '<button type="button" class="btn btn-primary" id="m-chooser-share-all">' +
       LP.icon("share-2") +
-      esc(t("mobile.chooser.shareButton")) +
+      esc(t("mobile.chooser.shareAll")) +
       "</button>" +
       '<button type="button" class="btn btn-secondary" id="m-chooser-reset">' +
       LP.icon("arrow-left") +
@@ -817,7 +867,6 @@ LP.pages.mobilechooser = (function () {
       "</button>" +
       "</div>" +
       "</div>" +
-      feedback +
       '<div class="result-list">' +
       results
         .map(function (result, index) {
@@ -837,7 +886,8 @@ LP.pages.mobilechooser = (function () {
       esc(t("mobile.chooser.preferenceNote")) +
       "</span></p>" +
       "</div>" +
-      "</div>"
+      "</div>" +
+      (state.shareOpen ? renderShareModal() : "")
     );
   }
 
@@ -852,47 +902,498 @@ LP.pages.mobilechooser = (function () {
     LP.boot.render("mobilechooser");
   }
 
-  function copyShare() {
-    var text = "";
-    try {
-      text = window.location.href;
-    } catch (_) {}
-    state.copied = false;
-    state.copyError = false;
-    function done(ok) {
-      state.copied = ok;
-      state.copyError = !ok;
-      rerender();
+  function canNativeShare() {
+    return typeof navigator !== "undefined" && typeof navigator.share === "function";
+  }
+
+  function renderShareModal() {
+    var url = shareUrl();
+    var preview = state.shareImage
+      ? '<img class="share-preview-img" src="' +
+        esc(state.shareImage) +
+        '" alt="' +
+        esc(t("mobile.chooser.shareCardAlt")) +
+        '">'
+      : '<div class="share-preview-loading">' +
+        LP.icon("sparkles") +
+        "<span>" +
+        esc(t("mobile.chooser.sharePreparing")) +
+        "</span></div>";
+    return (
+      '<div class="share-backdrop" data-share-backdrop="1">' +
+      '<div class="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title">' +
+      '<div class="share-modal-head">' +
+      "<div>" +
+      '<p class="share-eyebrow">PickFOSS</p>' +
+      '<h2 id="share-title" class="share-title">' +
+      esc(t("mobile.chooser.shareTitle")) +
+      "</h2>" +
+      '<p class="share-lead">' +
+      esc(t("mobile.chooser.shareLead")) +
+      "</p>" +
+      "</div>" +
+      '<button type="button" class="icon-btn share-close" data-share-close="1" aria-label="' +
+      esc(t("mobile.chooser.shareClose")) +
+      '" title="' +
+      esc(t("mobile.chooser.shareClose")) +
+      '">' +
+      LP.icon("x") +
+      "</button>" +
+      "</div>" +
+      '<div class="share-body">' +
+      '<div class="share-preview" id="share-preview">' +
+      preview +
+      "</div>" +
+      '<div class="share-panel">' +
+      '<label class="share-link-label" for="share-link-input">' +
+      esc(t("mobile.chooser.shareLinkLabel")) +
+      "</label>" +
+      '<div class="share-link-row">' +
+      '<input id="share-link-input" class="share-link-input" type="text" readonly value="' +
+      esc(url) +
+      '">' +
+      '<button type="button" class="btn btn-sm btn-primary" id="share-copy-link">' +
+      LP.icon("copy") +
+      "<span>" +
+      esc(t("mobile.chooser.shareCopyLink")) +
+      "</span>" +
+      "</button>" +
+      "</div>" +
+      '<div class="share-actions">' +
+      (state.shareImage
+        ? '<a class="btn btn-secondary" id="share-download" href="' +
+          esc(state.shareImage) +
+          '" download="' +
+          esc(t("mobile.chooser.shareImageName")) +
+          '">' +
+          LP.icon("download") +
+          esc(t("mobile.chooser.shareDownload")) +
+          "</a>"
+        : "") +
+      (canNativeShare()
+        ? '<button type="button" class="btn btn-secondary" id="share-native">' +
+          LP.icon("share-2") +
+          esc(t("mobile.chooser.shareNative")) +
+          "</button>"
+        : "") +
+      "</div>" +
+      '<p class="share-note">' +
+      LP.icon("info") +
+      "<span>" +
+      esc(t("mobile.chooser.shareNote")) +
+      "</span></p>" +
+      '<p class="share-feedback" id="share-feedback" role="status" hidden></p>' +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>"
+    );
+  }
+
+  function roundRect(ctx, x, y, width, height, radius) {
+    var r = Math.min(radius, width / 2, height / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + width, y, x + width, y + height, r);
+    ctx.arcTo(x + width, y + height, x, y + height, r);
+    ctx.arcTo(x, y + height, x, y, r);
+    ctx.arcTo(x, y, x + width, y, r);
+    ctx.closePath();
+  }
+
+  function fitText(ctx, value, maxWidth) {
+    var text = String(value == null ? "" : value);
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    var cut = text;
+    while (cut.length > 1 && ctx.measureText(cut + "…").width > maxWidth) {
+      cut = cut.slice(0, -1);
     }
-    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(
-        function () {
-          done(true);
-        },
-        function () {
-          fallbackCopy(text, done);
-        }
+    return cut + "…";
+  }
+
+  function loadShareImages(results) {
+    if (typeof Image !== "function" || !results.length) return Promise.resolve({});
+    var seen = {};
+    var jobs = [];
+    results.forEach(function (result) {
+      var rom = result && result.rom;
+      var id = rom && rom.id ? String(rom.id) : "";
+      if (!id || seen[id] || !rom.logo) return;
+      seen[id] = true;
+      jobs.push(
+        new Promise(function (resolve) {
+          var img = new Image();
+          var done = false;
+          var timer = setTimeout(function () {
+            finish(false);
+          }, 3000);
+          function finish(ok) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            resolve(ok ? [id, img] : null);
+          }
+          img.onload = function () {
+            finish(Boolean(img.naturalWidth || img.width));
+          };
+          img.onerror = function () {
+            finish(false);
+          };
+          img.src = rom.logo;
+        })
       );
+    });
+    return Promise.all(jobs).then(function (entries) {
+      var map = {};
+      entries.forEach(function (entry) {
+        if (entry) map[entry[0]] = entry[1];
+      });
+      return map;
+    });
+  }
+
+  function drawShareCard(shareImages) {
+    var canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1350;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    var results = Array.isArray(state.results) ? state.results.slice(0, 5) : [];
+    var W = 1080;
+    var H = 1350;
+
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#07110f");
+    bg.addColorStop(0.55, "#0b1917");
+    bg.addColorStop(1, "#102622");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow1 = ctx.createRadialGradient(880, 120, 20, 880, 120, 540);
+    glow1.addColorStop(0, "rgba(95,201,189,0.3)");
+    glow1.addColorStop(1, "rgba(95,201,189,0)");
+    ctx.fillStyle = glow1;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow2 = ctx.createRadialGradient(120, 1260, 20, 120, 1260, 540);
+    glow2.addColorStop(0, "rgba(226,163,90,0.2)");
+    glow2.addColorStop(1, "rgba(226,163,90,0)");
+    ctx.fillStyle = glow2;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "rgba(255,255,255,0.035)";
+    ctx.lineWidth = 1;
+    for (var gx = 60; gx < W; gx += 60) {
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, H);
+      ctx.stroke();
+    }
+    for (var gy = 60; gy < H; gy += 60) {
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(W, gy);
+      ctx.stroke();
+    }
+
+    roundRect(ctx, 64, 54, 66, 66, 17);
+    ctx.fillStyle = "#f3ecdc";
+    ctx.fill();
+    ctx.fillStyle = "#0b1917";
+    ctx.font = "700 30px 'JetBrains Mono', monospace";
+    ctx.textBaseline = "middle";
+    ctx.fillText(">_", 78, 89);
+    ctx.textBaseline = "alphabetic";
+
+    ctx.fillStyle = "#f6eedc";
+    ctx.font = "800 38px Inter, sans-serif";
+    ctx.fillText("Pick", 150, 98);
+    var pickWidth = ctx.measureText("Pick").width;
+    ctx.fillStyle = "#5fc9bd";
+    ctx.fillText("FOSS", 150 + pickWidth, 98);
+
+    var badge = t("mobile.chooser.title");
+    ctx.font = "600 22px Inter, sans-serif";
+    var badgeWidth = ctx.measureText(badge).width + 44;
+    roundRect(ctx, W - 64 - badgeWidth, 62, badgeWidth, 50, 25);
+    ctx.fillStyle = "rgba(95,201,189,0.14)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(95,201,189,0.55)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#8fe3d6";
+    ctx.fillText(badge, W - 64 - badgeWidth + 22, 94);
+
+    ctx.fillStyle = "#f6eedc";
+    ctx.font = "800 58px Inter, sans-serif";
+    ctx.fillText(fitText(ctx, t("mobile.chooser.shareCardHeadline"), W - 128), 64, 216);
+    ctx.fillStyle = "#9fb0ab";
+    ctx.font = "500 26px Inter, sans-serif";
+    ctx.fillText(fitText(ctx, t("mobile.chooser.shareCardSub"), W - 128), 64, 264);
+
+    var startY = 320;
+    var rowH = 162;
+    var gap = 16;
+    results.forEach(function (result, index) {
+      var rom = result.rom;
+      var y = startY + index * (rowH + gap);
+      var focused = state.shareFocus === rom.id;
+      roundRect(ctx, 56, y, W - 112, rowH, 26);
+      ctx.fillStyle = focused ? "rgba(226,163,90,0.14)" : "rgba(255,255,255,0.055)";
+      ctx.fill();
+      ctx.lineWidth = focused ? 3 : 2;
+      ctx.strokeStyle = focused
+        ? "rgba(226,163,90,0.9)"
+        : index === 0
+          ? "rgba(95,201,189,0.65)"
+          : "rgba(255,255,255,0.08)";
+      ctx.stroke();
+
+      ctx.fillStyle = index === 0 ? "#e2a35a" : "#7f938f";
+      ctx.font = "700 24px 'JetBrains Mono', monospace";
+      ctx.fillText("0" + (index + 1), 88, y + 64);
+
+      var logo = shareImages ? shareImages[rom.id] : null;
+      roundRect(ctx, 122, y + 43, 76, 76, 20);
+      ctx.fillStyle = rom.logoBg === "dark" ? "#11181b" : "#faf5e7";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(80,76,40,0.2)";
+      ctx.stroke();
+      if (logo) {
+        try {
+          ctx.drawImage(logo, 134, y + 55, 52, 52);
+        } catch (_) {
+          logo = null;
+        }
+      }
+      if (!logo) {
+        ctx.fillStyle = rom.color || "#2a5c55";
+        ctx.fillRect(134, y + 55, 52, 52);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 28px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(String(rom.name || "?").charAt(0).toUpperCase(), 160, y + 90);
+        ctx.textAlign = "left";
+      }
+
+      ctx.fillStyle = "#f6eedc";
+      ctx.font = "700 32px Inter, sans-serif";
+      ctx.fillText(fitText(ctx, rom.name, 440), 222, y + 68);
+      ctx.fillStyle = "#9fb0ab";
+      ctx.font = "500 20px Inter, sans-serif";
+      var tagline = rom.tagline ? pick(rom.tagline) : "";
+      ctx.fillText(fitText(ctx, tagline, 500), 222, y + 106);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = index === 0 ? "#e2a35a" : "#5fc9bd";
+      ctx.font = "800 44px Inter, sans-serif";
+      ctx.fillText(result.match + "%", W - 84, y + 74);
+      ctx.fillStyle = "#9fb0ab";
+      ctx.font = "600 18px Inter, sans-serif";
+      ctx.fillText(t("mobile.chooser.shareCardMatch"), W - 84, y + 104);
+      ctx.textAlign = "left";
+
+      var bx = 760;
+      var by = y + 126;
+      var barWidth = W - 84 - bx;
+      roundRect(ctx, bx, by, barWidth, 8, 4);
+      ctx.fillStyle = "rgba(255,255,255,0.1)";
+      ctx.fill();
+      roundRect(ctx, bx, by, Math.max(8, (barWidth * result.match) / 100), 8, 4);
+      ctx.fillStyle = index === 0 ? "#e2a35a" : "#5fc9bd";
+      ctx.fill();
+    });
+
+    ctx.strokeStyle = "rgba(255,255,255,0.1)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(64, 1234);
+    ctx.lineTo(W - 64, 1234);
+    ctx.stroke();
+
+    ctx.fillStyle = "#8fe3d6";
+    ctx.font = "700 24px 'JetBrains Mono', monospace";
+    ctx.fillText(fitText(ctx, t("mobile.chooser.shareCardFooter"), W - 300), 64, 1284);
+    ctx.fillStyle = "#9fb0ab";
+    ctx.font = "500 20px Inter, sans-serif";
+    ctx.fillText(fitText(ctx, t("mobile.chooser.shareCardBrand"), 720), 64, 1322);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#f6eedc";
+    ctx.font = "800 30px Inter, sans-serif";
+    ctx.fillText("PickFOSS", W - 64, 1286);
+    ctx.textAlign = "left";
+
+    return canvas;
+  }
+
+  function releaseShareImage() {
+    if (state.shareObjectUrl && typeof URL !== "undefined" && URL.revokeObjectURL) {
+      try {
+        URL.revokeObjectURL(state.shareObjectUrl);
+      } catch (_) {}
+    }
+    state.shareObjectUrl = null;
+    state.shareImage = "";
+  }
+
+  function prepareShare() {
+    state.shareBusy = true;
+    var results = Array.isArray(state.results) ? state.results.slice(0, 5) : [];
+    var finish = function () {
+      loadShareImages(results).then(function (images) {
+        try {
+          var canvas = drawShareCard(images);
+          if (!canvas || typeof canvas.toBlob !== "function") {
+            state.shareBusy = false;
+            rerender();
+            return;
+          }
+          canvas.toBlob(function (blob) {
+            if (blob && typeof URL !== "undefined" && URL.createObjectURL) {
+              releaseShareImage();
+              state.shareObjectUrl = URL.createObjectURL(blob);
+              state.shareImage = state.shareObjectUrl;
+            }
+            state.shareBusy = false;
+            rerender();
+          }, "image/png");
+        } catch (_) {
+          state.shareBusy = false;
+          rerender();
+        }
+      });
+    };
+    var fonts = typeof document !== "undefined" && document.fonts && document.fonts.ready ? document.fonts.ready : null;
+    if (fonts && typeof fonts.then === "function") {
+      fonts.then(finish, finish);
     } else {
-      fallbackCopy(text, done);
+      finish();
     }
   }
 
-  function fallbackCopy(text, done) {
-    try {
-      var area = document.createElement("textarea");
-      area.value = text;
-      area.setAttribute("readonly", "readonly");
-      area.style.position = "absolute";
-      area.style.left = "-9999px";
-      document.body.appendChild(area);
-      area.select();
-      var ok = document.execCommand && document.execCommand("copy");
-      document.body.removeChild(area);
-      done(Boolean(ok));
-    } catch (_) {
-      done(false);
+  function openShare(focusId) {
+    if (!state.results || !state.results.length) return;
+    releaseShareImage();
+    state.shareOpen = true;
+    state.shareFocus = focusId || null;
+    state.shareBusy = true;
+    rerender();
+    prepareShare();
+  }
+
+  function closeShare() {
+    state.shareOpen = false;
+    state.shareFocus = null;
+    rerender();
+  }
+
+  function showShareFeedback(text, isError) {
+    var el = document.getElementById("share-feedback");
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = text;
+    el.classList.toggle("is-error", Boolean(isError));
+  }
+
+  function copyShareLink(button) {
+    var url = shareUrl();
+    var input = document.getElementById("share-link-input");
+    if (input) input.value = url;
+    LP.ui.copyText(url, function (ok) {
+      if (ok) {
+        showShareFeedback(t("mobile.chooser.shareCopied"), false);
+        if (button) {
+          var label = button.querySelector("span");
+          if (label) {
+            var original = label.textContent;
+            label.textContent = t("mobile.chooser.shareCopied");
+            setTimeout(function () {
+              if (label) label.textContent = original;
+            }, 1800);
+          }
+        }
+      } else {
+        showShareFeedback(t("mobile.chooser.shareCopyError"), true);
+        if (input) {
+          input.focus();
+          try {
+            input.select();
+          } catch (_) {}
+        }
+      }
+    });
+  }
+
+  function nativeShare() {
+    if (!canNativeShare()) return;
+    var url = shareUrl();
+    var title = t("mobile.chooser.shareCardHeadline");
+    var text = t("mobile.chooser.shareCardBrand") + " — " + title;
+    var send = function (file) {
+      var data = { title: title, text: text, url: url };
+      if (file) data.files = [file];
+      try {
+        navigator.share(data).catch(function () {});
+      } catch (_) {}
+    };
+    if (typeof File === "function" && state.shareImage && typeof fetch === "function") {
+      fetch(state.shareImage)
+        .then(function (response) {
+          return response.blob();
+        })
+        .then(function (blob) {
+          var file = new File([blob], t("mobile.chooser.shareImageName"), { type: "image/png" });
+          if (navigator.canShare && !navigator.canShare({ files: [file] })) {
+            send(null);
+          } else {
+            send(file);
+          }
+        })
+        .catch(function () {
+          send(null);
+        });
+    } else {
+      send(null);
     }
+  }
+
+  function trapFocus(event) {
+    if (!state.shareOpen || event.key !== "Tab") return;
+    var modal = document.querySelector(".share-modal");
+    if (!modal) return;
+    var focusable = Array.prototype.slice
+      .call(
+        modal.querySelectorAll(
+          'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      )
+      .filter(function (el) {
+        return el.offsetParent !== null;
+      });
+    if (!focusable.length) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("keydown", function (event) {
+      if (!state.shareOpen) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeShare();
+        return;
+      }
+      trapFocus(event);
+    });
   }
 
   function reset() {
@@ -904,6 +1405,9 @@ LP.pages.mobilechooser = (function () {
     state.sharedLoaded = false;
     state.copied = false;
     state.copyError = false;
+    state.shareOpen = false;
+    state.shareFocus = null;
+    releaseShareImage();
     clearPersisted();
     clearUrl();
     rerender();
@@ -1026,6 +1530,8 @@ LP.pages.mobilechooser = (function () {
           state.error = false;
           state.copied = false;
           state.copyError = false;
+          state.shareOpen = false;
+          state.shareFocus = null;
           writeUrl(state.answers);
           persist();
           rerender();
@@ -1038,9 +1544,56 @@ LP.pages.mobilechooser = (function () {
       });
     }
 
-    var share = document.getElementById("m-chooser-share");
-    if (share) {
-      share.addEventListener("click", copyShare);
+    var shareAll = document.getElementById("m-chooser-share-all");
+    if (shareAll) {
+      shareAll.addEventListener("click", function () {
+        openShare(null);
+      });
+    }
+
+    Array.prototype.slice
+      .call(document.querySelectorAll("[data-share-rom]"))
+      .forEach(function (button) {
+        button.addEventListener("click", function () {
+          openShare(button.getAttribute("data-share-rom"));
+        });
+      });
+
+    Array.prototype.slice
+      .call(document.querySelectorAll("[data-share-close]"))
+      .forEach(function (button) {
+        button.addEventListener("click", function (event) {
+          event.preventDefault();
+          closeShare();
+        });
+      });
+
+    var backdrop = document.querySelector("[data-share-backdrop]");
+    if (backdrop) {
+      backdrop.addEventListener("click", function (event) {
+        if (event.target === backdrop) closeShare();
+      });
+    }
+
+    var copyBtn = document.getElementById("share-copy-link");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        copyShareLink(copyBtn);
+      });
+    }
+
+    var nativeBtn = document.getElementById("share-native");
+    if (nativeBtn) {
+      nativeBtn.addEventListener("click", nativeShare);
+    }
+
+    var linkInput = document.getElementById("share-link-input");
+    if (linkInput) {
+      linkInput.addEventListener("focus", function () {
+        try {
+          linkInput.select();
+        } catch (_) {}
+      });
     }
   }
 

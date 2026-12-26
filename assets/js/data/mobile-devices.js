@@ -2,6 +2,276 @@ window.LP = window.LP || {};
 
 LP.data.addMobileDevices([
  {
+  "id": "poco-x8",
+  "codename": "iolite",
+  "name": "POCO X8",
+  "aliases": [
+   "moscow",
+   "Redmi Note 17 Pro"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x8.webp",
+  "imageWidth": 296,
+  "imageHeight": 360,
+  "imageCredit": {
+   "author": "GSMArena / Xiaomi",
+   "license": "Ürün görseli — telif Xiaomi / GSMArena'ya aittir, atıf ile kullanıldı",
+   "source": "https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-poco-x8-1.jpg"
+  },
+  "releaseYear": 2026,
+  "released": "September 2026",
+  "type": "phone",
+  "specs": {
+   "released": "September 2026",
+   "soc": "Qualcomm Snapdragon 6s Gen 4",
+   "ram": "6/8/12 GB (LPDDR4X)",
+   "cpu": "Octa-core (4x2.4 GHz Cortex-A78 + 4x1.8 GHz Cortex-A55)",
+   "architecture": "arm64",
+   "gpu": "Adreno 710",
+   "network": "2G GSM, 3G UMTS, 4G LTE, 5G NR",
+   "storage": "128/256 GB",
+   "screen": "AMOLED, 120 Hz, Corning Gorilla Glass Victus 2",
+   "cameras": "50 MP main (OIS), 2 MP depth; 16 MP front",
+   "battery": "Si/C Li-Ion 8340 mAh (9000 mAh India)",
+   "bluetooth": "5.4",
+   "wifi": "802.11 a/b/g/n/ac",
+   "models": "2607DPC18G, 2607DPC18I",
+   "os": "Android 16 (Xiaomi HyperOS 3.1)"
+  },
+  "support": [],
+  "description": {
+   "tr": "POCO X8, September 2026 döneminde tanıtılan Xiaomi telefonudur. Qualcomm Snapdragon 6s Gen 4 yongası, 6/8/12 GB (LPDDR4X) RAM ve 128/256 GB depolama ve AMOLED, 120 Hz, Corning Gorilla Glass Victus 2 ekranla gelir. Diğer adları: moscow / Redmi Note 17 Pro. Bu model için kayıtlı resmi özel ROM desteği bulunmuyor.",
+   "en": "POCO X8 is a Xiaomi phone released in September 2026. It features the Qualcomm Snapdragon 6s Gen 4 chipset, 6/8/12 GB (LPDDR4X) RAM, 128/256 GB storage and a AMOLED, 120 Hz, Corning Gorilla Glass Victus 2 display. Also known as: moscow / Redmi Note 17 Pro. No official custom ROM support is recorded for this model."
+  },
+  "metaDescription": {
+   "tr": "POCO X8 teknik özellikleri ve özel ROM destek durumu.",
+   "en": "Specs and custom ROM support status for POCO X8."
+  }
+ },
+ {
+  "id": "poco-x8-pro-5g",
+  "codename": "klee",
+  "name": "POCO X8 Pro 5G",
+  "aliases": [
+   "Redmi Turbo 5",
+   "POCO X8 Pro Iron Man Edition"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x8-pro-5g.webp",
+  "imageWidth": 360,
+  "imageHeight": 360,
+  "imageCredit": {
+   "author": "Project Infinity X",
+   "license": "Proje cihaz görseli — atıf ile",
+   "source": "https://github.com/ProjectInfinity-X/official_devices/tree/17/deviceimages"
+  },
+  "releaseYear": 2026,
+  "released": "March 2026",
+  "type": "phone",
+  "specs": {
+   "released": "March 2026",
+   "soc": "MediaTek Dimensity 8500 Ultra",
+   "ram": "8/12 GB (LPDDR5X)",
+   "cpu": "Octa-core (1x3.4 GHz Cortex-A725 + 3x3.2 GHz Cortex-A725 + 4x2.2 GHz Cortex-A725)",
+   "architecture": "arm64",
+   "gpu": "Mali-G720 MC8",
+   "network": "2G GSM, 3G UMTS, 4G LTE, 5G NR",
+   "storage": "256/512 GB (UFS 4.1)",
+   "sdcard": "No",
+   "screen": "6.59 in, 1268x2756 (460 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+",
+   "cameras": "50 MP main (OIS), 8 MP ultrawide; 20 MP front",
+   "battery": "Non-removable Si/C Li-Ion 6500 mAh, 100W wired",
+   "dimensions": "157.5 x 75.2 x 8.4 mm",
+   "bluetooth": "5.4",
+   "wifi": "802.11 a/b/g/n/ac/ax",
+   "peripherals": "Under-display fingerprint, accelerometer, gyro, compass, proximity, IP68/IP69K",
+   "models": "2604DPC0AG, 2604DPC0AI",
+   "os": "Android 16 (Xiaomi HyperOS 3)"
+  },
+  "support": [
+   {
+    "rom": "alphadroid",
+    "status": "official"
+   },
+   {
+    "rom": "infinityx",
+    "status": "official"
+   }
+  ],
+  "description": {
+   "tr": "POCO X8 Pro 5G, March 2026 döneminde tanıtılan Xiaomi telefonudur. MediaTek Dimensity 8500 Ultra yongası, 8/12 GB (LPDDR5X) RAM ve 256/512 GB (UFS 4.1) depolama ve 6.59 in, 1268x2756 (460 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+ ekranla gelir. Diğer adları: Redmi Turbo 5 / POCO X8 Pro Iron Man Edition. Bu cihaz için resmi olarak desteklenen özel ROM'lar: AlphaDroid, Infinity-X.",
+   "en": "POCO X8 Pro 5G is a Xiaomi phone released in March 2026. It features the MediaTek Dimensity 8500 Ultra chipset, 8/12 GB (LPDDR5X) RAM, 256/512 GB (UFS 4.1) storage and a 6.59 in, 1268x2756 (460 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+ display. Also known as: Redmi Turbo 5 / POCO X8 Pro Iron Man Edition. Officially supported custom ROMs for this device: AlphaDroid, Infinity-X."
+  },
+  "metaDescription": {
+   "tr": "POCO X8 Pro 5G için teknik özellikler ve resmi özel ROM desteği: AlphaDroid, Infinity-X.",
+   "en": "Specs and official custom ROM support for POCO X8 Pro 5G: AlphaDroid, Infinity-X."
+  }
+ },
+ {
+  "id": "poco-x8-pro-max",
+  "codename": "dash",
+  "name": "POCO X8 Pro Max",
+  "aliases": [
+   "Redmi Turbo 5 Max"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x8-pro-max.webp",
+  "imageWidth": 339,
+  "imageHeight": 360,
+  "imageCredit": {
+   "author": "GSMArena / Xiaomi",
+   "license": "Ürün görseli — telif Xiaomi / GSMArena'ya aittir, atıf ile kullanıldı",
+   "source": "https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-poco-x8-pro-max-1.jpg"
+  },
+  "releaseYear": 2026,
+  "released": "2026",
+  "type": "phone",
+  "specs": {
+   "released": "2026",
+   "soc": "MediaTek Dimensity 9500s",
+   "ram": "12 GB (LPDDR5X)",
+   "cpu": "Octa-core (1x3.73 GHz Cortex-X925 + 3x3.3 GHz Cortex-X4 + 4x2.4 GHz Cortex-A720)",
+   "architecture": "arm64",
+   "gpu": "Immortalis-G925 MC11",
+   "network": "2G GSM, 3G UMTS, 4G LTE, 5G NR",
+   "storage": "256/512 GB",
+   "screen": "6.83 in, 1280x2772 (447 PPI), AMOLED, 120 Hz",
+   "cameras": "50 MP main (OIS), 8 MP ultrawide",
+   "battery": "Si/C Li-Ion 8500 mAh (9000 mAh India)",
+   "bluetooth": "5.4",
+   "wifi": "802.11 a/b/g/n/ac/ax",
+   "models": "2602BPC18G, 2602BPC18I",
+   "os": "Android 16 (Xiaomi HyperOS 3)"
+  },
+  "support": [],
+  "description": {
+   "tr": "POCO X8 Pro Max, 2026 döneminde tanıtılan Xiaomi telefonudur. MediaTek Dimensity 9500s yongası, 12 GB (LPDDR5X) RAM ve 256/512 GB depolama ve 6.83 in, 1280x2772 (447 PPI), AMOLED, 120 Hz ekranla gelir. Diğer adları: Redmi Turbo 5 Max. Bu model için kayıtlı resmi özel ROM desteği bulunmuyor.",
+   "en": "POCO X8 Pro Max is a Xiaomi phone released in 2026. It features the MediaTek Dimensity 9500s chipset, 12 GB (LPDDR5X) RAM, 256/512 GB storage and a 6.83 in, 1280x2772 (447 PPI), AMOLED, 120 Hz display. Also known as: Redmi Turbo 5 Max. No official custom ROM support is recorded for this model."
+  },
+  "metaDescription": {
+   "tr": "POCO X8 Pro Max teknik özellikleri ve özel ROM destek durumu.",
+   "en": "Specs and custom ROM support status for POCO X8 Pro Max."
+  }
+ },
+ {
+  "id": "poco-x7-5g",
+  "codename": "malachite",
+  "name": "POCO X7 5G",
+  "aliases": [
+   "Redmi Note 14 Pro 5G"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x7-5g.webp",
+  "imageWidth": 160,
+  "imageHeight": 212,
+  "imageCredit": {
+   "author": "GSMArena / Xiaomi",
+   "license": "Ürün görseli — telif Xiaomi / GSMArena'ya aittir, atıf ile kullanıldı",
+   "source": "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-x7.jpg"
+  },
+  "releaseYear": 2025,
+  "released": "January 2025",
+  "type": "phone",
+  "specs": {
+   "released": "January 2025",
+   "soc": "MediaTek Dimensity 7300 Ultra",
+   "ram": "8/12 GB",
+   "cpu": "Octa-core (4x2.5 GHz Cortex-A78 + 4x2.0 GHz Cortex-A55)",
+   "architecture": "arm64",
+   "gpu": "Mali-G615 MC2",
+   "network": "2G GSM, 3G UMTS, 4G LTE, 5G NR",
+   "storage": "128/256/512 GB (UFS 2.2)",
+   "sdcard": "No",
+   "screen": "6.67 in, 1220x2712 (446 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+",
+   "cameras": "50 MP main, 8 MP ultrawide, 2 MP macro; 20 MP front",
+   "battery": "Non-removable Li-Ion 5110 mAh (5500 mAh India), 45W wired",
+   "dimensions": "162.3 x 74.4 x 8.4 mm",
+   "bluetooth": "5.4",
+   "wifi": "802.11 a/b/g/n/ac",
+   "peripherals": "Under-display fingerprint, accelerometer, gyro, compass, proximity",
+   "models": "24095PCADG, 24095PCADI",
+   "os": "Android 14 (Xiaomi HyperOS)"
+  },
+  "support": [],
+  "description": {
+   "tr": "POCO X7 5G, January 2025 döneminde tanıtılan Xiaomi telefonudur. MediaTek Dimensity 7300 Ultra yongası, 8/12 GB RAM ve 128/256/512 GB (UFS 2.2) depolama ve 6.67 in, 1220x2712 (446 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+ ekranla gelir. Diğer adları: Redmi Note 14 Pro 5G. Bu model için kayıtlı resmi özel ROM desteği bulunmuyor.",
+   "en": "POCO X7 5G is a Xiaomi phone released in January 2025. It features the MediaTek Dimensity 7300 Ultra chipset, 8/12 GB RAM, 128/256/512 GB (UFS 2.2) storage and a 6.67 in, 1220x2712 (446 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+ display. Also known as: Redmi Note 14 Pro 5G. No official custom ROM support is recorded for this model."
+  },
+  "metaDescription": {
+   "tr": "POCO X7 5G teknik özellikleri ve özel ROM destek durumu.",
+   "en": "Specs and custom ROM support status for POCO X7 5G."
+  }
+ },
+ {
+  "id": "poco-x7-pro-5g",
+  "codename": "rodin",
+  "name": "POCO X7 Pro 5G",
+  "aliases": [
+   "Redmi Turbo 4",
+   "POCO X7 Pro Iron Man Edition"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x7-pro-5g.webp",
+  "imageWidth": 360,
+  "imageHeight": 360,
+  "imageCredit": {
+   "author": "Project Infinity X",
+   "license": "Proje cihaz görseli — atıf ile",
+   "source": "https://github.com/ProjectInfinity-X/official_devices/tree/17/deviceimages"
+  },
+  "releaseYear": 2025,
+  "released": "January 2025",
+  "type": "phone",
+  "specs": {
+   "released": "January 2025",
+   "soc": "MediaTek Dimensity 8400 Ultra",
+   "ram": "8/12 GB (LPDDR5X)",
+   "cpu": "Octa-core (1x3.25 GHz Cortex-A725 + 3x3.0 GHz Cortex-A725 + 4x2.1 GHz Cortex-A725)",
+   "architecture": "arm64",
+   "gpu": "Mali-G720 MC7",
+   "network": "2G GSM, 3G UMTS, 4G LTE, 5G NR",
+   "storage": "256/512 GB (UFS 4.0)",
+   "sdcard": "No",
+   "screen": "6.67 in, 1220x2712 (446 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+",
+   "cameras": "50 MP main, 8 MP ultrawide; 20 MP front",
+   "battery": "Non-removable Si/C Li-Ion 6000 mAh (6550 mAh India), 90W wired",
+   "dimensions": "160.8 x 75.2 x 8.3 mm",
+   "bluetooth": "5.4",
+   "wifi": "802.11 a/b/g/n/ac/ax",
+   "peripherals": "Under-display fingerprint, accelerometer, gyro, compass, proximity",
+   "models": "2412DPC0AG, 2412DPC0AI",
+   "os": "Android 15 (Xiaomi HyperOS 2)"
+  },
+  "support": [
+   {
+    "rom": "crdroid",
+    "status": "official"
+   },
+   {
+    "rom": "infinityx",
+    "status": "official"
+   }
+  ],
+  "description": {
+   "tr": "POCO X7 Pro 5G, January 2025 döneminde tanıtılan Xiaomi telefonudur. MediaTek Dimensity 8400 Ultra yongası, 8/12 GB (LPDDR5X) RAM ve 256/512 GB (UFS 4.0) depolama ve 6.67 in, 1220x2712 (446 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+ ekranla gelir. Diğer adları: Redmi Turbo 4 / POCO X7 Pro Iron Man Edition. Bu cihaz için resmi olarak desteklenen özel ROM'lar: crDroid, Infinity-X.",
+   "en": "POCO X7 Pro 5G is a Xiaomi phone released in January 2025. It features the MediaTek Dimensity 8400 Ultra chipset, 8/12 GB (LPDDR5X) RAM, 256/512 GB (UFS 4.0) storage and a 6.67 in, 1220x2712 (446 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+ display. Also known as: Redmi Turbo 4 / POCO X7 Pro Iron Man Edition. Officially supported custom ROMs for this device: crDroid, Infinity-X."
+  },
+  "metaDescription": {
+   "tr": "POCO X7 Pro 5G için teknik özellikler ve resmi özel ROM desteği: crDroid, Infinity-X.",
+   "en": "Specs and official custom ROM support for POCO X7 Pro 5G: crDroid, Infinity-X."
+  }
+ },
+ {
   "id": "peridot",
   "codename": "peridot",
   "name": "POCO F6",
@@ -155,6 +425,113 @@ LP.data.addMobileDevices([
   "metaDescription": {
    "tr": "POCO F6 Pro (vermeer) için teknik özellikler, resmi özel ROM desteği (LineageOS, /e/OS, RisingOS Revived, Infinity-X) ve gerçek cihaz görseli.",
    "en": "Specs, official custom ROM support (LineageOS, /e/OS, RisingOS Revived, Infinity-X) and a real device image for POCO F6 Pro (vermeer)."
+  }
+ },
+ {
+  "id": "poco-x6-neo-5g",
+  "codename": "gold",
+  "name": "POCO X6 Neo 5G",
+  "aliases": [
+   "Redmi Note 13R Pro"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x6-neo-5g.webp",
+  "imageWidth": 360,
+  "imageHeight": 315,
+  "imageCredit": {
+   "author": "GSMArena / Xiaomi",
+   "license": "Ürün görseli — telif Xiaomi / GSMArena'ya aittir, atıf ile kullanıldı",
+   "source": "https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-redmi-note-13r-pro-1.jpg"
+  },
+  "releaseYear": 2024,
+  "released": "March 2024",
+  "type": "phone",
+  "specs": {
+   "released": "March 2024",
+   "soc": "MediaTek Dimensity 6080",
+   "ram": "8/12 GB",
+   "cpu": "Octa-core (2x2.4 GHz Cortex-A76 + 6x2.0 GHz Cortex-A55)",
+   "architecture": "arm64",
+   "gpu": "Mali-G57 MC2",
+   "network": "2G GSM, 3G UMTS, 4G LTE, 5G NR",
+   "storage": "128/256 GB (UFS 2.2)",
+   "sdcard": "microSDXC (uses shared SIM slot)",
+   "screen": "6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz",
+   "cameras": "108 MP main, 2 MP depth; 16 MP front",
+   "battery": "Non-removable Li-Po 5000 mAh, 33W wired",
+   "dimensions": "161.1 x 75.0 x 7.6 mm",
+   "bluetooth": "5.1",
+   "wifi": "802.11 a/b/g/n/ac",
+   "peripherals": "Side-mounted fingerprint, accelerometer, gyro, compass, proximity",
+   "models": "MZB0GGWIN",
+   "os": "Android 13 (MIUI 14 for POCO)"
+  },
+  "support": [],
+  "description": {
+   "tr": "POCO X6 Neo 5G, March 2024 döneminde tanıtılan Xiaomi telefonudur. MediaTek Dimensity 6080 yongası, 8/12 GB RAM ve 128/256 GB (UFS 2.2) depolama ve 6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz ekranla gelir. Diğer adları: Redmi Note 13R Pro. Bu model için kayıtlı resmi özel ROM desteği bulunmuyor.",
+   "en": "POCO X6 Neo 5G is a Xiaomi phone released in March 2024. It features the MediaTek Dimensity 6080 chipset, 8/12 GB RAM, 128/256 GB (UFS 2.2) storage and a 6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz display. Also known as: Redmi Note 13R Pro. No official custom ROM support is recorded for this model."
+  },
+  "metaDescription": {
+   "tr": "POCO X6 Neo 5G teknik özellikleri ve özel ROM destek durumu.",
+   "en": "Specs and custom ROM support status for POCO X6 Neo 5G."
+  }
+ },
+ {
+  "id": "poco-x6-pro-5g",
+  "codename": "duchamp",
+  "name": "POCO X6 Pro 5G",
+  "aliases": [
+   "Redmi K70E"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x6-pro-5g.webp",
+  "imageWidth": 293,
+  "imageHeight": 360,
+  "imageCredit": {
+   "author": "GSMArena / Xiaomi",
+   "license": "Ürün görseli — telif Xiaomi / GSMArena'ya aittir, atıf ile kullanıldı",
+   "source": "https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-redmi-k70e-1.jpg"
+  },
+  "releaseYear": 2024,
+  "released": "January 2024",
+  "type": "phone",
+  "specs": {
+   "released": "January 2024",
+   "soc": "MediaTek Dimensity 8300 Ultra",
+   "ram": "8/12 GB (LPDDR5X)",
+   "cpu": "Octa-core (1x3.35 GHz Cortex-A715 + 3x3.2 GHz Cortex-A715 + 4x2.2 GHz Cortex-A510)",
+   "architecture": "arm64",
+   "gpu": "Mali-G615 MC6",
+   "network": "2G GSM, 3G UMTS, 4G LTE, 5G NR",
+   "storage": "256/512 GB (UFS 4.0)",
+   "sdcard": "No",
+   "screen": "6.67 in, 1220x2712 (446 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+",
+   "cameras": "64 MP main, 8 MP ultrawide, 2 MP macro; 16 MP front",
+   "battery": "Non-removable Li-Po 5000 mAh, 67W wired",
+   "dimensions": "160.5 x 74.3 x 8.2 mm",
+   "bluetooth": "5.4",
+   "wifi": "802.11 a/b/g/n/ac/ax",
+   "peripherals": "Under-display fingerprint, accelerometer, gyro, compass, proximity",
+   "models": "2311DRK48G, 2311DRK48I",
+   "os": "Android 14 (Xiaomi HyperOS)"
+  },
+  "support": [
+   {
+    "rom": "evolutionx",
+    "status": "official"
+   }
+  ],
+  "description": {
+   "tr": "POCO X6 Pro 5G, January 2024 döneminde tanıtılan Xiaomi telefonudur. MediaTek Dimensity 8300 Ultra yongası, 8/12 GB (LPDDR5X) RAM ve 256/512 GB (UFS 4.0) depolama ve 6.67 in, 1220x2712 (446 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+ ekranla gelir. Diğer adları: Redmi K70E. Bu cihaz için resmi olarak desteklenen özel ROM'lar: Evolution X.",
+   "en": "POCO X6 Pro 5G is a Xiaomi phone released in January 2024. It features the MediaTek Dimensity 8300 Ultra chipset, 8/12 GB (LPDDR5X) RAM, 256/512 GB (UFS 4.0) storage and a 6.67 in, 1220x2712 (446 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+ display. Also known as: Redmi K70E. Officially supported custom ROMs for this device: Evolution X."
+  },
+  "metaDescription": {
+   "tr": "POCO X6 Pro 5G için teknik özellikler ve resmi özel ROM desteği: Evolution X.",
+   "en": "Specs and official custom ROM support for POCO X6 Pro 5G: Evolution X."
   }
  },
  {
@@ -334,6 +711,259 @@ LP.data.addMobileDevices([
   }
  },
  {
+  "id": "poco-x5-5g",
+  "codename": "moonstone",
+  "name": "POCO X5 5G",
+  "aliases": [
+   "stone",
+   "gemstone",
+   "Redmi Note 12 5G"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x5-5g.webp",
+  "imageWidth": 360,
+  "imageHeight": 324,
+  "imageCredit": {
+   "author": "Project Infinity X",
+   "license": "Proje cihaz görseli — atıf ile",
+   "source": "https://github.com/ProjectInfinity-X/official_devices/tree/17/deviceimages"
+  },
+  "releaseYear": 2023,
+  "released": "February 2023",
+  "type": "phone",
+  "specs": {
+   "released": "February 2023",
+   "soc": "Qualcomm SM6375 Snapdragon 695 5G",
+   "ram": "6/8 GB",
+   "cpu": "Octa-core (2x2.2 GHz Kryo 660 Gold + 6x1.7 GHz Kryo 660 Silver)",
+   "architecture": "arm64",
+   "gpu": "Adreno 619",
+   "network": "2G GSM, 3G UMTS, 4G LTE, 5G NR",
+   "storage": "128/256 GB (UFS 2.2)",
+   "sdcard": "microSDXC (uses shared SIM slot)",
+   "screen": "6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz",
+   "cameras": "48 MP main, 8 MP ultrawide, 2 MP macro; 13 MP front",
+   "battery": "Non-removable Li-Po 5000 mAh, 33W wired",
+   "dimensions": "165.9 x 76.2 x 8.0 mm",
+   "bluetooth": "5.1",
+   "wifi": "802.11 a/b/g/n/ac",
+   "peripherals": "Side-mounted fingerprint, accelerometer, gyro, compass, proximity",
+   "models": "22111317PG, 22111317PI",
+   "os": "Android 12 (MIUI 13 for POCO)"
+  },
+  "support": [
+   {
+    "rom": "crdroid",
+    "status": "official"
+   },
+   {
+    "rom": "derpfest",
+    "status": "official"
+   },
+   {
+    "rom": "projectelixir",
+    "status": "official"
+   },
+   {
+    "rom": "alphadroid",
+    "status": "official"
+   },
+   {
+    "rom": "risingos",
+    "status": "official"
+   },
+   {
+    "rom": "infinityx",
+    "status": "official"
+   }
+  ],
+  "description": {
+   "tr": "POCO X5 5G, February 2023 döneminde tanıtılan Xiaomi telefonudur. Qualcomm SM6375 Snapdragon 695 5G yongası, 6/8 GB RAM ve 128/256 GB (UFS 2.2) depolama ve 6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz ekranla gelir. Diğer adları: stone / gemstone / Redmi Note 12 5G. Bu cihaz için resmi olarak desteklenen özel ROM'lar: crDroid, DerpFest, Project Elixir, AlphaDroid, RisingOS Revived, Infinity-X.",
+   "en": "POCO X5 5G is a Xiaomi phone released in February 2023. It features the Qualcomm SM6375 Snapdragon 695 5G chipset, 6/8 GB RAM, 128/256 GB (UFS 2.2) storage and a 6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz display. Also known as: stone / gemstone / Redmi Note 12 5G. Officially supported custom ROMs for this device: crDroid, DerpFest, Project Elixir, AlphaDroid, RisingOS Revived, Infinity-X."
+  },
+  "metaDescription": {
+   "tr": "POCO X5 5G için teknik özellikler ve resmi özel ROM desteği: crDroid, DerpFest, Project Elixir, AlphaDroid.",
+   "en": "Specs and official custom ROM support for POCO X5 5G: crDroid, DerpFest, Project Elixir, AlphaDroid."
+  }
+ },
+ {
+  "id": "poco-x5-pro-5g",
+  "codename": "redwood",
+  "name": "POCO X5 Pro 5G",
+  "aliases": [
+   "redwoodin",
+   "Redmi Note 12 Pro Speed"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x5-pro-5g.webp",
+  "imageWidth": 300,
+  "imageHeight": 360,
+  "imageCredit": {
+   "author": "Project Infinity X",
+   "license": "Proje cihaz görseli — atıf ile",
+   "source": "https://github.com/ProjectInfinity-X/official_devices/tree/17/deviceimages"
+  },
+  "releaseYear": 2023,
+  "released": "February 2023",
+  "type": "phone",
+  "specs": {
+   "released": "February 2023",
+   "soc": "Qualcomm SM7325 Snapdragon 778G 5G",
+   "ram": "6/8 GB",
+   "cpu": "Octa-core (1x2.4 GHz Cortex-A78 + 3x2.2 GHz Cortex-A78 + 4x1.9 GHz Cortex-A55)",
+   "architecture": "arm64",
+   "gpu": "Adreno 642L",
+   "network": "2G GSM, 3G UMTS, 4G LTE, 5G NR",
+   "storage": "128/256 GB (UFS 2.2)",
+   "sdcard": "microSDXC (uses shared SIM slot)",
+   "screen": "6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+",
+   "cameras": "108 MP main, 8 MP ultrawide, 2 MP macro; 16 MP front",
+   "battery": "Non-removable Li-Po 5000 mAh, 67W wired",
+   "dimensions": "162.1 x 76.0 x 7.9 mm",
+   "bluetooth": "5.2",
+   "wifi": "802.11 a/b/g/n/ac/ax",
+   "peripherals": "Side-mounted fingerprint, accelerometer, gyro, compass, proximity",
+   "models": "22101320G, 22101320I",
+   "os": "Android 12 (MIUI 14 for POCO)"
+  },
+  "support": [
+   {
+    "rom": "crdroid",
+    "status": "official"
+   },
+   {
+    "rom": "evolutionx",
+    "status": "official"
+   },
+   {
+    "rom": "derpfest",
+    "status": "official"
+   },
+   {
+    "rom": "projectelixir",
+    "status": "official"
+   },
+   {
+    "rom": "risingos",
+    "status": "official"
+   },
+   {
+    "rom": "infinityx",
+    "status": "official"
+   }
+  ],
+  "description": {
+   "tr": "POCO X5 Pro 5G, February 2023 döneminde tanıtılan Xiaomi telefonudur. Qualcomm SM7325 Snapdragon 778G 5G yongası, 6/8 GB RAM ve 128/256 GB (UFS 2.2) depolama ve 6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+ ekranla gelir. Diğer adları: redwoodin / Redmi Note 12 Pro Speed. Bu cihaz için resmi olarak desteklenen özel ROM'lar: crDroid, Evolution X, DerpFest, Project Elixir, RisingOS Revived, Infinity-X.",
+   "en": "POCO X5 Pro 5G is a Xiaomi phone released in February 2023. It features the Qualcomm SM7325 Snapdragon 778G 5G chipset, 6/8 GB RAM, 128/256 GB (UFS 2.2) storage and a 6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz, Dolby Vision, HDR10+ display. Also known as: redwoodin / Redmi Note 12 Pro Speed. Officially supported custom ROMs for this device: crDroid, Evolution X, DerpFest, Project Elixir, RisingOS Revived, Infinity-X."
+  },
+  "metaDescription": {
+   "tr": "POCO X5 Pro 5G için teknik özellikler ve resmi özel ROM desteği: crDroid, Evolution X, DerpFest, Project Elixir.",
+   "en": "Specs and official custom ROM support for POCO X5 Pro 5G: crDroid, Evolution X, DerpFest, Project Elixir."
+  }
+ },
+ {
+  "id": "garnet",
+  "codename": "garnet",
+  "name": "POCO X6 5G / Redmi Note 13 Pro 5G",
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/garnet.webp",
+  "imageWidth": 285,
+  "imageHeight": 360,
+  "imageCredit": {
+   "author": "LineageOS Wiki contributors",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://wiki.lineageos.org/devices/garnet/"
+  },
+  "releaseYear": 2023,
+  "released": "September 2023",
+  "type": "phone",
+  "specs": {
+   "released": "September 2023",
+   "soc": "Qualcomm SM7435-AB Snapdragon 7s Gen 2",
+   "ram": "8/12 GB",
+   "cpu": "Octa-core Kryo · 4 x 2.4 GHz + 4 x 1.95 GHz",
+   "architecture": "arm64",
+   "gpu": "Qualcomm Adreno 710",
+   "network": "2G GSM 3G UMTS 4G LTE 5G NR",
+   "storage": "128/256/512 GB",
+   "screen": "6.67 in (169.42 mm) · 1220x2712 (445 PPI) · Super AMOLED (max. 120 Hz)",
+   "bluetooth": "5.2 with A2DP + aptX HD",
+   "wifi": "802.11 a/b/g/n/ac/ax",
+   "peripherals": "3.5mm jack A-GPS Accelerometer Compass Dual SIM Dual-frequency GNSS eSIM Fingerprint reader BeiDou Galileo GLONASS GPS NavIC SBAS QZSS Gyroscope IR blaster Light sensor NFC Stereo speakers Ultrasound proximity sensor USB OTG",
+   "cameras": "4 200 MP (main), LED flash 8 MP (ultrawide), LED flash 2 MP (macro), LED flash 16 MP (front), No flash",
+   "dimensions": "161.1 mm (6.34 in) (h) · 74.2 mm (2.92 in) (w) · 7.9 mm (0.31 in) (d)",
+   "battery": "Non-removable Li-Po 5100 mAh",
+   "maintainer": "adarshgrewal",
+   "currentVersion": "24.0 (Android 17)",
+   "kernel": "5.10",
+   "models": "2312DRA50G XIG05",
+   "previousVersions": "23.0 (Android 16) 23.2 (Android 16)"
+  },
+  "support": [
+   {
+    "rom": "lineageos",
+    "status": "official"
+   },
+   {
+    "rom": "eos",
+    "status": "official"
+   },
+   {
+    "rom": "pixelos",
+    "status": "official"
+   },
+   {
+    "rom": "crdroid",
+    "status": "official"
+   },
+   {
+    "rom": "evolutionx",
+    "status": "official"
+   },
+   {
+    "rom": "derpfest",
+    "status": "official"
+   },
+   {
+    "rom": "projectelixir",
+    "status": "official"
+   },
+   {
+    "rom": "alphadroid",
+    "status": "official"
+   },
+   {
+    "rom": "risingos",
+    "status": "official"
+   },
+   {
+    "rom": "infinityx",
+    "status": "official"
+   }
+  ],
+  "description": {
+   "tr": "POCO X6 5G / Redmi Note 13 Pro 5G, September 2023 döneminde tanıtılan Xiaomi telefonudur. Qualcomm SM7435-AB Snapdragon 7s Gen 2 yongası, 8/12 GB RAM ve 128/256/512 GB depolama ve 6.67 in (169.42 mm) · 1220x2712 (445 PPI) · Super AMOLED (max. 120 Hz) ekranla gelir. Diğer adları: Redmi Note 13 Pro 5G / POCO X6 5G / Poco X6 / garnet. Bu cihaz için resmi olarak desteklenen özel ROM'lar: LineageOS, /e/OS, PixelOS, crDroid, Evolution X, DerpFest, Project Elixir, AlphaDroid, RisingOS Revived, Infinity-X.",
+   "en": "POCO X6 5G / Redmi Note 13 Pro 5G is a Xiaomi phone released in September 2023. It features the Qualcomm SM7435-AB Snapdragon 7s Gen 2 chipset, 8/12 GB RAM, 128/256/512 GB storage and a 6.67 in (169.42 mm) · 1220x2712 (445 PPI) · Super AMOLED (max. 120 Hz) display. Also known as: Redmi Note 13 Pro 5G / POCO X6 5G / Poco X6 / garnet. Officially supported custom ROMs for this device: LineageOS, /e/OS, PixelOS, crDroid, Evolution X, DerpFest, Project Elixir, AlphaDroid, RisingOS Revived, Infinity-X."
+  },
+  "metaDescription": {
+   "tr": "POCO X6 5G / Redmi Note 13 Pro 5G için teknik özellikler ve resmi özel ROM desteği: LineageOS, /e/OS, PixelOS, crDroid.",
+   "en": "Specs and official custom ROM support for POCO X6 5G / Redmi Note 13 Pro 5G: LineageOS, /e/OS, PixelOS, crDroid."
+  },
+  "aliases": [
+   "Redmi Note 13 Pro 5G",
+   "POCO X6 5G",
+   "Poco X6",
+   "garnet"
+  ]
+ },
+ {
   "id": "earth",
   "codename": "earth",
   "name": "Redmi 12C",
@@ -444,98 +1074,6 @@ LP.data.addMobileDevices([
   "metaDescription": {
    "tr": "Redmi 13C (gale) için teknik özellikler, resmi özel ROM desteği (LineageOS) ve gerçek cihaz görseli.",
    "en": "Specs, official custom ROM support (LineageOS) and a real device image for Redmi 13C (gale)."
-  }
- },
- {
-  "id": "garnet",
-  "codename": "garnet",
-  "name": "Redmi Note 13 Pro 5G",
-  "vendor": "Xiaomi",
-  "brandId": "xiaomi",
-  "brandName": "Xiaomi",
-  "image": "/assets/img/mobile/devices/garnet.webp",
-  "imageWidth": 285,
-  "imageHeight": 360,
-  "imageCredit": {
-   "author": "LineageOS Wiki contributors",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "source": "https://wiki.lineageos.org/devices/garnet/"
-  },
-  "releaseYear": 2023,
-  "released": "September 2023",
-  "type": "phone",
-  "specs": {
-   "released": "September 2023",
-   "soc": "Qualcomm SM7435-AB Snapdragon 7s Gen 2",
-   "ram": "8/12 GB",
-   "cpu": "Octa-core Kryo · 4 x 2.4 GHz + 4 x 1.95 GHz",
-   "architecture": "arm64",
-   "gpu": "Qualcomm Adreno 710",
-   "network": "2G GSM 3G UMTS 4G LTE 5G NR",
-   "storage": "128/256/512 GB",
-   "screen": "6.67 in (169.42 mm) · 1220x2712 (445 PPI) · Super AMOLED (max. 120 Hz)",
-   "bluetooth": "5.2 with A2DP + aptX HD",
-   "wifi": "802.11 a/b/g/n/ac/ax",
-   "peripherals": "3.5mm jack A-GPS Accelerometer Compass Dual SIM Dual-frequency GNSS eSIM Fingerprint reader BeiDou Galileo GLONASS GPS NavIC SBAS QZSS Gyroscope IR blaster Light sensor NFC Stereo speakers Ultrasound proximity sensor USB OTG",
-   "cameras": "4 200 MP (main), LED flash 8 MP (ultrawide), LED flash 2 MP (macro), LED flash 16 MP (front), No flash",
-   "dimensions": "161.1 mm (6.34 in) (h) · 74.2 mm (2.92 in) (w) · 7.9 mm (0.31 in) (d)",
-   "battery": "Non-removable Li-Po 5100 mAh",
-   "maintainer": "adarshgrewal",
-   "currentVersion": "24.0 (Android 17)",
-   "kernel": "5.10",
-   "models": "2312DRA50G XIG05",
-   "previousVersions": "23.0 (Android 16) 23.2 (Android 16)"
-  },
-  "support": [
-   {
-    "rom": "lineageos",
-    "status": "official"
-   },
-   {
-    "rom": "eos",
-    "status": "official"
-   },
-   {
-    "rom": "pixelos",
-    "status": "official"
-   },
-   {
-    "rom": "crdroid",
-    "status": "official"
-   },
-   {
-    "rom": "evolutionx",
-    "status": "official"
-   },
-   {
-    "rom": "derpfest",
-    "status": "official"
-   },
-   {
-    "rom": "projectelixir",
-    "status": "official"
-   },
-   {
-    "rom": "alphadroid",
-    "status": "official"
-   },
-   {
-    "rom": "risingos",
-    "status": "official"
-   },
-   {
-    "rom": "infinityx",
-    "status": "official"
-   }
-  ],
-  "description": {
-   "tr": "Redmi Note 13 Pro 5G, September 2023 döneminde tanıtılan Xiaomi telefonudur. Qualcomm SM7435-AB Snapdragon 7s Gen 2 yongası, 8/12 GB RAM ve 128/256/512 GB depolama ve 6.67 in (169.42 mm) · 1220x2712 (445 PPI) · Super AMOLED (max. 120 Hz) ekranla gelir. Bu cihaz için resmi olarak desteklenen özel ROM'lar: LineageOS, /e/OS, PixelOS, crDroid, Evolution X, DerpFest, Project Elixir, AlphaDroid, RisingOS Revived, Infinity-X.",
-   "en": "Redmi Note 13 Pro 5G is a Xiaomi phone released in September 2023. It features the Qualcomm SM7435-AB Snapdragon 7s Gen 2 chipset, 8/12 GB RAM, 128/256/512 GB storage and a 6.67 in (169.42 mm) · 1220x2712 (445 PPI) · Super AMOLED (max. 120 Hz) display. Officially supported custom ROMs for this device: LineageOS, /e/OS, PixelOS, crDroid, Evolution X, DerpFest, Project Elixir, AlphaDroid, RisingOS Revived, Infinity-X."
-  },
-  "metaDescription": {
-   "tr": "Redmi Note 13 Pro 5G (garnet) için teknik özellikler, resmi özel ROM desteği (LineageOS, /e/OS, PixelOS, crDroid) ve gerçek cihaz görseli.",
-   "en": "Specs, official custom ROM support (LineageOS, /e/OS, PixelOS, crDroid) and a real device image for Redmi Note 13 Pro 5G (garnet)."
   }
  },
  {
@@ -719,6 +1257,89 @@ LP.data.addMobileDevices([
   "metaDescription": {
    "tr": "POCO X4 GT (xaga) için teknik özellikler, resmi özel ROM desteği (LineageOS) ve gerçek cihaz görseli.",
    "en": "Specs, official custom ROM support (LineageOS) and a real device image for POCO X4 GT (xaga)."
+  }
+ },
+ {
+  "id": "poco-x4-pro-5g",
+  "codename": "veux",
+  "name": "POCO X4 Pro 5G",
+  "aliases": [
+   "Redmi Note 11 Pro 5G",
+   "Redmi Note 11 Pro+ 5G",
+   "veux_p",
+   "peux_p"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x4-pro-5g.webp",
+  "imageWidth": 309,
+  "imageHeight": 360,
+  "imageCredit": {
+   "author": "Project Infinity X",
+   "license": "Proje cihaz görseli — atıf ile",
+   "source": "https://github.com/ProjectInfinity-X/official_devices/tree/17/deviceimages"
+  },
+  "releaseYear": 2022,
+  "released": "March 2022",
+  "type": "phone",
+  "specs": {
+   "released": "March 2022",
+   "soc": "Qualcomm SM6375 Snapdragon 695 5G",
+   "ram": "6/8 GB",
+   "cpu": "Octa-core (2x2.2 GHz Kryo 660 Gold + 6x1.7 GHz Kryo 660 Silver)",
+   "architecture": "arm64",
+   "gpu": "Adreno 619",
+   "network": "2G GSM, 3G UMTS, 4G LTE, 5G NR",
+   "storage": "64/128/256 GB (UFS 2.2)",
+   "sdcard": "microSDXC (uses shared SIM slot)",
+   "screen": "6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz",
+   "cameras": "108 MP main, 8 MP ultrawide, 2 MP macro; 16 MP front",
+   "battery": "Non-removable Li-Po 5000 mAh, 67W wired",
+   "dimensions": "164.2 x 76.1 x 8.1 mm",
+   "bluetooth": "5.1",
+   "wifi": "802.11 a/b/g/n/ac",
+   "peripherals": "Side-mounted fingerprint, accelerometer, gyro, compass, proximity",
+   "models": "2201116PG, 2201116PI",
+   "os": "Android 11 (MIUI 13 for POCO)"
+  },
+  "support": [
+   {
+    "rom": "crdroid",
+    "status": "official"
+   },
+   {
+    "rom": "evolutionx",
+    "status": "official"
+   },
+   {
+    "rom": "projectelixir",
+    "status": "official"
+   },
+   {
+    "rom": "alphadroid",
+    "status": "official"
+   },
+   {
+    "rom": "risingos",
+    "status": "official"
+   },
+   {
+    "rom": "voltageos",
+    "status": "official"
+   },
+   {
+    "rom": "infinityx",
+    "status": "official"
+   }
+  ],
+  "description": {
+   "tr": "POCO X4 Pro 5G, March 2022 döneminde tanıtılan Xiaomi telefonudur. Qualcomm SM6375 Snapdragon 695 5G yongası, 6/8 GB RAM ve 64/128/256 GB (UFS 2.2) depolama ve 6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz ekranla gelir. Diğer adları: Redmi Note 11 Pro 5G / Redmi Note 11 Pro+ 5G / veux_p / peux_p. Bu cihaz için resmi olarak desteklenen özel ROM'lar: crDroid, Evolution X, Project Elixir, AlphaDroid, RisingOS Revived, VoltageOS, Infinity-X.",
+   "en": "POCO X4 Pro 5G is a Xiaomi phone released in March 2022. It features the Qualcomm SM6375 Snapdragon 695 5G chipset, 6/8 GB RAM, 64/128/256 GB (UFS 2.2) storage and a 6.67 in, 1080x2400 (395 PPI), AMOLED, 120 Hz display. Also known as: Redmi Note 11 Pro 5G / Redmi Note 11 Pro+ 5G / veux_p / peux_p. Officially supported custom ROMs for this device: crDroid, Evolution X, Project Elixir, AlphaDroid, RisingOS Revived, VoltageOS, Infinity-X."
+  },
+  "metaDescription": {
+   "tr": "POCO X4 Pro 5G için teknik özellikler ve resmi özel ROM desteği: crDroid, Evolution X, Project Elixir, AlphaDroid.",
+   "en": "Specs and official custom ROM support for POCO X4 Pro 5G: crDroid, Evolution X, Project Elixir, AlphaDroid."
   }
  },
  {
@@ -1591,6 +2212,57 @@ LP.data.addMobileDevices([
   "metaDescription": {
    "tr": "POCO F3 (alioth) için teknik özellikler, resmi özel ROM desteği (LineageOS, /e/OS, PixelOS, crDroid) ve gerçek cihaz görseli.",
    "en": "Specs, official custom ROM support (LineageOS, /e/OS, PixelOS, crDroid) and a real device image for POCO F3 (alioth)."
+  }
+ },
+ {
+  "id": "poco-x3-gt",
+  "codename": "chopin",
+  "name": "POCO X3 GT",
+  "aliases": [
+   "Redmi Note 10 Pro 5G"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x3-gt.webp",
+  "imageWidth": 360,
+  "imageHeight": 297,
+  "imageCredit": {
+   "author": "GSMArena / Xiaomi",
+   "license": "Ürün görseli — telif Xiaomi / GSMArena'ya aittir, atıf ile kullanıldı",
+   "source": "https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-poco-x3-gt-1.jpg"
+  },
+  "releaseYear": 2021,
+  "released": "July 2021",
+  "type": "phone",
+  "specs": {
+   "released": "July 2021",
+   "soc": "MediaTek MT6891Z Dimensity 1100 5G",
+   "ram": "8 GB",
+   "cpu": "Octa-core (4x2.6 GHz Cortex-A78 + 4x2.0 GHz Cortex-A55)",
+   "architecture": "arm64",
+   "gpu": "Mali-G77 MC9",
+   "network": "2G GSM, 3G UMTS, 4G LTE, 5G NR",
+   "storage": "128/256 GB (UFS 3.1)",
+   "sdcard": "microSDXC (uses shared SIM slot)",
+   "screen": "6.6 in, 1080x2400 (399 PPI), IPS LCD, 120 Hz, HDR10",
+   "cameras": "64 MP main, 8 MP ultrawide, 2 MP macro; 16 MP front",
+   "battery": "Non-removable Li-Po 5000 mAh, 67W wired",
+   "dimensions": "163.3 x 75.9 x 8.9 mm",
+   "bluetooth": "5.2",
+   "wifi": "802.11 a/b/g/n/ac/ax",
+   "peripherals": "Side-mounted fingerprint, accelerometer, gyro, compass, proximity",
+   "models": "21061110AG",
+   "os": "Android 11 (MIUI 12.5 for POCO)"
+  },
+  "support": [],
+  "description": {
+   "tr": "POCO X3 GT, July 2021 döneminde tanıtılan Xiaomi telefonudur. MediaTek MT6891Z Dimensity 1100 5G yongası, 8 GB RAM ve 128/256 GB (UFS 3.1) depolama ve 6.6 in, 1080x2400 (399 PPI), IPS LCD, 120 Hz, HDR10 ekranla gelir. Diğer adları: Redmi Note 10 Pro 5G. Bu model için kayıtlı resmi özel ROM desteği bulunmuyor.",
+   "en": "POCO X3 GT is a Xiaomi phone released in July 2021. It features the MediaTek MT6891Z Dimensity 1100 5G chipset, 8 GB RAM, 128/256 GB (UFS 3.1) storage and a 6.6 in, 1080x2400 (399 PPI), IPS LCD, 120 Hz, HDR10 display. Also known as: Redmi Note 10 Pro 5G. No official custom ROM support is recorded for this model."
+  },
+  "metaDescription": {
+   "tr": "POCO X3 GT teknik özellikleri ve özel ROM destek durumu.",
+   "en": "Specs and custom ROM support status for POCO X3 GT."
   }
  },
  {
@@ -2631,6 +3303,119 @@ LP.data.addMobileDevices([
   "metaDescription": {
    "tr": "POCO M2 Pro (miatoll) için teknik özellikler, resmi özel ROM desteği (LineageOS, /e/OS, PixelOS, crDroid) ve gerçek cihaz görseli.",
    "en": "Specs, official custom ROM support (LineageOS, /e/OS, PixelOS, crDroid) and a real device image for POCO M2 Pro (miatoll)."
+  }
+ },
+ {
+  "id": "poco-x2",
+  "codename": "phoenix",
+  "name": "POCO X2",
+  "aliases": [
+   "phoenixin",
+   "Redmi K30 4G"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x2.webp",
+  "imageWidth": 360,
+  "imageHeight": 356,
+  "imageCredit": {
+   "author": "GSMArena / Xiaomi",
+   "license": "Ürün görseli — telif Xiaomi / GSMArena'ya aittir, atıf ile kullanıldı",
+   "source": "https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-poco-x2-1.jpg"
+  },
+  "releaseYear": 2020,
+  "released": "February 2020",
+  "type": "phone",
+  "specs": {
+   "released": "February 2020",
+   "soc": "Qualcomm SM7150-AB Snapdragon 730G",
+   "ram": "6/8 GB",
+   "cpu": "Octa-core (2x2.2 GHz Kryo 470 Gold + 6x1.8 GHz Kryo 470 Silver)",
+   "architecture": "arm64",
+   "gpu": "Adreno 618",
+   "network": "2G GSM, 3G UMTS, 4G LTE",
+   "storage": "64/128/256 GB",
+   "sdcard": "microSDXC (uses shared SIM slot)",
+   "screen": "6.67 in, 1080x2400 (395 PPI), IPS LCD, 120 Hz, HDR10",
+   "cameras": "64 MP main, 8 MP ultrawide, 2 MP macro, 2 MP depth; 20 MP + 2 MP front",
+   "battery": "Non-removable Li-Po 4500 mAh, 27W wired",
+   "dimensions": "165.3 x 76.6 x 8.8 mm",
+   "bluetooth": "5.0",
+   "wifi": "802.11 a/b/g/n/ac",
+   "peripherals": "Side-mounted fingerprint, accelerometer, gyro, compass, proximity",
+   "models": "MZB9011IN, MZB9012IN, MZB9013IN, MZB8741IN, MZB8742IN, MZB8743IN, MZB8744IN, MZB8745IN, MZB8746IN",
+   "os": "Android 10 (MIUI 11 for POCO)"
+  },
+  "support": [
+   {
+    "rom": "crdroid",
+    "status": "official"
+   },
+   {
+    "rom": "alphadroid",
+    "status": "official"
+   }
+  ],
+  "description": {
+   "tr": "POCO X2, February 2020 döneminde tanıtılan Xiaomi telefonudur. Qualcomm SM7150-AB Snapdragon 730G yongası, 6/8 GB RAM ve 64/128/256 GB depolama ve 6.67 in, 1080x2400 (395 PPI), IPS LCD, 120 Hz, HDR10 ekranla gelir. Diğer adları: phoenixin / Redmi K30 4G. Bu cihaz için resmi olarak desteklenen özel ROM'lar: crDroid, AlphaDroid.",
+   "en": "POCO X2 is a Xiaomi phone released in February 2020. It features the Qualcomm SM7150-AB Snapdragon 730G chipset, 6/8 GB RAM, 64/128/256 GB storage and a 6.67 in, 1080x2400 (395 PPI), IPS LCD, 120 Hz, HDR10 display. Also known as: phoenixin / Redmi K30 4G. Officially supported custom ROMs for this device: crDroid, AlphaDroid."
+  },
+  "metaDescription": {
+   "tr": "POCO X2 için teknik özellikler ve resmi özel ROM desteği: crDroid, AlphaDroid.",
+   "en": "Specs and official custom ROM support for POCO X2: crDroid, AlphaDroid."
+  }
+ },
+ {
+  "id": "poco-x3-india",
+  "codename": "karna",
+  "name": "POCO X3 (India)",
+  "aliases": [
+   "POCO X3",
+   "MZB07Z0IN"
+  ],
+  "vendor": "Xiaomi",
+  "brandId": "xiaomi",
+  "brandName": "Xiaomi",
+  "image": "/assets/img/mobile/devices/poco-x3-india.webp",
+  "imageWidth": 360,
+  "imageHeight": 352,
+  "imageCredit": {
+   "author": "GSMArena / Xiaomi",
+   "license": "Ürün görseli — telif Xiaomi / GSMArena'ya aittir, atıf ile kullanıldı",
+   "source": "https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-poco-x3-1.jpg"
+  },
+  "releaseYear": 2020,
+  "released": "September 2020",
+  "type": "phone",
+  "specs": {
+   "released": "September 2020",
+   "soc": "Qualcomm SM7150-AC Snapdragon 732G",
+   "ram": "6/8 GB",
+   "cpu": "Octa-core (2x2.3 GHz Kryo 470 Gold + 6x1.8 GHz Kryo 470 Silver)",
+   "architecture": "arm64",
+   "gpu": "Adreno 618",
+   "network": "2G GSM, 3G UMTS, 4G LTE",
+   "storage": "64/128 GB",
+   "sdcard": "microSDXC (uses shared SIM slot)",
+   "screen": "6.67 in, 1080x2400 (395 PPI), IPS LCD, 120 Hz, HDR10",
+   "cameras": "64 MP main, 13 MP ultrawide, 2 MP macro, 2 MP depth; 20 MP front",
+   "battery": "Non-removable Li-Po 6000 mAh, 33W wired",
+   "dimensions": "165.3 x 76.8 x 9.4 mm",
+   "bluetooth": "5.1",
+   "wifi": "802.11 a/b/g/n/ac",
+   "peripherals": "Side-mounted fingerprint, accelerometer, gyro, compass, proximity",
+   "models": "MZB07Z0IN, MZB07Z1IN, MZB07Z2IN, MZB07Z3IN, MZB07Z4IN, MZB9965IN, M2007J20CI",
+   "os": "Android 10 (MIUI 12 for POCO)"
+  },
+  "support": [],
+  "description": {
+   "tr": "POCO X3 (India), September 2020 döneminde tanıtılan Xiaomi telefonudur. Qualcomm SM7150-AC Snapdragon 732G yongası, 6/8 GB RAM ve 64/128 GB depolama ve 6.67 in, 1080x2400 (395 PPI), IPS LCD, 120 Hz, HDR10 ekranla gelir. Diğer adları: POCO X3 / MZB07Z0IN. Bu model için kayıtlı resmi özel ROM desteği bulunmuyor.",
+   "en": "POCO X3 (India) is a Xiaomi phone released in September 2020. It features the Qualcomm SM7150-AC Snapdragon 732G chipset, 6/8 GB RAM, 64/128 GB storage and a 6.67 in, 1080x2400 (395 PPI), IPS LCD, 120 Hz, HDR10 display. Also known as: POCO X3 / MZB07Z0IN. No official custom ROM support is recorded for this model."
+  },
+  "metaDescription": {
+   "tr": "POCO X3 (India) teknik özellikleri ve özel ROM destek durumu.",
+   "en": "Specs and custom ROM support status for POCO X3 (India)."
   }
  },
  {

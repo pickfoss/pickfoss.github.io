@@ -51,6 +51,7 @@ LP.seo = (function () {
       page === "article" ||
       page === "mobilerom" ||
       page === "mobiledevice" ||
+      page === "mobileapp" ||
       page === "distroinstall"
     ) {
       return LP.param("id") || null;
@@ -84,6 +85,7 @@ LP.seo = (function () {
     if (page === "article") return LP.data.article(LP.param("id"));
     if (page === "mobilerom") return LP.data.mobileRom(LP.param("id"));
     if (page === "mobiledevice") return LP.data.mobileDevice(LP.param("id"));
+    if (page === "mobileapp") return LP.data.mobileApp(LP.param("id"));
     if (page === "distroinstall") {
       return LP.data.distroGuide(LP.param("id"))
         ? LP.data.distro(LP.param("id"))
@@ -102,6 +104,7 @@ LP.seo = (function () {
       page === "article" ||
       page === "mobilerom" ||
       page === "mobiledevice" ||
+      page === "mobileapp" ||
       page === "distroinstall"
     ) {
       return !!entity(page);
@@ -386,6 +389,29 @@ LP.seo = (function () {
     });
     if (props.length) node.additionalProperty = props;
     if (device.codename) node.model = device.codename;
+    return node;
+  }
+
+  function mobileAppNode(app, url, base) {
+    var category = LP.data.mobileAppCategory(app.categoryId);
+    var node = {
+      "@type": "SoftwareApplication",
+      "@id": url + "#software",
+      name: (lang() === "tr" && app.nameTr) || app.name,
+      description: pick(app.summary),
+      applicationCategory: category ? pick(category.name) : app.categoryId,
+      operatingSystem: "Android",
+      url: url,
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD"
+      }
+    };
+    if (app.website) node.sameAs = app.website;
+    if (app.source) node.softwareHelp = app.source;
+    if (app.license) node.license = app.license;
     return node;
   }
 
@@ -900,6 +926,60 @@ LP.seo = (function () {
             home,
             { name: safeT("nav.mobile", "Mobile"), path: routePath("mobile", code) },
             { name: safeT("mobile.creditsTitle", "Image credits") }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
+    if (page === "mobileapps") {
+      graph.push(
+        webPageNode("CollectionPage", meta, url, base, {
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        listNode(
+          (LP.data.mobileApps || []).map(function (app) {
+            return {
+              name: (code === "tr" && app.nameTr) || app.name,
+              url: absUrl(base, LP.routes.href("mobileapp", app.id, code))
+            };
+          }),
+          base
+        ),
+        breadcrumb(
+          [
+            home,
+            { name: safeT("nav.mobile", "Mobile"), path: routePath("mobile", code) },
+            { name: safeT("mobile.apps.title", "Mobile Apps") }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
+    if (page === "mobileapp") {
+      var mobileApp = LP.data.mobileApp(LP.param("id"));
+      if (!mobileApp) {
+        graph.push(webPageNode("WebPage", meta, url, base));
+        return { "@context": "https://schema.org", "@graph": graph };
+      }
+      graph.push(
+        webPageNode("WebPage", meta, url, base, {
+          mainEntity: { "@id": url + "#software" },
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        mobileAppNode(mobileApp, url, base),
+        breadcrumb(
+          [
+            home,
+            { name: safeT("nav.mobile", "Mobile"), path: routePath("mobile", code) },
+            {
+              name: safeT("mobile.apps.title", "Mobile Apps"),
+              path: routePath("mobileapps", code)
+            },
+            { name: (code === "tr" && mobileApp.nameTr) || mobileApp.name }
           ],
           base
         )

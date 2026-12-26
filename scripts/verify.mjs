@@ -163,9 +163,9 @@ for (const entry of sitemapUrls) {
       const okMobile =
         rest.length === 1 ||
         (rest.length === 2 &&
-          ["roms", "devices", "chooser", "credits"].includes(rest[1])) ||
+          ["roms", "devices", "chooser", "credits", "apps"].includes(rest[1])) ||
         (rest.length === 3 &&
-          ["roms", "devices"].includes(rest[1]) &&
+          ["roms", "devices", "apps"].includes(rest[1]) &&
           /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(rest[2]));
       if (!okMobile) fail(`invalid mobile path: ${u.pathname}`);
     } else if (rest.length === 1) {
@@ -306,6 +306,9 @@ for (const page of pages) {
         }
         if (/^(?:\/tr)?\/mobile\/devices\/[^/]+\/$/.test(page.pathname)) {
           return "Product";
+        }
+        if (/^(?:\/tr)?\/mobile\/apps\/[^/]+\/$/.test(page.pathname)) {
+          return "SoftwareApplication";
         }
         const m = /^(?:\/tr)?\/(apps|distros|articles|categories)\/([^/]+)\/$/.exec(
           page.pathname

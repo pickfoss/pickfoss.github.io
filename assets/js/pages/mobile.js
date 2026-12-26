@@ -159,15 +159,96 @@ LP.pages.mobile = (function () {
     );
   }
 
+  function appIcon(app) {
+    return (
+      '<span class="app-mark m-app-icon" aria-hidden="true">' +
+      (app.icon
+        ? '<img src="' +
+          esc(app.icon) +
+          '" alt="" loading="lazy" width="40" height="40">'
+        : esc(LP.ui.initials(app.name))) +
+      "</span>"
+    );
+  }
+
+  function appName(app) {
+    return LP.i18n.lang === "tr" && app.nameTr ? app.nameTr : app.name;
+  }
+
+  function appRow(app) {
+    var category = LP.data.mobileAppCategory(app.categoryId);
+    return (
+      '<a class="app-row" href="' +
+      LP.routes.href("mobileapp", app.id, LP.i18n.lang) +
+      '">' +
+      appIcon(app) +
+      '<div class="app-row-body">' +
+      '<div class="app-row-head">' +
+      '<span class="app-row-name">' +
+      esc(appName(app)) +
+      "</span>" +
+      (category
+        ? '<span class="badge badge-muted">' +
+          esc(pick(category.name)) +
+          "</span>"
+        : "") +
+      "</div>" +
+      '<p class="app-row-summary">' +
+      esc(pick(app.summary)) +
+      "</p>" +
+      "</div>" +
+      '<div class="app-row-side">' +
+      (app.license ? '<span class="badge">' + esc(app.license) + "</span>" : "") +
+      LP.icon("arrow-right") +
+      "</div>" +
+      "</a>"
+    );
+  }
+
+  function categoryCard(category) {
+    var count = category.appCount || LP.data.mobileAppsInCategory(category.id).length;
+    return (
+      '<a class="category-card" href="' +
+      LP.routes.href("mobileapps", null, LP.i18n.lang) +
+      "?category=" +
+      encodeURIComponent(category.id) +
+      '">' +
+      '<div class="category-card-top">' +
+      '<span class="category-icon">' +
+      LP.icon(category.icon || "smartphone") +
+      "</span>" +
+      '<span class="category-arrow">' +
+      LP.icon("arrow-right") +
+      "</span>" +
+      "</div>" +
+      '<h3 class="category-title">' +
+      esc(pick(category.name)) +
+      "</h3>" +
+      '<p class="category-desc">' +
+      esc(pick(category.description)) +
+      "</p>" +
+      '<div class="category-foot">' +
+      '<span class="count">' +
+      esc(t("common.appCount", { n: count })) +
+      "</span>" +
+      "<span>" +
+      esc(t("mobile.apps.title")) +
+      "</span>" +
+      "</div>" +
+      "</a>"
+    );
+  }
+
   function render() {
     var t = LP.ui.t;
     var roms = LP.data.mobileRoms || [];
     var devices = LP.data.mobileDevices || [];
     var brands = LP.data.mobileBrands || [];
-    var screenshots = 0;
-    roms.forEach(function (rom) {
-      screenshots += (rom.screenshots || []).length;
-    });
+    var appCategories = LP.data.mobileAppCategories || [];
+    var mobileApps = LP.data.mobileApps || [];
+    var featuredApps = LP.data.featuredMobileApps
+      ? LP.data.featuredMobileApps().slice(0, 8)
+      : [];
 
     var activeRoms = roms.filter(function (rom) {
       return rom.status === "active";
@@ -227,14 +308,14 @@ LP.pages.mobile = (function () {
       esc(t("mobile.hub.statDevices")) +
       "</div></div>" +
       '<div class="hero-stat"><div class="stat-value">' +
-      esc(String(brands.length)) +
+      esc(String(appCategories.length)) +
       '</div><div class="stat-label">' +
-      esc(t("mobile.hub.statBrands")) +
+      esc(t("mobile.hub.statCategories")) +
       "</div></div>" +
       '<div class="hero-stat"><div class="stat-value">' +
-      esc(String(screenshots)) +
+      esc(String(mobileApps.length)) +
       '</div><div class="stat-label">' +
-      esc(t("mobile.hub.statScreenshots")) +
+      esc(t("mobile.hub.statApps")) +
       "</div></div>" +
       "</div>" +
       "</div>" +
@@ -304,6 +385,100 @@ LP.pages.mobile = (function () {
       "</h2></div></div>" +
       '<div class="tool-grid">' +
       tools +
+      "</div>" +
+      "</div>" +
+      "</section>";
+
+    var fdroidSection =
+      '<section class="section m-section m-fdroid-section" id="fdroid">' +
+      '<div class="container">' +
+      '<div class="m-fdroid-panel">' +
+      '<div class="m-fdroid-panel-main">' +
+      '<span class="m-fdroid-icon">' +
+      LP.icon("shield-check") +
+      "</span>" +
+      "<div>" +
+      '<span class="eyebrow">' +
+      esc(t("mobile.apps.title")) +
+      "</span>" +
+      '<h2 class="m-fdroid-title">' +
+      esc(t("mobile.hub.fdroidTitle")) +
+      "</h2>" +
+      '<p class="m-fdroid-text">' +
+      esc(t("mobile.hub.fdroidText")) +
+      "</p>" +
+      '<div class="m-fdroid-forks">' +
+      '<strong>' +
+      esc(t("mobile.hub.fdroidForksTitle")) +
+      "</strong>" +
+      "<p>" +
+      esc(t("mobile.hub.fdroidForksText")) +
+      "</p>" +
+      "</div>" +
+      '<div class="hero-actions">' +
+      '<a class="btn btn-primary btn-sm" href="https://f-droid.org/" target="_blank" rel="noopener noreferrer">' +
+      LP.icon("external-link") +
+      esc(t("mobile.apps.fdroidCta")) +
+      "</a>" +
+      '<a class="btn btn-secondary btn-sm" href="' +
+      LP.routes.href("mobileapps", null, LP.i18n.lang) +
+      '">' +
+      LP.icon("grid-2x2") +
+      esc(t("mobile.hub.allApps")) +
+      "</a>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</section>";
+
+    var categoriesSection =
+      '<section class="section m-section" id="mobil-kategoriler">' +
+      '<div class="container">' +
+      '<div class="section-head">' +
+      "<div>" +
+      '<h2 class="section-title">' +
+      esc(t("mobile.hub.categoriesTitle")) +
+      "</h2>" +
+      '<p class="section-lead">' +
+      esc(t("mobile.hub.categoriesLead")) +
+      "</p>" +
+      "</div>" +
+      '<a class="section-link" href="' +
+      LP.routes.href("mobileapps", null, LP.i18n.lang) +
+      '">' +
+      esc(t("mobile.hub.allApps")) +
+      LP.icon("arrow-right") +
+      "</a>" +
+      "</div>" +
+      '<div class="category-grid">' +
+      appCategories.map(categoryCard).join("") +
+      "</div>" +
+      "</div>" +
+      "</section>";
+
+    var appsSection =
+      '<section class="section m-section" id="mobil-uygulamalar">' +
+      '<div class="container">' +
+      '<div class="section-head">' +
+      "<div>" +
+      '<h2 class="section-title">' +
+      esc(t("mobile.hub.appsTitle")) +
+      "</h2>" +
+      '<p class="section-lead">' +
+      esc(t("mobile.hub.appsLead")) +
+      "</p>" +
+      "</div>" +
+      '<a class="section-link" href="' +
+      LP.routes.href("mobileapps", null, LP.i18n.lang) +
+      '">' +
+      esc(t("mobile.hub.allApps")) +
+      LP.icon("arrow-right") +
+      "</a>" +
+      "</div>" +
+      '<div class="featured-grid">' +
+      featuredApps.map(appRow).join("") +
       "</div>" +
       "</div>" +
       "</section>";
@@ -411,6 +586,9 @@ LP.pages.mobile = (function () {
     return (
       head +
       toolsSection +
+      fdroidSection +
+      categoriesSection +
+      appsSection +
       featuredSection +
       latestSection +
       brandsSection +

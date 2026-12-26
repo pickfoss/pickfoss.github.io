@@ -149,7 +149,7 @@ LP.pages.mobilerom = (function () {
       '<a class="m-device-mini" href="' +
       LP.routes.href("mobiledevice", device.id, LP.i18n.lang) +
       '" data-m-device-search="' +
-      esc((device.name + " " + device.codename + " " + device.vendor).toLowerCase()) +
+      esc((device.name + " " + device.codename + " " + (device.aliases || []).join(" ") + " " + device.vendor).toLowerCase()) +
       '">' +
       '<span class="m-device-mini-img">' +
       '<img src="' +

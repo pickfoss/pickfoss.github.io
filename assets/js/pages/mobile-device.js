@@ -18,6 +18,7 @@ LP.pages.mobiledevice = (function () {
     "cameras",
     "battery",
     "dimensions",
+    "os",
     "bluetooth",
     "wifi",
     "peripherals",

@@ -31,6 +31,8 @@ const TEMPLATE_OF = {
   mobiledevice: "mobile-device.html",
   mobilechooser: "mobile-chooser.html",
   mobilecredits: "mobile-credits.html",
+  mobileapps: "mobile-apps.html",
+  mobileapp: "mobile-app.html",
   notfound: "404.html"
 };
 
@@ -48,7 +50,8 @@ const STATIC_PAGES = [
   "mobileroms",
   "mobiledevices",
   "mobilechooser",
-  "mobilecredits"
+  "mobilecredits",
+  "mobileapps"
 ];
 
 const LEGACY_STUBS = [
@@ -102,7 +105,9 @@ const SEGMENTS = {
   mobiledevices: { en: "mobile/devices", tr: "mobile/devices" },
   mobiledevice: { en: "mobile/devices", tr: "mobile/devices" },
   mobilechooser: { en: "mobile/chooser", tr: "mobile/chooser" },
-  mobilecredits: { en: "mobile/credits", tr: "mobile/credits" }
+  mobilecredits: { en: "mobile/credits", tr: "mobile/credits" },
+  mobileapps: { en: "mobile/apps", tr: "mobile/apps" },
+  mobileapp: { en: "mobile/apps", tr: "mobile/apps" }
 };
 
 const ARTICLE_ALIASES = {
@@ -218,6 +223,8 @@ function loadSiteData() {
     mobileRoms: plain(w.LP.data.mobileRoms),
     mobileDevices: plain(w.LP.data.mobileDevices),
     mobileBrands: plain(w.LP.data.mobileBrands),
+    mobileApps: plain(w.LP.data.mobileApps),
+    mobileAppCategories: plain(w.LP.data.mobileAppCategories),
     distroGuides: plain(w.LP.data.distroGuides),
     routes: {
       href: (page, id, lang) => w.LP.routes.href(page, id, lang)
@@ -476,7 +483,8 @@ async function build() {
   log(
     `Data: ${site.apps.length} apps · ${site.distros.length} distros · ` +
       `${site.categories.length} categories · ${site.articles.length} articles · ` +
-      `${site.mobileRoms.length} ROMs · ${site.mobileDevices.length} devices`
+      `${site.mobileRoms.length} ROMs · ${site.mobileDevices.length} devices · ` +
+      `${site.mobileApps.length} mobile apps`
   );
 
   clearDir(DIST);
@@ -521,6 +529,9 @@ async function build() {
   for (const device of site.mobileDevices) {
     entities.push({ page: "mobiledevice", id: device.id, key: "mobiledevice:" + device.id });
   }
+  for (const app of site.mobileApps) {
+    entities.push({ page: "mobileapp", id: app.id, key: "mobileapp:" + app.id });
+  }
 
   const articleById = new Map(site.articles.map((a) => [a.id, a]));
   const appById = new Map(site.apps.map((a) => [a.id, a]));
@@ -557,6 +568,9 @@ async function build() {
     }
     if (entity.page === "mobiledevice") {
       return gitLastMod("assets/js/data/mobile-devices.js");
+    }
+    if (entity.page === "mobileapp" || entity.page === "mobileapps") {
+      return gitLastMod("assets/js/data/mobile-apps.js");
     }
     if (entity.page === "mobilecredits") {
       return maxDate(
@@ -672,10 +686,10 @@ async function build() {
   const priorityOf = (page) => {
     if (page === "home") return "1.0";
     if (page === "categories" || page === "distros" || page === "articles") return "0.9";
-    if (page === "mobile" || page === "mobileroms" || page === "mobiledevices") return "0.9";
+    if (page === "mobile" || page === "mobileroms" || page === "mobiledevices" || page === "mobileapps") return "0.9";
     if (page === "category") return "0.8";
     if (page === "article") return "0.8";
-    if (page === "mobilerom" || page === "mobiledevice" || page === "mobilechooser") return "0.8";
+    if (page === "mobilerom" || page === "mobiledevice" || page === "mobileapp" || page === "mobilechooser") return "0.8";
     if (page === "app" || page === "distro") return "0.7";
     if (page === "distroinstall") return "0.7";
     if (page === "mobilecredits") return "0.4";
@@ -688,7 +702,8 @@ async function build() {
       page === "categories" ||
       page === "mobile" ||
       page === "mobileroms" ||
-      page === "mobiledevices"
+      page === "mobiledevices" ||
+      page === "mobileapps"
     ) {
       return "weekly";
     }

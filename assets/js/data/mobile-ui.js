@@ -9,7 +9,7 @@ LP.data.extendUi({
   "meta": {
    "mobile": {
     "title": "Mobil ve Özel ROM'lar — PickFOSS",
-    "description": "Özel Android ROM'ları, resmi desteklenen telefonlar, gerçek ekran görüntüleri ve 12 soruluk ROM seçici."
+    "description": "Özel Android ROM'ları, resmi desteklenen telefonlar, gerçek ekran görüntüleri ve 15 soruluk ROM seçici."
    },
    "mobileroms": {
     "title": "Özel ROM'lar — PickFOSS",
@@ -29,18 +29,26 @@ LP.data.extendUi({
    },
    "mobilechooser": {
     "title": "ROM Seçici — PickFOSS",
-    "description": "12 soruyu yanıtla ve ihtiyaçlarına en uygun özel ROM'ları keşfet."
+    "description": "15 soruyu yanıtla ve ihtiyaçlarına en uygun özel ROM'ları keşfet."
    },
    "mobilecredits": {
     "title": "Görsel Kaynakları — PickFOSS",
     "description": "Mobil bölümünde kullanılan görsellerin kaynakları, yazarları ve lisansları."
+   },
+   "mobileapps": {
+    "title": "Mobil Uygulamalar — PickFOSS",
+    "description": "F-Droid üzerindeki açık kaynak Android uygulamalarından seçilmiş 300 uygulama; 6 kategori, lisans ve kaynak bilgileri."
+   },
+   "mobileapp": {
+    "title": "Mobil Uygulama — PickFOSS",
+    "description": "Açık kaynak Android uygulaması hakkında açıklama, lisans, kaynak kodu ve F-Droid bağlantısı."
    }
   },
   "mobile": {
    "hub": {
     "eyebrow": "Mobil",
     "title": "Telefonunu özgürleştir",
-    "lead": "Özel ROM'lar, resmi desteklenen telefonlar, gerçek ekran görüntüleri ve sana uygun ROM'u bulman için 12 soruluk bir seçici.",
+    "lead": "Özel ROM'lar, resmi desteklenen telefonlar, gerçek ekran görüntüleri ve sana uygun ROM'u bulman için 15 soruluk bir seçici.",
     "statRoms": "Özel ROM",
     "statDevices": "Desteklenen telefon",
     "statBrands": "Marka",
@@ -52,7 +60,7 @@ LP.data.extendUi({
     "toolsTitle": "Mobil araçlar",
     "toolRomsText": "16 popüler ROM'u özellikleri, ekran görüntüleri ve destekledikleri cihazlarla karşılaştır.",
     "toolDevicesText": "Marka ikonlarıyla filtrele; 300'den fazla telefonun ayrıntılı teknik özelliklerine ve ROM desteğine bak.",
-    "toolChooserText": "12 kısa soruyla gizlilik, özelleştirme ve kullanımına uygun ROM'u bul.",
+    "toolChooserText": "15 kısa soruyla gizlilik, özelleştirme ve kullanımına uygun ROM'u bul.",
     "toolCreditsText": "Kullanılan tüm görsellerin kaynağını, yazarını ve lisansını gör.",
     "featuredTitle": "Öne çıkan ROM'lar",
     "featuredLead": "Topluluk tarafından sevilen, aktif geliştirilen ve geniş destek sunan seçmeler.",
@@ -64,9 +72,20 @@ LP.data.extendUi({
     "brandsLead": "Bir markaya dokun, desteklenen telefonları hemen gör.",
     "allDevices": "Tüm telefonlar",
     "chooserTitle": "Hangi ROM sana uygun?",
-    "chooserText": "12 soruda kullanım alışkanlıklarını, gizlilik beklentini ve cihazını anlat; en uygun 5 ROM'u gerekçeleriyle listele.",
+    "chooserText": "15 soruda kullanım alışkanlıklarını, gizlilik beklentini ve cihazını anlat; en uygun 5 ROM'u gerekçeleriyle listele.",
     "chooserCta": "Testi başlat",
-    "creditsNote": "Bu bölümdeki görseller resmi proje sitelerinden ve Wikimedia Commons'tan derlenmiştir. Her görselin kaynağı, yazarı ve lisansı görsel altında ve kaynaklar sayfasında belirtilir."
+    "creditsNote": "Bu bölümdeki görseller resmi proje sitelerinden ve Wikimedia Commons'tan derlenmiştir. Her görselin kaynağı, yazarı ve lisansı görsel altında ve kaynaklar sayfasında belirtilir.",
+    "statCategories": "Kategori",
+    "statApps": "Mobil uygulama",
+    "categoriesTitle": "Kategoriler",
+    "categoriesLead": "6 kategoride açık kaynak mobil uygulamaları keşfet.",
+    "appsTitle": "Önerilen uygulamalar",
+    "appsLead": "F-Droid topluluğunun sevilen, açık kaynak ve günlük hayatta işe yarayan uygulamaları.",
+    "allApps": "Tüm uygulamalar",
+    "fdroidTitle": "F-Droid ve açık kaynak mobil ekosistem",
+    "fdroidText": "Aşağıdaki kategoriler ve önerilen uygulamalar F-Droid dizininden seçilmiştir. Tamamı açık kaynaklıdır; reklam, izleyici takibi ve kapalı bileşen içermez.",
+    "fdroidForksTitle": "F-Droid ve türev istemciler",
+    "fdroidForksText": "F-Droid Basic resmi sade istemci; Droid-ify ve Neo Store modern topluluk istemcileri; Obtainium ise farklı kaynaklardan açık kaynak uygulama güncellemelerini takip eden bir araçtır."
    },
    "roms": {
     "title": "Özel ROM'lar",
@@ -187,13 +206,13 @@ LP.data.extendUi({
    },
    "chooser": {
     "title": "ROM Seçici",
-    "lead": "12 soruyu yanıtla, kullanımına ve cihazına en uygun özel ROM'ları gerekçeleriyle gör.",
+    "lead": "15 soruyu yanıtla, kullanımına ve cihazına en uygun özel ROM'ları gerekçeleriyle gör.",
     "introTitle": "Nasıl çalışır?",
-    "introPoint1": "12 kısa soruda kullanım alışkanlıklarını ve beklentilerini yanıtla.",
+    "introPoint1": "15 kısa soruda kullanım alışkanlıklarını ve beklentilerini yanıtla.",
     "introPoint2": "Cevaplarını ROM'ların gizlilik, güvenlik, özelleştirme ve cihaz desteği puanlarıyla eşleştiririz.",
     "introPoint3": "En uygun 5 ROM'u eşleşme yüzdesi ve gerekçeleriyle listeleriz.",
     "start": "Testi başlat",
-    "stepsMeta": "12 soru · yaklaşık 2 dakika",
+    "stepsMeta": "15 soru · yaklaşık 2 dakika",
     "questionCount": "{n} ROM karşılaştırılıyor",
     "sideTitle": "Veya doğrudan göz at",
     "sideRoms": "ROM'ları incele",
@@ -211,7 +230,7 @@ LP.data.extendUi({
     "matchLabel": "%{n} eşleşme",
     "reasonsTitle": "Neden bu ROM?",
     "detailLink": "ROM detayı",
-    "shareButton": "Bağlantıyı kopyala",
+    "shareButton": "Paylaş",
     "shareCopied": "Bağlantı kopyalandı.",
     "shareError": "Bağlantı kopyalanamadı; adres çubuğundaki bağlantıyı kullanabilirsin.",
     "resultNote": "Bu sonuçlar yanıtlarına göre hesaplanmış yaklaşık önerilerdir; cihazının resmi destek durumunu ROM sayfasından doğrula.",
@@ -507,8 +526,91 @@ LP.data.extendUi({
         "label": "Resmi olmayan derlemeleri de denerim"
        }
       ]
+     },
+     {
+      "id": "security",
+      "title": "Güvenlik sıkılaştırması senin için ne kadar önemli?",
+      "options": [
+       {
+        "value": "high",
+        "label": "Çok önemli",
+        "desc": "Sertleştirilmiş güvenlik, doğrulanmış önyükleme ve yeniden kilitlenebilir bootloader"
+       },
+       {
+        "value": "medium",
+        "label": "Dengeli olsun",
+        "desc": "Güncel güvenlik yamaları yeterli"
+       },
+       {
+        "value": "low",
+        "label": "Önceliğim değil",
+        "desc": "Özelleştirme ve performans benim için daha önemli"
+       }
+      ]
+     },
+     {
+      "id": "root",
+      "title": "Root ve tam sistem kontrolü ister misin?",
+      "options": [
+       {
+        "value": "yes",
+        "label": "Evet, root isterim",
+        "desc": "Root ve gelişmiş kontrol benim için önemli"
+       },
+       {
+        "value": "maybe",
+        "label": "Olsa iyi olur",
+        "desc": "Şart değil ama faydalı olur"
+       },
+       {
+        "value": "no",
+        "label": "Hayır, gerek yok",
+        "desc": "Root'a ihtiyacım yok"
+       }
+      ]
+     },
+     {
+      "id": "support",
+      "title": "Cihaz desteği ve topluluk beklentin nedir?",
+      "options": [
+       {
+        "value": "wide",
+        "label": "Mümkün olan en geniş resmi destek",
+        "desc": "Çok sayıda cihaz ve uzun soluklu destek"
+       },
+       {
+        "value": "active",
+        "label": "Aktif geliştirme ve topluluk",
+        "desc": "Sık güncelleme ve canlı topluluk"
+       },
+       {
+        "value": "any",
+        "label": "Fark etmez",
+        "desc": "İşimi görsün yeter"
+       }
+      ]
      }
-    ]
+    ],
+    "shareTitle": "Sonucunu paylaş",
+    "shareLead": "PickFOSS logolu hazır kartı indir ya da bu sonuçlara geri götüren bağlantıyı kopyala.",
+    "shareClose": "Kapat",
+    "shareLinkLabel": "Sonuç bağlantısı",
+    "shareCopyLink": "Bağlantıyı kopyala",
+    "shareDownload": "Kartı indir (PNG)",
+    "shareNative": "Paylaş",
+    "shareNote": "Bağlantıyı açan kişi aynı sonuçları kendi dilinde görür. PNG kartını sosyal medyada paylaşabilirsin.",
+    "shareCopyError": "Bağlantı kopyalanamadı; alanı seçip elle kopyalayabilirsin.",
+    "shareCardAlt": "PickFOSS Mobil ROM Seçici sonuç kartı",
+    "sharePreparing": "Sonuç kartı hazırlanıyor...",
+    "shareImageName": "pickfoss-mobil-rom-secici.png",
+    "shareCardHeadline": "Sana en uygun 5 mobil ROM",
+    "shareCardSub": "15 soruluk Mobil ROM Seçici sonucu",
+    "shareCardFooter": "Sen de dene: pickfoss.github.io/mobile/chooser",
+    "shareCardBrand": "PickFOSS — bağımsız açık kaynak ve mobil rehberi",
+    "shareCardMatch": "eşleşme",
+    "shareFor": "{name} sonucunu paylaş",
+    "shareAll": "Sonucu paylaş",
+    "sharedBadge": "Paylaşılan sonuç"
    },
    "credits": {
     "title": "Görsel Kaynakları ve Telif",
@@ -528,7 +630,9 @@ LP.data.extendUi({
     "codenameLabel": "Codename",
     "allDeviceCredit": "Tüm cihaz görselleri LineageOS Wiki'den (CC BY-SA 3.0) alınmıştır; cihaz görselleri ilgili üreticilere aittir.",
     "backToMobile": "Mobil ana sayfa",
-    "lastChecked": "Son doğrulama"
+    "lastChecked": "Son doğrulama",
+    "appSection": "Mobil uygulama ikonları",
+    "appIcons": "Aşağıdaki uygulama ikonları F-Droid dizininden alınmıştır ve ilgili uygulama geliştiricilerine aittir. Diğer uygulamalar için baş harf rozetleri kullanılır; tüm uygulamaların lisans ve kaynak bilgileri kendi sayfalarında ve F-Droid’de yer alır."
    },
    "common": {
     "android": "Android {v}",
@@ -573,7 +677,38 @@ LP.data.extendUi({
     "currentVersion": "Mevcut LineageOS sürümü",
     "kernel": "Çekirdek",
     "models": "Desteklenen model kodları",
-    "previousVersions": "Önceki sürümler"
+    "previousVersions": "Önceki sürümler",
+    "os": "İşletim sistemi"
+   },
+   "apps": {
+    "title": "Mobil Uygulamalar",
+    "lead": "F-Droid üzerindeki açık kaynak Android uygulamalarından seçilmiş 300 uygulama: 6 kategoride gizlilik, iletişim, multimedya, üretkenlik, sistem ve yaşam araçları.",
+    "filterLabel": "Uygulama filtrele",
+    "searchPlaceholder": "Uygulama veya açıklama ara...",
+    "all": "Tümü",
+    "count": "{shown} / {total} uygulama",
+    "emptyTitle": "Eşleşen uygulama yok",
+    "emptyText": "Farklı bir arama veya kategori dene.",
+    "clearFilters": "Filtreleri temizle",
+    "fdroidTitle": "F-Droid nedir?",
+    "fdroidText": "F-Droid, yalnızca özgür ve açık kaynak Android uygulamalarını barındıran bağımsız bir uygulama mağazasıdır. Uygulamalar kaynak kodlarından derlenir, reklam ve izleyici takibi yapılmaz; istersen kendi cihazına F-Droid istemcisini kurarak bu uygulamaları güncelleyebilirsin.",
+    "fdroidForksTitle": "F-Droid istemcileri ve türevleri",
+    "fdroidForksText": "F-Droid Basic resmi, sade bir istemcidir. Droid-ify ve Neo Store, F-Droid depolarını kullanan modern topluluk istemcileridir. Obtainium ise F-Droid dışındaki sürümleri de kaynak kod deposundan takip edebilen açık kaynak bir güncelleyicidir.",
+    "fdroidCta": "F-Droid'i keşfet",
+    "fdroidForksCta": "F-Droid istemcileri",
+    "fdroidNote": "Tüm uygulamalar açık kaynaklıdır; lisans ve kaynak kodu bilgileri F-Droid dizininden alınmıştır.",
+    "openFdroid": "F-Droid sayfası",
+    "sourceLabel": "Kaynak kodu",
+    "websiteLabel": "Web sitesi",
+    "licenseLabel": "Lisans",
+    "categoryLabel": "Kategori",
+    "backToApps": "Tüm uygulamalar",
+    "installTitle": "Nasıl kurulur?",
+    "installText": "Bu uygulamayı F-Droid istemcisiyle kurabilir ya da geliştiricinin kaynak kod deposundan APK indirebilirsin. Kurulumdan önce kaynak kodu ve lisansı kontrol etmek iyi bir alışkanlıktır.",
+    "relatedTitle": "Aynı kategoriden uygulamalar",
+    "detailCta": "Detaylar",
+    "updatedLabel": "Son güncelleme",
+    "metaTitle": "{name} — Mobil Uygulama — PickFOSS"
    }
   }
  },
@@ -585,7 +720,7 @@ LP.data.extendUi({
   "meta": {
    "mobile": {
     "title": "Mobile & Custom ROMs — PickFOSS",
-    "description": "Custom Android ROMs, officially supported phones, real screenshots and a 12-question ROM chooser."
+    "description": "Custom Android ROMs, officially supported phones, real screenshots and a 15-question ROM chooser."
    },
    "mobileroms": {
     "title": "Custom ROMs — PickFOSS",
@@ -605,18 +740,26 @@ LP.data.extendUi({
    },
    "mobilechooser": {
     "title": "ROM Chooser — PickFOSS",
-    "description": "Answer 12 questions and discover the custom ROMs that best fit your needs."
+    "description": "Answer 15 questions and discover the custom ROMs that best fit your needs."
    },
    "mobilecredits": {
     "title": "Image Credits — PickFOSS",
     "description": "Sources, authors and licences for images used in the Mobile section."
+   },
+   "mobileapps": {
+    "title": "Mobile Apps — PickFOSS",
+    "description": "300 selected open-source Android apps from F-Droid across 6 categories with licences and source links."
+   },
+   "mobileapp": {
+    "title": "Mobile App — PickFOSS",
+    "description": "Open-source Android app details, licence, source code and F-Droid link."
    }
   },
   "mobile": {
    "hub": {
     "eyebrow": "Mobile",
     "title": "Set your phone free",
-    "lead": "Custom ROMs, officially supported phones, real screenshots and a 12-question chooser to find the right ROM for you.",
+    "lead": "Custom ROMs, officially supported phones, real screenshots and a 15-question chooser to find the right ROM for you.",
     "statRoms": "Custom ROMs",
     "statDevices": "Supported phones",
     "statBrands": "Brands",
@@ -628,7 +771,7 @@ LP.data.extendUi({
     "toolsTitle": "Mobile tools",
     "toolRomsText": "Compare 16 popular ROMs with their features, screenshots and supported devices.",
     "toolDevicesText": "Filter with brand icons and explore detailed specs and ROM support for 300+ phones.",
-    "toolChooserText": "Find a ROM that matches your privacy, customisation and usage needs in 12 short questions.",
+    "toolChooserText": "Find a ROM that matches your privacy, customisation and usage needs in 15 short questions.",
     "toolCreditsText": "See the source, author and licence of every image used.",
     "featuredTitle": "Featured ROMs",
     "featuredLead": "Community favourites that are actively developed and offer broad support.",
@@ -640,9 +783,20 @@ LP.data.extendUi({
     "brandsLead": "Tap a brand to see its supported phones instantly.",
     "allDevices": "All phones",
     "chooserTitle": "Which ROM suits you?",
-    "chooserText": "Tell us about your habits, privacy expectations and device in 12 questions; we will list the five best matching ROMs with reasons.",
+    "chooserText": "Tell us about your habits, privacy expectations and device in 15 questions; we will list the five best matching ROMs with reasons.",
     "chooserCta": "Start the quiz",
-    "creditsNote": "Images in this section are collected from official project websites and Wikimedia Commons. Each image's source, author and licence is shown below the image and on the credits page."
+    "creditsNote": "Images in this section are collected from official project websites and Wikimedia Commons. Each image's source, author and licence is shown below the image and on the credits page.",
+    "statCategories": "Categories",
+    "statApps": "Mobile apps",
+    "categoriesTitle": "Categories",
+    "categoriesLead": "Explore open-source mobile apps across 6 categories.",
+    "appsTitle": "Recommended apps",
+    "appsLead": "Beloved open-source F-Droid apps that are genuinely useful in everyday life.",
+    "allApps": "All apps",
+    "fdroidTitle": "F-Droid and the open-source mobile ecosystem",
+    "fdroidText": "The categories and recommended apps below are selected from the F-Droid index. All are open source, with no ads, tracking or proprietary components.",
+    "fdroidForksTitle": "F-Droid and derivative clients",
+    "fdroidForksText": "F-Droid Basic is the official lightweight client; Droid-ify and Neo Store are modern community clients; Obtainium is a tool that tracks open-source app releases from multiple sources."
    },
    "roms": {
     "title": "Custom ROMs",
@@ -763,13 +917,13 @@ LP.data.extendUi({
    },
    "chooser": {
     "title": "ROM Chooser",
-    "lead": "Answer 12 questions to see the custom ROMs that best match your needs and device, with reasons.",
+    "lead": "Answer 15 questions to see the custom ROMs that best match your needs and device, with reasons.",
     "introTitle": "How it works",
-    "introPoint1": "Answer 12 short questions about your habits and expectations.",
+    "introPoint1": "Answer 15 short questions about your habits and expectations.",
     "introPoint2": "We match your answers against ROM privacy, security, customisation and device support scores.",
     "introPoint3": "We list the five best matches with a match percentage and reasons.",
     "start": "Start the quiz",
-    "stepsMeta": "12 questions · about 2 minutes",
+    "stepsMeta": "15 questions · about 2 minutes",
     "questionCount": "{n} ROMs compared",
     "sideTitle": "Or browse directly",
     "sideRoms": "Explore ROMs",
@@ -787,7 +941,7 @@ LP.data.extendUi({
     "matchLabel": "{n}% match",
     "reasonsTitle": "Why this ROM?",
     "detailLink": "ROM details",
-    "shareButton": "Copy link",
+    "shareButton": "Share",
     "shareCopied": "Link copied.",
     "shareError": "Could not copy the link; you can copy it from the address bar.",
     "resultNote": "These results are approximate suggestions based on your answers; verify your device's official support on the ROM page.",
@@ -1083,8 +1237,91 @@ LP.data.extendUi({
         "label": "I also try unofficial builds"
        }
       ]
+     },
+     {
+      "id": "security",
+      "title": "How important is security hardening to you?",
+      "options": [
+       {
+        "value": "high",
+        "label": "Very important",
+        "desc": "Hardened security, verified boot and a re-lockable bootloader"
+       },
+       {
+        "value": "medium",
+        "label": "Balanced",
+        "desc": "Up-to-date security patches are enough"
+       },
+       {
+        "value": "low",
+        "label": "Not a priority",
+        "desc": "Customisation and performance matter more to me"
+       }
+      ]
+     },
+     {
+      "id": "root",
+      "title": "Do you want root and full system control?",
+      "options": [
+       {
+        "value": "yes",
+        "label": "Yes, I want root",
+        "desc": "Root and advanced control matter to me"
+       },
+       {
+        "value": "maybe",
+        "label": "Nice to have",
+        "desc": "Not essential but useful"
+       },
+       {
+        "value": "no",
+        "label": "No, not needed",
+        "desc": "I don't need root"
+       }
+      ]
+     },
+     {
+      "id": "support",
+      "title": "What are your expectations for device support and community?",
+      "options": [
+       {
+        "value": "wide",
+        "label": "The widest possible official support",
+        "desc": "Many devices and long-term support"
+       },
+       {
+        "value": "active",
+        "label": "Active development and community",
+        "desc": "Frequent updates and a lively community"
+       },
+       {
+        "value": "any",
+        "label": "Don't mind",
+        "desc": "As long as it works for me"
+       }
+      ]
      }
-    ]
+    ],
+    "shareTitle": "Share your result",
+    "shareLead": "Download a ready-made card with PickFOSS branding or copy the link that brings people back to these results.",
+    "shareClose": "Close",
+    "shareLinkLabel": "Result link",
+    "shareCopyLink": "Copy link",
+    "shareDownload": "Download card (PNG)",
+    "shareNative": "Share",
+    "shareNote": "Anyone opening the link sees the same results in their own language. You can share the PNG card on social media.",
+    "shareCopyError": "Could not copy the link; select the field and copy it manually.",
+    "shareCardAlt": "PickFOSS Mobile ROM Chooser result card",
+    "sharePreparing": "Preparing result card...",
+    "shareImageName": "pickfoss-mobile-rom-chooser.png",
+    "shareCardHeadline": "Your top 5 mobile ROMs",
+    "shareCardSub": "Result of the 15-question Mobile ROM Chooser",
+    "shareCardFooter": "Try it yourself: pickfoss.github.io/mobile/chooser",
+    "shareCardBrand": "PickFOSS — independent open source and mobile guide",
+    "shareCardMatch": "match",
+    "shareFor": "Share {name} result",
+    "shareAll": "Share result",
+    "sharedBadge": "Shared result"
    },
    "credits": {
     "title": "Image Sources and Copyright",
@@ -1104,7 +1341,9 @@ LP.data.extendUi({
     "codenameLabel": "Codename",
     "allDeviceCredit": "All device images are from the LineageOS Wiki (CC BY-SA 3.0); device images belong to their respective manufacturers.",
     "backToMobile": "Mobile home",
-    "lastChecked": "Last checked"
+    "lastChecked": "Last checked",
+    "appSection": "Mobile app icons",
+    "appIcons": "The app icons below come from the F-Droid index and belong to their respective app developers. Other apps use initial badges; licence and source details for every app appear on its own page and on F-Droid."
    },
    "common": {
     "android": "Android {v}",
@@ -1149,7 +1388,38 @@ LP.data.extendUi({
     "currentVersion": "Current LineageOS version",
     "kernel": "Kernel",
     "models": "Supported model numbers",
-    "previousVersions": "Previously supported versions"
+    "previousVersions": "Previously supported versions",
+    "os": "Operating system"
+   },
+   "apps": {
+    "title": "Mobile Apps",
+    "lead": "300 selected open-source Android apps from F-Droid across 6 categories: privacy, communication, multimedia, productivity, system and life tools.",
+    "filterLabel": "Filter apps",
+    "searchPlaceholder": "Search app or description...",
+    "all": "All",
+    "count": "{shown} / {total} apps",
+    "emptyTitle": "No matching apps",
+    "emptyText": "Try a different search or category.",
+    "clearFilters": "Clear filters",
+    "fdroidTitle": "What is F-Droid?",
+    "fdroidText": "F-Droid is an independent app store that hosts only free and open-source Android applications. Apps are built from source code, with no ads or tracking; you can install the F-Droid client on your device to receive updates.",
+    "fdroidForksTitle": "F-Droid clients and derivatives",
+    "fdroidForksText": "F-Droid Basic is the official lightweight client. Droid-ify and Neo Store are modern community clients using F-Droid repositories. Obtainium is an open-source updater that can also track releases from source code repositories outside F-Droid.",
+    "fdroidCta": "Explore F-Droid",
+    "fdroidForksCta": "F-Droid clients",
+    "fdroidNote": "All apps are open source; licence and source code details come from the F-Droid index.",
+    "openFdroid": "F-Droid page",
+    "sourceLabel": "Source code",
+    "websiteLabel": "Website",
+    "licenseLabel": "Licence",
+    "categoryLabel": "Category",
+    "backToApps": "All apps",
+    "installTitle": "How to install",
+    "installText": "You can install this app with the F-Droid client or download an APK from the developer's source code repository. Checking the source code and licence before installing is a good habit.",
+    "relatedTitle": "More apps in this category",
+    "detailCta": "Details",
+    "updatedLabel": "Last updated",
+    "metaTitle": "{name} — Mobile App — PickFOSS"
    }
   }
  }

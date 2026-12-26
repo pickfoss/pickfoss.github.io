@@ -8,7 +8,7 @@
 
 **Prefer Turkish?** Click the **Türkçe README** button above or open [README.tr.md](README.tr.md).
 
-PickFOSS is an independent guide to free and open source software and Linux. It speaks English and Turkish. Right now it covers 660 hand picked apps, 60 Linux distros, 18 software categories, a growing library of in-depth guides and a Linux chooser with a 10 question quick quiz and a 20 question detailed one. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
+PickFOSS is an independent guide to free and open source software and Linux. It speaks English and Turkish. Right now it covers 660 hand picked apps, 60 Linux distros with 60 installation guides, 18 software categories, 30 in-depth guides, a Linux chooser with a 10 question quick quiz and a 20 question detailed one, and a Mobile section with 16 custom ROMs, 324 supported phones, 300 open-source mobile apps in 6 categories and a 15 question ROM chooser. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
 
 The site is hosted on GitHub Pages and it's fully static. Every push to `main` rebuilds it, checks the output and deploys. Add a guide, an app or a distro and it gets its own prerendered page, sitemap entry, RSS item and schema.org data on the next build.
 
@@ -22,10 +22,16 @@ The site is hosted on GitHub Pages and it's fully static. Every push to `main` r
 | Open source applications | 660 |
 | Linux distributions | 60 |
 | Software categories | 18 |
+| Distribution installation guides | 60 (one for every distribution) |
+| Custom ROMs | 16 |
+| Supported phones | 324 (25 brands, including 17 POCO X models) |
+| Mobile app categories | 6 |
+| Open source mobile apps | 300 (selected from the F-Droid index) |
 | Linux chooser questions | 10 quick or 20 detailed |
+| ROM chooser questions | 15 |
 | Languages | 2 (English at `/` and Turkish under `/tr/`) |
-| Indexable prerendered URLs | 1.554 (777 routes × 2 languages) |
-| Generated HTML pages | 1.555 (1.554 indexable pages plus `/404.html`) |
+| Indexable prerendered URLs | 2.966 (1.483 routes × 2 languages) |
+| Generated HTML pages | 2.967 (2.966 indexable pages plus `/404.html`) |
 | Legacy redirect pages | 12 |
 
 ## Site tour
@@ -40,11 +46,21 @@ A quick look at what every page gives you. Every English URL has a Turkish twin 
 | Application detail | `/apps/{app-id}/` | `/tr/apps/{app-id}/` | App overview, licence and type, quick start steps and tips, install commands for the matching package managers (APT, DNF, Flatpak, snap, pip, Cargo, Docker, script or source), copy buttons, official site and docs links, similar apps and `SoftwareApplication` structured data. |
 | Search | [`/search/`](https://pickfoss.github.io/search/) | [`/tr/search/`](https://pickfoss.github.io/tr/search/) | Instant search across the catalogue and Flathub. It shows app metadata, verified and catalogue badges, developer and licence info, install commands, a link to the PickFOSS guide and open source alternatives for proprietary tools. If Flathub can't be reached it falls back to an offline view. `?q=` queries work. |
 | Distributions | [`/distros/`](https://pickfoss.github.io/distros/) | [`/tr/distros/`](https://pickfoss.github.io/tr/distros/) | All 60 distros with base, package manager, desktop, release model, ease rating and best for labels. Quick filters for all, beginner, rolling, enterprise, privacy and gaming. Plus search, a recommended distros carousel, a Pardus badge and a link to the chooser. |
-| Distribution detail | `/distros/{distro-id}/` | `/tr/distros/{distro-id}/` | Overview, who the distro is for, highlights, first step advice, technical specs, official website, similar distros and a chooser call to action. |
+| Distribution detail | `/distros/{distro-id}/` | `/tr/distros/{distro-id}/` | Overview, who the distro is for, highlights, first step advice, technical specs, official website, similar distros, a chooser call to action and a link to the installation guide. |
+| Distribution installation guide | `/distros/{distro-id}/install/` | `/tr/distros/{distro-id}/install/` | Step-by-step installation guide for every distribution: download and verification, USB media, installation steps, drivers, package manager commands, recommended apps, post-install checklist, troubleshooting and official references. |
 | Choose Your Linux | [`/chooser/`](https://pickfoss.github.io/chooser/) | [`/tr/chooser/`](https://pickfoss.github.io/tr/chooser/) | Two ways in: a 10 question quick quiz or a 20 question detailed quiz. The detailed mode adds package manager, customisation, free software policy, modern hardware, gaming, maintenance and accessibility questions, including visual impairment. Both rank the top five matches with reasons and links, and every result has a share button that builds a PickFOSS branded card and a link that reproduces the same result. |
 | Why FOSS? | [`/why/`](https://pickfoss.github.io/why/) | [`/tr/why/`](https://pickfoss.github.io/tr/why/) | Seven linked sections: `#open-source` (terms and definitions), `#why-it-matters` (the four freedoms, benefits and a proprietary vs open source comparison), `#linux`, `#public-sector` (independence and migration), `#pardus`, `#choosing` and `#getting-started`. |
 | Articles & Guides | [`/articles/`](https://pickfoss.github.io/articles/) | [`/tr/articles/`](https://pickfoss.github.io/tr/articles/) | The guide library with pinned guides first, level badges, reading times and a featured guide panel. Links out to apps and distros. |
 | Guide detail | `/articles/{article-id}/` | `/tr/articles/{article-id}/` | Breadcrumb, title, level, reading time, publish and update dates, key points, table of contents, the full text, copyable code blocks, tables, callouts, embedded videos, external resources, sources, related guides and `Article` plus `BreadcrumbList` structured data. |
+| Mobile & Custom ROMs | [`/mobile/`](https://pickfoss.github.io/mobile/) | [`/tr/mobile/`](https://pickfoss.github.io/tr/mobile/) | Mobile hub with live counters (ROMs, phones, categories, apps), Mobile tools, F-Droid and derivative client information, 6 mobile app categories, recommended apps, featured ROMs, current ROMs, brand shortcuts and the ROM chooser promo. |
+| Custom ROMs | [`/mobile/roms/`](https://pickfoss.github.io/mobile/roms/) | [`/tr/mobile/roms/`](https://pickfoss.github.io/tr/mobile/roms/) | All 16 custom ROMs with search and filters for privacy, security, customisation, Google-free, Pixel-like, gaming and active projects. |
+| Custom ROM detail | `/mobile/roms/{rom-id}/` | `/tr/mobile/roms/{rom-id}/` | Real screenshot gallery with source and licence credits, overview, pros and cons, ratings, searchable supported phones, installation note, warnings, links, similar ROMs and `SoftwareApplication` structured data. |
+| Supported phones | [`/mobile/devices/`](https://pickfoss.github.io/mobile/devices/) | [`/tr/mobile/devices/`](https://pickfoss.github.io/tr/mobile/devices/) | 324 phones with brand icon buttons, search, ROM support filter and release year filter. |
+| Phone detail | `/mobile/devices/{device-id}/` | `/tr/mobile/devices/{device-id}/` | Detailed specifications, officially supported custom ROMs, real device image with credit, installation warnings, same-brand phones and `Product` structured data. |
+| Mobile apps | [`/mobile/apps/`](https://pickfoss.github.io/mobile/apps/) | [`/tr/mobile/apps/`](https://pickfoss.github.io/tr/mobile/apps/) | 300 open-source Android apps selected from F-Droid across 6 categories, with search, category filters, licences, source code links and F-Droid pages. |
+| Mobile app detail | `/mobile/apps/{app-id}/` | `/tr/mobile/apps/{app-id}/` | App summary, category, licence, source code, website, F-Droid link, install note and related apps from the same category. |
+| ROM chooser | [`/mobile/chooser/`](https://pickfoss.github.io/mobile/chooser/) | [`/tr/mobile/chooser/`](https://pickfoss.github.io/tr/mobile/chooser/) | A 15 question chooser that ranks the top five matching ROMs with reasons, plus a PickFOSS-branded share card (PNG download), copyable result link and native sharing. |
+| Mobile image credits | [`/mobile/credits/`](https://pickfoss.github.io/mobile/credits/) | [`/tr/mobile/credits/`](https://pickfoss.github.io/tr/mobile/credits/) | Sources, authors, licences and copyright notice for every ROM screenshot, phone image, brand icon and app icon used in the Mobile section. |
 | About | [`/about/`](https://pickfoss.github.io/about/) | [`/tr/about/`](https://pickfoss.github.io/tr/about/) | Purpose, feature cards, the free software definition and its benefits, Pardus and public sector context, methodology, references (FSF, GNU, OSI), credits and how to contribute. |
 | Developers | [`/developers/`](https://pickfoss.github.io/developers/) | [`/tr/developers/`](https://pickfoss.github.io/tr/developers/) | The people behind PickFOSS and what they do. |
 | 404 | `/404.html` | shown for unknown paths | A simple not found page with links back to the guide. Marked `noindex`. |
@@ -91,7 +107,8 @@ Turkish category pages use the same English slug under `/tr/`, for example `/tr/
 
 - **Prerendering:** every URL is written as complete HTML at build time. Search engines see all the content without running JavaScript. It looks the same in the browser. CSS, fonts, theme and markup don't change.
 - **Clean URLs:** normal pages have no query strings (`/apps/firefox/`, `/categories/`). English lives at the root and Turkish under `/tr/`. Every path segment and slug stays English in both languages.
-- **SEO:** unique titles and meta descriptions, self referencing canonicals, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with offers and Article), `robots.txt`, a 1.554 URL `sitemap.xml`, bilingual RSS feeds and `llms.txt`.
+- **SEO:** unique titles and meta descriptions, self referencing canonicals, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with offers and Article), `robots.txt`, a 2.966 URL `sitemap.xml`, bilingual RSS feeds and `llms.txt`.
+- **Mobile section:** 16 custom ROMs with real screenshots and credits, 324 phones with brand icons and filters, 300 open-source mobile apps from F-Droid in 6 categories with F-Droid client and derivative information, and a 15-question ROM chooser with a downloadable PNG share card and shareable result link.
 - **Old URL support:** old links like `app.html?id=...`, `category.html?k=...` and `index.html?lang=tr` still work. They land on a `noindex, follow` page that sends you to the clean URL. GitHub Pages can't send server side 301s so the redirect happens in the browser.
 - **Continuous delivery:** every push to `main` runs build, verify and deploy through GitHub Actions.
 - **Static assets stay untouched:** files under `assets/` are copied into `dist/` byte for byte. The verify script checks SHA-256 hashes on every build.
@@ -109,12 +126,22 @@ English lives at the root:
 | Search | `/search/` (supports `?q=...`) |
 | Distributions | `/distros/` |
 | Distribution | `/distros/{distro-id}/` |
+| Distribution installation guide | `/distros/{distro-id}/install/` |
 | Chooser | `/chooser/` |
 | Why FOSS? | `/why/` |
 | About | `/about/` |
 | Developers | `/developers/` |
 | Guides | `/articles/` |
 | Guide | `/articles/{article-id}/` |
+| Mobile hub | `/mobile/` |
+| Custom ROMs | `/mobile/roms/` |
+| Custom ROM | `/mobile/roms/{rom-id}/` |
+| Supported phones | `/mobile/devices/` |
+| Phone | `/mobile/devices/{device-id}/` |
+| Mobile apps | `/mobile/apps/` |
+| Mobile app | `/mobile/apps/{app-id}/` |
+| ROM chooser | `/mobile/chooser/` |
+| Mobile image credits | `/mobile/credits/` |
 | 404 | `/404.html` |
 
 Turkish sits under `/tr/` and every segment stays English:
@@ -128,14 +155,24 @@ Turkish sits under `/tr/` and every segment stays English:
 | Search | `/tr/search/` (supports `?q=...`) |
 | Distributions | `/tr/distros/` |
 | Distribution | `/tr/distros/{distro-id}/` |
+| Distribution installation guide | `/tr/distros/{distro-id}/install/` |
 | Chooser | `/tr/chooser/` |
 | Why FOSS? | `/tr/why/` |
 | About | `/tr/about/` |
 | Developers | `/tr/developers/` |
 | Guides | `/tr/articles/` |
 | Guide | `/tr/articles/{article-id}/` |
+| Mobile hub | `/tr/mobile/` |
+| Custom ROMs | `/tr/mobile/roms/` |
+| Custom ROM | `/tr/mobile/roms/{rom-id}/` |
+| Supported phones | `/tr/mobile/devices/` |
+| Phone | `/tr/mobile/devices/{device-id}/` |
+| Mobile apps | `/tr/mobile/apps/` |
+| Mobile app | `/tr/mobile/apps/{app-id}/` |
+| ROM chooser | `/tr/mobile/chooser/` |
+| Mobile image credits | `/tr/mobile/credits/` |
 
-Every page exists in both languages. That's 777 routes times 2 which gives 1.554 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
+Every page exists in both languages. That's 1.483 routes times 2 which gives 2.966 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
 
 ### Redirects and language behavior
 
@@ -193,8 +230,15 @@ Every page exists in both languages. That's 777 routes times 2 which gives 1.554
 | `assets/js/data/articles.js` | Bilingual content and metadata for the long guides. |
 | `assets/js/data/developers.js` | Project members. |
 | `assets/js/data/flatpak.js` | Flathub helper data for search. |
-| `assets/js/data/ui.js` | Interface strings for English and Turkish plus the chooser questions. |
-| `assets/js/pages/` | Page modules: home, categories, category, app, search, distros, distro, chooser, articles, article, why, about, developers and not-found. |
+| `assets/js/data/ui.js` | Interface strings for English and Turkish plus the Linux chooser questions. |
+| `assets/js/data/mobile-ui.js` | Interface strings for the Mobile section in English and Turkish, the 15 ROM chooser questions and the share card texts. |
+| `assets/js/data/mobile-roms.js` | 16 custom ROMs with bilingual descriptions, ratings, features and credited real screenshots. |
+| `assets/js/data/mobile-devices.js` | 324 phones with specifications, real device images, image credits and supported ROM links. |
+| `assets/js/data/mobile-brands.js` | 25 brand entries with icon paths and icon credits. |
+| `assets/js/data/mobile-apps.js`, `assets/js/data/mobile-app-categories.js` | 300 open-source mobile apps from F-Droid and their 6 categories. |
+| `assets/js/data/distro-guides/*.js` | Installation guide data for all 60 Linux distributions. |
+| `assets/img/mobile/` | Real ROM screenshots, phone images, brand icons and app icons used by the Mobile section. |
+| `assets/js/pages/` | Page modules: home, categories, category, app, search, distros, distro, distro-install, chooser, articles, article, why, about, developers, not-found, mobile, mobile-roms, mobile-rom, mobile-devices, mobile-device, mobile-apps, mobile-app, mobile-chooser and mobile-credits. |
 | `scripts/build.mjs` | JSDOM prerender pipeline plus sitemap, feeds, robots.txt and legacy stubs. |
 | `scripts/verify.mjs` | Build output audit for links, metadata, schema, feeds, sitemap and assets. |
 | `.github/workflows/deploy.yml` | Push to `main` builds, verifies and deploys to GitHub Pages. |
@@ -206,10 +250,10 @@ Every page exists in both languages. That's 777 routes times 2 which gives 1.554
 
 ## How the build pipeline works
 
-1. **Load the site data.** `build.mjs` runs `config.js`, `routes.js`, `store.js` and the `data/` files inside JSDOM. Then it reads the apps, distros, categories and guides.
+1. **Load the site data.** `build.mjs` runs `config.js`, `routes.js`, `store.js` and the `data/` files inside JSDOM. Then it reads the apps, distros, categories, guides, distribution installation guides and mobile ROMs, phones, brands and apps.
 2. **Prerender.** It opens one JSDOM window per page type and language. Inside that window `history.replaceState` and `LP.boot.render(page)` run the real page code for every entry and the result is written with `document.documentElement.outerHTML`. That's the same markup the browser uses.
 3. **Post process.** Asset paths inside the page become root absolute (`/assets/...`), scripts get `defer`, the old URL redirect script goes into `<head>`, RSS autodiscovery links are added and the old "JavaScript required" `<noscript>` note is removed.
-4. **Write the files.** `dist/` gets every HTML page, `sitemap.xml` with 1.554 URLs and their `hreflang` alternates and `lastmod`, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME` when needed, `.nojekyll`, the legacy redirect pages, `legacy-redirect.js` and a copy of `assets/`.
+4. **Write the files.** `dist/` gets every HTML page, `sitemap.xml` with 2.966 URLs and their `hreflang` alternates and `lastmod`, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME` when needed, `.nojekyll`, the legacy redirect pages, `legacy-redirect.js` and a copy of `assets/`.
 5. **Verify.** `verify.mjs` checks that sitemap files exist, canonical, hreflang, Open Graph, robots and JSON-LD values line up, no internal link is broken, the RSS and sitemap XML are valid and the static assets match their source files byte for byte.
 
 ## Local development
@@ -230,7 +274,7 @@ npm run preview
 
 A few notes:
 
-- A build takes about 17 to 20 seconds and writes 1.555 HTML pages.
+- A build takes about 35 to 45 seconds and writes 2.967 HTML pages.
 - The `*.html` files at the repo root are development templates. Preview the generated `dist/` output instead of serving the repo root.
 - The build gets `CNAME` from `LP.config.siteUrl` in `assets/js/core/config.js`. Right now it's `https://pickfoss.github.io`. If that's a `.github.io` host no `CNAME` file is written. Update the value if you move to another domain.
 - Sitemap `lastmod` values come from `published` and `updated` for guides and from git history for everything else. A shallow clone without `fetch-depth: 0` falls back to the build date. The workflow fetches full history.
@@ -269,11 +313,20 @@ GitHub Actions then does the rest:
 
 Just edit the matching data file and push. That's `assets/js/data/apps/*.js`, `assets/js/data/distros.js` or `assets/js/data/categories.js`. The build creates the new pages, category listings, search index entries, sitemap records, feed items and the `ItemList` or `SoftwareApplication` JSON-LD for you.
 
+### New mobile ROM, phone, mobile app or installation guide
+
+- **Custom ROM:** add an entry to `assets/js/data/mobile-roms.js` with bilingual text, ratings, features and screenshot credits. Screenshots and logos go under `assets/img/mobile/roms/{id}/` and must carry source, author and licence details.
+- **Phone:** add an entry to `assets/js/data/mobile-devices.js` with specifications, image credit and supported ROM IDs; put the real image under `assets/img/mobile/devices/{id}.webp`.
+- **Mobile app:** add an entry to `assets/js/data/mobile-apps.js` (category from `assets/js/data/mobile-app-categories.js`). Apps must be open source and include licence and source links.
+- **Distribution installation guide:** edit the matching file under `assets/js/data/distro-guides/` or add a new guide object for the distribution; the build renders `/distros/{id}/install/` in both languages.
+
+Run `npm run build && npm run verify` after any change.
+
 ## Verification and quality checks
 
 `npm run verify` runs after every build and checks:
 
-- 1.555 HTML pages (1.554 sitemap URLs plus 404), 53.347 internal links, 123 static assets and 1.555 JSON-LD blocks.
+- 2.967 HTML pages (2.966 sitemap URLs plus 404), 121.762 internal links, 621 static assets and 2.967 JSON-LD blocks.
 - The right `lang`, `<title>`, meta description, `robots`, canonical, `hreflang` (`en`, `tr`, `x-default`), `og:url`, `og:title`, `og:description`, `og:image` and `twitter:card` on every page.
 - Page specific JSON-LD like `SoftwareApplication`, `Article`, `CollectionPage` and `SearchResultsPage`.
 - Sitemap `loc`, `lastmod` and alternate values plus the file matches. RSS validity. `robots.txt`. `noindex, follow` on redirect pages.
@@ -288,6 +341,9 @@ For visual checks while working you can serve the source pages and the `dist/` p
 - `seo.js` always builds canonical and schema URLs as absolute URLs from `LP.config.siteUrl`. That way subdirectories and preview environments don't break them.
 - During the build JSDOM doesn't have a real `localStorage`. Language and theme fall back to English and dark. That matches what people see first in a real browser.
 - The search page calls the Flathub API. If it can't reach it, it shows the offline result view after a 9 second timeout.
+- Mobile routes are nested clean URLs under `/mobile/` (`/mobile/roms/{id}/`, `/mobile/devices/{id}/`, `/mobile/apps/{id}/`). All of them are generated by `LP.routes.href` and resolved by `LP.routes.parsePath`.
+- The ROM chooser has 15 questions and stores answers in the session and in a shareable `?a=` link. Its share modal builds a PickFOSS-branded PNG card on a canvas with the same UI as the Linux chooser.
+- Mobile app data comes from the F-Droid index; app icons belong to their developers and are credited on the Mobile credits page. ROM screenshots and phone images carry per-image source, author and licence metadata.
 
 ## License
 

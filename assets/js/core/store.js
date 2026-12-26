@@ -12,6 +12,8 @@ LP.data = (function () {
   var mobileRoms = [];
   var mobileDevices = [];
   var mobileBrands = [];
+  var mobileApps = [];
+  var mobileAppCategories = [];
   var distroGuides = [];
   var ui = {};
   var categoryIndex = {};
@@ -21,6 +23,8 @@ LP.data = (function () {
   var mobileRomIndex = {};
   var mobileDeviceIndex = {};
   var mobileBrandIndex = {};
+  var mobileAppIndex = {};
+  var mobileAppCategoryIndex = {};
   var distroGuideIndex = {};
   var ready = false;
 
@@ -94,6 +98,14 @@ LP.data = (function () {
     distroGuides = distroGuides.concat(list || []);
   }
 
+  function addMobileApps(list) {
+    mobileApps = mobileApps.concat(list || []);
+  }
+
+  function addMobileAppCategories(list) {
+    mobileAppCategories = mobileAppCategories.concat(list || []);
+  }
+
   function init() {
     categoryIndex = {};
     appIndex = {};
@@ -102,6 +114,8 @@ LP.data = (function () {
     mobileRomIndex = {};
     mobileDeviceIndex = {};
     mobileBrandIndex = {};
+    mobileAppIndex = {};
+    mobileAppCategoryIndex = {};
     distroGuideIndex = {};
 
     categories.forEach(function (category) {
@@ -132,6 +146,17 @@ LP.data = (function () {
     mobileBrands.forEach(function (brand) {
       brand.deviceCount = 0;
       mobileBrandIndex[brand.id] = brand;
+    });
+
+    mobileAppCategories.forEach(function (category) {
+      category.appCount = 0;
+      mobileAppCategoryIndex[category.id] = category;
+    });
+
+    mobileApps.forEach(function (app) {
+      mobileAppIndex[app.id] = app;
+      var category = mobileAppCategoryIndex[app.categoryId];
+      if (category) category.appCount++;
     });
 
     mobileDevices.forEach(function (device) {
@@ -223,6 +248,31 @@ LP.data = (function () {
 
   function mobileBrand(id) {
     return mobileBrandIndex[id] || null;
+  }
+
+  function mobileApp(id) {
+    return mobileAppIndex[id] || null;
+  }
+
+  function mobileAppCategory(id) {
+    return mobileAppCategoryIndex[id] || null;
+  }
+
+  function mobileAppsInCategory(categoryId) {
+    return mobileApps.filter(function (app) {
+      return app.categoryId === categoryId;
+    });
+  }
+
+  function featuredMobileApps() {
+    var list = mobileApps.filter(function (app) {
+      return app.featured;
+    });
+    if (list.length >= 6) return list;
+    var extra = mobileApps.filter(function (app) {
+      return !app.featured;
+    });
+    return list.concat(extra.slice(0, 6 - list.length));
   }
 
   function mobileDevicesForRom(romId, status) {
@@ -318,6 +368,8 @@ LP.data = (function () {
     addMobileRoms: addMobileRoms,
     addMobileDevices: addMobileDevices,
     addMobileBrands: addMobileBrands,
+    addMobileApps: addMobileApps,
+    addMobileAppCategories: addMobileAppCategories,
     addDistroGuides: addDistroGuides,
     init: init,
     get categories() {
@@ -350,6 +402,12 @@ LP.data = (function () {
     get mobileBrands() {
       return mobileBrands;
     },
+    get mobileApps() {
+      return mobileApps;
+    },
+    get mobileAppCategories() {
+      return mobileAppCategories;
+    },
     get distroGuides() {
       return distroGuides;
     },
@@ -363,6 +421,10 @@ LP.data = (function () {
     mobileRom: mobileRom,
     mobileDevice: mobileDevice,
     mobileBrand: mobileBrand,
+    mobileApp: mobileApp,
+    mobileAppCategory: mobileAppCategory,
+    mobileAppsInCategory: mobileAppsInCategory,
+    featuredMobileApps: featuredMobileApps,
     distroGuide: distroGuide,
     mobileDevicesForRom: mobileDevicesForRom,
     mobileDevicesByBrand: mobileDevicesByBrand,

@@ -10,6 +10,7 @@ LP.param = function (name) {
         context.page === "article" ||
         context.page === "mobilerom" ||
         context.page === "mobiledevice" ||
+        context.page === "mobileapp" ||
         context.page === "distroinstall")
     ) {
       return context.id || "";
