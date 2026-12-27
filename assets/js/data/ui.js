@@ -854,6 +854,11 @@ LP.data.setUi({
       depriorityApplied: "{n} önceliğim değil",
       priorityResultNote:
         "Öncelikli işaretlediğiniz yanıtlar sıralamada daha güçlü, önceliğim değil dedikleriniz ise daha hafif hesaplanır.",
+      unknownApplied: "{n} bilinmeyen yanıt",
+      unknownNote:
+        "Bu konuda bilgim yok dediğiniz sorular tercih olarak puanlanmadı; bunun yerine kurulumu ve bakımı kolay dağıtımlara küçük bir avantaj verildi.",
+      reasonUnknownEase:
+        "Bu konuda bilginiz olmadığı için kurulumu ve bakımı kolay bir dağıtım öne çıkarıldı.",
       resultsTitle: "Sizin için en uygun 5 dağıtım",
       resultsLead: "{n} yanıtınıza göre hesaplandı. Sıralama, yanıtlarınızla her dağıtımın özellikleri arasındaki uyuma dayanır.",
       matchLabel: "%{n} uyum",
@@ -1051,6 +1056,11 @@ LP.data.setUi({
               value: "any",
               label: "Fark etmez",
               desc: "Taban dağıtım benim için önemli değil."
+            },
+            {
+              value: "unknown",
+              label: "Bu konuda bilgim yok",
+              desc: "Ne olduğunu bilmiyorum; bu tercihi diğer yanıtlarıma bırakırım."
             }
           ]
         },
@@ -1167,9 +1177,19 @@ LP.data.setUi({
               desc: "Alpine Linux ve Chimera Linux çevresinde."
             },
             {
+              value: "xbps",
+              label: "XBPS",
+              desc: "Void Linux ve türevlerinde."
+            },
+            {
               value: "none",
               label: "Hiçbiri / fark etmez",
               desc: "Grafik mağaza veya Flatpak kullanmayı tercih ederim."
+            },
+            {
+              value: "unknown",
+              label: "Bu konuda bilgim yok",
+              desc: "Paket yöneticilerini tanımıyorum; bu tercihi diğer yanıtlarıma bırakırım."
             }
           ]
         },
@@ -1196,6 +1216,11 @@ LP.data.setUi({
               value: "any",
               label: "Fark etmez",
               desc: "Init sistemi benim için belirleyici değil."
+            },
+            {
+              value: "unknown",
+              label: "Bu konuda bilgim yok",
+              desc: "Init sisteminin ne olduğunu bilmiyorum; seçimi diğer yanıtlarıma bırakırım."
             }
           ]
         },
@@ -2402,6 +2427,11 @@ LP.data.setUi({
       depriorityApplied: "{n} not a priority",
       priorityResultNote:
         "Answers you mark as Priority weigh more in the ranking, while answers marked Not my priority carry less weight.",
+      unknownApplied: "{n} unknown answers",
+      unknownNote:
+        "Questions you answered with \"I don't know about this\" were not scored as preferences; instead, distributions that are easy to install and maintain received a small advantage.",
+      reasonUnknownEase:
+        "Since you are not familiar with this, a distribution that is easy to install and maintain has been favoured.",
       resultsTitle: "Your top 5 distributions",
       resultsLead: "Calculated from your {n} answers. The order reflects how well each distribution's traits match your answers.",
       matchLabel: "{n}% match",
@@ -2599,6 +2629,11 @@ LP.data.setUi({
               value: "any",
               label: "No preference",
               desc: "The underlying base does not matter to me."
+            },
+            {
+              value: "unknown",
+              label: "I don't know about this",
+              desc: "I'm not sure what this means; let my other answers decide."
             }
           ]
         },
@@ -2715,9 +2750,19 @@ LP.data.setUi({
               desc: "Around Alpine Linux and Chimera Linux."
             },
             {
+              value: "xbps",
+              label: "XBPS",
+              desc: "On Void Linux and its derivatives."
+            },
+            {
               value: "none",
               label: "None / no preference",
               desc: "I prefer a graphical store or Flatpak."
+            },
+            {
+              value: "unknown",
+              label: "I don't know about this",
+              desc: "I'm not familiar with package managers; let my other answers decide."
             }
           ]
         },
@@ -2744,6 +2789,11 @@ LP.data.setUi({
               value: "any",
               label: "No preference",
               desc: "The init system is not a deciding factor for me."
+            },
+            {
+              value: "unknown",
+              label: "I don't know about this",
+              desc: "I'm not sure what an init system is; let my other answers decide."
             }
           ]
         },

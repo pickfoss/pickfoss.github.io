@@ -61,8 +61,12 @@ LP.pages.chooser = (function () {
     zypper: /zypper/i,
     nix: /\bnix\b/i,
     guix: /\bguix\b/i,
-    apk: /\bapk\b/i
+    apk: /\bapk\b/i,
+    xbps: /\bxbps\b/i
   };
+
+  var UNKNOWN_ANSWER = "unknown";
+  var UNKNOWN_EASE_BONUS = 2;
 
   var DESK_MAP = {
     gnome: ["gnome"],
@@ -257,6 +261,17 @@ LP.pages.chooser = (function () {
         weight: (weight == null ? points : weight) * factor
       });
     }
+  }
+
+  function unknownEaseGain(ease) {
+    if (ease >= 5) return UNKNOWN_EASE_BONUS;
+    if (ease === 4) return 1;
+    return 0;
+  }
+
+  function addUnknownEase(row, ease, t) {
+    var gain = unknownEaseGain(ease);
+    if (gain > 0) add(row, gain, t("chooser.reasonUnknownEase"), gain);
   }
 
   function desktopBest(desktops, table) {
@@ -491,7 +506,8 @@ LP.pages.chooser = (function () {
       if (DESK_MAP[desk]) possible += 8 * markFactor("desktop", desk);
       if (rel === "stable") possible += 5 * markFactor("release", rel);
       else if (rel === "rolling") possible += 6 * markFactor("release", rel);
-      if (pkg && pkg !== "none") possible += 6 * markFactor("packages", pkg);
+      if (pkg === UNKNOWN_ANSWER) possible += UNKNOWN_EASE_BONUS * markFactor("packages", pkg);
+      else if (pkg && pkg !== "none") possible += 6 * markFactor("packages", pkg);
       if (priv === "high") possible += 20 * markFactor("privacy", priv);
       else if (priv === "normal") possible += 3 * markFactor("privacy", priv);
       if (gaming === "competitive") possible += 10 * markFactor("gaming", gaming);
@@ -526,11 +542,15 @@ LP.pages.chooser = (function () {
         possible += 8 * markFactor("base", base);
       } else if (base === "any") {
         possible += 1 * markFactor("base", base);
+      } else if (base === UNKNOWN_ANSWER) {
+        possible += UNKNOWN_EASE_BONUS * markFactor("base", base);
       }
       if (init === "systemd" || init === "nonsystemd" || init === "choice") {
         possible += 8 * markFactor("init", init);
       } else if (init === "any") {
         possible += 1 * markFactor("init", init);
+      } else if (init === UNKNOWN_ANSWER) {
+        possible += UNKNOWN_EASE_BONUS * markFactor("init", init);
       }
       if (!possible || !isFinite(possible) || possible < 1) possible = 1;
 
@@ -718,7 +738,9 @@ LP.pages.chooser = (function () {
           }
 
           row.factor = markFactor("packages", pkg);
-          if (pkg && pkg !== "none") {
+          if (pkg === UNKNOWN_ANSWER) {
+            addUnknownEase(row, ease, t);
+          } else if (pkg && pkg !== "none") {
             var bases = BASE_MAP[pkg] || [];
             var pmText = String(distro.packageManager || "");
             var pmOk =
@@ -924,6 +946,8 @@ LP.pages.chooser = (function () {
           row.factor = markFactor("base", base);
           if (base === "any") {
             add(row, 1);
+          } else if (base === UNKNOWN_ANSWER) {
+            addUnknownEase(row, ease, t);
           } else if (base) {
             if (baseMatches(distro, base)) {
               if (base === "scratch") {
@@ -940,6 +964,8 @@ LP.pages.chooser = (function () {
           row.factor = markFactor("init", init);
           if (init === "any") {
             add(row, 1);
+          } else if (init === UNKNOWN_ANSWER) {
+            addUnknownEase(row, ease, t);
           } else if (init) {
             var systems = initSystems(distro);
             var hasSystemd = systems.indexOf("systemd") !== -1;
@@ -1515,6 +1541,9 @@ LP.pages.chooser = (function () {
     var esc = LP.ui.esc;
     var results = Array.isArray(state.results) ? state.results : [];
     var marksSummary = markSummary();
+    var unknownCount = questions().filter(function (q) {
+      return state.answers && state.answers[q.id] === UNKNOWN_ANSWER;
+    }).length;
 
     if (!results.length) {
       return (
@@ -1579,6 +1608,12 @@ LP.pages.chooser = (function () {
           esc(t("chooser.depriorityApplied", { n: marksSummary.depriority })) +
           "</span>"
         : "") +
+      (unknownCount > 0
+        ? '<span class="badge">' +
+          LP.icon("circle-help") +
+          esc(t("chooser.unknownApplied", { n: unknownCount })) +
+          "</span>"
+        : "") +
       "</div>" +
       "</div>" +
       '<div class="results-actions">' +
@@ -1627,6 +1662,13 @@ LP.pages.chooser = (function () {
       "<span>" +
       esc(t("chooser.priorityResultNote")) +
       "</span></p>" +
+      (unknownCount > 0
+        ? '<p class="results-note">' +
+          LP.icon("info") +
+          "<span>" +
+          esc(t("chooser.unknownNote")) +
+          "</span></p>"
+        : "") +
       '<p class="results-note">' +
       LP.icon("info") +
       "<span>" +
