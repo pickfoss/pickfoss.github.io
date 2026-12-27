@@ -231,7 +231,7 @@ Her sayfa iki dilde de var. 2.092 rota çarpı 2 eşittir 4.184 indekslenebilir 
 | `assets/js/data/apps/*.js` | Kategoriye göre gruplanmış uygulama kataloğu. Toplam 816 uygulama. |
 | `assets/js/data/distros.js` | Dağıtım kataloğu ve karşılaştırma verileri. 60 dağıtım. |
 | `assets/js/data/categories.js` | Alt kategorileriyle 18 kategori. |
-| `assets/js/data/articles.js` | Uzun rehberlerin iki dilli içeriği ve meta verileri. |
+| `assets/js/data/articles/*.js` | Uzun rehberlerin iki dilli içeriği ve meta verileri; her rehber kimliği için ayrı bir modül. |
 | `assets/js/data/developers.js` | Proje üyeleri. |
 | `assets/js/data/flatpak.js` | Arama için Flathub yardımcı verileri. |
 | `assets/js/data/ui.js` | İngilizce ve Türkçe arayüz metinleri ile Linux seçici soruları. |
@@ -301,7 +301,7 @@ Yayına girdikten sonra:
 
 ### Yeni rehber ya da makale
 
-1. `assets/js/data/articles.js` içine yeni bir makale nesnesi ekle. İçinde `id`, `published`, `updated`, `title.tr` ve `title.en`, `summary.tr` ve `summary.en`, `level`, `tags`, `sections` ve ilgili alanlar olmalı. Var olan bir kaydı kopyalayıp düzenlemek en kolay yol. `id` küçük harf ASCII ve tireli olsun.
+1. `assets/js/data/articles/{id}.js` konumunda yeni bir rehber modülü ekle; dosya adı rehberin `id` değeriyle aynı olmalı ve betik etiketini `index.html`, `articles.html` ve `article.html` dosyalarına aynı sırayla ekle. İçinde `id`, `published`, `updated`, `title.tr` ve `title.en`, `summary.tr` ve `summary.en`, `level`, `tags`, `sections` ve ilgili alanlar olmalı. Var olan bir modülü kopyalayıp düzenlemek en kolay yol. `id` küçük harf ASCII ve tireli olsun.
 2. Yerelde `npm run build && npm run verify` çalıştır.
 3. Commit'leyip `main` dalına push et.
 

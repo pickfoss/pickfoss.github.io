@@ -231,7 +231,7 @@ Every page exists in both languages. That's 2.092 routes times 2 which gives 4.1
 | `assets/js/data/apps/*.js` | App catalogue grouped by category. 816 apps in total. |
 | `assets/js/data/distros.js` | Distro catalogue and comparison data. 60 distros. |
 | `assets/js/data/categories.js` | 18 categories with their subcategories. |
-| `assets/js/data/articles.js` | Bilingual content and metadata for the long guides. |
+| `assets/js/data/articles/*.js` | Bilingual content and metadata for the long guides, one module per guide id. |
 | `assets/js/data/developers.js` | Project members. |
 | `assets/js/data/flatpak.js` | Flathub helper data for search. |
 | `assets/js/data/ui.js` | Interface strings for English and Turkish plus the Linux chooser questions. |
@@ -301,7 +301,7 @@ Once it's live:
 
 ### New guide or article
 
-1. Add a new article object to `assets/js/data/articles.js`. It needs `id`, `published`, `updated`, `title.tr` and `title.en`, `summary.tr` and `summary.en`, `level`, `tags`, `sections` and the related fields. Copying an existing entry and editing it is the easiest way. Keep the `id` lowercase ASCII with hyphens.
+1. Add a new article module at `assets/js/data/articles/{id}.js`, where the file name matches the article `id`, and add its script tag to `index.html`, `articles.html` and `article.html` in the same order. It needs `id`, `published`, `updated`, `title.tr` and `title.en`, `summary.tr` and `summary.en`, `level`, `tags`, `sections` and the related fields. Copying an existing module and editing it is the easiest way. Keep the `id` lowercase ASCII with hyphens.
 2. Run `npm run build && npm run verify` locally.
 3. Commit and push to `main`.
 

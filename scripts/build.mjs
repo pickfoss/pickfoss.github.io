@@ -598,7 +598,7 @@ async function build() {
     }
     if (entity.page === "articles" || entity.page === "home") {
       return maxDate(
-        gitLastMod("assets/js/data/articles.js"),
+        gitLastMod("assets/js/data/articles"),
         gitLastMod(TEMPLATE_OF[entity.page])
       );
     }
