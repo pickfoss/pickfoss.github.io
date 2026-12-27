@@ -426,6 +426,19 @@ LP.ui = (function () {
     );
   }
 
+  function drawImageContained(ctx, image, cx, cy, boxW, boxH) {
+    var iw = Number((image && (image.naturalWidth || image.width)) || 0);
+    var ih = Number((image && (image.naturalHeight || image.height)) || 0);
+    var dw = boxW;
+    var dh = boxH;
+    if (iw > 0 && ih > 0) {
+      var scale = Math.min(boxW / iw, boxH / ih);
+      dw = iw * scale;
+      dh = ih * scale;
+    }
+    ctx.drawImage(image, cx - dw / 2, cy - dh / 2, dw, dh);
+  }
+
   function easeName(level) {
     var n = Math.max(1, Math.min(5, Number(level) || 1));
     return t("distros.easeNames." + n);
@@ -639,6 +652,7 @@ LP.ui = (function () {
     copyFeedback: copyFeedback,
     distroLogoSrc: distroLogoSrc,
     distroMark: distroMark,
+    drawImageContained: drawImageContained,
     easeName: easeName,
     easeMeter: easeMeter,
     listLabels: listLabels,

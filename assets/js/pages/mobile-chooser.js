@@ -1347,7 +1347,7 @@ LP.pages.mobilechooser = (function () {
             resolve(ok ? [id, img] : null);
           }
           img.onload = function () {
-            finish(Boolean(img.naturalWidth || img.width));
+            finish(true);
           };
           img.onerror = function () {
             finish(false);
@@ -1489,7 +1489,7 @@ LP.pages.mobilechooser = (function () {
       ctx.stroke();
       if (logo) {
         try {
-          ctx.drawImage(logo, 134, y + 55, 52, 52);
+          LP.ui.drawImageContained(ctx, logo, 160, y + 81, 52, 52);
         } catch (_) {
           logo = null;
         }
