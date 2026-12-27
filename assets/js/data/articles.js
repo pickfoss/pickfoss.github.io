@@ -46034,3 +46034,2296 @@ cat notes.md observations.txt`,
     guideReverseEngineering
   ]);
 })();
+
+(function () {
+  "use strict";
+
+  function L(tr, en) {
+    return { tr: tr, en: en };
+  }
+
+  function p(tr, en) {
+    return { type: "p", text: L(tr, en) };
+  }
+
+  function checklist(items) {
+    return {
+      type: "checklist",
+      items: items.map(function (item) {
+        return L(item[0], item[1]);
+      })
+    };
+  }
+
+  function bulletList(items) {
+    return {
+      type: "list",
+      items: items.map(function (item) {
+        return L(item[0], item[1]);
+      })
+    };
+  }
+
+  function steps(items) {
+    return {
+      type: "steps",
+      items: items.map(function (item) {
+        return L(item[0], item[1]);
+      })
+    };
+  }
+
+  function code(labelTr, labelEn, text, noteTr, noteEn) {
+    return {
+      type: "code",
+      label: L(labelTr, labelEn),
+      text: text,
+      note: L(noteTr || "", noteEn || "")
+    };
+  }
+
+  function callout(tone, titleTr, titleEn, textTr, textEn) {
+    return {
+      type: "callout",
+      tone: tone,
+      title: L(titleTr, titleEn),
+      text: L(textTr, textEn)
+    };
+  }
+
+  function table(headersTr, headersEn, rowsTr, rowsEn) {
+    return {
+      type: "table",
+      headers: L(headersTr, headersEn),
+      rows: L(rowsTr, rowsEn)
+    };
+  }
+
+  function ext(href, label, textTr, textEn) {
+    return {
+      href: href,
+      external: true,
+      label: label,
+      text: L(textTr, textEn)
+    };
+  }
+
+  function pageLink(page, id, labelTr, labelEn, textTr, textEn) {
+    var item = { page: page, label: L(labelTr, labelEn), text: L(textTr, textEn) };
+    if (id) item.id = id;
+    return item;
+  }
+
+  function links(titleTr, titleEn, items) {
+    var block = { type: "links", items: items };
+    if (titleTr || titleEn) block.title = L(titleTr, titleEn);
+    return block;
+  }
+
+  function videos(titleTr, titleEn, textTr, textEn, items) {
+    var block = { type: "videos", items: items };
+    if (titleTr || titleEn) block.title = L(titleTr, titleEn);
+    if (textTr || textEn) block.text = L(textTr, textEn);
+    return block;
+  }
+
+  function video(id, titleTr, titleEn, sourceTr, sourceEn, descTr, descEn) {
+    return {
+      id: id,
+      url: "https://www.youtube.com/watch?v=" + id,
+      title: L(titleTr, titleEn),
+      source: L(sourceTr, sourceEn),
+      description: L(descTr, descEn)
+    };
+  }
+
+  function section(id, icon, titleTr, titleEn, blocks) {
+    return {
+      id: id,
+      icon: icon,
+      title: L(titleTr, titleEn),
+      blocks: blocks
+    };
+  }
+
+  var guideNetworkLab = {
+    id: "advanced-network-security-lab-guide",
+    category: "network-server",
+    order: 8.5,
+    icon: "network",
+    tone: "teal",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingTime: 78,
+    level: L("İleri", "Advanced"),
+    title: L(
+      "İleri Ağ Güvenliği ve Segmentasyon Laboratuvarı: Proxmox, OPNsense, VLAN, IDS/IPS ve Zero Trust",
+      "Advanced Network Security and Segmentation Lab: Proxmox, OPNsense, VLAN, IDS/IPS and Zero Trust"
+    ),
+    summary: L(
+      "Kendi donanımınızda gerçek bir savunma laboratuvarı kurun: Proxmox sanallaştırma, OPNsense güvenlik duvarı, VLAN segmentasyonu, yönetilen switch ve erişim noktası yapılandırması, Suricata/Zeek ile IDS/IPS, WireGuard/Tailscale ile Zero Trust erişim, izole servis ağları, DNS filtreleme, izleme, yedekleme, sıkılaştırma ve yetkili saldırı-savunma alıştırmaları.",
+      "Build a real defensive lab on your own hardware: Proxmox virtualisation, the OPNsense firewall, VLAN segmentation, managed switch and access-point configuration, IDS/IPS with Suricata/Zeek, Zero Trust access with WireGuard/Tailscale, isolated service networks, DNS filtering, monitoring, backup, hardening and authorised attack-and-defence exercises."
+    ),
+    highlights: L(
+      [
+        "Proxmox, OPNsense, yönetilen switch ve AP ile gerçekçi ağ topolojisi",
+        "VLAN planı, güvenlik duvarı kural matrisi ve inter-VLAN yönlendirme",
+        "Suricata IDS/IPS, Zeek ve merkezi günlükleme ile görünürlük",
+        "WireGuard/Tailscale, Zero Trust ilkeleri ve en az ayrıcalık erişimi",
+        "İzole servis ağı, yedekleme, sertleştirme, saldırı-savunma testleri"
+      ],
+      [
+        "A realistic network topology with Proxmox, OPNsense, a managed switch and an AP",
+        "VLAN plan, firewall rule matrix and inter-VLAN routing",
+        "Visibility with Suricata IDS/IPS, Zeek and centralised logging",
+        "WireGuard/Tailscale, Zero Trust principles and least-privilege access",
+        "Isolated service network, backup, hardening and attack-defence tests"
+      ]
+    ),
+    tags: L(
+      ["Proxmox", "OPNsense", "VLAN", "Segmentasyon", "Suricata", "Zeek", "Zero Trust", "WireGuard", "Ağ güvenliği"],
+      ["Proxmox", "OPNsense", "VLAN", "Segmentation", "Suricata", "Zeek", "Zero Trust", "WireGuard", "Network security"]
+    ),
+    sections: [
+      section(
+        "kapsam",
+        "circle-help",
+        "Bu laboratuvar ne kurar, neden gerekli ve yasal sınırı nedir?",
+        "What this lab builds, why it matters and where the legal line is",
+        [
+          p(
+            `Düz (flat) bir ev veya ofis ağında telefon, akıllı priz, NAS, oyuncu bilgisayarı, misafir Wi-Fi'si ve yönetim arayüzleri aynı yayın alanını paylaşır. Bir IoT cihazı ele geçirildiğinde saldırgan aynı ağdaki diğer cihazları doğrudan görebilir, tarayabilir ve yatay hareket edebilir. Segmentasyon, ağı mantıksal bölümlere ayırıp bölümler arasındaki trafiği güvenlik duvarından geçirmeye zorlar; Zero Trust ise “iç ağdaysa güvenilirdir” varsayımını kaldırıp her erişimi kimlik, cihaz ve politika ile doğrular.`,
+            `In a flat home or office network, phones, smart plugs, a NAS, a gaming PC, guest Wi-Fi and management interfaces share one broadcast domain. If an IoT device is compromised, an attacker can directly see, scan and move laterally to other devices on the same network. Segmentation splits the network into logical zones and forces traffic between them through a firewall; Zero Trust removes the assumption that “inside the network means trusted” and verifies every access by identity, device and policy.`
+          ),
+          p(
+            `Bu rehber, tek bir fiziksel makinede veya küçük bir mini PC üzerinde Proxmox VE, sanal OPNsense güvenlik duvarı, VLAN destekli yönetilen switch, VLAN yayan bir erişim noktası ve izole test makinelerinden oluşan bir laboratuvar kurar. Amaç yalnızca komut ezberletmek değil; bir paketin VLAN etiketinden geçerek güvenlik duvarı kuralına, IDS imzasına, günlüğe ve alarm zincirine kadar izini sürebilmektir.`,
+            `This guide builds a lab on a single physical machine or small mini PC consisting of Proxmox VE, a virtual OPNsense firewall, a VLAN-capable managed switch, an access point that trunks VLANs and isolated test machines. The goal is not memorising commands but tracing a packet from its VLAN tag through the firewall rule, IDS signature, log and alert chain.`
+          ),
+          p(
+            `Hedef kitle ağ ve Linux temellerini bilen, sanallaştırma ve güvenlik duvarı deneyimi olan orta-ileri seviye bir okuyucudur. Daha önce ev sunucusu, Linux güvenlik duvarı veya ağ pentest temelleri rehberlerini okuduysanız bu laboratuvar onların bir üst seviyesidir. Yalnızca kendi donanımınızda, kendi ağınızda ve izinli olduğunuz kapsamda çalışın; komşu ağlara, okul/iş ağlarına veya başkasının Wi-Fi'sine dokunmayın.`,
+            `The target reader is an intermediate-to-advanced user who knows networking and Linux basics and has some virtualisation and firewall experience. If you have read the home server, Linux firewall or network pentest basics guides, this lab is their next level. Work only on your own hardware, your own network and within a scope you are authorised for; do not touch neighbours' networks, school/work networks or anyone else's Wi-Fi.`
+          ),
+          callout(
+            "warn",
+            "Kendi ağınızı kilitleyebilirsiniz",
+            "You can lock yourself out of your own network",
+            `VLAN veya güvenlik duvarı kuralını yanlış yapılandırmak yönetim erişimini kesebilir. İlk denemeleri fiziksel klavye/monitör erişimi olan bir cihazda yapın, her değişiklikten önce OPNsense yapılandırmasını dışa aktarın ve ev ağınızı bu laboratuvardan ayrı tutun.`,
+            `Misconfiguring a VLAN or firewall rule can cut off management access. Do your first experiments on a device with physical keyboard/monitor access, export the OPNsense configuration before every change and keep your home network separate from this lab.`
+          ),
+          links("Sitedeki ilgili rehberler", "Related guides on the site", [
+            pageLink(
+              "article",
+              "build-your-own-home-server",
+              "Kendi ev sunucunu kur",
+              "Build your own home server",
+              "Proxmox veya Raspberry Pi üzerinde Docker, Pi-hole ve servis yönetimi temelleri.",
+              "Docker, Pi-hole and service management basics on Proxmox or a Raspberry Pi."
+            ),
+            pageLink(
+              "article",
+              "network-security-and-pentest-basics",
+              "Ağ güvenliği ve pentest temelleri",
+              "Network security and pentest basics",
+              "Yetkili test kapsamı, Nmap, Wireshark ve savunma tarafı.",
+              "Authorised test scope, Nmap, Wireshark and the defensive side."
+            ),
+            pageLink(
+              "article",
+              "linux-firewall-and-networking-basics",
+              "Linux güvenlik duvarı ve ağ temelleri",
+              "Linux firewall and networking basics",
+              "TCP/IP, yönlendirme, DNS, nftables ve UFW komutları.",
+              "TCP/IP, routing, DNS, nftables and UFW commands."
+            ),
+            pageLink(
+              "article",
+              "digital-forensics-incident-response-guide",
+              "Dijital adli inceleme ve olay müdahalesi",
+              "Digital forensics and incident response",
+              "Bu laboratuvarda hazırladığınız günlükleri ve PCAP dosyalarını incelemek için.",
+              "For examining the logs and PCAP files you produced in this lab."
+            )
+          ])
+        ]
+      ),
+      section(
+        "topoloji",
+        "layers",
+        "Topoloji ve IP/VLAN planı: kabloya dokunmadan önce kağıt üzerinde tasarlayın",
+        "Topology and IP/VLAN plan: design on paper before touching a cable",
+        [
+          p(
+            `Sağlam bir laboratuvar, cihaz satın almadan önce çizilen bir planla başlar. Aşağıdaki tasarım tek bir Proxmox sunucusu, tek bir OPNsense sanal makinesi, VLAN destekli bir yönetilen switch ve VLAN yayabilen bir erişim noktası varsayar. Fiziksel WAN, mevcut modeminizin LAN'ından gelen ayrı bir ağ (örneğin 192.168.1.0/24 üzerinde 192.168.1.200/29) olabilir; laboratuvar ağı bu WAN'ın arkasında kendi özel adres aralıklarını kullanır.`,
+            `A solid lab starts with a plan drawn before buying hardware. The design below assumes one Proxmox server, one virtual OPNsense machine, a VLAN-capable managed switch and an access point that can trunk VLANs. The physical WAN can be a separate segment from your existing modem's LAN (for example 192.168.1.200/29 on 192.168.1.0/24); the lab network uses its own private ranges behind that WAN.`
+          ),
+          table(
+            ["VLAN", "Amaç", "Alt ağ", "DHCP aralığı", "Güven seviyesi"],
+            ["VLAN", "Purpose", "Subnet", "DHCP range", "Trust level"],
+            [
+              ["10", "Yönetim (Proxmox, OPNsense, switch, AP)", "10.10.10.0/24", "10.10.10.100-199 (veya statik)", "En yüksek; yalnızca yönetim"],
+              ["20", "Güvenilen kullanıcı cihazları (laptop, telefon)", "10.20.20.0/24", "10.20.20.100-249", "Yüksek; kısıtlı çıkış"],
+              ["30", "IoT ve akıllı ev cihazları", "10.30.30.0/24", "10.30.30.100-249", "Düşük; internet + seçili hedefler"],
+              ["40", "Misafir Wi-Fi", "10.40.40.0/24", "10.40.40.100-249", "Düşük; yalnızca internet"],
+              ["50", "Sunucular / DMZ (web, DNS, dosya)", "10.50.50.0/24", "Statik", "Orta; yalnızca gerekli portlar"],
+              ["60", "Güvenlik test laboratuvarı (Kali, zafiyetli VM'ler)", "10.60.60.0/24", "10.60.60.100-249", "Düşük; dışarıya sınırlı"],
+              ["70", "Yedek ve izleme (PBS, log sunucusu)", "10.70.70.0/24", "Statik", "Yüksek; yalnızca çekirdek"],
+              ["99", "WAN / yukarı bağlantı", "192.168.1.200/29 (örnek)", "Yok", "Güvenilmez"]
+            ],
+            [
+              ["10", "Management (Proxmox, OPNsense, switch, AP)", "10.10.10.0/24", "10.10.10.100-199 (or static)", "Highest; management only"],
+              ["20", "Trusted user devices (laptop, phone)", "10.20.20.0/24", "10.20.20.100-249", "High; restricted egress"],
+              ["30", "IoT and smart-home devices", "10.30.30.0/24", "10.30.30.100-249", "Low; Internet + selected targets"],
+              ["40", "Guest Wi-Fi", "10.40.40.0/24", "10.40.40.100-249", "Low; Internet only"],
+              ["50", "Servers / DMZ (web, DNS, file)", "10.50.50.0/24", "Static", "Medium; only required ports"],
+              ["60", "Security test lab (Kali, vulnerable VMs)", "10.60.60.0/24", "10.60.60.100-249", "Low; limited egress"],
+              ["70", "Backup and monitoring (PBS, log server)", "10.70.70.0/24", "Static", "High; core only"],
+              ["99", "WAN / uplink", "192.168.1.200/29 (example)", "None", "Untrusted"]
+            ]
+          ),
+          p(
+            `IP planında yönetim arayüzlerini DHCP ile değil statik olarak veya DHCP rezervasyonuyla verin. Her VLAN'ın ağ geçidi OPNsense üzerindeki ilgili arayüz olur (.1 veya .254). Proxmox host'unun yönetim adresi, switch'in yönetim adresi ve AP'nin yönetim adresi VLAN 10'da olmalı; günlük kullanıcı cihazları VLAN 20'de yaşamalı ve VLAN 10'a yalnızca yönetim portları açık olmalıdır.`,
+            `Assign management interfaces statically or via DHCP reservations, not from the general pool. Each VLAN's gateway is the corresponding OPNsense interface (.1 or .254). The Proxmox host's management address, the switch management address and the AP management address belong in VLAN 10; daily user devices live in VLAN 20 and only management ports are allowed into VLAN 10.`
+          ),
+          table(
+            ["Kaynak → Hedef", "20 Güvenilen", "30 IoT", "40 Misafir", "50 Sunucu", "60 Test", "10 Yönetim", "İnternet"],
+            ["Source → Destination", "20 Trusted", "30 IoT", "40 Guest", "50 Server", "60 Test", "10 Management", "Internet"],
+            [
+              ["20 Güvenilen", "Tam", "Sadece gerekli", "Hayır", "Gerekli portlar", "Yetkili testte", "HTTPS/SSH yönetim", "Evet"],
+              ["30 IoT", "Hayır", "Aynı VLAN içi sınırlı", "Hayır", "Sadece MQTT/NTP/DNS", "Hayır", "Hayır", "Gerekli alan adları"],
+              ["40 Misafir", "Hayır", "Hayır", "Client isolation", "Hayır", "Hayır", "Hayır", "Evet (DNS dahil)"],
+              ["50 Sunucu", "Yanıt trafiği", "Sadece yanıt", "Hayır", "Aynı VLAN'da kural", "Hayır", "Sadece yönetim", "Güncellemeler / gerekli"],
+              ["60 Test", "Yetkili testte", "Yetkili testte", "Hayır", "Yetkili testte", "İzole", "Hayır", "Sadece paketler"],
+              ["10 Yönetim", "Yönetim portları", "Hayır", "Hayır", "Yönetim portları", "Hayır", "Tam", "Güncellemeler"],
+              ["İnternet", "Yalnızca yanıt", "Yalnızca yanıt", "Yanıt", "Yayınlanan servisler", "Hayır", "Hayır (VPN ile)", "—"]
+            ],
+            [
+              ["20 Trusted", "Full", "Only required", "No", "Required ports", "In authorised tests", "HTTPS/SSH management", "Yes"],
+              ["30 IoT", "No", "Limited within VLAN", "No", "Only MQTT/NTP/DNS", "No", "No", "Required domains"],
+              ["40 Guest", "No", "No", "Client isolation", "No", "No", "No", "Yes (including DNS)"],
+              ["50 Server", "Return traffic", "Replies only", "No", "Rule within VLAN", "No", "Management only", "Updates / required"],
+              ["60 Test", "In authorised tests", "In authorised tests", "No", "In authorised tests", "Isolated", "No", "Packages only"],
+              ["10 Management", "Management ports", "No", "No", "Management ports", "No", "Full", "Updates"],
+              ["Internet", "Replies only", "Replies only", "Replies", "Published services", "No", "No (via VPN)", "—"]
+            ]
+          ),
+          callout(
+            "tip",
+            "Önce virtual laboratuvarla başlayın",
+            "Start with a virtual lab",
+            `Fiziksel switch ve AP almadan önce Proxmox üzerinde yalnızca sanal ağlarla (Linux bridge + VLAN tag) OPNsense, bir istemci VM'i ve bir test VM'i kurup kural matrisini deneyebilirsiniz. Fiziksel donanımı sonra eklemek öğrenmeyi hızlandırır ve bütçeyi korur.`,
+            `Before buying a physical switch and AP, you can build OPNsense, a client VM and a test VM on Proxmox using only virtual networks (Linux bridge + VLAN tag) and test the rule matrix. Adding physical hardware later speeds up learning and saves budget.`
+          )
+        ]
+      ),
+      section(
+        "donanim",
+        "hard-drive",
+        "Donanım ve fiziksel katman: Proxmox, switch ve erişim noktası",
+        "Hardware and physical layer: Proxmox, switch and access point",
+        [
+          p(
+            `Bu laboratuvar için minimum donanım: 4 çekirdekli bir işlemci, 16 GB RAM (32 GB daha rahat), iki Ethernet portu olan bir mini PC veya eski masaüstü, 256 GB SSD, VLAN destekli yönetilen switch (802.1Q, trunk, access port, PVID) ve VLAN yayan bir erişim noktasıdır. Tek Ethernet portlu bir makinede OPNsense'i router-on-a-stick olarak çalıştırabilirsiniz; ancak iki port (WAN + trunk/LAN) hem daha anlaşılır hem daha güvenlidir.`,
+            `Minimum hardware for this lab: a 4-core CPU, 16 GB RAM (32 GB is more comfortable), a mini PC or old desktop with two Ethernet ports, a 256 GB SSD, a VLAN-capable managed switch (802.1Q, trunk, access port, PVID) and an access point that trunks VLANs. On a machine with one Ethernet port you can run OPNsense as router-on-a-stick, but two ports (WAN + trunk/LAN) are clearer and safer.`
+          ),
+          p(
+            `Switch ve AP'de port tanımları şöyle olmalıdır: OPNsense'in LAN/trunk portu switch'te tagged (trunk) port olarak VLAN 10, 20, 30, 40, 50, 60, 70'i taşır; AP portu da tagged trunk'tur ve AP her SSID'yi bir VLAN'a eşler (örneğin Trusted → 20, IoT → 30, Guest → 40). Son kullanıcı bilgisayarı bağlanan port access port olarak VLAN 20'ye, yazıcı veya test cihazı VLAN 60'a atanır. Kullanılmayan portlar kapatılır veya erişilemeyen bir VLAN'a alınır.`,
+            `Switch and AP port definitions should be: the OPNsense LAN/trunk port is a tagged (trunk) port carrying VLANs 10, 20, 30, 40, 50, 60 and 70; the AP port is also a tagged trunk and the AP maps each SSID to a VLAN (for example Trusted → 20, IoT → 30, Guest → 40). An end-user computer port is an access port in VLAN 20; a printer or test machine goes to VLAN 60. Unused ports are disabled or placed in an unusable VLAN.`
+          ),
+          code(
+            "Proxmox: VLAN etiketli köprü ve sanal makine ağ arayüzü",
+            "Proxmox: VLAN-tagged bridge and virtual machine network interface",
+            `# /etc/network/interfaces on the Proxmox host (example with two physical NICs)
+# eno1 = WAN/uplink, eno2 = trunk to the managed switch
+auto lo
+iface lo inet loopback
+
+auto eno1
+iface eno1 inet manual
+
+auto eno2
+iface eno2 inet manual
+
+# Management bridge uses VLAN 10 on the trunk port
+auto vmbr0.10
+iface vmbr0.10 inet static
+    address 10.10.10.2/24
+    gateway 10.10.10.1
+    bridge-ports eno2
+    bridge-stp off
+    bridge-fd 0
+    bridge-vlan-aware yes
+    bridge-vids 10 20 30 40 50 60 70
+
+# Trunk bridge for VMs and the OPNsense LAN side (no host IP)
+auto vmbr1
+iface vmbr1 inet manual
+    bridge-ports eno2
+    bridge-stp off
+    bridge-fd 0
+    bridge-vlan-aware yes
+    bridge-vids 10 20 30 40 50 60 70
+
+# Apply carefully over the Proxmox console (not SSH) to avoid lockout
+ifreload -a
+ip -br link show type bridge
+bridge vlan show
+
+# Attach a VM NIC to VLAN 50 (tag=50) on the VLAN-aware bridge
+qm set 200 --net0 virtio=AA:BB:CC:DD:EE:FF,bridge=vmbr1,tag=50,firewall=1`,
+            `Köprü adlarını ve fiziksel arayüz isimlerini kendi sisteminizde ip link ile doğrulayın. Bu değişikliği SSH üzerinden yaparken bağlantınız kesilebilir; fiziksel konsol veya Proxmox web konsolu kullanın.`,
+            `Verify bridge names and physical interface names with ip link on your system. Applying this over SSH can cut your connection; use the physical console or the Proxmox web console.`
+          ),
+          p(
+            `Yönetilen switch'te trunk portunda 'native VLAN' olarak VLAN 1 bırakmayın; kullanılmayan bir VLAN'ı (örneğin 999) native olarak atayın ve PVID'yi buna göre ayarlayın. Böylece etiketsiz çerçeveler yönetim VLAN'ına sızmaz. Erişim noktasında misafir ağı için istemci izolasyonu (client isolation) açın, yönetim arayüzünü ayrı bir yönetim SSID'sinden veya VLAN'dan yönetin ve AP yönetim parolasını varsayılan bırakmayın.`,
+            `On the managed switch do not leave VLAN 1 as the native VLAN on trunk ports; assign an unused VLAN (for example 999) as native and set PVID accordingly so untagged frames cannot leak into the management VLAN. On the access point enable client isolation for the guest network, manage the AP from a separate management SSID or VLAN and never leave the default admin password.`
+          ),
+          callout(
+            "warn",
+            "VLAN tek başına güvenlik duvarı değildir",
+            "A VLAN is not a firewall",
+            `Aynı VLAN içindeki cihazlar switch üzerinden birbirleriyle konuşabilir. Segmentasyonun güvenlik değeri, VLAN'lar arası trafiğin yönetilen bir güvenlik duvarından geçmesinden ve aynı VLAN içinde de host firewall/istemci izolasyonu uygulanmasından gelir. VLAN hopping saldırılarına karşı trunk portlarını fiziksel olarak koruyun ve DTP gibi otomatik trunk protokollerini kapatın.`,
+            `Devices in the same VLAN can still talk to each other through the switch. Segmentation's security value comes from inter-VLAN traffic passing through a managed firewall and from host firewalls/client isolation within the same VLAN. Protect trunk ports physically against VLAN hopping and disable automatic trunk protocols such as DTP.`
+          )
+        ]
+      ),
+      section(
+        "proxmox",
+        "server",
+        "Proxmox VE: sanallaştırma, sanal ağlar, yedekleme ve erişim",
+        "Proxmox VE: virtualisation, virtual networks, backup and access",
+        [
+          p(
+            `Proxmox VE, KVM sanal makineleri ve LXC konteynerlerini yöneten açık kaynaklı bir sanallaştırma platformudur. Kurulumdan sonra web arayüzü 8006 portunda çalışır; bu arayüze yalnızca VLAN 10'dan veya VPN üzerinden erişin, WAN'a açmayın. Kurumsal depoyu etkinleştirmek veya topluluk deposunu kullanmak sürüm tercihinize bağlıdır; güncellemeleri test ettikten sonra uygulayın.`,
+            `Proxmox VE is an open-source virtualisation platform for KVM virtual machines and LXC containers. After installation its web UI listens on port 8006; reach it only from VLAN 10 or over a VPN, never expose it to the WAN. Enabling the enterprise repository or using the community repository is your version choice; apply updates after testing.`
+          ),
+          code(
+            "Proxmox: kullanıcı, API anahtarı, depolama ve yedekleme iskeleti",
+            "Proxmox: users, API token, storage and backup skeleton",
+            `# Inspect bridge VLAN configuration and VM list from the host shell
+pveversion
+bridge vlan show
+qm list
+
+# Create a dedicated automation user and API token (least privilege)
+pveum user add automation@pve --comment "Lab automation"
+pveum role add LabVMOperator -privs "VM.Audit VM.PowerMgmt VM.Console"
+pveum acl modify /vms --users automation@pve --roles LabVMOperator
+pveum user token add automation@pve lab-token --privsep 1
+
+# Example: create an Ubuntu test VM with cloud-init on VLAN 60
+qm create 601 --name seclab-ubuntu --memory 2048 --cores 2 \\
+  --net0 virtio,bridge=vmbr1,tag=60,firewall=1 \\
+  --scsihw virtio-scsi-pci --scsi0 local-lvm:32 \\
+  --ide2 local:iso/ubuntu-24.04-live-server-amd64.iso,media=cdrom \\
+  --boot order=scsi0 --agent enabled=1
+qm start 601
+
+# Schedule weekly backups to a separate PBS or NFS target
+# (configure the storage first in Datacenter > Storage, then:)
+pvesh create /cluster/backup --vmid 601 --storage backup-store \\
+  --schedule "sun 03:00" --mode snapshot --compress zstd --prune-backups keep-last=4
+
+# Verify tasks and logs
+journalctl -u pveproxy --no-pager -n 50`,
+            `API anahtarını ve otomasyon kullanıcısını yalnızca gerekli yetkilerle oluşturun; root@pam parolasını günlük kullanmayın. Yedekleri Proxmox host'un aynı diskinde tutmak yeterli değildir; ayrı bir NAS/PBS veya çevrimdışı hedef kullanın.`,
+            `Create API tokens and automation users with only the required privileges; do not use the root@pam password daily. Keeping backups on the same Proxmox host disk is not enough; use a separate NAS/PBS or offline target.`
+          ),
+          p(
+            `Sanal makinelerde VirtIO sürücüleri, QEMU guest agent, cloud-init ve ayrı VLAN etiketi kullanın. Her VM'in nic bileşenine doğru tag'i (10, 20, 30...) verdiğinizden emin olun; etiket yanlışsa VM yanlış VLAN'dan IP alır ve güvenlik duvarı kuralınız beklenmedik şekilde çalışır. Proxmox firewall'unu host seviyesinde ikinci bir katman olarak değerlendirin, ancak asıl segmentasyon politikasını OPNsense'te tutun.`,
+            `Use VirtIO drivers, the QEMU guest agent, cloud-init and an explicit VLAN tag on each VM. Verify that every VM NIC carries the correct tag (10, 20, 30...) ; a wrong tag gives the VM an IP from the wrong VLAN and your firewall rule behaves unexpectedly. Treat the Proxmox firewall as a second host-level layer, but keep the main segmentation policy in OPNsense.`
+          ),
+          links("Proxmox üzerindeki servisler", "Services on Proxmox", [
+            pageLink(
+              "article",
+              "build-your-own-home-server",
+              "Ev sunucusu ve Docker servisleri",
+              "Home server and Docker services",
+              "Nextcloud, Pi-hole, Jellyfin ve yedekleme düzeni.",
+              "Nextcloud, Pi-hole, Jellyfin and backup layout."
+            ),
+            pageLink(
+              "article",
+              "virtual-machines-kvm-qemu-gpu-passthrough",
+              "KVM/QEMU ve sanallaştırma rehberi",
+              "KVM/QEMU and virtualisation guide",
+              "Ağ köprüleri, depolama, anlık görüntü ve performans ayarları.",
+              "Network bridges, storage, snapshots and performance tuning."
+            )
+          ])
+        ]
+      ),
+      section(
+        "opnsense",
+        "shield-check",
+        "OPNsense kurulumu: arayüzler, DHCP, DNS ve kural temeli",
+        "Installing OPNsense: interfaces, DHCP, DNS and rule basics",
+        [
+          p(
+            `OPNsense, FreeBSD tabanlı açık kaynaklı bir güvenlik duvarı ve yönlendiricidir; web arayüzü, Suricata, Zenarmor (ek paket), WireGuard, OpenVPN, Unbound DNS, DHCPv4/v6 ve günlükleme içerir. OPNsense'i Proxmox'ta iki ağ arayüzüyle kurun: WAN (vmbr0 veya yukarı bağlantı) ve LAN/trunk (vmbr1, VLAN'lı). Kurulumdan sonra konsoldan arayüz atamalarını yapın, LAN'a geçici bir IP verin ve web arayüzüne yalnızca LAN/trunk tarafından erişin.`,
+            `OPNsense is a FreeBSD-based open-source firewall and router with a web UI, Suricata, Zenarmor (optional package), WireGuard, OpenVPN, Unbound DNS, DHCPv4/v6 and logging. Install OPNsense on Proxmox with two network interfaces: WAN (vmbr0 or the uplink) and LAN/trunk (vmbr1, VLAN-capable). After installation assign interfaces from the console, give LAN a temporary IP and reach the web UI only from the LAN/trunk side.`
+          ),
+          steps([
+            [`Konsolda WAN ve LAN arayüzlerini atayın; VLAN'ları OPNsense içinde 'Interfaces > Other Types > VLAN' altında oluşturup ilgili ebeveyn arayüze bağlayın.`, `Assign WAN and LAN interfaces in the console; create VLANs under Interfaces > Other Types > VLAN and attach them to the correct parent interface.`],
+            [`Her VLAN arayüzünü etkinleştirin, statik IPv4 adresi (10.X.0.1/24), ağ geçidi (WAN) ve DNS sunucusunu ayarlayın.`, `Enable each VLAN interface, set a static IPv4 address (10.X.0.1/24), gateway (WAN) and DNS server.`],
+            [`Her VLAN için DHCPv4 sunucusunu etkinleştirin; DNS sunucusu olarak OPNsense/Unbound veya Pi-hole adresini verin, statik rezervasyonları ekleyin.`, `Enable DHCPv4 on each VLAN; hand out OPNsense/Unbound or Pi-hole as DNS and add static reservations.`],
+            [`Firewall > Rules altında her arayüz için önce 'default deny' mantığını koruyun; yalnızca açıkça gereken pass kurallarını ekleyin.`, `In Firewall > Rules keep default-deny on each interface; add only explicitly required pass rules.`],
+            [`System > Settings > Administration bölümünde web arayüzünün yalnızca HTTPS ve VLAN 10'dan erişilebilir olmasını sağlayın, WAN yönetimini kapatın.`, `In System > Settings > Administration make the web UI HTTPS-only and reachable from VLAN 10, and disable WAN management.`],
+            [`System > Configuration > Backups bölümünde her değişiklikten sonra yapılandırma yedeğini dışa aktarın veya şifreli bir sunucuya yedekleyin.`, `In System > Configuration > Backups export the configuration after every change or back it up encrypted to a server.`]
+          ]),
+          code(
+            "OPNsense: DHCP, DNS ve güvenlik duvarı kurallarını doğrulama (SSH/konsol)",
+            "OPNsense: verifying DHCP, DNS and firewall rules (SSH/console)",
+            `# From the OPNsense console or SSH (enable SSH only from VLAN 10)
+# Show interface addresses and status
+ifconfig -a
+netstat -rn
+
+# Check the running pf rules (labels make them readable in the GUI)
+pfctl -sr | head -n 80
+pfctl -si
+
+# Check DHCP leases and DNS resolver status
+grep -E "^lease|^  binding|^  hardware|^  client-hostname" /var/dhcpd/var/db/dhcpd.leases | tail -n 40
+unbound-control status
+
+# Test DNS resolution from OPNsense
+drill @10.10.10.1 example.com
+drill @10.10.10.1 -t TXT o-o.myaddr.l.google.com
+
+# Follow firewall logs live (or use GUI: Firewall > Log Files > Live View)
+clog -f /var/log/filter.log | head -n 50`,
+            `OPNsense'te her kuralın açıklaması ve etiketi olsun; böylece loglarda 5 numaralı kural yerine "ALLOW-20-TO-50-HTTPS" görürsünüz. Yönetim arayüzüne erişimi yanlışlıkla kapatmamak için değişiklik öncesi yedek alın.`,
+            `Give every OPNsense rule a description and label so logs show "ALLOW-20-TO-50-HTTPS" instead of rule number 5. Back up before changes so you do not accidentally lock yourself out of the admin UI.`
+          ),
+          p(
+            `Kural yazarken en az ayrıcalık ilkesini uygulayın: kaynak ve hedef ağları alias (takma ad) olarak tanımlayın, port ve protokolü belirtin, loglamayı açın ve yalnızca gerekli trafiğe izin verin. Örneğin VLAN 30 IoT'den yalnızca VLAN 50'deki MQTT sunucusunun 8883/TLS portuna izin verin; DNS için OPNsense/Pi-hole dışındaki DNS çıkışını engelleyin. Kural sırası yukarıdan aşağıya değerlendirilir; ilk eşleşen kural kazanır.`,
+            `Apply least privilege when writing rules: define source and destination networks as aliases, specify port and protocol, enable logging and allow only required traffic. For example, allow VLAN 30 IoT to reach only the MQTT server on VLAN 50 at 8883/TLS, and block DNS egress to anything except OPNsense/Pi-hole. Rules evaluate top to bottom; the first match wins.`
+          ),
+          callout(
+            "warn",
+            "Yanlış kural tüm ağı erişilemez yapar",
+            "A wrong rule makes the whole network unreachable",
+            `OPNsense'te 'LAN' arayüzünden gelen kurallar o arayüzün ağını temsil eder; VLAN arayüzleri için ayrı sekmede kural yazılır. Yeni bir VLAN'a hiç kural yazmazsanız varsayılan olarak bloklanır. Önce gerekli DHCP/DNS/İnternet çıkışını test edin, sonra segmentler arası erişimi açın.`,
+            `In OPNsense rules on the LAN interface apply to that interface's network; rules for VLAN interfaces go on their own tabs. A new VLAN with no rules is blocked by default. Test DHCP/DNS/Internet egress first, then open inter-segment access.`
+          )
+        ]
+      ),
+      section(
+        "vlan",
+        "layers",
+        "VLAN, trunk ve inter-VLAN yönlendirme: paketin etiketini takip etmek",
+        "VLAN, trunk and inter-VLAN routing: following the packet tag",
+        [
+          p(
+            `802.1Q standardı Ethernet çerçevesine 12 bitlik bir VLAN kimliği ekler. Access port, tek bir VLAN'a ait etiketsiz çerçeveleri son kullanıcı cihazına iletir; trunk port ise birden fazla VLAN'ı etiketli olarak taşır. Aynı VLAN'daki cihazlar switch üzerinden doğrudan konuşur; farklı VLAN'lardaki cihazların konuşabilmesi için OPNsense üzerindeki ilgili VLAN arayüzleri arasında yönlendirme ve güvenlik duvarı kuralı gerekir.`,
+            `The 802.1Q standard adds a 12-bit VLAN ID to an Ethernet frame. An access port delivers untagged frames for a single VLAN to an end device; a trunk port carries several VLANs with tags. Devices in the same VLAN communicate directly through the switch; devices in different VLANs need routing between OPNsense's VLAN interfaces and a firewall rule.`
+          ),
+          table(
+            ["Kavram", "Anlamı", "Pratik sonuç"],
+            ["Concept", "Meaning", "Practical result"],
+            [
+              ["VLAN ID", "12 bit, 1-4094 arası mantıksal ağ kimliği", "Aynı fiziksel switch'te yüzlerce izole ağ"],
+              ["Access port", "Tek VLAN, etiketsiz çerçeve", "Bilgisayar, yazıcı, kamera bağlantısı"],
+              ["Trunk port", "Birden fazla VLAN, etiketli çerçeve", "OPNsense, switch-switch, switch-AP bağlantısı"],
+              ["PVID / native VLAN", "Etiketsiz çerçevenin atandığı VLAN", "Trunk'ta kullanılmayan VLAN seçin; VLAN 1'e bırakmayın"],
+              ["Router-on-a-stick", "Tek trunk üzerinden VLAN'lar arası yönlendirme", "Tek NIC'li OPNsense kurulumu; bant genişliği sınırı"],
+              ["Inter-VLAN routing", "VLAN'lar arası paketlerin güvenlik duvarından geçmesi", "Varsayılan olarak blok, istisna olarak izin"]
+            ],
+            [
+              ["VLAN ID", "12-bit logical network ID from 1 to 4094", "Hundreds of isolated networks on one physical switch"],
+              ["Access port", "Single VLAN, untagged frames", "PC, printer or camera connection"],
+              ["Trunk port", "Multiple VLANs, tagged frames", "OPNsense, switch-to-switch, switch-to-AP links"],
+              ["PVID / native VLAN", "VLAN assigned to untagged frames", "Use an unused VLAN on trunks; never leave VLAN 1"],
+              ["Router-on-a-stick", "Inter-VLAN routing over one trunk", "Single-NIC OPNsense setup; throughput limit"],
+              ["Inter-VLAN routing", "Traffic between VLANs passing the firewall", "Block by default, allow by exception"]
+            ]
+          ),
+          code(
+            "VLAN'ları test etme: bağlantı, rota, DNS ve paket izleme",
+            "Testing VLANs: connectivity, route, DNS and packet tracing",
+            `# From a client in VLAN 20 (10.20.20.0/24)
+ip -br addr
+ip route
+cat /etc/resolv.conf
+
+# Gateway and DNS reachability
+ping -c 3 10.20.20.1
+ping -c 3 10.30.30.1
+traceroute -n 10.50.50.10
+
+# Expected: VLAN 20 -> VLAN 30 blocked by default; VLAN 20 -> Internet works
+curl -sS -m 5 https://example.com -o /dev/null -w "%{http_code}\\n"
+dig +short example.com
+# Test whether non-approved DNS is blocked (should time out or be refused)
+dig @8.8.8.8 example.com +time=2 +tries=1
+
+# From OPNsense or a Linux host with tcpdump: watch the ICMP request/response
+sudo tcpdump -ni vmbr1 -e -c 10 'icmp or arp'
+# -e shows VLAN tags in the Ethernet header
+
+# On the switch (example syntax varies by vendor)
+show vlan brief
+show interfaces trunk
+show mac address-table | include 10:20:20`,
+            `Testleri tek tek yapın: önce aynı VLAN içi iletişim, sonra ağ geçidi, sonra dış çıkış, en son segmentler arası erişim. Her adımda hangi kuralın paketi kabul veya reddettiğini OPNsense canlı loglarından doğrulayın.`,
+            `Test one thing at a time: first intra-VLAN traffic, then the gateway, then Internet egress and finally inter-segment access. At each step verify in OPNsense live logs which rule accepted or rejected the packet.`
+          ),
+          callout(
+            "warn",
+            "Asimetrik yönlendirme ve yanlış VLAN",
+            "Asymmetric routing and wrong VLANs",
+            `İki arayüz aynı alt ağdaysa veya bir VM yanlış VLAN etiketiyle başka bir segmentten IP alırsa OPNsense stateful güvenlik duvarı paketleri düşürebilir. Her VLAN'ın alt ağı benzersiz olsun, VM etiketlerini ve switch PVID'lerini çapraz kontrol edin.`,
+            `If two interfaces share a subnet, or a VM with the wrong VLAN tag gets an IP from another segment, OPNsense's stateful firewall may drop packets. Keep every VLAN subnet unique and cross-check VM tags and switch PVIDs.`
+          )
+        ]
+      ),
+      section(
+        "zero-trust",
+        "lock",
+        "Zero Trust ve uzaktan erişim: WireGuard, Tailscale ve en az ayrıcalık",
+        "Zero Trust and remote access: WireGuard, Tailscale and least privilege",
+        [
+          p(
+            `Zero Trust, ağ konumuna güvenmek yerine her erişim isteğini doğrulamayı, en az ayrıcalık vermeyi ve ihlal varsayımıyla çalışmayı önerir. Laboratuvarda bunu pratikte şöyle uygularız: yönetim arayüzleri İnternet'e kapalıdır, uzaktan erişim yalnızca VPN üzerinden olur, her kullanıcının yalnızca kendi cihazına ve gerekli servise erişimi vardır, servis hesapları ayrıdır ve günlükler merkezi olarak izlenir.`,
+            `Zero Trust recommends verifying every access request instead of trusting network location, granting least privilege and assuming breach. In the lab we apply this as: management interfaces are closed to the Internet, remote access only over VPN, each user reaches only their own device and required service, service accounts are separate and logs are centrally monitored.`
+          ),
+          code(
+            "WireGuard sunucusu: anahtar üretimi ve sunucu yapılandırması",
+            "WireGuard server: key generation and server configuration",
+            `# On the OPNsense box (or a dedicated Linux VM in VLAN 50)
+sudo apt install wireguard
+umask 077
+wg genkey | tee server.key | wg pubkey > server.pub
+wg genkey | tee client1.key | wg pubkey > client1.pub
+
+# /etc/wireguard/wg0.conf on the server (example)
+cat > /etc/wireguard/wg0.conf <<'EOF'
+[Interface]
+Address = 10.99.0.1/24
+ListenPort = 51820
+PrivateKey = <SERVER_PRIVATE_KEY>
+PostUp = sysctl -w net.ipv4.ip_forward=1
+PostUp = iptables -A FORWARD -i wg0 -j ACCEPT
+PostUp = iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -D FORWARD -i wg0 -j ACCEPT
+PostDown = iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+
+[Peer]
+# Client: laptop
+PublicKey = <CLIENT1_PUBLIC_KEY>
+AllowedIPs = 10.99.0.2/32
+EOF
+
+sudo systemctl enable --now wg-quick@wg0
+sudo wg show
+sudo ufw allow 51820/udp`,
+            `Bu örnek switch/router değil doğrudan Linux sunucusu içindir; OPNsense kullanıyorsanız VPN > WireGuard menüsünden aynı mantıkla yapılandırın ve firewall kurallarını WAN'da yalnızca 51820/UDP'ye izin verecek şekilde yazın. Anahtarları asla sohbete veya git deposuna koymayın.`,
+            `This example targets a Linux server, not a switch/router; on OPNsense configure the same logic under VPN > WireGuard and allow only 51820/UDP on WAN. Never put private keys in chat or a git repository.`
+          ),
+          code(
+            "Tailscale ACL: cihaz ve kullanıcı bazlı en az ayrıcalık örneği",
+            "Tailscale ACL: per-device and per-user least-privilege example",
+            `{
+  "acls": [
+    {
+      "action": "accept",
+      "src": ["group:admins"],
+      "dst": ["tag:management:*"]
+    },
+    {
+      "action": "accept",
+      "src": ["group:admins"],
+      "dst": ["tag:servers:22,443"]
+    },
+    {
+      "action": "accept",
+      "src": ["autogroup:member"],
+      "dst": ["tag:diagnostics:443,8080"]
+    },
+    {
+      "action": "accept",
+      "src": ["group:admins"],
+      "dst": ["tag:iot:1883,8883"]
+    }
+  ],
+  "tagOwners": {
+    "tag:management": ["group:admins"],
+    "tag:servers": ["group:admins"],
+    "tag:iot": ["group:admins"],
+    "tag:diagnostics": ["group:admins"]
+  },
+  "groups": {
+    "group:admins": ["you@example.com"]
+  }
+}`,
+            `Tailscale, cihazları aynı sanal ağa bağlar; bu örnekte ACL'ler varsayılan olarak her şeyi değil yalnızca açıkça yazılan kaynak-hedef-port üçlülerini kabul eder. Kendi alan adınızı ve kullanıcı adresinizi yazın; ACL'yi değiştirmeden önce test ortamında doğrulayın.`,
+            `Tailscale connects devices into a virtual network; in this example ACLs accept only explicitly listed source-destination-port triples rather than everything by default. Use your own domain and user address and test ACL changes in a staging environment first.`
+          ),
+          p(
+            `Zero Trust'ın en sık atlanan parçası kimlik ve sertifika yönetimidir. Yönetim hesaplarında çok faktörlü doğrulama kullanın, servisler arası erişimde uzun ömürlü parolalar yerine kısa ömürlü token veya sertifika kullanın, ayrıcalıklı hesapları günlük hesaplardan ayırın ve erişim günlüklerini (Tailscale/WireGuard bağlantıları, OPNsense kural logları) düzenli inceleyin.`,
+            `The most commonly skipped part of Zero Trust is identity and certificate management. Use multi-factor authentication for admin accounts, short-lived tokens or certificates instead of long-lived passwords between services, separate privileged accounts from daily accounts and regularly review access logs (Tailscale/WireGuard connections, OPNsense rule logs).`
+          )
+        ]
+      ),
+      section(
+        "ids",
+        "activity",
+        "IDS/IPS ve ağ görünürlüğü: Suricata, Zeek ve alarm yönetimi",
+        "IDS/IPS and network visibility: Suricata, Zeek and alert management",
+        [
+          p(
+            `Güvenlik duvarı kuralları “neye izin var?” sorusuna yanıt verir; IDS/IPS ise “izin verilen trafiğin içinde şüpheli bir şey var mı?” sorusunu yanıtlar. Suricata imza tabanlı IDS/IPS ve ağ güvenliği izleme motorudur; OPNsense üzerinde paket olarak veya ayrı bir VM'de SPAN/mirror porttan gelen trafiği izleyecek şekilde kurulabilir. IPS modu (engelleme) yanlış yapılandırmada meşru trafiği kesebilir; önce IDS modunda başlayın.`,
+            `Firewall rules answer “what is allowed?”; IDS/IPS answers “is there something suspicious inside the allowed traffic?”. Suricata is a signature-based IDS/IPS and network security monitoring engine; it can run as a package on OPNsense or on a separate VM monitoring a SPAN/mirror port. IPS mode (blocking) can drop legitimate traffic if misconfigured; start in IDS mode.`
+          ),
+          table(
+            ["Mod", "Ne yapar?", "Risk", "Ne zaman?"],
+            ["Mode", "What it does", "Risk", "When"],
+            [
+              ["IDS (alert)", "Trafiği kopyalar, imza eşleşmesinde alarm üretir", "Düşük; trafiği kesmez", "İlk kurulum, kural testi, öğrenme"],
+              ["IPS (inline/drop)", "Eşleşen paketi düşürür veya bağlantıyı keser", "Yüksek; yanlış pozitif hizmet kesintisi yapabilir", "Kurallar test edildikten sonra seçili imzalarda"],
+              ["NSM (Zeek)", "Protokol günlükleri (conn, dns, http, tls, files)", "Depolama ve gizlilik", "Adli inceleme ve tehdit avcılığı"],
+              ["Full packet capture", "PCAP olarak ham trafik", "Disk ve gizlilik", "Kısa süreli olay incelemesi"]
+            ],
+            [
+              ["IDS (alert)", "Copies traffic and raises an alert on signature match", "Low; does not block traffic", "Initial setup, rule testing, learning"],
+              ["IPS (inline/drop)", "Drops matching packets or resets connections", "High; false positives can cause outages", "After testing, for selected signatures"],
+              ["NSM (Zeek)", "Protocol logs (conn, dns, http, tls, files)", "Storage and privacy", "Forensics and threat hunting"],
+              ["Full packet capture", "Raw traffic as PCAP", "Disk and privacy", "Short-term incident investigation"]
+            ]
+          ),
+          code(
+            "Suricata: IDS modunda kurulum, kural testi ve özel imza",
+            "Suricata: install in IDS mode, test rules and a custom signature",
+            `# Ubuntu/Debian (dedicated monitoring VM on a SPAN port or OPNsense package)
+sudo apt update
+sudo apt install suricata jq
+
+# Enable Emerging Threats Open ruleset (set rule source in /etc/suricata/suricata.yaml)
+sudo suricata-update
+
+# Test configuration and list enabled sources
+sudo suricata -T -c /etc/suricata/suricata.yaml -v
+sudo suricata-update list-sources | head -n 20
+
+# Run in IDS mode on eth1 (replace with your monitor interface)
+sudo systemctl stop suricata
+sudo suricata -c /etc/suricata/suricata.yaml -i eth1 -D
+
+# Custom rule file: /var/lib/suricata/rules/local.rules
+# Alert on a test HTTP user-agent from the security lab VLAN
+# alert http any any -> any any (msg:"LAB test curl user agent"; \\
+#   http.user_agent; content:"lab-probe"; sid:1000001; rev:1;)
+
+# Reload and inspect alerts as JSON
+sudo suricatasc -c reload-rules
+sudo tail -f /var/log/suricata/eve.json | jq 'select(.event_type=="alert")'
+
+# Generate a controlled test from VLAN 60 to a web server in VLAN 50
+curl -A "lab-probe" -s http://10.50.50.10/ -o /dev/null`,
+            `Kuralları üretim ağında test etmeden önce laboratuvarda doğrulayın. Alarm gürültüsünü azaltmak için imzaları susturmadan önce nedenini anlayın; her susturma için gerekçe ve süre kaydedin.`,
+            `Test rules in the lab before production. Before suppressing noisy alerts, understand why they fire; record a reason and expiry for every suppression.`
+          ),
+          p(
+            `Zeek, ham paketleri protokol seviyesinde anlamlı günlüklere çevirir: bağlantılar (conn.log), DNS sorguları (dns.log), HTTP istekleri (http.log), TLS sertifika/SNI bilgileri (ssl.log) ve dosya özetleri. Suricata alarmları “şüpheli” der; Zeek günlükleri ise olayı kanıtla açıklamayı kolaylaştırır. İkisini birlikte kullanmak, alarm üreten bir olayın öncesini ve sonrasını anlamayı sağlar.`,
+            `Zeek converts raw packets into meaningful protocol logs: connections (conn.log), DNS queries (dns.log), HTTP requests (http.log), TLS certificate/SNI details (ssl.log) and file hashes. Suricata alerts say “suspicious”; Zeek logs make it easier to explain the event with evidence. Using both lets you understand what happened before and after an alert.`
+          ),
+          code(
+            "Zeek: PCAP veya canlı arayüzden protokol günlükleri",
+            "Zeek: protocol logs from a PCAP or live interface",
+            `# Install Zeek from the official repository or package; run on a capture interface
+sudo zeek -i eth1 local
+
+# Or process an existing PCAP offline
+zeek -r capture.pcap local
+
+# The logs are written to the current directory
+ls -lh *.log
+head -n 5 conn.log dns.log http.log ssl.log 2>/dev/null
+
+# Quick summaries with zeek-cut (bundled with Zeek)
+cat dns.log | zeek-cut query answers | sort | uniq -c | sort -rn | head
+cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p duration orig_bytes | head
+cat ssl.log | zeek-cut server_name issuer | sort | uniq -c | sort -rn | head`,
+            `Zeek günlükleri kullanıcı verisi ve iç IP adresleri içerebilir; saklama süresini ve erişim izinlerini belirleyin. Üretimde günlükleri döndürmek için logrotate veya Zeek'in kendi rotasyon ayarlarını kullanın.`,
+            `Zeek logs can contain user data and internal IP addresses; define retention and access controls. In production rotate logs with logrotate or Zeek's built-in rotation settings.`
+          )
+        ]
+      ),
+      section(
+        "dns",
+        "globe",
+        "DNS filtreleme, şifreli DNS ve DNS sızıntısını engelleme",
+        "DNS filtering, encrypted DNS and preventing DNS leaks",
+        [
+          p(
+            `DNS, ağdaki neredeyse tüm etkinliğin başlangıcıdır; bu yüzden hem görünürlük hem filtreleme için kritik bir kontrol noktasıdır. OPNsense'te Unbound DNS çözümleyicisini kullanarak yerel önbellek, DNSSEC doğrulaması ve DNS-over-TLS (DoT) yapılandırabilirsiniz. Pi-hole veya AdGuard Home'u ayrı bir VM'de çalıştırıp tüm VLAN'ların DNS'ini oraya yönlendirebilirsiniz.`,
+            `DNS is the start of almost every activity on the network, making it a critical control point for both visibility and filtering. On OPNsense you can use the Unbound DNS resolver for local caching, DNSSEC validation and DNS-over-TLS (DoT). You can also run Pi-hole or AdGuard Home on a separate VM and direct all VLANs' DNS there.`
+          ),
+          table(
+            ["Araç", "Rol", "Avantaj", "Dikkat"],
+            ["Tool", "Role", "Advantage", "Watch out"],
+            [
+              ["Unbound (OPNsense)", "Yerel çözümleyici, DNSSEC, DoT", "Güvenlik duvarıyla bütünleşik, düşük gecikme", "Arayüz ve erişim kurallarını yanlış yapmayın"],
+              ["Pi-hole", "DNS sinkhole, reklam/izleyici engelleme, arayüz", "Ayrıntılı istatistik ve engel listeleri", "Tek arıza noktası olmasın; yönetici arayüzünü dışarıya açmayın"],
+              ["AdGuard Home", "Filtreleme, DoH/DoT sunucusu", "Kullanıcı dostu arayüz, üst DNS seçenekleri", "Aynı şekilde güncelleme ve yedek gerektirir"],
+              ["Blocky", "Hafif DNS proxy, çoklu motor", "Konteyner dostu, ekosistemi sade", "Belge ve topluluk Pi-hole kadar geniş değil"]
+            ],
+            [
+              ["Unbound (OPNsense)", "Local resolver, DNSSEC, DoT", "Integrated with firewall, low latency", "Do not misconfigure interface and access rules"],
+              ["Pi-hole", "DNS sinkhole, ad/tracker blocking, UI", "Detailed stats and blocklists", "Avoid a single point of failure; do not expose admin UI"],
+              ["AdGuard Home", "Filtering, DoH/DoT server", "User-friendly UI, upstream options", "Still needs updates and backups"],
+              ["Blocky", "Lightweight DNS proxy, multiple engines", "Container-friendly, simple ecosystem", "Documentation and community smaller than Pi-hole"]
+            ]
+          ),
+          code(
+            "DNS'i zorunlu kılmak: yalnızca yerel çözümleyiciye izin verme testi",
+            "Enforcing DNS: test that only the local resolver is allowed",
+            `# From a client in VLAN 20: the local resolver should work
+dig @10.50.50.2 example.com +short
+
+# Direct external DNS should be blocked or redirected by the firewall
+dig @1.1.1.1 example.com +time=2 +tries=1
+# Expected: timeout / connection refused if NAT redirect is configured
+
+# On OPNsense, add a NAT port-forward (redirect) rule for each VLAN:
+# Interface: VLAN20, Protocol: TCP/UDP, Source: VLAN20 net,
+# Destination: any, Destination port: 53
+# Redirect target: 10.50.50.2, Redirect port: 53
+# Then add a firewall block rule for DNS (port 53) to non-local destinations
+# so clients cannot bypass the redirect with DoT/DoH on port 853/443.
+# NOTE: Blocking all 443 to force DoH off breaks websites; use DNS blocklists
+# and monitor DoH endpoints instead, or apply it only to the IoT VLAN.
+
+# Check DNS-over-TLS (DoT) from OPNsense/Unbound
+drill @10.50.50.2 -t HTTPS example.com
+openssl s_client -connect 1.1.1.1:853 -servername cloudflare-dns.com </dev/null 2>/dev/null | head -n 5
+
+# Inspect DNS query logs (path depends on resolver)
+tail -n 50 /var/log/unbound.log 2>/dev/null || true
+sudo tcpdump -ni vmbr1 -c 20 'udp port 53 or tcp port 853'`,
+            `DNS'i 53 portunda engellemek, uygulamaların kendi DoH/DoT istemcileriyle (tarayıcılar, Android Private DNS) DNS'i atlamasını engellemez. Yüksek güvenlik gereken IoT VLAN'ında 443/853'te bilinen DoH uç noktalarını engelleyebilirsiniz; ancak kullanıcı VLAN'ında bu çok fazla kırılma yaratabilir.`,
+            `Blocking port 53 does not stop apps using their own DoH/DoT clients (browsers, Android Private DNS). On a high-security IoT VLAN you can block known DoH endpoints on 443/853, but on a user VLAN this can break too much.`
+          ),
+          p(
+            `DNS günlüklerini merkezi bir günlük sunucusuna gönderin, kişisel verileri (hangi kullanıcı hangi siteye gitti) saklama süresini belirleyin ve yönetim arayüzlerine yalnızca VLAN 10'dan erişim verin. Pi-hole veya AdGuard'ı DMZ VLAN'ına koyun; onun yönetim portunu (80/443) yalnızca yönetim VLAN'ından açın.`,
+            `Send DNS logs to a central log server, define retention for personal data (which user visited which site) and allow admin UIs only from VLAN 10. Place Pi-hole or AdGuard in the server/DMZ VLAN and open its admin port (80/443) only to the management VLAN.`
+          )
+        ]
+      ),
+      section(
+        "servisler",
+        "server",
+        "İzole servis ağı: Docker, ters vekil, veritabanı ve yedekleme",
+        "Isolated service network: Docker, reverse proxy, database and backup",
+        [
+          p(
+            `Servisleri kullanıcı cihazlarıyla aynı ağa koymak, bir web uygulaması açığı olduğunda iç ağın tamamını riske atar. DMZ/servis VLAN'ında (VLAN 50) her servisi kendi VM'inde veya konteynerinde çalıştırın; dışarıya yalnızca ters vekil (Caddy, Traefik, Nginx) üzerinden HTTPS açın. Veritabanı ve iç servisler yalnızca uygulama katmanından erişilebilir olsun; yönetim portları (SSH, veritabanı, Docker API) yalnızca VLAN 10'dan erişilebilir olsun.`,
+            `Putting services on the same network as user devices puts the whole LAN at risk when a web app has a vulnerability. Run each service in its own VM or container on the server/DMZ VLAN (VLAN 50); expose only HTTPS through a reverse proxy (Caddy, Traefik, Nginx). Databases and internal services should be reachable only from the application layer, and management ports (SSH, database, Docker API) only from VLAN 10.`
+          ),
+          table(
+            ["Katman", "Konum", "Kaynak", "Hedef", "Kural"],
+            ["Layer", "Location", "Source", "Destination", "Rule"],
+            [
+              ["Ters vekil", "VLAN 50, 10.50.50.10", "İnternet / VLAN 20", "443", "HTTPS yayını; TLS sertifikası ve WAF/rate limit"],
+              ["Uygulama", "VLAN 50, 10.50.50.20", "10.50.50.10", "8080", "Yalnızca ters vekilden uygulamaya"],
+              ["Veritabanı", "VLAN 50, 10.50.50.30", "10.50.50.20", "5432/3306", "Yalnızca uygulamadan; yönetim yok"],
+              ["Yedekleme (PBS)", "VLAN 70, 10.70.70.10", "VLAN 50 makineleri", "8007", "Yalnızca yedekleme trafiği; geri yükleme testi"],
+              ["İzleme/log", "VLAN 70, 10.70.70.20", "Tüm VLAN'lar", "Syslog/OTLP", "Tek yönlü günlük akışı; erişim kısıtlı"],
+              ["Yönetim SSH", "VLAN 50 makineleri", "VLAN 10", "22", "Yalnızca yönetim ağı, anahtar tabanlı giriş"]
+            ],
+            [
+              ["Reverse proxy", "VLAN 50, 10.50.50.10", "Internet / VLAN 20", "443", "HTTPS publishing; TLS certificate and WAF/rate limit"],
+              ["Application", "VLAN 50, 10.50.50.20", "10.50.50.10", "8080", "Only from reverse proxy to application"],
+              ["Database", "VLAN 50, 10.50.50.30", "10.50.50.20", "5432/3306", "Only from application; no management"],
+              ["Backup (PBS)", "VLAN 70, 10.70.70.10", "VLAN 50 machines", "8007", "Backup traffic only; restore test"],
+              ["Monitoring/log", "VLAN 70, 10.70.70.20", "All VLANs", "Syslog/OTLP", "One-way log flow; restricted access"],
+              ["Management SSH", "VLAN 50 machines", "VLAN 10", "22", "Management network only, key-based login"]
+            ]
+          ),
+          code(
+            "Docker servisi: yalnızca iç ağda dinleme ve yerel ters vekil örneği",
+            "Docker service: listen only on internal network and a local reverse proxy example",
+            `# /srv/app/docker-compose.yml (server in VLAN 50)
+services:
+  app:
+    image: ghcr.io/example/app:1.2.3
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgres://app:\${DB_PASSWORD}@db:5432/app
+    expose:
+      - "8080"          # NOT published to 0.0.0.0
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=\${DB_PASSWORD}
+      - POSTGRES_DB=app
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    # no ports section: database reaches only the compose network
+
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "10.50.50.10:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - app
+
+volumes:
+  db-data:
+
+# Caddyfile: only the reverse proxy is published on the LAN/Internet
+# app.example.lab {
+#   reverse_proxy app:8080
+#   encode zstd gzip
+# }
+
+# Validate and start
+docker compose config
+docker compose up -d
+docker compose ps
+docker compose logs --tail=50 proxy`,
+            `Docker'da 'ports: 8080:8080' yazmak portu tüm arayüzlerde (0.0.0.0) açar ve OPNsense kuralınızı atlatır. Yalnızca ters vekilde dışa açılan portu publish edin, diğer servislerde expose kullanın.`,
+            `In Docker, ports: 8080:8080 publishes on all interfaces (0.0.0.0) and bypasses your OPNsense rule. Publish only the reverse proxy port and use expose for other services.`
+          ),
+          p(
+            `Yedekleme olmadan segmentasyon eksiktir. Proxmox yedeklerini VLAN 70'teki Proxmox Backup Server veya ayrı bir NAS'a gönderin; servis verilerini uygulama tutarlı yöntemlerle (veritabanı dump'ı, volume snapshot) yedekleyin. 3-2-1 kuralını uygulayın, yedekleri şifreleyin ve düzenli geri yükleme testi yapın. Yedek sunucusuna erişim yalnızca yedekleme portlarıyla sınırlı olsun; fidye yazılımı senaryosunda çevrimdışı kopya hayat kurtarır.`,
+            `Segmentation is incomplete without backups. Send Proxmox backups to a Proxmox Backup Server or separate NAS in VLAN 70; back up service data with application-consistent methods (database dump, volume snapshot). Follow the 3-2-1 rule, encrypt backups and test restores regularly. Limit access to the backup server to backup ports only; an offline copy saves the day in a ransomware scenario.`
+          ),
+          links("Yedekleme ve servis rehberleri", "Backup and service guides", [
+            pageLink(
+              "article",
+              "linux-backup-and-data-recovery",
+              "Linux yedekleme ve veri kurtarma",
+              "Linux backup and data recovery",
+              "3-2-1 kuralı, restic/borg, anlık görüntü ve geri yükleme testi.",
+              "3-2-1 rule, restic/borg, snapshots and restore testing."
+            ),
+            pageLink(
+              "article",
+              "docker-and-containers-guide",
+              "Docker ve konteynerler",
+              "Docker and containers",
+              "İmaj, ağ, volume, güvenlik ve compose temelleri.",
+              "Images, networks, volumes, security and compose basics."
+            )
+          ])
+        ]
+      ),
+      section(
+        "izleme",
+        "activity",
+        "Merkezi günlükleme, izleme ve temel oluşturma",
+        "Centralised logging, monitoring and baselining",
+        [
+          p(
+            `Bir saldırıyı fark etmenin ilk şartı normalin neye benzediğini bilmektir. OPNsense firewall loglarını, Suricata eve.json alarmlarını, Zeek protokol günlüklerini, sistem günlüklerini ve kimlik doğrulama olaylarını tek bir yerde toplayın; zaman damgalarını NTP ile senkronize edin. Küçük bir laboratuvarda Loki + Promtail + Grafana veya Wazuh tek başına yeterli olabilir; üretimde Wazuh/ELK/OpenSearch gibi çözümler ölçek ve korelasyon sağlar.`,
+            `The first requirement for noticing an attack is knowing what normal looks like. Collect OPNsense firewall logs, Suricata eve.json alerts, Zeek protocol logs, system logs and authentication events in one place; synchronise timestamps with NTP. In a small lab, Loki + Promtail + Grafana or Wazuh alone may be enough; in production, solutions such as Wazuh/ELK/OpenSearch provide scale and correlation.`
+          ),
+          code(
+            "Merkezi günlük: OPNsense syslog, Suricata eve ve sistem günlüklerini toplama",
+            "Central logging: collect OPNsense syslog, Suricata eve and system logs",
+            `# On the log server (VLAN 70, 10.70.70.20)
+# 1) Allow syslog only from the firewall/server VLANs on the firewall
+sudo mkdir -p /srv/logs/opnsense /srv/logs/suricata /srv/logs/hosts
+
+# 2) Minimal rsyslog receiver for OPNsense remote syslog
+sudo tee /etc/rsyslog.d/10-lab-remote.conf >/dev/null <<'EOF'
+module(load="imudp")
+input(type="imudp" port="514" ruleset="remote")
+module(load="imtcp")
+input(type="imtcp" port="514" ruleset="remote")
+template(name="labRemote" type="string"
+  string="/srv/logs/opnsense/%HOSTNAME%/%$YEAR%-%$MONTH%-%$DAY%.log")
+ruleset(name="remote") {
+  action(type="omfile" dynaFile="labRemote")
+}
+EOF
+sudo systemctl restart rsyslog
+sudo ss -lunp | grep ':514'
+
+# 3) Ship Suricata eve.json from the monitoring VM with Promtail (Loki example)
+# /etc/promtail/config.yml
+# server:
+#   http_listen_port: 9080
+# clients:
+#   - url: http://10.70.70.20:3100/loki/api/v1/push
+# scrape_configs:
+#   - job_name: suricata
+#     static_configs:
+#       - targets: [localhost]
+#         labels:
+#           job: suricata
+#           __path__: /var/log/suricata/eve.json
+# pipeline_stages:
+#   - json:
+#       expressions:
+#         event_type: event_type
+#         src_ip: src_ip
+#         dest_ip: dest_ip
+#         alert: alert.signature
+#   - labels:
+#       event_type:
+#       alert:
+
+# 4) Test time synchronisation from every host
+timedatectl status
+chronyc tracking 2>/dev/null || true`,
+            `Günlük toplama trafiği de bir saldırı yüzeyidir; syslog portunu yalnızca gerekli kaynak VLAN'lara açın ve günlük sunucusunu yönetim ağından erişilebilir tutun. Günlüklerde parola, token veya kişisel veri bulunmadığından emin olun; saklama süresini belirleyin.`,
+            `Log collection traffic is itself an attack surface; open the syslog port only to required source VLANs and keep the log server reachable from the management network. Ensure logs contain no passwords, tokens or personal data, and define retention.`
+          ),
+          table(
+            ["Sinyal", "Kaynak", "Neden önemli?"],
+            ["Signal", "Source", "Why it matters"],
+            [
+              ["Yeni cihaz / MAC", "DHCP lease, switch MAC tablosu", "Yetkisiz cihaz veya yanlış VLAN"],
+              ["Port taraması", "OPNsense log, Suricata", "Keşif aşaması, yetkisiz test"],
+              ["DNS sorgu artışı / NXDOMAIN", "Unbound/Pi-hole", "Zararlı yazılım veya tünel denemesi"],
+              ["Başarısız SSH/giriş denemeleri", "auth.log, OPNsense", "Kaba kuvvet saldırısı"],
+              ["İnternete açık yeni port", "OPNsense NAT/firewall", "Yanlış yapılandırma veya arka kapı"],
+              ["Yüksek bant genişliği / gece trafiği", "Suricata, iftop, Zeek", "Sızıntı veya yanlış yapılandırılmış yedekleme"]
+            ],
+            [
+              ["New device / MAC", "DHCP lease, switch MAC table", "Unauthorised device or wrong VLAN"],
+              ["Port scan", "OPNsense log, Suricata", "Reconnaissance, unauthorised test"],
+              ["DNS query spike / NXDOMAIN", "Unbound/Pi-hole", "Malware or tunnel attempt"],
+              ["Failed SSH/login attempts", "auth.log, OPNsense", "Brute-force attack"],
+              ["New Internet-exposed port", "OPNsense NAT/firewall", "Misconfiguration or backdoor"],
+              ["High bandwidth / night traffic", "Suricata, iftop, Zeek", "Exfiltration or misconfigured backup"]
+            ]
+          ),
+          p(
+            `İzleme için yalnızca araç kurmak yetmez; alarm eşiklerini ve sahiplikleri tanımlayın. Kritik alarmlar (yeni yönetim erişimi, WAN'da yeni port, IDS yüksek önemli imza, yedekleme hatası) için bildirim yolu olsun; diğer olaylar günlük inceleme listesine düşsün. Ayda bir alarmları gözden geçirip yanlış pozitifleri azaltın.`,
+            `Installing tools is not enough; define alert thresholds and ownership. Critical alerts (new admin access, new WAN port, high-severity IDS signature, backup failure) need a notification path; other events go to a daily review queue. Review alerts monthly to reduce false positives.`
+          )
+        ]
+      ),
+      section(
+        "saldiri-savunma",
+        "bug",
+        "Yetkili saldırı-savunma alıştırmaları: segmentasyonu kanıtlamak",
+        "Authorised attack-defence exercises: proving segmentation works",
+        [
+          p(
+            `İyi bir laboratuvar, kurduğunuz kontrollerin gerçekten çalışıp çalışmadığını kanıtlar. VLAN 60'taki izole bir test makinesinden (Kali Linux veya benzeri) yalnızca kendi laboratuvarınızdaki hedeflere karşı kontrollü testler yapın. Amaç tam kapsamlı bir sızma testi değil; kural matrisinin, IDS alarmlarının ve günlüklerin beklenen davranışı verdiğini doğrulamaktır. Her testi önceden yazılı kapsam ve hedef listesiyle kaydedin.`,
+            `A good lab proves whether the controls you built actually work. From an isolated test machine in VLAN 60 (Kali Linux or similar), run controlled tests only against targets in your own lab. The goal is not a full penetration test but verifying that the rule matrix, IDS alerts and logs behave as expected. Record every test with a written scope and target list in advance.`
+          ),
+          code(
+            "Segmentasyon testleri: erişim matrisi ve kontrollü keşif",
+            "Segmentation tests: access matrix and controlled discovery",
+            `# All commands below run ONLY from VLAN 60 (10.60.60.0/24) in your lab.
+# 1) Confirm your own interface and subnet
+ip -br addr
+ip route
+
+# 2) Host discovery on adjacent segments (expected: limited by firewall)
+sudo nmap -sn 10.20.20.0/24 10.30.30.0/24 10.40.40.0/24 10.50.50.0/24
+
+# 3) Check which management ports are reachable (expected: mostly filtered)
+sudo nmap -Pn -T3 -p 22,80,443,8006,8443 10.10.10.1 10.10.10.2 10.50.50.20
+
+# 4) Verify that VLAN 60 cannot reach the Internet except allowed updates
+curl -sS -m 5 https://example.com -o /dev/null -w "internet: %{http_code}\\n"
+# Expected: blocked by policy (or allowed only via a proxy if you configured one)
+
+# 5) Check if the test machine can reach IoT MQTT (expected: blocked)
+nc -vz -w 3 10.30.30.10 8883 || true
+
+# 6) From the web server in VLAN 50, verify it cannot reach the DB port
+#    from the wrong source (run on a different host in VLAN 50 if available)
+nc -vz -w 3 10.50.50.30 5432 || true
+
+# 7) Record results with timestamps for the report
+printf "%s\\n" "Scope: VLAN60 lab only" "Date: $(date -u +%FT%TZ)" > lab-test-results.txt
+sudo nmap -Pn -oN nmap-mgmt.txt -p 22,80,443,8006,8443 10.10.10.1 10.10.10.2 >> lab-test-results.txt`,
+            `Testleri laboratuvar dışına taşırmayın. Özellikle nmap -sn gibi taramaları yalnızca kendi alt ağlarınızda çalıştırın; üretim ağınızda çalıştıracaksanız önce yazılı izin alın ve zaman aralığını bildirin.`,
+            `Keep tests inside the lab. Run scans such as nmap -sn only on your own subnets; if you run them on a production network, get written authorisation and announce the time window first.`
+          ),
+          table(
+            ["Test", "Beklenen sonuç (doğru tasarımda)", "Nereden doğrulanır?"],
+            ["Test", "Expected result (in a correct design)", "Where to verify"],
+            [
+              ["VLAN 60 → VLAN 10 yönetim", "Filtreli; yalnızca açıkça izin verilen portlar", "OPNsense canlı log, test çıktısı"],
+              ["VLAN 40 misafir → VLAN 20/30/50", "Tamamen blok", "OPNsense log, curl/nc testi"],
+              ["VLAN 30 IoT → İnternet", "Yalnızca gerekli alan adları/portlar", "DNS log, firewall log"],
+              ["VLAN 30 IoT → VLAN 50 MQTT", "Sadece 8883/TLS", "Suricata/OPNsense log"],
+              ["VLAN 20 → VLAN 50 web", "Yalnızca 443 (ters vekil)", "Kural log, nmap"],
+              ["VLAN 60 → WAN", "Varsayılan block; paket güncellemeleri istisna", "OPNsense log"],
+              ["Test taraması sonrası", "Suricata/Zeek günlüklerinde kayıt", "eve.json, conn.log"]
+            ],
+            [
+              ["VLAN 60 → VLAN 10 management", "Filtered; only explicitly allowed ports", "OPNsense live log, test output"],
+              ["VLAN 40 guest → VLAN 20/30/50", "Fully blocked", "OPNsense log, curl/nc test"],
+              ["VLAN 30 IoT → Internet", "Only required domains/ports", "DNS log, firewall log"],
+              ["VLAN 30 IoT → VLAN 50 MQTT", "Only 8883/TLS", "Suricata/OPNsense log"],
+              ["VLAN 20 → VLAN 50 web", "Only 443 (reverse proxy)", "Rule log, nmap"],
+              ["VLAN 60 → WAN", "Default block; package updates excepted", "OPNsense log"],
+              ["After test scan", "Record in Suricata/Zeek logs", "eve.json, conn.log"]
+            ]
+          ),
+          callout(
+            "warn",
+            "Saldırı alıştırmaları yalnızca kendi laboratuvarınızda",
+            "Attack exercises only in your own lab",
+            `Deauthentication, ARP spoofing, port taraması ve exploit denemeleri hedef sistemleri ve kullanıcıları etkiler. Yalnızca sahibi olduğunuz VM'lerde, izole VLAN'da ve yazılı kapsam içinde çalışın; test sonrası her şeyi anlık görüntüye geri döndürün.`,
+            `Deauthentication, ARP spoofing, port scanning and exploit attempts affect target systems and users. Work only on VMs you own, in an isolated VLAN and within a written scope; restore snapshots after testing.`
+          )
+        ]
+      ),
+      section(
+        "sertlestirme",
+        "shield-check",
+        "Sertleştirme, yedekleme ve işletim: laboratuvarı üretime yaklaştırmak",
+        "Hardening, backup and operations: bringing the lab closer to production",
+        [
+          p(
+            `Laboratuvar çalıştıktan sonra onu sürdürülebilir kılmak gerekir. Varsayılan parolaları değiştirin, yönetim arayüzlerini yalnızca VLAN 10 veya VPN üzerinden erişilebilir yapın, mümkünse MFA kullanın, SSH'ta parola girişini kapatıp anahtar kullanın, kullanılmayan servisleri kapatın ve güncellemeleri düzenli uygulayın. Her cihazın yapılandırmasını yedekleyin ve yedekten geri dönmeyi en az bir kez test edin.`,
+            `Once the lab works, it must be sustainable. Change default passwords, make admin UIs reachable only from VLAN 10 or over VPN, use MFA where possible, disable SSH password login in favour of keys, turn off unused services and apply updates regularly. Back up every device's configuration and test restoring from backup at least once.`
+          ),
+          checklist([
+            [`OPNsense, Proxmox, switch ve AP varsayılan parolaları değiştirildi; yönetim erişimi VLAN 10/VPN ile sınırlı.`, `Default passwords on OPNsense, Proxmox, switch and AP are changed; admin access is limited to VLAN 10/VPN.`],
+            [`WAN üzerinde yönetim portu yok; yalnızca gerekli yayınlanan servisler var (varsa).`, `No management ports on WAN; only required published services exist (if any).`],
+            [`SSH anahtar tabanlı, parola girişi kapalı; gereksiz servisler kapatıldı.`, `SSH is key-based with password login disabled; unnecessary services are off.`],
+            [`OPNsense ve switch yapılandırmaları düzenli olarak dışa aktarılıyor ve şifreli saklanıyor.`, `OPNsense and switch configurations are exported regularly and stored encrypted.`],
+            [`Proxmox yedekleri ayrı hedefte; geri yükleme testi başarılı.`, `Proxmox backups are on a separate target; restore test succeeded.`],
+            [`Tüm cihazlarda NTP senkronizasyonu açık; günlükler merkezi sunucuda.`, `NTP sync is on for all devices; logs are on the central server.`],
+            [`VLAN 1 trunk'larda kullanılmıyor; kullanılmayan switch portları kapalı.`, `VLAN 1 is not used on trunks; unused switch ports are disabled.`],
+            [`AP misafir ağında client isolation açık; yönetim SSID'si ayrı ve güçlü parolalı.`, `Client isolation is on for the guest network; the management SSID is separate with a strong password.`],
+            [`Kritik güncellemeler test edilip uygulanıyor; değişiklikler not ediliyor.`, `Critical updates are tested and applied; changes are documented.`],
+            [`Olay müdahale ve geri dönüş planı yazılı; fiziksel konsol erişimi mevcut.`, `Incident response and rollback plan are written; physical console access exists.`]
+          ]),
+          p(
+            `Yedekleme ve geri dönüş planı olmadan yapılan her değişiklik risklidir. OPNsense yapılandırmasını değişiklik öncesi dışa aktarın, Proxmox VM anlık görüntüsü alın, switch/AP yapılandırmasını dosyaya kaydedin. Kritik bir değişiklikten sonra en az bir test yapın: VLAN 20'den İnternet, VLAN 40'tan izolasyon, yönetim erişimi ve VPN bağlantısı.`,
+            `Every change without a backup and rollback plan is risky. Export the OPNsense configuration before changes, snapshot Proxmox VMs and save switch/AP configs to a file. After any critical change run at least one test: Internet from VLAN 20, isolation from VLAN 40, management access and VPN connectivity.`
+          )
+        ]
+      ),
+      section(
+        "sorun-giderme",
+        "alert-circle",
+        "Sorun giderme: VLAN, DHCP, güvenlik duvarı ve VPN hataları",
+        "Troubleshooting: VLAN, DHCP, firewall and VPN failures",
+        [
+          p(
+            `Ağ laboratuvarında sorunlar genellikle katman katman ilerleyerek bulunur: fiziksel bağlantı (link), VLAN etiketi, IP adresi, ağ geçidi, DNS, güvenlik duvarı kuralı, uygulama. Her katmanda ölçüm yapmadan sonraki katmana geçmeyin. Aşağıdaki tablo en sık karşılaşılan belirtileri ve ilk kontrolleri listeler.`,
+            `Network lab problems are usually found by moving layer by layer: physical link, VLAN tag, IP address, gateway, DNS, firewall rule, application. Do not move to the next layer without measuring the current one. The table below lists the most common symptoms and first checks.`
+          ),
+          table(
+            ["Belirti", "Olası neden", "İlk kontrol"],
+            ["Symptom", "Likely cause", "First check"],
+            [
+              ["İstemci DHCP'den IP almıyor", "Access port yanlış VLAN/PVID, trunk eksik, DHCP kapalı", "Switch VLAN/PVID, OPNsense DHCP servisi ve lease logları"],
+              ["IP alıyor ama İnternet yok", "Ağ geçidi yanlış, NAT yok, kural blokluyor", "ip route, ping gateway, OPNsense canlı log"],
+              ["DNS çalışmıyor", "DHCP DNS seçeneği yanlış, resolver dinlemiyor, 53 bloklu", "resolv.conf, dig @gateway, Unbound/Pi-hole log"],
+              ["VLAN'lar arası erişim yok", "Kural yok, sıra yanlış, alias yanlış, yönlendirme kapalı", "OPNsense kural sırası ve canlı log, alias içerikleri"],
+              ["VPN el sıkışmıyor", "Anahtar/port/WAN IP yanlış, NAT veya firewall engelliyor", "wg show, UDP 51820, WAN kuralı, sunucu logu"],
+              ["Proxmox VM yanlış ağda", "NIC'te tag yok/yanlış, bridge VLAN-aware değil", "qm config, bridge vlan show, VM içi ip addr"],
+              ["Suricata alarm üretmiyor", "Yanlış arayüz, kural seti yüklenmemiş, trafik görünmüyor", "suricata -T, eve.json, SPAN port aynalama"],
+              ["Yönetim arayüzüne erişim kesildi", "Yanlış kural veya VLAN değişikliği", "Fiziksel konsol, OPNsense kurtarma/yedek, Proxmox konsolu"]
+            ],
+            [
+              ["Client gets no DHCP IP", "Wrong access VLAN/PVID, missing trunk, DHCP off", "Switch VLAN/PVID, OPNsense DHCP service and lease logs"],
+              ["Has IP but no Internet", "Wrong gateway, no NAT, rule blocks", "ip route, ping gateway, OPNsense live log"],
+              ["DNS fails", "Wrong DHCP DNS option, resolver not listening, 53 blocked", "resolv.conf, dig @gateway, Unbound/Pi-hole log"],
+              ["No inter-VLAN access", "Missing rule, wrong order, wrong alias, routing off", "OPNsense rule order and live log, alias contents"],
+              ["VPN handshake fails", "Wrong key/port/WAN IP, NAT or firewall blocks", "wg show, UDP 51820, WAN rule, server log"],
+              ["Proxmox VM on wrong network", "NIC has no/wrong tag, bridge not VLAN-aware", "qm config, bridge vlan show, ip addr inside VM"],
+              ["Suricata produces no alerts", "Wrong interface, ruleset not loaded, traffic not visible", "suricata -T, eve.json, SPAN port mirroring"],
+              ["Locked out of admin UI", "Wrong rule or VLAN change", "Physical console, OPNsense recovery/backup, Proxmox console"]
+            ]
+          ),
+          code(
+            "Temel tanılama komutları: link, VLAN, DHCP, DNS ve rota",
+            "Basic diagnostic commands: link, VLAN, DHCP, DNS and route",
+            `# From the Proxmox host: check interfaces, bridges and VLAN filtering
+ip -br link
+ip -br addr
+bridge link
+bridge vlan show
+
+# From OPNsense: check interface status and firewall states
+ifconfig -a
+pfctl -ss | head -n 30
+pfctl -sr | head -n 40
+
+# Capture only ARP/DHCP/DNS traffic while a client boots
+sudo tcpdump -ni vmbr1 -e -c 30 'arp or (udp port 67 or udp port 68) or port 53'
+
+# From a Linux client: trace the path and DNS resolution
+ip route get 10.50.50.10
+tracepath -n 10.50.50.10
+dig +trace example.com
+resolvectl status 2>/dev/null || cat /etc/resolv.conf
+
+# Check switch MAC learning and port VLANs (syntax varies by vendor)
+show vlan brief
+show interfaces status
+show mac address-table | include <client-mac>`,
+            `Tanılama sırasında kural değiştirmeyin; önce kanıt toplayın. OPNsense canlı log, tcpdump ve switch sayaçları üçlüsü çoğu sorunu birkaç dakikada bulur.`,
+            `Do not change rules while diagnosing; collect evidence first. OPNsense live log, tcpdump and switch counters find most problems within minutes.`
+          ),
+          callout(
+            "tip",
+            "Desteklenmeyen tekrar denemelerden kaçının",
+            "Avoid blind retries",
+            `"Çalışmıyor" diye aynı kuralı tekrar tekrar eklemek sorunu büyütür. Her değişiklikte tek bir değişken değiştirin, değişikliği yazın ve test edin. Bir değişiklik işe yaramazsa geri alın.`,
+            `Adding the same rule over and over because "it does not work" makes things worse. Change one variable at a time, write down the change and test it. If it does not work, roll it back.`
+          )
+        ]
+      ),
+      section(
+        "video-resources",
+        "clapperboard",
+        "Videolu kaynaklar ve rehberler",
+        "Video sources and guides",
+        [
+          p(
+            `Aşağıdaki iki ana video laboratuvarın iki temel parçasını gösterir: ilki İngilizce olarak Proxmox, OPNsense, VLAN ve Tailscale ile izole bir ağ oyun alanı kurmayı anlatır; ikincisi Türkçe olarak OPNsense güvenlik duvarını, arayüzleri, kuralları ve IDS/IPS ihtiyacını ele alır. Ek videolarda İngilizce olarak OPNsense + Proxmox + switch üzerinde sıfırdan VLAN kurulumu, Türkçe olarak pfSense VLAN topolojisi anlatılır. Videolardaki arayüz isimleri ve menü konumları sürüme göre değişebilir; kendi sürümünüzün resmi belgesini esas alın.`,
+            `The two main videos show two core parts of the lab: the first demonstrates an isolated network playground with Proxmox, OPNsense, VLANs and Tailscale in English; the second discusses the OPNsense firewall, interfaces, rules and the need for IDS/IPS in Turkish. The extras cover a from-scratch VLAN setup on OPNsense + Proxmox + switch in English and a pfSense VLAN topology in Turkish. Interface names and menu locations vary by version; use your release's official documentation.`
+          ),
+          videos("", "", "", "", [
+            video(
+              "XXx7NDgDaRU",
+              "A Homelabbers Networking Playground with Opnsense, Proxmox, VLANs and Tailscale",
+              "A Homelabbers Networking Playground with Opnsense, Proxmox, VLANs and Tailscale",
+              "Tailscale (İngilizce)",
+              "Tailscale (English)",
+              "Proxmox üzerinde OPNsense, VLAN etiketli sanal ağlar, izole Ubuntu test VM'i ve Tailscale ile güvenli erişimi adım adım gösterir.",
+              "Walks through OPNsense on Proxmox, VLAN-tagged virtual networks, an isolated Ubuntu test VM and secure access with Tailscale."
+            ),
+            video(
+              "9V0siL-YTI4",
+              "Firewall - Opnsense",
+              "Firewall - Opnsense",
+              "Emin CAN (Türkçe)",
+              "Emin CAN (Turkish)",
+              "OPNsense güvenlik duvarının laboratuvara eklenmesini, ağ segmentasyonu ihtiyacını, NAT ve filtre kurallarını Türkçe anlatır.",
+              "Explains adding the OPNsense firewall to a lab, the need for network segmentation, NAT and filter rules in Turkish."
+            )
+          ]),
+          videos(
+            "Ek videolar",
+            "Extra videos",
+            `İki ek kaynak: ilki İngilizce olarak OPNsense, Proxmox ve yönetilen switch üzerinde VLAN planlaması, arayüz oluşturma, Proxmox VLAN-aware bridge ve trunk yapılandırmasını gösterir; ikincisi Türkçe olarak pfSense üzerinde VLAN topolojisi oluşturma ve yönetmeyi anlatır.`,
+            `Two extras: the first shows VLAN planning, interface creation, Proxmox VLAN-aware bridge and trunk configuration on OPNsense, Proxmox and a managed switch in English; the second explains building and managing a VLAN topology on pfSense in Turkish.`,
+            [
+              video(
+                "Dw8OYJtexUE",
+                "VLAN Setup from Scratch: OPNsense + Proxmox + Switch (Complete Guide)",
+                "VLAN Setup from Scratch: OPNsense + Proxmox + Switch (Complete Guide)",
+                "Koroma Tech (İngilizce)",
+                "Koroma Tech (English)",
+                "VLAN planı, OPNsense arayüzleri, DHCP/DNS, firewall kuralları, switch trunk/access portları ve Proxmox VLAN-aware bridge kurulumunu gösterir.",
+                "Shows VLAN planning, OPNsense interfaces, DHCP/DNS, firewall rules, switch trunk/access ports and Proxmox VLAN-aware bridge setup."
+              ),
+              video(
+                "oI9nMNR2G5o",
+                "PfSense VLAN Topolojisi: Yapılandırma ve Uygulama",
+                "PfSense VLAN Topolojisi: Yapılandırma ve Uygulama",
+                "CB Academy (Türkçe)",
+                "CB Academy (Turkish)",
+                "pfSense üzerinde VLAN topolojisi oluşturma, arayüz ve kural yapılandırmasını Türkçe olarak anlatır.",
+                "Explains creating a VLAN topology on pfSense, interface and rule configuration in Turkish."
+              )
+            ]
+          )
+        ]
+      ),
+      section(
+        "additional-resources",
+        "link",
+        "Ek kaynaklar ve güvenilir bağlantılar",
+        "Extra resources and trusted links",
+        [
+          p(
+            `Aşağıdaki sekiz resmi kaynak; Proxmox, OPNsense, Suricata, Zeek, WireGuard, Tailscale ve Zero Trust hakkında birincil belge kaynağınızdır. Sürüm notlarını ve güvenlik duyurularını düzenli takip edin; üçüncü taraf betikleri çalıştırmadan önce inceleyin.`,
+            `The eight official resources below are your primary documentation for Proxmox, OPNsense, Suricata, Zeek, WireGuard, Tailscale and Zero Trust. Follow release notes and security advisories regularly; review third-party scripts before running them.`
+          ),
+          links("", "", [
+            ext("https://pve.proxmox.com/pve-docs/", "Proxmox VE Documentation", "Proxmox kurulumu, sanal ağlar, depolama, yedekleme ve API belgeleri.", "Proxmox installation, virtual networks, storage, backup and API documentation."),
+            ext("https://docs.opnsense.org/", "OPNsense Documentation", "Güvenlik duvarı, VLAN, DHCP, VPN, IDS ve güncelleme belgeleri.", "Firewall, VLAN, DHCP, VPN, IDS and update documentation."),
+            ext("https://docs.suricata.io/en/latest/", "Suricata Documentation", "Suricata IDS/IPS kurulumu, kural yazımı ve yapılandırma referansı.", "Suricata IDS/IPS installation, rule writing and configuration reference."),
+            ext("https://docs.zeek.org/en/master/", "Zeek Documentation", "Zeek protokol analizi, günlükler ve script referansı.", "Zeek protocol analysis, logs and script reference."),
+            ext("https://www.wireguard.com/quickstart/", "WireGuard Quick Start", "WireGuard anahtar üretimi, yapılandırma ve temel kavramlar.", "WireGuard key generation, configuration and core concepts."),
+            ext("https://tailscale.com/kb/", "Tailscale Documentation", "Tailscale kurulumu, ACL'ler, subnet router ve güvenlik belgeleri.", "Tailscale setup, ACLs, subnet routers and security documentation."),
+            ext("https://csrc.nist.gov/pubs/sp/800/207/final", "NIST SP 800-207: Zero Trust Architecture", "Zero Trust mimarisinin resmi ilkeleri ve referans modeli.", "Official Zero Trust architecture principles and reference model."),
+            ext("https://opnsense.org/", "OPNsense", "Resmi indirme, sürüm notları ve topluluk bağlantıları.", "Official downloads, release notes and community links.")
+          ])
+        ]
+      )
+    ]
+  };
+
+  var guideForensics = {
+    id: "digital-forensics-incident-response-guide",
+    category: "privacy-security",
+    order: 16.5,
+    icon: "hard-drive",
+    tone: "plum",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingTime: 74,
+    level: L("İleri", "Advanced"),
+    title: L(
+      "Dijital Adli İnceleme ve Olay Müdahalesi: Disk, Bellek, Ağ ve Zincir Kaydı",
+      "Digital Forensics and Incident Response: Disk, Memory, Network and Chain of Custody"
+    ),
+    summary: L(
+      "Olay müdahalesi ve adli bilişimin eksiksiz teknik rehberi: güvenli laboratuvar, delil bütünlüğü ve zincir kaydı, uçucu veri toplama, disk imajı ve write blocker, Autopsy/Sleuth Kit, LiME/Volatility ile bellek analizi, Suricata/Zeek ile ağ günlükleri, Windows ve Linux kalıcılık noktaları, Plaso zaman çizelgesi, mobil/bulut incelemesi, raporlama ve yasal sınırlar.",
+      "A complete technical guide to incident response and digital forensics: a secure lab, evidence integrity and chain of custody, volatile data collection, disk imaging and write blockers, Autopsy/Sleuth Kit, memory analysis with LiME/Volatility, network logs with Suricata/Zeek, Windows and Linux persistence points, Plaso timelines, mobile/cloud examination, reporting and legal boundaries."
+    ),
+    highlights: L(
+      [
+        "Olay müdahalesi yaşam döngüsü ve adli inceleme süreci (NIST SP 800-61/86)",
+        "Write blocker, hash, delil kopyası, read-only mount ve zincir kaydı formu",
+        "Autopsy/Sleuth Kit, Volatility 3, Plaso ve canlı sistem yanıtı komutları",
+        "Windows olay günlükleri, Sysmon, PowerShell, registry ve Linux denyelenleri",
+        "Ağ günlükleri, PCAP, Zeek, raporlama, bilirkişi etiği ve mahkemeye uygunluk"
+      ],
+      [
+        "Incident response lifecycle and forensic process (NIST SP 800-61/86)",
+        "Write blocker, hashing, evidence copy, read-only mount and chain of custody",
+        "Autopsy/Sleuth Kit, Volatility 3, Plaso and live-response commands",
+        "Windows event logs, Sysmon, PowerShell, registry and Linux artefacts",
+        "Network logs, PCAP, Zeek, reporting, expert ethics and court admissibility"
+      ]
+    ),
+    tags: L(
+      ["Adli bilişim", "DFIR", "Olay müdahalesi", "Autopsy", "Volatility", "Plaso", "Zeek", "Zincir kaydı", "Delil"],
+      ["Digital forensics", "DFIR", "Incident response", "Autopsy", "Volatility", "Plaso", "Zeek", "Chain of custody", "Evidence"]
+    ),
+    sections: [
+      section(
+        "kapsam",
+        "circle-help",
+        "DFIR nedir, adli inceleme neyi kanıtlar ve yasal sınır nerede?",
+        "What is DFIR, what does forensics prove and where is the legal line?",
+        [
+          p(
+            `Dijital adli inceleme (digital forensics), bir olayı veya suç iddiasını teknik olarak yeniden kurmak için dijital veriyi bilimsel, tekrarlanabilir ve bütünlüğü korunmuş biçimde toplama, inceleme ve raporlama sürecidir. Olay müdahalesi (incident response) ise bir güvenlik ihlalinin etkisini sınırlamak, nedeni ortadan kaldırmak ve sistemi güvenle ayağa kaldırmak için yürütülen operasyonel süreçtir. DFIR, bu iki alanın kesişiminde çalışır: müdahale ederken kanıtı bozmamak, kanıtı incelerken operasyonu durdurmamak gerekir.`,
+            `Digital forensics is the scientific, repeatable and integrity-preserving collection, examination and reporting of digital data to reconstruct an event or allegation. Incident response is the operational process of limiting the impact of a security breach, removing its cause and safely restoring systems. DFIR works where the two overlap: do not destroy evidence while responding, and do not stop operations unnecessarily while examining evidence.`
+          ),
+          p(
+            `Adli inceleme şu sorulara yanıt arar: Ne oldu, ne zaman oldu, hangi sistem ve hesaplar etkilendi, saldırgan nasıl girdi, hangi veriler erişildi veya sızdırıldı, hangi kalıcılık mekanizmaları bırakıldı ve kanıt bunu nasıl destekliyor? İyi bir rapor yalnızca araç çıktısı değildir; kanıt zincirini, yöntemi, sınırlamaları ve alternatif açıklamaları açıkça belirtir.`,
+            `A forensic investigation answers: what happened, when, which systems and accounts were affected, how the attacker got in, which data was accessed or exfiltrated, which persistence mechanisms were left and how the evidence supports this. A good report is not a tool dump; it clearly states the evidence chain, methodology, limitations and alternative explanations.`
+          ),
+          callout(
+            "warn",
+            "Yetki, gizlilik ve bütünlük",
+            "Authorisation, privacy and integrity",
+            `Yalnızca sahibi olduğunuz veya yazılı yetkiniz bulunan sistemleri inceleyin. Çalışan cihazlarda kişisel veriler (e-posta, tarayıcı geçmişi, sağlık, özel mesajlar) bulunur; KVKK/GDPR gibi düzenlemeler kapsamında veri minimizasyonu, saklama süresi ve erişim kontrolü uygulayın. Kanıtı değiştirme şüphesi doğuracak işlemlerden kaçının: orijinal diske yazmayın, kanıtı hash ile kaydedin ve her adımı zaman damgasıyla belgeleyin. Kötü amaçlı yazılım örneklerini ana makinede çalıştırmayın.`,
+            `Investigate only systems you own or are authorised for in writing. Devices contain personal data (email, browser history, health, private messages); apply data minimisation, retention limits and access control under laws such as GDPR/KVKK. Avoid actions that raise doubt about evidence integrity: never write to the original disk, hash evidence and document every step with timestamps. Never run malware samples on your host machine.`
+          ),
+          p(
+            `Bu rehber ileri seviye bir okuyucuya teknik yöntemleri öğretir; hukuki görüş vermez. Mahkemeye sunulacak bir incelemede yerel mevzuat, delil toplama yetkisi, bilirkişilik kuralları ve avukat yönlendirmesi gerekir. Teknik bulgu ile hukuki sonuç ayrı şeylerdir: “disk imajında silinmiş dosya kalıntısı var” teknik bir bulgudur; bunun kim tarafından ne zaman silindiği ayrı kanıt ve yorum gerektirir.`,
+            `This guide teaches technical methods to an advanced reader; it is not legal advice. For investigations that may go to court, local law, collection authority, expert-witness rules and legal counsel are required. Technical findings and legal conclusions are different: "there are deleted-file remnants in the disk image" is a technical finding; who deleted them and when needs separate evidence and interpretation.`
+          ),
+          links("Sitedeki ilgili rehberler", "Related guides on the site", [
+            pageLink(
+              "article",
+              "advanced-network-security-lab-guide",
+              "İleri ağ güvenliği laboratuvarı",
+              "Advanced network security lab",
+              "Bu rehberde üretilen firewall/Suricata/Zeek günlüklerini analiz etmek için.",
+              "For analysing the firewall/Suricata/Zeek logs produced in that guide."
+            ),
+            pageLink(
+              "article",
+              "reverse-engineering-guide",
+              "Tersine mühendislik rehberi",
+              "Reverse engineering guide",
+              "Bellekten çıkarılan zararlı yazılımı statik/dinamik analiz etmek için.",
+              "For static/dynamic analysis of malware extracted from memory."
+            ),
+            pageLink(
+              "article",
+              "privacy-and-security-guide",
+              "Gizlilik ve güvenlik rehberi",
+              "Privacy and security guide",
+              "Olayların önlenmesi, izolasyon ve veri koruma temelleri.",
+              "Prevention, isolation and data protection fundamentals."
+            ),
+            pageLink(
+              "article",
+              "network-security-and-pentest-basics",
+              "Ağ güvenliği ve pentest temelleri",
+              "Network security and pentest basics",
+              "Saldırı yüzeyi, keşif ve savunma tarafının temelleri.",
+              "Attack surface, discovery and defensive fundamentals."
+            )
+          ])
+        ]
+      ),
+      section(
+        "lab",
+        "shield-check",
+        "Adli inceleme laboratuvarı: donanım, yazılım, izolasyon ve kayıt",
+        "The forensic lab: hardware, software, isolation and records",
+        [
+          p(
+            `Adli inceleme laboratuvarı, kanıtın bütünlüğünü koruyacak fiziksel ve mantıksal kontrollerin bir arada olduğu ortamdır. Analiz makinenizde ağ erişimi sınırlı olmalı, örnekler yalnızca kopya üzerinden incelenmeli, kanıt diskleri yazma engelleyici (write blocker) veya salt okunur bağlantı ile erişilmeli ve her işlem bir olay günlüğüne yazılmalıdır. Analiz için ayrı bir çalışma alanı, yeterli depolama, yedekli RAID/NAS ve şifreli arşiv kullanın.`,
+            `A forensic lab combines the physical and logical controls needed to preserve evidence integrity. Your analysis machine should have restricted network access, samples should be examined only from copies, evidence disks should be accessed through a write blocker or read-only connection and every action should be written to an activity log. Use a separate workspace, enough storage, redundant RAID/NAS and encrypted archives.`
+          ),
+          table(
+            ["Bileşen", "Öneri", "Amaç / not"],
+            ["Component", "Recommendation", "Purpose / note"],
+            [
+              ["Write blocker", "Donanımsal (Tableau, Kanguru) veya yazılımsal salt okunur bağlantı", "Orijinal diske yazmayı fiziksel olarak engeller"],
+              ["Analiz iş istasyonu", "Ayrı, güncel, şifreli disk; ağ yalnızca gerekliyse", "Bulaşma ve dış sızıntı riskini azaltır"],
+              ["Adli Linux", "REMnux, CAINE, Tsurugi veya temiz Debian + araçlar", "Bilinen araç setleri ve tekrarlanabilir ortam"],
+              ["Windows analiz VM'i", "FLARE VM, temiz Windows + Sysinternals/FTK", "PE, registry, event log ve bellek analizi"],
+              ["Delil deposu", "Kilitli dolap, şifreli NAS, erişim kaydı", "Zincir kaydı ve yetkisiz erişimin önlenmesi"],
+              ["Araçlar", "Autopsy, Sleuth Kit, Volatility 3, Plaso, dc3dd, Zeek, Wireshark, Velociraptor", "Disk, bellek, zaman çizelgesi, ağ ve uç nokta incelemesi"],
+              ["Kayıt", "Vaka klasörü, hash listesi, zincir kaydı formu, saat dilimi ve NTP", "Kanıtın tekrarlanabilirliği ve mahkemeye uygunluğu"]
+            ],
+            [
+              ["Write blocker", "Hardware (Tableau, Kanguru) or software read-only connection", "Physically prevents writes to the original disk"],
+              ["Analysis workstation", "Separate, up-to-date, encrypted disk; network only when needed", "Reduces contamination and exfiltration risk"],
+              ["Forensic Linux", "REMnux, CAINE, Tsurugi or clean Debian + tools", "Known toolset and reproducible environment"],
+              ["Windows analysis VM", "FLARE VM, clean Windows + Sysinternals/FTK", "PE, registry, event log and memory analysis"],
+              ["Evidence storage", "Locked cabinet, encrypted NAS, access log", "Chain of custody and prevention of unauthorised access"],
+              ["Tools", "Autopsy, Sleuth Kit, Volatility 3, Plaso, dc3dd, Zeek, Wireshark, Velociraptor", "Disk, memory, timeline, network and endpoint examination"],
+              ["Records", "Case folder, hash list, chain-of-custody form, timezone and NTP", "Reproducibility and court admissibility"]
+            ]
+          ),
+          code(
+            "Vaka klasörü, hash kaydı ve kanıt bütünlüğü iskeleti",
+            "Case folder, hash record and evidence integrity skeleton",
+            `# Never work directly on the original evidence. Create a read-only case layout.
+export CASE="2026-001"
+sudo mkdir -p /cases/$CASE/{evidence,working,analysis,exports,reports,logs}
+sudo chown -R "$USER":"$USER" /cases/$CASE
+chmod -R u+rwX,go-rwx /cases/$CASE
+
+# Record environment and tool versions at the start of the case
+date -u +"%Y-%m-%dT%H:%M:%SZ" | tee /cases/$CASE/logs/case-start.txt
+uname -a >> /cases/$CASE/logs/case-start.txt
+python3 --version >> /cases/$CASE/logs/case-start.txt
+vol --version 2>/dev/null >> /cases/$CASE/logs/case-start.txt || true
+autopsy --version 2>/dev/null >> /cases/$CASE/logs/case-start.txt || true
+
+# Hash every acquired evidence file and store a manifest
+cd /cases/$CASE/evidence
+sha256sum * > ../logs/evidence-sha256.txt
+sha512sum * > ../logs/evidence-sha512.txt
+
+# Verify again later and compare (no output means identical)
+sha256sum -c ../logs/evidence-sha256.txt
+
+# Check connected block devices BEFORE plugging the evidence disk
+lsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE,MOUNTPOINTS
+# After connecting, identify the exact device by serial number/model
+sudo dmesg | tail -n 30`,
+            `Blok aygıt adları (/dev/sdb gibi) makineye göre değişir ve yanlış diske yazmak felakete yol açar. Model, seri numarası ve boyutu üçlüsünü doğrulamadan tek bir yazma komutu çalıştırmayın.`,
+            `Block device names (/dev/sdb and similar) change between machines and writing to the wrong disk is a disaster. Never run a write command without verifying the model, serial number and size together.`
+          ),
+          p(
+            `Kanıt toplarken saat dilimi ve NTP durumunu kaydedin; farklı sistemlerin günlüklerini karşılaştırırken UTC kullanın. Olay günlüğü (case log) her komutu, komutu çalıştıran kişiyi, zamanı ve sonucu içermelidir. Bu disiplin, aylar sonra aynı bulgunun tekrar üretilebilmesini ve raporun savunulabilmesini sağlar.`,
+            `Record timezone and NTP status when collecting evidence; use UTC when comparing logs from different systems. The case log should contain every command, who ran it, when and the result. This discipline makes the same finding reproducible months later and the report defensible.`
+          )
+        ]
+      ),
+      section(
+        "mudahale",
+        "activity",
+        "Olay müdahalesi yaşam döngüsü: hazırlık, tespit, sınırlama, iyileştirme",
+        "Incident response lifecycle: preparation, detection, containment, recovery",
+        [
+          p(
+            `NIST SP 800-61 olay müdahalesini dört ana aşamada ele alır: hazırlık; tespit ve analiz; sınırlama, kök nedenin giderilmesi ve kurtarma; olay sonrası etkinlikler. Uygulamada bu aşamalar sıralı değil döngüseldir: sınırlama sırasında yeni bir tespit olabilir, kurtarma sırasında yeniden bulaşma görülebilir. Her aşamada kanıtı korumak ve kararları kaydetmek esastır.`,
+            `NIST SP 800-61 describes incident response in four main phases: preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. In practice these phases loop rather than run linearly: containment can reveal new detection, and recovery can show reinfection. Preserving evidence and recording decisions is essential at every phase.`
+          ),
+          table(
+            ["Aşama", "Amaç", "Teknik çıktı", "Adli not"],
+            ["Phase", "Goal", "Technical output", "Forensic note"],
+            [
+              ["Hazırlık", "Playbook, iletişim listesi, yedek, izleme, tatbikat", "Olay müdahale planı, varlık envanteri, erişim matrisi", "Delil toplama kiti ve write blocker hazır"],
+              ["Tespit ve analiz", "Alarmı doğrulamak, kapsamı belirlemek", "Zaman çizelgesi, etkilenen host/hesap listesi, IOC", "Uçucu veriyi kaydetmeden kapatma"],
+              ["Sınırlama", "Yayılmayı durdurmak", "Ağ izolasyonu, hesap kilitleme, trafik engelleme", "İzolasyon öncesi bellek/bağlantı kaydı al"],
+              ["Kök neden giderme", "Kalıcılığı kaldırmak, yamayı uygulamak", "Zararlı yazılım kaldırma, kimlik bilgisi değişimi, yama", "Silmeden önce imaj/kopya al"],
+              ["Kurtarma", "Güvenli üretime dönüş", "Temiz imaj/geri yükleme, test, izleme", "Temiz olduğu doğrulanana kadar izleme"],
+              ["Olay sonrası", "Öğrenmek, süreci iyileştirmek", "Ders çıkarılanlar, yeni tespit kuralları, rapor", "Rapor ve kanıt saklama süresi"]
+            ],
+            [
+              ["Preparation", "Playbook, contact list, backup, monitoring, exercises", "Incident response plan, asset inventory, access matrix", "Evidence kit and write blocker ready"],
+              ["Detection & analysis", "Verify the alert, determine scope", "Timeline, affected host/account list, IOCs", "Do not power off before capturing volatile data"],
+              ["Containment", "Stop the spread", "Network isolation, account lockout, traffic blocking", "Capture memory/connections before isolation"],
+              ["Eradication", "Remove persistence, apply fixes", "Malware removal, credential rotation, patch", "Take an image/copy before deleting"],
+              ["Recovery", "Return to safe production", "Clean image/restore, testing, monitoring", "Monitor until clean state is verified"],
+              ["Post-incident", "Learn and improve", "Lessons learned, new detection rules, report", "Report and evidence retention period"]
+            ]
+          ),
+          p(
+            `Uçucu veri (RAM, ağ bağlantıları, çalışan süreçler, oturumlar) makine kapatıldığında kaybolur. Bu yüzden olay müdahalesinde ilk kural “makineyi hemen kapatma”dır. Önce bellek ve bağlantı durumunu kaydedin, disk imajı için write blocker kullanın, sonra izole edin. Fidye yazılımı gibi aktif şifreleme varsa ağdan ayırma (kabloyu çekme) kapatmadan daha hızlı ve daha az veri kaybına yol açar.`,
+            `Volatile data (RAM, network connections, running processes, sessions) disappears when a machine is powered off. The first rule of incident response is therefore “do not power off immediately”. Capture memory and connection state first, use a write blocker for disk imaging, then isolate. With active encryption such as ransomware, disconnecting from the network (pulling the cable) is faster and loses less data than shutting down.`
+          ),
+          callout(
+            "tip",
+            "Playbook olmadan müdahale edilmez",
+            "Do not respond without a playbook",
+            `Her olay türü için kısa bir playbook hazırlayın: fidyel yazılım, hesap ele geçirme, veri sızıntısı, web kabuğu, yetkisiz cihaz. Playbook; ilk 30 dakikada kimin ne yapacağını, hangi bilgilerin kaydedileceğini, kime haber verileceğini ve geri dönüş kriterlerini yazsın.`,
+            `Prepare a short playbook for each incident type: ransomware, account takeover, data leak, web shell, unauthorised device. It should state who does what in the first 30 minutes, what information to record, who to notify and rollback criteria.`
+          )
+        ]
+      ),
+      section(
+        "ucucu-veri",
+        "terminal",
+        "Uçucu veri toplama: canlı Linux ve Windows sistem yanıtı",
+        "Volatile data collection: live Linux and Windows response",
+        [
+          p(
+            `Canlı sistem yanıtı, sistemi kapatmadan önce kaybolacak veriyi toplamaktır. RFC 3227'nin “uçuculuk sırası” (order of volatility) yaklaşımına göre önce CPU kayıtçıları/önbellek, RAM ve ARP önbelleği, sonra ağ bağlantıları ve çalışan süreçler, ardından geçici dosya sistemleri, disk ve uzak günlükler gelir. Her komut sistemi bir miktar değiştirir; bu nedenle komutları önceden hazırlanmış bir betik veya güvenilir araçla çalıştırın ve çıktıyı harici bir kanıt diskine yazın.`,
+            `Live response collects data that would disappear before shutdown. RFC 3227's order of volatility runs from CPU registers/cache, RAM and ARP cache to network connections and running processes, then temporary filesystems, disk and remote logs. Every command changes the system slightly; therefore run commands from a prepared script or trusted tool and write output to an external evidence disk.`
+          ),
+          code(
+            "Linux canlı yanıt: salt okunur bilgi toplama betiği",
+            "Linux live response: read-only information collection script",
+            `#!/usr/bin/env bash
+# live-response-linux.sh - run from a trusted USB tool on the suspect host if possible
+# Usage: sudo ./live-response-linux.sh /mnt/evidence/USB123
+set -u
+OUT="\${1:-/mnt/evidence/live-$(hostname)-$(date -u +%Y%m%dT%H%M%SZ)}"
+mkdir -p "$OUT"
+exec > >(tee "$OUT/session.log") 2>&1
+
+echo "=== CASE METADATA ==="
+date -u +"%Y-%m-%dT%H:%M:%SZ"
+hostname
+uname -a
+uptime
+cat /etc/os-release
+
+echo "=== USERS AND SESSIONS ==="
+w
+who -a
+last -a | head -n 50
+lastb -a 2>/dev/null | head -n 20
+
+echo "=== PROCESSES ==="
+ps -eo user,pid,ppid,lstart,stat,args --sort=start_time
+
+echo "=== NETWORK ==="
+ip -br addr
+ip route
+ip neigh
+ss -tulpn
+ss -tnp
+lsof -nP -i 2>/dev/null | head -n 200
+
+echo "=== MOUNTS AND DISK ==="
+mount
+df -h
+lsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE,MOUNTPOINTS
+
+echo "=== SERVICES AND TIMERS ==="
+systemctl list-units --type=service --all --no-pager
+systemctl list-timers --all --no-pager
+
+echo "=== SCHEDULED TASKS ==="
+for u in /var/spool/cron/crontabs/* /etc/crontab /etc/cron.d/*; do
+  [ -f "$u" ] && echo "--- $u" && cat "$u"
+done
+
+echo "=== RECENT LOGS ==="
+journalctl --no-pager -n 300
+ls -la /var/log
+
+echo "=== HASHES OF COLLECTED OUTPUT ==="
+find "$OUT" -type f -exec sha256sum {} + > "$OUT/sha256sums.txt"
+cat "$OUT/sha256sums.txt"`,
+            `Canlı sistemde /proc, /sys ve komutların kendisi durumu biraz değiştirir. Betiği mümkünse salt okunur bir USB'den çalıştırın, çıktıyı harici diske yazın ve ilk satırda UTC zaman damgası tutun. Şüpheli sisteme araç kurmayın; kendi güvenilir USB'nizi kullanın.`,
+            `On a live system /proc, /sys and the commands themselves change state slightly. Run the script from a read-only USB where possible, write output to an external disk and keep a UTC timestamp on the first line. Do not install tools on the suspect system; use your own trusted USB.`
+          ),
+          code(
+            "Windows canlı yanıt: PowerShell ile uçucu bilgi ve olay günlükleri",
+            "Windows live response: volatile information and event logs with PowerShell",
+            `# Run PowerShell as Administrator. Prefer a trusted read-only USB toolkit.
+$out = "E:\\evidence\\live-" + $env:COMPUTERNAME + "-" + (Get-Date -Format "yyyyMMddTHHmmssZ")
+New-Item -ItemType Directory -Path $out | Out-Null
+
+"=== SYSTEM ===" | Out-File "$out\\session.txt"
+Get-Date -Format o | Out-File "$out\\session.txt" -Append
+Get-ComputerInfo | Out-File "$out\\systeminfo.txt"
+Get-CimInstance Win32_OperatingSystem | Out-File "$out\\os.txt"
+
+"=== PROCESSES ===" | Out-File "$out\\processes.txt"
+Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,CreationDate,Name,ExecutablePath,CommandLine |
+  Format-List | Out-File "$out\\processes.txt" -Append
+
+"=== NETWORK ===" | Out-File "$out\\network.txt"
+Get-NetTCPConnection -State Established,Listen | Sort-Object State,LocalPort |
+  Out-File "$out\\network.txt" -Append
+Get-NetUDPEndpoint | Out-File "$out\\network.txt" -Append
+ipconfig /all | Out-File "$out\\network.txt" -Append
+arp -a | Out-File "$out\\network.txt" -Append
+
+"=== USERS AND LOGONS ===" | Out-File "$out\\users.txt"
+Get-LocalUser | Out-File "$out\\users.txt" -Append
+quser 2>$null | Out-File "$out\\users.txt" -Append
+Get-CimInstance Win32_LoggedOnUser | Out-File "$out\\users.txt" -Append
+
+"=== PERSISTENCE ===" | Out-File "$out\\persistence.txt"
+Get-CimInstance Win32_StartupCommand | Out-File "$out\\persistence.txt" -Append
+Get-ScheduledTask | Out-File "$out\\persistence.txt" -Append
+Get-Service | Where-Object { $_.Status -eq "Running" } | Out-File "$out\\services.txt"
+
+"=== LIVE EVENT LOG EXPORT ==="
+wevtutil epl Security "$out\\Security.evtx"
+wevtutil epl System "$out\\System.evtx"
+wevtutil epl Application "$out\\Application.evtx"
+wevtutil epl "Microsoft-Windows-PowerShell/Operational" "$out\\PowerShell-Operational.evtx" 2>$null
+wevtutil epl "Microsoft-Windows-Sysmon/Operational" "$out\\Sysmon-Operational.evtx" 2>$null
+
+# Hash the output folder contents for integrity
+Get-ChildItem -Recurse -File $out | Get-FileHash -Algorithm SHA256 |
+  Select-Object Hash,Path | Out-File "$out\\sha256sums.txt"`,
+            `Windows'ta olay günlüklerini dışa aktarmak (wevtutil epl) orijinal günlükleri silmez; ancak olay günlüğü servisinin dolmasını önlemek için önce dışa aktarma yapın. Canlı sistemde çalışan her araç sisteme yeni süreçler ekler; bunu rapora yazın.`,
+            `Exporting event logs on Windows with wevtutil epl does not delete the original logs, but export before the log service rolls over. Every tool run on a live system adds processes; document that in the report.`
+          ),
+          callout(
+            "warn",
+            "Canlı yanıt sistemi değiştirir",
+            "Live response changes the system",
+            `Canlı yanıt, delilin bir kısmını doğal olarak değiştirir (son erişim zamanları, çalışan süreçler, günlükler). Bu yüzden canlı yanıtı yalnızca kaybolacak veri için kullanın, mümkünse önce bellek imajı alın ve tüm komutları zaman damgasıyla kaydedin.`,
+            `Live response inevitably changes some evidence (last access times, running processes, logs). Use it only for data that would otherwise be lost, capture a memory image first where possible and record every command with a timestamp.`
+          )
+        ]
+      ),
+      section(
+        "disk-imaj",
+        "hard-drive",
+        "Disk imajı: write blocker, doğrulama, salt okunur bağlama ve Sleuth Kit",
+        "Disk imaging: write blocker, verification, read-only mounting and Sleuth Kit",
+        [
+          p(
+            `Adli disk imajı, bir depolama aygıtının sektör sektör bayt kopyasıdır; boş alan, silinmiş dosya kalıntıları ve dosya sistemi üst verisi dahil her şeyi içerir. Orijinal aygıt bir write blocker arkasından bağlanır veya '-o ro' ile salt okunur okunur. İmajlama aracı okuma sırasında SHA-256/SHA-512 özeti hesaplar; kaynak ve hedef özetleri eşleşmelidir. İmaj sıkıştırılmış ve parçalı (E01, AFF4) veya ham (dd/raw) olabilir; her iki durumda da hangi aracın hangi sürümle kullanıldığını kaydedin.`,
+            `A forensic disk image is a sector-by-sector byte copy of a storage device; it contains everything including free space, deleted-file remnants and filesystem metadata. Connect the original device behind a write blocker or read it with -o ro. Imaging tools compute a SHA-256/SHA-512 digest while reading; the source and destination hashes must match. Images may be compressed and split (E01, AFF4) or raw (dd/raw); in both cases record which tool and version was used.`
+          ),
+          code(
+            "Linux'ta imaj alma, doğrulama ve read-only bağlama",
+            "Imaging, verification and read-only mounting on Linux",
+            `# 1) Identify the source device by model/serial/size. NEVER guess.
+lsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE,MOUNTPOINTS
+
+# 2) Read-only raw image with built-in hashing (does not write to source)
+sudo dc3dd if=/dev/sdb of=/cases/2026-001/evidence/disk.raw \\
+  hash=sha256 hash=sha512 log=/cases/2026-001/logs/dc3dd.log
+
+# 3) Or create a compressed E01 image (libewf)
+sudo ewfacquire -t /cases/2026-001/evidence/disk -f encase6 -c deflate:fast \\
+  -S 2GiB -u /dev/sdb
+
+# 4) Verify source and image hashes match
+sha256sum /cases/2026-001/evidence/disk.raw
+cat /cases/2026-001/logs/dc3dd.log
+
+# 5) Mount the raw image read-only. For a partitioned image, find partition offset.
+sudo mmls /cases/2026-001/evidence/disk.raw
+# Example: first partition starts at sector 2048; mount with offset 1048576
+sudo mount -o ro,noatime,noload,loop,offset=1048576 \\
+  /cases/2026-001/evidence/disk.raw /mnt/evidence
+# If the filesystem is XFS, noload avoids replaying the log; for ext4 use ro,noload.
+
+# 6) List filesystem and files with Sleuth Kit (does not need mounting)
+fsstat /cases/2026-001/evidence/disk.raw
+fls -r -p -o 2048 /cases/2026-001/evidence/disk.raw | head -n 100
+istat /cases/2026-001/evidence/disk.raw 2048 | head -n 40`,
+            `Offset değeri (2048 sektör = 1048576 bayt) her diskte farklıdır; mmls çıktısına göre hesaplayın. NTFS imajını Linux'ta salt okunur bağlarken ntfs-3g/ntfs3 kullanın; asla rw bağlamayın. E01 imajını ham forma çevirmek için ewfexport kullanılabilir.`,
+            `The offset value (2048 sectors = 1048576 bytes) differs per disk; calculate it from mmls output. Use ntfs-3g/ntfs3 to mount NTFS read-only on Linux; never mount rw. Use ewfexport to convert an E01 image to raw.`
+          ),
+          table(
+            ["Araç", "Kullanım", "Not"],
+            ["Tool", "Use", "Note"],
+            [
+              ["dc3dd / dcfldd", "Ham imaj + hash + log", "dd'nin adli eklentili sürümü; hız ve ilerleme raporu"],
+              ["ewfacquire", "E01/AFF4 sıkıştırılmış imaj", "Dosya boyutunu küçültür, parçalara böler"],
+              ["Guymager", "Grafik arayüzlü imajlama", "Write blocker varsa bile doğrulama yapar"],
+              ["FTK Imager", "Windows'ta disk/bellek imajı", "GUI; E01/raw destekler"],
+              ["dcfldd", "Ham imaj + hash", "dc3dd'ye benzer"],
+              ["mmls / fsstat", "Bölüm ve dosya sistemi inceleme", "Sleuth Kit araç seti"],
+              ["fls / icat / istat", "Dosya listesi, içerik çıkarma, inode bilgisi", "Silinmiş dosya kurtarma ve kanıt çıkarma"],
+              ["Autopsy", "Grafik adli analiz platformu", "Sleuth Kit üzerine kurulu, zaman çizelgesi ve rapor"]
+            ],
+            [
+              ["dc3dd / dcfldd", "Raw image + hash + log", "dd with forensic extensions; speed and progress reporting"],
+              ["ewfacquire", "E01/AFF4 compressed image", "Reduces file size and splits into chunks"],
+              ["Guymager", "GUI imaging", "Verifies even with a write blocker"],
+              ["FTK Imager", "Disk/memory imaging on Windows", "GUI; supports E01/raw"],
+              ["dcfldd", "Raw image + hash", "Similar to dc3dd"],
+              ["mmls / fsstat", "Partition and filesystem examination", "Sleuth Kit toolset"],
+              ["fls / icat / istat", "File listing, content extraction, inode metadata", "Deleted-file recovery and evidence extraction"],
+              ["Autopsy", "Graphical forensic platform", "Built on Sleuth Kit, timeline and reporting"]
+            ]
+          ),
+          code(
+            "Sleuth Kit ile silinmiş dosya ve dosya sistemi inceleme",
+            "Examining deleted files and filesystems with Sleuth Kit",
+            `# Work on the image, never on the original disk.
+IMG=/cases/2026-001/evidence/disk.raw
+OFF=2048   # from mmls output
+
+# Partition table and filesystem summary
+mmls "$IMG"
+fsstat -o "$OFF" "$IMG"
+
+# Recursive file listing (including deleted entries marked with *)
+fls -r -p -o "$OFF" "$IMG" > /cases/2026-001/analysis/fls.txt
+head -n 50 /cases/2026-001/analysis/fls.txt
+
+# Show metadata for an inode, then extract its content to a working file
+istat -o "$OFF" "$IMG" 12345
+icat -o "$OFF" "$IMG" 12345 > /cases/2026-001/exports/inode-12345.bin
+file /cases/2026-001/exports/inode-12345.bin
+
+# Recover all deleted files to a separate folder (creates new files only)
+tsk_recover -o "$OFF" "$IMG" /cases/2026-001/exports/recovered
+
+# Verify hashes of extracted files
+find /cases/2026-001/exports -type f -exec sha256sum {} + > /cases/2026-001/logs/exports-sha256.txt`,
+            `Silinmiş dosya çıkarma işlemi orijinal imajı değiştirmez; çıktıları her zaman ayrı bir exports klasörüne yazın. İmajın kendisini değiştiren hiçbir komut (fsck, mount rw, ntfsfix) çalıştırmayın.`,
+            `Extracting deleted files does not modify the original image; always write output to a separate exports folder. Never run any command that modifies the image itself (fsck, mount rw, ntfsfix).`
+          )
+        ]
+      ),
+      section(
+        "bellek",
+        "cpu",
+        "Bellek adli incelemesi: LiME, WinPmem ve Volatility 3",
+        "Memory forensics: LiME, WinPmem and Volatility 3",
+        [
+          p(
+            `RAM, çalışan süreçleri, ağ bağlantılarını, yüklü sürücüleri, açık dosyaları, oturum belirteçlerini ve bazen şifreleme anahtarlarını içerir. Yalnızca bellekte yaşayan zararlı yazılımlar (fileless malware) disk imajında görünmeyebilir; bu yüzden bellek imajı kritik önemdedir. Linux'ta LiME veya AVML, Windows'ta WinPmem veya FTK Imager ile RAM imajı alınır. İmajın boyutu RAM boyutuna yakındır; yeterli disk alanı ve zaman planlayın.`,
+            `RAM contains running processes, network connections, loaded drivers, open files, session tokens and sometimes encryption keys. Malware that lives only in memory (fileless malware) may be invisible in a disk image, which makes a memory image critical. Acquire RAM with LiME or AVML on Linux and WinPmem or FTK Imager on Windows. The image size is close to RAM size; plan enough disk space and time.`
+          ),
+          code(
+            "Linux bellek imajı: LiME ve AVML",
+            "Linux memory image: LiME and AVML",
+            `# Option A: LiME kernel module (compile matching the running kernel)
+sudo apt install build-essential linux-headers-$(uname -r) git
+git clone https://github.com/504ensicsLabs/LiME.git
+cd LiME/src && make
+sudo insmod lime.ko "path=/mnt/evidence/mem.lime format=lime"
+# The module writes the image and unloads itself. Verify hash:
+sha256sum /mnt/evidence/mem.lime
+
+# Option B: AVML (no kernel module, works on many Linux systems)
+sudo apt install avml 2>/dev/null || true
+sudo avml /mnt/evidence/mem.avml
+sha256sum /mnt/evidence/mem.avml
+
+# Record acquisition metadata
+uname -a > /mnt/evidence/mem-metadata.txt
+date -u +"%Y-%m-%dT%H:%M:%SZ" >> /mnt/evidence/mem-metadata.txt`,
+            `LiME çekirdek sürümüyle uyumlu derlenmelidir; uyumsuz modül yüklenmez veya sistemi kararsız bırakabilir. Mümkünse önceden hazırlanmış, hedef çekirdeğe uygun bir araç seti kullanın. Bellek imajı çok büyüktür; yeterli alan yoksa ham diske değil harici şifreli diske yazın.`,
+            `LiME must be built for the exact running kernel; an incompatible module fails to load or can destabilise the system. Prefer a prepared toolkit matching the target kernel. Memory images are large; if space is short, write to an external encrypted disk rather than the root disk.`
+          ),
+          code(
+            "Volatility 3: Windows ve Linux bellek imajı inceleme",
+            "Volatility 3: examining Windows and Linux memory images",
+            `# Install in a dedicated analysis VM (pipx or venv recommended)
+python3 -m venv ~/.venvs/vol
+source ~/.venvs/vol/bin/activate
+pip install volatility3
+
+# Windows image: start with OS identification, then process and network triage
+vol -f /cases/2026-001/evidence/mem.raw windows.info
+vol -f /cases/2026-001/evidence/mem.raw windows.pslist
+vol -f /cases/2026-001/evidence/mem.raw windows.psscan
+vol -f /cases/2026-001/evidence/mem.raw windows.pstree
+vol -f /cases/2026-001/evidence/mem.raw windows.cmdline
+vol -f /cases/2026-001/evidence/mem.raw windows.netscan
+vol -f /cases/2026-001/evidence/mem.raw windows.malfind
+vol -f /cases/2026-001/evidence/mem.raw windows.dlllist --pid 4321
+
+# Dump a suspicious process memory and a file from memory
+vol -f /cases/2026-001/evidence/mem.raw windows.procdump --pid 4321 --dump-dir /cases/2026-001/exports
+vol -f /cases/2026-001/evidence/mem.raw windows.dumpfiles --pid 4321 --dump-dir /cases/2026-001/exports
+
+# Linux image examples
+vol -f /cases/2026-001/evidence/mem.lime linux.pslist
+vol -f /cases/2026-001/evidence/mem.lime linux.sockstat
+vol -f /cases/2026-001/evidence/mem.lime linux.bash
+
+# Save outputs as text for the report
+vol -f /cases/2026-001/evidence/mem.raw windows.pslist > /cases/2026-001/analysis/pslist.txt`,
+            `Volatility 3 doğru sembol tablolarını otomatik indirmeye çalışır; internet yoksa sembolleri önceden indirip VOLATILITY_SYMBOLS_PATH ile gösterin. Çıktıyı CSV/JSON olarak da alıp (--renderer json) korelasyon için saklayın.`,
+            `Volatility 3 tries to download the correct symbol tables automatically; without Internet pre-download symbols and point VOLATILITY_SYMBOLS_PATH to them. Also save output as CSV/JSON (--renderer json) for correlation.`
+          ),
+          table(
+            ["Plugin", "Ne gösterir?", "Şüpheli işaret"],
+            ["Plugin", "What it shows", "Suspicious sign"],
+            [
+              ["windows.pslist / psscan", "Süreç listesi ve bellek taraması", "pslist'te olmayıp psscan'de olan süreç (gizlenmiş)"],
+              ["windows.pstree", "Ebeveyn-çocuk süreç ağacı", "Excel'in çocuğu PowerShell, sahipsiz süreç"],
+              ["windows.cmdline", "Süreç komut satırları", "Encoded PowerShell, /c, tmp yolu, indirme komutu"],
+              ["windows.netscan", "Ağ bağlantıları", "Bilinmeyen dış IP, yüksek port, kalıcı C2"],
+              ["windows.malfind", "Çalıştırılabilir/özel bellek bölgeleri", "Dosyasız enjeksiyon, RWX bölgeler"],
+              ["windows.dlllist / handles", "Yüklenen DLL'ler ve tutulan kaynaklar", "Garip yoldan DLL, bilinmeyen mutex"],
+              ["linux.bash", "Bash geçmişi (bellekten)", "Silinmiş komut geçmişi, ters kabuk"],
+              ["linux.sockstat", "Açık soketler ve süreçler", "Bilinmeyen dinleyici port"]
+            ],
+            [
+              ["windows.pslist / psscan", "Process list and memory scan", "Process in psscan but not pslist (hidden)"],
+              ["windows.pstree", "Parent-child process tree", "PowerShell child of Excel, orphan processes"],
+              ["windows.cmdline", "Process command lines", "Encoded PowerShell, /c, tmp path, download command"],
+              ["windows.netscan", "Network connections", "Unknown external IP, high port, persistent C2"],
+              ["windows.malfind", "Executable/private memory regions", "Fileless injection, RWX regions"],
+              ["windows.dlllist / handles", "Loaded DLLs and held resources", "DLL from odd path, unknown mutex"],
+              ["linux.bash", "Bash history (from memory)", "Deleted command history, reverse shell"],
+              ["linux.sockstat", "Open sockets and processes", "Unknown listening port"]
+            ]
+          ),
+          callout(
+            "warn",
+            "Şifreli diskler ve anahtarlar",
+            "Encrypted disks and keys",
+            `Tam disk şifrelemesi açıksa disk imajı tek başına okunamaz; kurtarma anahtarı veya bellekten çıkarılabilecek anahtar gerekebilir. Bellek imajı hassas veri (oturum çerezleri, parolalar, anahtarlar) içerir; şifreli saklayın ve yalnızca yetkili kişilerle paylaşın.`,
+            `If full-disk encryption is active, the disk image is unreadable on its own; a recovery key or a key extracted from memory may be required. Memory images contain sensitive data (session cookies, passwords, keys); store them encrypted and share only with authorised people.`
+          )
+        ]
+      ),
+      section(
+        "disk-analiz",
+        "search",
+        "Disk analizi: Autopsy, zaman çizelgesi, anahtar kelime ve sanat eserleri",
+        "Disk analysis: Autopsy, timelines, keywords and artefacts",
+        [
+          p(
+            `Autopsy, Sleuth Kit üzerine kurulu açık kaynaklı bir adli analiz platformudur. Yeni vaka oluşturup disk imajını veri kaynağı olarak ekledikten sonra ingest modülleri dosya türlerini, silinmiş dosyaları, meta verileri, web geçmişini, kayıt defterini, anahtar kelime aramalarını ve zaman çizelgesini otomatik çıkarır. Autopsy'nin çıktısı başlangıç noktasıdır; her ilginç bulguyu komut satırı veya başka bir araçla doğrulayın.`,
+            `Autopsy is an open-source forensic platform built on Sleuth Kit. After creating a case and adding the disk image as a data source, ingest modules extract file types, deleted files, metadata, web history, registry, keyword matches and a timeline automatically. Autopsy output is a starting point; verify every interesting finding with the command line or another tool.`
+          ),
+          steps([
+            [`Yeni vaka oluşturun: vaka adı, numara, soruşturmacı, saat dilimi ve saklama yolu. Çalışma klasörünü kanıt diskinden ayrı bir diske koyun.`, `Create a new case: case name, number, examiner, timezone and storage path. Put the working folder on a different disk from the evidence.`],
+            [`Veri kaynağı olarak disk imajını ekleyin; hash doğrulamasını etkinleştirin ve doğru saat dilimini seçin.`, `Add the disk image as a data source; enable hash verification and select the correct timezone.`],
+            [`Ingest modüllerini seçin: File Type Identification, Extension Mismatch, Keyword Search, Email Parser, Web Artifacts, Registry, Timeline.`, `Select ingest modules: File Type Identification, Extension Mismatch, Keyword Search, Email Parser, Web Artifacts, Registry, Timeline.`],
+            [`Öncelikli soruları belirleyin (örneğin “silinmiş muhasebe dosyaları”, “yabancı USB kullanımı”, “şüpheli PowerShell”). Anahtar kelime listesini buna göre hazırlayın.`, `Define priority questions (for example "deleted accounting files", "foreign USB use", "suspicious PowerShell"). Build the keyword list accordingly.`],
+            [`Bulguları etiketleyin, ekran görüntüsü alın, inode/dosya yolu ve hash ile not edin; her bulguyu rapora bağlanabilir hale getirin.`, `Tag findings, take screenshots, record inode/file path and hash; make every finding linkable in the report.`],
+            [`Vaka veritabanını yedekleyin ve raporu dışa aktarın; orijinal imajın hash'ini tekrar doğrulayın.`, `Back up the case database and export the report; re-verify the original image hash.`]
+          ]),
+          code(
+            "Autopsy/Timeline'a alternatif komut satırı: dosya türü, hash ve web geçmişi özetleri",
+            "Command-line alternative to Autopsy/timeline: file types, hashes and browser history summaries",
+            `# These commands are read-only against the image/mount.
+# Mounted read-only at /mnt/evidence (see previous section)
+find /mnt/evidence -type f -printf "%TY-%Tm-%Td %TH:%TM %s %p\\n" 2>/dev/null \\
+  | sort > /cases/2026-001/analysis/file-listing.txt
+
+# Identify file types from content, not extension
+find /mnt/evidence -type f -exec file -b {} \\; 2>/dev/null | sort | uniq -c | sort -rn | head -n 30
+
+# Hash all files and look up known-good hashes (NSRL) in a separate tool
+find /mnt/evidence -type f -exec sha256sum {} + 2>/dev/null > /cases/2026-001/analysis/all-files-sha256.txt
+wc -l /cases/2026-001/analysis/all-files-sha256.txt
+
+# Browser artifacts are usually SQLite databases; copy before opening them.
+mkdir -p /cases/2026-001/working/chrome
+cp "/mnt/evidence/Users/alice/AppData/Local/Google/Chrome/User Data/Default/History" \\
+   /cases/2026-001/working/chrome/History
+sqlite3 /cases/2026-001/working/chrome/History \\
+  "SELECT datetime(last_visit_time/1000000-11644473600,'unixepoch') AS visited, url, title FROM urls ORDER BY last_visit_time DESC LIMIT 20;"
+
+# Firefox places.sqlite (copy first, never open the live database on the image)
+cp "/mnt/evidence/Users/alice/AppData/Roaming/Mozilla/Firefox/Profiles/..." \\
+   /cases/2026-001/working/ 2>/dev/null || true`,
+            `Canlı SQLite dosyalarını doğrudan imaj üzerinden açmak kilit dosyası veya -wal oluşturabilir; her zaman çalışma klasörüne kopyalayın. Dosya uzantısına güvenmeyin, içerik türünü file veya magic byte ile doğrulayın.`,
+            `Opening live SQLite files directly from the image can create lock or -wal files; always copy to the working folder. Do not trust file extensions; verify content type with file or magic bytes.`
+          ),
+          p(
+            `Zaman çizelgesi (timeline), farklı kaynaklardan gelen olayları tek eksende birleştirir: dosya oluşturma/değiştirme/erişme zamanları, günlükler, tarayıcı ziyaretleri, kayıt defteri anahtarları, program çalıştırmaları. Plaso (log2timeline), bu birleştirmeyi otomatikleştiren açık kaynaklı bir araçtır. Zaman çizelgesi tek başına kanıt değildir; saat kayması, zaman damgası değiştirme (timestomping) ve eksik günlükler yanıltıcı olabilir.`,
+            `A timeline merges events from different sources into one axis: file creation/modification/access times, logs, browser visits, registry keys and program executions. Plaso (log2timeline) automates this merging. A timeline is not evidence by itself; clock skew, timestomping and missing logs can mislead.`
+          ),
+          code(
+            "Plaso: süper zaman çizelgesi oluşturma ve filtreleme",
+            "Plaso: creating and filtering a super timeline",
+            `# Install Plaso in an isolated analysis VM (pipx or package)
+pipx install plaso 2>/dev/null || pip install --user plaso
+
+# Create a timeline storage from a disk image or a folder of logs
+log2timeline.py --storage-file /cases/2026-001/analysis/timeline.plaso \\
+  /cases/2026-001/evidence/disk.raw
+
+# Show information about the storage
+pinfo.py /cases/2026-001/analysis/timeline.plaso
+
+# Export a sorted dynamic timeline for a time window of interest
+psort.py -o dynamic -w /cases/2026-001/analysis/timeline.csv \\
+  /cases/2026-001/analysis/timeline.plaso "date > '2026-12-20 00:00:00' AND date < '2026-12-27 23:59:59'"
+
+# Narrow to specific hosts/users or keywords
+psort.py -o dynamic /cases/2026-001/analysis/timeline.plaso \\
+  "timestamp_desc CONTAINS 'Creation' AND message CONTAINS 'powershell'"
+
+# Quick look at event sources
+psort.py -o dynamic /cases/2026-001/analysis/timeline.plaso | awk -F, '{print $4}' | sort | uniq -c | sort -rn | head`,
+            `Süper zaman çizelgesi büyük olabilir (GB'larca); önce dar bir zaman aralığı ve ilgili kaynaklarla başlayın. Farklı sistemlerin saatlerini NTP kayıtlarıyla doğrulayın; saat dilimi farkını UTC'ye çevirerek yazın.`,
+            `Super timelines can be large (gigabytes); start with a narrow time window and relevant sources. Verify different systems' clocks with NTP records; convert timezone differences to UTC in the report.`
+          )
+        ]
+      ),
+      section(
+        "windows",
+        "monitor",
+        "Windows adli analizi: olay günlükleri, Sysmon, kayıt defteri ve yürütme izleri",
+        "Windows forensics: event logs, Sysmon, registry and execution artefacts",
+        [
+          p(
+            `Windows'ta bir saldırının izleri çoğunlukla birkaç yerde toplanır: Güvenlik günlüğü (oturum açma, ayrıcalık kullanımı, süreç oluşturma), Sistem günlüğü (servis kurulumu, sürücü), PowerShell operasyonel günlüğü (komut blokları), Sysmon (süreç, ağ, dosya, kayıt defteri olayları) ve uygulama günlükleri. Disk üzerinde ise Prefetch, Amcache, Shimcache, UserAssist, LNK/Jump List, RecentDocs, MFT ve '$UsnJrnl' gibi sanat eserleri hangi programların çalıştığını ve hangi dosyalara erişildiğini gösterir.`,
+            `On Windows evidence of an attack usually concentrates in several places: the Security log (logon, privilege use, process creation), System log (service installation, drivers), PowerShell operational log (script blocks), Sysmon (process, network, file, registry events) and application logs. On disk, artefacts such as Prefetch, Amcache, Shimcache, UserAssist, LNK/Jump Lists, RecentDocs, MFT and $UsnJrnl show which programs ran and which files were accessed.`
+          ),
+          table(
+            ["Kaynak", "Ne gösterir?", "Kritik olay / not"],
+            ["Source", "What it shows", "Key event / note"],
+            [
+              ["Security.evtx", "Oturum açma, yetki, süreç, hesap değişiklikleri", "4624, 4625, 4672, 4688, 4720, 4740"],
+              ["System.evtx", "Servis kurulumu, sürücü, sistem başlangıcı", "7045 (yeni servis), 7036, 1074"],
+              ["PowerShell Operational", "Komut blokları ve betik içeriği", "4103, 4104 (ScriptBlock), 400/403"],
+              ["Sysmon Operational", "Süreç, ağ, dosya, kayıt defteri, DNS", "1, 3, 11, 12/13, 22 (DNS)"],
+              ["Prefetch", "Çalıştırılan programlar ve sık kullanım", "C:\\Windows\\Prefetch\\*.pf (Win 10/11'de sınırlı)"],
+              ["Amcache / Shimcache", "Çalıştırılan veya görülen çalıştırılabilirler", "Kayıt defteri kovanları ve .hve dosyaları"],
+              ["UserAssist / LNK / Jump Lists", "Kullanıcı tarafından açılan program ve dosyalar", "ROT13 kodlu UserAssist, Recent klasörü"],
+              ["MFT / $UsnJrnl", "Dosya oluşturma, silme, yeniden adlandırma", "Timestomping ve anti-forensics tespiti"]
+            ],
+            [
+              ["Security.evtx", "Logon, privilege, process, account changes", "4624, 4625, 4672, 4688, 4720, 4740"],
+              ["System.evtx", "Service installation, driver, boot", "7045 (new service), 7036, 1074"],
+              ["PowerShell Operational", "Command blocks and script content", "4103, 4104 (ScriptBlock), 400/403"],
+              ["Sysmon Operational", "Process, network, file, registry, DNS", "1, 3, 11, 12/13, 22 (DNS)"],
+              ["Prefetch", "Programs executed and frequency", "C:\\Windows\\Prefetch\\*.pf (limited on Win 10/11)"],
+              ["Amcache / Shimcache", "Executables run or seen", "Registry hives and .hve files"],
+              ["UserAssist / LNK / Jump Lists", "Programs and files opened by the user", "ROT13-encoded UserAssist, Recent folder"],
+              ["MFT / $UsnJrnl", "File creation, deletion, rename", "Timestomping and anti-forensics detection"]
+            ]
+          ),
+          code(
+            "Windows olay günlüklerinden hızlı sorgular (PowerShell)",
+            "Quick queries from Windows event logs (PowerShell)",
+            `# Run on an analysis copy or exported .evtx with Get-WinEvent -Path
+$sec = "E:\\evidence\\live-HOST\\Security.evtx"
+$sys = "E:\\evidence\\live-HOST\\System.evtx"
+$ps  = "E:\\evidence\\live-HOST\\PowerShell-Operational.evtx"
+$sysmon = "E:\\evidence\\live-HOST\\Sysmon-Operational.evtx"
+
+# Failed and successful logons (4625 / 4624) with account and source IP
+Get-WinEvent -FilterHashtable @{Path=$sec; Id=4625,4624} -MaxEvents 200 |
+  Select-Object TimeCreated, Id, @{n='User';e={$_.Properties[5].Value}},
+  @{n='IP';e={$_.Properties[18].Value}}, @{n='LogonType';e={$_.Properties[8].Value}} |
+  Format-Table -AutoSize | Out-File E:\\evidence\\logons.txt
+
+# Newly installed services (7045): classic persistence indicator
+Get-WinEvent -FilterHashtable @{Path=$sys; Id=7045} -MaxEvents 100 |
+  Select-Object TimeCreated, @{n='Service';e={$_.Properties[0].Value}},
+  @{n='Image';e={$_.Properties[1].Value}} | Format-List
+
+# PowerShell script blocks (4104) containing download or encoded commands
+Get-WinEvent -FilterHashtable @{Path=$ps; Id=4104} -MaxEvents 500 |
+  Where-Object { $_.Message -match "DownloadString|FromBase64String|IEX|Invoke-WebRequest|enc" } |
+  Select-Object TimeCreated, Message | Format-List
+
+# Sysmon process creation (1) and network connection (3) events
+Get-WinEvent -FilterHashtable @{Path=$sysmon; Id=1,3} -MaxEvents 300 |
+  Select-Object TimeCreated, Id, Message | Out-File E:\\evidence\\sysmon-summary.txt
+
+# Process creation with command line from Security log (if 4688 auditing enabled)
+Get-WinEvent -FilterHashtable @{Path=$sec; Id=4688} -MaxEvents 300 |
+  Select-Object TimeCreated, @{n='NewProcess';e={$_.Properties[5].Value}},
+  @{n='Parent';e={$_.Properties[13].Value}}, @{n='CmdLine';e={$_.Properties[8].Value}} |
+  Format-List`,
+            `4688 olayında komut satırı yalnızca "Process Creation" denetim ilkesi ve "Include command line" seçeneği açıksa bulunur. Sysmon kurulu değilse bu olaylar yoktur; olay günlüğü kapsamını rapora yazın.`,
+            `Command line in event 4688 exists only if the "Process Creation" audit policy and "Include command line" option are enabled. If Sysmon was not installed those events do not exist; document log coverage in the report.`
+          ),
+          p(
+            `Kayıt defteri kovanları (SAM, SYSTEM, SOFTWARE, SECURITY, NTUSER.DAT, UsrClass.dat) çevrimdışı kopyalanıp analiz edilmelidir; canlı sistemde RegEdit ile açmak değişiklik yaratabilir. Autopsy veya RegRipper gibi araçlarla çalışan programlar, USB geçmişi, ağ profilleri, run anahtarları, servisler ve kullanıcı aktiviteleri çıkarılabilir. Zaman damgası değiştirme (timestomping) tespiti için MFT'deki STANDARD_INFORMATION ile FILE_NAME zamanlarını karşılaştırın.`,
+            `Copy registry hives (SAM, SYSTEM, SOFTWARE, SECURITY, NTUSER.DAT, UsrClass.dat) offline before analysis; opening them with RegEdit on a live system can modify them. Tools such as Autopsy or RegRipper extract executed programs, USB history, network profiles, Run keys, services and user activity. To detect timestomping, compare the $STANDARD_INFORMATION and $FILE_NAME timestamps in the MFT.`
+          )
+        ]
+      ),
+      section(
+        "linux",
+        "terminal",
+        "Linux adli analizi: günlükler, kalıcılık noktaları ve kök neden izleri",
+        "Linux forensics: logs, persistence points and root-cause traces",
+        [
+          p(
+            `Linux'ta olay izleri dağınıktır ve saldırganlar tarafından kolayca değiştirilebilir: /var/log altındaki günlükler, systemd journal, auditd kayıtları, kullanıcı geçmişleri, SSH anahtarları, cron/timer tanımları, systemd servisleri, çekirdek modülleri ve paket yöneticisi kayıtları. Çalışan bir sistemde önce uçucu veriyi alın; disk imajından inceleme yaparken günlük dosyalarının dönüştürüldüğünü (rotated) ve saldırgan tarafından temizlenmiş olabileceğini unutmayın.`,
+            `On Linux evidence is scattered and easy for attackers to alter: logs under /var/log, the systemd journal, auditd records, user histories, SSH keys, cron/timer definitions, systemd services, kernel modules and package-manager records. On a live system capture volatile data first; when examining a disk image remember that log files may be rotated or cleared by the attacker.`
+          ),
+          table(
+            ["Sanat eseri", "Yol / komut", "Ne gösterir?"],
+            ["Artefact", "Path / command", "What it shows"],
+            [
+              ["Kimlik doğrulama", "/var/log/auth.log, /var/log/secure, journalctl _COMM=sshd", "Başarılı/başarısız girişler, sudo kullanımı"],
+              ["Komut geçmişi", "~/.bash_history, ~/.zsh_history", "Çalıştırılan komutlar (silinebilir, güvenilmez)"],
+              ["SSH anahtarları", "~/.ssh/authorized_keys, /root/.ssh/", "Kalıcı erişim için eklenen anahtarlar"],
+              ["Cron / timers", "crontab -l, /etc/cron.*, systemctl list-timers", "Zamanlanmış kalıcılık"],
+              ["Systemd servisleri", "/etc/systemd/system/*.service", "Değiştirilmiş veya yeni servisler"],
+              ["Çekirdek modülleri", "lsmod, /proc/modules, /etc/modules", "Şüpheli rootkit veya sürücü"],
+              ["Dinamik bağlayıcı", "/etc/ld.so.preload", "Kütüphane enjeksiyonu"],
+              ["Paket bütünlüğü", "rpm -Va, debsums, dpkg -V", "Değiştirilmiş sistem dosyaları"],
+              ["SUID/SGID", "find / -perm -4000 -o -perm -2000 2>/dev/null", "Yetki yükseltme için bırakılan binary"],
+              ["Konuk sistem", "systemd-nspawn, docker, lxc", "Konteyner içi kalıcılık veya kaçış"],
+              ["Denetim kaydı", "ausearch -i -ts today, /var/log/audit/audit.log", "Dosya erişimi, execve, kullanıcı değişikliği"]
+            ],
+            [
+              ["Authentication", "/var/log/auth.log, /var/log/secure, journalctl _COMM=sshd", "Successful/failed logins, sudo use"],
+              ["Command history", "~/.bash_history, ~/.zsh_history", "Executed commands (may be cleared, unreliable)"],
+              ["SSH keys", "~/.ssh/authorized_keys, /root/.ssh/", "Keys added for persistent access"],
+              ["Cron / timers", "crontab -l, /etc/cron.*, systemctl list-timers", "Scheduled persistence"],
+              ["Systemd services", "/etc/systemd/system/*.service", "Modified or new services"],
+              ["Kernel modules", "lsmod, /proc/modules, /etc/modules", "Suspicious rootkit or driver"],
+              ["Dynamic linker", "/etc/ld.so.preload", "Library injection"],
+              ["Package integrity", "rpm -Va, debsums, dpkg -V", "Modified system files"],
+              ["SUID/SGID", "find / -perm -4000 -o -perm -2000 2>/dev/null", "Binaries left for privilege escalation"],
+              ["Guest systems", "systemd-nspawn, docker, lxc", "Persistence inside containers or escape"],
+              ["Audit records", "ausearch -i -ts today, /var/log/audit/audit.log", "File access, execve, user changes"]
+            ]
+          ),
+          code(
+            "Linux imajında/çalışma kopyasında kalıcılık ve giriş izi arama",
+            "Searching for persistence and access traces in a Linux image/working copy",
+            `# Mount the image read-only at /mnt/evidence, or work on an extracted rootfs copy.
+ROOT=/mnt/evidence
+
+# 1) Authentication and sudo activity
+grep -Ei "Accepted|Failed password|sudo:|session opened|new session" \\
+  "$ROOT/var/log/auth.log" 2>/dev/null | tail -n 100
+if [ -d "$ROOT/var/log/journal" ]; then
+  journalctl --directory="$ROOT/var/log/journal" -p notice -n 200 --no-pager 2>/dev/null
+fi
+
+# 2) Cron, timers and systemd units added recently
+find "$ROOT/etc/cron.d" "$ROOT/etc/cron.daily" "$ROOT/var/spool/cron" -type f \\
+  -printf "%TY-%Tm-%Td %TH:%TM %p\\n" 2>/dev/null | sort
+grep -RIn --include="*.service" --include="*.timer" "ExecStart=" "$ROOT/etc/systemd/system" 2>/dev/null
+
+# 3) SSH authorised keys for every user
+find "$ROOT/home" "$ROOT/root" -path "*/.ssh/authorized_keys" -type f \\
+  -exec sh -c 'echo "--- $1"; cat "$1"' _ {} \\; 2>/dev/null
+
+# 4) Suspicious preload, modules and SUID binaries
+cat "$ROOT/etc/ld.so.preload" 2>/dev/null
+find "$ROOT" -perm -4000 -type f -printf "%TY-%Tm-%Td %p\\n" 2>/dev/null | sort
+
+# 5) Recently modified files under /etc, /usr/local, /tmp (exclude proc/sys)
+find "$ROOT/etc" "$ROOT/usr/local" "$ROOT/tmp" -xdev -type f -mtime -30 \\
+  -printf "%TY-%Tm-%Td %TH:%TM %p\\n" 2>/dev/null | sort | tail -n 100
+
+# 6) Package integrity (if dpkg/rpm database is present)
+chroot "$ROOT" dpkg -V 2>/dev/null | head -n 50 || true
+chroot "$ROOT" rpm -Va 2>/dev/null | head -n 50 || true
+
+# 7) User shell histories and sudoers
+find "$ROOT/home" "$ROOT/root" -name ".*history" -type f -exec ls -l {} \\; 2>/dev/null
+cat "$ROOT/etc/sudoers" 2>/dev/null | grep -v '^#' | grep -v '^$'`,
+            `Bu komutlar imajı değiştirmez; ancak chroot komutları bazı dağıtımlarda geçici dosya oluşturabilir. Mümkünse chroot yerine çalışma kopyası üzerinde çalışın. Zaman damgaları güvenilmezse (timestomping) MFT'/inode ctime/birth time ile karşılaştırın.`,
+            `These commands do not modify the image, but chroot commands can create temporary files on some distributions. Work on a copy where possible. If timestamps are untrustworthy (timestomping), compare with inode ctime/birth time.`
+          ),
+          callout(
+            "warn",
+            "Günlüklerin yokluğu kanıt değildir",
+            "Absence of logs is not proof",
+            `Bir günlükte kayıt olmaması “olay olmadı” anlamına gelmez; günlük döngüsü, saldırganın temizlemesi, auditd'nin kapalı olması veya saat kayması kaydı yok edebilir. Raporunuzda hangi günlüklerin mevcut olduğunu, hangi aralığı kapsadığını ve hangi verilerin eksik olduğunu açıkça yazın.`,
+            `A missing log entry does not mean "nothing happened"; log rotation, attacker cleanup, disabled auditd or clock skew can remove records. The report must clearly state which logs exist, which period they cover and which data is missing.`
+          )
+        ]
+      ),
+      section(
+        "ag-analiz",
+        "network",
+        "Ağ adli incelemesi: PCAP, günlükler, DNS ve korelasyon",
+        "Network forensics: PCAP, logs, DNS and correlation",
+        [
+          p(
+            `Ağ incelemesi, uç nokta incelemesini destekler ve bazen tek görünürlük kaynağıdır: firewall/NAT logları, proxy erişim kayıtları, DNS sorguları, DHCP lease'leri, VPN oturumları, IDS alarmları ve paket yakalamaları. PCAP varsa Wireshark/tshark ile akışları, DNS/HTTP/TLS'yi ve dosya çıkarımını inceleyin; yoksa mevcut günlüklerden IP-MAC-kullanıcı-zaman korelasyonu kurun.`,
+            `Network examination supports endpoint analysis and is sometimes the only source of visibility: firewall/NAT logs, proxy access records, DNS queries, DHCP leases, VPN sessions, IDS alerts and packet captures. If PCAP exists, inspect flows, DNS/HTTP/TLS and file extraction with Wireshark/tshark; if not, correlate IP-MAC-user-time from existing logs.`
+          ),
+          code(
+            "PCAP ve ağ günlüklerini incelemek için temel komutlar",
+            "Basic commands to examine PCAP and network logs",
+            `# Capture metadata
+capinfos capture.pcap
+tshark -r capture.pcap -q -z io,phs | head -n 40
+tshark -r capture.pcap -q -z conv,tcp | head -n 40
+
+# HTTP requests and DNS queries
+tshark -r capture.pcap -Y "http.request" -T fields \\
+  -e frame.time_utc -e ip.src -e ip.dst -e http.host -e http.request.method -e http.request.uri | head -n 50
+tshark -r capture.pcap -Y "dns.flags.response == 0" -T fields \\
+  -e frame.time_utc -e ip.src -e dns.qry.name | head -n 50
+
+# TLS SNI and DNS answers for IOC hunting
+tshark -r capture.pcap -Y "tls.handshake.extensions_server_name" -T fields \\
+  -e frame.time_utc -e ip.src -e ip.dst -e tls.handshake.extensions_server_name | sort -u | head -n 60
+
+# Extract transferred files to a working folder (review before opening!)
+mkdir -p /cases/2026-001/exports/http-objects
+tshark -r capture.pcap --export-objects http,/cases/2026-001/exports/http-objects -q
+
+# Zeek logs from the same PCAP
+mkdir -p /cases/2026-001/analysis/zeek && cd /cases/2026-001/analysis/zeek
+zeek -r /cases/2026-001/evidence/capture.pcap local
+ls -lh *.log
+cat dns.log | zeek-cut query answers | sort | uniq -c | sort -rn | head -n 30` ,
+            `PCAP dosyaları kişisel veri ve parola içerebilir; şifreli olarak saklayın ve paylaşmadan önce gizlilik kontrolü yapın. HTTP çıkarımından elde edilen dosyaları ana makinede açmayın; izole VM'de ve gerekiyorsa tersine mühendislik laboratuvarında inceleyin.`,
+            `PCAP files can contain personal data and passwords; store them encrypted and perform a privacy review before sharing. Never open files extracted from HTTP on the host; examine them in an isolated VM and, if needed, in a reverse engineering lab.`
+          ),
+          p(
+            `IP-MAC-kullanıcı eşlemesi ağ incelemesinin bel kemiğidir: DHCP lease kaydı hangi MAC'e hangi IP'yi ne zaman verdiğini, switch MAC tablosu hangi porttan geldiğini, firewall/NAT logu iç IP'nin hangi dış bağlantıyı yaptığını, kimlik doğrulama logları hangi kullanıcının o MAC/IP'yi kullandığını gösterir. Saldırganlar MAC değiştirebilir, VPN/proxy kullanabilir veya saatleri kaydırabilir; bu yüzden tek bir kaynağa güvenmek yerine birden fazla kaynağı çapraz doğrulayın.`,
+            `IP-MAC-user mapping is the backbone of network forensics: DHCP lease records show which MAC received which IP and when, the switch MAC table shows the port, firewall/NAT logs link an internal IP to external connections and authentication logs link a user to that MAC/IP. Attackers can spoof MACs, use VPNs/proxies or shift clocks, so cross-validate multiple sources instead of trusting one.`
+          )
+        ]
+      ),
+      section(
+        "mobil-bulut",
+        "smartphone",
+        "Mobil, bulut ve e-posta incelemesi: sınırlar ve yetkiler",
+        "Mobile, cloud and email examination: limits and authority",
+        [
+          p(
+            `Telefon ve tabletlerde modern şifreleme, ekran kilidi ve uzaktan silme nedeniyle inceleme masaüstünden daha karmaşıktır. Android'de mantıksal yedek (adb backup, üretici araçları), dosya sistemi erişimi (root'lu cihaz), tam fiziksel imaj (özel araçlar) veya bulut hesabı yedeği seçenekleri vardır. iOS'ta şifreli iTunes/Finder yedeği ve kısıtlı araçlar kullanılır. Yetkisiz erişim, cihaz sahibinin rızası ve KVKK/GDPR uyumu belirleyicidir.`,
+            `Phones and tablets are harder to examine than desktops due to modern encryption, screen locks and remote wipe. On Android there are logical backup (adb backup, vendor tools), filesystem access (rooted device), full physical image (specialist tools) or cloud account backup options. On iOS encrypted iTunes/Finder backups and limited tools are used. Unauthorised access, owner consent and GDPR/KVKK compliance are decisive.`
+          ),
+          table(
+            ["Ortam", "Yaklaşım", "Sınırlama"],
+            ["Environment", "Approach", "Limitation"],
+            [
+              ["Android (kilitli, root yok)", "Mantıksal yedek, hesap etkinliği, ekran görüntüsü", "Uygulama verileri şifreli, adb backup kısıtlı"],
+              ["Android (root/organizasyon)", "Tam dosya sistemi veya fiziksel imaj", "Bootloader kilidi, şifreleme, araç uyumluluğu"],
+              ["iOS", "Şifreli yerel yedek, iCloud yedeği, kısıtlı araçlar", "Passcode, Secure Enclave, iCloud 2FA"],
+              ["E-posta", "Başlıklar, SPF/DKIM/DMARC, eklerin hash'i, alıcı listesi", "Sahte gönderici, ek şifreleme, silinmiş klasörler"],
+              ["Bulut (M365/Workspace)", "Denetim günlükleri, oturum açma, paylaşım, eDiscovery", "Saklama süresi, yetki, silme, bölgesel yasa"],
+              ["Sosyal medya / SaaS", "Dışa aktarma, API/denetim kaydı", "Platform saklama süresi ve işbirliği şartları"]
+            ],
+            [
+              ["Android (locked, no root)", "Logical backup, account activity, screenshots", "App data encrypted, adb backup restricted"],
+              ["Android (rooted/organisational)", "Full filesystem or physical image", "Bootloader lock, encryption, tool compatibility"],
+              ["iOS", "Encrypted local backup, iCloud backup, limited tools", "Passcode, Secure Enclave, iCloud 2FA"],
+              ["Email", "Headers, SPF/DKIM/DMARC, attachment hashes, recipient list", "Spoofed sender, encrypted attachments, deleted folders"],
+              ["Cloud (M365/Workspace)", "Audit logs, sign-ins, sharing, eDiscovery", "Retention, authority, deletion, regional law"],
+              ["Social media / SaaS", "Export, API/audit record", "Platform retention and cooperation terms"]
+            ]
+          ),
+          code(
+            "E-posta başlığı ve ek inceleme örneği",
+            "Email header and attachment examination example",
+            `# Save the raw email as .eml without altering it, then hash it.
+sha256sum message.eml
+
+# Show authentication and routing headers
+grep -Ei "^(Received|Authentication-Results|DKIM-Signature|SPF|From|Reply-To|Return-Path|Message-ID|Date|Subject):" message.eml
+
+# Extract attachments with munpack/ripmime (write to a working folder)
+mkdir -p /cases/2026-001/working/mail
+ripmime -i message.eml -d /cases/2026-001/working/mail 2>/dev/null || true
+find /cases/2026-001/working/mail -type f -exec file {} \\;
+find /cases/2026-001/working/mail -type f -exec sha256sum {} + > /cases/2026-001/logs/mail-attachments-sha256.txt
+
+# Parse with Python's email library for a structured summary
+python3 - <<'PY'
+import email, hashlib
+from email import policy
+msg = email.message_from_binary_file(open("message.eml","rb"), policy=policy.default)
+print("From:", msg["From"])
+print("Reply-To:", msg["Reply-To"])
+print("Subject:", msg["Subject"])
+print("Message-ID:", msg["Message-ID"])
+for part in msg.walk():
+    if part.get_content_disposition() == "attachment":
+        data = part.get_payload(decode=True) or b""
+        print("Attachment:", part.get_filename(), len(data), hashlib.sha256(data).hexdigest())
+PY`,
+            `E-postadaki görünen "From" adresi sahtelenebilir; Return-Path, Received zinciri ve Authentication-Results başlıklarını birlikte değerlendirin. Ekleri açmadan önce izole VM'de tarayın.`,
+            `The visible "From" address can be spoofed; evaluate Return-Path, the Received chain and Authentication-Results together. Scan attachments in an isolated VM before opening.`
+          )
+        ]
+      ),
+      section(
+        "rapor",
+        "file-text",
+        "Zaman çizelgesi, bulgu doğrulama ve adli rapor",
+        "Timeline, finding verification and the forensic report",
+        [
+          p(
+            `İyi bir adli rapor, teknik kanıtı hukuki ve operasyonel karar vericilerin anlayacağı dile çevirir. Raporun yapısı genellikle şöyledir: yönetici özeti, yetki kapsamı ve sınırlamalar, metodoloji ve araçlar, olay zaman çizelgesi, bulgular (her biri kanıt referansı ve güven düzeyiyle), etkilenen varlıklar, IOC listesi, sonuç ve öneriler, ekler (hash listesi, zincir kaydı, komut günlüğü). Bulguları abartmayın; “kanıtlanmış”, “kuvvetle muhtemel”, “doğrulanamadı” gibi güven seviyeleri kullanın.`,
+            `A good forensic report translates technical evidence into language legal and operational decision-makers understand. Its structure is usually: executive summary, authority/scope and limitations, methodology and tools, incident timeline, findings (each with an evidence reference and confidence level), affected assets, IOC list, conclusions and recommendations, appendices (hash list, chain of custody, command log). Do not overstate findings; use confidence levels such as "confirmed", "highly likely" and "unverified".`
+          ),
+          steps([
+            [`Kapsam ve soruları yazın: hangi sistemler, hangi zaman aralığı, hangi yetkiyle?`, `Write scope and questions: which systems, which time window, under what authority?`],
+            [`Kanıt bütünlüğünü belgeleyin: hash listesi, zincir kaydı, saat dilimi ve NTP durumu.`, `Document evidence integrity: hash list, chain of custody, timezone and NTP status.`],
+            [`Zaman çizelgesini UTC olarak oluşturun; kilit olayları (ilk erişim, kalıcılık, yatay hareket, sızıntı) işaretleyin.`, `Build the timeline in UTC; mark key events (initial access, persistence, lateral movement, exfiltration).`],
+            [`Her bulguyu en az bir bağımsız kaynakla doğrulayın (disk + günlük + ağ + bellek).`, `Verify each finding with at least one independent source (disk + log + network + memory).`],
+            [`IOC'leri ve MITRE ATT&CK eşlemelerini ekleyin; tespit için hangi kuralların ekleneceğini yazın.`, `Add IOCs and MITRE ATT&CK mappings; state which detection rules should be added.`],
+            [`Raporu ikinci bir uzman tarafından gözden geçirtin ve hassas verileri gereksiz paylaşmayın.`, `Have a second expert review the report and avoid sharing sensitive data unnecessarily.`]
+          ]),
+          table(
+            ["Bölüm", "İçerik", "Hedef kitle"],
+            ["Section", "Content", "Audience"],
+            [
+              ["Yönetici özeti", "Ne oldu, etki, öneri; 1 sayfa, teknik terim minimum", "Yönetim, hukuk"],
+              ["Kapsam ve yetki", "İncelenen sistemler, sınırlamalar, izin belgesi", "Hukuk, denetim"],
+              ["Metodoloji", "Araçlar/sürümler, imaj ve hash, analiz adımları", "Teknik ekip, karşı taraf"],
+              ["Zaman çizelgesi", "UTC olay listesi, kaynak referansları", "Teknik ekip, hukuk"],
+              ["Bulgular", "Kanıt, yorum, güven düzeyi, alternatif açıklama", "Karar vericiler"],
+              ["Öneriler", "Kısa/orta/uzun vadeli düzeltmeler, tespit kuralları", "Operasyon, yönetim"],
+              ["Ekler", "Hash listesi, zincir kaydı, komut günlüğü, ekran görüntüleri", "Denetim, mahkeme"]
+            ],
+            [
+              ["Executive summary", "What happened, impact, recommendations; 1 page, minimal jargon", "Management, legal"],
+              ["Scope and authority", "Systems examined, limitations, authorisation document", "Legal, audit"],
+              ["Methodology", "Tools/versions, imaging and hashing, analysis steps", "Technical team, opposing party"],
+              ["Timeline", "UTC event list with source references", "Technical team, legal"],
+              ["Findings", "Evidence, interpretation, confidence, alternative explanation", "Decision makers"],
+              ["Recommendations", "Short/medium/long-term fixes, detection rules", "Operations, management"],
+              ["Appendices", "Hash list, chain of custody, command log, screenshots", "Audit, court"]
+            ]
+          ),
+          callout(
+            "warn",
+            "Rapor gizliliği ve saklama",
+            "Report confidentiality and retention",
+            `Rapor ve ekleri kişisel/ticari sırlar içerir; yalnızca yetkili kişilerle paylaşın, şifreli saklayın ve saklama süresini önceden belirleyin. Bir davada delil olarak kullanılacaksa orijinal imajların ve hash kayıtlarının değiştirilemez biçimde saklanması gerekir.`,
+            `The report and appendices contain personal/commercial secrets; share only with authorised people, store encrypted and define retention up front. If used as evidence in a case, the original images and hash records must be preserved tamper-evidently.`
+          )
+        ]
+      ),
+      section(
+        "sorun-giderme",
+        "alert-circle",
+        "Sorun giderme, yaygın hatalar ve kalite kontrol listesi",
+        "Troubleshooting, common mistakes and a quality checklist",
+        [
+          p(
+            `Adli incelemede en pahalı hatalar teknik araç hatasından değil, süreç hatasından kaynaklanır: orijinal diske yazmak, hash almamak, yanlış saat dilimi kullanmak, kanıtı bir kez kopyalayıp yedeğini tutmamak, analiz makinesinde örnek çalıştırmak, bulguyu ikinci bir kaynakla doğrulamadan rapora yazmak. Aşağıdaki tablo sık karşılaşılan teknik sorunları ve kontrolleri özetler.`,
+            `In forensic investigations the costliest mistakes come from process, not tool failure: writing to the original disk, not hashing, using the wrong timezone, keeping only one copy of evidence, running a sample on the analysis host, writing a finding into the report without a second-source verification. The table below summarises common technical problems and checks.`
+          ),
+          table(
+            ["Belirti / hata", "Olası neden", "Çözüm / önlem"],
+            ["Symptom / mistake", "Likely cause", "Fix / prevention"],
+            [
+              ["İmaj hash'i kaynakla uyuşmuyor", "Okuma hatası, write blocker arızası, disk bozulması", "İmajı tekrarlayın, kaynak diski write blocker ile tekrar okuyun, logları inceleyin"],
+              ["Write blocker cihazı görmüyor", "Kablo, güç, sürücü veya uyumsuz adaptör", "Farklı port/kablo, write blocker durum LED'i, dmesg/lsblk"],
+              ["İmaj bağlanmıyor", "Yanlış offset, bozuk dosya sistemi, LUKS/XFS", "mmls ile offset, fsstat, noload, şifreliyse kurtarma anahtarı"],
+              ["Volatility plugin hata veriyor", "Sembol tablosu yok/yanlış sürüm", "Sembolleri indir, VOLATILITY_SYMBOLS_PATH ayarla, doğru OS profilini seç"],
+              ["Plaso çok yavaş/çok büyük", "Tüm disk ve tüm modüller", "Zaman aralığı ve dosya türü filtresi, parçalı çalışma"],
+              ["Günlüklerde boşluk", "Döngü, silme, NTP kayması, saat dilimi", "Diğer kaynaklarla korelasyon, UTC'ye çevirme, eksikliği raporda belirtme"],
+              ["Şifreli disk okunamıyor", "BitLocker/LUKS/FileVault", "Kurtarma anahtarı, bellekten anahtar, sahip/IT ile yetkili iletişim"],
+              ["Örnek analiz makinesini etkiledi", "İzolasyon eksikliği", "VM anlık görüntüsüne dön, ağı kes, makineyi yeniden kur, olayı raporla"]
+            ],
+            [
+              ["Image hash does not match source", "Read error, write blocker fault, disk failure", "Repeat imaging, re-read source behind write blocker, inspect logs"],
+              ["Write blocker does not detect device", "Cable, power, driver or incompatible adapter", "Different port/cable, write blocker LED, dmesg/lsblk"],
+              ["Image will not mount", "Wrong offset, corrupt filesystem, LUKS/XFS", "mmls offset, fsstat, noload, recovery key if encrypted"],
+              ["Volatility plugin fails", "Missing/wrong symbol table", "Download symbols, set VOLATILITY_SYMBOLS_PATH, select correct OS profile"],
+              ["Plaso too slow/large", "Whole disk and all modules", "Time range and file-type filters, chunked processing"],
+              ["Gaps in logs", "Rotation, deletion, NTP skew, timezone", "Correlate other sources, convert to UTC, state gaps in report"],
+              ["Encrypted disk unreadable", "BitLocker/LUKS/FileVault", "Recovery key, key from memory, authorised contact with owner/IT"],
+              ["Sample compromised analysis host", "Isolation failure", "Restore VM snapshot, disconnect network, rebuild host, report the incident"]
+            ]
+          ),
+          checklist([
+            [`Yetki belgesi, kapsam ve iletişim listesi vaka klasöründe.`, `Authorisation, scope and contact list are in the case folder.`],
+            [`Orijinal kanıt write blocker arkasında; hash kaynak ve imaj için eşleşiyor.`, `Original evidence is behind a write blocker; source and image hashes match.`],
+            [`En az iki kopya (çalışma + yedek) ve şifreli depolama mevcut.`, `At least two copies (working + backup) and encrypted storage exist.`],
+            [`Saat dilimi, NTP durumu ve UTC dönüşümü kaydedildi.`, `Timezone, NTP status and UTC conversion are recorded.`],
+            [`Uçucu veri (RAM, bağlantılar, süreçler) kapatmadan önce alındı.`, `Volatile data (RAM, connections, processes) was captured before shutdown.`],
+            [`Her bulgu en az iki bağımsız kaynakla doğrulandı ve kanıt referansı verildi.`, `Every finding was verified by at least two independent sources and has an evidence reference.`],
+            [`Rapor; kapsam, metodoloji, sınırlamalar, zaman çizelgesi, bulgular, IOC ve önerileri içeriyor.`, `The report contains scope, methodology, limitations, timeline, findings, IOCs and recommendations.`],
+            [`Hassas veriler şifreli saklanıyor; paylaşım yetkili kişilerle sınırlı.`, `Sensitive data is stored encrypted; sharing is limited to authorised people.`]
+          ])
+        ]
+      ),
+      section(
+        "video-resources",
+        "clapperboard",
+        "Videolu kaynaklar ve rehberler",
+        "Video sources and guides",
+        [
+          p(
+            `Aşağıdaki iki ana video DFIR alanını iki dilde ele alır: ilki İngilizce olarak olay müdahalesi yaşam döngüsünü, delil toplamayı, disk ve bellek incelemesini uygulamalı gösterir; ikincisi Türkçe olarak adli bilişime giriş yapar. Ek videolarda İngilizce olarak Volatility 3 ile bellek analizi, Türkçe olarak Autopsy aracının temel bileşenleri anlatılır. Videolardaki araç sürümleri ve arayüzleri değişebilir; resmi belgeleri esas alın.`,
+            `The two main videos cover DFIR in two languages: the first demonstrates the incident response lifecycle, evidence collection, disk and memory examination in English; the second introduces digital forensics in Turkish. The extras show memory analysis with Volatility 3 in English and the basic components of Autopsy in Turkish. Tool versions and UIs vary; rely on official documentation.`
+          ),
+          videos("", "", "", "", [
+            video(
+              "QEgcS4hheZA",
+              "Introduction to DFIR | Digital Forensics & IR | Complete SOC Analyst | SOC Challenge | Day-15",
+              "Introduction to DFIR | Digital Forensics & IR | Complete SOC Analyst | SOC Challenge | Day-15",
+              "Rajneesh Gupta (İngilizce)",
+              "Rajneesh Gupta (English)",
+              "Olay müdahalesi yaşam döngüsü, delil toplama, Windows/Linux/bellek/ağ incelemesi ve raporlamayı FTK Imager ve Volatility laboratuvarlarıyla anlatır.",
+              "Covers the incident response lifecycle, evidence collection, Windows/Linux/memory/network forensics and reporting with FTK Imager and Volatility labs."
+            ),
+            video(
+              "tVHLU_sp4sM",
+              "Adli Bilişim-Birinci Bölüm",
+              "Adli Bilişim-Birinci Bölüm",
+              "Murat YILDIRIMOGLU (Türkçe)",
+              "Murat YILDIRIMOGLU (Turkish)",
+              "Adli bilişimin temel kavramlarını, delil türlerini ve dijital inceleme sürecine girişi Türkçe olarak ele alır.",
+              "Introduces core digital forensics concepts, evidence types and the investigation process in Turkish."
+            )
+          ]),
+          videos(
+            "Ek videolar",
+            "Extra videos",
+            `İki ek kaynak: ilki İngilizce olarak Volatility 3 kurulumu, süreç listesi, ağ bağlantıları, bellekten dosya çıkarma ve kayıt defteri incelemesini gösterir; ikincisi Türkçe olarak Autopsy programının temel bileşenlerini ve adli analizde kullanımını anlatır.`,
+            `Two extras: the first shows Volatility 3 setup, process listing, network connections, file extraction from memory and registry examination in English; the second explains the basic components of Autopsy and its use in forensic analysis in Turkish.`,
+            [
+              video(
+                "Uk3DEgY5Ue8",
+                "Introduction to Memory Forensics with Volatility 3",
+                "Introduction to Memory Forensics with Volatility 3",
+                "DFIRScience (İngilizce)",
+                "DFIRScience (English)",
+                "Volatility 3 kurulumu, windows.info, pslist, handles, dumpfile, cmdline ve temel kayıt defteri analizi komutlarını gösterir.",
+                "Demonstrates Volatility 3 setup, windows.info, pslist, handles, dumpfile, cmdline and basic registry analysis."
+              ),
+              video(
+                "QbPkYn5DKlI",
+                "Autopsy Programının Araçları Nedir? Ne İşe Yarar? 3. video",
+                "Autopsy Programının Araçları Nedir? Ne İşe Yarar? 3. video",
+                "DeneyZeka (Türkçe)",
+                "DeneyZeka (Turkish)",
+                "Adli bilişimde kullanılan açık kaynak Autopsy programının temel bileşenlerini ve işlevlerini Türkçe anlatır.",
+                "Explains the basic components and functions of the open-source Autopsy tool used in digital forensics in Turkish."
+              )
+            ]
+          )
+        ]
+      ),
+      section(
+        "additional-resources",
+        "link",
+        "Ek kaynaklar ve güvenilir bağlantılar",
+        "Extra resources and trusted links",
+        [
+          p(
+            `Aşağıdaki sekiz resmi kaynak; adli inceleme süreci, olay müdahalesi, disk/bellek analizi ve günlükleme konularında birincil başvuru kaynağınızdır. Araçları resmi kaynaklardan indirin, sürüm ve hash değerlerini doğrulayın; eski sürüm araçlarla üretilen çıktıların uyumluluğunu test edin.`,
+            `The eight official resources below are your primary references for the forensic process, incident response, disk/memory analysis and logging. Download tools from official sources, verify versions and hashes, and test compatibility of outputs produced by older tool versions.`
+          ),
+          links("", "", [
+            ext("https://csrc.nist.gov/pubs/sp/800/86/final", "NIST SP 800-86: Guide to Integrating Forensic Techniques", "Adli inceleme sürecinin resmi çerçevesi: toplama, inceleme, analiz, raporlama.", "Official framework for the forensic process: collection, examination, analysis and reporting."),
+            ext("https://csrc.nist.gov/pubs/sp/800/61/r2/final", "NIST SP 800-61: Incident Handling Guide", "Olay müdahalesi yaşam döngüsü, hazırlık, tespit, sınırlama ve kurtarma.", "Incident response lifecycle, preparation, detection, containment and recovery."),
+            ext("https://www.sleuthkit.org/", "The Sleuth Kit", "Disk ve dosya sistemi analizi için açık kaynak komut satırı araçları.", "Open-source command-line tools for disk and filesystem analysis."),
+            ext("https://www.autopsy.com/", "Autopsy", "Sleuth Kit tabanlı grafik adli analiz platformu.", "Graphical forensic platform built on Sleuth Kit."),
+            ext("https://github.com/volatilityfoundation/volatility3", "Volatility 3", "Bellek imajı analizi çerçevesi ve plugin deposu.", "Memory image analysis framework and plugin repository."),
+            ext("https://plaso.readthedocs.io/en/latest/", "Plaso Documentation", "Süper zaman çizelgesi oluşturma ve filtreleme belgeleri.", "Super timeline creation and filtering documentation."),
+            ext("https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon", "Microsoft Sysmon", "Windows süreç, ağ, dosya ve kayıt defteri olaylarını günlüğe yazan araç.", "Windows tool that logs process, network, file and registry events."),
+            ext("https://docs.velociraptor.app/", "Velociraptor Documentation", "Uç nokta adli incelemesi ve olay müdahalesi için sorgulama/izleme platformu.", "Endpoint forensics and incident response query/monitoring platform.")
+          ])
+        ]
+      )
+    ]
+  };
+
+  LP.data.addArticles([
+    guideNetworkLab,
+    guideForensics
+  ]);
+})();
