@@ -8,7 +8,7 @@
 
 **Prefer Turkish?** Click the **Türkçe README** button above or open [README.tr.md](README.tr.md).
 
-PickFOSS is an independent guide to open source and free software, covering Linux distributions, custom ROMs and open-source apps. It speaks English and Turkish. Right now it covers 816 hand picked apps, 60 Linux distros with 60 installation guides, 18 software categories, 38 in-depth guides, a Linux chooser with a 12 question quick quiz and a 22 question detailed one, and a Mobile section with 16 custom ROMs, 324 supported phones, 728 open-source mobile apps in 12 categories and a 15 question ROM chooser. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
+PickFOSS is an independent guide to open source and free software, covering Linux distributions, custom ROMs and open-source apps. It speaks English and Turkish. Right now it covers 816 hand picked apps, 60 Linux distros with 60 installation guides, 18 software categories, 44 in-depth guides, a Linux chooser with a 12 question quick quiz and a 22 question detailed one, and a Mobile section with 16 custom ROMs, 324 supported phones, 728 open-source mobile apps in 12 categories and a 15 question ROM chooser. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
 
 The site is hosted on GitHub Pages and it's fully static. Every push to `main` rebuilds it, checks the output and deploys. Add a guide, an app or a distro and it gets its own prerendered page, sitemap entry, RSS item and schema.org data on the next build.
 
@@ -30,8 +30,8 @@ The site is hosted on GitHub Pages and it's fully static. Every push to `main` r
 | Linux chooser questions | 12 quick or 22 detailed |
 | ROM chooser questions | 15 |
 | Languages | 2 (English at `/` and Turkish under `/tr/`) |
-| Indexable prerendered URLs | 4.184 (2.092 routes × 2 languages) |
-| Generated HTML pages | 4.185 (4.184 indexable pages plus `/404.html`) |
+| Indexable prerendered URLs | 4.196 (2.098 routes × 2 languages) |
+| Generated HTML pages | 4.197 (4.196 indexable pages plus `/404.html`) |
 | Legacy redirect pages | 12 |
 
 ## Site tour
@@ -108,7 +108,7 @@ Turkish category pages use the same English slug under `/tr/`, for example `/tr/
 
 - **Prerendering:** every URL is written as complete HTML at build time. Search engines see all the content without running JavaScript. It looks the same in the browser. CSS, fonts, theme and markup don't change.
 - **Clean URLs:** normal pages have no query strings (`/apps/firefox/`, `/categories/`). English lives at the root and Turkish under `/tr/`. Every path segment and slug stays English in both languages.
-- **SEO:** unique titles and meta descriptions, self referencing canonicals, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with offers and Article), `robots.txt`, a 4.184 URL `sitemap.xml`, bilingual RSS feeds and `llms.txt`.
+- **SEO:** unique titles and meta descriptions, self referencing canonicals, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with offers and Article), `robots.txt`, a 4.196 URL `sitemap.xml`, bilingual RSS feeds and `llms.txt`.
 - **Mobile section:** 16 custom ROMs with real screenshots and credits, 324 phones with brand icons and filters, 728 open-source mobile apps from F-Droid and official sources in 12 categories with F-Droid client and derivative information, and a 15-question ROM chooser with a downloadable PNG share card and shareable result link.
 - **Theme customizer:** a header palette menu switches between light and dark modes and six color themes (Turquoise & Amber, Lavender & Rose, Ocean & Coral, Forest & Gold, Rose & Turquoise, Slate & Copper). The choice is saved across pages and both languages with no flash on load.
 - **Old URL support:** old links like `app.html?id=...`, `category.html?k=...` and `index.html?lang=tr` still work. They land on a `noindex, follow` page that sends you to the clean URL. GitHub Pages can't send server side 301s so the redirect happens in the browser.
@@ -176,7 +176,7 @@ Turkish sits under `/tr/` and every segment stays English:
 | ROM chooser | `/tr/mobile/chooser/` |
 | Mobile image credits | `/tr/mobile/credits/` |
 
-Every page exists in both languages. That's 2.092 routes times 2 which gives 4.184 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
+Every page exists in both languages. That's 2.098 routes times 2 which gives 4.196 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
 
 ### Redirects and language behavior
 
@@ -257,7 +257,7 @@ Every page exists in both languages. That's 2.092 routes times 2 which gives 4.1
 1. **Load the site data.** `build.mjs` runs `config.js`, `routes.js`, `store.js` and the `data/` files inside JSDOM. Then it reads the apps, distros, categories, guides, distribution installation guides and mobile ROMs, phones, brands and apps.
 2. **Prerender.** It opens one JSDOM window per page type and language. Inside that window `history.replaceState` and `LP.boot.render(page)` run the real page code for every entry and the result is written with `document.documentElement.outerHTML`. That's the same markup the browser uses.
 3. **Post process.** Asset paths inside the page become root absolute (`/assets/...`), scripts get `defer`, the old URL redirect script goes into `<head>`, RSS autodiscovery links are added and the old "JavaScript required" `<noscript>` note is removed.
-4. **Write the files.** `dist/` gets every HTML page, `sitemap.xml` with 4.184 URLs and their `hreflang` alternates and `lastmod`, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME` when needed, `.nojekyll`, the legacy redirect pages, `legacy-redirect.js` and a copy of `assets/`.
+4. **Write the files.** `dist/` gets every HTML page, `sitemap.xml` with 4.196 URLs and their `hreflang` alternates and `lastmod`, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME` when needed, `.nojekyll`, the legacy redirect pages, `legacy-redirect.js` and a copy of `assets/`.
 5. **Verify.** `verify.mjs` checks that sitemap files exist, canonical, hreflang, Open Graph, robots and JSON-LD values line up, no internal link is broken, the RSS and sitemap XML are valid and the static assets match their source files byte for byte.
 
 ## Local development
@@ -278,7 +278,7 @@ npm run preview
 
 A few notes:
 
-- A build takes about a minute and writes 4.185 HTML pages.
+- A build takes about a minute and writes 4.197 HTML pages.
 - The `*.html` files at the repo root are development templates. Preview the generated `dist/` output instead of serving the repo root.
 - The build gets `CNAME` from `LP.config.siteUrl` in `assets/js/core/config.js`. Right now it's `https://pickfoss.github.io`. If that's a `.github.io` host no `CNAME` file is written. Update the value if you move to another domain.
 - Sitemap `lastmod` values come from `published` and `updated` for guides and from git history for everything else. A shallow clone without `fetch-depth: 0` falls back to the build date. The workflow fetches full history.
@@ -330,7 +330,7 @@ Run `npm run build && npm run verify` after any change.
 
 `npm run verify` runs after every build and checks:
 
-- 4.185 HTML pages (4.184 sitemap URLs plus 404), 176.895 internal links, 1.460 static assets and 4.185 JSON-LD blocks.
+- 4.197 HTML pages (4.196 sitemap URLs plus 404), 177.387 internal links, 1.503 static assets and 4.197 JSON-LD blocks.
 - The right `lang`, `<title>`, meta description, `robots`, canonical, `hreflang` (`en`, `tr`, `x-default`), `og:url`, `og:title`, `og:description`, `og:image` and `twitter:card` on every page.
 - Page specific JSON-LD like `SoftwareApplication`, `Article`, `CollectionPage` and `SearchResultsPage`.
 - Sitemap `loc`, `lastmod` and alternate values plus the file matches. RSS validity. `robots.txt`. `noindex, follow` on redirect pages.
