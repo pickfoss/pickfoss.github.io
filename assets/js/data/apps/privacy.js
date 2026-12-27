@@ -2730,5 +2730,458 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "tor",
+    "categoryId": "privacy",
+    "subcategoryId": "encryption-privacy",
+    "name": "Tor",
+    "license": "BSD-3-Clause",
+    "url": "https://www.torproject.org/",
+    "tags": [
+      "Anonimlik",
+      "SOCKS",
+      "Ağ"
+    ],
+    "summary": {
+      "tr": "Trafiği Tor ağı üzerinden yönlendirerek anonim ve sansürsüz bağlantı sağlayan istemci.",
+      "en": "A client that routes traffic through the Tor network for anonymous and censorship-resistant connections."
+    },
+    "description": {
+      "tr": "Tor istemcisi, yerel bir SOCKS proxy sunarak uygulamaların trafiğini şifreli röleler üzerinden geçirir. Gizlilik ve sansür aşma amacıyla kullanılan açık kaynak anonimlik ağıdır.",
+      "en": "The Tor client exposes a local SOCKS proxy and sends application traffic through encrypted relays. It is the open-source anonymity network used for privacy and circumvention."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install tor",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://community.torproject.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`sudo systemctl enable --now tor` komutuyla servisi başlatın.",
+          "Uygulamaları `socks5h://127.0.0.1:9050` adresini kullanacak şekilde yapılandırın."
+        ],
+        "tips": [
+          {
+            "cmd": "systemctl status tor",
+            "desc": "Servis durumunu gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the service with `sudo systemctl enable --now tor`.",
+          "Configure applications to use `socks5h://127.0.0.1:9050`."
+        ],
+        "tips": [
+          {
+            "cmd": "systemctl status tor",
+            "desc": "Show service status"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "opensnitch",
+    "categoryId": "privacy",
+    "subcategoryId": "network-vpn",
+    "name": "OpenSnitch",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/evilsocket/opensnitch",
+    "tags": [
+      "Uygulama güvenlik duvarı",
+      "Bağlantı izleme",
+      "Güvenlik"
+    ],
+    "summary": {
+      "tr": "Hangi uygulamanın hangi adrese bağlandığını gösteren ve kural yazmanızı sağlayan etkileşimli güvenlik duvarı.",
+      "en": "An interactive application firewall that shows which app connects where and lets you write rules."
+    },
+    "description": {
+      "tr": "OpenSnitch, her giden ağ bağlantısını uygulama bazında izler ve izin veya engelleme ister. Kullanıcılar bağlantıları kalıcı kurallara kaydedebilir ve etkinliği arayüzden takip edebilir.",
+      "en": "OpenSnitch monitors every outgoing connection per application and asks you to allow or deny it. You can save decisions as persistent rules and track activity from the interface."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install opensnitch",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/evilsocket/opensnitch/wiki",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı kurduktan sonra oturumu kapatıp açarak arka plan servisinin etkinleşmesini sağlayın.",
+          "Her yeni bağlantıda açılan pencerede erişime izin verin veya engelleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo systemctl status opensnitchd",
+            "desc": "Arka plan servisinin durumunu gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "After installing, log out and back in so the background service becomes active.",
+          "Allow or deny access in the prompt shown for each new connection."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo systemctl status opensnitchd",
+            "desc": "Show the status of the background service"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "metadata-cleaner",
+    "categoryId": "privacy",
+    "subcategoryId": "encryption-privacy",
+    "name": "Metadata Cleaner",
+    "license": "GPL-3.0-or-later",
+    "url": "https://metadatacleaner.romainvigier.fr/",
+    "tags": [
+      "Meta veri",
+      "EXIF",
+      "Gizlilik"
+    ],
+    "summary": {
+      "tr": "Paylaşmadan önce dosyalardaki gizli meta verileri kaldıran grafik araç.",
+      "en": "A graphical tool that removes hidden metadata from files before you share them."
+    },
+    "description": {
+      "tr": "Metadata Cleaner, görsel, belge ve ses dosyalarındaki yazar, konum ve cihaz bilgisi gibi meta verileri MAT2 motoruyla temizler. Toplu işlem ve sürükle-bırak destekler.",
+      "en": "Metadata Cleaner uses the MAT2 engine to strip author, location and device information from images, documents and audio files. It supports batch processing and drag and drop."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install metadata-cleaner",
+        "hint": "apt"
+      },
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub fr.romainvigier.MetadataCleaner",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.com/rmnvgr/metadata-cleaner",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve temizlemek istediğiniz dosyaları pencereye sürükleyin.",
+          "Dosya türüne göre kaldırılacak meta verileri seçip temizleme işlemini başlatın."
+        ],
+        "tips": [
+          {
+            "cmd": "metadata-cleaner",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and drag the files you want to clean into the window.",
+          "Choose which metadata to remove for each file type and start cleaning."
+        ],
+        "tips": [
+          {
+            "cmd": "metadata-cleaner",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "picocrypt",
+    "categoryId": "privacy",
+    "subcategoryId": "encryption-privacy",
+    "name": "Picocrypt",
+    "license": "GPL-3.0",
+    "url": "https://github.com/Picocrypt/Picocrypt",
+    "tags": [
+      "Şifreleme",
+      "Dosya",
+      "AES"
+    ],
+    "summary": {
+      "tr": "Basit arayüzlü, güçlü ve denetlenebilir dosya şifreleme aracı.",
+      "en": "A simple, strong and auditable file encryption tool."
+    },
+    "description": {
+      "tr": "Picocrypt, dosya ve klasörleri XChaCha20 veya AES-256 ile şifreleyip parola korumalı kaplara dönüştürür. Şifreli kapları dilimleyerek yedekleme ve paylaşım için uygundur.",
+      "en": "Picocrypt encrypts files and folders with XChaCha20 or AES-256 into password-protected volumes. It can split encrypted volumes for backup and sharing."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.picocrypt.Picocrypt",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/Picocrypt/Picocrypt",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açıp şifrelenecek dosya veya klasörü seçin.",
+          "Parolayı girin, şifreleme algoritmasını belirleyip işlemi başlatın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.picocrypt.Picocrypt",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and choose the file or folder to encrypt.",
+          "Enter a password, choose the encryption algorithm and start the operation."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.picocrypt.Picocrypt",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ente-auth",
+    "categoryId": "privacy",
+    "subcategoryId": "passwords",
+    "name": "Ente Auth",
+    "license": "AGPL-3.0-only",
+    "url": "https://ente.com/auth",
+    "tags": [
+      "2FA",
+      "TOTP",
+      "Kimlik doğrulama"
+    ],
+    "summary": {
+      "tr": "Uçtan uca şifreli yedekleme ve çok cihaz eşitleme sunan açık kaynak iki adımlı doğrulama uygulaması.",
+      "en": "An open-source two-factor authenticator with end-to-end encrypted backup and multi-device sync."
+    },
+    "description": {
+      "tr": "Ente Auth, TOTP kodlarını güvenli biçimde saklar ve isteğe bağlı olarak uçtan uca şifreli eşitleme ile cihazlar arasında taşır. Kodları dışa aktarma ve yedekleme seçenekleri sunar.",
+      "en": "Ente Auth stores TOTP codes securely and optionally syncs them across devices with end-to-end encryption. It offers export and backup options for your tokens."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.ente.auth",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://ente.com/auth",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve hesap oluşturarak veya yerel kullanım seçerek başlayın.",
+          "Hizmetlerin QR kodunu taratın ya da gizli anahtarı girerek doğrulayıcıyı ekleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.ente.auth",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and start by creating an account or using it locally.",
+          "Scan a service's QR code or enter its secret key to add an authenticator."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.ente.auth",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "netbird",
+    "categoryId": "privacy",
+    "subcategoryId": "network-vpn",
+    "name": "NetBird",
+    "license": "BSD-3-Clause",
+    "url": "https://netbird.io/",
+    "tags": [
+      "Mesh VPN",
+      "WireGuard",
+      "Uzak erişim"
+    ],
+    "summary": {
+      "tr": "Cihaz ve sunucuları tek bir özel ağda birleştiren WireGuard tabanlı mesh VPN platformu.",
+      "en": "A WireGuard-based mesh VPN platform that connects devices and servers in one private network."
+    },
+    "description": {
+      "tr": "NetBird, WireGuard üzerine kurulu kendi kendini yöneten bir mesh ağ oluşturur. Cihazlar arasında doğrudan şifreli bağlantı sağlar ve erişim politikalarıyla yönetilir.",
+      "en": "NetBird builds a self-hosted mesh network on top of WireGuard. It enables direct encrypted connections between peers and is managed through access policies."
+    },
+    "install": [
+      {
+        "label": "Kurulum betiği",
+        "cmd": "curl -fsSL https://pkgs.netbird.io/install.sh | sh",
+        "hint": "script"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://docs.netbird.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kurulumdan sonra `sudo netbird up` komutuyla cihazı ağa katın.",
+          "Tarayıcıda açılan bağlantı akışıyla cihazı hesabınıza kaydedin."
+        ],
+        "tips": [
+          {
+            "cmd": "netbird status",
+            "desc": "Bağlantı durumunu gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "After installation, join the network with `sudo netbird up`.",
+          "Register the device with your account through the browser flow that opens."
+        ],
+        "tips": [
+          {
+            "cmd": "netbird status",
+            "desc": "Show connection status"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "usbguard",
+    "categoryId": "privacy",
+    "subcategoryId": "encryption-privacy",
+    "name": "USBGuard",
+    "license": "GPL-2.0-or-later",
+    "url": "https://usbguard.github.io/",
+    "tags": [
+      "USB",
+      "Erişim denetimi",
+      "Güvenlik"
+    ],
+    "summary": {
+      "tr": "Yetkisiz USB cihazlarının sisteme erişimini engelleyen cihaz yetkilendirme çatısı.",
+      "en": "A device authorisation framework that blocks unauthorised USB devices from accessing the system."
+    },
+    "description": {
+      "tr": "USBGuard, bağlı USB aygıtlarını tanımlayıp kurallara göre izin verir veya engeller. BadUSB ve fiziksel erişim saldırılarına karşı ek koruma katmanı sağlar.",
+      "en": "USBGuard identifies attached USB devices and allows or blocks them according to rules. It adds a protection layer against BadUSB and physical-access attacks."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install usbguard",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://usbguard.github.io/documentation/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kurulumdan sonra `sudo usbguard list-rules` komutuyla geçerli kuralları inceleyin.",
+          "`sudo usbguard generate-policy` çıktısını kural dosyanıza ekleyerek beyaz liste oluşturun."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo usbguard list-devices",
+            "desc": "Bağlı USB aygıtlarını listeler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "After installation, inspect current rules with `sudo usbguard list-rules`.",
+          "Add the output of `sudo usbguard generate-policy` to your rules to create an allowlist."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo usbguard list-devices",
+            "desc": "List attached USB devices"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "spectre-meltdown-checker",
+    "categoryId": "privacy",
+    "subcategoryId": "encryption-privacy",
+    "name": "Spectre & Meltdown Checker",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/speed47/spectre-meltdown-checker",
+    "tags": [
+      "Güvenlik",
+      "CPU",
+      "Denetim"
+    ],
+    "summary": {
+      "tr": "İşlemcinin Spectre ve Meltdown gibi donanım açıklarına karşı durumunu denetleyen betik.",
+      "en": "A script that checks whether your processor is protected against Spectre, Meltdown and similar flaws."
+    },
+    "description": {
+      "tr": "Bu araç, çekirdek ve CPU mikrokodunun Spectre, Meltdown ve türevlerine karşı alınan önlemleri denetler. Çıktıda her açık için savunma durumunu açıklar.",
+      "en": "This tool checks the kernel and CPU microcode mitigations for Spectre, Meltdown and their variants. Its report explains the protection status for each flaw."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install spectre-meltdown-checker",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/speed47/spectre-meltdown-checker",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`sudo spectre-meltdown-checker` komutunu çalıştırın.",
+          "Raporu inceleyip önerilen çekirdek veya mikrokod güncellemelerini uygulayın."
+        ],
+        "tips": [
+          {
+            "cmd": "spectre-meltdown-checker --version",
+            "desc": "Sürümü gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run `sudo spectre-meltdown-checker`.",
+          "Review the report and apply the recommended kernel or microcode updates."
+        ],
+        "tips": [
+          {
+            "cmd": "spectre-meltdown-checker --version",
+            "desc": "Show the version"
+          }
+        ]
+      }
+    }
   }
 ]);

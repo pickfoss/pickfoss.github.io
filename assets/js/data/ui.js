@@ -6,7 +6,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Açık Kaynak ve Özgür Yazılım Rehberi",
         description:
-          "PickFOSS — bağımsız, iki dilli (İngilizce/Türkçe) bir açık kaynak ve özgür yazılım rehberi. 680 seçilmiş uygulama, 60 Linux dağıtımı ve kurulum rehberi, 16 özel Android ROM'u, 324 desteklenen telefon, 640 mobil uygulama, ayrıntılı yazılar, Linux ve ROM seçicileri ile doğrulanmış kurulum komutlarını tek yerde keşfedin."
+          "PickFOSS — bağımsız, iki dilli (İngilizce/Türkçe) bir açık kaynak ve özgür yazılım rehberi. 816 seçilmiş uygulama, 60 Linux dağıtımı ve kurulum rehberi, 16 özel Android ROM'u, 324 desteklenen telefon, 728 mobil uygulama, ayrıntılı yazılar, Linux ve ROM seçicileri ile doğrulanmış kurulum komutlarını tek yerde keşfedin."
       },
       categories: {
         title: "Kategoriler — PickFOSS",
@@ -16,7 +16,7 @@ LP.data.setUi({
       apps: {
         title: "Uygulamalar — PickFOSS",
         description:
-          "680 açık kaynak uygulamayı 18 kategoride ara, filtrele ve doğrulanmış kurulum komutlarıyla incele."
+          "816 açık kaynak uygulamayı 18 kategoride ara, filtrele ve doğrulanmış kurulum komutlarıyla incele."
       },
       about: {
         title: "Hakkında — PickFOSS",
@@ -70,7 +70,7 @@ LP.data.setUi({
       },
       why: {
         title: "Neden Açık Kaynak ve Linux? — PickFOSS",
-        description: "Açık kaynak neden önemli, Linux nedir ve kamu kurumlarından bireylere kadar bağımsızlık neden açık kaynakla mümkün? Özgür yazılımın dört özgürlüğü ve Linux ekosistemi hakkında anlaşılır bir rehber."
+        description: "Açık kaynağın neden önemli olduğunu, kapalı kaynak ekosistemlerin risklerini, dört temel özgürlüğü, Linux dağıtımlarını, kamu sektöründe dijital bağımsızlığı, Pardus örneğini, sık bilinen yanlışları ve ilk adımlarınızı örneklerle ve sade bir dille açıklar."
       }
     },
 
@@ -293,26 +293,36 @@ LP.data.setUi({
     why: {
       title: "Neden Açık Kaynak ve Linux?",
       lead:
-        "Bilgisayarınızda hangi yazılımın çalıştığını, verinizin nereye gittiğini ve araçlarınızın geleceğini kimin belirlediğini bilmek istiyorsanız yanıt açık kaynak ve Linux'ta saklı. Bu sayfa kavramları günlük dille, örneklerle ve adım adım açıklar.",
+        "Bilgisayarınızda hangi yazılımın çalıştığını, verinizin nereye gittiğini ve araçlarınızın geleceğini kimin belirlediğini bilmek istiyorsanız yanıt açık kaynak ve Linux'ta saklı. Bu sayfa; açık kaynağın neden önemli olduğunu, kapalı kaynak ekosistemlerin risklerini, kamu için bağımsızlığı ve ilk adımlarınızı günlük dille, örneklerle ve adım adım açıklar.",
       metaFreedoms: "4 temel özgürlük",
       metaDistros: "60 dağıtım",
+      metaRisks: "Kapalı kaynak riskleri",
       metaPardus: "Kamu ve bağımsızlık",
       pardusBadgeTitle: "Pardus · Ofis ve kamu için dengeli seçim",
       pardusBadgeText: "Bakımı kolay, uzun ömürlü masaüstü",
       tocTitle: "Bu sayfada",
       tocOpenSource: "Açık kaynak nedir?",
       tocWhy: "Neden önemli?",
+      tocClosed: "Kapalı kaynak riskleri",
       tocLinux: "Linux nedir?",
       tocPublic: "Kamu ve bağımsızlık",
       tocPardus: "Kamu örneği: Pardus",
       tocChoose: "Dağıtım seçimi",
+      tocMyths: "Yanlış bilinenler",
+      tocEveryday: "Bir haftada özgür yazılım",
+      tocContribute: "Katkı vermek",
       tocStart: "Nereden başlamalı?",
+      tocFaq: "Sıkça sorulan sorular",
       asideWhyTitle: "Daha derine inin",
       asideWhyText:
         "Özgür yazılımın dört özgürlüğü, açık standartlar ve lisanslar hakkında daha fazla bilgi için aşağıdaki kaynaklara göz atabilirsiniz.",
       asideLinkFsf: "Free Software Foundation",
       asideLinkOsi: "Open Source Initiative",
       asideLinkGnu: "GNU Projesi",
+      asideQuickTitle: "Hızlı bağlantılar",
+      asideQuickChooser: "Linux seçiciyi başlat",
+      asideQuickApps: "Uygulama kataloğu",
+      asideQuickDistros: "Dağıtımları karşılaştır",
       introEyebrow: "Açık kaynak",
       introTitle: "Açık kaynak nedir?",
       introLead:
@@ -321,7 +331,7 @@ LP.data.setUi({
         "Kapalı kaynaklı bir uygulamada bilgisayarınızda çalışan kodun ne yaptığını yalnızca üreticinin açıklamasından öğrenirsiniz. Açık kaynakta ise kaynak kodu herkese açıktır: güvenlik araştırmacıları ve geliştiriciler kodu inceleyebilir, hatalar şeffaf biçimde raporlanabilir ve topluluk yeni özellikler ekleyebilir.",
       introP2:
         "Açık kaynak yalnızca 'ücretsiz yazılım' demek değildir. Bir programın ücretli ya da ücretsiz dağıtılması ayrı bir konudur; belirleyici olan, lisansının kullanıcıya inceleme, değiştirme ve paylaşma özgürlüklerini tanımasıdır. Bu yüzden açık kaynak çoğu zaman özgür yazılım ve FOSS (Free and Open Source Software) kavramlarıyla birlikte anılır.",
-      termsTitle: "Bilmenizde yarar olan üç terim",
+      termsTitle: "Bilmenizde yarar olan altı terim",
       term1Title: "FOSS / FLOSS",
       term1Text:
         "Free and Open Source Software: hem kullanım hem kaynak kodu özgürlüklerini kapsayan şemsiye terim.",
@@ -331,10 +341,29 @@ LP.data.setUi({
       term3Title: "Dağıtım",
       term3Text:
         "Linux çekirdeğini bir masaüstü, paket yöneticisi ve uygulamalarla bir araya getiren işletim sistemi paketi.",
+      term4Title: "Kaynak kodu",
+      term4Text:
+        "Bir yazılımı oluşturan, insan tarafından yazılmış komutların tamamı. Açık kaynakta bu kod herkese açıktır; herkes okuyabilir, inceleyebilir ve değiştirebilir.",
+      term5Title: "Copyleft",
+      term5Text:
+        "Değiştirilmiş sürümlerin de aynı özgürlükleri korumasını şart koşan lisans yaklaşımı. GPL ve AGPL en bilinen copyleft lisanslarıdır.",
+      term6Title: "Açık standart",
+      term6Text:
+        "Herkesin uygulayabileceği, tek bir şirkete ait olmayan belge ve iletişim biçimi. ODF, PNG, HTML ve İnternet protokolleri gibi standartlar verinizin bir şirkete kilitlenmesini önler.",
+      confusionsTitle: "Açık kaynakla karıştırılan kavramlar",
+      confusion1Title: "Ücretsiz yazılım (freeware)",
+      confusion1Text:
+        "Ücretsiz kullanılır ama kaynak kodu kapalı olabilir. Ücretsiz olmak, inceleme ve değiştirme özgürlüğü vermez.",
+      confusion2Title: "Kaynağı erişilebilir (source-available)",
+      confusion2Text:
+        "Kodu görülebilir ama lisansı değiştirme ve paylaşma hakkını sınırlayabilir. OSI onaylı bir açık kaynak lisansı değildir.",
+      confusion3Title: "Kısmen açık (open-core)",
+      confusion3Text:
+        "Ürünün bir kısmı açık, bazı özellikleri kapalı olabilir. Bir aracı değerlendirirken her bileşenin lisansına ayrı ayrı bakmak gerekir.",
       whyEyebrow: "Neden önemli?",
       whyTitle: "Açık kaynak neden bu kadar önemli?",
       whyLead:
-        "Açık kaynak yazılımın sahipliğini değil, kullanıcının denetimini merkeze alır. Bunun günlük hayatta altı somut karşılığı vardır:",
+        "Açık kaynak yazılımın sahipliğini değil, kullanıcının denetimini merkeze alır. Bunun günlük hayatta dokuz somut karşılığı vardır:",
       benefit1Title: "Şeffaflık ve güvenlik",
       benefit1Text:
         "Kaynağı açık kod bağımsız incelemeye açıktır. Güvenlik açıkları kamuya açık raporlanır, düzeltmeler hızla yayımlanır; arka kapıları gizlemek zorlaşır. Güvenlik tek bir şirketin sözüne değil, herkesin denetlediği şeffaf bir sürece dayanır.",
@@ -353,6 +382,15 @@ LP.data.setUi({
       benefit6Title: "Uzun ömür ve geri dönüşüm",
       benefit6Text:
         "Kod açık olduğu için eski bilgisayarlar hafif dağıtımlarla yeniden kullanılabilir; kapanan projelerin devamı topluluk tarafından sürdürülebilir.",
+      benefit7Title: "Birlikte çalışabilirlik ve standartlar",
+      benefit7Text:
+        "Açık kaynak projeler açık standartları benimser; dosyalarınız ve hesaplarınız farklı araçlar arasında taşınabilir, tek bir ekosisteme kilitlenmezsiniz.",
+      benefit8Title: "Eğitim ve bilgi birikimi",
+      benefit8Text:
+        "Öğrenciler, araştırmacılar ve meraklılar kodu okuyarak gerçek sistemlerden öğrenir; okullar ve üniversiteler lisans engeli olmadan aynı araçları kullanabilir.",
+      benefit9Title: "Yerel ekonomi ve istihdam",
+      benefit9Text:
+        "Kurulum, destek, özelleştirme ve eğitim hizmetleri yerel bilişim firmalarına, üniversitelere ve topluluklara açılır; kamu kaynağı ve bilgi birikimi yerelde kalır.",
       freedomsSubtitle: "Özgür yazılımın dört temel özgürlüğü",
       compareTitle: "Kapalı kaynak ile açık kaynak arasındaki fark",
       compareColAspect: "Ölçüt",
@@ -373,6 +411,84 @@ LP.data.setUi({
       compareCostLabel: "Maliyet",
       compareCostProprietary: "Lisans ve abonelik ücretleri olabilir.",
       compareCostOpen: "Genellikle ücretsizdir; destek ve hizmet isteğe bağlıdır.",
+      comparePrivacyLabel: "Veri ve gizlilik",
+      comparePrivacyProprietary: "Veri toplama ve telemetri çoğunlukla kapalıdır; kapsamı üreticinin politikasına bağlıdır.",
+      comparePrivacyOpen: "Kodda okunabilir; istenmeyen veri toplama kapatılabilir veya kaldırılabilir.",
+      compareUpdatesLabel: "Güncelleme ve destek",
+      compareUpdatesProprietary: "Ürünün ömrü üreticinin kararına bağlıdır; destek aniden kesilebilir.",
+      compareUpdatesOpen: "Topluluk ya da farklı sağlayıcılar geliştirmeyi sürdürebilir.",
+      compareLicenseLabel: "Lisans değişikliği",
+      compareLicenseProprietary: "Koşullar ve fiyatlar tek taraflı değişebilir.",
+      compareLicenseOpen: "Özgürlükler lisansla güvenceye alınır; sonradan geri alınamaz.",
+      compareLongevityLabel: "Cihaz ömrü",
+      compareLongevityProprietary: "Yeni sürümler eski donanımı dışarıda bırakabilir.",
+      compareLongevityOpen: "Hafif dağıtımlar eski bilgisayarları yeniden kullanılabilir kılar.",
+      compareAuditLabel: "Denetim ve katkı",
+      compareAuditProprietary: "Yalnızca üreticinin ekibi geliştirir ve denetler.",
+      compareAuditOpen: "Herkes inceleyebilir, hata bildirebilir ve katkı verebilir.",
+      closedEyebrow: "Kapalı kaynak ekosistemi",
+      closedTitle: "Kapalı kaynak neden risklidir?",
+      closedLead:
+        "Kapalı kaynak yazılım otomatik olarak kötü değildir; birçok kullanışlı ve kaliteli ürün kapalı kodla gelir. Sorun, kontrolün tamamen üreticide olması ve bunun sistematik riskler doğurmasıdır. Kod kapalı olduğunda kullanıcı; güvenliği, fiyatı, veriyi ve araçlarının geleceğini üreticinin kararlarına teslim eder:",
+      risksTitle: "Yedi yapısal risk",
+      risk1Title: "Görünmeyen kod, doğrulanamayan güven",
+      risk1Text:
+        "Kaynak kapalıyken güvenlik iddiaları bağımsız olarak denetlenemez. Arka kapı, izleme veya istenmeyen veri gönderimi olsa bile dışarıdan fark etmek çok zordur; kullanıcı üreticinin sözüne güvenmek zorunda kalır.",
+      risk2Title: "Tedarikçi kilidi (vendor lock-in)",
+      risk2Text:
+        "Dosya biçimleri, hesap sistemleri ve lisanslar sizi tek sağlayıcıya bağlayabilir. Fiyat artınca ya da ürün kapanınca taşınmak pahalıya ve zahmetliye dönüşür.",
+      risk3Title: "Tek taraflı lisans ve fiyat değişiklikleri",
+      risk3Text:
+        "Lisans koşulları ve fiyatlar üreticinin kararıyla değişebilir. Bir güncelleme yeni abonelik şartları getirdiğinde elinizdeki araç bir anda erişilemez veya bütçenizi zorlar hâle gelebilir.",
+      risk4Title: "Destek kesintileri ve zorunlu donanım yenileme",
+      risk4Text:
+        "Üretici eski sürümlere desteği bıraktığında güvenlik yamaları kesilir. Kullanıcılar ya yeni donanım almaya ya da desteksiz kalmayı kabullenmeye zorlanır; çalışan bilgisayarlar çöp olur.",
+      risk5Title: "Şeffaf olmayan veri toplama ve gözetim",
+      risk5Text:
+        "Kapalı uygulamalarda hangi verinin toplandığını ve nereye gönderildiğini görmek çoğu zaman mümkün değildir. Reklam, profil çıkarma ve izleme, iş modelinin görünmez bir parçası olabilir.",
+      risk6Title: "Tamir ve cihaz kilitleri",
+      risk6Text:
+        "Kapalı yazılım, donanımın yalnızca üreticinin onayladığı aksesuarlarla veya servisle çalışmasına yol açabilir. Bağımsız tamir, yedek parça ve uzun ömürlü kullanım zorlaşır; elektronik atık artar.",
+      risk7Title: "Dijital egemenlik ve dışa bağımlılık",
+      risk7Text:
+        "Okullar, hastaneler, belediyeler ve devlet kurumları kritik sistemlerini tek bir yabancı şirketin yol haritasına bağlarsa; ekonomik ya da siyasi krizlerde erişim, destek ve süreklilik riski doğar.",
+      examplesTitle: "Gerçek dünyadan dersler",
+      example1Tag: "Destek takvimi",
+      example1Title: "Windows 10'un standart desteği 14 Ekim 2025'te sona erdi",
+      example1Text:
+        "Milyonlarca çalışan bilgisayar güvenlik güncellemesi almamaya başladı. Kullanıcılara sınırlı süreli genişletilmiş güncelleme seçenekleri sunuldu; bir kısmı ise hafif Linux dağıtımlarıyla eski donanımını değerlendirmeyi seçti.",
+      example2Tag: "Lisans değişikliği",
+      example2Title: "Şirket satın almaları lisans modelini değiştirebilir",
+      example2Text:
+        "Bir kurumsal yazılım başka bir şirkete satıldığında fiyatlandırma ve lisans modeli kısa sürede değişebilir. Kurumlar ya artan maliyeti kabul etmek ya da açık kaynak alternatiflere geçiş planı hazırlamak durumunda kalır.",
+      example3Tag: "Kullanımdan kaldırma",
+      example3Title: "Adobe Flash Player 31 Aralık 2020'de emekliye ayrıldı",
+      example3Text:
+        "Tarayıcılar Flash'ı çalıştırmayı bıraktı; eski içeriklerin bir kısmı açık kaynak Ruffle emülatörü gibi topluluk araçlarıyla yaşatıldı. Kod açık olduğunda bir teknoloji ölse bile eserler ve veriler kurtarılabilir.",
+      example4Tag: "Donanım kilitleri",
+      example4Title: "Yazılım, onarımı ve aksesuar seçimini kısıtlayabilir",
+      example4Text:
+        "Kartuş çipleri, parça eşleştirme ve yetkisiz servis engelleri; yazıcılardan tarım makinelerine ve tıbbi cihazlara kadar birçok üründe bağımsız tamiri zorlaştırır. Açık yazılım ve açık belgeler bu kilitlerin önüne geçmenin yolunu açar.",
+      balanceTitle: "Dengeli bakış: açık kaynak da sihirli değil",
+      balanceText:
+        "Açık kaynak otomatik olarak güvenli ya da kusursuz demek değildir. Bakımsız kalmış projeler, yeterince incelenmemiş kod, uyumsuz lisanslar ve kullanılabilirlik sorunları olabilir. Fark şuradadır: kaynak açık olduğunda sorunlar görünür, tartışılır ve düzeltilebilir; kontrol kullanıcıda kalır. Kapalı kaynakta ise aynı sorunlar genellikle üretici açıklayana kadar görünmez kalır.",
+      checkTitle: "Kendi bağımlılığınızı ölçün",
+      checkText:
+        "Aşağıdaki sorulara içtenlikle yanıt verin. Bu küçük kontrol, dijital bağımsızlığınızın nerede olduğunu görmenize yardımcı olur; yanıtlarınız cihazınızdan çıkmaz ve hiçbir yere kaydedilmez.",
+      checkQ1: "Dosyalarımı açık standart bir biçimde dışa aktarabiliyor muyum?",
+      checkQ2: "İnternet olmadan temel işlerime devam edebiliyor muyum?",
+      checkQ3: "Kullandığım yazılımın lisansını ve veri politikasını okudum mu?",
+      checkQ4: "Bir alternatife geçmek için hazır bir planım var mı?",
+      checkQ5: "Eski cihazımı güncelleme alarak kullanmaya devam edebiliyor muyum?",
+      checkQ6: "Tedarikçim fiyatı iki katına çıkarırsa ne yapacağımı biliyor muyum?",
+      checkScore: "{n} / 6 evet",
+      checkMeterLabel: "Bağımsızlık puanı",
+      checkVerdictLow:
+        "Yüksek bağımlılık: Araçlarınız ve verileriniz büyük ölçüde tek tedarikçinin kontrolünde olabilir. Açık kaynak alternatifleri denemek için iyi bir başlangıç noktası bu sayfanın devamı.",
+      checkVerdictMid:
+        "Orta düzey: Bazı alanlarda esnekliğiniz var, bazılarında hâlâ kilitlisiniz. Öncelikle dosya biçimleri ve yedekleriniz için açık standartlara geçmeyi düşünün.",
+      checkVerdictHigh:
+        "Güçlü bağımsızlık: Verileriniz ve araçlarınız üzerinde ciddi bir denetiminiz var. Çevrenizdeki kişilere ve kurumlara da açık kaynağı anlatarak bu bağımsızlığı yayabilirsiniz.",
       linuxEyebrow: "Linux",
       linuxTitle: "Linux nedir?",
       linuxLead:
@@ -381,6 +497,8 @@ LP.data.setUi({
         "Windows ve macOS kapalı kaynaklı işletim sistemleridir. Linux ise 1991'de Linus Torvalds tarafından geliştirilmeye başlanan açık kaynaklı bir çekirdek etrafında, gönüllüler ve şirketler tarafından geliştirilen işletim sistemleri ailesidir. Aynı çekirdeği kullanan yüzlerce farklı dağıtım vardır.",
       linuxP2:
         "Bir dağıtım; Linux çekirdeğini, masaüstü ortamını, paket yöneticisini, sürücüleri ve uygulama deposunu bir araya getirir. Bu yüzden bir dağıtım hafif ve yaşlı donanımlar için, bir başkası oyun ve grafik için, bir başkası ise sunucular için tercih edilebilir.",
+      linuxP3:
+        "Linux'un açık kaynak dünyasındaki yeri özeldir: çekirdek, lisansı sayesinde herkesin inceleyebileceği ve geliştirebileceği bir temel sunar. Üzerine kurulan dağıtımlar da bu özgürlüğü masaüstünüze, sunucunuza ve cebinizdeki cihazlara taşır.",
       partsTitle: "Bir Linux dağıtımını oluşturan parçalar",
       part1Title: "Çekirdek (kernel)",
       part1Text:
@@ -394,6 +512,28 @@ LP.data.setUi({
       part4Title: "Uygulama deposu",
       part4Text:
         "Dağıtımın resmî depoları ve Flathub gibi evrensel dizinler, ihtiyacınız olan yazılımı tek komutla kurmanızı sağlar.",
+      familiesTitle: "Linux dağıtım aileleri",
+      family1Name: "Debian ailesi",
+      family1Examples: "Debian · Ubuntu · Linux Mint · Pardus · MX Linux",
+      family1Text:
+        "Sağlam, uzun destekli ve geniş depolu; yeni başlayanlardan kurumlara kadar geniş bir yelpazeye hitap eder.",
+      family2Name: "Fedora / RHEL ailesi",
+      family2Examples: "Fedora · Rocky Linux · AlmaLinux · Nobara",
+      family2Text:
+        "Yeni teknolojileri erken sunar; kurumsal tarafta uzun ömürlü ve kararlı sürümler bulunur.",
+      family3Name: "Arch ailesi",
+      family3Examples: "Arch Linux · CachyOS · EndeavourOS · Manjaro",
+      family3Text:
+        "Yuvarlanan sürüm modeliyle en güncel paketleri getirir; daha fazla el emeği ve öğrenme ister.",
+      family4Name: "openSUSE ailesi",
+      family4Examples: "openSUSE Leap · openSUSE Tumbleweed",
+      family4Text:
+        "Kararlı kurumsal sürüm ile yuvarlanan sürüm seçeneğini aynı ekosistemde sunar.",
+      family5Name: "Bağımsız dağıtımlar",
+      family5Examples: "NixOS · Void Linux · Alpine · Gentoo",
+      family5Text:
+        "Kendilerine özgü paket yöneticileri, yönetişim modelleri ve tasarım felsefeleriyle farklı ihtiyaçlara seslenir.",
+      familiesCta: "60 dağıtımı karşılaştır",
       publicEyebrow: "Kamu, devlet ve bağımsızlık",
       publicTitle: "Neden bağımsızlık için açık kaynak?",
       publicLead:
@@ -414,6 +554,25 @@ LP.data.setUi({
       publicCard4Title: "Bireyden devlete küresel erişim",
       publicCard4Text:
         "Açık kaynak belirli bir ülkeye ya da şirkete ait değildir. Düşük donanımlı bilgisayarlardan devlet sistemlerine kadar her ölçekte kullanılabilir.",
+      principlesTitle: "Kamu alımlarında altı ilke",
+      principle1Title: "Kaynak koda erişim",
+      principle1Text:
+        "Sözleşme; kaynak kodu inceleme, bağımsız denetim ve gerekirse kodu kurumun kendisinin veya başka bir tedarikçinin sürdürmesini güvenceye almalıdır.",
+      principle2Title: "Açık standartlar ve veri taşınabilirliği",
+      principle2Text:
+        "Dosya biçimleri ve protokoller belirli bir ürüne bağlı olmamalı; veriler her an başka bir araca taşınabilmelidir.",
+      principle3Title: "Çıkış stratejisi",
+      principle3Text:
+        "Her kritik tedarik için sistemden güvenli çıkış planı önceden yazılmalı; yedekler ve veri dışa aktarma yolları düzenli olarak denenmelidir.",
+      principle4Title: "Yerel kapasite ve istihdam",
+      principle4Text:
+        "Destek, eğitim ve geliştirme yerel firmalar, üniversiteler ve topluluklarla güçlendirilmeli; bilgi birikimi kurum içinde ve ülkede kalmalıdır.",
+      principle5Title: "Lisans uyumluluğu ve paylaşım",
+      principle5Text:
+        "Açık lisansların koşullarına titizlikle uyulmalı; kamu kaynağıyla geliştirilen bileşenler diğer kurumların da kullanımına açılmalıdır.",
+      principle6Title: "Ölçülebilir bağımsızlık",
+      principle6Text:
+        "Tek tedarikçiye bağımlılık, maliyet ve güvenlik göstergeleri düzenli olarak ölçülmeli ve raporlanmalıdır.",
       pardusEyebrow: "Kamu sektörü örneği",
       pardusTitle: "Pardus: kamu kurumlarında açık kaynak örneği",
       pardusLead:
@@ -428,6 +587,8 @@ LP.data.setUi({
       pardusFact2: "TÜBİTAK ULAKBİM",
       pardusFact3: "Xfce masaüstü",
       pardusFact4: "Kamu kurumlarında yaygın",
+      pardusFact5: "APT + Flatpak desteği",
+      pardusFact6: "Pardus Mağazası",
       pardusCta: "Pardus'u keşfet",
       pardusSite: "Resmî Pardus sitesi",
       chooseEyebrow: "Dağıtım seçimi",
@@ -444,8 +605,136 @@ LP.data.setUi({
       chooseNote:
         "Ubuntu da geniş topluluğu ve zengin belgeleriyle güçlü bir seçenektir. Ancak Canonical bağlantısı nedeniyle PickFOSS önerilerinde ikinci planda tutulur; dağıtımlar listesinde yer almaya devam eder.",
       chooseCta: "Dağıtımları karşılaştır",
-      chooserCta: "12 ya da 22 soruda sana uygun olanı bul",
+      chooserCta: "12 ya da 22 soruda size uygun olanı bul",
       chooseDistroCta: "İncele",
+      quickTitle: "İhtiyacınıza göre hızlı seçim",
+      quickLead: "Aradığınız şeyi tek cümleyle söyleyin; sizi doğru dağıtıma götürelim:",
+      quick1Need: "Yeni başlayanım",
+      quick1Text: "Tanıdık masaüstü, kararlı taban ve geniş topluluk.",
+      quick2Need: "Donanımım eski",
+      quick2Text: "Hafif, hızlı ve kullanıma hazır araçlarla dolu.",
+      quick3Need: "Oyun oynuyorum",
+      quick3Text: "Oyun odaklı ayarlar ve güncel sürücülerle hazır gelir.",
+      quick4Need: "Gizlilik önceliğim",
+      quick4Text: "Kullanım izi bırakmadan çalışan canlı sistem.",
+      quick5Need: "Sunucu kuracağım",
+      quick5Text: "Kanıtlanmış kararlılık ve uzun destek.",
+      quick6Need: "Kamu kurumundayım",
+      quick6Text: "Yerel destek ve kamu kullanımına uygun masaüstü.",
+      mythsEyebrow: "Yanlış bilinenler",
+      mythsTitle: "Açık kaynak hakkında yedi efsane",
+      mythsLead: "Açık kaynakla ilgili en sık duyduğumuz itirazları tek tek ele aldık:",
+      mythTag: "Efsane",
+      factTag: "Gerçek",
+      myth1Q: "Açık kaynak demek ücretsiz demek.",
+      myth1Myth:
+        "Hayır. İngilizcedeki free kelimesi burada fiyatı değil özgürlüğü anlatır. Açık kaynak yazılım satılabilir; destek, barındırma ve özel geliştirme ücretli olabilir.",
+      myth1Fact:
+        "Belirleyici olan fiyat değil, lisansın size kodu inceleme, değiştirme ve paylaşma hakkı vermesidir. Ücretsiz ama kaynak kodu kapalı yazılımlar açık kaynak değildir.",
+      myth2Q: "Kaynak kod herkese açıksa güvenlik azalır.",
+      myth2Myth:
+        "Tam tersi: kod ne kadar çok bağımsız göz tarafından incelenirse hataların ve kötü niyetli değişikliklerin erken fark edilme olasılığı artar.",
+      myth2Fact:
+        "Açıklık tek başına güvenlik garantisi değildir; güncellemeleri zamanında uygulamak ve resmî kaynaklardan indirmek yine kullanıcının sorumluluğundadır. Ama kapalı kaynakta açığı doğrulamak için yalnızca üreticinin sözü vardır.",
+      myth3Q: "Açık kaynak yalnızca geliştiriciler içindir.",
+      myth3Myth:
+        "Açık kaynağın büyük kısmı günlük kullanıcılar için yazılır: tarayıcılar, ofis paketleri, medya oynatıcılar, fotoğraf düzenleyiciler, mesajlaşma uygulamaları ve oyun araçları.",
+      myth3Fact:
+        "Bu rehberdeki 816 uygulama ve 728 mobil uygulama, kod yazmayı bilmeyen kullanıcıların günlük işlerini özgür yazılımla yapabilmesi için seçildi.",
+      myth4Q: "Açık kaynağa destek verilmez.",
+      myth4Myth:
+        "Kurumsal destek veren şirketler ve yerel bilişim firmaları vardır; ayrıca topluluk forumları, belgeler ve hata takip sistemleri yardım için her zaman açıktır.",
+      myth4Fact:
+        "Destek ihtiyacı olan kurumlar tedarikçi seçme özgürlüğünü korur: aynı açık kaynak ürün için farklı şirketlerden hizmet alınabilir.",
+      myth5Q: "Kaynak kodu açıksa herkes istediğini yapabilir.",
+      myth5Myth:
+        "Açık kaynak kuralsızlık değildir. Her açık lisans; kullanım, değişiklik ve dağıtım için belirli koşullar koyar ve telif hakkı sahibinin iradesini korur.",
+      myth5Fact:
+        "GPL gibi copyleft lisanslar, dağıtılan türev sürümlerin de aynı özgürlüklerle paylaşılmasını şart koşar; bu sayede katkılar kamunun ortak değeri olarak kalır.",
+      myth6Q: "Açık kaynak şirketler için uygun değildir.",
+      myth6Myth:
+        "Maliyet kontrolü, tedarikçi bağımsızlığı, denetlenebilirlik ve güvenlik politikalarına uyum açık kaynağı kurumlar için cazip kılar.",
+      myth6Fact:
+        "Dünyanın en büyük teknoloji şirketleri ve kamu kurumları açık kaynağı hem kullanır hem de geliştirir; Linux sunucuların, Android'in ve İnternet altyapısının büyük bölümünü açık kaynak oluşturur.",
+      myth7Q: "Ücretsiz araçlar kalitesizdir.",
+      myth7Myth:
+        "Kalite fiyat etiketiyle değil, geliştirme süreciyle ölçülür. Açık kaynak projeler yıllardır dünya çapında uzmanlar ve şirketler tarafından ortaklaşa geliştiriliyor ve test ediliyor.",
+      myth7Fact:
+        "Ücretsiz olmasına rağmen sektör standardı hâline gelmiş araçlar vardır: Linux çekirdeği, Python, PostgreSQL, Blender, VLC ve daha birçokları.",
+      everydayEyebrow: "Günlük hayat",
+      everydayTitle: "Bir haftada özgür yazılım",
+      everydayLead:
+        "Hepsi bir anda olmak zorunda değil. Bir haftaya yayılan küçük adımlarla günlük araçlarınızı özgür yazılıma taşıyabilirsiniz; her adımın uygulama sayfasında doğrulanmış kurulum komutları var.",
+      dayLabel: "{n}. Gün",
+      day1Title: "Tarayıcı",
+      day1Text:
+        "İnternete Firefox ile çıkın: gizlilik korumaları varsayılan olarak açık, açık kaynak motor üzerine kurulu.",
+      day2Title: "Ofis",
+      day2Text:
+        "Belgeler, tablolar ve sunumlar için LibreOffice; ODF ve Office biçimleriyle uyumlu, ücretsiz ve açık kaynak.",
+      day3Title: "İletişim",
+      day3Text:
+        "E-posta için Thunderbird, uçtan uca şifreli mesajlaşma için Signal ve Element.",
+      day4Title: "Medya",
+      day4Text:
+        "Her biçimi oynatan VLC, ses düzenlemede Audacity ve video kurguda Kdenlive.",
+      day5Title: "Tasarım",
+      day5Text:
+        "Fotoğraf düzenleme için GIMP, vektör çizim için Inkscape ve dijital resim için Krita.",
+      day6Title: "Gizlilik",
+      day6Text:
+        "Parolalarınız için Bitwarden veya KeePassXC; iz bırakmadan gezinmek için Tor Browser.",
+      day7Title: "Kendi bulutunuz",
+      day7Text:
+        "Dosyalarınız için Nextcloud, fotoğraf arşiviniz için Immich ve cihazlar arası eşitleme için Syncthing.",
+      everydayNote:
+        "Bu araçların tamamı kategoriler ve uygulamalar sayfalarında doğrulanmış kurulum komutlarıyla listeleniyor.",
+      everydayCta: "Tüm uygulamalara göz at",
+      contributeEyebrow: "Topluluk",
+      contributeTitle: "Özgür yazılıma nasıl katkı verilir?",
+      contributeLead:
+        "Kod yazmak tek katkı yolu değildir. Özgür yazılım ekosistemi; kullanıcılar, çevirmenler, belge yazarları, test edenler ve bağışçılar olmadan ayakta kalamaz:",
+      way1Title: "Kullanın ve paylaşın",
+      way1Text:
+        "En kolay katkı, özgür yazılımı günlük hayatınızda kullanmak ve çevrenize anlatmaktır. Her yeni kullanıcı topluluğu güçlendirir.",
+      way2Title: "Hata bildirin",
+      way2Text:
+        "Bir sorunla karşılaştığınızda açık bir hata kaydı açın; adımları, beklenen sonucu ve sistem bilgisini ekleyin. İyi bir hata raporu geliştiricinin en değerli yardımcısıdır.",
+      way3Title: "Çeviri yapın",
+      way3Text:
+        "Uygulamaların ve belgelerin Türkçeleşmesine katkı verin. Çeviri platformları ve projelerin kendi ekipleri yeni gönüllüleri bekliyor.",
+      way4Title: "Belge yazın",
+      way4Text:
+        "Kurulum rehberleri, sık sorulan sorular ve anlaşılır açıklamalar en az kod kadar değerlidir; yeni kullanıcıların kapıyı açmasını sağlar.",
+      way5Title: "Bağış yapın",
+      way5Text:
+        "Bağımsız projeleri ve geliştiricileri düzenli bağışlarla destekleyin. Küçük ama sürekli destekler, ücretsiz araçların uzun ömürlü olmasını sağlar.",
+      way6Title: "Topluluk kurun",
+      way6Text:
+        "Yerel kullanıcı grupları, kampüs kulüpleri, atölyeler ve etkinliklerle bilgi paylaşın; yeni başlayanlara kurulumda yanlarında olun.",
+      contributeCta: "PickFOSS ekibini tanıyın",
+      faqEyebrow: "Sıkça sorulan sorular",
+      faqTitle: "Merak edilenler",
+      faqLead:
+        "Açık kaynağa geçmeyi düşünenlerin en sık sorduğu sorular ve kısa yanıtları:",
+      faq1Q: "Açık kaynak yazılımlar ücretli mi?",
+      faq1A:
+        "Çoğu ücretsizdir; ancak açık lisans ücretsizliği değil özgürlüğü garanti eder. Kurumsal destek, barındırma, eğitim veya özel geliştirme hizmetleri ücretli olabilir. Free kelimesi burada fiyatı değil, kullanma, inceleme, değiştirme ve paylaşma özgürlüğünü anlatır.",
+      faq2Q: "Günlük işlerimi açık kaynakla yapabilir miyim?",
+      faq2A:
+        "Evet. Web'de gezinme, ofis belgeleri, e-posta, görüntülü görüşme, medya oynatma, fotoğraf ve video düzenleme, programlama ve oyun için olgun araçlar var. Bu rehberdeki kategorilerden ihtiyacınıza uygun olanı seçip kurulum komutlarına ulaşabilirsiniz.",
+      faq3Q: "Linux'ta oyun oynanır mı?",
+      faq3A:
+        "Giderek daha iyi. Steam'in Proton katmanı, Lutris, Heroic ve Bazzite gibi oyun odaklı dağıtımlar binlerce oyunu çalıştırıyor. Ancak bazı çok oyunculu oyunların anti-cheat sistemleri hâlâ Linux'u desteklemeyebilir; oyun almadan önce uyumluluk kontrolü yapmak gerekir.",
+      faq4Q: "Kurumsal destek alınabilir mi?",
+      faq4A:
+        "Evet. Red Hat, Canonical ve SUSE gibi şirketler ile yerel bilişim firmaları açık kaynak çözümler için destek, eğitim, güvenlik güncellemesi ve özelleştirme hizmeti sunar. Ayrıca topluluk belgeleri ve forumları ücretsiz yardım sağlar.",
+      faq5Q: "Açık kaynak otomatik olarak güvenli midir?",
+      faq5A:
+        "Hayır. Açıklık güvenliği garanti etmez, denetimi mümkün kılar. Güncellemeleri zamanında uygulamak, yazılımı resmî kaynaklardan indirmek ve lisansları ciddiye almak gerekir. Açık kaynağın avantajı, bir sorun olduğunda bunun dışarıdan görülebilmesi ve düzeltilebilmesidir.",
+      faq6Q: "Nereden başlamalıyım?",
+      faq6A:
+        "Kurulum yapmadan canlı USB ile bir dağıtımı deneyin. Linux Mint, MX Linux veya CachyOS topluluk dostu başlangıçlar sunar; kamu kurumları Pardus'u tercih edebilir. Ardından günlük işleriniz için uygulamaları kategoriler sayfasından seçin ve gerekirse Linux seçiciyi kullanın.",
       startEyebrow: "İlk adımlar",
       startTitle: "Özgür yazılıma nasıl başlanır?",
       step1:
@@ -597,7 +886,7 @@ LP.data.setUi({
       featureSearchLink: "Uygulama ara",
       featureMobileLink: "Mobil bölümüne git",
       featureMobileAppsLink: "Mobil uygulamalara git",
-      mobileMeta: "16 ROM · 324 telefon · 640 mobil uygulama",
+      mobileMeta: "16 ROM · 324 telefon · 728 mobil uygulama",
       whyMoreTitle: "Açık kaynak ve Linux daha ayrıntılı",
       whyMoreText:
         "Açık kaynağın neden önemli olduğunu, Linux'un nasıl çalıştığını, kamu kurumlarından devletlere kadar neden bağımsızlık sağladığını, Pardus'un kamu sektöründeki örnek rolünü ve yeni başlayanlar için dağıtım önerilerini ayrı bir sayfada adım adım anlattık.",
@@ -1582,7 +1871,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Open Source & Free Software Guide",
         description:
-          "PickFOSS — an independent, bilingual (English/Turkish) guide to open-source and free software. Explore 680 curated apps, 60 Linux distributions with install guides, 16 custom Android ROMs, 324 supported phones, 640 mobile apps, in-depth articles, and Linux and ROM choosers with verified install commands."
+          "PickFOSS — an independent, bilingual (English/Turkish) guide to open-source and free software. Explore 816 curated apps, 60 Linux distributions with install guides, 16 custom Android ROMs, 324 supported phones, 728 mobile apps, in-depth articles, and Linux and ROM choosers with verified install commands."
       },
       categories: {
         title: "Categories — PickFOSS",
@@ -1592,7 +1881,7 @@ LP.data.setUi({
       apps: {
         title: "Apps — PickFOSS",
         description:
-          "Search 680 open-source applications across 18 categories and explore them with verified install commands."
+          "Search 816 open-source applications across 18 categories and explore them with verified install commands."
       },
       about: {
         title: "About — PickFOSS",
@@ -1645,7 +1934,7 @@ LP.data.setUi({
       },
       why: {
         title: "Why Open Source and Linux? — PickFOSS",
-        description: "Why open source matters, what Linux is, and how it enables independence from individuals to public institutions and governments: the four freedoms, Linux distributions, and the open ecosystem explained clearly."
+        description: "Why open source matters, the risks of closed-source ecosystems, the four essential freedoms, Linux distributions, digital independence for the public sector, the Pardus example, common myths, and your first steps — explained clearly with examples."
       }
     },
 
@@ -1866,26 +2155,36 @@ LP.data.setUi({
     why: {
       title: "Why Open Source and Linux?",
       lead:
-        "If you want to know which software runs on your computer, where your data goes, and who decides the future of your tools, the answer lies in open source and Linux. This page explains the ideas in plain language, step by step.",
+        "If you want to know which software runs on your computer, where your data goes, and who decides the future of your tools, the answer lies in open source and Linux. This page explains why open source matters, the risks of closed-source ecosystems, what independence means for the public sector, and how to take your first steps — in plain language, with examples and step-by-step guidance.",
       metaFreedoms: "4 essential freedoms",
       metaDistros: "60 distributions",
+      metaRisks: "Closed-source risks",
       metaPardus: "Public sector & independence",
       pardusBadgeTitle: "Pardus · A balanced pick for office & public sector",
       pardusBadgeText: "Low-maintenance, long-lived desktop",
       tocTitle: "On this page",
       tocOpenSource: "What is open source?",
       tocWhy: "Why it matters",
+      tocClosed: "Closed-source risks",
       tocLinux: "What is Linux?",
       tocPublic: "Public sector & independence",
       tocPardus: "Public-sector example: Pardus",
       tocChoose: "Choosing a distro",
+      tocMyths: "Common myths",
+      tocEveryday: "Free software in a week",
+      tocContribute: "How to contribute",
       tocStart: "Where to start",
+      tocFaq: "Frequently asked questions",
       asideWhyTitle: "Go deeper",
       asideWhyText:
         "For more on the four freedoms, open standards, and licences, explore the sources below.",
       asideLinkFsf: "Free Software Foundation",
       asideLinkOsi: "Open Source Initiative",
       asideLinkGnu: "GNU Project",
+      asideQuickTitle: "Quick links",
+      asideQuickChooser: "Start the Linux chooser",
+      asideQuickApps: "Application catalogue",
+      asideQuickDistros: "Compare distributions",
       introEyebrow: "Open source",
       introTitle: "What is open source?",
       introLead:
@@ -1894,7 +2193,7 @@ LP.data.setUi({
         "With closed-source software, you learn what the code on your computer does only from the vendor's claims. With open source, the code is public: security researchers and developers can inspect it, bugs can be reported transparently, and the community can add new features.",
       introP2:
         "Open source is not simply 'free software' in the sense of price. Whether a program is paid or free is a separate question; what matters is that its licence grants users the freedom to study, change, and share it. That is why open source is often discussed together with free software and the term FOSS (Free and Open Source Software).",
-      termsTitle: "Three terms worth knowing",
+      termsTitle: "Six terms worth knowing",
       term1Title: "FOSS / FLOSS",
       term1Text:
         "Free and Open Source Software: an umbrella term covering both usage and source-code freedoms.",
@@ -1904,10 +2203,29 @@ LP.data.setUi({
       term3Title: "Distribution",
       term3Text:
         "An operating-system package that combines the Linux kernel with a desktop, package manager, and applications.",
+      term4Title: "Source code",
+      term4Text:
+        "The human-written instructions that make up a program. In open source this code is public: anyone can read, inspect, and change it.",
+      term5Title: "Copyleft",
+      term5Text:
+        "A licensing approach that requires modified versions to keep the same freedoms. GPL and AGPL are the best-known copyleft licences.",
+      term6Title: "Open standard",
+      term6Text:
+        "A document or communication format that anyone can implement and no single company owns, such as ODF, PNG, HTML, and Internet protocols. It keeps your data from being locked to one vendor.",
+      confusionsTitle: "Concepts often confused with open source",
+      confusion1Title: "Freeware",
+      confusion1Text:
+        "Free to use, but the source code may be closed. Being free of charge gives you no right to inspect or change the software.",
+      confusion2Title: "Source-available",
+      confusion2Text:
+        "The code can be viewed, but the licence may restrict modification and redistribution. It is not an OSI-approved open-source licence.",
+      confusion3Title: "Open-core",
+      confusion3Text:
+        "Part of the product is open and some features are proprietary. When evaluating a tool, check the licence of every component separately.",
       whyEyebrow: "Why it matters",
       whyTitle: "Why does open source matter so much?",
       whyLead:
-        "Open source puts control in the hands of users rather than vendors. In everyday life it has six concrete benefits:",
+        "Open source puts control in the hands of users rather than vendors. In everyday life it has nine concrete benefits:",
       benefit1Title: "Transparency and security",
       benefit1Text:
         "Open code is open to independent review by experts worldwide. Security flaws are reported publicly and fixes are released quickly, and backdoors are harder to hide. Security then rests on a transparent process anyone can verify, not on one company's promise.",
@@ -1926,6 +2244,15 @@ LP.data.setUi({
       benefit6Title: "Longevity and reuse",
       benefit6Text:
         "Because the code is open, older computers can be reused with lightweight distributions, and discontinued projects can be kept alive by the community.",
+      benefit7Title: "Interoperability and standards",
+      benefit7Text:
+        "Open-source projects favour open standards, so your files and accounts can move between different tools instead of being locked into one ecosystem.",
+      benefit8Title: "Education and shared knowledge",
+      benefit8Text:
+        "Students, researchers, and curious people learn by reading real systems, and schools and universities can use the same tools without licence barriers.",
+      benefit9Title: "Local economy and jobs",
+      benefit9Text:
+        "Installation, support, customisation, and training can be provided by local IT firms, universities, and communities, keeping public money and skills close to home.",
       freedomsSubtitle: "The four essential freedoms of free software",
       compareTitle: "Closed source versus open source",
       compareColAspect: "Criterion",
@@ -1946,6 +2273,84 @@ LP.data.setUi({
       compareCostLabel: "Cost",
       compareCostProprietary: "Licence and subscription fees may apply.",
       compareCostOpen: "Usually free; support and services are optional.",
+      comparePrivacyLabel: "Data & privacy",
+      comparePrivacyProprietary: "Data collection and telemetry are usually opaque; their scope depends on the vendor's policy.",
+      comparePrivacyOpen: "Visible in the code; unwanted data collection can be disabled or removed.",
+      compareUpdatesLabel: "Updates & support",
+      compareUpdatesProprietary: "The product's lifespan is the vendor's decision; support can end abruptly.",
+      compareUpdatesOpen: "The community or other providers can continue development.",
+      compareLicenseLabel: "Licence changes",
+      compareLicenseProprietary: "Terms and prices can change unilaterally.",
+      compareLicenseOpen: "Freedoms are secured by the licence and cannot be taken back later.",
+      compareLongevityLabel: "Device lifespan",
+      compareLongevityProprietary: "New versions may leave older hardware behind.",
+      compareLongevityOpen: "Lightweight distributions keep older computers usable.",
+      compareAuditLabel: "Audit & contribution",
+      compareAuditProprietary: "Only the vendor's team develops and audits the code.",
+      compareAuditOpen: "Anyone can inspect it, report bugs, and contribute.",
+      closedEyebrow: "Closed-source ecosystem",
+      closedTitle: "Why is closed source risky?",
+      closedLead:
+        "Closed-source software is not automatically bad; many useful, high-quality products ship with proprietary code. The problem is that control rests entirely with the vendor, and that creates systemic risks. When the code is closed, users hand over security, pricing, data, and the future of their tools to the vendor's decisions:",
+      risksTitle: "Seven structural risks",
+      risk1Title: "Invisible code, unverifiable trust",
+      risk1Text:
+        "When the source is closed, security claims cannot be independently audited. Backdoors, tracking, or unwanted data transmission are very hard to detect from the outside; users simply have to trust the vendor's word.",
+      risk2Title: "Vendor lock-in",
+      risk2Text:
+        "File formats, account systems, and licences can tie you to a single provider. When prices rise or a product is discontinued, moving away becomes expensive and painful.",
+      risk3Title: "Unilateral licence and price changes",
+      risk3Text:
+        "Licence terms and prices can change at the vendor's discretion. When an update introduces new subscription terms, the tool you rely on can suddenly become unaffordable or out of reach.",
+      risk4Title: "End of support and forced hardware upgrades",
+      risk4Text:
+        "When a vendor drops support for older versions, security patches stop. Users are pushed to buy new hardware or accept an unsupported system, and working computers end up as waste.",
+      risk5Title: "Opaque data collection and surveillance",
+      risk5Text:
+        "With closed applications it is often impossible to see what data is collected and where it is sent. Advertising, profiling, and tracking can be an invisible part of the business model.",
+      risk6Title: "Repair and device locks",
+      risk6Text:
+        "Closed software can make hardware work only with the manufacturer's approved accessories or service. Independent repair, spare parts, and long service life become harder, and electronic waste grows.",
+      risk7Title: "Digital sovereignty and foreign dependency",
+      risk7Text:
+        "When schools, hospitals, municipalities, and government agencies tie critical systems to a single foreign company's roadmap, access, support, and continuity are at risk during economic or political crises.",
+      examplesTitle: "Lessons from the real world",
+      example1Tag: "Support timeline",
+      example1Title: "Windows 10 standard support ended on 14 October 2025",
+      example1Text:
+        "Millions of working computers stopped receiving security updates. Users were offered limited-time extended security updates, and some chose to give their older hardware a second life with lightweight Linux distributions.",
+      example2Tag: "Licence change",
+      example2Title: "Acquisitions can change the licensing model overnight",
+      example2Text:
+        "When enterprise software is sold to another company, pricing and licensing can change quickly. Organisations are left choosing between higher costs and a migration plan to open-source alternatives.",
+      example3Tag: "End of life",
+      example3Title: "Adobe Flash Player was retired on 31 December 2020",
+      example3Text:
+        "Browsers stopped running Flash, and some of the old content survived through community tools such as the open-source Ruffle emulator. When code is open, works and data can be rescued even after a technology dies.",
+      example4Tag: "Hardware locks",
+      example4Title: "Software can restrict repair and accessory choice",
+      example4Text:
+        "Chip-locked cartridges, parts pairing, and authorised-service restrictions make independent repair harder on products from printers to farm machinery and medical devices. Open software and open documentation offer a way around these locks.",
+      balanceTitle: "A balanced view: open source is not magic either",
+      balanceText:
+        "Open source does not automatically mean secure or flawless. Projects can be unmaintained, code can go unreviewed, licences can conflict, and usability can suffer. The difference is this: when the source is open, problems are visible, can be discussed, and can be fixed, and control stays with users. With closed source, the same problems usually stay invisible until the vendor chooses to talk about them.",
+      checkTitle: "Measure your own dependency",
+      checkText:
+        "Answer the questions below honestly. This quick check shows where your digital independence stands; your answers never leave your device and are not stored anywhere.",
+      checkQ1: "Can I export my files in an open standard format?",
+      checkQ2: "Can I keep doing essential work without an internet connection?",
+      checkQ3: "Have I read the licence and data policy of the software I use?",
+      checkQ4: "Do I have a ready plan for switching to an alternative?",
+      checkQ5: "Can I keep using my older device with security updates?",
+      checkQ6: "Do I know what I would do if my provider doubled the price?",
+      checkScore: "{n} / 6 yes",
+      checkMeterLabel: "Independence score",
+      checkVerdictLow:
+        "High dependency: your tools and data may be largely under one provider's control. Trying open-source alternatives is a good next step — the rest of this page shows how.",
+      checkVerdictMid:
+        "Moderate: you have flexibility in some areas and are still locked in others. Start by moving your file formats and backups to open standards.",
+      checkVerdictHigh:
+        "Strong independence: you have real control over your data and tools. Share what you know with the people and organisations around you.",
       linuxEyebrow: "Linux",
       linuxTitle: "What is Linux?",
       linuxLead:
@@ -1954,6 +2359,8 @@ LP.data.setUi({
         "Windows and macOS are closed-source operating systems. Linux is a family of operating systems built by volunteers and companies around an open-source kernel that Linus Torvalds started developing in 1991. Hundreds of different distributions share the same kernel.",
       linuxP2:
         "A distribution brings together the Linux kernel, a desktop environment, a package manager, drivers, and an application repository. That is why one distribution may suit lightweight or older hardware, another gaming and graphics, and another servers.",
+      linuxP3:
+        "Linux holds a special place in the open-source world: thanks to its licence, the kernel is a foundation anyone can study and improve. The distributions built on top carry that freedom to your desktop, your server, and the devices in your pocket.",
       partsTitle: "The parts of a Linux distribution",
       part1Title: "Kernel",
       part1Text:
@@ -1967,6 +2374,28 @@ LP.data.setUi({
       part4Title: "Application repository",
       part4Text:
         "Official distribution repositories and universal indexes such as Flathub let you install the software you need with a single command.",
+      familiesTitle: "Linux distribution families",
+      family1Name: "Debian family",
+      family1Examples: "Debian · Ubuntu · Linux Mint · Pardus · MX Linux",
+      family1Text:
+        "Solid, long-supported, and backed by huge repositories; it serves everyone from newcomers to institutions.",
+      family2Name: "Fedora / RHEL family",
+      family2Examples: "Fedora · Rocky Linux · AlmaLinux · Nobara",
+      family2Text:
+        "Brings new technologies early, while the enterprise side offers long-lived, stable releases.",
+      family3Name: "Arch family",
+      family3Examples: "Arch Linux · CachyOS · EndeavourOS · Manjaro",
+      family3Text:
+        "A rolling release model delivers the newest packages; it asks for more hands-on care and learning.",
+      family4Name: "openSUSE family",
+      family4Examples: "openSUSE Leap · openSUSE Tumbleweed",
+      family4Text:
+        "Offers a stable enterprise release and a rolling release within the same ecosystem.",
+      family5Name: "Independent distributions",
+      family5Examples: "NixOS · Void Linux · Alpine · Gentoo",
+      family5Text:
+        "Distinct package managers, governance models, and design philosophies serve very different needs.",
+      familiesCta: "Compare all 60 distributions",
       publicEyebrow: "Public sector, governments & independence",
       publicTitle: "Why does independence need open source?",
       publicLead:
@@ -1987,6 +2416,25 @@ LP.data.setUi({
       publicCard4Title: "Global access, from people to states",
       publicCard4Text:
         "Open source belongs to no single country or company. It runs at every scale, from low-spec computers to national systems.",
+      principlesTitle: "Six principles for public procurement",
+      principle1Title: "Access to source code",
+      principle1Text:
+        "Contracts should guarantee the right to inspect the source, commission independent audits, and maintain the code in-house or through another supplier if needed.",
+      principle2Title: "Open standards and data portability",
+      principle2Text:
+        "File formats and protocols must not depend on one product; data should be portable to another tool at any time.",
+      principle3Title: "Exit strategy",
+      principle3Text:
+        "Every critical procurement needs a safe exit plan written in advance, with backups and export paths tested regularly.",
+      principle4Title: "Local capacity and jobs",
+      principle4Text:
+        "Support, training, and development should strengthen local firms, universities, and communities, keeping expertise inside the institution and the country.",
+      principle5Title: "Licence compliance and sharing",
+      principle5Text:
+        "Open licences must be respected carefully, and components developed with public funds should be shared with other institutions.",
+      principle6Title: "Measurable independence",
+      principle6Text:
+        "Dependency on single vendors, costs, and security indicators should be measured and reported regularly.",
       pardusEyebrow: "Public-sector example",
       pardusTitle: "Pardus: an open-source example in the public sector",
       pardusLead:
@@ -2001,6 +2449,8 @@ LP.data.setUi({
       pardusFact2: "TÜBİTAK ULAKBİM",
       pardusFact3: "Xfce desktop",
       pardusFact4: "Widely used in public sector",
+      pardusFact5: "APT + Flatpak support",
+      pardusFact6: "Pardus Store",
       pardusCta: "Explore Pardus",
       pardusSite: "Official Pardus website",
       chooseEyebrow: "Choosing a distro",
@@ -2019,6 +2469,134 @@ LP.data.setUi({
       chooseCta: "Compare distributions",
       chooserCta: "Find your match in 12 or 22 questions",
       chooseDistroCta: "Explore",
+      quickTitle: "Quick pick by need",
+      quickLead: "Say what you need in one sentence and we will point you to the right distribution:",
+      quick1Need: "I am new to Linux",
+      quick1Text: "Familiar desktop, stable base, and a large community.",
+      quick2Need: "My hardware is old",
+      quick2Text: "Lightweight, fast, and full of ready-to-use tools.",
+      quick3Need: "I play games",
+      quick3Text: "Comes ready with gaming-focused settings and current drivers.",
+      quick4Need: "Privacy comes first",
+      quick4Text: "A live system that leaves no trace behind.",
+      quick5Need: "I am building a server",
+      quick5Text: "Proven stability and long-term support.",
+      quick6Need: "I work in the public sector",
+      quick6Text: "Local support and a desktop suited to public institutions.",
+      mythsEyebrow: "Common myths",
+      mythsTitle: "Seven myths about open source",
+      mythsLead: "We took on the objections we hear most often about open source, one by one:",
+      mythTag: "Myth",
+      factTag: "Fact",
+      myth1Q: "Open source means free of charge.",
+      myth1Myth:
+        "No. The word free here refers to freedom, not price. Open-source software can be sold, and support, hosting, and custom development can cost money.",
+      myth1Fact:
+        "What matters is not the price but whether the licence gives you the right to inspect, change, and share the code. Freeware with closed source is not open source.",
+      myth2Q: "If the source code is public, security gets worse.",
+      myth2Myth:
+        "Quite the opposite: the more independent eyes review the code, the more likely bugs and malicious changes are caught early.",
+      myth2Fact:
+        "Openness alone is not a security guarantee; installing updates promptly and downloading from official sources is still the user's responsibility. But with closed source, verifying a flaw relies only on the vendor's word.",
+      myth3Q: "Open source is only for developers.",
+      myth3Myth:
+        "Most open source is written for everyday users: browsers, office suites, media players, photo editors, messaging apps, and gaming tools.",
+      myth3Fact:
+        "The 816 apps and 728 mobile apps in this guide were chosen so that people who do not write code can do their daily work with free software.",
+      myth4Q: "Nobody offers support for open source.",
+      myth4Myth:
+        "Companies and local IT firms do provide commercial support, and community forums, documentation, and issue trackers are always open for help.",
+      myth4Fact:
+        "Institutions that need support keep their freedom to choose providers: the same open-source product can be serviced by different companies.",
+      myth5Q: "If the source code is open, anyone can do whatever they want with it.",
+      myth5Myth:
+        "Open source is not a free-for-all. Every open licence sets conditions for use, modification, and distribution and protects the copyright holder's wishes.",
+      myth5Fact:
+        "Copyleft licences such as the GPL require distributed derivatives to keep the same freedoms, so contributions stay a shared public asset.",
+      myth6Q: "Open source is not suitable for businesses.",
+      myth6Myth:
+        "Cost control, vendor independence, auditability, and security compliance make open source attractive for organisations.",
+      myth6Fact:
+        "The world's largest technology companies and public institutions both use and develop open source; Linux servers, Android, and much of the Internet run on it.",
+      myth7Q: "Free tools are low quality.",
+      myth7Myth:
+        "Quality is measured by the development process, not the price tag. Open-source projects have been built and tested collaboratively for years by experts and companies worldwide.",
+      myth7Fact:
+        "Some free tools have become industry standards: the Linux kernel, Python, PostgreSQL, Blender, VLC, and many more.",
+      everydayEyebrow: "Everyday life",
+      everydayTitle: "Free software in one week",
+      everydayLead:
+        "It does not have to happen all at once. With small steps spread over a week you can move your daily tools to free software; every app page has verified installation commands.",
+      dayLabel: "Day {n}",
+      day1Title: "Browser",
+      day1Text:
+        "Browse with Firefox: privacy protections are on by default and it is built on an open-source engine.",
+      day2Title: "Office",
+      day2Text:
+        "LibreOffice covers documents, spreadsheets, and presentations; it is free, open source, and compatible with ODF and Office formats.",
+      day3Title: "Communication",
+      day3Text:
+        "Thunderbird for email, Signal and Element for end-to-end encrypted messaging.",
+      day4Title: "Media",
+      day4Text:
+        "VLC plays every format, Audacity edits audio, and Kdenlive cuts video.",
+      day5Title: "Design",
+      day5Text:
+        "GIMP for photo editing, Inkscape for vector drawing, and Krita for digital painting.",
+      day6Title: "Privacy",
+      day6Text:
+        "Bitwarden or KeePassXC for your passwords, and Tor Browser for browsing without leaving a trace.",
+      day7Title: "Your own cloud",
+      day7Text:
+        "Nextcloud for your files, Immich for your photo library, and Syncthing to sync between devices.",
+      everydayNote:
+        "Every one of these tools is listed with verified installation commands on the categories and apps pages.",
+      everydayCta: "Browse all apps",
+      contributeEyebrow: "Community",
+      contributeTitle: "How can you contribute to free software?",
+      contributeLead:
+        "Writing code is not the only way to help. The free software ecosystem cannot survive without users, translators, writers, testers, and donors:",
+      way1Title: "Use it and share it",
+      way1Text:
+        "The easiest contribution is to use free software in daily life and tell others about it. Every new user makes the community stronger.",
+      way2Title: "Report bugs",
+      way2Text:
+        "When something goes wrong, file a clear bug report with steps to reproduce it, the expected result, and your system details. A good report is a developer's most valuable helper.",
+      way3Title: "Translate",
+      way3Text:
+        "Help localise apps and documentation into your language. Translation platforms and project teams are always looking for new volunteers.",
+      way4Title: "Write documentation",
+      way4Text:
+        "Installation guides, FAQs, and clear explanations are worth as much as code; they are what lets new users through the door.",
+      way5Title: "Donate",
+      way5Text:
+        "Support independent projects and developers with regular donations. Small but steady contributions keep free tools alive for the long run.",
+      way6Title: "Build a community",
+      way6Text:
+        "Share knowledge through local user groups, campus clubs, workshops, and events, and sit beside newcomers during their first install.",
+      contributeCta: "Meet the PickFOSS team",
+      faqEyebrow: "Frequently asked questions",
+      faqTitle: "Common questions",
+      faqLead:
+        "Short answers to what people considering open source ask most often:",
+      faq1Q: "Does open-source software cost money?",
+      faq1A:
+        "Most of it is free of charge, but an open licence guarantees freedom, not a price of zero. Commercial support, hosting, training, or custom development may cost money. The word free refers to the freedom to use, study, change, and share the software, not to the price tag.",
+      faq2Q: "Can I do my daily work with open source?",
+      faq2A:
+        "Yes. There are mature tools for web browsing, office documents, email, video calls, media playback, photo and video editing, programming, and gaming. Pick what you need from the categories in this guide and follow the installation commands.",
+      faq3Q: "Can you play games on Linux?",
+      faq3A:
+        "It keeps getting better. Steam's Proton layer, Lutris, Heroic, and gaming-focused distributions such as Bazzite run thousands of games. Some multiplayer titles with anti-cheat systems may still not support Linux, so it is worth checking compatibility before you buy.",
+      faq4Q: "Is commercial support available?",
+      faq4A:
+        "Yes. Companies such as Red Hat, Canonical, and SUSE, along with local IT firms, offer support, training, security updates, and customisation for open-source solutions. Community documentation and forums also provide free help.",
+      faq5Q: "Is open source automatically secure?",
+      faq5A:
+        "No. Openness does not guarantee security; it makes auditing possible. You still need to install updates promptly, download software from official sources, and take licences seriously. The advantage of open source is that when a problem exists, the outside world can see it and fix it.",
+      faq6Q: "Where should I start?",
+      faq6A:
+        "Try a distribution from a live USB before installing anything. Linux Mint, MX Linux, and CachyOS offer community-friendly starting points, while public institutions may prefer Pardus. Then pick the apps for your daily work from the categories page and use the Linux chooser if you want help deciding.",
       startEyebrow: "First steps",
       startTitle: "How do you get started with free software?",
       step1:
@@ -2148,7 +2726,7 @@ LP.data.setUi({
         "If you notice a missing application, an outdated command, or a broken link, you can get in touch with the project team. Corrections are checked against the distribution's official documentation before publication.",
       feature1Title: "Application guide",
       feature1Text:
-        "680 open-source applications across eighteen categories, each with a summary, licence, official links, distribution-specific install commands, and usage notes.",
+        "816 open-source applications across eighteen categories, each with a summary, licence, official links, distribution-specific install commands, and usage notes.",
       feature2Title: "Distribution comparison",
       feature2Text:
         "Sixty Linux distributions with their base, package manager, desktop environment, ease of use, and who they suit in one place.",
@@ -2170,7 +2748,7 @@ LP.data.setUi({
       featureSearchLink: "Search apps",
       featureMobileLink: "Go to the Mobile section",
       featureMobileAppsLink: "Go to mobile apps",
-      mobileMeta: "16 ROMs · 324 phones · 640 mobile apps",
+      mobileMeta: "16 ROMs · 324 phones · 728 mobile apps",
       whyMoreTitle: "Open source and Linux in more depth",
       whyMoreText:
         "We explain why open source matters, how Linux works, how it enables independence from public institutions to governments, where Pardus fits as a public-sector example, and which distributions suit newcomers, step by step on a separate page.",

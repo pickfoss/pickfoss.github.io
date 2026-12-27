@@ -2063,5 +2063,275 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "redshift",
+    "categoryId": "health",
+    "subcategoryId": "tracking",
+    "name": "Redshift",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/jonls/redshift",
+    "tags": [
+      "Ekran ışığı",
+      "Gece modu",
+      "Uyku"
+    ],
+    "summary": {
+      "tr": "Günün saatine göre ekran renk sıcaklığını ayarlayan göz yorgunluğu aracı.",
+      "en": "An eye-strain tool that adjusts screen colour temperature according to the time of day."
+    },
+    "description": {
+      "tr": "Redshift, konum ve güneşin konumuna göre ekranın mavi ışığını azaltır. Akşam saatlerinde ekranı daha sıcak tonlara kaydırarak uyku düzenini destekler.",
+      "en": "Redshift reduces blue light according to your location and the sun's position. It shifts the screen to warmer tones in the evening to support sleep patterns."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install redshift",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/jonls/redshift/blob/master/README.md",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`redshift -l 41.0:29.0 -t 6500:4000` komutuyla konum ve renk sıcaklığı belirleyin.",
+          "Masaüstü oturumunda otomatik başlaması için başlangıç uygulamalarına ekleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "redshift -O 6500",
+            "desc": "Ekran rengini geçici olarak sıfırlar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Set your location and colour temperature with `redshift -l 41.0:29.0 -t 6500:4000`.",
+          "Add it to startup applications to run automatically in your desktop session."
+        ],
+        "tips": [
+          {
+            "cmd": "redshift -O 6500",
+            "desc": "Temporarily reset the screen colour"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "workrave",
+    "categoryId": "health",
+    "subcategoryId": "tracking",
+    "name": "Workrave",
+    "license": "GPL-3.0-or-later",
+    "url": "https://workrave.org/",
+    "tags": [
+      "Mola hatırlatıcı",
+      "RSI",
+      "Ergonomi"
+    ],
+    "summary": {
+      "tr": "Bilgisayar başında düzenli mola vermenizi hatırlatan ergonomi yardımcısı.",
+      "en": "An ergonomics assistant that reminds you to take regular breaks at the computer."
+    },
+    "description": {
+      "tr": "Workrave; mikromolalar ve uzun molalar için zamanlayıcılar sunarak tekrarlayan zorlanma yaralanmalarını önlemeye yardımcı olur. Mola sırasında egzersiz önerileri gösterir.",
+      "en": "Workrave helps prevent repetitive strain injuries with timers for micro-breaks and long breaks. It displays exercise suggestions during breaks."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install workrave",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://workrave.org/documentation/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve tercihlerden çalışma ile mola sürelerini ayarlayın.",
+          "Mola zamanı geldiğinde ekranda beliren sayacı takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "workrave",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and set your work and break durations in Preferences.",
+          "Follow the on-screen timer when it is time for a break."
+        ],
+        "tips": [
+          {
+            "cmd": "workrave",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "rsibreak",
+    "categoryId": "health",
+    "subcategoryId": "tracking",
+    "name": "RSIBreak",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/rsibreak/",
+    "tags": [
+      "Mola hatırlatıcı",
+      "KDE",
+      "RSI"
+    ],
+    "summary": {
+      "tr": "KDE masaüstünde düzenli kısa ve uzun molalar planlayan hatırlatıcı.",
+      "en": "A reminder for KDE that schedules regular short and long breaks."
+    },
+    "description": {
+      "tr": "RSIBreak, klavye ve fare kullanımını izleyerek belirlenen aralıklarla mola vermenizi hatırlatır. Mola sırasında ekranı karartabilir ve sayaç gösterebilir.",
+      "en": "RSIBreak monitors keyboard and mouse activity and reminds you to rest at set intervals. It can dim the screen and show a countdown during breaks."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install rsibreak",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/stable5/en/rsibreak/rsibreak/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve kısa ile uzun mola sürelerini ayarlayın.",
+          "Mola uyarısı geldiğinde ekrandaki sayacın bitmesini bekleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "rsibreak",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and configure short and long break intervals.",
+          "When the break prompt appears, wait for the on-screen timer to finish."
+        ],
+        "tips": [
+          {
+            "cmd": "rsibreak",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "safeeyes",
+    "categoryId": "health",
+    "subcategoryId": "tracking",
+    "name": "Safe Eyes",
+    "license": "GPL-3.0-only",
+    "url": "https://slgobinath.github.io/SafeEyes/",
+    "tags": [
+      "Mola",
+      "Göz sağlığı",
+      "Hatırlatıcı"
+    ],
+    "summary": {
+      "tr": "Göz yorgunluğunu azaltmak için akıllı molalar planlayan açık kaynak uygulama.",
+      "en": "An open-source app that schedules smart breaks to reduce eye strain."
+    },
+    "description": {
+      "tr": "Safe Eyes; kısa ve uzun molaları otomatik planlar, mola sırasında ekranı kilitler ve göz egzersizleri önerir. Oturum süresine göre molaları uzatabilir.",
+      "en": "Safe Eyes automatically schedules short and long breaks, locks the screen during breaks and suggests eye exercises. It can extend breaks based on session length."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.slgobinath.SafeEyes",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://slgobinath.github.io/SafeEyes/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve mola aralıkları ile sürelerini tercihlerden ayarlayın.",
+          "Arka planda çalışırken mola zamanı geldiğinde ekranda gösterilen egzersizleri uygulayın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.slgobinath.SafeEyes",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and set break intervals and durations in Preferences.",
+          "While it runs in the background, follow the exercises shown when a break starts."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.slgobinath.SafeEyes",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "xwrits",
+    "categoryId": "health",
+    "subcategoryId": "tracking",
+    "name": "xwrits",
+    "license": "GPL-2.0",
+    "url": "https://www.cs.princeton.edu/~edward/xwrits/",
+    "tags": [
+      "Mola hatırlatıcı",
+      "Klavye",
+      "X11"
+    ],
+    "summary": {
+      "tr": "Klavye kullanımını izleyerek el ve bilek molası hatırlatan hafif X11 aracı.",
+      "en": "A lightweight X11 tool that reminds you to rest your hands and wrists while typing."
+    },
+    "description": {
+      "tr": "xwrits, X11 üzerinde çalışan klasik bir mola hatırlatıcısıdır. Belirlenen süre boyunca yazma etkinliğini izler ve mola sırasında ekranda görsel uyarı gösterir.",
+      "en": "xwrits is a classic break reminder for X11. It monitors typing activity for a set period and displays a visual prompt during the break."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install xwrits",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://www.cs.princeton.edu/~edward/xwrits/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`xwrits` komutunu çalıştırarak varsayılan ayarlarla başlatın.",
+          "`xwrits typetime=50 breaktime=5` gibi parametrelerle süreleri özelleştirin."
+        ],
+        "tips": []
+      },
+      "en": {
+        "steps": [
+          "Start it with default settings by running `xwrits`.",
+          "Customise durations with parameters such as `xwrits typetime=50 breaktime=5`."
+        ],
+        "tips": []
+      }
+    }
   }
 ]);

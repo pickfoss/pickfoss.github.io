@@ -2092,5 +2092,341 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "gpsd",
+    "categoryId": "maps",
+    "subcategoryId": "navigation",
+    "name": "gpsd",
+    "license": "BSD-2-Clause",
+    "url": "https://gpsd.gitlab.io/gpsd/",
+    "tags": [
+      "GPS",
+      "Alıcı",
+      "Servis"
+    ],
+    "summary": {
+      "tr": "GPS alıcılarından gelen konum verilerini diğer uygulamalara sunan arka plan servisi.",
+      "en": "A background service that shares location data from GPS receivers with other applications."
+    },
+    "description": {
+      "tr": "gpsd, seri veya USB GPS alıcılarını okuyup tek bir TCP portu üzerinden NMEA verisi sunar. Harita, navigasyon ve zaman senkronizasyonu uygulamaları bu servisten yararlanır.",
+      "en": "gpsd reads serial or USB GPS receivers and serves NMEA data on a single TCP port. Mapping, navigation and time-sync applications can use the service."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gpsd gpsd-clients",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://gpsd.gitlab.io/gpsd/gpsd.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`sudo systemctl enable --now gpsd` komutuyla servisi başlatın.",
+          "`cgps` komutuyla alınan konum ve uydu bilgisini terminalde izleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "cgps",
+            "desc": "GPS verisini görüntüler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the service with `sudo systemctl enable --now gpsd`.",
+          "Use `cgps` to watch the received location and satellite data in the terminal."
+        ],
+        "tips": [
+          {
+            "cmd": "cgps",
+            "desc": "Display GPS data"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gpscorrelate",
+    "categoryId": "maps",
+    "subcategoryId": "osm",
+    "name": "GPSCorrelate",
+    "license": "GPL-2.0-or-later",
+    "url": "https://github.com/freefoote/gpscorrelate",
+    "tags": [
+      "Geotag",
+      "EXIF",
+      "GPS"
+    ],
+    "summary": {
+      "tr": "GPX iz kayıtlarını kullanarak fotoğraflara konum bilgisi ekleyen araç.",
+      "en": "A tool that adds location information to photos using GPX track logs."
+    },
+    "description": {
+      "tr": "GPSCorrelate, fotoğrafların çekim zamanını GPX izindeki noktalarla eşleştirerek EXIF konum verisi yazar. Saat farkını düzeltme ve toplu işlem desteği sunar.",
+      "en": "GPSCorrelate matches photo timestamps with points in a GPX track and writes EXIF location data. It supports clock offset correction and batch processing."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gpscorrelate",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/freefoote/gpscorrelate",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve fotoğrafları içe aktarın.",
+          "GPX iz dosyasını seçip saat farkını ayarladıktan sonra eşleştirmeyi çalıştırın."
+        ],
+        "tips": [
+          {
+            "cmd": "gpscorrelate --help",
+            "desc": "Komut satırı seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and import the photos.",
+          "Choose the GPX track file, set any clock offset and run the correlation."
+        ],
+        "tips": [
+          {
+            "cmd": "gpscorrelate --help",
+            "desc": "Show command-line options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "geographiclib-tools",
+    "categoryId": "maps",
+    "subcategoryId": "gis",
+    "name": "GeographicLib",
+    "license": "MIT",
+    "url": "https://geographiclib.sourceforge.io/",
+    "tags": [
+      "Jeodezi",
+      "Koordine",
+      "CLI"
+    ],
+    "summary": {
+      "tr": "Jeodezik hesaplamalar ve koordinat dönüşümleri için komut satırı araçları.",
+      "en": "Command-line tools for geodesic calculations and coordinate transformations."
+    },
+    "description": {
+      "tr": "GeographicLib araçları; mesafe ve azimut hesaplama, jeodezik koordinat dönüşümü, alan ölçümü ve manyetik alan hesaplamaları sunar. Haritacılık ve coğrafi veri işleme için kullanılır.",
+      "en": "GeographicLib tools compute distances and azimuths, transform geodesic coordinates, measure areas and calculate magnetic fields. They are used in surveying and geospatial processing."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install geographiclib-tools",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://geographiclib.sourceforge.io/C++/doc/utilities.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`GeodSolve` komutuyla iki nokta arasındaki jeodezik mesafeyi hesaplayın.",
+          "Diğer araçlar için `ls /usr/bin/GeographicLib*` yerine komut listesine bakın."
+        ],
+        "tips": [
+          {
+            "cmd": "GeodSolve --help",
+            "desc": "Jeodezik çözüm aracının seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Use `GeodSolve` to calculate the geodesic distance between two points.",
+          "Check the utility list for other tools in the package."
+        ],
+        "tips": [
+          {
+            "cmd": "GeodSolve --help",
+            "desc": "Show options for the geodesic solver"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kgeotag",
+    "categoryId": "maps",
+    "subcategoryId": "osm",
+    "name": "KGeoTag",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/kgeotag/",
+    "tags": [
+      "Geotag",
+      "Fotoğraf",
+      "KDE"
+    ],
+    "summary": {
+      "tr": "Fotoğrafları GPS kayıtları ve harita üzerinden konumlandıran KDE uygulaması.",
+      "en": "A KDE application for geotagging photos using GPS tracks and a map view."
+    },
+    "description": {
+      "tr": "KGeoTag; GPX izlerini fotoğraflarla eşleştirerek konum etiketleri ekler. Harita üzerinde konumları görsel olarak doğrulama ve toplu düzenleme sunar.",
+      "en": "KGeoTag pairs GPX tracks with photos and writes location tags. It lets you verify positions visually on a map and edit them in bulk."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install kgeotag",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/stable5/en/kgeotag/kgeotag/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve fotoğraflarınızla GPX iz dosyasını yükleyin.",
+          "Harita üzerinde eşleşmeleri kontrol edip konum etiketlerini uygulayın."
+        ],
+        "tips": [
+          {
+            "cmd": "kgeotag",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and load your photos with the GPX track file.",
+          "Review matches on the map and apply the location tags."
+        ],
+        "tips": [
+          {
+            "cmd": "kgeotag",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "openrouteservice",
+    "categoryId": "maps",
+    "subcategoryId": "gis",
+    "name": "openrouteservice",
+    "license": "GPL-3.0-only",
+    "url": "https://openrouteservice.org/",
+    "tags": [
+      "Rota",
+      "API",
+      "Navigasyon"
+    ],
+    "summary": {
+      "tr": "Yürüyüş, bisiklet ve araç rotaları hesaplayan açık kaynak rota servisi.",
+      "en": "An open-source routing service that calculates walking, cycling and driving routes."
+    },
+    "description": {
+      "tr": "openrouteservice; OpenStreetMap tabanlı rota hesaplama, izokron analizi ve çok modlu ulaşım için REST API sunar. Docker ile kendi sunucunuzda çalıştırılabilir.",
+      "en": "openrouteservice provides a REST API for OpenStreetMap-based routing, isochrone analysis and multi-modal transport. It can run on your own server with Docker."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name ors -p 8080:8080 -p 8082:8082 openrouteservice/openrouteservice:latest",
+        "hint": "docker"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://openrouteservice.org/dev/#/api-docs",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Docker komutuyla servisi başlatın.",
+          "Tarayıcıdan http://localhost:8082/ors/v2/health adresini açarak servisi kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "curl http://localhost:8082/ors/v2/health",
+            "desc": "Servis sağlık durumunu sorgular"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the service with the Docker command.",
+          "Check the service by opening http://localhost:8082/ors/v2/health in a browser."
+        ],
+        "tips": [
+          {
+            "cmd": "curl http://localhost:8082/ors/v2/health",
+            "desc": "Query service health"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "valhalla",
+    "categoryId": "maps",
+    "subcategoryId": "gis",
+    "name": "Valhalla",
+    "license": "MIT",
+    "url": "https://valhalla.github.io/valhalla/",
+    "tags": [
+      "Rota",
+      "Navigasyon",
+      "Yüksek performans"
+    ],
+    "summary": {
+      "tr": "Çok modlu rota hesaplama ve navigasyon talimatları üreten yüksek performanslı motor.",
+      "en": "A high-performance engine for multi-modal routing and navigation instructions."
+    },
+    "description": {
+      "tr": "Valhalla; araç, bisiklet, yaya ve toplu taşıma profilleriyle rota hesaplar ve adım adım yönlendirme talimatları üretir. Açık kaynak ve yüksek performanslıdır.",
+      "en": "Valhalla calculates routes for driving, cycling, walking and public transport, producing turn-by-turn guidance. It is open source and high performance."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name valhalla -p 8002:8002 valhalla/valhalla:latest",
+        "hint": "docker"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://valhalla.github.io/valhalla/api/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Docker komutuyla Valhalla servisini başlatın.",
+          "8002 portundaki HTTP API'sine rota istekleri gönderin."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs valhalla",
+            "desc": "Servis günlüklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the Valhalla service with the Docker command.",
+          "Send routing requests to the HTTP API on port 8002."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs valhalla",
+            "desc": "Show service logs"
+          }
+        ]
+      }
+    }
   }
 ]);

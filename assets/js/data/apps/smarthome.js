@@ -2031,5 +2031,341 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "traccar",
+    "categoryId": "smarthome",
+    "subcategoryId": "hubs",
+    "name": "Traccar",
+    "license": "Apache-2.0",
+    "url": "https://www.traccar.org/",
+    "tags": [
+      "GPS takip",
+      "Filo",
+      "Sunucu"
+    ],
+    "summary": {
+      "tr": "GPS izleyicileri ve telefonları takip etmek için açık kaynak sunucu.",
+      "en": "An open-source server for tracking GPS devices and phones."
+    },
+    "description": {
+      "tr": "Traccar; yüzlerce GPS protokolünü destekleyen bir konum izleme sunucusudur. Web arayüzü, rotalar, raporlar ve coğrafi çitler sunar.",
+      "en": "Traccar is a location tracking server supporting hundreds of GPS protocols. It offers a web interface, routes, reports and geofences."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name traccar -p 8082:8082 -p 5055:5055 traccar/traccar:latest",
+        "hint": "docker"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://www.traccar.org/documentation/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Docker komutuyla sunucuyu başlatın.",
+          "Tarayıcıdan http://localhost:8082 adresini açıp ilk yönetici hesabını oluşturun."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs traccar",
+            "desc": "Sunucu günlüklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the server with the Docker command.",
+          "Open http://localhost:8082 in a browser and create the first administrator account."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs traccar",
+            "desc": "Show server logs"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mediamtx",
+    "categoryId": "smarthome",
+    "subcategoryId": "security",
+    "name": "MediaMTX",
+    "license": "MIT",
+    "url": "https://github.com/bluenviron/mediamtx",
+    "tags": [
+      "RTSP",
+      "Kamera",
+      "Yayın"
+    ],
+    "summary": {
+      "tr": "RTSP, RTMP, HLS ve WebRTC yayınlarını alıp dağıtan hafif medya sunucusu.",
+      "en": "A lightweight media server that ingests and distributes RTSP, RTMP, HLS and WebRTC streams."
+    },
+    "description": {
+      "tr": "MediaMTX (eski adıyla rtsp-simple-server), IP kameraların ve kodlayıcıların yayınlarını farklı protokollere köprüler. Düşük kaynak kullanımıyla gözetim ve canlı yayın için uygundur.",
+      "en": "MediaMTX (formerly rtsp-simple-server) bridges IP camera and encoder streams across protocols. It is suited to surveillance and live streaming with low resource usage."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name mediamtx -p 8554:8554 -p 1935:1935 -p 8888:8888 -p 8889:8889 bluenviron/mediamtx:latest",
+        "hint": "docker"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/bluenviron/mediamtx",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Docker komutuyla RTSP, RTMP, HLS ve WebRTC portlarını açarak sunucuyu başlatın.",
+          "Kamera veya kodlayıcıyı rtsp://localhost:8554/akis gibi bir adrese yönlendirin."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs mediamtx",
+            "desc": "Sunucu günlüklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the server with the Docker command exposing the RTSP, RTMP, HLS and WebRTC ports.",
+          "Point your camera or encoder at an address such as rtsp://localhost:8554/stream."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs mediamtx",
+            "desc": "Show server logs"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "owntracks-recorder",
+    "categoryId": "smarthome",
+    "subcategoryId": "hubs",
+    "name": "OwnTracks Recorder",
+    "license": "GPL-2.0-or-later",
+    "url": "https://github.com/owntracks/recorder",
+    "tags": [
+      "Konum",
+      "MQTT",
+      "Takip"
+    ],
+    "summary": {
+      "tr": "OwnTracks istemcilerinden gelen konum verilerini kaydeden ve sunan arşivleyici.",
+      "en": "An archiver that stores and serves location data received from OwnTracks clients."
+    },
+    "description": {
+      "tr": "OwnTracks Recorder, MQTT veya HTTP üzerinden gelen konum noktalarını saklar ve web API'siyle geçmiş rotaları sunar. Kendi sunucunuzda konum geçmişi tutmanızı sağlar.",
+      "en": "OwnTracks Recorder stores location points received over MQTT or HTTP and serves historical tracks through a web API. It lets you keep location history on your own server."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name recorder -p 8083:8083 -v recorder_data:/store owntracks/recorder",
+        "hint": "docker"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/owntracks/recorder",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Docker komutuyla arşivleyiciyi başlatın.",
+          "OwnTracks istemcilerini sunucu adresinize ve 8083 portuna yönlendirin."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs recorder",
+            "desc": "Arşivleyici günlüklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the recorder with the Docker command.",
+          "Configure OwnTracks clients to use your server address and port 8083."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs recorder",
+            "desc": "Show recorder logs"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "room-assistant",
+    "categoryId": "smarthome",
+    "subcategoryId": "firmware",
+    "name": "room-assistant",
+    "license": "MIT",
+    "url": "https://www.room-assistant.io/",
+    "tags": [
+      "Varlık algılama",
+      "Bluetooth",
+      "Oda"
+    ],
+    "summary": {
+      "tr": "Bluetooth ve sensör verileriyle hangi cihazın hangi odada olduğunu algılayan yardımcı.",
+      "en": "A helper that detects which device is in which room using Bluetooth and sensor data."
+    },
+    "description": {
+      "tr": "room-assistant; Bluetooth beacon, BLE ve diğer sensörleri izleyerek oda bazlı varlık algılama sağlar. Home Assistant ve MQTT gibi sistemlerle entegre olur.",
+      "en": "room-assistant monitors Bluetooth beacons, BLE and other sensors to provide room-level presence detection. It integrates with systems such as Home Assistant and MQTT."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name room-assistant --network host -v /path/to/config:/config mkerix/room-assistant",
+        "hint": "docker"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://www.room-assistant.io/guide/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`/path/to/config` klasörüne `configuration.yml` dosyanızı yerleştirin.",
+          "Docker komutunu çalıştırarak host ağı üzerinden algılamayı başlatın."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs room-assistant",
+            "desc": "Algılama günlüklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Place your `configuration.yml` file in the `/path/to/config` folder.",
+          "Run the Docker command to start detection on the host network."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs room-assistant",
+            "desc": "Show detection logs"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "esptool",
+    "categoryId": "smarthome",
+    "subcategoryId": "firmware",
+    "name": "esptool",
+    "license": "GPL-2.0-or-later",
+    "url": "https://github.com/espressif/esptool",
+    "tags": [
+      "ESP32",
+      "ESP8266",
+      "Firmware"
+    ],
+    "summary": {
+      "tr": "Espressif ESP8266 ve ESP32 çiplerine firmware yazmak için resmî komut satırı aracı.",
+      "en": "The official command-line tool for flashing firmware to Espressif ESP8266 and ESP32 chips."
+    },
+    "description": {
+      "tr": "esptool; ESP çiplerini okumak, silmek ve firmware yazmak için kullanılan resmî araçtır. Tasmota, ESPHome ve WLED gibi projelerin kurulumunda yaygın kullanılır.",
+      "en": "esptool is the official tool for reading, erasing and flashing ESP chips. It is widely used when installing projects such as Tasmota, ESPHome and WLED."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install esptool",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://docs.espressif.com/projects/esptool/en/latest/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kartı USB ile bağlayın ve seri port adını belirleyin.",
+          "`esptool.py read_mac` komutuyla bağlantıyı doğrulayın."
+        ],
+        "tips": [
+          {
+            "cmd": "esptool.py --help",
+            "desc": "Komutları ve seçenekleri listeler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Connect the board over USB and identify its serial port.",
+          "Verify communication with `esptool.py read_mac`."
+        ],
+        "tips": [
+          {
+            "cmd": "esptool.py --help",
+            "desc": "List commands and options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "snapcast",
+    "categoryId": "smarthome",
+    "subcategoryId": "security",
+    "name": "Snapcast",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/badaix/snapcast",
+    "tags": [
+      "Çok odalı ses",
+      "Ses senkronu",
+      "Sunucu"
+    ],
+    "summary": {
+      "tr": "Birden fazla cihaza senkronize ses yayını yapan çok odalı ses sistemi.",
+      "en": "A multi-room audio system that streams synchronised sound to multiple devices."
+    },
+    "description": {
+      "tr": "Snapcast bir sunucu ve istemcilerden oluşur; ağdaki tüm oynatıcılara aynı anda senkronize ses gönderir. Ev içi çok odalı müzik kurulumları için kullanılır.",
+      "en": "Snapcast consists of a server and clients that deliver synchronised audio to every player on the network at once. It is used for multi-room home audio setups."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install snapserver snapclient",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/badaix/snapcast/blob/master/doc/player_setup.md",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Sunucu makinede `snapserver` komutunu çalıştırın.",
+          "Diğer cihazlarda `snapclient -h sunucu-adresi` komutuyla sunucuya bağlanın."
+        ],
+        "tips": [
+          {
+            "cmd": "snapclient -l",
+            "desc": "Yerel ses cihazlarını listeler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run `snapserver` on the server machine.",
+          "Connect other devices with `snapclient -h server-address`."
+        ],
+        "tips": [
+          {
+            "cmd": "snapclient -l",
+            "desc": "List local audio devices"
+          }
+        ]
+      }
+    }
   }
 ]);

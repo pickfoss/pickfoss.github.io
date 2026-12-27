@@ -2785,5 +2785,421 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "gnome-system-monitor",
+    "categoryId": "system",
+    "subcategoryId": "monitors",
+    "name": "GNOME System Monitor",
+    "license": "GPL-2.0-or-later",
+    "url": "https://gitlab.gnome.org/GNOME/gnome-system-monitor",
+    "tags": [
+      "Sistem monitörü",
+      "GNOME",
+      "Süreçler"
+    ],
+    "summary": {
+      "tr": "GNOME için süreç, kaynak kullanımı, disk ve ağ etkinliğini izleyen grafik sistem monitörü.",
+      "en": "The GNOME graphical system monitor for processes, resource usage, disks and network activity."
+    },
+    "description": {
+      "tr": "GNOME System Monitor; çalışan süreçleri, CPU, bellek, disk ve ağ grafiklerini tek pencerede gösterir. Süreçleri sonlandırabilir, önceliklerini değiştirebilir ve dosya sistemlerini izleyebilirsiniz.",
+      "en": "GNOME System Monitor shows running processes plus CPU, memory, disk and network graphs in one window. You can end processes, change priorities and monitor file systems."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gnome-system-monitor",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/gnome-system-monitor",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı menüden veya `gnome-system-monitor` komutuyla açın.",
+          "Süreçler sekmesinde arama yapıp kaynak kullanan uygulamaları inceleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "gnome-system-monitor",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app from the menu or with `gnome-system-monitor`.",
+          "Search in the Processes tab to inspect applications consuming resources."
+        ],
+        "tips": [
+          {
+            "cmd": "gnome-system-monitor",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "plasma-systemmonitor",
+    "categoryId": "system",
+    "subcategoryId": "monitors",
+    "name": "Plasma System Monitor",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/plasma-systemmonitor/",
+    "tags": [
+      "Sistem monitörü",
+      "KDE",
+      "Grafikler"
+    ],
+    "summary": {
+      "tr": "KDE Plasma için özelleştirilebilir sayfalar ve grafiklerle sistem etkinliğini izleyen araç.",
+      "en": "A KDE Plasma system monitor with customisable pages and graphs for system activity."
+    },
+    "description": {
+      "tr": "Plasma System Monitor, süreçleri ve donanım sensörlerini izlemek için düzenlenebilir sayfalar sunar. CPU, bellek, disk ve ağ kullanımını grafik bileşenlerle görselleştirir.",
+      "en": "Plasma System Monitor offers editable pages for tracking processes and hardware sensors. It visualises CPU, memory, disk and network usage with graphical widgets."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install plasma-systemmonitor",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.kde.org/plasma-systemmonitor/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı menüden veya `plasma-systemmonitor` komutuyla açın.",
+          "Yeni sayfalar ekleyerek izlemek istediğiniz sensörleri ve grafikleri düzenleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+Esc",
+            "desc": "KDE'de sistem monitörünü açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app from the menu or with `plasma-systemmonitor`.",
+          "Add new pages to arrange the sensors and graphs you want to monitor."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+Esc",
+            "desc": "Open System Monitor in KDE"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cpu-x",
+    "categoryId": "system",
+    "subcategoryId": "monitors",
+    "name": "CPU-X",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/X0rg/CPU-X",
+    "tags": [
+      "Donanım bilgisi",
+      "CPU",
+      "GTK"
+    ],
+    "summary": {
+      "tr": "İşlemci, anakart, bellek ve grafik kartı bilgilerini gösteren CPU-Z benzeri araç.",
+      "en": "A CPU-Z-style tool that displays processor, motherboard, memory and graphics information."
+    },
+    "description": {
+      "tr": "CPU-X; CPU modelini, önbelleklerini, saat hızlarını, anakart ve bellek ayrıntılarını okur. GTK, Qt ve terminal arayüzleriyle sistem donanımını hızlıca incelemenizi sağlar.",
+      "en": "CPU-X reads processor model, caches, clock speeds, motherboard and memory details. It lets you inspect system hardware quickly through GTK, Qt or terminal interfaces."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install cpu-x",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/X0rg/CPU-X",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı menüden veya `cpu-x` komutuyla başlatın.",
+          "Sekmeler arasında geçiş yaparak işlemci, ana kart ve bellek bilgilerini inceleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "cpu-x --help",
+            "desc": "Komut satırı seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from the menu or with `cpu-x`.",
+          "Switch between tabs to review processor, motherboard and memory information."
+        ],
+        "tips": [
+          {
+            "cmd": "cpu-x --help",
+            "desc": "Show command-line options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "inxi",
+    "categoryId": "system",
+    "subcategoryId": "monitors",
+    "name": "inxi",
+    "license": "GPL-3.0-or-later",
+    "url": "https://codeberg.org/smxi/inxi",
+    "tags": [
+      "Donanım bilgisi",
+      "CLI",
+      "Teşhis"
+    ],
+    "summary": {
+      "tr": "Sistem donanımı, sürücüler ve yapılandırma hakkında ayrıntılı rapor üreten komut satırı aracı.",
+      "en": "A command-line tool that produces detailed reports on system hardware, drivers and configuration."
+    },
+    "description": {
+      "tr": "inxi, çeşitli sistem dosyalarını okuyarak CPU, GPU, ağ, bellek, ses ve depolama bilgilerini düzenli bir özet halinde sunar. Destek taleplerinde hızlı teşhis için yaygın kullanılır.",
+      "en": "inxi reads system sources and presents CPU, GPU, network, memory, audio and storage details in an organised summary. It is widely used for quick diagnostics in support requests."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install inxi",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://codeberg.org/smxi/inxi",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`inxi -Fxz` komutuyla kapsamlı bir sistem özeti alın.",
+          "Belirli bir bölüm için `inxi -G` gibi kısa seçenekler kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "inxi -Fxz",
+            "desc": "Ayrıntılı sistem özetini gösterir"
+          },
+          {
+            "cmd": "inxi -G",
+            "desc": "Grafik bilgisini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Get a full system summary with `inxi -Fxz`.",
+          "Use short options such as `inxi -G` for a specific section."
+        ],
+        "tips": [
+          {
+            "cmd": "inxi -Fxz",
+            "desc": "Show a detailed system summary"
+          },
+          {
+            "cmd": "inxi -G",
+            "desc": "Show graphics information"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "nautilus",
+    "categoryId": "system",
+    "subcategoryId": "disks",
+    "name": "Nautilus (GNOME Files)",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Nautilus/",
+    "tags": [
+      "Dosya yöneticisi",
+      "GNOME",
+      "GTK"
+    ],
+    "summary": {
+      "tr": "GNOME masaüstünün sezgisel dosya yöneticisi.",
+      "en": "The intuitive file manager of the GNOME desktop."
+    },
+    "description": {
+      "tr": "Nautilus; sekmeler, sanal konumlar, dosya önizleme ve uzak bağlantılar desteğiyle dosyaları düzenlemenizi sağlar. GNOME Files adıyla da bilinir.",
+      "en": "Nautilus lets you manage files with tabs, virtual locations, file previews and remote connection support. It is also known as GNOME Files."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install nautilus",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.gnome.org/Nautilus/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Dosya yöneticisini menüden veya `nautilus` komutuyla açın.",
+          "Adres çubuğuna yol yazarak klasörlere hızlıca gidin ve sağ tık menüsüyle dosya işlemleri yapın."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+L",
+            "desc": "Konum çubuğuna odaklanır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the file manager from the menu or with `nautilus`.",
+          "Type a path in the location bar to navigate quickly and use the context menu for file actions."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+L",
+            "desc": "Focus the location bar"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dolphin",
+    "categoryId": "system",
+    "subcategoryId": "disks",
+    "name": "Dolphin",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/dolphin/",
+    "tags": [
+      "Dosya yöneticisi",
+      "KDE",
+      "Çift panel"
+    ],
+    "summary": {
+      "tr": "KDE Plasma'nın güçlü, çift panelli dosya yöneticisi.",
+      "en": "The powerful dual-pane file manager of KDE Plasma."
+    },
+    "description": {
+      "tr": "Dolphin; bölünmüş görünüm, sekme desteği, dosya etiketleri ve gömülü terminal paneli gibi gelişmiş özellikler sunar. KDE'nin varsayılan dosya yöneticisidir.",
+      "en": "Dolphin offers advanced features such as split view, tabs, file tags and an embedded terminal panel. It is the default file manager of KDE."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install dolphin",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/stable5/en/dolphin/dolphin/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Dolphin'i menüden veya `dolphin` komutuyla başlatın.",
+          "Bölünmüş görünüm ve sekmelerle dosyaları iki konum arasında kolayca taşıyın."
+        ],
+        "tips": [
+          {
+            "cmd": "F4",
+            "desc": "Gömülü terminal panelini açar"
+          },
+          {
+            "cmd": "Ctrl+L",
+            "desc": "Konum çubuğunu açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Dolphin from the menu or with `dolphin`.",
+          "Move files between two locations easily with split view and tabs."
+        ],
+        "tips": [
+          {
+            "cmd": "F4",
+            "desc": "Open the embedded terminal panel"
+          },
+          {
+            "cmd": "Ctrl+L",
+            "desc": "Open the location bar"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "thunar",
+    "categoryId": "system",
+    "subcategoryId": "disks",
+    "name": "Thunar",
+    "license": "GPL-2.0-or-later",
+    "url": "https://docs.xfce.org/xfce/thunar/start",
+    "tags": [
+      "Dosya yöneticisi",
+      "Xfce",
+      "Hafif"
+    ],
+    "summary": {
+      "tr": "Xfce masaüstünün hızlı ve hafif dosya yöneticisi.",
+      "en": "The fast and lightweight file manager of the Xfce desktop."
+    },
+    "description": {
+      "tr": "Thunar, düşük kaynak kullanımıyla öne çıkan sekmeli bir dosya yöneticisidir. Toplu yeniden adlandırma, özel eylemler ve eklentilerle genişletilebilir.",
+      "en": "Thunar is a tabbed file manager known for its low resource usage. It supports bulk rename, custom actions and extensions."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install thunar",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.xfce.org/xfce/thunar/start",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Thunar'ı menüden veya `thunar` komutuyla başlatın.",
+          "Dosyaları sağ tık menüsü ve özel eylemlerle hızlıca yönetin."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+L",
+            "desc": "Konum çubuğunu açar"
+          },
+          {
+            "cmd": "F2",
+            "desc": "Seçili öğeyi yeniden adlandırır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Thunar from the menu or with `thunar`.",
+          "Manage files quickly with the context menu and custom actions."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+L",
+            "desc": "Open the location bar"
+          },
+          {
+            "cmd": "F2",
+            "desc": "Rename the selected item"
+          }
+        ]
+      }
+    }
   }
 ]);

@@ -3351,5 +3351,693 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "openshot-qt",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "OpenShot",
+    "license": "GPL-3.0-or-later",
+    "url": "https://www.openshot.org/",
+    "tags": [
+      "Video düzenleme",
+      "Kurgu",
+      "Qt"
+    ],
+    "summary": {
+      "tr": "Başlangıç dostu arayüzü ve zaman çizelgesiyle açık kaynak video düzenleyici.",
+      "en": "An open-source video editor with a beginner-friendly interface and timeline."
+    },
+    "description": {
+      "tr": "OpenShot; sürükle-bırak kurgu, geçişler, anahtar kare animasyonları, altyazı ve ses miksajı sunar. Çok katmanlı zaman çizelgesiyle hızlı video projeleri oluşturmayı sağlar.",
+      "en": "OpenShot offers drag-and-drop editing, transitions, keyframe animation, subtitles and audio mixing. Its multi-track timeline supports quick video projects."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install openshot-qt",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.openshot.org/user-guide/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve projeye medya dosyalarını içe aktarın.",
+          "Klipleri zaman çizelgesine sürükleyip geçişler ve efektler ekleyerek kurguyu tamamlayın."
+        ],
+        "tips": [
+          {
+            "cmd": "openshot-qt",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and import media files into the project.",
+          "Drag clips onto the timeline and add transitions and effects to finish the edit."
+        ],
+        "tips": [
+          {
+            "cmd": "openshot-qt",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "flowblade",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "Flowblade",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/jliljebl/flowblade",
+    "tags": [
+      "Video düzenleme",
+      "Kurgu",
+      "GTK"
+    ],
+    "summary": {
+      "tr": "Hızlı ve kararlı kurgu akışına odaklanan çok parçalı video düzenleyici.",
+      "en": "A multi-track video editor focused on fast and stable editing workflows."
+    },
+    "description": {
+      "tr": "Flowblade; kesme araçları, çok parçalı zaman çizelgesi, filtreler ve geçişler sunar. Klavye odaklı hızlı düzenleme ve düşük kaynak kullanımıyla öne çıkar.",
+      "en": "Flowblade provides trimming tools, a multi-track timeline, filters and transitions. It stands out for keyboard-focused fast editing and low resource usage."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install flowblade",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/jliljebl/flowblade/wiki",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı başlatın ve yeni bir proje oluşturun.",
+          "Medya dosyalarını içe aktarıp zaman çizelgesine ekleyerek kesme ve efekt işlemlerini yapın."
+        ],
+        "tips": [
+          {
+            "cmd": "flowblade",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app and create a new project.",
+          "Import media files, add them to the timeline and perform cuts and effects."
+        ],
+        "tips": [
+          {
+            "cmd": "flowblade",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "shotwell",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Shotwell",
+    "license": "LGPL-2.1-or-later",
+    "url": "https://wiki.gnome.org/Apps/Shotwell",
+    "tags": [
+      "Fotoğraf yönetimi",
+      "Galeri",
+      "GNOME"
+    ],
+    "summary": {
+      "tr": "Fotoğrafları içe aktarıp düzenlemenize ve albümlerde düzenlemenize yardımcı olan GNOME uygulaması.",
+      "en": "The GNOME application for importing, editing and organising photos into albums."
+    },
+    "description": {
+      "tr": "Shotwell, fotoğraf ve videoları tarihe göre düzenler, etiketler ve temel düzenleme araçlarıyla iyileştirmenizi sağlar. Albümler ve paylaşım özellikleriyle kişisel arşiv yönetimi sunar.",
+      "en": "Shotwell organises photos and videos by date, supports tags and offers basic editing tools. It provides personal library management with albums and sharing features."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install shotwell",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.gnome.org/Apps/Shotwell",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve fotoğraflarınızı içe aktarmak için klasör seçin.",
+          "Düzenlemek istediğiniz fotoğrafı seçip kırpma ve renk düzeltme araçlarını kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+I",
+            "desc": "Fotoğraf içe aktarma penceresini açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and choose a folder to import your photos.",
+          "Select a photo to edit and use the crop and colour adjustment tools."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+I",
+            "desc": "Open the photo import window"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gthumb",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "gThumb",
+    "license": "GPL-2.0-or-later",
+    "url": "https://wiki.gnome.org/Apps/Gthumb",
+    "tags": [
+      "Galeri",
+      "Görüntüleyici",
+      "GNOME"
+    ],
+    "summary": {
+      "tr": "Görüntü tarama, temel düzenleme ve toplu işlem sunan GNOME galeri uygulaması.",
+      "en": "The GNOME image viewer and browser with basic editing and batch tools."
+    },
+    "description": {
+      "tr": "gThumb, fotoğrafları klasörler ve kataloglar halinde taramayı, etiketlemeyi ve döndürme, kırpma, yeniden boyutlandırma gibi düzenlemeleri destekler.",
+      "en": "gThumb lets you browse photos by folders and catalogs, tag them and apply edits such as rotation, cropping and resizing."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gthumb",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.gnome.org/Apps/Gthumb",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve fotoğraf klasörünüzü kütüphaneye ekleyin.",
+          "Bir görseli seçip düzenleme ve toplu yeniden adlandırma araçlarını kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "gthumb",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and add your photo folder to the library.",
+          "Select an image to use the editing and batch rename tools."
+        ],
+        "tips": [
+          {
+            "cmd": "gthumb",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pinta",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Pinta",
+    "license": "MIT",
+    "url": "https://www.pinta-project.com/",
+    "tags": [
+      "Görsel düzenleme",
+      "Çizim",
+      "Paint.NET"
+    ],
+    "summary": {
+      "tr": "Katman, efekt ve çizim araçları sunan basit açık kaynak görsel düzenleyici.",
+      "en": "A simple open-source image editor with layers, effects and drawing tools."
+    },
+    "description": {
+      "tr": "Pinta, Paint.NET'ten esinlenen sezgisel bir arayüzle katman desteği, efektler, şekiller ve metin araçları sunar. Hızlı çizim ve görsel düzenleme için hafif bir alternatiftir.",
+      "en": "Inspired by Paint.NET, Pinta offers layers, effects, shapes and text tools through an intuitive interface. It is a lightweight alternative for quick drawing and image editing."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.PintaProject.Pinta",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.pinta-project.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve düzenlemek istediğiniz görseli yükleyin.",
+          "Katmanlar ve araçlar panelinden fırça, dolgu ve efektleri uygulayın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.PintaProject.Pinta",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and load the image you want to edit.",
+          "Apply brushes, fills and effects from the layers and tools panels."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.PintaProject.Pinta",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "opentoonz",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "OpenToonz",
+    "license": "BSD-3-Clause",
+    "url": "https://opentoonz.github.io/e/",
+    "tags": [
+      "Animasyon",
+      "2B",
+      "Çizim"
+    ],
+    "summary": {
+      "tr": "2B animasyon stüdyoları için kullanılan profesyonel çizim ve animasyon yazılımı.",
+      "en": "Professional drawing and animation software used by 2D animation studios."
+    },
+    "description": {
+      "tr": "OpenToonz; çizim tarama, temizleme, boyama, kamera hareketleri ve zaman çizelgesi araçlarıyla 2B animasyon üretimi sunar. Japon animasyon stüdyolarında kullanılan Toonz'un açık kaynak sürümüdür.",
+      "en": "OpenToonz supports 2D animation production with scanning, cleanup, painting, camera moves and timeline tools. It is the open-source version of Toonz used by Japanese animation studios."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.OpenToonz",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://opentoonz.readthedocs.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve yeni bir sahne oluşturun.",
+          "Çizimleri içe aktarıp zaman çizelgesinde katmanlar ve kamera hareketleri ekleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.OpenToonz",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and create a new scene.",
+          "Import drawings and add layers and camera moves on the timeline."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.OpenToonz",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cheese",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "Cheese",
+    "license": "GPL-2.0-or-later",
+    "url": "https://wiki.gnome.org/Apps/Cheese",
+    "tags": [
+      "Web kamerası",
+      "Fotoğraf",
+      "GNOME"
+    ],
+    "summary": {
+      "tr": "Web kamerasıyla fotoğraf ve video çekmek için GNOME uygulaması.",
+      "en": "The GNOME application for taking photos and videos with a webcam."
+    },
+    "description": {
+      "tr": "Cheese, takılı kameraları otomatik algılar ve canlı önizleme üzerinden fotoğraf veya video çekmenizi sağlar. Efektler ve çoklu kamera desteği sunar.",
+      "en": "Cheese detects attached cameras automatically and lets you take photos or videos from a live preview. It includes effects and multi-camera support."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install cheese",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.gnome.org/Apps/Cheese",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve kameranın görüntüsünün gelmesini bekleyin.",
+          "Fotoğraf veya video düğmesiyle kayda başlayın; çekimler resim klasörüne kaydedilir."
+        ],
+        "tips": [
+          {
+            "cmd": "cheese",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and wait for the camera preview to appear.",
+          "Use the photo or video button to capture; files are saved in your Pictures folder."
+        ],
+        "tips": [
+          {
+            "cmd": "cheese",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "simple-scan",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Simple Scan",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/GNOME/simple-scan",
+    "tags": [
+      "Tarayıcı",
+      "Belge",
+      "GNOME"
+    ],
+    "summary": {
+      "tr": "Belgeleri tarayıp çok sayfalı PDF veya görsel olarak kaydetmeyi kolaylaştıran araç.",
+      "en": "A tool that makes it easy to scan documents and save them as multi-page PDFs or images."
+    },
+    "description": {
+      "tr": "Simple Scan, bağlı tarayıcıları algılar ve sayfaları önizleyerek düzenlemenizi sağlar. Taranan belgeleri tek bir PDF veya ayrı görsel dosyaları olarak dışa aktarabilirsiniz.",
+      "en": "Simple Scan detects attached scanners and previews pages for editing. It exports scanned documents as a single PDF or separate image files."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install simple-scan",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/simple-scan",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Tarayıcıyı bağlayıp uygulamayı açın.",
+          "Tarana başlayın, sayfaları sıralayın ve PDF veya görüntü olarak kaydedin."
+        ],
+        "tips": [
+          {
+            "cmd": "simple-scan",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Connect your scanner and open the app.",
+          "Start scanning, arrange pages and save as PDF or images."
+        ],
+        "tips": [
+          {
+            "cmd": "simple-scan",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "clementine",
+    "categoryId": "multimedia",
+    "subcategoryId": "players",
+    "name": "Clementine",
+    "license": "GPL-3.0-or-later",
+    "url": "https://www.clementine-player.org/",
+    "tags": [
+      "Müzik",
+      "Oynatıcı",
+      "Çalma listesi"
+    ],
+    "summary": {
+      "tr": "Yerel kütüphane ve çevrimiçi akışları yönetebilen çok platformlu müzik oynatıcı.",
+      "en": "A cross-platform music player that manages local libraries and online streams."
+    },
+    "description": {
+      "tr": "Clementine; akıllı çalma listeleri, kütüphane taraması, ses efektleri ve uzaktan kumanda desteği sunar. Yerel müzikleri düzenli biçimde çalmak için klasik bir oynatıcıdır.",
+      "en": "Clementine offers smart playlists, library scanning, audio effects and remote control support. It is a classic player for listening to local music in an organised way."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install clementine",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.clementine-player.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve müzik klasörünüzü kütüphaneye ekleyin.",
+          "Şarkıları çalma listesine sürükleyip oynatmaya başlayın."
+        ],
+        "tips": [
+          {
+            "cmd": "Space",
+            "desc": "Oynatmayı başlatır veya duraklatır"
+          },
+          {
+            "cmd": "Ctrl+F",
+            "desc": "Kütüphanede arama alanına odaklanır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and add your music folder to the library.",
+          "Drag songs to the playlist and start playback."
+        ],
+        "tips": [
+          {
+            "cmd": "Space",
+            "desc": "Start or pause playback"
+          },
+          {
+            "cmd": "Ctrl+F",
+            "desc": "Focus the library search field"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lilypond",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "LilyPond",
+    "license": "GPL-3.0-or-later",
+    "url": "https://lilypond.org/",
+    "tags": [
+      "Nota",
+      "Dizgi",
+      "LaTeX"
+    ],
+    "summary": {
+      "tr": "Metin tabanlı kaynakla profesyonel kalitede müzik notası dizgileyen yazılım.",
+      "en": "Music engraving software that produces professional scores from text-based source."
+    },
+    "description": {
+      "tr": "LilyPond, notaları metin dosyalarına yazıp yüksek kaliteli PDF ve MIDI çıktısına dönüştürür. Yayınevlerine uygun dizgi ve özelleştirilebilir şablonlar sunar.",
+      "en": "LilyPond turns music written in text files into high-quality PDF and MIDI output. It provides publication-grade engraving and customisable templates."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install lilypond",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://lilypond.org/doc/v2.24/Documentation/learning/index.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Nota kodunu `.ly` uzantılı bir metin dosyasına yazın.",
+          "`lilypond dosya.ly` komutuyla PDF çıktısını oluşturun."
+        ],
+        "tips": [
+          {
+            "cmd": "lilypond --version",
+            "desc": "Sürümü gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Write the score as text in a `.ly` file.",
+          "Generate the PDF output with `lilypond file.ly`."
+        ],
+        "tips": [
+          {
+            "cmd": "lilypond --version",
+            "desc": "Show the version"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "totem",
+    "categoryId": "multimedia",
+    "subcategoryId": "players",
+    "name": "GNOME Videos",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Totem/",
+    "tags": [
+      "Video",
+      "Oynatıcı",
+      "GNOME"
+    ],
+    "summary": {
+      "tr": "GNOME masaüstü için sade video ve medya oynatıcı.",
+      "en": "A simple video and media player for the GNOME desktop."
+    },
+    "description": {
+      "tr": "GNOME Videos (Totem); yerel video dosyalarını, altyazıları ve ağ akışlarını GStreamer altyapısıyla oynatır. Klavye kısayolları ve kitaplık görünümü sunar.",
+      "en": "GNOME Videos (Totem) plays local video files, subtitles and network streams on GStreamer. It offers keyboard shortcuts and a library view."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install totem",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.gnome.org/Totem/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve oynatmak istediğiniz video dosyasını seçin.",
+          "Altyazı ve ses izlerini oynatma sırasında üst menüden değiştirebilirsiniz."
+        ],
+        "tips": [
+          {
+            "cmd": "F",
+            "desc": "Tam ekranı açar veya kapatır"
+          },
+          {
+            "cmd": "Space",
+            "desc": "Oynatmayı başlatır veya duraklatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and choose the video file you want to watch.",
+          "Switch subtitle and audio tracks from the menu while playing."
+        ],
+        "tips": [
+          {
+            "cmd": "F",
+            "desc": "Toggle fullscreen"
+          },
+          {
+            "cmd": "Space",
+            "desc": "Start or pause playback"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tuxguitar",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "TuxGuitar",
+    "license": "GPL-2.0-or-later",
+    "url": "https://www.tuxguitar.app/",
+    "tags": [
+      "Gitar",
+      "Tablatür",
+      "MIDI"
+    ],
+    "summary": {
+      "tr": "Gitar ve diğer telli çalgılar için tablatür yazıp çalabilen notasyon editörü.",
+      "en": "A notation editor for writing and playing tablature for guitar and other fretted instruments."
+    },
+    "description": {
+      "tr": "TuxGuitar; gitar tablatürü ve nota yazımı, akor diyagramları, metronom ve MIDI oynatma sunar. Guitar Pro dosyalarını açabilir ve pratik için parçaları çalabilir.",
+      "en": "TuxGuitar supports guitar tablature and notation, chord diagrams, a metronome and MIDI playback. It can open Guitar Pro files and play pieces for practice."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install tuxguitar",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.tuxguitar.app/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve yeni bir parça oluşturun veya mevcut bir tablatürü içe aktarın.",
+          "Notaları zaman çizelgesine girip oynatma ve metronom kontrollerini kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "tuxguitar",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and create a new piece or import an existing tablature.",
+          "Enter notes on the score and use the playback and metronome controls."
+        ],
+        "tips": [
+          {
+            "cmd": "tuxguitar",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
   }
 ]);

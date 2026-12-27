@@ -2182,5 +2182,405 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "putty",
+    "categoryId": "networking",
+    "subcategoryId": "remote-access",
+    "name": "PuTTY",
+    "license": "MIT",
+    "url": "https://www.putty.org/",
+    "tags": [
+      "SSH",
+      "Telnet",
+      "Terminal"
+    ],
+    "summary": {
+      "tr": "SSH, Telnet ve seri bağlantıları yönetmek için klasik istemci.",
+      "en": "The classic client for managing SSH, Telnet and serial connections."
+    },
+    "description": {
+      "tr": "PuTTY; SSH anahtar yönetimi, tünelleme, oturum kaydetme ve X11 yönlendirme gibi özelliklerle uzak sunuculara güvenli terminal erişimi sağlar.",
+      "en": "PuTTY provides secure terminal access to remote servers with SSH key management, tunnelling, saved sessions and X11 forwarding."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install putty",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.chiark.greenend.org.uk/~sgtatham/putty/docs.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Oturum kategorisinde hedef sunucunun adresini ve SSH portunu girin.",
+          "Bağlan düğmesine basıp ana bilgisayar anahtarını onaylayın."
+        ],
+        "tips": [
+          {
+            "cmd": "putty",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Enter the target server address and SSH port in the Session category.",
+          "Click Open and confirm the host key."
+        ],
+        "tips": [
+          {
+            "cmd": "putty",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sunshine",
+    "categoryId": "networking",
+    "subcategoryId": "remote-access",
+    "name": "Sunshine",
+    "license": "GPL-3.0-only",
+    "url": "https://app.lizardbyte.dev/Sunshine/",
+    "tags": [
+      "Oyun akışı",
+      "Uzak masaüstü",
+      "Yayın"
+    ],
+    "summary": {
+      "tr": "Oyunlarınızı ve masaüstünüzü düşük gecikmeyle diğer cihazlara aktaran açık kaynak sunucu.",
+      "en": "An open-source server that streams your games and desktop to other devices with low latency."
+    },
+    "description": {
+      "tr": "Sunshine; ekran yakalama, donanım hızlandırmalı kodlama ve istemci eşleştirme özellikleriyle Moonlight uyumlu oyun akışı sunar. NVIDIA, AMD ve Intel kodlayıcılarını destekler.",
+      "en": "Sunshine provides Moonlight-compatible game streaming with screen capture, hardware-accelerated encoding and client pairing. It supports NVIDIA, AMD and Intel encoders."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub dev.lizardbyte.app.Sunshine",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.lizardbyte.dev/projects/sunshine/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve ilk kurulum sihirbazında kullanıcı adı ile parola belirleyin.",
+          "İstemci cihazda görünen eşleştirme PIN'ini Sunshine arayüzüne girip yayını başlatın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.lizardbyte.app.Sunshine",
+            "desc": "Sunucuyu başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and set a username and password in the first-run wizard.",
+          "Enter the pairing PIN shown on the client device into Sunshine and start streaming."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.lizardbyte.app.Sunshine",
+            "desc": "Start the server"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "moonlight",
+    "categoryId": "networking",
+    "subcategoryId": "remote-access",
+    "name": "Moonlight",
+    "license": "GPL-3.0-or-later",
+    "url": "https://moonlight-stream.org/",
+    "tags": [
+      "Oyun akışı",
+      "Uzak masaüstü",
+      "İstemci"
+    ],
+    "summary": {
+      "tr": "Sunshine veya NVIDIA GameStream sunucularından oyun akışı alan açık kaynak istemci.",
+      "en": "An open-source client that receives game streams from Sunshine or NVIDIA GameStream servers."
+    },
+    "description": {
+      "tr": "Moonlight; aynı ağdaki uyumlu bir sunucuya bağlanarak oyunları ve masaüstünü düşük gecikmeyle oynatmanızı sağlar. Gamepad, klavye, fare ve çözünürlük ayarlarını destekler.",
+      "en": "Moonlight connects to a compatible server on your network so you can play games and use the desktop with low latency. It supports gamepads, keyboard, mouse and resolution settings."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.moonlight_stream.Moonlight",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/moonlight-stream/moonlight-docs/wiki",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve aynı ağdaki Sunshine veya GameStream sunucusunu ekleyin.",
+          "Eşleştirme PIN'ini sunucuya girip oyun veya masaüstü akışını başlatın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.moonlight_stream.Moonlight",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and add a Sunshine or GameStream server on the same network.",
+          "Enter the pairing PIN on the server and start a game or desktop stream."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.moonlight_stream.Moonlight",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mitmproxy",
+    "categoryId": "networking",
+    "subcategoryId": "network-analysis",
+    "name": "mitmproxy",
+    "license": "MIT",
+    "url": "https://mitmproxy.org/",
+    "tags": [
+      "HTTP",
+      "TLS",
+      "Araç"
+    ],
+    "summary": {
+      "tr": "HTTP ve HTTPS trafiğini incelemek, yakalamak ve değiştirmek için etkileşimli araç seti.",
+      "en": "An interactive toolkit for inspecting, capturing and modifying HTTP and HTTPS traffic."
+    },
+    "description": {
+      "tr": "mitmproxy; terminal arayüzü `mitmproxy`, web arayüzü `mitmweb` ve betiklenebilir `mitmdump` araçlarını sunar. İstek ve yanıtları düzenleyerek hata ayıklama ve API testi yapmayı sağlar.",
+      "en": "mitmproxy offers the `mitmproxy` terminal UI, the `mitmweb` web interface and the scriptable `mitmdump`. It lets you inspect and modify requests and responses for debugging and API testing."
+    },
+    "install": [
+      {
+        "label": "PyPI (pip)",
+        "cmd": "python3 -m pip install --user mitmproxy",
+        "hint": "pip"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://docs.mitmproxy.org/stable/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Trafiği yakalamak için `mitmproxy` komutunu çalıştırın.",
+          "İstemcinin HTTP proxy ayarını 127.0.0.1:8080 yapın ve mitmproxy sertifikasını güvenilir olarak ekleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "mitmweb",
+            "desc": "Web arayüzünü açar"
+          },
+          {
+            "cmd": "mitmdump",
+            "desc": "Trafiği metin olarak akıtır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run `mitmproxy` to start capturing traffic.",
+          "Set the client's HTTP proxy to 127.0.0.1:8080 and trust the mitmproxy certificate."
+        ],
+        "tips": [
+          {
+            "cmd": "mitmweb",
+            "desc": "Open the web interface"
+          },
+          {
+            "cmd": "mitmdump",
+            "desc": "Stream traffic as text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ettercap-graphical",
+    "categoryId": "networking",
+    "subcategoryId": "network-analysis",
+    "name": "Ettercap",
+    "license": "GPL-2.0-or-later",
+    "url": "https://www.ettercap-project.org/",
+    "tags": [
+      "Ağ dinleme",
+      "ARP",
+      "Güvenlik"
+    ],
+    "summary": {
+      "tr": "Yerel ağda paket yakalama, filtreleme ve protokol analizi yapan klasik araç.",
+      "en": "A classic tool for packet capture, filtering and protocol analysis on local networks."
+    },
+    "description": {
+      "tr": "Ettercap; ağ trafiğini izlemek, protokol çözümlemek ve ARP tabanlı saldırı testleri yapmak için grafik ve metin arayüzleri sunar. Yalnızca yetkili ağlarda kullanılmalıdır.",
+      "en": "Ettercap provides graphical and text interfaces for sniffing traffic, dissecting protocols and testing ARP-based attacks. Use it only on networks you are authorised to test."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install ettercap-graphical",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.ettercap-project.org/documentation.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı yönetici yetkisiyle açın ve ağ arayüzünüzü seçin.",
+          "Ana bilgisayar listesini tarayıp hedefleri belirleyerek izlemeyi başlatın."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo ettercap -G",
+            "desc": "Grafik arayüzü başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app with administrator privileges and select your network interface.",
+          "Scan the host list, choose targets and start sniffing."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo ettercap -G",
+            "desc": "Start the graphical interface"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "icinga2",
+    "categoryId": "networking",
+    "subcategoryId": "observability",
+    "name": "Icinga 2",
+    "license": "GPL-2.0-or-later",
+    "url": "https://icinga.com/",
+    "tags": [
+      "İzleme",
+      "Uyarı",
+      "Sunucu"
+    ],
+    "summary": {
+      "tr": "Sunucu ve ağ servislerini izleyip uyarı üreten ölçeklenebilir izleme sistemi.",
+      "en": "A scalable monitoring system that checks servers and network services and raises alerts."
+    },
+    "description": {
+      "tr": "Icinga 2; ana bilgisayar ve servis denetimleri, esnek bildirim kuralları ve eklenti tabanlı kontrollerle altyapı izleme sağlar. Web arayüzü ve API üzerinden yönetilir.",
+      "en": "Icinga 2 provides infrastructure monitoring with host and service checks, flexible notification rules and plugin-based checks. It is managed through its web interface and API."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install icinga2",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://icinga.com/docs/icinga-2/latest/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`sudo systemctl enable --now icinga2` komutuyla servisi etkinleştirip başlatın.",
+          "Yapılandırmayı `/etc/icinga2/` altında düzenleyip `sudo icinga2 daemon -C` ile doğrulayın."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo systemctl status icinga2",
+            "desc": "Servis durumunu gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Enable and start the service with `sudo systemctl enable --now icinga2`.",
+          "Edit configuration under `/etc/icinga2/` and validate it with `sudo icinga2 daemon -C`."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo systemctl status icinga2",
+            "desc": "Show service status"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "termshark",
+    "categoryId": "networking",
+    "subcategoryId": "network-analysis",
+    "name": "Termshark",
+    "license": "MIT",
+    "url": "https://termshark.io/",
+    "tags": [
+      "Wireshark",
+      "TUI",
+      "Paket"
+    ],
+    "summary": {
+      "tr": "Wireshark'ın paket analiz gücünü terminal arayüzüne taşıyan araç.",
+      "en": "A tool that brings Wireshark's packet analysis power to a terminal interface."
+    },
+    "description": {
+      "tr": "Termshark, tshark arka ucunu kullanarak pcap dosyalarını ve canlı yakalamaları terminalde incelemenizi sağlar. Wireshark benzeri filtreler ve paket ayrıntı panelleri sunar.",
+      "en": "Termshark uses the tshark backend to inspect pcap files and live captures in the terminal. It offers Wireshark-style filters and packet detail panes."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install termshark",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://termshark.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`sudo termshark -i eth0` komutuyla bir ağ arayüzünde yakalamayı başlatın.",
+          "Filtre yazıp paketleri ayrıntı panellerinde inceleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "termshark -r dosya.pcap",
+            "desc": "Kayıtlı pcap dosyasını açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start a capture on an interface with `sudo termshark -i eth0`.",
+          "Enter a filter and inspect packets in the detail panes."
+        ],
+        "tips": [
+          {
+            "cmd": "termshark -r file.pcap",
+            "desc": "Open a saved pcap file"
+          }
+        ]
+      }
+    }
   }
 ]);

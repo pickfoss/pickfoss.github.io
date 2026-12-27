@@ -11520,5 +11520,1589 @@ LP.data.addMobileApps([
   "icon": "/assets/img/mobile/apps/app-cbdm-qrcodedisplayer.webp",
   "lastUpdated": "2026-11-28",
   "featured": false
+ },
+ {
+   "id": "net-mullvad-mullvadvpn",
+   "package": "net.mullvad.mullvadvpn",
+   "name": "Mullvad VPN: privacy is a universal right",
+   "nameTr": "Mullvad VPN: privacy is a universal right",
+   "categoryId": "privacy",
+   "summary": {
+     "tr": "Hızlı, güvenilir ve kullanımı kolay bir VPN ile çevrimiçi gizliliğinizi koruyun.",
+     "en": "Protect your online privacy with a fast, trustworthy, and easy-to-use VPN."
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/mullvad/mullvadvpn-app",
+   "website": "https://mullvad.net",
+   "fdroid": "https://f-droid.org/packages/net.mullvad.mullvadvpn/",
+   "icon": "/assets/img/mobile/apps/net-mullvad-mullvadvpn.webp",
+   "lastUpdated": "2026-12-20",
+   "featured": false
+ },
+ {
+   "id": "org-sufficientlysecure-keychain",
+   "package": "org.sufficientlysecure.keychain",
+   "name": "OpenKeychain: Easy PGP",
+   "nameTr": "OpenKeychain: Easy PGP",
+   "categoryId": "privacy",
+   "summary": {
+     "tr": "Dosyalarınızı ve iletişiminizi OpenPGP standardıyla şifreleyin.",
+     "en": "Encrypt your Files and Communications. Compatible with the OpenPGP Standard."
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/open-keychain/open-keychain",
+   "website": "https://www.openkeychain.org/",
+   "fdroid": "https://f-droid.org/packages/org.sufficientlysecure.keychain/",
+   "icon": "/assets/img/mobile/apps/org-sufficientlysecure-keychain.webp",
+   "lastUpdated": "2024-03-05",
+   "featured": false
+ },
+ {
+   "id": "net-typeblog-shelter",
+   "package": "net.typeblog.shelter",
+   "name": "Shelter",
+   "nameTr": "Shelter",
+   "categoryId": "privacy",
+   "summary": {
+     "tr": "İş profillerini kullanarak uygulamaları yalıtın ve birden fazla kopyasını çalıştırın.",
+     "en": "Isolate and run multiple instances of apps using Work Profiles"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://gitea.angry.im/PeterCxy/Shelter",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/net.typeblog.shelter/",
+   "icon": "/assets/img/mobile/apps/net-typeblog-shelter.webp",
+   "lastUpdated": "2023-12-12",
+   "featured": false
+ },
+ {
+   "id": "eu-faircode-netguard",
+   "package": "eu.faircode.netguard",
+   "name": "NetGuard",
+   "nameTr": "NetGuard",
+   "categoryId": "privacy",
+   "summary": {
+     "tr": "Uygulama başına internet erişimini engellemenin basit yolu.",
+     "en": "A simple way to block access to the internet per application"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/M66B/NetGuard",
+   "website": "https://www.netguard.me/",
+   "fdroid": "https://f-droid.org/packages/eu.faircode.netguard/",
+   "icon": "/assets/img/mobile/apps/eu-faircode-netguard.webp",
+   "lastUpdated": "2026-08-03",
+   "featured": false
+ },
+ {
+   "id": "org-cryptomator-lite",
+   "package": "org.cryptomator.lite",
+   "name": "Cryptomator",
+   "nameTr": "Cryptomator",
+   "categoryId": "privacy",
+   "summary": {
+     "tr": "Bulut depolama alanınızı kilitleyin; verilerinizin güvenliğini kendi elinize alın.",
+     "en": "Put a lock on your cloud: Take the security of your data into your own hands"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/cryptomator/android",
+   "website": "https://cryptomator.org/",
+   "fdroid": "https://f-droid.org/packages/org.cryptomator.lite/",
+   "icon": "/assets/img/mobile/apps/org-cryptomator-lite.webp",
+   "lastUpdated": "2026-12-26",
+   "featured": false
+ },
+ {
+   "id": "io-ente-locker-fdroid",
+   "package": "io.ente.locker.fdroid",
+   "name": "Ente Locker",
+   "nameTr": "Ente Locker",
+   "categoryId": "privacy",
+   "summary": {
+     "tr": "Önemli belgeleri gizli olarak saklayın, paylaşın ve acil durumlarda devredin.",
+     "en": "Store & share important documents privately, and pass them on in emergencies."
+   },
+   "license": "AGPL-3.0-only",
+   "source": "https://github.com/ente-io/ente",
+   "website": "https://ente.com/locker",
+   "fdroid": "https://f-droid.org/packages/io.ente.locker.fdroid/",
+   "icon": "/assets/img/mobile/apps/io-ente-locker-fdroid.webp",
+   "lastUpdated": "2026-11-30",
+   "featured": false
+ },
+ {
+   "id": "com-amnesica-kryptey",
+   "package": "com.amnesica.kryptey",
+   "name": "KryptEY",
+   "nameTr": "KryptEY",
+   "categoryId": "privacy",
+   "summary": {
+     "tr": "Signal protokolüyle herhangi bir mesajlaşma uygulamasında uçtan uca şifreli iletişim için klavye.",
+     "en": "Keyboard for secure E2EE communication through signal protocol in any messenger"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/amnesica/KryptEY",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.amnesica.kryptey/",
+   "icon": "/assets/img/mobile/apps/com-amnesica-kryptey.webp",
+   "lastUpdated": "2023-05-28",
+   "featured": false
+ },
+ {
+   "id": "com-ivanovsky-passnotes",
+   "package": "com.ivanovsky.passnotes",
+   "name": "KeePassVault",
+   "nameTr": "KeePassVault",
+   "categoryId": "privacy",
+   "summary": {
+     "tr": "KeePass veritabanları için istemci uygulaması.",
+     "en": "Client app for KeePass databases"
+   },
+   "license": "Apache-2.0",
+   "source": "https://github.com/aivanovski/kpassnotes",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.ivanovsky.passnotes/",
+   "icon": "/assets/img/mobile/apps/com-ivanovsky-passnotes.webp",
+   "lastUpdated": "2026-11-23",
+   "featured": false
+ },
+ {
+   "id": "network-loki-messenger-fdroid",
+   "package": "network.loki.messenger.fdroid",
+   "name": "Session F-Droid",
+   "nameTr": "Session F-Droid",
+   "categoryId": "internet",
+   "summary": {
+     "tr": "Şifreli ve gizli mesajlaşma uygulaması.",
+     "en": "Encrypted private messenger"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/session-foundation/session-android",
+   "website": "https://getsession.org",
+   "fdroid": "https://f-droid.org/packages/network.loki.messenger.fdroid/",
+   "icon": "",
+   "lastUpdated": "2026-12-23",
+   "featured": false
+ },
+ {
+   "id": "com-wire",
+   "package": "com.wire",
+   "name": "Wire • Secure Messenger",
+   "nameTr": "Wire • Secure Messenger",
+   "categoryId": "internet",
+   "summary": {
+     "tr": "Her yerde ve her zaman yüksek güvenlikli iletişim.",
+     "en": "Wire offers highly secure communication – anywhere and anytime."
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/wireapp/wire-android",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.wire/",
+   "icon": "/assets/img/mobile/apps/com-wire.webp",
+   "lastUpdated": "2026-10-25",
+   "featured": false
+ },
+ {
+   "id": "chat-fluffy-fluffychat",
+   "package": "chat.fluffy.fluffychat",
+   "name": "FluffyChat Matrix Messenger",
+   "nameTr": "FluffyChat Matrix Messenger",
+   "categoryId": "internet",
+   "summary": {
+     "tr": "Açık kaynaklı, kâr amacı gütmeyen Avrupa yapımı Matrix mesajlaşma ve görüntülü görüşme uygulaması.",
+     "en": "The open-source, non-profit European alternative to big tech’s messaging and vid"
+   },
+   "license": "AGPL-3.0-only",
+   "source": "https://github.com/krille-chan/fluffychat",
+   "website": "https://fluffychat.im",
+   "fdroid": "https://f-droid.org/packages/chat.fluffy.fluffychat/",
+   "icon": "/assets/img/mobile/apps/chat-fluffy-fluffychat.webp",
+   "lastUpdated": "2026-12-26",
+   "featured": false
+ },
+ {
+   "id": "chat-schildi-android",
+   "package": "chat.schildi.android",
+   "name": "SchildiChat Next",
+   "nameTr": "SchildiChat Next",
+   "categoryId": "internet",
+   "summary": {
+     "tr": "Element X tabanlı yeni nesil SchildiChat Matrix mesajlaşma uygulaması.",
+     "en": "Next-generation SchildiChat Matrix messenger based on Element X"
+   },
+   "license": "AGPL-3.0-only",
+   "source": "https://github.com/SchildiChat/schildichat-android-next",
+   "website": "https://schildi.chat/next",
+   "fdroid": "https://f-droid.org/packages/chat.schildi.android/",
+   "icon": "/assets/img/mobile/apps/chat-schildi-android.webp",
+   "lastUpdated": "2026-06-16",
+   "featured": false
+ },
+ {
+   "id": "de-tutao-tutanota",
+   "package": "de.tutao.tutanota",
+   "name": "Tuta Mail",
+   "nameTr": "Tuta Mail",
+   "categoryId": "internet",
+   "summary": {
+     "tr": "Şifreli e-posta ve takvim hizmeti; kullanımı kolay, tasarımı gereği güvenli.",
+     "en": "Encrypted email & calendar service - easy to use, secure by design."
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/tutao/tutanota",
+   "website": "https://tutanota.com",
+   "fdroid": "https://f-droid.org/packages/de.tutao.tutanota/",
+   "icon": "/assets/img/mobile/apps/de-tutao-tutanota.webp",
+   "lastUpdated": "2026-12-04",
+   "featured": false
+ },
+ {
+   "id": "org-pixeldroid-app",
+   "package": "org.pixeldroid.app",
+   "name": "PixelDroid",
+   "nameTr": "PixelDroid",
+   "categoryId": "internet",
+   "summary": {
+     "tr": "Federe görsel paylaşım platformu Pixelfed için istemci.",
+     "en": "Client for Pixelfed, the federated image sharing platform"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://gitlab.shinice.net/pixeldroid/PixelDroid",
+   "website": "https://pixeldroid.org/",
+   "fdroid": "https://f-droid.org/packages/org.pixeldroid.app/",
+   "icon": "/assets/img/mobile/apps/org-pixeldroid-app.webp",
+   "lastUpdated": "2026-05-04",
+   "featured": false
+ },
+ {
+   "id": "app-pachli",
+   "package": "app.pachli",
+   "name": "Pachli for Mastodon",
+   "nameTr": "Pachli for Mastodon",
+   "categoryId": "internet",
+   "summary": {
+     "tr": "Mastodon ve benzeri sunucular için tam özellikli Android istemcisi.",
+     "en": "A full-featured Android client for Mastodon and similar servers."
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/pachli/pachli-android",
+   "website": "https://pachli.app",
+   "fdroid": "https://f-droid.org/packages/app.pachli/",
+   "icon": "/assets/img/mobile/apps/app-pachli.webp",
+   "lastUpdated": "2026-12-02",
+   "featured": false
+ },
+ {
+   "id": "se-lublin-mumla",
+   "package": "se.lublin.mumla",
+   "name": "Mumla",
+   "nameTr": "Mumla",
+   "categoryId": "internet",
+   "summary": {
+     "tr": "Mumble sunucularında sesli sohbet.",
+     "en": "Voice chat on Mumble servers"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://gitlab.com/quite/mumla",
+   "website": "https://mumla-app.gitlab.io",
+   "fdroid": "https://f-droid.org/packages/se.lublin.mumla/",
+   "icon": "/assets/img/mobile/apps/se-lublin-mumla.webp",
+   "lastUpdated": "2026-03-11",
+   "featured": false
+ },
+ {
+   "id": "org-linphone",
+   "package": "org.linphone",
+   "name": "Linphone - open source SIP client",
+   "nameTr": "Linphone - open source SIP client",
+   "categoryId": "internet",
+   "summary": {
+     "tr": "Açık kaynak SIP (VoIP) telefon istemcisi.",
+     "en": "SIP (VOIP) phone"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://gitlab.linphone.org/BC/public/linphone-android",
+   "website": "https://www.linphone.org/",
+   "fdroid": "https://f-droid.org/packages/org.linphone/",
+   "icon": "/assets/img/mobile/apps/org-linphone.webp",
+   "lastUpdated": "2025-12-18",
+   "featured": false
+ },
+ {
+   "id": "org-jitsi-meet",
+   "package": "org.jitsi.meet",
+   "name": "Jitsi Meet",
+   "nameTr": "Jitsi Meet",
+   "categoryId": "internet",
+   "summary": {
+     "tr": "Ölçeğinize uyum sağlayan anında video konferans.",
+     "en": "Instant video conferences efficiently adapting to your scale"
+   },
+   "license": "Apache-2.0",
+   "source": "https://github.com/jitsi/jitsi-meet",
+   "website": "https://jitsi.org/jitsi-meet/",
+   "fdroid": "https://f-droid.org/packages/org.jitsi.meet/",
+   "icon": "/assets/img/mobile/apps/org-jitsi-meet.webp",
+   "lastUpdated": "2026-12-10",
+   "featured": false
+ },
+ {
+   "id": "org-proninyaroslav-libretorrent",
+   "package": "org.proninyaroslav.libretorrent",
+   "name": "LibreTorrent",
+   "nameTr": "LibreTorrent",
+   "categoryId": "internet",
+   "summary": {
+     "tr": "Copyleft lisanslı özgür yazılım torrent istemcisi.",
+     "en": "Copylefted libre software torrent client."
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://gitlab.com/proninyaroslav/libretorrent",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/org.proninyaroslav.libretorrent/",
+   "icon": "/assets/img/mobile/apps/org-proninyaroslav-libretorrent.webp",
+   "lastUpdated": "2026-07-28",
+   "featured": false
+ },
+ {
+   "id": "oss-krtirtho-spotube",
+   "package": "oss.krtirtho.spotube",
+   "name": "Spotube",
+   "nameTr": "Spotube",
+   "categoryId": "multimedia",
+   "summary": {
+     "tr": "Hafif ve kaynak dostu müzik istemcisi.",
+     "en": "Lightweight & resource friendly music client"
+   },
+   "license": "BSD-4-Clause",
+   "source": "https://github.com/KRTirtho/spotube",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/oss.krtirtho.spotube/",
+   "icon": "/assets/img/mobile/apps/oss-krtirtho-spotube.webp",
+   "lastUpdated": "2026-06-09",
+   "featured": false
+ },
+ {
+   "id": "com-maxrave-simpmusic",
+   "package": "com.maxrave.simpmusic",
+   "name": "SimpMusic",
+   "nameTr": "SimpMusic",
+   "categoryId": "multimedia",
+   "summary": {
+     "tr": "YouTube Music arka ucunu kullanan basit müzik uygulaması.",
+     "en": "A simple music app using YouTube Music for backend"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/maxrave-dev/SimpMusic",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.maxrave.simpmusic/",
+   "icon": "/assets/img/mobile/apps/com-maxrave-simpmusic.webp",
+   "lastUpdated": "2026-12-23",
+   "featured": false
+ },
+ {
+   "id": "com-zionhuang-music",
+   "package": "com.zionhuang.music",
+   "name": "InnerTune",
+   "nameTr": "InnerTune",
+   "categoryId": "multimedia",
+   "summary": {
+     "tr": "Android için Material 3 tasarımlı YouTube Music istemcisi.",
+     "en": "A Material 3 YouTube Music client for Android"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/z-huang/InnerTune",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.zionhuang.music/",
+   "icon": "/assets/img/mobile/apps/com-zionhuang-music.webp",
+   "lastUpdated": "2024-09-12",
+   "featured": false
+ },
+ {
+   "id": "org-fossify-camera",
+   "package": "org.fossify.camera",
+   "name": "Fossify Camera Beta",
+   "nameTr": "Fossify Camera Beta",
+   "categoryId": "multimedia",
+   "summary": {
+     "tr": "Hızlı, kolay ve güvenli fotoğrafçılık için hafif açık kaynak kamera uygulaması.",
+     "en": "Lightweight open-source camera app for quick, easy, and secure photography"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/FossifyOrg/Camera",
+   "website": "https://www.fossify.org",
+   "fdroid": "https://f-droid.org/packages/org.fossify.camera/",
+   "icon": "/assets/img/mobile/apps/org-fossify-camera.webp",
+   "lastUpdated": "2026-02-02",
+   "featured": false
+ },
+ {
+   "id": "dev-anilbeesetti-nextplayer",
+   "package": "dev.anilbeesetti.nextplayer",
+   "name": "Next Player",
+   "nameTr": "Next Player",
+   "categoryId": "multimedia",
+   "summary": {
+     "tr": "Media3 tabanlı sade Material You video oynatıcı.",
+     "en": "A simple material you video player based on Media3"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/anilbeesetti/nextplayer",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/dev.anilbeesetti.nextplayer/",
+   "icon": "/assets/img/mobile/apps/dev-anilbeesetti-nextplayer.webp",
+   "lastUpdated": "2026-11-20",
+   "featured": false
+ },
+ {
+   "id": "com-brouken-player",
+   "package": "com.brouken.player",
+   "name": "Just (Video) Player",
+   "nameTr": "Just (Video) Player",
+   "categoryId": "multimedia",
+   "summary": {
+     "tr": "ExoPlayer kütüphanesine dayalı basit video oynatıcı.",
+     "en": "Simple video player based on ExoPlayer library"
+   },
+   "license": "Unlicense",
+   "source": "https://github.com/moneytoo/Player",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.brouken.player/",
+   "icon": "/assets/img/mobile/apps/com-brouken-player.webp",
+   "lastUpdated": "2026-09-15",
+   "featured": false
+ },
+ {
+   "id": "io-github-zyrouge-symphony",
+   "package": "io.github.zyrouge.symphony",
+   "name": "Symphony",
+   "nameTr": "Symphony",
+   "categoryId": "multimedia",
+   "summary": {
+     "tr": "Çevrimdışı müzik oynatma artık çok kolay.",
+     "en": "Offline music playback is now a breeze"
+   },
+   "license": "AGPL-3.0-only",
+   "source": "https://github.com/zyrouge/symphony/",
+   "website": "https://zyrouge.github.io/symphony/",
+   "fdroid": "https://f-droid.org/packages/io.github.zyrouge.symphony/",
+   "icon": "/assets/img/mobile/apps/io-github-zyrouge-symphony.webp",
+   "lastUpdated": "2024-12-21",
+   "featured": false
+ },
+ {
+   "id": "com-junkfood-seal",
+   "package": "com.junkfood.seal",
+   "name": "Seal",
+   "nameTr": "Seal",
+   "categoryId": "multimedia",
+   "summary": {
+     "tr": "Material You ile tasarlanmış video/ses indirici.",
+     "en": "Video/Audio downloader designed and themed with Material You"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/JunkFood02/Seal",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.junkfood.seal/",
+   "icon": "/assets/img/mobile/apps/com-junkfood-seal.webp",
+   "lastUpdated": "2026-01-06",
+   "featured": false
+ },
+ {
+   "id": "org-tasks",
+   "package": "org.tasks",
+   "name": "Tasks.org: Open-source To-Do Lists & Reminders",
+   "nameTr": "Tasks.org: Open-source To-Do Lists & Reminders",
+   "categoryId": "productivity",
+   "summary": {
+     "tr": "Gizli, reklamsız görev listeleri; Google Tasks, CalDAV veya EteSync ile isteğe bağlı eşitleme.",
+     "en": "Private, ad-free task lists! Optional sync with Google Tasks, CalDAV or EteSync!"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/tasks/tasks",
+   "website": "https://tasks.org",
+   "fdroid": "https://f-droid.org/packages/org.tasks/",
+   "icon": "/assets/img/mobile/apps/org-tasks.webp",
+   "lastUpdated": "2026-12-26",
+   "featured": false
+ },
+ {
+   "id": "net-gsantner-markor",
+   "package": "net.gsantner.markor",
+   "name": "Markor",
+   "nameTr": "Markor",
+   "categoryId": "productivity",
+   "summary": {
+     "tr": "Metin düzenleyici, notlar ve yapılacaklar; hafif, Markdown ve todo.txt destekli.",
+     "en": "Text editor - Notes & ToDo. Lightweight. Markdown and todo.txt support."
+   },
+   "license": "Apache-2.0",
+   "source": "https://github.com/gsantner/markor",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/net.gsantner.markor/",
+   "icon": "/assets/img/mobile/apps/net-gsantner-markor.webp",
+   "lastUpdated": "2026-10-29",
+   "featured": false
+ },
+ {
+   "id": "com-omgodse-notally",
+   "package": "com.omgodse.notally",
+   "name": "Notally | Minimalist Notes",
+   "nameTr": "Notally | Minimalist Notes",
+   "categoryId": "productivity",
+   "summary": {
+     "tr": "Sade ve zarif açık kaynak not uygulaması.",
+     "en": "A simple and elegant open source notes app"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/OmGodse/Notally",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.omgodse.notally/",
+   "icon": "/assets/img/mobile/apps/com-omgodse-notally.webp",
+   "lastUpdated": "2026-05-18",
+   "featured": false
+ },
+ {
+   "id": "com-adilhanney-saber",
+   "package": "com.adilhanney.saber",
+   "name": "Saber",
+   "nameTr": "Saber",
+   "categoryId": "productivity",
+   "summary": {
+     "tr": "El yazısı için tasarlanmış not uygulaması.",
+     "en": "The notes app built for handwriting"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/saber-notes/saber",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.adilhanney.saber/",
+   "icon": "/assets/img/mobile/apps/com-adilhanney-saber.webp",
+   "lastUpdated": "2026-10-31",
+   "featured": false
+ },
+ {
+   "id": "com-ferrarid-converterpro",
+   "package": "com.ferrarid.converterpro",
+   "name": "Converter NOW: Unit Converter",
+   "nameTr": "Converter NOW: Unit Converter",
+   "categoryId": "productivity",
+   "summary": {
+     "tr": "Basit, hızlı ve anında birim dönüştürücü.",
+     "en": "A simple, immediate and fast unit converter!"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/ferraridamiano/ConverterNOW",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.ferrarid.converterpro/",
+   "icon": "/assets/img/mobile/apps/com-ferrarid-converterpro.webp",
+   "lastUpdated": "2026-11-20",
+   "featured": false
+ },
+ {
+   "id": "de-tutao-calendar",
+   "package": "de.tutao.calendar",
+   "name": "Tuta Calendar",
+   "nameTr": "Tuta Calendar",
+   "categoryId": "productivity",
+   "summary": {
+     "tr": "Kuantum güvenli şifreli planlayıcı; etkinlikleri planlayın ve takvimleri eşitleyin.",
+     "en": "Quantum-safe encrypted planner to schedule & manage your events & sync calendars"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/tutao/tutanota",
+   "website": "https://tuta.com",
+   "fdroid": "https://f-droid.org/packages/de.tutao.calendar/",
+   "icon": "/assets/img/mobile/apps/de-tutao-calendar.webp",
+   "lastUpdated": "2026-12-10",
+   "featured": false
+ },
+ {
+   "id": "com-logseq-app",
+   "package": "com.logseq.app",
+   "name": "Logseq",
+   "nameTr": "Logseq",
+   "categoryId": "productivity",
+   "summary": {
+     "tr": "Gizlilik odaklı, açık kaynak bilgi yönetimi ve işbirliği platformu.",
+     "en": "A privacy-first, open-source platform for knowledge management and collaboration"
+   },
+   "license": "AGPL-3.0-only",
+   "source": "https://github.com/logseq/logseq",
+   "website": "https://logseq.com",
+   "fdroid": "https://f-droid.org/packages/com.logseq.app/",
+   "icon": "/assets/img/mobile/apps/com-logseq-app.webp",
+   "lastUpdated": "2025-12-18",
+   "featured": false
+ },
+ {
+   "id": "com-vayunmathur-office",
+   "package": "com.vayunmathur.office",
+   "name": "MA Office",
+   "nameTr": "MA Office",
+   "categoryId": "productivity",
+   "summary": {
+     "tr": "ODF ve Microsoft dosyalarını destekleyen görüntüleyici/düzenleyici; uçtan uca şifreli işbirliği.",
+     "en": "Viewer/editor supporting ODF and Microsoft files, with E2EE collaboration"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/vayun-mathur/Modern-Apps",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.vayunmathur.office/",
+   "icon": "/assets/img/mobile/apps/com-vayunmathur-office.webp",
+   "lastUpdated": "2026-12-23",
+   "featured": false
+ },
+ {
+   "id": "com-topjohnwu-magisk",
+   "package": "com.topjohnwu.magisk",
+   "name": "Magisk",
+   "nameTr": "Magisk",
+   "categoryId": "system",
+   "summary": {
+     "tr": "Android için kök (root) yönetimi ve sistem değişiklikleri aracı.",
+     "en": "The Magic Mask"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/topjohnwu/Magisk",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.topjohnwu.magisk/",
+   "icon": "",
+   "lastUpdated": "2026-11-13",
+   "featured": false
+ },
+ {
+   "id": "io-github-muntashirakon-appmanager",
+   "package": "io.github.muntashirakon.AppManager",
+   "name": "App Manager",
+   "nameTr": "App Manager",
+   "categoryId": "system",
+   "summary": {
+     "tr": "Android için tam özellikli paket yöneticisi.",
+     "en": "A fully-featured package manager for android."
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/MuntashirAkon/AppManager",
+   "website": "https://muntashirakon.github.io/AppManager/",
+   "fdroid": "https://f-droid.org/packages/io.github.muntashirakon.AppManager/",
+   "icon": "/assets/img/mobile/apps/io-github-muntashirakon-appmanager.webp",
+   "lastUpdated": "2026-09-07",
+   "featured": false
+ },
+ {
+   "id": "com-vrem-wifianalyzer",
+   "package": "com.vrem.wifianalyzer",
+   "name": "WiFiAnalyzer",
+   "nameTr": "WiFiAnalyzer",
+   "categoryId": "system",
+   "summary": {
+     "tr": "Wi-Fi ağınızı optimize edin.",
+     "en": "Optimize your Wi-Fi network"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/VREMSoftwareDevelopment/WifiAnalyzer",
+   "website": "https://vremsoftwaredevelopment.github.io/WiFiAnalyzer",
+   "fdroid": "https://f-droid.org/packages/com.vrem.wifianalyzer/",
+   "icon": "/assets/img/mobile/apps/com-vrem-wifianalyzer.webp",
+   "lastUpdated": "2026-07-03",
+   "featured": false
+ },
+ {
+   "id": "helium314-keyboard",
+   "package": "helium314.keyboard",
+   "name": "HeliBoard",
+   "nameTr": "HeliBoard",
+   "categoryId": "system",
+   "summary": {
+     "tr": "Özelleştirilebilir açık kaynak klavye.",
+     "en": "Customizable open-source keyboard"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/HeliBorg/HeliBoard",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/helium314.keyboard/",
+   "icon": "/assets/img/mobile/apps/helium314-keyboard.webp",
+   "lastUpdated": "2026-10-25",
+   "featured": false
+ },
+ {
+   "id": "dev-patrickgold-florisboard",
+   "package": "dev.patrickgold.florisboard",
+   "name": "FlorisBoard",
+   "nameTr": "FlorisBoard",
+   "categoryId": "system",
+   "summary": {
+     "tr": "Gizliliğe saygılı açık kaynak klavye (beta).",
+     "en": "An open-source keyboard which respects your privacy. Currently in beta."
+   },
+   "license": "Apache-2.0",
+   "source": "https://github.com/florisboard/florisboard",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/dev.patrickgold.florisboard/",
+   "icon": "/assets/img/mobile/apps/dev-patrickgold-florisboard.webp",
+   "lastUpdated": "2025-11-29",
+   "featured": false
+ },
+ {
+   "id": "org-fossify-keyboard",
+   "package": "org.fossify.keyboard",
+   "name": "Fossify Keyboard Beta",
+   "nameTr": "Fossify Keyboard Beta",
+   "categoryId": "system",
+   "summary": {
+     "tr": "Emoji destekli basit ve açık kaynak çevrimdışı klavye.",
+     "en": "Simple and open-source offline keyboard with emojis"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/FossifyOrg/Keyboard",
+   "website": "https://www.fossify.org",
+   "fdroid": "https://f-droid.org/packages/org.fossify.keyboard/",
+   "icon": "/assets/img/mobile/apps/org-fossify-keyboard.webp",
+   "lastUpdated": "2026-02-04",
+   "featured": false
+ },
+ {
+   "id": "com-termux-api",
+   "package": "com.termux.api",
+   "name": "Termux:API",
+   "nameTr": "Termux:API",
+   "categoryId": "system",
+   "summary": {
+     "tr": "Termux'tan Android işlevlerine erişin.",
+     "en": "Access Android functions from Termux"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/termux/termux-api",
+   "website": "https://termux.com",
+   "fdroid": "https://f-droid.org/packages/com.termux.api/",
+   "icon": "",
+   "lastUpdated": "2026-12-13",
+   "featured": false
+ },
+ {
+   "id": "com-termux-boot",
+   "package": "com.termux.boot",
+   "name": "Termux:Boot",
+   "nameTr": "Termux:Boot",
+   "categoryId": "system",
+   "summary": {
+     "tr": "Termux eklentisi: programların açılışta çalışmasını sağlar.",
+     "en": "Add-on for Termux allowing programs to be run at boot"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/termux/termux-boot",
+   "website": "https://termux.com",
+   "fdroid": "https://f-droid.org/packages/com.termux.boot/",
+   "icon": "",
+   "lastUpdated": "2024-06-26",
+   "featured": false
+ },
+ {
+   "id": "com-termux-widget",
+   "package": "com.termux.widget",
+   "name": "Termux:Widget",
+   "nameTr": "Termux:Widget",
+   "categoryId": "system",
+   "summary": {
+     "tr": "Ana ekrandan Termux komutları başlatın.",
+     "en": "Launch Termux commands from the homescreen"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/termux/termux-widget",
+   "website": "https://termux.com",
+   "fdroid": "https://f-droid.org/packages/com.termux.widget/",
+   "icon": "",
+   "lastUpdated": "2025-09-05",
+   "featured": false
+ },
+ {
+   "id": "com-termux-window",
+   "package": "com.termux.window",
+   "name": "Termux:Float",
+   "nameTr": "Termux:Float",
+   "categoryId": "system",
+   "summary": {
+     "tr": "Termux'u yüzen bir terminal penceresinde kullanın.",
+     "en": "Use Termux in a floating terminal window"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/termux/termux-float",
+   "website": "https://termux.com",
+   "fdroid": "https://f-droid.org/packages/com.termux.window/",
+   "icon": "",
+   "lastUpdated": "2025-09-05",
+   "featured": false
+ },
+ {
+   "id": "io-github-sds100-keymapper",
+   "package": "io.github.sds100.keymapper",
+   "name": "Key Mapper",
+   "nameTr": "Key Mapper",
+   "categoryId": "system",
+   "summary": {
+     "tr": "Her şey için kısayol oluşturun; ses, güç, klavye veya yüzen düğmeleri yeniden eşleyin.",
+     "en": "Make shortcuts for ANYTHING! Remap volume, power, keyboard, or floating buttons!"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/keymapperorg/KeyMapper",
+   "website": "https://keymapper.app",
+   "fdroid": "https://f-droid.org/packages/io.github.sds100.keymapper/",
+   "icon": "/assets/img/mobile/apps/io-github-sds100-keymapper.webp",
+   "lastUpdated": "2026-12-23",
+   "featured": false
+ },
+ {
+   "id": "app-comaps-fdroid",
+   "package": "app.comaps.fdroid",
+   "name": "CoMaps - Hike, Bike, Drive Offline with Privacy",
+   "nameTr": "CoMaps - Hike, Bike, Drive Offline with Privacy",
+   "categoryId": "life",
+   "summary": {
+     "tr": "Kolay harita navigasyonu; topluluk tarafından geliştirilen çevrimdışı haritalarla yolculuğunuzu keşfedin.",
+     "en": "Easy map navigation - Discover more of your journey - Powered by the community"
+   },
+   "license": "Apache-2.0",
+   "source": "https://codeberg.org/comaps/comaps",
+   "website": "https://www.comaps.app/",
+   "fdroid": "https://f-droid.org/packages/app.comaps.fdroid/",
+   "icon": "/assets/img/mobile/apps/app-comaps-fdroid.webp",
+   "lastUpdated": "2026-11-17",
+   "featured": false
+ },
+ {
+   "id": "info-zverev-ilya-every-door",
+   "package": "info.zverev.ilya.every_door",
+   "name": "Every Door",
+   "nameTr": "Every Door",
+   "categoryId": "life",
+   "summary": {
+     "tr": "İlgi noktaları (POI) ve mikro haritalama için mobil OpenStreetMap düzenleyicisi.",
+     "en": "Mobile OpenStreetMap editor for POI & micromapping"
+   },
+   "license": "ISC",
+   "source": "https://github.com/Zverik/every_door",
+   "website": "https://every-door.app/",
+   "fdroid": "https://f-droid.org/packages/info.zverev.ilya.every_door/",
+   "icon": "/assets/img/mobile/apps/info-zverev-ilya-every-door.webp",
+   "lastUpdated": "2025-08-01",
+   "featured": false
+ },
+ {
+   "id": "de-wger-flutter",
+   "package": "de.wger.flutter",
+   "name": "wger Workout Manager",
+   "nameTr": "wger Workout Manager",
+   "categoryId": "life",
+   "summary": {
+     "tr": "Antrenman, beslenme ve kilo takip uygulaması.",
+     "en": "Fitness/workout, nutrition and weight tracker"
+   },
+   "license": "AGPL-3.0-or-later",
+   "source": "https://github.com/wger-project/flutter",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/de.wger.flutter/",
+   "icon": "/assets/img/mobile/apps/de-wger-flutter.webp",
+   "lastUpdated": "2026-11-04",
+   "featured": false
+ },
+ {
+   "id": "com-zell-mbc-medilog-fdroid",
+   "package": "com.zell_mbc.medilog.fdroid",
+   "name": "MediLog (Reproducible build)",
+   "nameTr": "MediLog (Reproducible build)",
+   "categoryId": "life",
+   "summary": {
+     "tr": "Tansiyon, kilo ve daha birçok sağlık verisini kaydedin.",
+     "en": "Log health metrics such as blood pressure, weight and quite a few others"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://codeberg.org/toz/MediLog",
+   "website": "https://codeberg.org/toz/MediLog",
+   "fdroid": "https://f-droid.org/packages/com.zell_mbc.medilog.fdroid/",
+   "icon": "/assets/img/mobile/apps/com-zell-mbc-medilog-fdroid.webp",
+   "lastUpdated": "2026-12-10",
+   "featured": false
+ },
+ {
+   "id": "io-github-friesi23-mhabit",
+   "package": "io.github.friesi23.mhabit",
+   "name": "Table Habit",
+   "nameTr": "Table Habit",
+   "categoryId": "life",
+   "summary": {
+     "tr": "Grafiklerle alışkanlık gelişiminizi güçlendirin.",
+     "en": "Boost your own habit growth with charts."
+   },
+   "license": "Apache-2.0",
+   "source": "https://github.com/FriesI23/mhabit",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/io.github.friesi23.mhabit/",
+   "icon": "/assets/img/mobile/apps/io-github-friesi23-mhabit.webp",
+   "lastUpdated": "2026-12-26",
+   "featured": false
+ },
+ {
+   "id": "openfoodfacts-github-scrachx-openfood",
+   "package": "openfoodfacts.github.scrachx.openfood",
+   "name": "OpenFoodFacts",
+   "nameTr": "OpenFoodFacts",
+   "categoryId": "life",
+   "summary": {
+     "tr": "Gıda bileşenlerini, alerjenleri ve besin değerlerini sorgulayın.",
+     "en": "Look up food ingredients, allergens, nutrition facts"
+   },
+   "license": "Apache-2.0",
+   "source": "https://github.com/openfoodfacts/smooth-app",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/openfoodfacts.github.scrachx.openfood/",
+   "icon": "/assets/img/mobile/apps/openfoodfacts-github-scrachx-openfood.webp",
+   "lastUpdated": "2026-01-07",
+   "featured": false
+ },
+ {
+   "id": "com-ominous-quickweather",
+   "package": "com.ominous.quickweather",
+   "name": "QuickWeather",
+   "nameTr": "QuickWeather",
+   "categoryId": "life",
+   "summary": {
+     "tr": "Dünyanın her yerinde bir bakışta hava durumu.",
+     "en": "Weather at a glance for anywhere in the world!"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/TylerWilliamson/QuickWeather",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.ominous.quickweather/",
+   "icon": "/assets/img/mobile/apps/com-ominous-quickweather.webp",
+   "lastUpdated": "2026-02-16",
+   "featured": false
+ },
+ {
+   "id": "com-forrestguice-suntimeswidget",
+   "package": "com.forrestguice.suntimeswidget",
+   "name": "Suntimes",
+   "nameTr": "Suntimes",
+   "categoryId": "life",
+   "summary": {
+     "tr": "Gün ışığı ve ay ışığı bilgileri (saat, alarm, kutucuklar ve widget'lar).",
+     "en": "Sunlight and moonlight information (clock, alarms, tiles, and widgets)."
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/forrestguice/SuntimesWidget",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.forrestguice.suntimeswidget/",
+   "icon": "/assets/img/mobile/apps/com-forrestguice-suntimeswidget.webp",
+   "lastUpdated": "2026-10-29",
+   "featured": false
+ },
+ {
+   "id": "com-shatteredpixel-shatteredpixeldungeon",
+   "package": "com.shatteredpixel.shatteredpixeldungeon",
+   "name": "Shattered Pixel Dungeon",
+   "nameTr": "Shattered Pixel Dungeon",
+   "categoryId": "games",
+   "summary": {
+     "tr": "Öğrenmesi kolay ama ustalaşması zor roguelike zindan tarayıcısı RPG.",
+     "en": "A roguelike dungeon crawler RPG that's simple to get into but hard to master!"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/00-Evan/shattered-pixel-dungeon",
+   "website": "https://ShatteredPixel.com",
+   "fdroid": "https://f-droid.org/packages/com.shatteredpixel.shatteredpixeldungeon/",
+   "icon": "/assets/img/mobile/apps/com-shatteredpixel-shatteredpixeldungeon.webp",
+   "lastUpdated": "2026-12-23",
+   "featured": false
+ },
+ {
+   "id": "net-minetest-minetest",
+   "package": "net.minetest.minetest",
+   "name": "Luanti",
+   "nameTr": "Luanti",
+   "categoryId": "games",
+   "summary": {
+     "tr": "Voksel tabanlı çok oyunculu oyun platformu.",
+     "en": "Voxel-based multiplayer game platform"
+   },
+   "license": "LGPL-2.1-or-later",
+   "source": "https://github.com/luanti-org/luanti",
+   "website": "https://www.luanti.org/",
+   "fdroid": "https://f-droid.org/packages/net.minetest.minetest/",
+   "icon": "/assets/img/mobile/apps/net-minetest-minetest.webp",
+   "lastUpdated": "2026-12-04",
+   "featured": false
+ },
+ {
+   "id": "org-openttd-fdroid",
+   "package": "org.openttd.fdroid",
+   "name": "OpenTTD",
+   "nameTr": "OpenTTD",
+   "categoryId": "games",
+   "summary": {
+     "tr": "Popüler Transport Tycoon Deluxe oyununa dayalı simülasyon oyunu.",
+     "en": "A simulation game based on the popular game \"Transport Tycoon Deluxe\""
+   },
+   "license": "LGPL-2.1-or-later",
+   "source": "https://github.com/OpenTTD/OpenTTD",
+   "website": "https://www.openttd.org/",
+   "fdroid": "https://f-droid.org/packages/org.openttd.fdroid/",
+   "icon": "/assets/img/mobile/apps/org-openttd-fdroid.webp",
+   "lastUpdated": "2024-07-23",
+   "featured": false
+ },
+ {
+   "id": "io-anuke-mindustry",
+   "package": "io.anuke.mindustry",
+   "name": "Mindustry",
+   "nameTr": "Mindustry",
+   "categoryId": "games",
+   "summary": {
+     "tr": "RTS ve kule savunma öğeleri içeren açık uçlu fabrika yönetimi oyunu.",
+     "en": "An open-ended factory management game with RTS and tower defense elements"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/Anuken/Mindustry",
+   "website": "https://anuke.itch.io/mindustry",
+   "fdroid": "https://f-droid.org/packages/io.anuke.mindustry/",
+   "icon": "/assets/img/mobile/apps/io-anuke-mindustry.webp",
+   "lastUpdated": "2026-12-26",
+   "featured": false
+ },
+ {
+   "id": "org-lichess-mobilev2",
+   "package": "org.lichess.mobileV2",
+   "name": "Lichess",
+   "nameTr": "Lichess",
+   "categoryId": "games",
+   "summary": {
+     "tr": "Açık kaynak satranç platformu.",
+     "en": "The one open-source chess platform"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/lichess-org/mobile",
+   "website": "https://lichess.org",
+   "fdroid": "https://f-droid.org/packages/org.lichess.mobileV2/",
+   "icon": "/assets/img/mobile/apps/org-lichess-mobilev2.webp",
+   "lastUpdated": "2026-12-26",
+   "featured": false
+ },
+ {
+   "id": "com-retroarch",
+   "package": "com.retroarch",
+   "name": "RetroArch",
+   "nameTr": "RetroArch",
+   "categoryId": "games",
+   "summary": {
+     "tr": "Cihazınızda retro oyunlar ve öykünücüler.",
+     "en": "Retro games and emulators on your device!"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/libretro/RetroArch",
+   "website": "http://www.libretro.com",
+   "fdroid": "https://f-droid.org/packages/com.retroarch/",
+   "icon": "/assets/img/mobile/apps/com-retroarch.webp",
+   "lastUpdated": "2025-11-22",
+   "featured": false
+ },
+ {
+   "id": "com-swordfish-lemuroid",
+   "package": "com.swordfish.lemuroid",
+   "name": "Lemuroid",
+   "nameTr": "Lemuroid",
+   "categoryId": "games",
+   "summary": {
+     "tr": "Android için hepsi bir arada öykünücü.",
+     "en": "All in one emulator on Android"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/Swordfish90/Lemuroid",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.swordfish.lemuroid/",
+   "icon": "",
+   "lastUpdated": "2026-04-29",
+   "featured": false
+ },
+ {
+   "id": "com-limelight",
+   "package": "com.limelight",
+   "name": "Moonlight Game Streaming",
+   "nameTr": "Moonlight Game Streaming",
+   "categoryId": "games",
+   "summary": {
+     "tr": "PC'nizdeki oyunları Android'de oynayın.",
+     "en": "Play games from your PC on Android"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/moonlight-stream/moonlight-android",
+   "website": "https://moonlight-stream.org",
+   "fdroid": "https://f-droid.org/packages/com.limelight/",
+   "icon": "/assets/img/mobile/apps/com-limelight.webp",
+   "lastUpdated": "2026-11-13",
+   "featured": false
+ },
+ {
+   "id": "com-bnyro-translate",
+   "package": "com.bnyro.translate",
+   "name": "Translate You",
+   "nameTr": "Translate You",
+   "categoryId": "education",
+   "summary": {
+     "tr": "MD3 ile oluşturulmuş gizlilik odaklı çeviri uygulaması.",
+     "en": "Privacy focused translator app built with MD3"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/you-apps/TranslateYou",
+   "website": "https://you-apps.github.io/",
+   "fdroid": "https://f-droid.org/packages/com.bnyro.translate/",
+   "icon": "/assets/img/mobile/apps/com-bnyro-translate.webp",
+   "lastUpdated": "2026-11-04",
+   "featured": false
+ },
+ {
+   "id": "com-sidhant-periodictable",
+   "package": "com.sidhant.periodictable",
+   "name": "Periodic Table",
+   "nameTr": "Periodic Table",
+   "categoryId": "education",
+   "summary": {
+     "tr": "Temel kimyasal özelliklerle temiz, etkileşimli periyodik tablo.",
+     "en": "A clean, interactive periodic table with essential chemical properties."
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/sidhant947/PeriodicTable",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.sidhant.periodictable/",
+   "icon": "/assets/img/mobile/apps/com-sidhant-periodictable.webp",
+   "lastUpdated": "2026-12-23",
+   "featured": false
+ },
+ {
+   "id": "com-chemistry-admin-chemistrylab",
+   "package": "com.chemistry.admin.chemistrylab",
+   "name": "ChemistryLab",
+   "nameTr": "ChemistryLab",
+   "categoryId": "education",
+   "summary": {
+     "tr": "Android için kimyasal laboratuvar simülasyonu.",
+     "en": "A chemical laboratory simulation app for Android"
+   },
+   "license": "MIT",
+   "source": "https://gitlab.com/flxholle/ChemistryLab",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.chemistry.admin.chemistrylab/",
+   "icon": "/assets/img/mobile/apps/com-chemistry-admin-chemistrylab.webp",
+   "lastUpdated": "2023-09-19",
+   "featured": false
+ },
+ {
+   "id": "godau-fynn-moodledirect",
+   "package": "godau.fynn.moodledirect",
+   "name": "dawdle",
+   "nameTr": "dawdle",
+   "categoryId": "education",
+   "summary": {
+     "tr": "Moodle istemcisi — e-öğrenme platformu.",
+     "en": "Moodle client — e-learning platform"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://codeberg.org/fynngodau/dawdle",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/godau.fynn.moodledirect/",
+   "icon": "/assets/img/mobile/apps/godau-fynn-moodledirect.webp",
+   "lastUpdated": "2025-10-14",
+   "featured": false
+ },
+ {
+   "id": "com-odnovolov-forgetmenot",
+   "package": "com.odnovolov.forgetmenot",
+   "name": "ForgetMeNot",
+   "nameTr": "ForgetMeNot",
+   "categoryId": "education",
+   "summary": {
+     "tr": "Hiçbir şeyi unutmanıza izin vermeyen kart uygulaması.",
+     "en": "A flashcard app that won't let you forget anything."
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/tema6120/ForgetMeNot",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.odnovolov.forgetmenot/",
+   "icon": "/assets/img/mobile/apps/com-odnovolov-forgetmenot.webp",
+   "lastUpdated": "2023-04-13",
+   "featured": false
+ },
+ {
+   "id": "org-nsh07-wikireader",
+   "package": "org.nsh07.wikireader",
+   "name": "WikiReader",
+   "nameTr": "WikiReader",
+   "categoryId": "education",
+   "summary": {
+     "tr": "Wikipedia sayfalarını dikkat dağıtıcı olmadan okuyun.",
+     "en": "Read Wikipedia pages distraction-free"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/nsh07/WikiReader",
+   "website": "https://github.com/nsh07/WikiReader",
+   "fdroid": "https://f-droid.org/packages/org.nsh07.wikireader/",
+   "icon": "/assets/img/mobile/apps/org-nsh07-wikireader.webp",
+   "lastUpdated": "2025-11-13",
+   "featured": false
+ },
+ {
+   "id": "net-millaguie-cosmovisor",
+   "package": "net.millaguie.cosmovisor",
+   "name": "Cosmovisor",
+   "nameTr": "Cosmovisor",
+   "categoryId": "education",
+   "summary": {
+     "tr": "Artırılmış gerçeklikte üzerinizden geçen uyduları görün.",
+     "en": "Spot satellites overhead in augmented reality"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://codeberg.org/millaguie/cosmovisor",
+   "website": "https://cosmovisor.millaguie.net",
+   "fdroid": "https://f-droid.org/packages/net.millaguie.cosmovisor/",
+   "icon": "/assets/img/mobile/apps/net-millaguie-cosmovisor.webp",
+   "lastUpdated": "2026-10-05",
+   "featured": false
+ },
+ {
+   "id": "com-danilkinkin-buckwheat",
+   "package": "com.danilkinkin.buckwheat",
+   "name": "Buckwheat: Budget manager",
+   "nameTr": "Buckwheat: Budget manager",
+   "categoryId": "finance",
+   "summary": {
+     "tr": "Paranızı akıllıca harcamanıza yardımcı olan bütçe yöneticisi.",
+     "en": "App that helps you spend money wisely"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/danilkinkin/buckwheat/",
+   "website": "https://buckwheat.app/",
+   "fdroid": "https://f-droid.org/packages/com.danilkinkin.buckwheat/",
+   "icon": "/assets/img/mobile/apps/com-danilkinkin-buckwheat.webp",
+   "lastUpdated": "2025-11-15",
+   "featured": false
+ },
+ {
+   "id": "net-eneiluj-moneybuster",
+   "package": "net.eneiluj.moneybuster",
+   "name": "MoneyBuster",
+   "nameTr": "MoneyBuster",
+   "categoryId": "finance",
+   "summary": {
+     "tr": "Kendi barındırdığınız özgür yazılım hizmetleriyle eşitlenebilen çok projeli ortak bütçe yöneticisi.",
+     "en": "Multi-project shared budget manager able to sync with self hosted FOSS services"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://gitlab.com/eneiluj/moneybuster",
+   "website": "https://gitlab.com/eneiluj/moneybuster/wikis/home",
+   "fdroid": "https://f-droid.org/packages/net.eneiluj.moneybuster/",
+   "icon": "/assets/img/mobile/apps/net-eneiluj-moneybuster.webp",
+   "lastUpdated": "2024-08-15",
+   "featured": false
+ },
+ {
+   "id": "com-nighthawkapps-wallet-android",
+   "package": "com.nighthawkapps.wallet.android",
+   "name": "Nighthawk Wallet",
+   "nameTr": "Nighthawk Wallet",
+   "categoryId": "finance",
+   "summary": {
+     "tr": "Cebinizde gizli para.",
+     "en": "Private Money in your pocket."
+   },
+   "license": "Apache-2.0",
+   "source": "https://github.com/nighthawk-apps/nighthawk-android-wallet",
+   "website": "https://nighthawkwallet.com/",
+   "fdroid": "https://f-droid.org/packages/com.nighthawkapps.wallet.android/",
+   "icon": "/assets/img/mobile/apps/com-nighthawkapps-wallet-android.webp",
+   "lastUpdated": "2024-12-04",
+   "featured": false
+ },
+ {
+   "id": "com-pennywiseai-tracker",
+   "package": "com.pennywiseai.tracker",
+   "name": "PennyWise: SMS Expense Tracker",
+   "nameTr": "PennyWise: SMS Expense Tracker",
+   "categoryId": "finance",
+   "summary": {
+     "tr": "UPI ve banka SMS'lerini otomatik takip edin; kayıt gerektirmeyen gizli gider takibi ve bütçe uygulaması.",
+     "en": "Auto-track UPI & bank SMS. Private expense tracker and budget app, no sign-up."
+   },
+   "license": "AGPL-3.0-only",
+   "source": "https://github.com/sarim2000/pennywiseai-tracker",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.pennywiseai.tracker/",
+   "icon": "/assets/img/mobile/apps/com-pennywiseai-tracker.webp",
+   "lastUpdated": "2026-12-26",
+   "featured": false
+ },
+ {
+   "id": "org-secuso-privacyfriendlyfinancemanager",
+   "package": "org.secuso.privacyfriendlyfinancemanager",
+   "name": "Finance Manager (PFA)",
+   "nameTr": "Finance Manager (PFA)",
+   "categoryId": "finance",
+   "summary": {
+     "tr": "Gelir ve giderlerinizi takip etmenize yardımcı olur.",
+     "en": "(SECUSO) Helps you keep track of your income and expenses."
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/SecUSo/privacy-friendly-finance-manager",
+   "website": "https://secuso.aifb.kit.edu/english/651.php",
+   "fdroid": "https://f-droid.org/packages/org.secuso.privacyfriendlyfinancemanager/",
+   "icon": "/assets/img/mobile/apps/org-secuso-privacyfriendlyfinancemanager.webp",
+   "lastUpdated": "2025-07-21",
+   "featured": false
+ },
+ {
+   "id": "org-quantumbadger-redreader",
+   "package": "org.quantumbadger.redreader",
+   "name": "RedReader",
+   "nameTr": "RedReader",
+   "categoryId": "news",
+   "summary": {
+     "tr": "reddit.com istemcisi.",
+     "en": "Client for reddit.com"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/QuantumBadger/RedReader",
+   "website": "http://redreader.org",
+   "fdroid": "https://f-droid.org/packages/org.quantumbadger.redreader/",
+   "icon": "/assets/img/mobile/apps/org-quantumbadger-redreader.webp",
+   "lastUpdated": "2026-10-08",
+   "featured": false
+ },
+ {
+   "id": "fr-gaulupeau-apps-inthepoche",
+   "package": "fr.gaulupeau.apps.InThePoche",
+   "name": "wallabag",
+   "nameTr": "wallabag",
+   "categoryId": "news",
+   "summary": {
+     "tr": "Makaleleri kaydedin, sınıflandırın ve daha sonra okumak üzere özgürce saklayın.",
+     "en": "Save and classify articles, read them later, freely"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/wallabag/android-app",
+   "website": "https://www.wallabag.org",
+   "fdroid": "https://f-droid.org/packages/fr.gaulupeau.apps.InThePoche/",
+   "icon": "",
+   "lastUpdated": "2026-06-03",
+   "featured": false
+ },
+ {
+   "id": "com-folio-reader",
+   "package": "com.folio.reader",
+   "name": "Folio",
+   "nameTr": "Folio",
+   "categoryId": "news",
+   "summary": {
+     "tr": "Kendi barındırdığınız FreshRSS sunucunuz için okuyucu.",
+     "en": "A reader for your self-hosted FreshRSS server"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/AlanHuang99/Folio",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.folio.reader/",
+   "icon": "/assets/img/mobile/apps/com-folio-reader.webp",
+   "lastUpdated": "2026-08-10",
+   "featured": false
+ },
+ {
+   "id": "de-circle-dev-flux-news",
+   "package": "de.circle_dev.flux_news",
+   "name": "FluxNews",
+   "nameTr": "FluxNews",
+   "categoryId": "news",
+   "summary": {
+     "tr": "Miniflux için gizlilik öncelikli haber okuyucu ve podcast oynatıcı.",
+     "en": "Privacy-first news reader and podcast player for Miniflux"
+   },
+   "license": "BSD-3-Clause",
+   "source": "https://github.com/KevinCFechtel/FluxNews/tree/main",
+   "website": "https://github.com/KevinCFechtel/FluxNews",
+   "fdroid": "https://f-droid.org/packages/de.circle_dev.flux_news/",
+   "icon": "/assets/img/mobile/apps/de-circle-dev-flux-news.webp",
+   "lastUpdated": "2026-12-26",
+   "featured": false
+ },
+ {
+   "id": "com-readrops-app",
+   "package": "com.readrops.app",
+   "name": "Readrops",
+   "nameTr": "Readrops",
+   "categoryId": "news",
+   "summary": {
+     "tr": "Çoklu hizmet destekli RSS istemcisi.",
+     "en": "multi-services RSS client"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://github.com/readrops/Readrops",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.readrops.app/",
+   "icon": "/assets/img/mobile/apps/com-readrops-app.webp",
+   "lastUpdated": "2025-07-11",
+   "featured": false
+ },
+ {
+   "id": "de-mm20-launcher2-release",
+   "package": "de.mm20.launcher2.release",
+   "name": "Kvaesitso",
+   "nameTr": "Kvaesitso",
+   "categoryId": "themes",
+   "summary": {
+     "tr": "Aramaya odaklı, ücretsiz ve açık kaynak Android başlatıcı.",
+     "en": "A search-focused, free and open source launcher for Android"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/MM2-0/Kvaesitso",
+   "website": "https://kvaesitso.mm20.de",
+   "fdroid": "https://f-droid.org/packages/de.mm20.launcher2.release/",
+   "icon": "/assets/img/mobile/apps/de-mm20-launcher2-release.webp",
+   "lastUpdated": "2026-12-26",
+   "featured": false
+ },
+ {
+   "id": "website-leifs-delta-foss",
+   "package": "website.leifs.delta.foss",
+   "name": "Delta Icon Pack",
+   "nameTr": "Delta Icon Pack",
+   "categoryId": "themes",
+   "summary": {
+     "tr": "Android için minimal pastel simge paketi.",
+     "en": "Minimalistic pastel icon pack for Android"
+   },
+   "license": "Apache-2.0",
+   "source": "https://github.com/Delta-Icons/android/",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/website.leifs.delta.foss/",
+   "icon": "/assets/img/mobile/apps/website-leifs-delta-foss.webp",
+   "lastUpdated": "2026-12-04",
+   "featured": false
+ },
+ {
+   "id": "com-supernova-launcher",
+   "package": "com.supernova.launcher",
+   "name": "Super Launcher",
+   "nameTr": "Super Launcher",
+   "categoryId": "themes",
+   "summary": {
+     "tr": "Jestler, klasörler, widget'lar ve akışla derinlemesine özelleştirilebilir ana ekran.",
+     "en": "A deeply customizable home screen with gestures, folders, widgets and a feed."
+   },
+   "license": "AGPL-3.0-or-later",
+   "source": "https://github.com/tanujnotes/Supernova",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.supernova.launcher/",
+   "icon": "/assets/img/mobile/apps/com-supernova-launcher.webp",
+   "lastUpdated": "2026-12-26",
+   "featured": false
+ },
+ {
+   "id": "one-zagura-ionlauncher",
+   "package": "one.zagura.IonLauncher",
+   "name": "Ion Launcher",
+   "nameTr": "Ion Launcher",
+   "categoryId": "themes",
+   "summary": {
+     "tr": "Güzel, işlevsel ve özelleştirilebilir başlatıcı.",
+     "en": "A beautiful, functional and customizable launcher"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://codeberg.org/zagura/ion-launcher",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/one.zagura.IonLauncher/",
+   "icon": "/assets/img/mobile/apps/one-zagura-ionlauncher.webp",
+   "lastUpdated": "2025-06-15",
+   "featured": false
+ },
+ {
+   "id": "ru-tech-imageresizershrinker",
+   "package": "ru.tech.imageresizershrinker",
+   "name": "Image Toolbox",
+   "nameTr": "Image Toolbox",
+   "categoryId": "photo",
+   "summary": {
+     "tr": "Güçlü yapay zeka araçlarıyla görselleri düzenleyin, oluşturun ve dönüştürün; hepsi bir arada stüdyo.",
+     "en": "Edit, create & convert images with powerful AI — your all-in-one studio"
+   },
+   "license": "Apache-2.0",
+   "source": "https://github.com/T8RIN/ImageResizer",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/ru.tech.imageresizershrinker/",
+   "icon": "/assets/img/mobile/apps/ru-tech-imageresizershrinker.webp",
+   "lastUpdated": "2026-09-03",
+   "featured": false
+ },
+ {
+   "id": "de-kaffeemitkoffein-imagepipe",
+   "package": "de.kaffeemitkoffein.imagepipe",
+   "name": "Imagepipe",
+   "nameTr": "Imagepipe",
+   "categoryId": "photo",
+   "summary": {
+     "tr": "Paylaşmadan önce EXIF verilerini kaldırır ve görselleri küçültür.",
+     "en": "removes exif data and modifies images to reduce size before sharing."
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://codeberg.org/Starfish/Imagepipe",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/de.kaffeemitkoffein.imagepipe/",
+   "icon": "/assets/img/mobile/apps/de-kaffeemitkoffein-imagepipe.webp",
+   "lastUpdated": "2026-06-09",
+   "featured": false
+ },
+ {
+   "id": "com-jarsilio-android-scrambledeggsif",
+   "package": "com.jarsilio.android.scrambledeggsif",
+   "name": "Scrambled Exif",
+   "nameTr": "Scrambled Exif",
+   "categoryId": "photo",
+   "summary": {
+     "tr": "Paylaşmadan önce fotoğraflarınızdan meta verileri kaldırın.",
+     "en": "Remove the metadata from your pictures before sharing them"
+   },
+   "license": "GPL-3.0-only",
+   "source": "https://gitlab.com/juanitobananas/scrambled-exif/tree/HEAD",
+   "website": "",
+   "fdroid": "https://f-droid.org/packages/com.jarsilio.android.scrambledeggsif/",
+   "icon": "/assets/img/mobile/apps/com-jarsilio-android-scrambledeggsif.webp",
+   "lastUpdated": "2026-10-15",
+   "featured": false
+ },
+ {
+   "id": "org-witness-sscphase1",
+   "package": "org.witness.sscphase1",
+   "name": "ObscuraCam: The Privacy Camera",
+   "nameTr": "ObscuraCam: The Privacy Camera",
+   "categoryId": "photo",
+   "summary": {
+     "tr": "Fotoğraf anonimliği: bu gizlilik kamerasıyla fotoğraf çekin ve kimlikleri bulanıklaştırın.",
+     "en": "Picture anonymity: Take pictures & blur identities with this privacy camera app"
+   },
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/guardianproject/ObscuraCam",
+   "website": "https://guardianproject.info/apps/obscuracam",
+   "fdroid": "https://f-droid.org/packages/org.witness.sscphase1/",
+   "icon": "",
+   "lastUpdated": "2022-06-14",
+   "featured": false
+ },
+ {
+   "id": "com-iris-gallery",
+   "package": "com.iris.gallery",
+   "name": "Iris Gallery",
+   "nameTr": "Iris Gallery",
+   "categoryId": "photo",
+   "summary": {
+     "tr": "Fotoğraf düzenleyici ve EXIF inceleyici ile hızlı, gizli, tamamen çevrimdışı galeri.",
+     "en": "Fast, private, 100% offline gallery with photo editor and EXIF inspector"
+   },
+   "license": "Apache-2.0",
+   "source": "https://github.com/MohamadOday/iris-gallery",
+   "website": "https://bn3di.is-a.dev",
+   "fdroid": "https://f-droid.org/packages/com.iris.gallery/",
+   "icon": "/assets/img/mobile/apps/com-iris-gallery.webp",
+   "lastUpdated": "2026-11-23",
+   "featured": false
  }
 ]);

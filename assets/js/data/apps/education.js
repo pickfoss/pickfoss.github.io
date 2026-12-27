@@ -1831,5 +1831,397 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "jasp",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "JASP",
+    "license": "AGPL-3.0-or-later",
+    "url": "https://jasp-stats.org/",
+    "tags": [
+      "İstatistik",
+      "Bayes",
+      "Analiz"
+    ],
+    "summary": {
+      "tr": "Klasik ve Bayesçi istatistiksel analizleri grafik arayüzle yapmayı sağlayan açık kaynak yazılım.",
+      "en": "Open-source software for classical and Bayesian statistical analysis through a graphical interface."
+    },
+    "description": {
+      "tr": "JASP; tanımlayıcı istatistikler, hipotez testleri, regresyon ve Bayesçi analizleri noktalama ve tıklamayla yapmanızı sağlar. Sonuçları APA biçiminde tablolar halinde sunar.",
+      "en": "JASP lets you run descriptive statistics, hypothesis tests, regression and Bayesian analyses with point-and-click interaction. It presents results as APA-style tables."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.jaspstats.JASP",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.jasp-stats.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve bir veri dosyası yükleyin.",
+          "Analiz menüsünden testi seçip değişkenleri belirleyerek sonuçları inceleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.jaspstats.JASP",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and load a data file.",
+          "Choose a test from the Analyses menu, assign variables and review the results."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.jaspstats.JASP",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ktouch",
+    "categoryId": "education",
+    "subcategoryId": "learning",
+    "name": "KTouch",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/ktouch/",
+    "tags": [
+      "Klavye",
+      "On parmak",
+      "KDE"
+    ],
+    "summary": {
+      "tr": "Klavye kullanımını adım adım öğreten yazma alıştırmaları sunan uygulama.",
+      "en": "A typing tutor that teaches keyboarding step by step with guided exercises."
+    },
+    "description": {
+      "tr": "KTouch; parmak yerleşimini gösteren ekran, farklı diller ve seviyeler için dersler ve ilerleme istatistikleriyle on parmak yazmayı öğretir.",
+      "en": "KTouch teaches touch typing with a finger-placement display, lessons for different languages and levels, and progress statistics."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install ktouch",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/stable5/en/ktouch/ktouch/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve seviyenize uygun bir ders seçin.",
+          "Ekrandaki parmak yönergelerini izleyerek alıştırmaları tamamlayın."
+        ],
+        "tips": [
+          {
+            "cmd": "ktouch",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and select a lesson matching your level.",
+          "Follow the finger guidance on screen to complete the exercises."
+        ],
+        "tips": [
+          {
+            "cmd": "ktouch",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tuxtype",
+    "categoryId": "education",
+    "subcategoryId": "learning",
+    "name": "Tux Typing",
+    "license": "GPL-2.0-or-later",
+    "url": "https://github.com/tux4kids/tuxtype",
+    "tags": [
+      "Klavye",
+      "Çocuklar",
+      "Oyun"
+    ],
+    "summary": {
+      "tr": "Çocuklara klavye kullanımını oyunlarla öğreten eğlenceli yazma oyunu.",
+      "en": "A fun typing game that teaches keyboarding to children through games."
+    },
+    "description": {
+      "tr": "Tux Typing; düşen kelimeler ve balık yeme gibi mini oyunlarla harf ve kelime yazmayı çalıştırır. Farklı zorluk seviyeleri ve diller sunar.",
+      "en": "Tux Typing practises letters and words through mini-games such as falling words and fish meals. It offers multiple difficulty levels and languages."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install tuxtype",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/tux4kids/tuxtype",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve oyun modlarından birini seçin.",
+          "Ekrandaki harf ve kelimeleri yazarak puan toplayın."
+        ],
+        "tips": [
+          {
+            "cmd": "tuxtype",
+            "desc": "Oyunu terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and choose one of the game modes.",
+          "Type the letters and words shown on screen to score points."
+        ],
+        "tips": [
+          {
+            "cmd": "tuxtype",
+            "desc": "Launch the game from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lyx",
+    "categoryId": "education",
+    "subcategoryId": "reference",
+    "name": "LyX",
+    "license": "GPL-2.0-or-later",
+    "url": "https://www.lyx.org/",
+    "tags": [
+      "LaTeX",
+      "Belge",
+      "Akademik yazım"
+    ],
+    "summary": {
+      "tr": "LaTeX dizgisini görsel arayüzle kullanmanızı sağlayan belge işlemcisi.",
+      "en": "A document processor that brings LaTeX typesetting to a visual interface."
+    },
+    "description": {
+      "tr": "LyX, akademik makale ve tez yazımında LaTeX kalitesini görsel düzenleme kolaylığıyla birleştirir. Matematik denklemleri, kaynakça ve çapraz referansları destekler.",
+      "en": "LyX combines LaTeX-quality output with visual editing for academic papers and theses. It supports mathematical equations, bibliographies and cross-references."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install lyx",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.lyx.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve yeni bir belge oluşturun.",
+          "İçeriğinizi yazıp PDF olarak dışa aktarın."
+        ],
+        "tips": [
+          {
+            "cmd": "lyx",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and create a new document.",
+          "Write your content and export it as PDF."
+        ],
+        "tips": [
+          {
+            "cmd": "lyx",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gramps",
+    "categoryId": "education",
+    "subcategoryId": "reference",
+    "name": "Gramps",
+    "license": "GPL-2.0-or-later",
+    "url": "https://gramps-project.org/",
+    "tags": [
+      "Soyağacı",
+      "Araştırma",
+      "Aile tarihi"
+    ],
+    "summary": {
+      "tr": "Aile ağacı ve soyağacı araştırmalarını düzenlemek için kapsamlı uygulama.",
+      "en": "A comprehensive application for researching and organising family trees and genealogy."
+    },
+    "description": {
+      "tr": "Gramps; kişiler, olaylar, kaynaklar ve medya arasında ilişkiler kurarak soyağacı veritabanı oluşturur. Raporlar, grafikler ve GEDCOM içe/dışa aktarma sunar.",
+      "en": "Gramps builds genealogy databases by linking people, events, sources and media. It offers reports, charts and GEDCOM import/export."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gramps",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gramps-project.org/wiki/index.php/Gramps_Manual",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve yeni bir aile ağacı oluşturun.",
+          "Kişileri, olayları ve kaynakları ekleyerek soyağacınızı oluşturun."
+        ],
+        "tips": [
+          {
+            "cmd": "gramps",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and create a new family tree.",
+          "Add people, events and sources to build your genealogy."
+        ],
+        "tips": [
+          {
+            "cmd": "gramps",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pspp",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "GNU PSPP",
+    "license": "GPL-3.0-or-later",
+    "url": "https://www.gnu.org/software/pspp/",
+    "tags": [
+      "İstatistik",
+      "Veri analizi",
+      "GNU"
+    ],
+    "summary": {
+      "tr": "Sosyal bilimlerde istatistiksel veri analizi için açık kaynak uygulama.",
+      "en": "An open-source application for statistical data analysis in the social sciences."
+    },
+    "description": {
+      "tr": "GNU PSPP; veri tabloları, tanımlayıcı istatistikler, hipotez testleri ve regresyon analizi sunar. SPSS sözdizimini ve veri dosyalarını destekler.",
+      "en": "GNU PSPP provides data tables, descriptive statistics, hypothesis tests and regression analysis. It supports SPSS syntax and data files."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install pspp",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.gnu.org/software/pspp/manual/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve veri dosyanızı içe aktarın veya yeni veri girin.",
+          "Analiz menüsünden istatistiksel testleri çalıştırıp sonuçları inceleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "pspp",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and import your data file or enter new data.",
+          "Run statistical tests from the Analyse menu and review the output."
+        ],
+        "tips": [
+          {
+            "cmd": "pspp",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "jabref",
+    "categoryId": "education",
+    "subcategoryId": "reference",
+    "name": "JabRef",
+    "license": "MIT",
+    "url": "https://www.jabref.org/",
+    "tags": [
+      "Kaynakça",
+      "BibTeX",
+      "Araştırma"
+    ],
+    "summary": {
+      "tr": "BibTeX kaynakçalarını yönetmek ve akademik yazılara aktarmak için açık kaynak araç.",
+      "en": "An open-source tool for managing BibTeX bibliographies and citing them in academic writing."
+    },
+    "description": {
+      "tr": "JabRef; BibTeX dosyalarını düzenler, DOI ve çevrimiçi veritabanlarından kayıt içe aktarır ve LaTeX, Word veya LibreOffice belgelerine atıf eklemeyi kolaylaştırır.",
+      "en": "JabRef edits BibTeX files, imports records from DOI and online databases and simplifies citing in LaTeX, Word or LibreOffice documents."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install jabref",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.jabref.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve mevcut bir BibTeX dosyasını açın veya yeni kütüphane oluşturun.",
+          "Kayıtları ekleyip belgelerinizde atıf anahtarlarını kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "jabref",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and open an existing BibTeX file or create a new library.",
+          "Add records and use their citation keys in your documents."
+        ],
+        "tips": [
+          {
+            "cmd": "jabref",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
   }
 ]);

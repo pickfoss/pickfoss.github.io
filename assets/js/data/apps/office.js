@@ -2306,5 +2306,509 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "scribus",
+    "categoryId": "office",
+    "subcategoryId": "suites",
+    "name": "Scribus",
+    "license": "GPL-2.0-or-later",
+    "url": "https://www.scribus.net/",
+    "tags": [
+      "Masaüstü yayıncılık",
+      "DTP",
+      "PDF"
+    ],
+    "summary": {
+      "tr": "Broşür, dergi ve kitap düzeni için profesyonel açık kaynak masaüstü yayıncılık yazılımı.",
+      "en": "Professional open-source desktop publishing software for brochures, magazines and books."
+    },
+    "description": {
+      "tr": "Scribus; çok sayfalı belgelerde metin akışı, ana sayfalar, renk yönetimi ve baskıya hazır PDF çıktısı sunar. Matbaa ve yayıncılık iş akışlarına uygun tipografi araçları içerir.",
+      "en": "Scribus offers text flow across multiple pages, master pages, colour management and print-ready PDF export. It includes typography tools suited to print and publishing workflows."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install scribus",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.scribus.net/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve yeni bir belge oluşturup sayfa boyutunu seçin.",
+          "Metin ve görsel çerçevelerini yerleştirip dışa aktarma menüsünden PDF olarak kaydedin."
+        ],
+        "tips": [
+          {
+            "cmd": "scribus",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app, create a new document and choose the page size.",
+          "Place text and image frames and export the document as PDF from the export menu."
+        ],
+        "tips": [
+          {
+            "cmd": "scribus",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zim",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Zim",
+    "license": "GPL-2.0-or-later",
+    "url": "https://zim-wiki.org/",
+    "tags": [
+      "Not",
+      "Wiki",
+      "Markdown"
+    ],
+    "summary": {
+      "tr": "Kişisel not ve wiki sayfalarını düzenli klasörler halinde tutmanızı sağlayan masaüstü uygulaması.",
+      "en": "A desktop application for keeping personal notes and wiki pages in organised folders."
+    },
+    "description": {
+      "tr": "Zim, düz metin dosyalarını wiki bağlantıları, etiketler ve görev listeleriyle yönetir. Yazım sırasında biçimlendirme ve görsel ekleme desteği sunar.",
+      "en": "Zim manages plain-text files with wiki links, tags and to-do lists. It supports formatting and inserting images while writing."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install zim",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://zim-wiki.org/manual/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve yeni bir not defteri klasörü oluşturun.",
+          "Sayfalar oluşturup wiki bağlantıları ve görev listeleriyle içerik düzenleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "zim",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and create a new notebook folder.",
+          "Create pages and organise content with wiki links and task lists."
+        ],
+        "tips": [
+          {
+            "cmd": "zim",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-calendar",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "GNOME Calendar",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Calendar/",
+    "tags": [
+      "Takvim",
+      "GNOME",
+      "Etkinlik"
+    ],
+    "summary": {
+      "tr": "GNOME masaüstü için sade ve yerel takvimlerle senkron çalışan takvim uygulaması.",
+      "en": "A clean GNOME calendar application that syncs with local and online calendars."
+    },
+    "description": {
+      "tr": "GNOME Calendar; aylık, haftalık ve günlük görünümler sunar, CalDAV hesaplarını destekler ve etkinlikleri hatırlatıcılarla birlikte yönetir.",
+      "en": "GNOME Calendar provides month, week and day views, supports CalDAV accounts and manages events with reminders."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gnome-calendar",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.gnome.org/Calendar/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve hesap eklemek için çevrimiçi hesaplar bağlantısını kullanın.",
+          "Takvim görünümünde güne tıklayıp yeni etkinlik oluşturun."
+        ],
+        "tips": [
+          {
+            "cmd": "gnome-calendar",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and use the online accounts link to add an account.",
+          "Click a day in the calendar view and create a new event."
+        ],
+        "tips": [
+          {
+            "cmd": "gnome-calendar",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "endeavour",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Endeavour",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/GNOME/endeavour",
+    "tags": [
+      "Görev",
+      "Yapılacaklar",
+      "GNOME"
+    ],
+    "summary": {
+      "tr": "Görev listelerini gruplar halinde düzenlemenizi sağlayan sade GNOME uygulaması.",
+      "en": "A simple GNOME application for organising to-do lists into groups."
+    },
+    "description": {
+      "tr": "Endeavour; yapılacak işleri gruplar ve alt görevler halinde düzenler, son tarihleri ve notları kaydeder. Yerel veri deposuyla çevrimdışı çalışır.",
+      "en": "Endeavour organises tasks into groups and subtasks with due dates and notes. It works offline with a local data store."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install endeavour",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/endeavour",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve yeni bir görev grubu oluşturun.",
+          "Gruba görevler ekleyip tamamlandıkça işaretleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "endeavour",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and create a new task group.",
+          "Add tasks to the group and tick them off as you complete them."
+        ],
+        "tips": [
+          {
+            "cmd": "endeavour",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gtg",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Getting Things GNOME!",
+    "license": "GPL-3.0-or-later",
+    "url": "https://wiki.gnome.org/Apps/GettingThingsGNOME",
+    "tags": [
+      "GTD",
+      "Görev",
+      "GNOME"
+    ],
+    "summary": {
+      "tr": "Verimlilik ilkelerine göre görevleri etiketler ve bağımlılıklarla yöneten GNOME uygulaması.",
+      "en": "A GNOME task manager that organises tasks with tags and dependencies following productivity principles."
+    },
+    "description": {
+      "tr": "Getting Things GNOME!; görevleri etiketler, başlangıç tarihleri ve bağımlılıklarla planlar. Gelen kutusu yaklaşımı ve esnek filtrelerle iş akışını düzenlemeyi kolaylaştırır.",
+      "en": "Getting Things GNOME! plans tasks with tags, start dates and dependencies. Its inbox workflow and flexible filters simplify task management."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gtg",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.gnome.org/Apps/GettingThingsGNOME",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve gelen kutusuna yeni görevler ekleyin.",
+          "Etiketler ve başlangıç tarihleriyle görevleri planlayıp tamamlandıkça kapatın."
+        ],
+        "tips": [
+          {
+            "cmd": "gtg",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and add new tasks to the inbox.",
+          "Plan tasks with tags and start dates and close them as you finish."
+        ],
+        "tips": [
+          {
+            "cmd": "gtg",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ledger",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Ledger",
+    "license": "BSD-3-Clause",
+    "url": "https://www.ledger-cli.org/",
+    "tags": [
+      "Muhasebe",
+      "CLI",
+      "Finans"
+    ],
+    "summary": {
+      "tr": "Düz metin dosyalarıyla çift kayıtlı muhasebe tutan komut satırı aracı.",
+      "en": "A command-line double-entry accounting tool that works with plain-text files."
+    },
+    "description": {
+      "tr": "Ledger, işlemleri okunabilir metin dosyalarına yazıp bakiyeler, gelir-gider raporları ve bütçeler üretir. Sürüm kontrolüyle denetlenebilir finans kayıtları tutmayı sağlar.",
+      "en": "Ledger records transactions in readable text files and produces balances, income statements and budgets. It enables auditable financial records under version control."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install ledger",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://www.ledger-cli.org/docs.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "İşlemlerinizi `.ledger` uzantılı bir metin dosyasına yazın.",
+          "`ledger -f dosya.ledger bal` komutuyla hesap bakiyelerini görüntüleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "ledger -f dosya.ledger bal",
+            "desc": "Hesap bakiyelerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Write your transactions in a `.ledger` text file.",
+          "View account balances with `ledger -f file.ledger bal`."
+        ],
+        "tips": [
+          {
+            "cmd": "ledger -f file.ledger bal",
+            "desc": "Show account balances"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "hledger",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "hledger",
+    "license": "GPL-3.0-or-later",
+    "url": "https://hledger.org/",
+    "tags": [
+      "Muhasebe",
+      "CLI",
+      "Finans"
+    ],
+    "summary": {
+      "tr": "Çok platformlu, düz metin tabanlı çift kayıtlı muhasebe aracı.",
+      "en": "A cross-platform, plain-text double-entry accounting tool."
+    },
+    "description": {
+      "tr": "hledger; gelir-gider takibi, bütçeleme ve raporlama için komut satırı ve web arayüzü sunar. Ledger dosya biçimini destekler ve öğrenmesi kolay bir komut setiyle gelir.",
+      "en": "hledger provides command-line and web interfaces for tracking income and expenses, budgeting and reporting. It supports the Ledger file format and has an approachable command set."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install hledger",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://hledger.org/1.42/hledger.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "İşlemleri bir `.journal` dosyasına ekleyin.",
+          "`hledger -f dosya.journal balance` komutuyla bakiye raporu alın."
+        ],
+        "tips": [
+          {
+            "cmd": "hledger -f dosya.journal balance",
+            "desc": "Bakiye raporunu gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Add transactions to a `.journal` file.",
+          "Get a balance report with `hledger -f file.journal balance`."
+        ],
+        "tips": [
+          {
+            "cmd": "hledger -f file.journal balance",
+            "desc": "Show the balance report"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "beancount",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Beancount",
+    "license": "GPL-2.0-only",
+    "url": "https://beancount.github.io/",
+    "tags": [
+      "Muhasebe",
+      "Python",
+      "Finans"
+    ],
+    "summary": {
+      "tr": "Python ile betiklenebilen düz metin çift kayıtlı muhasebe sistemi.",
+      "en": "A scriptable plain-text double-entry accounting system built with Python."
+    },
+    "description": {
+      "tr": "Beancount, işlemleri düz metin dosyasına kaydeder ve Python tabanlı sorgularla raporlar üretir. Girdi doğrulaması, fiyat verileri ve esnek raporlama sunar.",
+      "en": "Beancount stores transactions in plain text and generates reports via Python-based queries. It provides input validation, price data and flexible reporting."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install beancount",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://beancount.github.io/docs/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Hesap ve işlemleri `.beancount` dosyasına yazın.",
+          "`bean-check dosya.beancount` ile dosyayı doğrulayıp rapor üretin."
+        ],
+        "tips": [
+          {
+            "cmd": "bean-check dosya.beancount",
+            "desc": "Dosyayı doğrular"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Write accounts and transactions in a `.beancount` file.",
+          "Validate the file with `bean-check file.beancount` and generate reports."
+        ],
+        "tips": [
+          {
+            "cmd": "bean-check file.beancount",
+            "desc": "Validate the file"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ocrmypdf",
+    "categoryId": "office",
+    "subcategoryId": "pdf",
+    "name": "OCRmyPDF",
+    "license": "MPL-2.0",
+    "url": "https://ocrmypdf.readthedocs.io/",
+    "tags": [
+      "OCR",
+      "PDF",
+      "CLI"
+    ],
+    "summary": {
+      "tr": "Taranmış PDF dosyalarına aranabilir metin katmanı ekleyen komut satırı aracı.",
+      "en": "A command-line tool that adds a searchable text layer to scanned PDF files."
+    },
+    "description": {
+      "tr": "OCRmyPDF, Tesseract OCR motorunu kullanarak görüntü tabanlı PDF'leri aranabilir hale getirir. Sayfa yönünü düzeltir, maskelemeye yardımcı olur ve var olan metni korur.",
+      "en": "OCRmyPDF uses the Tesseract OCR engine to make image-based PDFs searchable. It can fix page orientation, help with redaction and preserve existing text."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install ocrmypdf",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://ocrmypdf.readthedocs.io/en/latest/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Taranmış PDF dosyası için `ocrmypdf giris.pdf cikis.pdf` komutunu çalıştırın.",
+          "Türkçe metin için `-l tur` seçeneğiyle dil modelini belirleyebilirsiniz."
+        ],
+        "tips": [
+          {
+            "cmd": "ocrmypdf --help",
+            "desc": "Seçenekleri gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run `ocrmypdf input.pdf output.pdf` for a scanned PDF.",
+          "Use `-l tur` to select the Turkish language model when needed."
+        ],
+        "tips": [
+          {
+            "cmd": "ocrmypdf --help",
+            "desc": "Show options"
+          }
+        ]
+      }
+    }
   }
 ]);

@@ -2779,5 +2779,453 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "mumble",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Mumble",
+    "license": "BSD-3-Clause",
+    "url": "https://www.mumble.info/",
+    "tags": [
+      "Sesli sohbet",
+      "VoIP",
+      "Düşük gecikme"
+    ],
+    "summary": {
+      "tr": "Oyunlar ve topluluklar için düşük gecikmeli açık kaynak sesli sohbet istemcisi.",
+      "en": "A low-latency open-source voice chat client for gaming and communities."
+    },
+    "description": {
+      "tr": "Mumble, Opus ses kodlaması üzerine kurulu düşük gecikmeli bir VoIP istemcisidir. Sunucu tabanlı kanal yapısı, konum tabanlı ses ve gelişmiş gürültü önleme sunar.",
+      "en": "Mumble is a low-latency VoIP client built on Opus audio coding. It offers server-based channels, positional audio and advanced noise suppression."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install mumble",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.mumble.info/documentation/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Sunucu adresini ve takma adınızı girip bağlanın.",
+          "Ses sihirbazını tamamlayıp bir kanala katılın."
+        ],
+        "tips": [
+          {
+            "cmd": "mumble",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Enter the server address and your nickname, then connect.",
+          "Complete the audio wizard and join a channel."
+        ],
+        "tips": [
+          {
+            "cmd": "mumble",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fluffychat",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "FluffyChat",
+    "license": "AGPL-3.0-only",
+    "url": "https://fluffychat.im/",
+    "tags": [
+      "Matrix",
+      "Mesajlaşma",
+      "E2EE"
+    ],
+    "summary": {
+      "tr": "Modern ve renkli arayüzlü, açık kaynak Matrix mesajlaşma istemcisi.",
+      "en": "An open-source Matrix messaging client with a modern and colourful interface."
+    },
+    "description": {
+      "tr": "FluffyChat; Matrix ağı üzerinden uçtan uca şifreli mesajlaşma, sesli ve görüntülü görüşme ve dosya paylaşımı sunar. Kendi barındırdığınız sunuculara da bağlanabilir.",
+      "en": "FluffyChat offers end-to-end encrypted messaging, voice and video calls and file sharing over the Matrix network. It can connect to self-hosted servers as well."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub im.fluffychat.Fluffychat",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://fluffychat.im/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve Matrix sunucusu adresini, kullanıcı adı ile parolayı girin.",
+          "Odalara katılın veya yeni bir sohbet başlatın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run im.fluffychat.Fluffychat",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and enter your Matrix server address, username and password.",
+          "Join rooms or start a new chat."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run im.fluffychat.Fluffychat",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cinny",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Cinny",
+    "license": "AGPL-3.0-only",
+    "url": "https://cinny.in/",
+    "tags": [
+      "Matrix",
+      "Sohbet",
+      "Sade arayüz"
+    ],
+    "summary": {
+      "tr": "Sade ve modern tasarıma sahip açık kaynak Matrix sohbet istemcisi.",
+      "en": "An open-source Matrix chat client with a clean and modern design."
+    },
+    "description": {
+      "tr": "Cinny; Matrix odaları, doğrudan mesajlar ve topluluklar için düzenli bir arayüz sunar. Uçtan uca şifreleme ve dosya paylaşımını destekler.",
+      "en": "Cinny offers an organised interface for Matrix rooms, direct messages and communities. It supports end-to-end encryption and file sharing."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub in.cinny.Cinny",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://cinny.in/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açıp Matrix sunucu adresinizle oturum açın.",
+          "Odaları keşfedin veya doğrudan mesaj başlatın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run in.cinny.Cinny",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and sign in with your Matrix server address.",
+          "Explore rooms or start a direct message."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run in.cinny.Cinny",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "webcord",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "WebCord",
+    "license": "MIT",
+    "url": "https://github.com/SpacingBat3/WebCord",
+    "tags": [
+      "Discord",
+      "Electron",
+      "Gizlilik"
+    ],
+    "summary": {
+      "tr": "Discord web arayüzünü masaüstü uygulaması deneyimi ve ek gizlilik ayarlarıyla saran istemci.",
+      "en": "A client that wraps the Discord web interface in a desktop experience with extra privacy options."
+    },
+    "description": {
+      "tr": "WebCord, Discord'un web sürümünü masaüstü bildirimleri, tepsi simgesi ve özelleştirilebilir gizlilik korumalarıyla çalıştırır. Açık kaynak ve hafif bir alternatiftir.",
+      "en": "WebCord runs the Discord web version with desktop notifications, a tray icon and customisable privacy protections. It is a lightweight open-source alternative."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.spacingbat3.webcord",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/SpacingBat3/WebCord",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve Discord hesabınızla giriş yapın.",
+          "Sunucu ve doğrudan mesajlarınızı masaüstü uygulaması gibi kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.spacingbat3.webcord",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and sign in with your Discord account.",
+          "Use your servers and direct messages as in a desktop app."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.spacingbat3.webcord",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fractal",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Fractal",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/World/fractal",
+    "tags": [
+      "Matrix",
+      "GNOME",
+      "GTK"
+    ],
+    "summary": {
+      "tr": "GNOME masaüstü için tasarlanmış Matrix grup sohbeti istemcisi.",
+      "en": "A Matrix group messaging client designed for the GNOME desktop."
+    },
+    "description": {
+      "tr": "Fractal, Matrix protokolü üzerinden şifreli oda sohbetleri, dosya paylaşımı ve bildirimler sunar. GTK arayüzüyle GNOME masaüstüne uyumludur.",
+      "en": "Fractal provides encrypted room chats, file sharing and notifications over the Matrix protocol. Its GTK interface fits the GNOME desktop."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Fractal",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/fractal",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve Matrix hesabınızla giriş yapın.",
+          "Odalarınızı ve doğrudan mesajlarınızı listeleyip sohbet edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Fractal",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and sign in with your Matrix account.",
+          "Browse your rooms and direct messages and start chatting."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Fractal",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "liferea",
+    "categoryId": "internet",
+    "subcategoryId": "torrent-rss",
+    "name": "Liferea",
+    "license": "GPL-2.0-or-later",
+    "url": "https://liferea.sourceforge.io/",
+    "tags": [
+      "RSS",
+      "Atom",
+      "Haber"
+    ],
+    "summary": {
+      "tr": "GTK tabanlı, çevrimdışı okuma destekli masaüstü RSS/Atom besleme okuyucusu.",
+      "en": "A GTK-based desktop RSS/Atom feed reader with offline reading support."
+    },
+    "description": {
+      "tr": "Liferea; haber beslemelerini klasörlerde düzenlemenizi, okunmamışları takip etmenizi ve çevrimdışı okumanızı sağlar. Eklentilerle ek hizmetlere bağlanabilir.",
+      "en": "Liferea lets you organise news feeds in folders, track unread items and read offline. Plugins connect it to additional services."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install liferea",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://liferea.sourceforge.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve Feed > New Feed ile bir RSS adresi ekleyin.",
+          "Akışları klasörlerde düzenleyip okunmamışları takip edin."
+        ],
+        "tips": [
+          {
+            "cmd": "liferea",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and add an RSS address with Feed > New Feed.",
+          "Organise feeds in folders and follow unread items."
+        ],
+        "tips": [
+          {
+            "cmd": "liferea",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "akregator",
+    "categoryId": "internet",
+    "subcategoryId": "torrent-rss",
+    "name": "Akregator",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/akregator/",
+    "tags": [
+      "RSS",
+      "KDE",
+      "Haber akışı"
+    ],
+    "summary": {
+      "tr": "KDE için sekmeli ve bildirim destekli RSS besleme okuyucusu.",
+      "en": "The KDE RSS feed reader with tabs and notification support."
+    },
+    "description": {
+      "tr": "Akregator; RSS ve Atom akışlarını klasörlerde toplar, sekmelerde açar ve yeni içerikler için bildirim gösterebilir. KDE PIM ekosistemiyle entegre çalışır.",
+      "en": "Akregator collects RSS and Atom feeds in folders, opens them in tabs and can notify about new content. It integrates with the KDE PIM ecosystem."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install akregator",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/stable5/en/kdepim/akregator/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve Feed > Add Feed ile akış adresi ekleyin.",
+          "Klasörler oluşturup makaleleri okundu olarak işaretleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "akregator",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and add a feed address with Feed > Add Feed.",
+          "Create folders and mark articles as read."
+        ],
+        "tips": [
+          {
+            "cmd": "akregator",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "nicotine-plus",
+    "categoryId": "internet",
+    "subcategoryId": "torrent-rss",
+    "name": "Nicotine+",
+    "license": "GPL-3.0-or-later",
+    "url": "https://nicotine-plus.org/",
+    "tags": [
+      "Soulseek",
+      "P2P",
+      "Müzik"
+    ],
+    "summary": {
+      "tr": "Soulseek ağına bağlanan açık kaynak masaüstü P2P dosya paylaşım istemcisi.",
+      "en": "An open-source desktop P2P file-sharing client that connects to the Soulseek network."
+    },
+    "description": {
+      "tr": "Nicotine+, Soulseek ağı üzerinde müzik ve dosya aramayı, indirme kuyruklarını ve arkadaş listelerini yönetir. Sohbet odaları ve paylaşım kuralları sunar.",
+      "en": "Nicotine+ searches for music and files on the Soulseek network and manages download queues and buddy lists. It includes chat rooms and sharing rules."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install nicotine",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://nicotine-plus.org/doc/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın, kullanıcı adı ve parola belirleyerek giriş yapın.",
+          "Arama sekmesinden paylaşılan dosyaları arayıp indirme kuyruğuna ekleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "nicotine",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and sign in by choosing a username and password.",
+          "Search shared files from the Search tab and add them to the download queue."
+        ],
+        "tips": [
+          {
+            "cmd": "nicotine",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
   }
 ]);

@@ -2173,5 +2173,397 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "prusa-slicer",
+    "categoryId": "graphics3d",
+    "subcategoryId": "modeling",
+    "name": "PrusaSlicer",
+    "license": "AGPL-3.0-only",
+    "url": "https://www.prusa3d.com/page/prusaslicer_424/",
+    "tags": [
+      "3B baskı",
+      "Dilimleyici",
+      "G-code"
+    ],
+    "summary": {
+      "tr": "3B modelleri yazıcınız için katmanlı G-code'a dönüştüren açık kaynak dilimleyici.",
+      "en": "An open-source slicer that converts 3D models into layered G-code for your printer."
+    },
+    "description": {
+      "tr": "PrusaSlicer; destek yapıları, dolgu desenleri, hız ve sıcaklık profilleriyle 3B baskı öncesi dilimleme yapar. Prusa ve diğer birçok yazıcı için profiller içerir.",
+      "en": "PrusaSlicer prepares 3D prints with supports, infill patterns, speed and temperature profiles. It includes profiles for Prusa and many other printers."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install prusa-slicer",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.prusa3d.com/category/prusaslicer_204/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve bir STL/3MF modeli içe aktarın.",
+          "Yazıcı ve malzeme profilini seçip dilimleyerek G-code dosyasını dışa aktarın."
+        ],
+        "tips": [
+          {
+            "cmd": "prusa-slicer",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and import an STL/3MF model.",
+          "Choose the printer and material profile, slice the model and export the G-code file."
+        ],
+        "tips": [
+          {
+            "cmd": "prusa-slicer",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cura",
+    "categoryId": "graphics3d",
+    "subcategoryId": "modeling",
+    "name": "Ultimaker Cura",
+    "license": "AGPL-3.0-only",
+    "url": "https://ultimaker.com/software/ultimaker-cura",
+    "tags": [
+      "3B baskı",
+      "Dilimleyici",
+      "G-code"
+    ],
+    "summary": {
+      "tr": "Yeni başlayanlardan profesyonellere hitap eden popüler açık kaynak 3B baskı dilimleyicisi.",
+      "en": "A popular open-source 3D printing slicer for beginners and professionals alike."
+    },
+    "description": {
+      "tr": "Ultimaker Cura; geniş yazıcı profili kütüphanesi, eklenti desteği ve ayrıntılı baskı ayarlarıyla modelleri G-code'a dönüştürür. Katman önizlemesi baskı öncesi hataları görmeyi sağlar.",
+      "en": "Ultimaker Cura converts models to G-code with a large printer profile library, plugin support and detailed print settings. Layer preview helps catch issues before printing."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install cura",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://support.ultimaker.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın, yazıcınızı ekleyin ve model dosyanızı içe aktarın.",
+          "Dilimleme ayarlarını seçip önizlemeyi kontrol ettikten sonra G-code dosyasını kaydedin."
+        ],
+        "tips": [
+          {
+            "cmd": "cura",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app, add your printer and import your model file.",
+          "Choose slicing settings, review the preview and save the G-code file."
+        ],
+        "tips": [
+          {
+            "cmd": "cura",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "orcaslicer",
+    "categoryId": "graphics3d",
+    "subcategoryId": "modeling",
+    "name": "OrcaSlicer",
+    "license": "AGPL-3.0-only",
+    "url": "https://www.orcaslicer.com/",
+    "tags": [
+      "3B baskı",
+      "Dilimleyici",
+      "Bambu"
+    ],
+    "summary": {
+      "tr": "Bambu Lab ve birçok yazıcı için gelişmiş kalibrasyon ve dilimleme sunan açık kaynak dilimleyici.",
+      "en": "An open-source slicer with advanced calibration and slicing for Bambu Lab and many printers."
+    },
+    "description": {
+      "tr": "OrcaSlicer; kalibrasyon araçları, dalga dolgu desenleri, çok malzemeli baskı desteği ve ayrıntılı önizleme sunar. PrusaSlicer tabanlı gelişmiş bir dilimleyicidir.",
+      "en": "OrcaSlicer offers calibration tools, wave infill patterns, multi-material printing support and detailed previews. It is an advanced slicer based on PrusaSlicer."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.orcaslicer.OrcaSlicer",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.orcaslicer.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın, yazıcı profilinizi seçin ve modeli içe aktarın.",
+          "Dilimleme sonrası katman önizlemesini inceleyip G-code dosyasını dışa aktarın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.orcaslicer.OrcaSlicer",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app, choose your printer profile and import the model.",
+          "Review the layer preview after slicing and export the G-code file."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.orcaslicer.OrcaSlicer",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "openfoam",
+    "categoryId": "graphics3d",
+    "subcategoryId": "visualization",
+    "name": "OpenFOAM",
+    "license": "GPL-3.0-or-later",
+    "url": "https://www.openfoam.com/",
+    "tags": [
+      "HAD",
+      "Simülasyon",
+      "Mühendislik"
+    ],
+    "summary": {
+      "tr": "Akışkanlar mekaniği ve ısı transferi benzetimleri için açık kaynak hesaplamalı akışkanlar dinamiği araç seti.",
+      "en": "An open-source computational fluid dynamics toolkit for fluid flow and heat transfer simulations."
+    },
+    "description": {
+      "tr": "OpenFOAM; çözücüler, ön işleme araçları ve ağ oluşturucularla mühendislik benzetimleri yapmanızı sağlar. Metin tabanlı vaka dosyalarıyla süreçlerin tamamı betiklenebilir.",
+      "en": "OpenFOAM provides solvers, pre-processing utilities and meshing tools for engineering simulations. Fully scriptable text-based case files make the workflow reproducible."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install openfoam",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://www.openfoam.com/documentation/guides/latest/doc/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Bir örnek vaka dizinini kendi çalışma alanınıza kopyalayın.",
+          "`blockMesh` ile ağı oluşturup uygun çözücüyü çalıştırın."
+        ],
+        "tips": [
+          {
+            "cmd": "blockMesh -help",
+            "desc": "Ağ oluşturucu seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Copy a sample case directory into your workspace.",
+          "Generate the mesh with `blockMesh` and run the appropriate solver."
+        ],
+        "tips": [
+          {
+            "cmd": "blockMesh -help",
+            "desc": "Show mesh generator options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "colmap",
+    "categoryId": "graphics3d",
+    "subcategoryId": "visualization",
+    "name": "COLMAP",
+    "license": "BSD-3-Clause",
+    "url": "https://colmap.github.io/",
+    "tags": [
+      "Fotogrametri",
+      "3B",
+      "SfM"
+    ],
+    "summary": {
+      "tr": "Çok sayıda fotoğraftan 3B yapı ve kamera konumu çıkaran fotogrametri aracı.",
+      "en": "A photogrammetry tool that reconstructs 3D structure and camera poses from multiple photos."
+    },
+    "description": {
+      "tr": "COLMAP; görüntü eşleştirme, seyrek ve yoğun yeniden yapılandırma ile doku kaplama özellikleri sunar. Grafik arayüzü ve komut satırı araçları içerir.",
+      "en": "COLMAP provides image matching, sparse and dense reconstruction and texture mapping. It includes both a graphical interface and command-line tools."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install colmap",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://colmap.github.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın, yeni proje oluşturun ve görsel klasörünü ekleyin.",
+          "Özellik çıkarımı, eşleştirme ve yeniden yapılandırma adımlarını sırayla çalıştırın."
+        ],
+        "tips": [
+          {
+            "cmd": "colmap gui",
+            "desc": "Grafik arayüzü başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app, create a new project and add the image folder.",
+          "Run feature extraction, matching and reconstruction steps in order."
+        ],
+        "tips": [
+          {
+            "cmd": "colmap gui",
+            "desc": "Start the graphical interface"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "povray",
+    "categoryId": "graphics3d",
+    "subcategoryId": "modeling",
+    "name": "POV-Ray",
+    "license": "AGPL-3.0-only",
+    "url": "https://www.povray.org/",
+    "tags": [
+      "Işın izleme",
+      "Render",
+      "Sahne"
+    ],
+    "summary": {
+      "tr": "Metin tabanlı sahne tanımlarıyla yüksek kaliteli ışın izlemeli görüntüler üreten render motoru.",
+      "en": "A ray-tracing renderer that produces high-quality images from text-based scene descriptions."
+    },
+    "description": {
+      "tr": "POV-Ray; ışık, malzeme, kamera ve cisimleri betik dosyasında tanımlayarak fotogerçekçi görüntüler oluşturur. Yıllardır kullanılan köklü açık kaynak render aracıdır.",
+      "en": "POV-Ray creates photorealistic images by describing lights, materials, cameras and objects in script files. It is a long-established open-source renderer."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install povray",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://wiki.povray.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Sahnenizi `.pov` uzantılı bir metin dosyasına yazın.",
+          "`povray sahne.pov` komutuyla görüntüyü oluşturun."
+        ],
+        "tips": [
+          {
+            "cmd": "povray +Isahne.pov +Ocikti.png",
+            "desc": "Sahneyi PNG olarak işler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Write your scene in a `.pov` text file.",
+          "Render the image with `povray scene.pov`."
+        ],
+        "tips": [
+          {
+            "cmd": "povray +Iscene.pov +Ooutput.png",
+            "desc": "Render the scene as PNG"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tiled",
+    "categoryId": "graphics3d",
+    "subcategoryId": "modeling",
+    "name": "Tiled",
+    "license": "GPL-2.0-or-later",
+    "url": "https://www.mapeditor.org/",
+    "tags": [
+      "2B harita",
+      "Oyun geliştirme",
+      "Tilemap"
+    ],
+    "summary": {
+      "tr": "Oyun geliştirme için 2B döşeme haritaları oluşturan esnek harita editörü.",
+      "en": "A flexible map editor for creating 2D tile maps for game development."
+    },
+    "description": {
+      "tr": "Tiled; döşeme katmanları, nesne katmanları, kutucuk kümeleri ve özel özelliklerle 2B haritalar tasarlamanızı sağlar. TMX/JSON biçimleri birçok oyun motoru tarafından desteklenir.",
+      "en": "Tiled lets you design 2D maps with tile layers, object layers, tilesets and custom properties. Its TMX/JSON formats are supported by many game engines."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install tiled",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://doc.mapeditor.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve yeni bir harita oluşturun.",
+          "Döşeme kümelerini içe aktarıp katmanlara resim ve nesne yerleştirin."
+        ],
+        "tips": [
+          {
+            "cmd": "tiled",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and create a new map.",
+          "Import tilesets and place tiles and objects on layers."
+        ],
+        "tips": [
+          {
+            "cmd": "tiled",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
   }
 ]);

@@ -1619,5 +1619,397 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "libvirt",
+    "categoryId": "virtualization",
+    "subcategoryId": "hypervisors",
+    "name": "libvirt",
+    "license": "LGPL-2.1-or-later",
+    "url": "https://libvirt.org/",
+    "tags": [
+      "Sanallaştırma",
+      "KVM",
+      "API"
+    ],
+    "summary": {
+      "tr": "KVM, QEMU ve diğer hipervizörleri yönetmek için açık kaynak sanallaştırma API'si ve araçları.",
+      "en": "An open-source virtualisation API and toolset for managing KVM, QEMU and other hypervisors."
+    },
+    "description": {
+      "tr": "libvirt; sanal makineler, depolama havuzları ve ağları tek bir API üzerinden yönetir. `virsh` komut satırı aracı ve birçok grafik istemci libvirt üzerinde çalışır.",
+      "en": "libvirt manages virtual machines, storage pools and networks through a single API. The `virsh` command-line tool and many graphical clients work on top of libvirt."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install libvirt-daemon-system libvirt-clients",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://libvirt.org/docs.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`sudo systemctl enable --now libvirtd` komutuyla arka plan servisini başlatın.",
+          "`virsh list --all` ile sanal makineleri listeleyip `virsh start` ile başlatın."
+        ],
+        "tips": [
+          {
+            "cmd": "virsh list --all",
+            "desc": "Tüm sanal makineleri listeler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the background service with `sudo systemctl enable --now libvirtd`.",
+          "List virtual machines with `virsh list --all` and start one with `virsh start`."
+        ],
+        "tips": [
+          {
+            "cmd": "virsh list --all",
+            "desc": "List all virtual machines"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lxd",
+    "categoryId": "virtualization",
+    "subcategoryId": "containers",
+    "name": "LXD",
+    "license": "Apache-2.0",
+    "url": "https://canonical.com/lxd",
+    "tags": [
+      "Konteyner",
+      "Sistem konteyneri",
+      "Bulut"
+    ],
+    "summary": {
+      "tr": "Tam işletim sistemi konteynerleri ve sanal makineler yöneten sistem konteyner yöneticisi.",
+      "en": "A system container manager for full operating system containers and virtual machines."
+    },
+    "description": {
+      "tr": "LXD; hafif sistem konteynerleri ve KVM tabanlı sanal makineler çalıştırır. REST API'si, kümeler arası taşıma ve profil tabanlı kaynak sınırlaması sunar.",
+      "en": "LXD runs lightweight system containers and KVM-based virtual machines. It offers a REST API, cluster migration and profile-based resource limits."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install lxd",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://documentation.ubuntu.com/lxd/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`sudo lxd init` komutuyla başlangıç yapılandırmasını tamamlayın.",
+          "`lxc launch ubuntu:24.04 ilk-konteyner` gibi bir komutla konteyner oluşturun."
+        ],
+        "tips": [
+          {
+            "cmd": "lxc list",
+            "desc": "Konteynerleri ve makineleri listeler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Complete the initial configuration with `sudo lxd init`.",
+          "Create a container with a command such as `lxc launch ubuntu:24.04 first-container`."
+        ],
+        "tips": [
+          {
+            "cmd": "lxc list",
+            "desc": "List containers and virtual machines"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "navidrome",
+    "categoryId": "virtualization",
+    "subcategoryId": "cloud",
+    "name": "Navidrome",
+    "license": "GPL-3.0-or-later",
+    "url": "https://www.navidrome.org/",
+    "tags": [
+      "Müzik sunucusu",
+      "Subsonic",
+      "Kendi sunucun"
+    ],
+    "summary": {
+      "tr": "Kendi müzik arşivinizi tarayıp web ve mobil istemcilere yayınlayan açık kaynak sunucu.",
+      "en": "An open-source music server that indexes your library and streams it to web and mobile clients."
+    },
+    "description": {
+      "tr": "Navidrome; müzik klasörünüzü tarayarak Subsonic uyumlu API sunar ve tarayıcıdan çalabilir. Kapak resimleri, çalma listeleri ve çok kullanıcılı erişim destekler.",
+      "en": "Navidrome indexes your music folder, exposes a Subsonic-compatible API and plays in the browser. It supports cover art, playlists and multi-user access."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name navidrome -p 4533:4533 -v /path/to/music:/music:ro -v /path/to/data:/data deluan/navidrome:latest",
+        "hint": "docker"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://www.navidrome.org/docs/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Docker komutundaki müzik ve veri yollarını kendi klasörlerinizle değiştirin.",
+          "Tarayıcıdan http://localhost:4533 adresini açıp yönetici hesabı oluşturun."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs navidrome",
+            "desc": "Sunucu günlüklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Replace the music and data paths in the Docker command with your own folders.",
+          "Open http://localhost:4533 in a browser and create the administrator account."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs navidrome",
+            "desc": "Show server logs"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "calibre-web",
+    "categoryId": "virtualization",
+    "subcategoryId": "cloud",
+    "name": "Calibre-Web",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/janeczku/calibre-web",
+    "tags": [
+      "E-kitap",
+      "Kütüphane",
+      "Kendi sunucun"
+    ],
+    "summary": {
+      "tr": "Calibre kütüphanenizi web üzerinden taramaya ve okumaya açan açık kaynak sunucu.",
+      "en": "An open-source server that exposes your Calibre library for browsing and reading on the web."
+    },
+    "description": {
+      "tr": "Calibre-Web; mevcut Calibre veritabanınızı kullanarak kitap listeleme, indirme ve tarayıcıda okuma sunar. Kullanıcı hesapları ve raf yönetimi içerir.",
+      "en": "Calibre-Web uses your existing Calibre database to provide book browsing, downloads and in-browser reading. It includes user accounts and shelf management."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name calibre-web -p 8083:8083 -e PUID=1000 -e PGID=1000 -e TZ=Europe/Istanbul -v /path/to/config:/config -v /path/to/books:/books linuxserver/calibre-web",
+        "hint": "docker"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://github.com/janeczku/calibre-web/wiki",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Docker komutundaki yapılandırma ve kitap yollarını kendi klasörlerinizle değiştirin.",
+          "Tarayıcıdan http://localhost:8083 adresini açıp ilk kurulumu tamamlayın."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs calibre-web",
+            "desc": "Sunucu günlüklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Replace the config and books paths in the Docker command with your own folders.",
+          "Open http://localhost:8083 in a browser and complete the first-run setup."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs calibre-web",
+            "desc": "Show server logs"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "watchtower",
+    "categoryId": "virtualization",
+    "subcategoryId": "containers",
+    "name": "Watchtower",
+    "license": "Apache-2.0",
+    "url": "https://containrrr.dev/watchtower/",
+    "tags": [
+      "Docker",
+      "Otomatik güncelleme",
+      "Konteyner"
+    ],
+    "summary": {
+      "tr": "Çalışan Docker konteynerlerini yeni imajlar çıktığında otomatik güncelleyen yardımcı.",
+      "en": "A helper that automatically updates running Docker containers when new images are released."
+    },
+    "description": {
+      "tr": "Watchtower, Docker API'sini izleyerek güncellenmiş imajları algılar ve konteynerleri aynı yapılandırmayla yeniden başlatır. Zamanlayıcı ve seçici etiket filtreleri destekler.",
+      "en": "Watchtower monitors the Docker API, detects updated images and restarts containers with the same configuration. It supports schedules and label-based selection."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name watchtower -v /var/run/docker.sock:/var/run/docker.sock containrrr/watchtower",
+        "hint": "docker"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://containrrr.dev/watchtower/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Docker komutunu çalıştırarak Watchtower'ı başlatın.",
+          "Güncelleme aralığını değiştirmek için `--interval` seçeneğini saniye cinsinden ekleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs watchtower",
+            "desc": "Güncelleme günlüklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run the Docker command to start Watchtower.",
+          "Add the `--interval` option in seconds to change the update schedule."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs watchtower",
+            "desc": "Show update logs"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "headlamp",
+    "categoryId": "virtualization",
+    "subcategoryId": "containers",
+    "name": "Headlamp",
+    "license": "Apache-2.0",
+    "url": "https://headlamp.dev/",
+    "tags": [
+      "Kubernetes",
+      "Arayüz",
+      "Küme"
+    ],
+    "summary": {
+      "tr": "Kubernetes kümelerini görsel olarak incelemek ve yönetmek için genişletilebilir arayüz.",
+      "en": "An extensible interface for inspecting and managing Kubernetes clusters visually."
+    },
+    "description": {
+      "tr": "Headlamp; kaynakları listelemek, günlükleri okumak ve nesneleri düzenlemek için modern bir Kubernetes arayüzü sunar. Eklentilerle genişletilebilir ve birden fazla kümeye bağlanabilir.",
+      "en": "Headlamp provides a modern Kubernetes interface for listing resources, reading logs and editing objects. It is extensible with plugins and can connect to multiple clusters."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.kinvolk.Headlamp",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://headlamp.dev/docs/latest/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve kubeconfig dosyanızı ekleyerek kümeye bağlanın.",
+          "Kaynak ağacından iş yüklerini, pod'ları ve günlükleri inceleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.kinvolk.Headlamp",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and add your kubeconfig file to connect to a cluster.",
+          "Inspect workloads, pods and logs from the resource tree."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.kinvolk.Headlamp",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "owncloud",
+    "categoryId": "virtualization",
+    "subcategoryId": "cloud",
+    "name": "ownCloud",
+    "license": "AGPL-3.0-or-later",
+    "url": "https://owncloud.com/",
+    "tags": [
+      "Dosya paylaşımı",
+      "Bulut",
+      "Kendi sunucun"
+    ],
+    "summary": {
+      "tr": "Kendi sunucunuzda dosya depolama, eşitleme ve paylaşım sunan açık kaynak bulut platformu.",
+      "en": "An open-source cloud platform for file storage, sync and sharing on your own server."
+    },
+    "description": {
+      "tr": "ownCloud; web arayüzü ve masaüstü/mobil istemcilerle dosya eşitleme, paylaşımlar ve sürüm geçmişi sunar. Kendi donanımınızda çalışan özel bulut oluşturur.",
+      "en": "ownCloud provides file sync, sharing and version history through its web interface and desktop/mobile clients. It creates a private cloud on your own hardware."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name owncloud -p 8080:8080 -e OWNCLOUD_DOMAIN=localhost:8080 -v owncloud_files:/mnt/data owncloud/server",
+        "hint": "docker"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://doc.owncloud.com/server/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Docker komutunu çalıştırın ve `OWNCLOUD_DOMAIN` değerini erişim adresinize göre ayarlayın.",
+          "Tarayıcıdan http://localhost:8080 adresini açıp yönetici hesabını oluşturun."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs owncloud",
+            "desc": "Sunucu günlüklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run the Docker command and adjust `OWNCLOUD_DOMAIN` to your access address.",
+          "Open http://localhost:8080 in a browser and create the administrator account."
+        ],
+        "tips": [
+          {
+            "cmd": "docker logs owncloud",
+            "desc": "Show server logs"
+          }
+        ]
+      }
+    }
   }
 ]);

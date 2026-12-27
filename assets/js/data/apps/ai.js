@@ -2074,5 +2074,463 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "aider",
+    "categoryId": "ai",
+    "subcategoryId": "ml-tooling",
+    "name": "Aider",
+    "license": "Apache-2.0",
+    "url": "https://aider.chat/",
+    "tags": [
+      "AI kodlama",
+      "CLI",
+      "LLM"
+    ],
+    "summary": {
+      "tr": "Birçok LLM desteği ve otomatik Git commit'leriyle terminalde yapay zekâ destekli eşli programlama.",
+      "en": "AI pair programming in your terminal with support for many LLMs and automatic Git commits."
+    },
+    "description": {
+      "tr": "Aider, kod tabanınızı okuyup doğrudan dosyalarda değişiklik yapabilen terminal tabanlı bir kodlama asistanıdır. Yapılan her değişikliği Git ile izler ve açıklayıcı commit mesajları oluşturur.",
+      "en": "Aider is a terminal-based coding assistant that reads your codebase and edits files directly. It tracks every change with Git and writes descriptive commit messages."
+    },
+    "install": [
+      {
+        "label": "PyPI (pip)",
+        "cmd": "python3 -m pip install --user aider-chat",
+        "hint": "pip"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://aider.chat/docs/usage.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Projenizin kök dizininde `aider` komutunu çalıştırın.",
+          "İlk çalıştırmada kullanmak istediğiniz model sağlayıcısını ve API anahtarını yapılandırın.",
+          "Değiştirmek istediğiniz dosyaları sohbette belirtin; Aider düzenlemeleri uygular ve Git'e commit eder."
+        ],
+        "tips": [
+          {
+            "cmd": "/help",
+            "desc": "Oturum içi komutları listeler"
+          },
+          {
+            "cmd": "aider --help",
+            "desc": "Komut satırı seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run `aider` in the root directory of your project.",
+          "Configure your model provider and API key on first launch.",
+          "Mention the files you want to change in the chat; Aider applies the edits and commits them to Git."
+        ],
+        "tips": [
+          {
+            "cmd": "/help",
+            "desc": "List in-session commands"
+          },
+          {
+            "cmd": "aider --help",
+            "desc": "Show command-line options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "open-interpreter",
+    "categoryId": "ai",
+    "subcategoryId": "chat-ui",
+    "name": "Open Interpreter",
+    "license": "Apache-2.0",
+    "url": "https://openinterpreter.com/",
+    "tags": [
+      "Doğal dil",
+      "Kod çalıştırma",
+      "CLI"
+    ],
+    "summary": {
+      "tr": "Bilgisayarınızda doğal dille kod yazıp çalıştırmanızı sağlayan açık kaynak ajan.",
+      "en": "An open-source agent that lets you write and run code on your computer using natural language."
+    },
+    "description": {
+      "tr": "Open Interpreter, doğal dil isteklerini yerel olarak Python, JavaScript ve kabuk komutlarına dönüştürür. Çalıştırmadan önce onay ister ve çıktıları sohbet içinde gösterir.",
+      "en": "Open Interpreter turns natural-language requests into local Python, JavaScript and shell commands. It asks for confirmation before execution and shows results in the chat."
+    },
+    "install": [
+      {
+        "label": "PyPI (pip)",
+        "cmd": "python3 -m pip install --user open-interpreter",
+        "hint": "pip"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://docs.openinterpreter.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Terminalde `interpreter` komutunu çalıştırarak sohbeti başlatın.",
+          "Yapmak istediğiniz işi doğal dille yazın; komutlar çalıştırılmadan önce onayınızı ister."
+        ],
+        "tips": [
+          {
+            "cmd": "interpreter --help",
+            "desc": "Kullanılabilir seçenekleri gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run `interpreter` in a terminal to start the chat.",
+          "Describe the task in natural language; commands ask for your confirmation before running."
+        ],
+        "tips": [
+          {
+            "cmd": "interpreter --help",
+            "desc": "Show available options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "faster-whisper",
+    "categoryId": "ai",
+    "subcategoryId": "ml-tooling",
+    "name": "faster-whisper",
+    "license": "MIT",
+    "url": "https://github.com/SYSTRAN/faster-whisper",
+    "tags": [
+      "Konuşma tanıma",
+      "Whisper",
+      "Python"
+    ],
+    "summary": {
+      "tr": "Whisper modellerini CTranslate2 ile çok daha hızlı ve az bellek kullanarak çalıştıran kütüphane.",
+      "en": "A library that runs Whisper models much faster and with less memory using CTranslate2."
+    },
+    "description": {
+      "tr": "faster-whisper, OpenAI Whisper modellerini CTranslate2 motoruyla çalıştırarak ses dosyalarını CPU veya GPU üzerinde hızlıca yazıya döker. Python API'si ve komut satırı aracı sunar.",
+      "en": "faster-whisper transcribes audio on CPU or GPU by running OpenAI Whisper models through the CTranslate2 engine. It provides a Python API and a command-line tool."
+    },
+    "install": [
+      {
+        "label": "PyPI (pip)",
+        "cmd": "python3 -m pip install --user faster-whisper",
+        "hint": "pip"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/SYSTRAN/faster-whisper",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kurulumdan sonra Python betiğinizde `from faster_whisper import WhisperModel` ile kütüphaneyi içe aktarın.",
+          "Modeli `WhisperModel(\"base\")` gibi bir adla yükleyip `transcribe()` ile ses dosyasını yazıya dökün."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 -c \"from faster_whisper import WhisperModel\"",
+            "desc": "Kurulumu doğrular"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Import the library in your Python script with `from faster_whisper import WhisperModel`.",
+          "Load a model such as `WhisperModel(\"base\")` and transcribe an audio file with `transcribe()`."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 -c \"from faster_whisper import WhisperModel\"",
+            "desc": "Verify the installation"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "piper-tts",
+    "categoryId": "ai",
+    "subcategoryId": "ml-tooling",
+    "name": "Piper TTS",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/OHF-Voice/piper1-gpl",
+    "tags": [
+      "Metin okuma",
+      "TTS",
+      "Yerel"
+    ],
+    "summary": {
+      "tr": "Yerel olarak hızlı ve doğal konuşma üreten açık kaynak metin-konuşma motoru.",
+      "en": "A fast, local open-source text-to-speech engine that produces natural-sounding speech."
+    },
+    "description": {
+      "tr": "Piper, ONNX biçimindeki hafif ses modelleriyle çevrimdışı çalışan bir metin-konuşma sistemidir. Komut satırından metni WAV dosyasına dönüştürebilir ve diğer uygulamalara entegre edilebilir.",
+      "en": "Piper is an offline text-to-speech system that uses lightweight ONNX voice models. It converts text to WAV files from the command line and can be integrated into other applications."
+    },
+    "install": [
+      {
+        "label": "PyPI (pip)",
+        "cmd": "python3 -m pip install --user piper-tts",
+        "hint": "pip"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/OHF-Voice/piper1-gpl",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Bir ses modeli (.onnx ve .onnx.json dosyaları) indirin.",
+          "`echo \"Merhaba\" | piper --model model.onnx --output_file cikti.wav` komutuyla metni sese dönüştürün."
+        ],
+        "tips": [
+          {
+            "cmd": "piper --help",
+            "desc": "Komut satırı seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Download a voice model (.onnx and .onnx.json files).",
+          "Convert text to speech with `echo \"Hello\" | piper --model model.onnx --output_file output.wav`."
+        ],
+        "tips": [
+          {
+            "cmd": "piper --help",
+            "desc": "Show command-line options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pytorch",
+    "categoryId": "ai",
+    "subcategoryId": "ml-tooling",
+    "name": "PyTorch",
+    "license": "BSD-3-Clause",
+    "url": "https://pytorch.org/",
+    "tags": [
+      "Derin öğrenme",
+      "Python",
+      "GPU"
+    ],
+    "summary": {
+      "tr": "Araştırma ve üretimde yaygın kullanılan açık kaynak derin öğrenme çerçevesi.",
+      "en": "An open-source deep learning framework widely used in research and production."
+    },
+    "description": {
+      "tr": "PyTorch, dinamik hesaplama grafikleri ve GPU hızlandırma sunan kapsamlı bir makine öğrenmesi kütüphanesidir. Sinir ağı geliştirme, eğitim ve dağıtım araçlarını tek ekosistemde toplar.",
+      "en": "PyTorch is a comprehensive machine learning library with dynamic computation graphs and GPU acceleration. It brings neural network development, training and deployment tools into one ecosystem."
+    },
+    "install": [
+      {
+        "label": "PyPI (pip)",
+        "cmd": "python3 -m pip install --user torch",
+        "hint": "pip"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://pytorch.org/docs/stable/index.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kurulumdan sonra Python ortamınızda `import torch` ile kütüphaneyi içe aktarın.",
+          "Model ve tensörlerinizi `torch.device(\"cuda\")` veya `torch.device(\"cpu\")` üzerinde çalıştırın."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 -c \"import torch; print(torch.__version__)\"",
+            "desc": "Kurulu sürümü doğrular"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Import the library in your Python environment with `import torch`.",
+          "Run models and tensors on `torch.device(\"cuda\")` or `torch.device(\"cpu\")`."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 -c \"import torch; print(torch.__version__)\"",
+            "desc": "Verify the installed version"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "scikit-learn",
+    "categoryId": "ai",
+    "subcategoryId": "ml-tooling",
+    "name": "scikit-learn",
+    "license": "BSD-3-Clause",
+    "url": "https://scikit-learn.org/",
+    "tags": [
+      "Makine öğrenmesi",
+      "Python",
+      "Veri bilimi"
+    ],
+    "summary": {
+      "tr": "Sınıflandırma, regresyon, kümeleme ve veri ön işleme için klasik makine öğrenmesi kütüphanesi.",
+      "en": "A classic machine learning library for classification, regression, clustering and preprocessing."
+    },
+    "description": {
+      "tr": "scikit-learn, NumPy ve SciPy üzerine kurulu tutarlı API'lerle sınıflandırma, regresyon, kümeleme, boyut indirgeme ve model değerlendirme araçları sunar.",
+      "en": "Built on NumPy and SciPy, scikit-learn offers consistent APIs for classification, regression, clustering, dimensionality reduction and model evaluation."
+    },
+    "install": [
+      {
+        "label": "PyPI (pip)",
+        "cmd": "python3 -m pip install --user scikit-learn",
+        "hint": "pip"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://scikit-learn.org/stable/user_guide.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Python ortamınızda `from sklearn import datasets` gibi içe aktarmalarla kullanmaya başlayın.",
+          "Veri kümenizi `fit()` ile eğitin ve `predict()` ile tahminler alın."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 -c \"import sklearn; print(sklearn.__version__)\"",
+            "desc": "Kurulu sürümü doğrular"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start using it in Python with imports such as `from sklearn import datasets`.",
+          "Train on your dataset with `fit()` and get predictions with `predict()`."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 -c \"import sklearn; print(sklearn.__version__)\"",
+            "desc": "Verify the installed version"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "langchain",
+    "categoryId": "ai",
+    "subcategoryId": "ml-tooling",
+    "name": "LangChain",
+    "license": "MIT",
+    "url": "https://www.langchain.com/",
+    "tags": [
+      "LLM",
+      "Ajanlar",
+      "Python"
+    ],
+    "summary": {
+      "tr": "Dil modellerini araçlara, veri kaynaklarına ve bellek katmanlarına bağlayan geliştirme çerçevesi.",
+      "en": "A development framework for connecting language models to tools, data sources and memory."
+    },
+    "description": {
+      "tr": "LangChain, LLM tabanlı uygulamalar oluşturmak için zincirler, ajanlar, belge yükleyicileri ve vektör deposu entegrasyonları sunar. RAG ve sohbet botu gibi akışları standart bileşenlerle kurmayı kolaylaştırır.",
+      "en": "LangChain provides chains, agents, document loaders and vector store integrations for building LLM-powered applications. It makes RAG and chatbot workflows easier to assemble from standard components."
+    },
+    "install": [
+      {
+        "label": "PyPI (pip)",
+        "cmd": "python3 -m pip install --user langchain",
+        "hint": "pip"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://python.langchain.com/docs/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Python betiğinizde `from langchain_core.prompts import ChatPromptTemplate` gibi bileşenleri içe aktarın.",
+          "İstem şablonlarını, sohbet modellerini ve çıktı ayrıştırıcılarını zincirleyerek uygulamanızı oluşturun."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 -c \"import langchain; print(langchain.__version__)\"",
+            "desc": "Kurulu sürümü doğrular"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Import components such as `from langchain_core.prompts import ChatPromptTemplate` in your Python script.",
+          "Chain prompt templates, chat models and output parsers to build your application."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 -c \"import langchain; print(langchain.__version__)\"",
+            "desc": "Verify the installed version"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "qdrant",
+    "categoryId": "ai",
+    "subcategoryId": "ml-tooling",
+    "name": "Qdrant",
+    "license": "Apache-2.0",
+    "url": "https://qdrant.tech/",
+    "tags": [
+      "Vektör veritabanı",
+      "Arama",
+      "Rust"
+    ],
+    "summary": {
+      "tr": "Rust ile yazılmış, yapay zekâ uygulamaları için yüksek performanslı vektör arama motoru.",
+      "en": "A high-performance vector search engine written in Rust for AI applications."
+    },
+    "description": {
+      "tr": "Qdrant, yoğun vektörler ve ek filtreler üzerinde hızlı benzerlik araması yapan bir vektör veritabanıdır. REST ve gRPC API'leri ile RAG ve öneri sistemlerine doğrudan bağlanır.",
+      "en": "Qdrant is a vector database that performs fast similarity search over dense vectors with payload filtering. Its REST and gRPC APIs connect directly to RAG and recommendation systems."
+    },
+    "install": [
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name qdrant -p 6333:6333 -p 6334:6334 -v qdrant_storage:/qdrant/storage qdrant/qdrant",
+        "hint": "docker"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://qdrant.tech/documentation/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Docker komutuyla Qdrant'ı 6333 (HTTP) ve 6334 (gRPC) portlarında başlatın.",
+          "Tarayıcıdan http://localhost:6333/dashboard adresini açarak web arayüzüne erişin."
+        ],
+        "tips": [
+          {
+            "cmd": "curl http://localhost:6333/collections",
+            "desc": "Koleksiyonları listeler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start Qdrant on ports 6333 (HTTP) and 6334 (gRPC) with the Docker command.",
+          "Open http://localhost:6333/dashboard in a browser to access the web interface."
+        ],
+        "tips": [
+          {
+            "cmd": "curl http://localhost:6333/collections",
+            "desc": "List collections"
+          }
+        ]
+      }
+    }
   }
 ]);

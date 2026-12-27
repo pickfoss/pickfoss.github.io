@@ -2894,5 +2894,613 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "vim",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Vim",
+    "license": "Vim",
+    "url": "https://www.vim.org/",
+    "tags": [
+      "Editör",
+      "Terminal",
+      "Klavye"
+    ],
+    "summary": {
+      "tr": "Modlu düzenleme ve güçlü klavye komutlarıyla terminalde çalışan efsanevi metin düzenleyici.",
+      "en": "The legendary terminal text editor with modal editing and powerful keyboard commands."
+    },
+    "description": {
+      "tr": "Vim; normal, ekleme ve görsel kiplerle metin düzenlemeyi yüksek verimlilikle yapmanızı sağlar. Betiklenebilir yapılandırması ve geniş eklenti ekosistemiyle geliştiriciler arasında yaygındır.",
+      "en": "Vim provides normal, insert and visual modes for highly efficient text editing. Its scriptable configuration and large plugin ecosystem make it popular among developers."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install vim",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://www.vim.org/docs.php",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`vim dosya.txt` komutuyla bir dosyayı açın.",
+          "Düzenlemek için `i` tuşuyla ekleme kipine geçin; kaydetmek için Esc sonrası `:wq` yazın."
+        ],
+        "tips": [
+          {
+            "cmd": "vim --version",
+            "desc": "Sürümü ve derleme özelliklerini gösterir"
+          },
+          {
+            "cmd": ":q!",
+            "desc": "Değişiklikleri kaydetmeden çıkar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open a file with `vim file.txt`.",
+          "Press `i` to enter insert mode; to save, press Esc and type `:wq`."
+        ],
+        "tips": [
+          {
+            "cmd": "vim --version",
+            "desc": "Show version and build features"
+          },
+          {
+            "cmd": ":q!",
+            "desc": "Quit without saving"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "nano",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "GNU nano",
+    "license": "GPL-3.0-or-later",
+    "url": "https://www.nano-editor.org/",
+    "tags": [
+      "Editör",
+      "Terminal",
+      "Basit"
+    ],
+    "summary": {
+      "tr": "Klavye kısayollarını alt çubukta gösteren kullanımı kolay terminal metin düzenleyici.",
+      "en": "An easy-to-use terminal text editor that shows keyboard shortcuts at the bottom."
+    },
+    "description": {
+      "tr": "GNU nano, yapılandırma dosyalarını ve küçük metinleri düzenlemek için basit bir arayüz sunar. Sözdizimi vurgulama, arama-değiştirme ve dosya kilitleme gibi özellikleri vardır.",
+      "en": "GNU nano offers a simple interface for editing configuration files and short texts. It includes syntax highlighting, search and replace, and file locking."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install nano",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://www.nano-editor.org/docs.php",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`nano dosya.txt` komutuyla bir dosyayı açın.",
+          "Düzenledikten sonra Ctrl+O ile kaydedin ve Ctrl+X ile çıkın."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+O",
+            "desc": "Dosyayı kaydeder"
+          },
+          {
+            "cmd": "Ctrl+X",
+            "desc": "Nano'dan çıkar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open a file with `nano file.txt`.",
+          "After editing, save with Ctrl+O and exit with Ctrl+X."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+O",
+            "desc": "Save the file"
+          },
+          {
+            "cmd": "Ctrl+X",
+            "desc": "Exit nano"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "python3",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Python",
+    "license": "PSF-2.0",
+    "url": "https://www.python.org/",
+    "tags": [
+      "Programlama dili",
+      "Yorumlayıcı",
+      "Betik"
+    ],
+    "summary": {
+      "tr": "Okunabilir sözdizimi ve geniş standart kütüphanesiyle çok yönlü programlama dili.",
+      "en": "A versatile programming language with readable syntax and a broad standard library."
+    },
+    "description": {
+      "tr": "Python; betik yazımı, veri bilimi, web geliştirme ve otomasyon için yaygın kullanılan bir dildir. CPython yorumlayıcısı, paket yöneticisi pip ve sanal ortam araçlarıyla birlikte gelir.",
+      "en": "Python is widely used for scripting, data science, web development and automation. The CPython interpreter ships with pip and virtual environment tools."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install python3",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://docs.python.org/3/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`python3 --version` komutuyla kurulu sürümü kontrol edin.",
+          "Betiklerinizi `python3 betik.py` komutuyla çalıştırın veya etkileşimli kabuk için `python3` yazın."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 --version",
+            "desc": "Sürümü gösterir"
+          },
+          {
+            "cmd": "python3 -m venv .venv",
+            "desc": "Sanal ortam oluşturur"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Check the installed version with `python3 --version`.",
+          "Run scripts with `python3 script.py` or type `python3` for an interactive shell."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 --version",
+            "desc": "Show the version"
+          },
+          {
+            "cmd": "python3 -m venv .venv",
+            "desc": "Create a virtual environment"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "nodejs",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Node.js",
+    "license": "MIT",
+    "url": "https://nodejs.org/",
+    "tags": [
+      "JavaScript",
+      "Çalışma zamanı",
+      "Sunucu"
+    ],
+    "summary": {
+      "tr": "Tarayıcı dışında JavaScript çalıştırmak için V8 tabanlı açık kaynak çalışma zamanı.",
+      "en": "An open-source V8-based runtime for running JavaScript outside the browser."
+    },
+    "description": {
+      "tr": "Node.js, olay tabanlı ve eşzamansız G/Ç modeliyle sunucu tarafı uygulamalar ve komut satırı araçları geliştirmeyi sağlar. npm paket yöneticisiyle birlikte gelir.",
+      "en": "Node.js enables server-side applications and command-line tools with an event-driven, non-blocking I/O model. It ships with the npm package manager."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install nodejs",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://nodejs.org/docs/latest/api/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`node --version` komutuyla kurulu sürümü doğrulayın.",
+          "JavaScript dosyalarını `node uygulama.js` komutuyla çalıştırın."
+        ],
+        "tips": [
+          {
+            "cmd": "node --version",
+            "desc": "Sürümü gösterir"
+          },
+          {
+            "cmd": "npm --version",
+            "desc": "npm sürümünü gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Verify the installed version with `node --version`.",
+          "Run JavaScript files with `node app.js`."
+        ],
+        "tips": [
+          {
+            "cmd": "node --version",
+            "desc": "Show the version"
+          },
+          {
+            "cmd": "npm --version",
+            "desc": "Show the npm version"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "golang-go",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Go",
+    "license": "BSD-3-Clause",
+    "url": "https://go.dev/",
+    "tags": [
+      "Programlama dili",
+      "Derleyici",
+      "Eşzamanlılık"
+    ],
+    "summary": {
+      "tr": "Derlenmiş, eşzamanlılığa uygun ve sade sözdizimli açık kaynak programlama dili.",
+      "en": "A compiled, concurrency-friendly open-source programming language with a simple syntax."
+    },
+    "description": {
+      "tr": "Go; hızlı derleme, goroutine tabanlı eşzamanlılık ve güçlü standart kütüphanesiyle sunucu ve komut satırı yazılımları geliştirmek için tasarlanmıştır. `go` aracı biçimlendirme, test ve modül yönetimi sunar.",
+      "en": "Go is designed for building servers and command-line software with fast compilation, goroutine-based concurrency and a strong standard library. The `go` tool provides formatting, testing and module management."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install golang-go",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://go.dev/doc/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Yeni bir modül için `go mod init ornek` komutunu çalıştırın.",
+          "Kodu `go run main.go` ile çalıştırın veya `go build` ile derleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "go version",
+            "desc": "Sürümü gösterir"
+          },
+          {
+            "cmd": "go run main.go",
+            "desc": "Tek dosyalık programı çalıştırır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Initialise a new module with `go mod init example`.",
+          "Run code with `go run main.go` or compile it with `go build`."
+        ],
+        "tips": [
+          {
+            "cmd": "go version",
+            "desc": "Show the version"
+          },
+          {
+            "cmd": "go run main.go",
+            "desc": "Run a single-file program"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "openjdk-21-jdk",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "OpenJDK 21",
+    "license": "GPL-2.0",
+    "url": "https://openjdk.org/",
+    "tags": [
+      "Java",
+      "JDK",
+      "Derleyici"
+    ],
+    "summary": {
+      "tr": "Java uygulamalarını derlemek ve çalıştırmak için açık kaynak geliştirme kiti.",
+      "en": "The open-source development kit for compiling and running Java applications."
+    },
+    "description": {
+      "tr": "OpenJDK 21, Java 21 LTS sürümünün açık kaynak uygulamasıdır. `javac` derleyicisi, `java` çalışma zamanı ve `jshell` etkileşimli ortamıyla Java geliştirmeyi sağlar.",
+      "en": "OpenJDK 21 is the open-source implementation of Java 21 LTS. It provides the `javac` compiler, the `java` runtime and the `jshell` interactive environment for Java development."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install openjdk-21-jdk",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://docs.oracle.com/en/java/javase/21/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`java --version` komutuyla kurulumu doğrulayın.",
+          "Kaynak dosyayı `javac Main.java` ile derleyip `java Main` ile çalıştırın."
+        ],
+        "tips": [
+          {
+            "cmd": "java --version",
+            "desc": "Çalışma zamanı sürümünü gösterir"
+          },
+          {
+            "cmd": "javac --version",
+            "desc": "Derleyici sürümünü gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Verify the installation with `java --version`.",
+          "Compile a source file with `javac Main.java` and run it with `java Main`."
+        ],
+        "tips": [
+          {
+            "cmd": "java --version",
+            "desc": "Show the runtime version"
+          },
+          {
+            "cmd": "javac --version",
+            "desc": "Show the compiler version"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kdevelop",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "KDevelop",
+    "license": "GPL-2.0-or-later",
+    "url": "https://www.kdevelop.org/",
+    "tags": [
+      "IDE",
+      "KDE",
+      "C++"
+    ],
+    "summary": {
+      "tr": "C, C++, Python ve daha fazlası için çok dilli açık kaynak geliştirme ortamı.",
+      "en": "A multi-language open-source IDE for C, C++, Python and more."
+    },
+    "description": {
+      "tr": "KDevelop; kod tamamlama, sözdizimi denetimi, hata ayıklama ve sürüm kontrolü entegrasyonu sunan KDE geliştirme ortamıdır. CMake ve diğer derleme sistemleriyle çalışır.",
+      "en": "KDevelop is the KDE IDE with code completion, syntax checking, debugging and version control integration. It works with CMake and other build systems."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install kdevelop",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/stable5/en/kdevelop/kdevelop/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve mevcut bir projeyi veya yeni bir proje şablonunu seçin.",
+          "Projeyi derleyip hata ayıklamak için alt araç çubuğundaki düğmeleri kullanın."
+        ],
+        "tips": [
+          {
+            "cmd": "kdevelop",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and choose an existing project or a new project template.",
+          "Build and debug the project using the buttons on the bottom toolbar."
+        ],
+        "tips": [
+          {
+            "cmd": "kdevelop",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "spyder",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Spyder",
+    "license": "MIT",
+    "url": "https://www.spyder-ide.org/",
+    "tags": [
+      "IDE",
+      "Python",
+      "Veri bilimi"
+    ],
+    "summary": {
+      "tr": "Veri bilimi ve bilimsel hesaplama için tasarlanmış Python geliştirme ortamı.",
+      "en": "A Python IDE designed for data science and scientific computing."
+    },
+    "description": {
+      "tr": "Spyder; gelişmiş düzenleyici, IPython konsolu, değişken gezgini ve hata ayıklayıcıyı tek pencerede birleştirir. NumPy, pandas ve Matplotlib ile çalışmaya uygundur.",
+      "en": "Spyder combines an advanced editor, IPython console, variable explorer and debugger in one window. It is well suited to working with NumPy, pandas and Matplotlib."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install spyder",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.spyder-ide.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve sol paneldeki düzenleyiciye Python kodunuzu yazın.",
+          "Kodu çalıştırmak için çalıştır düğmesini kullanın; sonuçlar IPython konsolunda görünür."
+        ],
+        "tips": [
+          {
+            "cmd": "spyder",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and write your Python code in the editor on the left.",
+          "Use the run button to execute the code; results appear in the IPython console."
+        ],
+        "tips": [
+          {
+            "cmd": "spyder",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "intellij-idea-community",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "IntelliJ IDEA Community Edition",
+    "license": "Apache-2.0",
+    "url": "https://www.jetbrains.com/idea/",
+    "tags": [
+      "IDE",
+      "Java",
+      "Kotlin"
+    ],
+    "summary": {
+      "tr": "Java ve Kotlin geliştirme için akıllı kod tamamlama ve araçlar sunan açık kaynak IDE.",
+      "en": "An open-source IDE with smart code completion and tools for Java and Kotlin development."
+    },
+    "description": {
+      "tr": "IntelliJ IDEA Community Edition; akıllı kod tamamlama, yeniden düzenleme, hata ayıklama ve sürüm kontrolü entegrasyonuyla Java ve Kotlin projeleri geliştirmeyi kolaylaştırır.",
+      "en": "IntelliJ IDEA Community Edition simplifies Java and Kotlin development with smart completion, refactoring, debugging and version control integration."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.jetbrains.IntelliJ-IDEA-Community",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.jetbrains.com/help/idea/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve yeni proje veya mevcut proje aç seçeneğini kullanın.",
+          "Proje SDK'sını seçip kodu düzenleyin, çalıştırın ve hata ayıklayın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.jetbrains.IntelliJ-IDEA-Community",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and choose New Project or Open.",
+          "Select the project SDK, then edit, run and debug your code."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.jetbrains.IntelliJ-IDEA-Community",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "arduino-ide",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Arduino IDE",
+    "license": "AGPL-3.0-only",
+    "url": "https://www.arduino.cc/en/software",
+    "tags": [
+      "Gömülü",
+      "Arduino",
+      "IDE"
+    ],
+    "summary": {
+      "tr": "Arduino kartları için kod yazıp derlemeyi ve karta yüklemeyi sağlayan geliştirme ortamı.",
+      "en": "The development environment for writing, compiling and uploading code to Arduino boards."
+    },
+    "description": {
+      "tr": "Arduino IDE; kart kütüphaneleri yöneticisi, seri port izleyici ve örnek projelerle gömülü geliştirmeyi kolaylaştırır. Sketch dosyalarını derleyip bağlı karta tek tıkla yükler.",
+      "en": "Arduino IDE simplifies embedded development with a board library manager, serial monitor and example projects. It compiles sketches and uploads them to the connected board in one click."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub cc.arduino.arduinoide",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.arduino.cc/software/ide-v2/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve araç çubuğundan bağlı kartı ve portu seçin.",
+          "Sketch kodunuzu yazıp Doğrula ve Yükle düğmeleriyle karta aktarın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run cc.arduino.arduinoide",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and select the connected board and port from the toolbar.",
+          "Write your sketch and use Verify and Upload to transfer it to the board."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run cc.arduino.arduinoide",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
   }
 ]);

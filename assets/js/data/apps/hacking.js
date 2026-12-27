@@ -1781,5 +1781,387 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "imhex",
+    "categoryId": "hacking",
+    "subcategoryId": "forensics",
+    "name": "ImHex",
+    "license": "GPL-2.0-only",
+    "url": "https://imhex.werwolv.net/",
+    "tags": [
+      "Hex editörü",
+      "Tersine mühendislik",
+      "Desen dili"
+    ],
+    "summary": {
+      "tr": "İkili dosyaları renkli desenler ve gelişmiş özelliklerle incelemek için modern hex editörü.",
+      "en": "A modern hex editor for inspecting binary files with colourful patterns and advanced features."
+    },
+    "description": {
+      "tr": "ImHex; özel desen diliyle dosya yapılarını görselleştirir, veri denetçisi ve betik desteği sunar. Tersine mühendislik ve dosya biçimi analizini hızlandırır.",
+      "en": "ImHex visualises file structures with a custom pattern language and offers a data inspector and scripting. It speeds up reverse engineering and file format analysis."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub net.werwolv.ImHex",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.werwolv.net/imhex/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve incelemek istediğiniz ikili dosyayı yükleyin.",
+          "Desen dilini kullanarak dosya yapısını çözümleyin veya baytları düzenleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run net.werwolv.ImHex",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and load the binary file you want to inspect.",
+          "Use the pattern language to parse the file structure or edit bytes."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run net.werwolv.ImHex",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pwntools",
+    "categoryId": "hacking",
+    "subcategoryId": "exploitation",
+    "name": "pwntools",
+    "license": "MIT",
+    "url": "https://pwntools.com/",
+    "tags": [
+      "İkili sömürü",
+      "Python",
+      "CTF"
+    ],
+    "summary": {
+      "tr": "İkili dosya sömürüsü ve CTF görevleri için Python tabanlı geliştirme kütüphanesi.",
+      "en": "A Python development library for binary exploitation and CTF challenges."
+    },
+    "description": {
+      "tr": "pwntools; uzak bağlantılar, ROP zinciri oluşturma, ELF analizi ve kabuk kodu yardımcıları sunar. Sömürü betiklerini hızlıca yazmayı ve test etmeyi kolaylaştırır.",
+      "en": "pwntools offers remote connections, ROP chain building, ELF analysis and shellcode helpers. It makes writing and testing exploit scripts much faster."
+    },
+    "install": [
+      {
+        "label": "PyPI (pip)",
+        "cmd": "python3 -m pip install --user pwntools",
+        "hint": "pip"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://docs.pwntools.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Python betiğinizde `from pwn import *` ile kütüphaneyi içe aktarın.",
+          "Hedef ikiliyi `ELF()` veya `process()` ile yükleyip etkileşimli olarak test edin."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 -c \"import pwn; print(pwn.__version__)\"",
+            "desc": "Kurulumu doğrular"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Import the library in your Python script with `from pwn import *`.",
+          "Load the target binary with `ELF()` or `process()` and test interactively."
+        ],
+        "tips": [
+          {
+            "cmd": "python3 -c \"import pwn; print(pwn.__version__)\"",
+            "desc": "Verify the installation"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dirsearch",
+    "categoryId": "hacking",
+    "subcategoryId": "recon",
+    "name": "dirsearch",
+    "license": "MIT",
+    "url": "https://github.com/maurosoria/dirsearch",
+    "tags": [
+      "Web",
+      "Keşif",
+      "Dizin tarama"
+    ],
+    "summary": {
+      "tr": "Web sunucularında gizli dizin ve dosyaları kelime listeleriyle tarayan araç.",
+      "en": "A tool that brute-forces hidden directories and files on web servers using wordlists."
+    },
+    "description": {
+      "tr": "dirsearch; özyinelemeli tarama, özel uzantılar, durum kodu filtreleri ve oturum çerezleriyle web içeriği keşfi yapar. Yalnızca yetkili olduğunuz hedeflerde kullanılmalıdır.",
+      "en": "dirsearch discovers web content with recursive scanning, custom extensions, status code filters and session cookies. Use it only on targets you are authorised to test."
+    },
+    "install": [
+      {
+        "label": "PyPI (pip)",
+        "cmd": "python3 -m pip install --user dirsearch",
+        "hint": "pip"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/maurosoria/dirsearch",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`dirsearch -u https://hedef.example -e php,html` komutuyla taramayı başlatın.",
+          "Çıktıdaki durum kodlarını ve bulunan yolları inceleyip raporu kaydedin."
+        ],
+        "tips": [
+          {
+            "cmd": "dirsearch --help",
+            "desc": "Kullanım seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start a scan with `dirsearch -u https://target.example -e php,html`.",
+          "Review status codes and discovered paths and save the report."
+        ],
+        "tips": [
+          {
+            "cmd": "dirsearch --help",
+            "desc": "Show usage options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "wifite",
+    "categoryId": "hacking",
+    "subcategoryId": "exploitation",
+    "name": "Wifite",
+    "license": "GPL-2.0",
+    "url": "https://github.com/kimocoder/wifite2",
+    "tags": [
+      "Kablosuz",
+      "WPS",
+      "Denetim"
+    ],
+    "summary": {
+      "tr": "Kablosuz ağ güvenliğini test etmek için saldırı araçlarını otomatikleştiren betik.",
+      "en": "A script that automates wireless security auditing tools for testing Wi-Fi networks."
+    },
+    "description": {
+      "tr": "Wifite; hedef ağları tarayıp WPA/WPS saldırılarını uygun araçlarla otomatikleştirir. Yalnızca kendi ağınızda veya yetkili testlerde kullanılmalıdır.",
+      "en": "Wifite scans target networks and automates WPA/WPS attacks using the appropriate tools. Use it only on your own network or in authorised tests."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install wifite",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/kimocoder/wifite2/wiki",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kablosuz arayüzünüzü izleme moduna geçirin.",
+          "`sudo wifite` komutunu çalıştırıp listeden hedef ağı seçin."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo wifite --help",
+            "desc": "Seçenekleri gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Put your wireless interface into monitor mode.",
+          "Run `sudo wifite` and select the target network from the list."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo wifite --help",
+            "desc": "Show options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "reaver",
+    "categoryId": "hacking",
+    "subcategoryId": "exploitation",
+    "name": "Reaver",
+    "license": "GPL-2.0-or-later",
+    "url": "https://github.com/t6x/reaver-wps-fork-t6x",
+    "tags": [
+      "WPS",
+      "Kablosuz",
+      "Denetim"
+    ],
+    "summary": {
+      "tr": "WPS PIN açığı bulunan yönlendiricilere karşı brute-force denemesi yapan araç.",
+      "en": "A tool that performs brute-force WPS PIN attacks against vulnerable routers."
+    },
+    "description": {
+      "tr": "Reaver; WPS protokolündeki PIN denemelerini test ederek zayıf yapılandırılmış kablosuz ağların erişim anahtarını doğrulamanızı sağlar. Yalnızca yetkili testlerde kullanılmalıdır.",
+      "en": "Reaver tests WPS PIN responses to validate access keys on weakly configured wireless networks. Use it only in authorised testing."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install reaver",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/t6x/reaver-wps-fork-t6x",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kablosuz arayüzü izleme moduna alın.",
+          "`sudo reaver -i arayuz` komutuyla hedef ağı bulup saldırıyı başlatın."
+        ],
+        "tips": [
+          {
+            "cmd": "reaver --help",
+            "desc": "Komut satırı seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Put the wireless interface into monitor mode.",
+          "Run `sudo reaver -i interface` to find the target and start the attack."
+        ],
+        "tips": [
+          {
+            "cmd": "reaver --help",
+            "desc": "Show command-line options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "testssl-sh",
+    "categoryId": "hacking",
+    "subcategoryId": "recon",
+    "name": "testssl.sh",
+    "license": "GPL-2.0-only",
+    "url": "https://testssl.sh/",
+    "tags": [
+      "TLS",
+      "SSL",
+      "Denetim"
+    ],
+    "summary": {
+      "tr": "Sunucuların TLS/SSL yapılandırmasını ve bilinen açıklara karşı durumunu denetleyen betik.",
+      "en": "A script that checks TLS/SSL configurations and known vulnerabilities on servers."
+    },
+    "description": {
+      "tr": "testssl.sh; desteklenen protokoller, şifre paketleri, sertifika zinciri ve Heartbleed gibi açıklar için ayrıntılı bir rapor üretir. Yalnızca yetkili hedeflerde kullanılmalıdır.",
+      "en": "testssl.sh produces a detailed report on supported protocols, cipher suites, certificate chains and vulnerabilities such as Heartbleed. Use it only on authorised targets."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install testssl.sh",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://testssl.sh/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`testssl.sh https://example.com` komutuyla denetimi başlatın.",
+          "Çıktıdaki kırmızı ve sarı uyarıları inceleyip yapılandırmayı düzeltin."
+        ],
+        "tips": [
+          {
+            "cmd": "testssl.sh --help",
+            "desc": "Seçenekleri gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the audit with `testssl.sh https://example.com`.",
+          "Review red and yellow findings and fix the configuration."
+        ],
+        "tips": [
+          {
+            "cmd": "testssl.sh --help",
+            "desc": "Show options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "medusa",
+    "categoryId": "hacking",
+    "subcategoryId": "exploitation",
+    "name": "Medusa",
+    "license": "GPL-2.0",
+    "url": "https://github.com/jmk-foofus/medusa",
+    "tags": [
+      "Parola denetimi",
+      "Brute-force",
+      "CLI"
+    ],
+    "summary": {
+      "tr": "Çok sayıda protokolde hızlı ve paralel parola denemesi yapan denetim aracı.",
+      "en": "A fast, parallel password auditing tool supporting many protocols."
+    },
+    "description": {
+      "tr": "Medusa; SSH, FTP, HTTP, SMB, MySQL ve daha birçok protokol için modüler parola denemeleri yapar. Paralel görevlerle denetim süresini kısaltır; yetkili sistemlerde kullanılmalıdır.",
+      "en": "Medusa performs modular password audits for SSH, FTP, HTTP, SMB, MySQL and many other protocols. Parallel tasks shorten audit time; use it only on authorised systems."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install medusa",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/jmk-foofus/medusa",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Hedef ve kullanıcı listesini belirleyip `medusa -h hedef -u kullanici -P sozluk.txt -M ssh` komutunu çalıştırın.",
+          "Sonuçları inceleyip bulunan geçerli kimlik bilgilerini raporlayın."
+        ],
+        "tips": []
+      },
+      "en": {
+        "steps": [
+          "Choose the target and user list, then run `medusa -h target -u user -P wordlist.txt -M ssh`.",
+          "Review the results and report any valid credentials found."
+        ],
+        "tips": []
+      }
+    }
   }
 ]);

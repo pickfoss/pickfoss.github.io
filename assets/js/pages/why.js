@@ -31,6 +31,16 @@ LP.pages.why = (function () {
     );
   }
 
+  function subhead(icon, title) {
+    return (
+      '<h3 class="why-subhead">' +
+      LP.icon(icon) +
+      "<span>" +
+      LP.ui.esc(title) +
+      "</span></h3>"
+    );
+  }
+
   function compareRow(labelKey, proprietaryKey, openKey) {
     var t = LP.ui.t;
     var esc = LP.ui.esc;
@@ -49,16 +59,59 @@ LP.pages.why = (function () {
     );
   }
 
+  function termCard(icon, titleKey, textKey, tone) {
+    var t = LP.ui.t;
+    var esc = LP.ui.esc;
+    return (
+      '<div class="why-term' +
+      (tone ? " why-term-" + tone : "") +
+      '">' +
+      '<span class="why-term-icon" aria-hidden="true">' +
+      LP.icon(icon) +
+      "</span>" +
+      "<div>" +
+      "<strong>" +
+      esc(t(titleKey)) +
+      "</strong>" +
+      "<span>" +
+      esc(t(textKey)) +
+      "</span>" +
+      "</div>" +
+      "</div>"
+    );
+  }
+
+  function benefitCard(icon, titleKey, textKey) {
+    var t = LP.ui.t;
+    var esc = LP.ui.esc;
+    return (
+      '<article class="why-benefit">' +
+      '<span class="why-benefit-icon" aria-hidden="true">' +
+      LP.icon(icon) +
+      "</span>" +
+      "<div>" +
+      "<h3>" +
+      esc(t(titleKey)) +
+      "</h3>" +
+      "<p>" +
+      esc(t(textKey)) +
+      "</p>" +
+      "</div>" +
+      "</article>"
+    );
+  }
+
   function render() {
     var t = LP.ui.t;
     var esc = LP.ui.esc;
     var links = (LP.config && LP.config.links) || {};
+    var lang = LP.i18n.lang;
 
     var head =
       '<div class="container">' +
       LP.ui.pageHead({
         breadcrumb: LP.ui.breadcrumb([
-          { label: t("common.homeLabel"), href: LP.routes.href("home", null, LP.i18n.lang) },
+          { label: t("common.homeLabel"), href: LP.routes.href("home", null, lang) },
           { label: t("nav.why") }
         ]),
         icon: "sparkles",
@@ -67,34 +120,68 @@ LP.pages.why = (function () {
         meta: [
           t("why.metaFreedoms"),
           t("why.metaDistros"),
+          t("why.metaRisks"),
           t("why.metaPardus")
         ]
       }) +
       "</div>";
 
+    var tocItems = [
+      { id: "open-source", label: t("why.tocOpenSource") },
+      { id: "why-it-matters", label: t("why.tocWhy") },
+      { id: "closed-source", label: t("why.tocClosed") },
+      { id: "public-sector", label: t("why.tocPublic") },
+      { id: "linux", label: t("why.tocLinux") },
+      { id: "pardus", label: t("why.tocPardus") },
+      { id: "choosing", label: t("why.tocChoose") },
+      { id: "myths", label: t("why.tocMyths") },
+      { id: "everyday", label: t("why.tocEveryday") },
+      { id: "contribute", label: t("why.tocContribute") },
+      { id: "getting-started", label: t("why.tocStart") },
+      { id: "faq", label: t("why.tocFaq") }
+    ];
 
-
+    var jumpNav =
+      '<div class="container">' +
+      '<nav class="why-jump" aria-label="' +
+      esc(t("why.tocTitle")) +
+      '">' +
+      tocItems
+        .map(function (item) {
+          return '<a href="#' + item.id + '">' + esc(item.label) + "</a>";
+        })
+        .join("") +
+      "</nav>" +
+      "</div>";
 
     var terms = [
-      { key: "term1", icon: "book-open" },
-      { key: "term2", icon: "file-text" },
-      { key: "term3", icon: "package" }
+      { icon: "book-open", key: "term1" },
+      { icon: "file-text", key: "term2" },
+      { icon: "package", key: "term3" },
+      { icon: "code", key: "term4" },
+      { icon: "link", key: "term5" },
+      { icon: "globe", key: "term6" }
     ]
       .map(function (item) {
-        return (
-          '<div class="why-term">' +
-          '<span class="why-term-icon" aria-hidden="true">' +
-          LP.icon(item.icon) +
-          "</span>" +
-          "<div>" +
-          "<strong>" +
-          esc(t("why." + item.key + "Title")) +
-          "</strong>" +
-          "<span>" +
-          esc(t("why." + item.key + "Text")) +
-          "</span>" +
-          "</div>" +
-          "</div>"
+        return termCard(
+          item.icon,
+          "why." + item.key + "Title",
+          "why." + item.key + "Text"
+        );
+      })
+      .join("");
+
+    var confusions = [
+      { icon: "wallet", key: "confusion1" },
+      { icon: "lock", key: "confusion2" },
+      { icon: "box", key: "confusion3" }
+    ]
+      .map(function (item) {
+        return termCard(
+          item.icon,
+          "why." + item.key + "Title",
+          "why." + item.key + "Text",
+          "warn"
         );
       })
       .join("");
@@ -111,13 +198,13 @@ LP.pages.why = (function () {
       esc(t("why.introP2")) +
       "</p>" +
       "</div>" +
-      '<h3 class="why-subhead">' +
-      LP.icon("info") +
-      "<span>" +
-      esc(t("why.termsTitle")) +
-      "</span></h3>" +
+      subhead("info", t("why.termsTitle")) +
       '<div class="why-terms">' +
       terms +
+      "</div>" +
+      subhead("alert-circle", t("why.confusionsTitle")) +
+      '<div class="why-terms">' +
+      confusions +
       "</div>";
 
     var openSection = section(
@@ -128,34 +215,24 @@ LP.pages.why = (function () {
       openBody
     );
 
-
-
-
     var benefitIcons = [
       "shield-check",
       "key",
       "users",
       "lock",
       "wallet",
-      "cpu"
+      "cpu",
+      "link",
+      "book-open",
+      "briefcase"
     ];
     var benefits = benefitIcons
       .map(function (icon, index) {
         var n = index + 1;
-        return (
-          '<article class="why-benefit">' +
-          '<span class="why-benefit-icon" aria-hidden="true">' +
-          LP.icon(icon) +
-          "</span>" +
-          "<div>" +
-          "<h3>" +
-          esc(t("why.benefit" + n + "Title")) +
-          "</h3>" +
-          "<p>" +
-          esc(t("why.benefit" + n + "Text")) +
-          "</p>" +
-          "</div>" +
-          "</article>"
+        return benefitCard(
+          icon,
+          "why.benefit" + n + "Title",
+          "why.benefit" + n + "Text"
         );
       })
       .join("");
@@ -178,32 +255,27 @@ LP.pages.why = (function () {
       })
       .join("");
 
-    var compareRows =
-      compareRow(
-        "why.compareSourceLabel",
-        "why.compareSourceProprietary",
-        "why.compareSourceOpen"
-      ) +
-      compareRow(
-        "why.compareSecurityLabel",
-        "why.compareSecurityProprietary",
-        "why.compareSecurityOpen"
-      ) +
-      compareRow(
-        "why.compareControlLabel",
-        "why.compareControlProprietary",
-        "why.compareControlOpen"
-      ) +
-      compareRow(
-        "why.compareDependencyLabel",
-        "why.compareDependencyProprietary",
-        "why.compareDependencyOpen"
-      ) +
-      compareRow(
-        "why.compareCostLabel",
-        "why.compareCostProprietary",
-        "why.compareCostOpen"
-      );
+    var compareKeys = [
+      "source",
+      "security",
+      "control",
+      "dependency",
+      "cost",
+      "privacy",
+      "updates",
+      "license",
+      "longevity",
+      "audit"
+    ];
+    var compareRows = compareKeys
+      .map(function (key) {
+        return compareRow(
+          "why.compare" + key.charAt(0).toUpperCase() + key.slice(1) + "Label",
+          "why.compare" + key.charAt(0).toUpperCase() + key.slice(1) + "Proprietary",
+          "why.compare" + key.charAt(0).toUpperCase() + key.slice(1) + "Open"
+        );
+      })
+      .join("");
 
     var whyBody =
       '<p class="why-lead">' +
@@ -212,19 +284,11 @@ LP.pages.why = (function () {
       '<div class="why-benefits">' +
       benefits +
       "</div>" +
-      '<h3 class="why-subhead">' +
-      LP.icon("shield-check") +
-      "<span>" +
-      esc(t("why.freedomsSubtitle")) +
-      "</span></h3>" +
+      subhead("shield-check", t("why.freedomsSubtitle")) +
       '<div class="freedom-grid">' +
       freedoms +
       "</div>" +
-      '<h3 class="why-subhead">' +
-      LP.icon("list") +
-      "<span>" +
-      esc(t("why.compareTitle")) +
-      "</span></h3>" +
+      subhead("list", t("why.compareTitle")) +
       '<div class="why-table-wrap" tabindex="0" role="region" aria-label="' +
       esc(t("why.compareTitle")) +
       '">' +
@@ -254,8 +318,138 @@ LP.pages.why = (function () {
       whyBody
     );
 
+    var riskIcons = [
+      "lock",
+      "link",
+      "file-text",
+      "calendar",
+      "activity",
+      "printer",
+      "globe"
+    ];
+    var risks = riskIcons
+      .map(function (icon, index) {
+        var n = index + 1;
+        return (
+          '<article class="why-risk">' +
+          '<div class="why-risk-head">' +
+          '<span class="why-risk-icon" aria-hidden="true">' +
+          LP.icon(icon) +
+          "</span>" +
+          "<h4>" +
+          esc(t("why.risk" + n + "Title")) +
+          "</h4>" +
+          "</div>" +
+          "<p>" +
+          esc(t("why.risk" + n + "Text")) +
+          "</p>" +
+          "</article>"
+        );
+      })
+      .join("");
 
+    var examples = [1, 2, 3, 4]
+      .map(function (n) {
+        return (
+          '<article class="why-example">' +
+          '<span class="why-example-tag">' +
+          esc(t("why.example" + n + "Tag")) +
+          "</span>" +
+          "<h4>" +
+          esc(t("why.example" + n + "Title")) +
+          "</h4>" +
+          "<p>" +
+          esc(t("why.example" + n + "Text")) +
+          "</p>" +
+          "</article>"
+        );
+      })
+      .join("");
 
+    var checkItems = [1, 2, 3, 4, 5, 6]
+      .map(function (n) {
+        return (
+          '<label class="why-check-item">' +
+          '<input type="checkbox" name="why-check-' +
+          n +
+          '" value="' +
+          n +
+          '">' +
+          "<span>" +
+          esc(t("why.checkQ" + n)) +
+          "</span>" +
+          "</label>"
+        );
+      })
+      .join("");
+
+    var selfCheck =
+      '<div class="why-check" id="why-selfcheck">' +
+      '<div class="why-check-head">' +
+      '<span class="why-check-icon" aria-hidden="true">' +
+      LP.icon("shield-check") +
+      "</span>" +
+      "<div>" +
+      '<h4 class="why-check-title">' +
+      esc(t("why.checkTitle")) +
+      "</h4>" +
+      '<p class="why-check-text">' +
+      esc(t("why.checkText")) +
+      "</p>" +
+      "</div>" +
+      "</div>" +
+      '<div class="why-check-list">' +
+      checkItems +
+      "</div>" +
+      '<div class="why-check-result">' +
+      '<div class="why-check-meter" role="progressbar" aria-label="' +
+      esc(t("why.checkMeterLabel")) +
+      '" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">' +
+      "<span></span>" +
+      "</div>" +
+      '<span class="why-check-score" aria-live="polite">' +
+      esc(t("why.checkScore", { n: 0 })) +
+      "</span>" +
+      '<p class="why-check-verdict" aria-live="polite">' +
+      esc(t("why.checkVerdictLow")) +
+      "</p>" +
+      "</div>" +
+      "</div>";
+
+    var closedBody =
+      '<p class="why-lead">' +
+      esc(t("why.closedLead")) +
+      "</p>" +
+      subhead("alert-circle", t("why.risksTitle")) +
+      '<div class="why-risks">' +
+      risks +
+      "</div>" +
+      subhead("calendar", t("why.examplesTitle")) +
+      '<div class="why-examples">' +
+      examples +
+      "</div>" +
+      '<aside class="why-callout" role="note">' +
+      '<span class="why-callout-icon" aria-hidden="true">' +
+      LP.icon("info") +
+      "</span>" +
+      "<div>" +
+      "<strong>" +
+      esc(t("why.balanceTitle")) +
+      "</strong>" +
+      "<p>" +
+      esc(t("why.balanceText")) +
+      "</p>" +
+      "</div>" +
+      "</aside>" +
+      selfCheck;
+
+    var closedSection = section(
+      "closed-source",
+      "lock",
+      t("why.closedEyebrow"),
+      t("why.closedTitle"),
+      closedBody
+    );
 
     var parts = [
       { key: "part1", icon: "cpu" },
@@ -280,6 +474,24 @@ LP.pages.why = (function () {
       })
       .join("");
 
+    var families = [1, 2, 3, 4, 5]
+      .map(function (n) {
+        return (
+          '<article class="why-family">' +
+          "<h4>" +
+          esc(t("why.family" + n + "Name")) +
+          "</h4>" +
+          '<span class="why-family-examples">' +
+          esc(t("why.family" + n + "Examples")) +
+          "</span>" +
+          "<p>" +
+          esc(t("why.family" + n + "Text")) +
+          "</p>" +
+          "</article>"
+        );
+      })
+      .join("");
+
     var linuxBody =
       '<p class="why-lead">' +
       esc(t("why.linuxLead")) +
@@ -291,14 +503,25 @@ LP.pages.why = (function () {
       "<p>" +
       esc(t("why.linuxP2")) +
       "</p>" +
+      "<p>" +
+      esc(t("why.linuxP3")) +
+      "</p>" +
       "</div>" +
-      '<h3 class="why-subhead">' +
-      LP.icon("layers") +
-      "<span>" +
-      esc(t("why.partsTitle")) +
-      "</span></h3>" +
+      subhead("layers", t("why.partsTitle")) +
       '<div class="why-parts">' +
       parts +
+      "</div>" +
+      subhead("grid-2x2", t("why.familiesTitle")) +
+      '<div class="why-families">' +
+      families +
+      "</div>" +
+      '<div class="why-actions">' +
+      '<a class="btn btn-sm btn-secondary" href="' +
+      LP.routes.href("distros", null, lang) +
+      '">' +
+      esc(t("why.familiesCta")) +
+      LP.icon("arrow-right") +
+      "</a>" +
       "</div>";
 
     var linuxSection = section(
@@ -316,26 +539,36 @@ LP.pages.why = (function () {
       { icon: "globe", n: 4 }
     ]
       .map(function (item) {
+        return benefitCard(
+          item.icon,
+          "why.publicCard" + item.n + "Title",
+          "why.publicCard" + item.n + "Text"
+        );
+      })
+      .join("");
+
+    var principles = [1, 2, 3, 4, 5, 6]
+      .map(function (n) {
         return (
-          '<article class="why-benefit">' +
-          '<span class="why-benefit-icon" aria-hidden="true">' +
-          LP.icon(item.icon) +
+          '<article class="why-principle">' +
+          '<span class="why-principle-num" aria-hidden="true">' +
+          esc("0" + n) +
           "</span>" +
-          "<div>" +
-          "<h3>" +
-          esc(t("why.publicCard" + item.n + "Title")) +
-          "</h3>" +
+          "<h4>" +
+          esc(t("why.principle" + n + "Title")) +
+          "</h4>" +
           "<p>" +
-          esc(t("why.publicCard" + item.n + "Text")) +
+          esc(t("why.principle" + n + "Text")) +
           "</p>" +
-          "</div>" +
           "</article>"
         );
       })
       .join("");
 
     var publicBody =
-      '<a class="pardus-badge why-pardus-badge" href="' + LP.routes.href("distro", "pardus", LP.i18n.lang) + '">' +
+      '<a class="pardus-badge why-pardus-badge" href="' +
+      LP.routes.href("distro", "pardus", lang) +
+      '">' +
       '<span class="pardus-badge-logo">' +
       '<img src="/assets/img/distros/pardus.svg" alt="" loading="lazy">' +
       "</span>" +
@@ -362,6 +595,10 @@ LP.pages.why = (function () {
       "</div>" +
       '<div class="why-benefits">' +
       publicCards +
+      "</div>" +
+      subhead("list", t("why.principlesTitle")) +
+      '<div class="why-principles">' +
+      principles +
       "</div>";
 
     var publicSection = section(
@@ -372,7 +609,7 @@ LP.pages.why = (function () {
       publicBody
     );
 
-    var pardusFacts = [1, 2, 3, 4]
+    var pardusFacts = [1, 2, 3, 4, 5, 6]
       .map(function (n) {
         return (
           '<span class="why-fact">' +
@@ -404,7 +641,9 @@ LP.pages.why = (function () {
       pardusFacts +
       "</div>" +
       '<div class="why-pardus-actions">' +
-      '<a class="btn btn-sm btn-primary" href="' + LP.routes.href("distro", "pardus", LP.i18n.lang) + '">' +
+      '<a class="btn btn-sm btn-primary" href="' +
+      LP.routes.href("distro", "pardus", lang) +
+      '">' +
       esc(t("why.pardusCta")) +
       LP.icon("arrow-right") +
       "</a>" +
@@ -438,7 +677,7 @@ LP.pages.why = (function () {
         if (!distro) return "";
         return (
           '<a class="why-pick" href="' +
-          LP.routes.href("distro", distro.id, LP.i18n.lang) +
+          LP.routes.href("distro", distro.id, lang) +
           '">' +
           '<div class="why-pick-head">' +
           LP.ui.distroMark(distro) +
@@ -468,6 +707,39 @@ LP.pages.why = (function () {
       })
       .join("");
 
+    var quickPicks = [
+      { id: "linux-mint", n: 1 },
+      { id: "mx-linux", n: 2 },
+      { id: "bazzite", n: 3 },
+      { id: "tails", n: 4 },
+      { id: "debian", n: 5 },
+      { id: "pardus", n: 6 }
+    ]
+      .map(function (item) {
+        var distro = LP.data.distro(item.id);
+        if (!distro) return "";
+        return (
+          '<a class="why-quick" href="' +
+          LP.routes.href("distro", distro.id, lang) +
+          '">' +
+          LP.ui.distroMark(distro) +
+          '<span class="why-quick-body">' +
+          '<span class="why-quick-need">' +
+          esc(t("why.quick" + item.n + "Need")) +
+          "</span>" +
+          '<strong class="why-quick-name">' +
+          esc(distro.name) +
+          "</strong>" +
+          '<span class="why-quick-text">' +
+          esc(t("why.quick" + item.n + "Text")) +
+          "</span>" +
+          "</span>" +
+          LP.icon("arrow-right") +
+          "</a>"
+        );
+      })
+      .join("");
+
     var chooseBody =
       '<p class="why-lead">' +
       esc(t("why.chooseLead")) +
@@ -481,26 +753,201 @@ LP.pages.why = (function () {
       esc(t("why.chooseNote")) +
       "</span></p>" +
       '<div class="why-actions">' +
-      '<a class="btn btn-primary" href="' + LP.routes.href("distros", null, LP.i18n.lang) + '">' +
+      '<a class="btn btn-primary" href="' +
+      LP.routes.href("distros", null, lang) +
+      '">' +
       esc(t("why.chooseCta")) +
       LP.icon("arrow-right") +
       "</a>" +
-      '<a class="btn btn-secondary" href="' + LP.routes.href("chooser", null, LP.i18n.lang) + '">' +
+      '<a class="btn btn-secondary" href="' +
+      LP.routes.href("chooser", null, lang) +
+      '">' +
       LP.icon("sparkles") +
       esc(t("why.chooserCta")) +
       "</a>" +
+      "</div>" +
+      subhead("zap", t("why.quickTitle")) +
+      '<p class="why-lead">' +
+      esc(t("why.quickLead")) +
+      "</p>" +
+      '<div class="why-quick-grid">' +
+      quickPicks +
       "</div>";
 
     var chooseSection = section(
       "choosing",
-      "layers",
+      "layout-dashboard",
       t("why.chooseEyebrow"),
       t("why.chooseTitle"),
       chooseBody
     );
 
+    var myths = [1, 2, 3, 4, 5, 6, 7]
+      .map(function (n) {
+        return (
+          '<details class="why-faq">' +
+          "<summary>" +
+          "<span>" +
+          esc(t("why.myth" + n + "Q")) +
+          "</span>" +
+          LP.icon("chevron-down") +
+          "</summary>" +
+          '<div class="why-faq-body">' +
+          "<p>" +
+          '<span class="why-faq-tag why-faq-tag-myth">' +
+          esc(t("why.mythTag")) +
+          "</span>" +
+          esc(t("why.myth" + n + "Myth")) +
+          "</p>" +
+          "<p>" +
+          '<span class="why-faq-tag why-faq-tag-fact">' +
+          esc(t("why.factTag")) +
+          "</span>" +
+          esc(t("why.myth" + n + "Fact")) +
+          "</p>" +
+          "</div>" +
+          "</details>"
+        );
+      })
+      .join("");
 
+    var mythsBody =
+      '<p class="why-lead">' +
+      esc(t("why.mythsLead")) +
+      "</p>" +
+      '<div class="why-faq-list">' +
+      myths +
+      "</div>";
 
+    var mythsSection = section(
+      "myths",
+      "circle-help",
+      t("why.mythsEyebrow"),
+      t("why.mythsTitle"),
+      mythsBody
+    );
+
+    var week = [
+      { n: 1, apps: ["firefox"] },
+      { n: 2, apps: ["libreoffice"] },
+      { n: 3, apps: ["thunderbird", "signal-desktop", "element"] },
+      { n: 4, apps: ["vlc", "audacity", "kdenlive"] },
+      { n: 5, apps: ["gimp", "inkscape", "krita"] },
+      { n: 6, apps: ["bitwarden", "keepassxc", "tor-browser"] },
+      { n: 7, apps: ["nextcloud", "immich", "syncthing"] }
+    ]
+      .map(function (day) {
+        var chips = day.apps
+          .map(function (id) {
+            var app = LP.data.app(id);
+            if (!app) return "";
+            return (
+              '<a class="why-app-chip" href="' +
+              LP.routes.href("app", app.id, lang) +
+              '">' +
+              esc(app.name) +
+              LP.icon("arrow-up-right") +
+              "</a>"
+            );
+          })
+          .join("");
+        return (
+          '<article class="why-day">' +
+          '<div class="why-day-head">' +
+          '<span class="why-day-num" aria-hidden="true">' +
+          esc("0" + day.n) +
+          "</span>" +
+          "<div>" +
+          '<span class="why-day-label">' +
+          esc(t("why.dayLabel", { n: day.n })) +
+          "</span>" +
+          "<h4>" +
+          esc(t("why.day" + day.n + "Title")) +
+          "</h4>" +
+          "</div>" +
+          "</div>" +
+          "<p>" +
+          esc(t("why.day" + day.n + "Text")) +
+          "</p>" +
+          '<div class="why-day-links">' +
+          chips +
+          "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    var everydayBody =
+      '<p class="why-lead">' +
+      esc(t("why.everydayLead")) +
+      "</p>" +
+      '<div class="why-week">' +
+      week +
+      "</div>" +
+      '<p class="why-note">' +
+      LP.icon("info") +
+      "<span>" +
+      esc(t("why.everydayNote")) +
+      "</span></p>" +
+      '<div class="why-actions">' +
+      '<a class="btn btn-secondary" href="' +
+      LP.routes.href("apps", null, lang) +
+      '">' +
+      esc(t("why.everydayCta")) +
+      LP.icon("arrow-right") +
+      "</a>" +
+      "</div>";
+
+    var everydaySection = section(
+      "everyday",
+      "calendar",
+      t("why.everydayEyebrow"),
+      t("why.everydayTitle"),
+      everydayBody
+    );
+
+    var wayIcons = [
+      "share-2",
+      "bug",
+      "languages",
+      "file-text",
+      "heart-pulse",
+      "users"
+    ];
+    var ways = wayIcons
+      .map(function (icon, index) {
+        var n = index + 1;
+        return benefitCard(
+          icon,
+          "why.way" + n + "Title",
+          "why.way" + n + "Text"
+        );
+      })
+      .join("");
+
+    var contributeBody =
+      '<p class="why-lead">' +
+      esc(t("why.contributeLead")) +
+      "</p>" +
+      '<div class="why-benefits">' +
+      ways +
+      "</div>" +
+      '<div class="why-actions">' +
+      '<a class="btn btn-secondary" href="' +
+      LP.routes.href("developers", null, lang) +
+      '">' +
+      LP.icon("users") +
+      esc(t("why.contributeCta")) +
+      "</a>" +
+      "</div>";
+
+    var contributeSection = section(
+      "contribute",
+      "users",
+      t("why.contributeEyebrow"),
+      t("why.contributeTitle"),
+      contributeBody
+    );
 
     var steps = [1, 2, 3, 4, 5]
       .map(function (n) {
@@ -513,15 +960,21 @@ LP.pages.why = (function () {
       steps +
       "</ol>" +
       '<div class="why-actions">' +
-      '<a class="btn btn-primary" href="' + LP.routes.href("categories", null, LP.i18n.lang) + '">' +
+      '<a class="btn btn-primary" href="' +
+      LP.routes.href("categories", null, lang) +
+      '">' +
       esc(t("why.ctaPrimary")) +
       LP.icon("arrow-right") +
       "</a>" +
-      '<a class="btn btn-secondary" href="' + LP.routes.href("chooser", null, LP.i18n.lang) + '">' +
+      '<a class="btn btn-secondary" href="' +
+      LP.routes.href("chooser", null, lang) +
+      '">' +
       LP.icon("sparkles") +
       esc(t("why.ctaSecondary")) +
       "</a>" +
-      '<a class="btn btn-secondary" href="' + LP.routes.href("search", null, LP.i18n.lang) + '">' +
+      '<a class="btn btn-secondary" href="' +
+      LP.routes.href("search", null, lang) +
+      '">' +
       LP.icon("search") +
       esc(t("why.ctaTertiary")) +
       "</a>" +
@@ -535,26 +988,45 @@ LP.pages.why = (function () {
       startBody
     );
 
-
-
-
-    var tocItems = [
-      { href: "#open-source", label: t("why.tocOpenSource") },
-      { href: "#why-it-matters", label: t("why.tocWhy") },
-      { href: "#public-sector", label: t("why.tocPublic") },
-      { href: "#linux", label: t("why.tocLinux") },
-      { href: "#pardus", label: t("why.tocPardus") },
-      { href: "#choosing", label: t("why.tocChoose") },
-      { href: "#getting-started", label: t("why.tocStart") }
-    ]
-      .map(function (item) {
+    var faqs = [1, 2, 3, 4, 5, 6]
+      .map(function (n) {
         return (
-          '<a href="' +
-          item.href +
-          '">' +
-          esc(item.label) +
-          "</a>"
+          '<details class="why-faq">' +
+          "<summary>" +
+          "<span>" +
+          esc(t("why.faq" + n + "Q")) +
+          "</span>" +
+          LP.icon("chevron-down") +
+          "</summary>" +
+          '<div class="why-faq-body">' +
+          "<p>" +
+          esc(t("why.faq" + n + "A")) +
+          "</p>" +
+          "</div>" +
+          "</details>"
         );
+      })
+      .join("");
+
+    var faqBody =
+      '<p class="why-lead">' +
+      esc(t("why.faqLead")) +
+      "</p>" +
+      '<div class="why-faq-list">' +
+      faqs +
+      "</div>";
+
+    var faqSection = section(
+      "faq",
+      "message-square",
+      t("why.faqEyebrow"),
+      t("why.faqTitle"),
+      faqBody
+    );
+
+    var tocLinks = tocItems
+      .map(function (item) {
+        return '<a href="#' + item.id + '">' + esc(item.label) + "</a>";
       })
       .join("");
 
@@ -586,8 +1058,30 @@ LP.pages.why = (function () {
       '<nav class="toc" aria-label="' +
       esc(t("why.tocTitle")) +
       '">' +
-      tocItems +
+      tocLinks +
       "</nav>" +
+      "</div>" +
+      '<div class="note-card why-side-card">' +
+      "<strong>" +
+      esc(t("why.asideQuickTitle")) +
+      "</strong>" +
+      '<ul class="why-side-links">' +
+      '<li><a href="' +
+      LP.routes.href("chooser", null, lang) +
+      '">' +
+      esc(t("why.asideQuickChooser")) +
+      "</a></li>" +
+      '<li><a href="' +
+      LP.routes.href("apps", null, lang) +
+      '">' +
+      esc(t("why.asideQuickApps")) +
+      "</a></li>" +
+      '<li><a href="' +
+      LP.routes.href("distros", null, lang) +
+      '">' +
+      esc(t("why.asideQuickDistros")) +
+      "</a></li>" +
+      "</ul>" +
       "</div>" +
       '<div class="note-card why-side-card">' +
       "<strong>" +
@@ -614,11 +1108,15 @@ LP.pages.why = (function () {
       "</p>" +
       "</div>" +
       '<div class="why-cta-actions">' +
-      '<a class="btn btn-primary" href="' + LP.routes.href("categories", null, LP.i18n.lang) + '">' +
+      '<a class="btn btn-primary" href="' +
+      LP.routes.href("categories", null, lang) +
+      '">' +
       esc(t("why.ctaPrimary")) +
       LP.icon("arrow-right") +
       "</a>" +
-      '<a class="btn btn-secondary" href="' + LP.routes.href("chooser", null, LP.i18n.lang) + '">' +
+      '<a class="btn btn-secondary" href="' +
+      LP.routes.href("chooser", null, lang) +
+      '">' +
       LP.icon("sparkles") +
       esc(t("why.ctaSecondary")) +
       "</a>" +
@@ -628,16 +1126,22 @@ LP.pages.why = (function () {
 
     return (
       head +
+      jumpNav +
       '<div class="container">' +
       '<div class="why-layout">' +
       '<div class="why-main">' +
       openSection +
       whySection +
+      closedSection +
       publicSection +
       linuxSection +
       pardusSection +
       chooseSection +
+      mythsSection +
+      everydaySection +
+      contributeSection +
       startSection +
+      faqSection +
       "</div>" +
       aside +
       "</div>" +
@@ -646,5 +1150,41 @@ LP.pages.why = (function () {
     );
   }
 
-  return { render: render };
+  function wire() {
+    var root = document.getElementById("why-selfcheck");
+    if (!root) return;
+    var boxes = root.querySelectorAll('input[type="checkbox"]');
+    if (!boxes.length) return;
+    var meter = root.querySelector(".why-check-meter");
+    var fill = meter ? meter.querySelector("span") : null;
+    var score = root.querySelector(".why-check-score");
+    var verdict = root.querySelector(".why-check-verdict");
+
+    function update() {
+      var count = 0;
+      for (var i = 0; i < boxes.length; i++) {
+        if (boxes[i].checked) count++;
+      }
+      if (score) score.textContent = LP.ui.t("why.checkScore", { n: count });
+      if (meter) meter.setAttribute("aria-valuenow", String(count));
+      if (fill) {
+        fill.style.width = Math.round((count / boxes.length) * 100) + "%";
+      }
+      if (verdict) {
+        var key =
+          count <= 2
+            ? "why.checkVerdictLow"
+            : count <= 4
+              ? "why.checkVerdictMid"
+              : "why.checkVerdictHigh";
+        verdict.textContent = LP.ui.t(key);
+      }
+    }
+
+    for (var j = 0; j < boxes.length; j++) {
+      boxes[j].addEventListener("change", update);
+    }
+  }
+
+  return { render: render, wire: wire };
 })();

@@ -2732,5 +2732,405 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "wayfire",
+    "categoryId": "desktop",
+    "subcategoryId": "window-managers",
+    "name": "Wayfire",
+    "license": "MIT",
+    "url": "https://wayfire.org/",
+    "tags": [
+      "Wayland",
+      "Kompozitör",
+      "Eklenti"
+    ],
+    "summary": {
+      "tr": "3B masaüstü efektleri ve eklenti mimarisi sunan modüler Wayland kompozitörü.",
+      "en": "A modular Wayland compositor offering 3D desktop effects and a plugin architecture."
+    },
+    "description": {
+      "tr": "Wayfire, wlroots tabanlı bir Wayland kompozitörüdür. Eklentilerle döşeme düzeni, efektler ve pencere kuralları eklenebilir; yapılandırması metin dosyasıyla yönetilir.",
+      "en": "Wayfire is a wlroots-based Wayland compositor. Plugins add tiling layouts, effects and window rules, and configuration is managed through text files."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install wayfire",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/WayfireWM/wayfire/wiki",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Oturum yöneticisinden Wayfire oturumunu seçip oturumu kapatıp yeniden açın.",
+          "`~/.config/wayfire.ini` dosyasını düzenleyerek eklentileri ve kısayolları yapılandırın."
+        ],
+        "tips": [
+          {
+            "cmd": "wayfire --help",
+            "desc": "Komut satırı seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Choose the Wayfire session in your display manager and log out and back in.",
+          "Edit `~/.config/wayfire.ini` to configure plugins and key bindings."
+        ],
+        "tips": [
+          {
+            "cmd": "wayfire --help",
+            "desc": "Show command-line options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "herbstluftwm",
+    "categoryId": "desktop",
+    "subcategoryId": "window-managers",
+    "name": "herbstluftwm",
+    "license": "BSD-2-Clause",
+    "url": "https://herbstluftwm.org/",
+    "tags": [
+      "Wayland/X11",
+      "Döşeme",
+      "Manuel"
+    ],
+    "summary": {
+      "tr": "Etiketli çalışma alanları ve manuel döşeme modeli sunan hafif X11 pencere yöneticisi.",
+      "en": "A lightweight X11 window manager with tags and a manual tiling model."
+    },
+    "description": {
+      "tr": "herbstluftwm, çalışma alanlarını etiketlerle yöneten ve pencereleri manuel olarak çerçevelere bölen bir döşeme yöneticisidir. Davranışı `herbstclient` ile çalışma anında değiştirilebilir.",
+      "en": "herbstluftwm manages workspaces as tags and splits windows into frames manually. Its behaviour can be changed at runtime through `herbstclient`."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install herbstluftwm",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://herbstluftwm.org/tutorial.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Giriş yöneticisinden herbstluftwm oturumunu seçin.",
+          "Kısayollarla yeni çerçeveler bölün ve pencereleri etiketler arasında taşıyın."
+        ],
+        "tips": [
+          {
+            "cmd": "herbstclient reload",
+            "desc": "Yapılandırmayı yeniden yükler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Choose the herbstluftwm session from your display manager.",
+          "Use shortcuts to split new frames and move windows between tags."
+        ],
+        "tips": [
+          {
+            "cmd": "herbstclient reload",
+            "desc": "Reload the configuration"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fvwm",
+    "categoryId": "desktop",
+    "subcategoryId": "window-managers",
+    "name": "FVWM",
+    "license": "GPL-2.0-or-later",
+    "url": "https://www.fvwm.org/",
+    "tags": [
+      "Pencere yöneticisi",
+      "X11",
+      "Özelleştirme"
+    ],
+    "summary": {
+      "tr": "Sanal masaüstü ve modül sistemiyle derinlemesine özelleştirilebilen klasik X11 pencere yöneticisi.",
+      "en": "A classic X11 window manager deeply customisable with virtual desktops and a module system."
+    },
+    "description": {
+      "tr": "FVWM, sanal masaüstü ızgarası, modüller ve metin tabanlı yapılandırmayla kullanıcıya tam kontrol veren köklü bir pencere yöneticisidir.",
+      "en": "FVWM is a long-standing window manager that gives full control through a virtual desktop grid, modules and text-based configuration."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install fvwm",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.fvwm.org/documentation/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Oturum listesinden FVWM'i seçin.",
+          "`~/.fvwm/config` dosyasını düzenleyerek menüleri ve kısayolları özelleştirin."
+        ],
+        "tips": [
+          {
+            "cmd": "fvwm --version",
+            "desc": "Sürümü gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Choose FVWM from the session list.",
+          "Edit `~/.fvwm/config` to customise menus and shortcuts."
+        ],
+        "tips": [
+          {
+            "cmd": "fvwm --version",
+            "desc": "Show the version"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "plank",
+    "categoryId": "desktop",
+    "subcategoryId": "bars-launchers",
+    "name": "Plank",
+    "license": "GPL-3.0",
+    "url": "https://launchpad.net/plank",
+    "tags": [
+      "Dock",
+      "Başlatıcı",
+      "GTK"
+    ],
+    "summary": {
+      "tr": "Sade ve hafif bir masaüstü dock uygulaması.",
+      "en": "A simple and lightweight desktop dock application."
+    },
+    "description": {
+      "tr": "Plank, sık kullanılan uygulamalara hızlı erişim için ekranın altında sade bir dock gösterir. Sürükle-bırak ile özelleştirilebilir ve düşük kaynak tüketir.",
+      "en": "Plank displays a simple dock at the bottom of the screen for quick access to frequently used applications. It is customisable by drag and drop and uses few resources."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install plank",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://launchpad.net/plank",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`plank` komutuyla veya oturum başlangıcına ekleyerek dock'u başlatın.",
+          "Uygulama eklemek için menüdeki simgeyi dock üzerine sürükleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "plank --help",
+            "desc": "Komut satırı seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Start the dock with `plank` or add it to your session startup.",
+          "Drag an application icon from the menu onto the dock to add it."
+        ],
+        "tips": [
+          {
+            "cmd": "plank --help",
+            "desc": "Show command-line options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "synapse",
+    "categoryId": "desktop",
+    "subcategoryId": "bars-launchers",
+    "name": "Synapse",
+    "license": "GPL-2.0-or-later",
+    "url": "https://github.com/synapse-project/synapse",
+    "tags": [
+      "Başlatıcı",
+      "Arama",
+      "Zeitgeist"
+    ],
+    "summary": {
+      "tr": "Uygulama, dosya ve yer imlerini klavyeden anında bulmanızı sağlayan semantik başlatıcı.",
+      "en": "A semantic launcher that lets you instantly find applications, files and bookmarks from the keyboard."
+    },
+    "description": {
+      "tr": "Synapse, Zeitgeist ve yerel dizinleri tarayarak uygulamaları, belgeleri ve web aramalarını tek pencereden sunar. Klavye odaklı çalışmayı hızlandırır.",
+      "en": "Synapse searches Zeitgeist and local indexes to surface applications, documents and web searches in a single window. It speeds up keyboard-driven workflows."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install synapse",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/synapse-project/synapse",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Synapse'u başlatın ve tercihlerden tetikleyici kısayolu belirleyin.",
+          "Kısayolla arama penceresini açıp uygulama veya dosya adı yazın."
+        ],
+        "tips": [
+          {
+            "cmd": "synapse --help",
+            "desc": "Komut satırı seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Synapse and set the trigger shortcut in Preferences.",
+          "Open the search window with the shortcut and type an application or file name."
+        ],
+        "tips": [
+          {
+            "cmd": "synapse --help",
+            "desc": "Show command-line options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "feh",
+    "categoryId": "desktop",
+    "subcategoryId": "themes-wallpapers",
+    "name": "feh",
+    "license": "MIT",
+    "url": "https://feh.finalrewind.org/",
+    "tags": [
+      "Duvar kağıdı",
+      "Görüntüleyici",
+      "CLI"
+    ],
+    "summary": {
+      "tr": "X11 için hızlı görüntüleyici ve duvar kağıdı ayarlama aracı.",
+      "en": "A fast X11 image viewer and wallpaper setter."
+    },
+    "description": {
+      "tr": "feh, komut satırından görsel açma, slayt gösterisi ve duvar kağıdı ayarlama işlerini yapar. Hafif pencere yöneticileriyle birlikte yaygın kullanılır.",
+      "en": "feh opens images, runs slideshows and sets wallpapers from the command line. It is commonly used alongside lightweight window managers."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install feh",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://feh.finalrewind.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`feh resim.jpg` komutuyla bir görseli görüntüleyin.",
+          "`feh --bg-fill duvar.jpg` komutuyla duvar kağıdını ayarlayın."
+        ],
+        "tips": [
+          {
+            "cmd": "feh -t dizin/",
+            "desc": "Küçük resim galerisini açar"
+          },
+          {
+            "cmd": "feh --bg-fill duvar.jpg",
+            "desc": "Duvar kağıdını oranını koruyarak yerleştirir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Display an image with `feh image.jpg`.",
+          "Set the wallpaper with `feh --bg-fill wallpaper.jpg`."
+        ],
+        "tips": [
+          {
+            "cmd": "feh -t directory/",
+            "desc": "Open the thumbnail gallery"
+          },
+          {
+            "cmd": "feh --bg-fill wallpaper.jpg",
+            "desc": "Set the wallpaper preserving aspect ratio"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-tweaks",
+    "categoryId": "desktop",
+    "subcategoryId": "themes-wallpapers",
+    "name": "GNOME Tweaks",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/GNOME/gnome-tweaks",
+    "tags": [
+      "GNOME",
+      "Özelleştirme",
+      "Tema"
+    ],
+    "summary": {
+      "tr": "GNOME masaüstünün gizli görünüm, pencere, yazı tipi ve uzantı ayarlarını açan araç.",
+      "en": "A tool that exposes hidden appearance, window, font and extension settings of the GNOME desktop."
+    },
+    "description": {
+      "tr": "GNOME Tweaks, standart Ayarlar'da bulunmayan tema, simge, pencere düğmeleri, yazı tipi iyileştirmeleri ve başlangıç uygulamaları gibi seçenekleri düzenlemenizi sağlar.",
+      "en": "GNOME Tweaks lets you change options missing from standard Settings, such as themes, icons, window buttons, font rendering and startup applications."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gnome-tweaks",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/gnome-tweaks",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı menüden veya `gnome-tweaks` komutuyla açın.",
+          "Görünüm, Pencere Başlıkları ve Uzantılar bölümlerinden tercihlerinizi düzenleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "gnome-tweaks",
+            "desc": "Uygulamayı terminalden açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app from the menu or with `gnome-tweaks`.",
+          "Adjust your preferences under Appearance, Window Titlebars and Extensions."
+        ],
+        "tips": [
+          {
+            "cmd": "gnome-tweaks",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
   }
 ]);

@@ -2788,5 +2788,413 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "bash",
+    "categoryId": "terminal",
+    "subcategoryId": "shells-prompts",
+    "name": "GNU Bash",
+    "license": "GPL-3.0-or-later",
+    "url": "https://www.gnu.org/software/bash/",
+    "tags": [
+      "Kabuk",
+      "POSIX",
+      "Betik"
+    ],
+    "summary": {
+      "tr": "Çoğu Linux dağıtımında varsayılan olan GNU Bourne Again kabuğu.",
+      "en": "The GNU Bourne Again shell, the default shell on most Linux distributions."
+    },
+    "description": {
+      "tr": "Bash, etkileşimli komut satırı kullanımı ve betik yazımı için POSIX uyumlu özellikler, işlevler, boru hatları ve görev denetimi sunar.",
+      "en": "Bash offers POSIX-compatible features, functions, pipelines and job control for interactive command-line use and scripting."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install bash",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://www.gnu.org/software/bash/manual/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Etkileşimli kabuk oturumu için terminalde `bash` komutunu çalıştırın.",
+          "Betiklerin ilk satırına `#!/usr/bin/env bash` ekleyip dosyayı çalıştırılabilir yapın."
+        ],
+        "tips": [
+          {
+            "cmd": "bash --version",
+            "desc": "Sürüm bilgisini gösterir"
+          },
+          {
+            "cmd": "bash betik.sh",
+            "desc": "Betiği çalıştırır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run `bash` in a terminal for an interactive shell session.",
+          "Add `#!/usr/bin/env bash` to the first line of scripts and make the file executable."
+        ],
+        "tips": [
+          {
+            "cmd": "bash --version",
+            "desc": "Show version information"
+          },
+          {
+            "cmd": "bash script.sh",
+            "desc": "Run a script"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-terminal",
+    "categoryId": "terminal",
+    "subcategoryId": "emulators",
+    "name": "GNOME Terminal",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/GNOME/gnome-terminal",
+    "tags": [
+      "Uçbirim",
+      "GNOME",
+      "GTK"
+    ],
+    "summary": {
+      "tr": "GNOME masaüstü için sekmeler, profiller ve yerelleştirme destekli uçbirim öykünücüsü.",
+      "en": "The GNOME desktop terminal emulator with tabs, profiles and localisation support."
+    },
+    "description": {
+      "tr": "GNOME Terminal, sekmeli oturumlar, profil bazlı renk ve yazı tipi ayarları ve okunabilir klavye kısayolları sunar. GNOME masaüstünün varsayılan terminal uygulamasıdır.",
+      "en": "GNOME Terminal offers tabbed sessions, per-profile colour and font settings and accessible keyboard shortcuts. It is the default terminal application of the GNOME desktop."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install gnome-terminal",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.gnome.org/users/gnome-terminal/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `gnome-terminal` komutuyla başlatın.",
+          "Tercihler penceresinden yeni profiller oluşturup renk ve yazı tipini özelleştirin."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+Shift+T",
+            "desc": "Yeni sekme açar"
+          },
+          {
+            "cmd": "Ctrl+Shift+N",
+            "desc": "Yeni pencere açar"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from the application menu or with `gnome-terminal`.",
+          "Create new profiles from the Preferences window and customise colours and fonts."
+        ],
+        "tips": [
+          {
+            "cmd": "Ctrl+Shift+T",
+            "desc": "Open a new tab"
+          },
+          {
+            "cmd": "Ctrl+Shift+N",
+            "desc": "Open a new window"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ptyxis",
+    "categoryId": "terminal",
+    "subcategoryId": "emulators",
+    "name": "Ptyxis",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/chergert/ptyxis",
+    "tags": [
+      "Uçbirim",
+      "Wayland",
+      "Konteyner"
+    ],
+    "summary": {
+      "tr": "Konteyner ve uzak oturumlar için tasarlanmış modern GNOME uçbirim uygulaması.",
+      "en": "A modern GNOME terminal application designed with containers and remote sessions in mind."
+    },
+    "description": {
+      "tr": "Ptyxis, konteyner tabanlı geliştirme akışlarına odaklanan hafif bir terminaldir. Tercihleri profillerle yönetir ve GNOME masaüstü ile uyumlu görünüm sunar.",
+      "en": "Ptyxis is a lightweight terminal focused on container-based development workflows. It manages preferences through profiles and follows the GNOME desktop look and feel."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install ptyxis",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/chergert/ptyxis",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı uygulama menüsünden veya `ptyxis` komutuyla başlatın.",
+          "Profil ayarlarından kabuğunuzu ve konteyner seçeneklerini yapılandırın."
+        ],
+        "tips": [
+          {
+            "cmd": "ptyxis --help",
+            "desc": "Komut satırı seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app from the application menu or with `ptyxis`.",
+          "Configure your shell and container options from the profile settings."
+        ],
+        "tips": [
+          {
+            "cmd": "ptyxis --help",
+            "desc": "Show command-line options"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "guake",
+    "categoryId": "terminal",
+    "subcategoryId": "emulators",
+    "name": "Guake",
+    "license": "GPL-2.0-or-later",
+    "url": "https://guake.github.io/",
+    "tags": [
+      "Uçbirim",
+      "Açılır tavan",
+      "GTK"
+    ],
+    "summary": {
+      "tr": "Kısayol tuşuyla ekranın üstünden aşağı inen sekmeli uçbirim.",
+      "en": "A tabbed drop-down terminal that slides down from the top of the screen with a shortcut."
+    },
+    "description": {
+      "tr": "Guake, masaüstünün üst kenarına bağlı açılır bir terminal penceresi sunar. Tek tuşla gizlenip gösterilebilir ve sekmelerle birden fazla oturum barındırır.",
+      "en": "Guake provides a drop-down terminal attached to the top edge of the desktop. It can be hidden and shown with a single key and holds multiple sessions in tabs."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install guake",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://guake.readthedocs.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı başlatın; terminal ekranın üstünden açılır.",
+          "Kısayol tuşuyla pencereyi gizleyip gösterebilir, tercihlerden kısayolu değiştirebilirsiniz."
+        ],
+        "tips": [
+          {
+            "cmd": "F12",
+            "desc": "Guake penceresini gösterir veya gizler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app; the terminal drops down from the top of the screen.",
+          "Use the shortcut to hide and show the window, or change it in Preferences."
+        ],
+        "tips": [
+          {
+            "cmd": "F12",
+            "desc": "Show or hide the Guake window"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "yakuake",
+    "categoryId": "terminal",
+    "subcategoryId": "emulators",
+    "name": "Yakuake",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/yakuake/",
+    "tags": [
+      "Uçbirim",
+      "Açılır tavan",
+      "KDE"
+    ],
+    "summary": {
+      "tr": "KDE Qt araç setiyle yazılmış, ekranın üstünden inen sekmeli uçbirim.",
+      "en": "A tabbed drop-down terminal built with the KDE Qt toolkit."
+    },
+    "description": {
+      "tr": "Yakuake, KDE masaüstüne entegre açılır bir terminal sunar. Kısayolla gizlenip gösterilebilir ve sekmelerle birden fazla kabuk oturumunu yönetir.",
+      "en": "Yakuake provides a drop-down terminal integrated with the KDE desktop. It can be hidden and shown with a shortcut and manages multiple shell sessions in tabs."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install yakuake",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.kde.org/yakuake/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı başlatın; terminal ekranın üstünden açılır.",
+          "Ayarlar menüsünden görünüm ve kısayol tercihlerini değiştirebilirsiniz."
+        ],
+        "tips": [
+          {
+            "cmd": "F12",
+            "desc": "Yakuake panelini açar veya kapatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app; the terminal drops down from the top of the screen.",
+          "Change appearance and shortcut preferences from the Settings menu."
+        ],
+        "tips": [
+          {
+            "cmd": "F12",
+            "desc": "Open or close the Yakuake panel"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tmate",
+    "categoryId": "terminal",
+    "subcategoryId": "multiplexers-cli",
+    "name": "tmate",
+    "license": "ISC",
+    "url": "https://tmate.io/",
+    "tags": [
+      "Terminal paylaşımı",
+      "tmux",
+      "Uzak oturum"
+    ],
+    "summary": {
+      "tr": "tmux tabanlı, terminal oturumunuzu SSH veya web bağlantısıyla paylaşmanızı sağlayan araç.",
+      "en": "A tmux-based tool that lets you share your terminal session through SSH or a web link."
+    },
+    "description": {
+      "tr": "tmate, çalışan bir terminal oturumunu anında başka kişilerle paylaşmak için tmux üzerine inşa edilmiştir. Oturumlar tmate sunucuları üzerinden güvenli SSH ya da web adresiyle erişilebilir.",
+      "en": "tmate is built on tmux to share a running terminal session instantly. Sessions can be accessed through secure SSH or web links relayed by tmate servers."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install tmate",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://tmate.io/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`tmate` komutunu çalıştırarak yeni bir paylaşılabilir oturum başlatın.",
+          "Ekranda beliren SSH ve web bağlantılarını paylaşarak başkalarını oturuma davet edin."
+        ],
+        "tips": [
+          {
+            "cmd": "tmate show-messages",
+            "desc": "Bağlantı adreslerini yeniden gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run `tmate` to start a new shareable session.",
+          "Share the SSH and web links shown on screen to invite others to the session."
+        ],
+        "tips": [
+          {
+            "cmd": "tmate show-messages",
+            "desc": "Show the connection links again"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "yq",
+    "categoryId": "terminal",
+    "subcategoryId": "multiplexers-cli",
+    "name": "yq",
+    "license": "MIT",
+    "url": "https://mikefarah.gitbook.io/yq/",
+    "tags": [
+      "YAML",
+      "JSON",
+      "CLI"
+    ],
+    "summary": {
+      "tr": "YAML, JSON ve XML dosyalarını komut satırından sorgulamak ve düzenlemek için araç.",
+      "en": "A command-line tool for querying and editing YAML, JSON and XML files."
+    },
+    "description": {
+      "tr": "yq, jq'ya benzer sözdizimiyle YAML ve JSON belgelerini okur, dönüştürür ve yerinde günceller. Otomasyon betiklerinde yapılandırma dosyalarını işlemeyi kolaylaştırır.",
+      "en": "Using jq-like syntax, yq reads, transforms and updates YAML and JSON documents in place. It simplifies configuration processing in automation scripts."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install yq",
+        "hint": "apt"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://mikefarah.gitbook.io/yq/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "`yq '.anahtar' dosya.yaml` biçiminde sorgular çalıştırın.",
+          "`yq -i '.anahtar = \"deger\"' dosya.yaml` komutuyla değişikliği dosyaya geri yazın."
+        ],
+        "tips": [
+          {
+            "cmd": "yq --version",
+            "desc": "Sürümü gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Run queries in the form `yq '.key' file.yaml`.",
+          "Write the change back to the file with `yq -i '.key = \"value\"' file.yaml`."
+        ],
+        "tips": [
+          {
+            "cmd": "yq --version",
+            "desc": "Show the version"
+          }
+        ]
+      }
+    }
   }
 ]);

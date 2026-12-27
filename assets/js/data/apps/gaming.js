@@ -2607,5 +2607,453 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "melonds",
+    "categoryId": "gaming",
+    "subcategoryId": "emulators",
+    "name": "melonDS",
+    "license": "GPL-3.0-only",
+    "url": "https://melonds.kuribo64.net/",
+    "tags": [
+      "Nintendo DS",
+      "DSi",
+      "Öykünücü"
+    ],
+    "summary": {
+      "tr": "Nintendo DS ve DSi oyunlarını yüksek doğrulukla çalıştıran açık kaynak öykünücü.",
+      "en": "An open-source emulator that runs Nintendo DS and DSi games with high accuracy."
+    },
+    "description": {
+      "tr": "melonDS; Nintendo DS ve DSi donanımını hassas biçimde taklit ederek oyunları yüksek uyumlulukla çalıştırır. Wi-Fi, dokunmatik ekran ve kayıt durumu desteği sunar.",
+      "en": "melonDS accurately emulates Nintendo DS and DSi hardware for high game compatibility. It supports Wi-Fi, touchscreen input and save states."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub net.kuribo64.melonDS",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/melonDS-emu/melonDS",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve File > Open ROM ile bir Nintendo DS veya DSi ROM dosyası seçin.",
+          "Kontrol ve ekran düzenini Config menüsünden ayarlayın."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run net.kuribo64.melonDS",
+            "desc": "Uygulamayı başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and choose a Nintendo DS or DSi ROM with File > Open ROM.",
+          "Configure controls and screen layout from the Config menu."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run net.kuribo64.melonDS",
+            "desc": "Launch the app"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "openttd",
+    "categoryId": "gaming",
+    "subcategoryId": "launchers-compat",
+    "name": "OpenTTD",
+    "license": "GPL-2.0",
+    "url": "https://www.openttd.org/",
+    "tags": [
+      "Strateji",
+      "Ulaşım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Transport Tycoon Deluxe tabanlı, açık kaynak ulaşım ve işletme simülasyonu.",
+      "en": "An open-source transport and business simulation based on Transport Tycoon Deluxe."
+    },
+    "description": {
+      "tr": "OpenTTD; demiryolu, karayolu, deniz ve hava taşımacılığı ağları kurarak bir ulaşım imparatorluğu yönetmenizi sağlar. Çok oyunculu mod ve gelişmiş yapay zekâ rakipleri sunar.",
+      "en": "OpenTTD lets you run a transport empire by building rail, road, sea and air networks. It includes multiplayer and advanced AI competitors."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install openttd",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.openttd.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve yeni oyun başlatın.",
+          "Harita türünü, iklimi ve şirket ayarlarını seçip oyuna girin."
+        ],
+        "tips": [
+          {
+            "cmd": "openttd",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and start a new game.",
+          "Choose the map type, climate and company settings, then enter the game."
+        ],
+        "tips": [
+          {
+            "cmd": "openttd",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "0ad",
+    "categoryId": "gaming",
+    "subcategoryId": "launchers-compat",
+    "name": "0 A.D.",
+    "license": "GPL-2.0-or-later",
+    "url": "https://play0ad.com/",
+    "tags": [
+      "RTS",
+      "Strateji",
+      "Tarih"
+    ],
+    "summary": {
+      "tr": "Antik çağda geçen, tamamen ücretsiz ve açık kaynak gerçek zamanlı strateji oyunu.",
+      "en": "A completely free and open-source real-time strategy game set in antiquity."
+    },
+    "description": {
+      "tr": "0 A.D.; farklı uygarlıklar, kaynak yönetimi, şehir kurma ve çok oyunculu savaşlar sunan tarih temalı bir RTS oyunudur. Açık kaynak topluluk tarafından geliştirilir.",
+      "en": "0 A.D. is a historical RTS featuring multiple civilisations, resource management, city building and multiplayer battles. It is developed by an open-source community."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install 0ad",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://play0ad.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı başlatın ve tek oyunculu maç veya çok oyunculu oturum seçin.",
+          "Medeniyetinizi seçip kaynakları toplayarak üs kurmaya başlayın."
+        ],
+        "tips": [
+          {
+            "cmd": "0ad",
+            "desc": "Oyunu terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app and choose a single-player match or multiplayer session.",
+          "Pick your civilisation, gather resources and start building your base."
+        ],
+        "tips": [
+          {
+            "cmd": "0ad",
+            "desc": "Launch the game from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "supertuxkart",
+    "categoryId": "gaming",
+    "subcategoryId": "launchers-compat",
+    "name": "SuperTuxKart",
+    "license": "GPL-2.0-or-later",
+    "url": "https://supertuxkart.net/",
+    "tags": [
+      "Yarış",
+      "Kart",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Sevimli karakterlerle arcade tarzı araç yarışı sunan açık kaynak oyun.",
+      "en": "An open-source arcade kart racing game featuring charming characters."
+    },
+    "description": {
+      "tr": "SuperTuxKart; tek oyunculu kariyer, zaman yarışları ve çok oyunculu modlarla eğlenceli bir yarış deneyimi sunar. Çok sayıda pist, araç ve güçlendirme içerir.",
+      "en": "SuperTuxKart offers a fun racing experience with a single-player career, time trials and multiplayer modes. It includes many tracks, karts and power-ups."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install supertuxkart",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://supertuxkart.net/Community",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı başlatın ve tek oyunculu kariyer veya tek yarış seçin.",
+          "Karakter ve aracınızı seçtikten sonra pistte yarışa başlayın."
+        ],
+        "tips": [
+          {
+            "cmd": "supertuxkart",
+            "desc": "Oyunu terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app and choose the single-player career or a single race.",
+          "Pick your character and kart, then start racing on the track."
+        ],
+        "tips": [
+          {
+            "cmd": "supertuxkart",
+            "desc": "Launch the game from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "wesnoth",
+    "categoryId": "gaming",
+    "subcategoryId": "launchers-compat",
+    "name": "The Battle for Wesnoth",
+    "license": "GPL-2.0-or-later",
+    "url": "https://www.wesnoth.org/",
+    "tags": [
+      "Sıra tabanlı",
+      "Strateji",
+      "Fantezi"
+    ],
+    "summary": {
+      "tr": "Altıgen ızgarada geçen, senaryo ve çok oyunculu modları olan açık kaynak strateji oyunu.",
+      "en": "An open-source turn-based strategy game on a hex grid with campaigns and multiplayer."
+    },
+    "description": {
+      "tr": "The Battle for Wesnoth; fantezi dünyasında geçen sıra tabanlı taktik savaşları ve zengin kampanyalar sunar. Harita ve senaryo düzenleyicileriyle kendi içeriklerinizi oluşturabilirsiniz.",
+      "en": "The Battle for Wesnoth offers turn-based tactical battles and rich campaigns in a fantasy world. Its map and scenario editors let you create your own content."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install wesnoth",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.wesnoth.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı başlatın ve kampanya veya çok oyunculu oyun seçin.",
+          "Senaryo hedeflerine göre birlikleri hareket ettirip saldırıları yönetin."
+        ],
+        "tips": [
+          {
+            "cmd": "wesnoth",
+            "desc": "Oyunu terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch the app and choose a campaign or multiplayer game.",
+          "Move units and manage attacks according to the scenario objectives."
+        ],
+        "tips": [
+          {
+            "cmd": "wesnoth",
+            "desc": "Launch the game from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "luanti",
+    "categoryId": "gaming",
+    "subcategoryId": "launchers-compat",
+    "name": "Luanti",
+    "license": "LGPL-2.1-or-later",
+    "url": "https://www.luanti.org/",
+    "tags": [
+      "Voksel",
+      "Kum havuzu",
+      "Çok oyunculu"
+    ],
+    "summary": {
+      "tr": "Bloklardan oluşan dünyalarda inşa ve keşif sunan açık kaynak voksel oyun platformu.",
+      "en": "An open-source voxel game platform for building and exploring block-based worlds."
+    },
+    "description": {
+      "tr": "Luanti (eski adıyla Minetest), oyun ve mod paketleriyle genişletilebilen voksel tabanlı bir kum havuzu platformudur. Tek oyunculu dünyalar ve çok oyunculu sunucular desteklenir.",
+      "en": "Luanti (formerly Minetest) is a voxel sandbox platform extensible through games and mods. It supports single-player worlds and multiplayer servers."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install luanti",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.luanti.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve tek oyunculu bir dünya oluşturun veya sunucuya katılın.",
+          "İçerik tarayıcısından oyun ve mod paketlerini yükleyerek deneyimi genişletin."
+        ],
+        "tips": [
+          {
+            "cmd": "luanti",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and create a single-player world or join a server.",
+          "Install games and mods from the content browser to expand the experience."
+        ],
+        "tips": [
+          {
+            "cmd": "luanti",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "desmume",
+    "categoryId": "gaming",
+    "subcategoryId": "emulators",
+    "name": "DeSmuME",
+    "license": "GPL-2.0-or-later",
+    "url": "https://desmume.org/",
+    "tags": [
+      "Nintendo DS",
+      "Öykünücü",
+      "Emülatör"
+    ],
+    "summary": {
+      "tr": "Nintendo DS oyunlarını masaüstünde çalıştıran olgun açık kaynak öykünücü.",
+      "en": "A mature open-source emulator that runs Nintendo DS games on the desktop."
+    },
+    "description": {
+      "tr": "DeSmuME; Nintendo DS donanımını yazılımla taklit ederek oyunları kaydetme durumları, save yedekleri ve gamepad desteğiyle oynatır. Çift ekranı tek pencerede veya ayrı pencerelerde gösterir.",
+      "en": "DeSmuME emulates Nintendo DS hardware in software, running games with save states, save backups and gamepad support. It displays both screens in one window or separately."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install desmume",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.desmume.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve File > Open ROM ile bir Nintendo DS ROM dosyası yükleyin.",
+          "Kontrol tuşlarını Config menüsünden kendi tercihinize göre ayarlayın."
+        ],
+        "tips": [
+          {
+            "cmd": "desmume",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and load a Nintendo DS ROM with File > Open ROM.",
+          "Configure the controls to your preference from the Config menu."
+        ],
+        "tips": [
+          {
+            "cmd": "desmume",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fceux",
+    "categoryId": "gaming",
+    "subcategoryId": "emulators",
+    "name": "FCEUX",
+    "license": "GPL-2.0-or-later",
+    "url": "https://fceux.com/",
+    "tags": [
+      "NES",
+      "Famicom",
+      "Öykünücü"
+    ],
+    "summary": {
+      "tr": "NES/Famicom oyunları için hızlı ve doğru öykünme sunan açık kaynak emülatör.",
+      "en": "An open-source emulator offering fast and accurate emulation for NES/Famicom games."
+    },
+    "description": {
+      "tr": "FCEUX; Nintendo Entertainment System oyunlarını yüksek uyumlulukla çalıştırır ve kayıt durumları, Lua betikleri, hile kodları ve video kaydı gibi araçlar sunar.",
+      "en": "FCEUX runs Nintendo Entertainment System games with high compatibility and offers save states, Lua scripting, cheat codes and video recording tools."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install fceux",
+        "hint": "apt"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://fceux.com/web/home.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Uygulamayı açın ve File > Open ROM ile bir NES ROM dosyası yükleyin.",
+          "Config menüsünden tuş atamalarını ve varsa gamepad ayarlarını yapılandırın."
+        ],
+        "tips": [
+          {
+            "cmd": "fceux",
+            "desc": "Uygulamayı terminalden başlatır"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Open the app and load an NES ROM with File > Open ROM.",
+          "Configure key bindings and any gamepad settings from the Config menu."
+        ],
+        "tips": [
+          {
+            "cmd": "fceux",
+            "desc": "Launch the app from a terminal"
+          }
+        ]
+      }
+    }
   }
 ]);

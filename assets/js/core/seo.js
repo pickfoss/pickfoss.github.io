@@ -796,6 +796,21 @@ LP.seo = (function () {
     }
 
     if (page === "why") {
+      var whyFaqItems = [];
+      for (var whyFaqIndex = 1; whyFaqIndex <= 6; whyFaqIndex++) {
+        var whyFaqQuestion = safeT("why.faq" + whyFaqIndex + "Q", "");
+        var whyFaqAnswer = safeT("why.faq" + whyFaqIndex + "A", "");
+        if (whyFaqQuestion && whyFaqAnswer) {
+          whyFaqItems.push({
+            "@type": "Question",
+            name: whyFaqQuestion,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: whyFaqAnswer
+            }
+          });
+        }
+      }
       graph.push(
         webPageNode("WebPage", meta, url, base, {
           breadcrumb: { "@id": base + "#breadcrumb" }
@@ -808,6 +823,13 @@ LP.seo = (function () {
           base
         )
       );
+      if (whyFaqItems.length) {
+        graph.push({
+          "@type": "FAQPage",
+          "@id": url + "#faq",
+          mainEntity: whyFaqItems
+        });
+      }
       return { "@context": "https://schema.org", "@graph": graph };
     }
 
