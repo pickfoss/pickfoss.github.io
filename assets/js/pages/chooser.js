@@ -488,6 +488,7 @@ LP.pages.chooser = (function () {
       var base = typeof a.base === "string" ? a.base : "";
       var init = typeof a.init === "string" ? a.init : "";
       var wantsCyber = explicitPurposes.indexOf("cybersecurity") !== -1;
+      var wantsWM = desk === "wm";
 
       var possible = 15;
       if (exp === "beginner") possible += 8 * markFactor("experience", exp);
@@ -504,6 +505,7 @@ LP.pages.chooser = (function () {
       if (hw === "low") possible += 7 * markFactor("hardware", hw);
       else if (hw === "mid" || hw === "high") possible += 4 * markFactor("hardware", hw);
       if (DESK_MAP[desk]) possible += 8 * markFactor("desktop", desk);
+      else if (wantsWM) possible += 10 * markFactor("desktop", desk);
       if (rel === "stable") possible += 5 * markFactor("release", rel);
       else if (rel === "rolling") possible += 6 * markFactor("release", rel);
       if (pkg === UNKNOWN_ANSWER) possible += UNKNOWN_EASE_BONUS * markFactor("packages", pkg);
@@ -556,7 +558,11 @@ LP.pages.chooser = (function () {
 
       var rows = distros
         .filter(function (distro) {
-          return wantsCyber || CYBER_DISTROS.indexOf(distro.id) === -1;
+          return (
+            wantsCyber ||
+            CYBER_DISTROS.indexOf(distro.id) === -1 ||
+            (wantsWM && distro.id === "athena-os")
+          );
         })
         .map(function (distro, order) {
           var row = { distro: distro, score: 0, reasons: [], order: order, factor: 1 };
@@ -718,6 +724,20 @@ LP.pages.chooser = (function () {
                 8
               );
             } else {
+              add(row, -2);
+            }
+          } else if (wantsWM) {
+            if (distroDesktops.indexOf("hyprland") !== -1) {
+              add(row, 10, t("chooser.reasonWindowManagerHyprland"), 10);
+            } else if (distroDesktops.indexOf("other") !== -1) {
+              if (distro.releaseStyle === "rolling" || distro.base === "arch" || ease <= 2) {
+                add(row, 7, t("chooser.reasonWindowManager"), 7);
+              } else {
+                add(row, 2, t("chooser.reasonWindowManager"), 2);
+              }
+            } else if (distro.base === "arch" || (distro.base === "independent" && ease <= 2)) {
+              add(row, 6, t("chooser.reasonWindowManager"), 6);
+            } else if (ease >= 4) {
               add(row, -2);
             }
           }

@@ -1165,6 +1165,10 @@ LP.data.setUi({
       reasonLowHardware: "Düşük donanımda akıcı çalışacak şekilde tasarlanmıştır.",
       reasonHighHardware: "Güçlü donanımdan verim alacak güncel bileşenler içerir.",
       reasonDesktop: "Tercih ettiğiniz masaüstü anlayışına yakın: {desktop}.",
+      reasonWindowManager:
+        "Hyprland, Sway veya i3 gibi döşemeli pencere yöneticilerini kurmaya ve özelleştirmeye uygundur.",
+      reasonWindowManagerHyprland:
+        "Hyprland gibi döşemeli pencere yöneticileriyle birlikte gelir.",
       reasonStable: "Sabit sürüm modeliyle öngörülebilir güncellemeler sunar.",
       reasonRolling: "Yuvarlanan sürüm modeliyle en güncel yazılımı verir.",
       reasonPackage: "Aşina olduğunuz {pm} paket yönetimiyle gelir.",
@@ -1397,6 +1401,11 @@ LP.data.setUi({
               value: "cinnamon",
               label: "Windows'a benzer düzen",
               desc: "Cinnamon veya MATE: tanıdık paneller, açılır menüler ve masaüstü simgeleri."
+            },
+            {
+              value: "wm",
+              label: "Pencere yöneticisi (Hyprland vb.)",
+              desc: "Hyprland, Sway, i3 veya bspwm gibi klavye odaklı, döşemeli ve tamamen özelleştirilebilir pencere yöneticileri."
             },
             {
               value: "other",
@@ -3027,6 +3036,10 @@ LP.data.setUi({
       reasonLowHardware: "Designed to run smoothly on low-end hardware.",
       reasonHighHardware: "Includes current components that make the most of capable hardware.",
       reasonDesktop: "Close to the desktop style you prefer: {desktop}.",
+      reasonWindowManager:
+        "Well suited to installing and customising tiling window managers such as Hyprland, Sway, or i3.",
+      reasonWindowManagerHyprland:
+        "Ships with tiling window managers such as Hyprland.",
       reasonStable: "Fixed releases provide predictable updates.",
       reasonRolling: "A rolling release model delivers the newest software.",
       reasonPackage: "Comes with the {pm} package management you are familiar with.",
@@ -3259,6 +3272,11 @@ LP.data.setUi({
               value: "cinnamon",
               label: "A Windows-like layout",
               desc: "Cinnamon or MATE: familiar panels, menus, and desktop icons."
+            },
+            {
+              value: "wm",
+              label: "Window manager (Hyprland, etc.)",
+              desc: "Keyboard-driven, tiling, fully customisable window managers such as Hyprland, Sway, i3, or bspwm."
             },
             {
               value: "other",
