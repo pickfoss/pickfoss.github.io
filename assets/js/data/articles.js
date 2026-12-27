@@ -32731,18 +32731,24 @@ LP.data.addArticles([
             "type": "links",
             "items": [
               {
-                "href": "/articles/docker-and-containers-guide/",
-                "external": true,
-                "label": "Docker ve Konteynerler Rehberi",
+                "page": "article",
+                "id": "docker-and-containers-guide",
+                "label": {
+                  "tr": "Docker ve Konteynerler Rehberi",
+                  "en": "Docker and Containers Guide"
+                },
                 "text": {
                   "tr": "Sanal makineler ile konteynerler arasındaki farkı ve konteyner güvenliğini inceleyin.",
                   "en": "Compare virtual machines with containers and review container security."
                 }
               },
               {
-                "href": "/articles/linux-firewall-and-networking-basics/",
-                "external": true,
-                "label": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                "page": "article",
+                "id": "linux-firewall-and-networking-basics",
+                "label": {
+                  "tr": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                  "en": "Linux Firewall and Networking Basics"
+                },
                 "text": {
                   "tr": "Köprü ve NAT ağlarınızı nftables/UFW ile sıkılaştırın.",
                   "en": "Harden your bridged and NAT networks with nftables/UFW."
@@ -34008,27 +34014,36 @@ LP.data.addArticles([
             "type": "links",
             "items": [
               {
-                "href": "/articles/privacy-and-security-guide/",
-                "external": false,
-                "label": "Gizlilik ve Güvenlik Rehberi",
+                "page": "article",
+                "id": "privacy-and-security-guide",
+                "label": {
+                  "tr": "Gizlilik ve Güvenlik Rehberi",
+                  "en": "Privacy and Security Guide"
+                },
                 "text": {
                   "tr": "Tehdit modeli, şifreleme ve hesap güvenliğiyle yedek planınızı bütünleştirin.",
                   "en": "Integrate your backup plan with threat modelling, encryption, and account security."
                 }
               },
               {
-                "href": "/articles/linux-firewall-and-networking-basics/",
-                "external": true,
-                "label": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                "page": "article",
+                "id": "linux-firewall-and-networking-basics",
+                "label": {
+                  "tr": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                  "en": "Linux Firewall and Networking Basics"
+                },
                 "text": {
                   "tr": "Uzak yedek sunucunuzu ve yedek portlarını güvenlik duvarıyla koruyun.",
                   "en": "Protect your remote backup server and backup ports with a firewall."
                 }
               },
               {
-                "href": "/articles/virtual-machines-kvm-qemu-gpu-passthrough/",
-                "external": false,
-                "label": "KVM/QEMU ve GPU Passthrough Rehberi",
+                "page": "article",
+                "id": "virtual-machines-kvm-qemu-gpu-passthrough",
+                "label": {
+                  "tr": "KVM/QEMU ve GPU Passthrough Rehberi",
+                  "en": "KVM/QEMU and GPU Passthrough Guide"
+                },
                 "text": {
                   "tr": "Sanal makinelerin disklerini ve tanımlarını tutarlı biçimde yedekleyin.",
                   "en": "Back up virtual machine disks and definitions consistently."
@@ -35369,27 +35384,36 @@ LP.data.addArticles([
             "type": "links",
             "items": [
               {
-                "href": "/articles/linux-firewall-and-networking-basics/",
-                "external": false,
-                "label": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                "page": "article",
+                "id": "linux-firewall-and-networking-basics",
+                "label": {
+                  "tr": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                  "en": "Linux Firewall and Networking Basics"
+                },
                 "text": {
                   "tr": "Yalnızca gerekli portları açın ve sunucuyu nftables/UFW ile koruyun.",
                   "en": "Open only the required ports and protect the server with nftables/UFW."
                 }
               },
               {
-                "href": "/articles/linux-backup-and-data-recovery/",
-                "external": false,
-                "label": "Linux'ta Yedekleme ve Veri Kurtarma",
+                "page": "article",
+                "id": "linux-backup-and-data-recovery",
+                "label": {
+                  "tr": "Linux'ta Yedekleme ve Veri Kurtarma",
+                  "en": "Linux Backup and Data Recovery"
+                },
                 "text": {
                   "tr": "Posta kutularını, yapılandırmaları ve DKIM anahtarlarını şifreli yedekleyin.",
                   "en": "Back up mailboxes, configurations, and DKIM keys with encryption."
                 }
               },
               {
-                "href": "/articles/privacy-and-security-guide/",
-                "external": false,
-                "label": "Gizlilik ve Güvenlik Rehberi",
+                "page": "article",
+                "id": "privacy-and-security-guide",
+                "label": {
+                  "tr": "Gizlilik ve Güvenlik Rehberi",
+                  "en": "Privacy and Security Guide"
+                },
                 "text": {
                   "tr": "E-posta gizliliği, hesap güvenliği ve olay müdahalesi ilkelerini uygulayın.",
                   "en": "Apply email privacy, account security, and incident response principles."
@@ -36333,18 +36357,24 @@ LP.data.addArticles([
             "type": "links",
             "items": [
               {
-                "href": "/articles/linux-desktop-audio-video-production/",
-                "external": false,
-                "label": "Linux Masaüstünde Ses, Video ve Detaylı Üretim",
+                "page": "article",
+                "id": "linux-desktop-audio-video-production",
+                "label": {
+                  "tr": "Linux Masaüstünde Ses, Video ve Detaylı Üretim",
+                  "en": "Linux Desktop Audio, Video and Detailed Production"
+                },
                 "text": {
                   "tr": "PipeWire, OBS, DaVinci Resolve ve Blender kurulumuna geçin.",
                   "en": "Move on to setting up PipeWire, OBS, DaVinci Resolve, and Blender."
                 }
               },
               {
-                "href": "/articles/linux-backup-and-data-recovery/",
-                "external": false,
-                "label": "Linux'ta Yedekleme ve Veri Kurtarma",
+                "page": "article",
+                "id": "linux-backup-and-data-recovery",
+                "label": {
+                  "tr": "Linux'ta Yedekleme ve Veri Kurtarma",
+                  "en": "Linux Backup and Data Recovery"
+                },
                 "text": {
                   "tr": "Değişikliklerden önce anlık görüntü ve yedek alın.",
                   "en": "Take snapshots and backups before making changes."
@@ -37593,27 +37623,36 @@ LP.data.addArticles([
             "type": "links",
             "items": [
               {
-                "href": "/articles/linux-firewall-and-networking-basics/",
-                "external": false,
-                "label": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                "page": "article",
+                "id": "linux-firewall-and-networking-basics",
+                "label": {
+                  "tr": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                  "en": "Linux Firewall and Networking Basics"
+                },
                 "text": {
                   "tr": "Savunma tarafında nftables/UFW kurallarını ve ağ teşhisini derinleştirin.",
                   "en": "Deepen your nftables/UFW rules and network diagnostics on the defensive side."
                 }
               },
               {
-                "href": "/articles/virtual-machines-kvm-qemu-gpu-passthrough/",
-                "external": false,
-                "label": "KVM/QEMU ile Sanal Makineler",
+                "page": "article",
+                "id": "virtual-machines-kvm-qemu-gpu-passthrough",
+                "label": {
+                  "tr": "KVM/QEMU ile Sanal Makineler",
+                  "en": "Virtual Machines with KVM/QEMU"
+                },
                 "text": {
                   "tr": "İzole laboratuvarınızı KVM/QEMU ile kurmayı öğrenin.",
                   "en": "Learn to build your isolated lab with KVM/QEMU."
                 }
               },
               {
-                "href": "/articles/privacy-and-security-guide/",
-                "external": false,
-                "label": "Gizlilik ve Güvenlik Rehberi",
+                "page": "article",
+                "id": "privacy-and-security-guide",
+                "label": {
+                  "tr": "Gizlilik ve Güvenlik Rehberi",
+                  "en": "Privacy and Security Guide"
+                },
                 "text": {
                   "tr": "Saldırı yüzeyinizi azaltmak için kişisel güvenlik ilkelerini gözden geçirin.",
                   "en": "Review personal security principles to reduce your attack surface."
@@ -38423,18 +38462,24 @@ LP.data.addArticles([
             "type": "links",
             "items": [
               {
-                "href": "/articles/linux-hardware-drivers-troubleshooting/",
-                "external": false,
-                "label": "Linux Donanım Sürücüleri ve Sorun Giderme",
+                "page": "article",
+                "id": "linux-hardware-drivers-troubleshooting",
+                "label": {
+                  "tr": "Linux Donanım Sürücüleri ve Sorun Giderme",
+                  "en": "Linux Hardware Drivers and Troubleshooting"
+                },
                 "text": {
                   "tr": "GPU, Wi-Fi ve diğer sürücü sorunlarını çözün.",
                   "en": "Solve GPU, Wi-Fi, and other driver problems."
                 }
               },
               {
-                "href": "/articles/linux-backup-and-data-recovery/",
-                "external": false,
-                "label": "Linux'ta Yedekleme ve Veri Kurtarma",
+                "page": "article",
+                "id": "linux-backup-and-data-recovery",
+                "label": {
+                  "tr": "Linux'ta Yedekleme ve Veri Kurtarma",
+                  "en": "Linux Backup and Data Recovery"
+                },
                 "text": {
                   "tr": "Projelerinizi şifreli ve düzenli yedekleyin.",
                   "en": "Back up your projects regularly and securely."
@@ -39479,27 +39524,36 @@ LP.data.addArticles([
             "type": "links",
             "items": [
               {
-                "href": "/articles/linux-backup-and-data-recovery/",
-                "external": false,
-                "label": "Linux'ta Yedekleme ve Veri Kurtarma",
+                "page": "article",
+                "id": "linux-backup-and-data-recovery",
+                "label": {
+                  "tr": "Linux'ta Yedekleme ve Veri Kurtarma",
+                  "en": "Linux Backup and Data Recovery"
+                },
                 "text": {
                   "tr": "Restic/borg yedeklerini systemd zamanlayıcılarıyla otomatikleştirin.",
                   "en": "Automate restic/borg backups with systemd timers."
                 }
               },
               {
-                "href": "/articles/build-your-own-home-server/",
-                "external": false,
-                "label": "Kendi Ev Sunucunu Kur",
+                "page": "article",
+                "id": "build-your-own-home-server",
+                "label": {
+                  "tr": "Kendi Ev Sunucunu Kur",
+                  "en": "Build Your Own Home Server"
+                },
                 "text": {
                   "tr": "Ev sunucusu servislerini Ansible ile yönetilebilir hâle getirin.",
                   "en": "Make home server services manageable with Ansible."
                 }
               },
               {
-                "href": "/articles/k3s-kubernetes-gitops-guide/",
-                "external": false,
-                "label": "k3s ve GitOps ile İleri Kubernetes",
+                "page": "article",
+                "id": "k3s-kubernetes-gitops-guide",
+                "label": {
+                  "tr": "k3s ve GitOps ile İleri Kubernetes",
+                  "en": "Advanced Kubernetes with k3s and GitOps"
+                },
                 "text": {
                   "tr": "Konteyner iş yüklerini ileri seviye otomasyonla yönetin.",
                   "en": "Manage container workloads with advanced automation."
@@ -40671,36 +40725,48 @@ LP.data.addArticles([
             "type": "links",
             "items": [
               {
-                "href": "/articles/docker-and-containers-guide/",
-                "external": false,
-                "label": "Docker ve Konteynerler Rehberi",
+                "page": "article",
+                "id": "docker-and-containers-guide",
+                "label": {
+                  "tr": "Docker ve Konteynerler Rehberi",
+                  "en": "Docker and Containers Guide"
+                },
                 "text": {
                   "tr": "Konteyner, imaj ve Compose temellerini pekiştirin.",
                   "en": "Refresh container, image, and Compose fundamentals."
                 }
               },
               {
-                "href": "/articles/linux-firewall-and-networking-basics/",
-                "external": false,
-                "label": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                "page": "article",
+                "id": "linux-firewall-and-networking-basics",
+                "label": {
+                  "tr": "Linux Güvenlik Duvarı ve Ağ Temelleri",
+                  "en": "Linux Firewall and Networking Basics"
+                },
                 "text": {
                   "tr": "Küme düğümlerini nftables/UFW ile koruyun.",
                   "en": "Protect cluster nodes with nftables/UFW."
                 }
               },
               {
-                "href": "/articles/virtual-machines-kvm-qemu-gpu-passthrough/",
-                "external": false,
-                "label": "KVM/QEMU ile Sanal Makineler",
+                "page": "article",
+                "id": "virtual-machines-kvm-qemu-gpu-passthrough",
+                "label": {
+                  "tr": "KVM/QEMU ile Sanal Makineler",
+                  "en": "Virtual Machines with KVM/QEMU"
+                },
                 "text": {
                   "tr": "k3s düğümlerini sanal makinelerde kurun.",
                   "en": "Run k3s nodes in virtual machines."
                 }
               },
               {
-                "href": "/articles/linux-backup-and-data-recovery/",
-                "external": false,
-                "label": "Linux'ta Yedekleme ve Veri Kurtarma",
+                "page": "article",
+                "id": "linux-backup-and-data-recovery",
+                "label": {
+                  "tr": "Linux'ta Yedekleme ve Veri Kurtarma",
+                  "en": "Linux Backup and Data Recovery"
+                },
                 "text": {
                   "tr": "Yedekleme ve geri yükleme ilkelerini gözden geçirin.",
                   "en": "Review backup and restore principles."
@@ -41774,8 +41840,8 @@ LP.data.addArticles([
         "Video sources and guides",
         [
           p(
-            "Aşağıdaki iki ana video, bu rehberdeki adımları görsel olarak takip etmenize yardımcı olur. İlk video İngilizce olarak Pixel cihazda LineageOS kurulumunu baştan sona gösterir; ikincisi İngilizce olarak Xiaomi cihazda önyükleyici kilidini açma, recovery ve özel ROM flash'lama akışını anlatır. Ek videolar bölümünde Türkçe iki kaynak yer alır: biri custom ROM kavramlarını, diğeri Samsung bir cihazda özel ROM kurulumunu anlatır.",
-            "The two main videos below help you follow the steps visually. The first is in English and shows a complete LineageOS installation on a Pixel; the second is in English and covers bootloader unlocking, recovery and custom ROM flashing on a Xiaomi device. The extra-videos section adds two Turkish resources: one explains custom ROM concepts and the other demonstrates a custom ROM installation on a Samsung phone."
+            "Aşağıdaki iki ana video, bu rehberdeki adımları görsel olarak takip etmenize yardımcı olur. İlk video İngilizce olarak Pixel cihazda LineageOS kurulumunu baştan sona gösterir; ikincisi Türkçe olarak Samsung Galaxy A52 üzerinde özel ROM kurulumunu uygulamalı anlatır. Ek videolar bölümünde İngilizce olarak Xiaomi cihazda önyükleyici kilidi, recovery ve özel ROM flash'lama akışını anlatan bir kaynak ile Türkçe olarak custom ROM kavramlarını ve dikkat edilmesi gerekenleri anlatan bir video yer alır.",
+            "The two main videos below help you follow the steps visually. The first is in English and shows a complete LineageOS installation on a Pixel; the second is in Turkish and demonstrates a custom ROM installation on a Samsung Galaxy A52. The extra-videos section adds an English resource covering bootloader unlocking, recovery and custom ROM flashing on a Xiaomi device, and a Turkish video explaining custom ROM concepts and cautions."
           ),
           videos("", "", "", "", [
             video(
@@ -41788,21 +41854,30 @@ LP.data.addArticles([
               "Demonstrates platform-tools setup, bootloader unlock, Lineage Recovery, sideload and optional GApps on a Pixel 7a."
             ),
             video(
-              "by9t-NlFdrA",
-              "How To Flash Any Custom ROM In Xiaomi Device | Android 17 Guide",
-              "How To Flash Any Custom ROM In Xiaomi Device | Android 17 Guide",
-              "Technical Krish (İngilizce)",
-              "Technical Krish (English)",
-              "Xiaomi cihazda önyükleyici kilidi, recovery, PixelOS benzeri ROM flash'lama ve açılış döngüsü çözümünü adım adım anlatır.",
-              "Walks through bootloader unlock, recovery, flashing a PixelOS-style ROM and fixing a bootloop on a Xiaomi device."
+              "Kz5bvGeWfD8",
+              "SAMSUNG Galaxy A52 4G – Özel ROM (Custom ROM) Yükleme",
+              "SAMSUNG Galaxy A52 4G – Özel ROM (Custom ROM) Yükleme",
+              "HardReset_tr (Türkçe)",
+              "HardReset_tr (Turkish)",
+              "Model kontrolü, gerekli dosyalar, kurtarma ve custom ROM yükleme adımlarını Samsung Galaxy A52 üzerinde gösterir.",
+              "Shows model verification, required files, recovery and custom ROM installation steps on a Samsung Galaxy A52."
             )
           ]),
           videos(
             "Ek videolar",
             "Extra videos",
-            "Türkçe iki ek kaynak: Yusuf İpek custom ROM kavramlarını ve dikkat edilmesi gerekenleri anlatırken HardReset_tr Samsung Galaxy A52 üzerinde özel ROM kurulumunu uygulamalı gösterir. Videolardaki cihaz ve dosya adları örnektir; kendi cihazının codename'ini doğrula.",
-            "Two extra Turkish resources: Yusuf İpek explains custom ROM concepts and cautions, while HardReset_tr demonstrates a custom ROM installation on a Samsung Galaxy A52. Device and file names in videos are examples; verify your own device codename.",
+            "İki ek kaynak: Technical Krish İngilizce olarak Xiaomi cihazda önyükleyici kilidi, recovery, PixelOS benzeri ROM flash'lama ve açılış döngüsü çözümünü anlatır; Yusuf İpek Türkçe olarak custom ROM kavramlarını ve dikkat edilmesi gerekenleri ele alır. Videolardaki cihaz ve dosya adları örnektir; kendi cihazının codename'ini doğrula.",
+            "Two extra resources: Technical Krish covers bootloader unlocking, recovery, flashing a PixelOS-style ROM and fixing a bootloop on a Xiaomi device in English; Yusuf İpek explains custom ROM concepts and cautions in Turkish. Device and file names in videos are examples; verify your own device codename.",
             [
+              video(
+                "by9t-NlFdrA",
+                "How To Flash Any Custom ROM In Xiaomi Device | Android 17 Guide",
+                "How To Flash Any Custom ROM In Xiaomi Device | Android 17 Guide",
+                "Technical Krish (İngilizce)",
+                "Technical Krish (English)",
+                "Xiaomi cihazda önyükleyici kilidi, recovery, PixelOS benzeri ROM flash'lama ve açılış döngüsü çözümünü adım adım anlatır.",
+                "Walks through bootloader unlock, recovery, flashing a PixelOS-style ROM and fixing a bootloop on a Xiaomi device."
+              ),
               video(
                 "rPCOs2M3cKA",
                 "Custom ROM Hakkında Bilmeniz Gereken Her Şey",
@@ -41811,15 +41886,6 @@ LP.data.addArticles([
                 "Yusuf İpek (Turkish)",
                 "Custom ROM nedir, avantajları ve riskleri nelerdir, kurulum öncesi nelere dikkat edilmeli sorularını kavramsal olarak yanıtlar.",
                 "Conceptually answers what a custom ROM is, its benefits and risks, and what to watch before installing."
-              ),
-              video(
-                "Kz5bvGeWfD8",
-                "SAMSUNG Galaxy A52 4G – Özel ROM (Custom ROM) Yükleme",
-                "SAMSUNG Galaxy A52 4G – Özel ROM (Custom ROM) Yükleme",
-                "HardReset_tr (Türkçe)",
-                "HardReset_tr (Turkish)",
-                "Model kontrolü, gerekli dosyalar, kurtarma ve custom ROM yükleme adımlarını Samsung Galaxy A52 üzerinde gösterir.",
-                "Shows model verification, required files, recovery and custom ROM installation steps on a Samsung Galaxy A52."
               )
             ]
           )
@@ -42555,8 +42621,8 @@ LP.data.addArticles([
         "Video sources and guides",
         [
           p(
-            "Aşağıdaki iki ana video İngilizce olarak Magisk ile root atmayı ve modül ekosistemini anlatır. Ek videolar bölümünde Türkçe iki kaynak yer alır: Yusuf İpek Magisk kurulumunu adım adım gösterir, Tek Bilgin ise Magisk ayarları, root gizleme ve kurulum sonrası kontrolleri ele alır. Videolardaki cihaz ve sürümler örnektir; kendi cihazının boot imajını ve ROM sürümünü kullan.",
-            "The two main videos below cover rooting with Magisk and the module ecosystem in English. The extra-videos section adds two Turkish resources: Yusuf İpek demonstrates a step-by-step Magisk installation, and Tek Bilgin covers Magisk settings, root hiding and post-install checks. Devices and versions in videos are examples; use your own device's boot image and ROM version."
+            "Aşağıdaki iki ana video Magisk ile root atmayı uygulamalı gösterir: ilki İngilizce olarak önyükleyici kilidi, boot imajını Magisk ile yamalama, fastboot yüklemesi ve root doğrulamasını anlatır; ikincisi Türkçe olarak Magisk kurulumunu ve root gizlemeyi uygulamalı gösterir. Ek videolar bölümünde İngilizce olarak Magisk ve KernelSU modüllerini tanıtan bir kaynak ile Türkçe olarak Magisk ayarları, root gizleme ve kurulum sonrası kontrolleri ele alan bir video yer alır. Videolardaki cihaz ve sürümler örnektir; kendi cihazının boot imajını ve ROM sürümünü kullan.",
+            "The two main videos below demonstrate rooting with Magisk in practice: the first, in English, covers bootloader unlocking, patching the boot image with Magisk, fastboot flashing and root verification; the second, in Turkish, demonstrates Magisk installation and root hiding. The extra-videos section adds an English resource introducing Magisk and KernelSU modules, and a Turkish video covering Magisk settings, root hiding and post-install checks. Devices and versions in videos are examples; use your own device's boot image and ROM version."
           ),
           videos("", "", "", "", [
             video(
@@ -42569,29 +42635,29 @@ LP.data.addArticles([
               "Shows bootloader unlock, patching the boot image with Magisk, single/dual-slot fastboot flashing and root verification step by step."
             ),
             video(
-              "9g5buXmkXr0",
-              "Magisk Modules/KernelSU Modules: All Modules are here | 2024 Edition",
-              "Magisk Modules/KernelSU Modules: All Modules are here | 2024 Edition",
-              "Everything Android (İngilizce)",
-              "Everything Android (English)",
-              "Magisk ve KernelSU modüllerinin ne yaptığını ve popüler modül kategorilerini tanıtır; modül seçerken kaynağı doğrulamanın önemini hatırlatır.",
-              "Introduces what Magisk and KernelSU modules do and popular module categories; reminds viewers to verify module sources."
+              "xaiLb68FT-k",
+              "Telefona Nasıl Root Atılır? Magisk Kurulumu",
+              "Telefona Nasıl Root Atılır? Magisk Kurulumu",
+              "Yusuf İpek (Türkçe)",
+              "Yusuf İpek (Turkish)",
+              "Boot imajını Magisk ile yamalama, root atma ve uygulamalardan root'u gizleme adımlarını uygulamalı anlatır.",
+              "Practically demonstrates patching the boot image with Magisk, rooting and hiding root from apps."
             )
           ]),
           videos(
             "Ek videolar",
             "Extra videos",
-            "Türkçe iki ek kaynak: Yusuf İpek Magisk ile root atmayı ve root gizlemeyi anlatır; Tek Bilgin Magisk ayarları ve kurulum sonrası kontrolleri ele alır.",
-            "Two extra Turkish resources: Yusuf İpek explains rooting and root hiding with Magisk; Tek Bilgin covers Magisk settings and post-install checks.",
+            "İki ek kaynak: Everything Android İngilizce olarak Magisk ve KernelSU modüllerinin ne yaptığını ve popüler modül kategorilerini tanıtır; Tek Bilgin Türkçe olarak Magisk ayarları, Zygisk/DenyList kullanımı, kurulum sonrası kontroller ve root gizleme sorunlarını ele alır.",
+            "Two extra resources: Everything Android introduces what Magisk and KernelSU modules do and popular module categories in English; Tek Bilgin covers Magisk settings, Zygisk/DenyList usage, post-install checks and root hiding issues in Turkish.",
             [
               video(
-                "xaiLb68FT-k",
-                "Telefona Nasıl Root Atılır? Magisk Kurulumu",
-                "Telefona Nasıl Root Atılır? Magisk Kurulumu",
-                "Yusuf İpek (Türkçe)",
-                "Yusuf İpek (Turkish)",
-                "Boot imajını Magisk ile yamalama, root atma ve uygulamalardan root'u gizleme adımlarını uygulamalı anlatır.",
-                "Practically demonstrates patching the boot image with Magisk, rooting and hiding root from apps."
+                "9g5buXmkXr0",
+                "Magisk Modules/KernelSU Modules: All Modules are here | 2024 Edition",
+                "Magisk Modules/KernelSU Modules: All Modules are here | 2024 Edition",
+                "Everything Android (İngilizce)",
+                "Everything Android (English)",
+                "Magisk ve KernelSU modüllerinin ne yaptığını ve popüler modül kategorilerini tanıtır; modül seçerken kaynağı doğrulamanın önemini hatırlatır.",
+                "Introduces what Magisk and KernelSU modules do and popular module categories; reminds viewers to verify module sources."
               ),
               video(
                 "zBIGR64VTyI",
