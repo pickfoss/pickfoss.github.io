@@ -42699,3 +42699,3338 @@ LP.data.addArticles([
 
   LP.data.addArticles([rootGuide]);
 })();
+
+(function () {
+  "use strict";
+
+  function L(tr, en) {
+    return { tr: tr, en: en };
+  }
+
+  function p(tr, en) {
+    return { type: "p", text: L(tr, en) };
+  }
+
+  function checklist(items) {
+    return {
+      type: "checklist",
+      items: items.map(function (item) {
+        return L(item[0], item[1]);
+      })
+    };
+  }
+
+  function bulletList(items) {
+    return {
+      type: "list",
+      items: items.map(function (item) {
+        return L(item[0], item[1]);
+      })
+    };
+  }
+
+  function steps(items) {
+    return {
+      type: "steps",
+      items: items.map(function (item) {
+        return L(item[0], item[1]);
+      })
+    };
+  }
+
+  function code(labelTr, labelEn, text, noteTr, noteEn) {
+    return {
+      type: "code",
+      label: L(labelTr, labelEn),
+      text: text,
+      note: L(noteTr || "", noteEn || "")
+    };
+  }
+
+  function callout(tone, titleTr, titleEn, textTr, textEn) {
+    return {
+      type: "callout",
+      tone: tone,
+      title: L(titleTr, titleEn),
+      text: L(textTr, textEn)
+    };
+  }
+
+  function table(headersTr, headersEn, rowsTr, rowsEn) {
+    return {
+      type: "table",
+      headers: L(headersTr, headersEn),
+      rows: L(rowsTr, rowsEn)
+    };
+  }
+
+  function ext(href, label, textTr, textEn) {
+    return {
+      href: href,
+      external: true,
+      label: label,
+      text: L(textTr, textEn)
+    };
+  }
+
+  function pageLink(page, id, labelTr, labelEn, textTr, textEn) {
+    var item = { page: page, label: L(labelTr, labelEn), text: L(textTr, textEn) };
+    if (id) item.id = id;
+    return item;
+  }
+
+  function links(titleTr, titleEn, items) {
+    var block = { type: "links", items: items };
+    if (titleTr || titleEn) block.title = L(titleTr, titleEn);
+    return block;
+  }
+
+  function videos(titleTr, titleEn, textTr, textEn, items) {
+    var block = { type: "videos", items: items };
+    if (titleTr || titleEn) block.title = L(titleTr, titleEn);
+    if (textTr || textEn) block.text = L(textTr, textEn);
+    return block;
+  }
+
+  function video(id, titleTr, titleEn, sourceTr, sourceEn, descTr, descEn) {
+    return {
+      id: id,
+      url: "https://www.youtube.com/watch?v=" + id,
+      title: L(titleTr, titleEn),
+      source: L(sourceTr, sourceEn),
+      description: L(descTr, descEn)
+    };
+  }
+
+  function section(id, icon, titleTr, titleEn, blocks) {
+    return {
+      id: id,
+      icon: icon,
+      title: L(titleTr, titleEn),
+      blocks: blocks
+    };
+  }
+
+  var guideMicrocontrollers = {
+    id: "microcontrollers-embedded-systems-guide",
+    category: "install-hardware",
+    order: 31,
+    icon: "cpu",
+    tone: "teal",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingTime: 50,
+    level: L("Orta", "Intermediate"),
+    title: L(
+      "Mikrodenetleyicilerle Gömülü Sistemlere Giriş: ESP32, Arduino, Raspberry Pi ve STM32",
+      "Embedded Systems with Microcontrollers: ESP32, Arduino, Raspberry Pi and STM32"
+    ),
+    summary: L(
+      "Mikrodenetleyicinin ne olduğundan GPIO, haberleşme protokolleri ve gerçek zamanlı programlamaya; ESP32, Arduino, Raspberry Pi ve STM32 karşılaştırmasından sunucu, ağ, ev otomasyonu, öğrenci projeleri ve yetkili siber güvenlik testlerine kadar uygulamalı ve güvenlik odaklı bir gömülü sistem rehberi.",
+      "A hands-on, security-minded embedded systems guide: what a microcontroller is, GPIO, communication protocols and real-time programming, ESP32, Arduino, Raspberry Pi and STM32 compared, and practical use in servers, networking, home automation, student projects and authorised security testing."
+    ),
+    highlights: L(
+      [
+        "Mikrodenetleyici, tek kart bilgisayar ve işlemci arasındaki fark",
+        "ESP32, Arduino, Raspberry Pi ve STM32 için bilinçli seçim rehberi",
+        "GPIO, PWM, ADC, UART, I2C, SPI ve güvenli elektrik temelleri",
+        "Pi-hole, router, ev sunucusu, ESP32 ağ araçları ve yetkili pentest kullanımları"
+      ],
+      [
+        "The difference between a microcontroller, a single-board computer and a CPU",
+        "An informed choice between ESP32, Arduino, Raspberry Pi and STM32",
+        "GPIO, PWM, ADC, UART, I2C, SPI and safe electrical fundamentals",
+        "Pi-hole, routers, home servers, ESP32 network tools and authorised pentest use"
+      ]
+    ),
+    tags: L(
+      ["ESP32", "Arduino", "Raspberry Pi", "STM32", "Gömülü sistemler", "GPIO", "IoT", "Pi-hole", "Pentest"],
+      ["ESP32", "Arduino", "Raspberry Pi", "STM32", "Embedded systems", "GPIO", "IoT", "Pi-hole", "Pentest"]
+    ),
+    sections: [
+      section(
+        "kapsam",
+        "circle-help",
+        "Mikrodenetleyici nedir ve bu rehber kimin için?",
+        "What is a microcontroller and who is this guide for?",
+        [
+          p(
+            `Mikrodenetleyici (MCU), bir çipte işlemci çekirdeği, bellek (flash ve RAM), saat üreteci ve GPIO, zamanlayıcı, ADC, UART, I2C, SPI gibi çevre birimlerini bir arada barındıran küçük bir bilgisayardır. Üzerinde işletim sistemi çalıştırmak zorunda değildir; genellikle tek bir görevi belirlenen zaman sınırları içinde tekrar tekrar yapar. Çamaşır makinesindeki motor kontrolcüsü, arabanın airbag beyni, tıbbi bir infüzyon pompası, akıllı priz ve bir öğrenci robotu aynı temel fikirle çalışır: sensörden oku, karar ver, aktüatörü sür.`,
+            `A microcontroller (MCU) is a small computer on a single chip that combines a processor core, memory (flash and RAM), a clock and peripherals such as GPIO, timers, ADC, UART, I2C and SPI. It does not need to run an operating system; it usually repeats one task within defined timing limits. A washing-machine motor controller, a car airbag unit, a medical infusion pump, a smart plug and a student robot all follow the same idea: read a sensor, decide, drive an actuator.`
+          ),
+          p(
+            `Bu rehber orta seviye bir okuyucuyu hedefler: temel programlamayı bilen, elektroniğe meraklı veya daha önce Arduino blink projesi yapmış biri için ileri konulara köprü kurar. Konuyu dört platform üzerinden anlatır. Arduino hızlı prototip ve öğrenme içindir; ESP32 Wi-Fi/Bluetooth, görece güçlü çift çekirdek ve düşük maliyetle bağlantılı projelerin standardıdır; Raspberry Pi tek kart bilgisayardır ve Linux çalıştırarak sunucu, Pi-hole, router, VPN veya medya merkezi olur; STM32 ise endüstriyel ürünlerde tercih edilen, gerçek zamanlılığı ve çevre birimleri güçlü bir ARM Cortex-M ailesidir.`,
+            `This guide targets an intermediate reader: someone who knows basic programming, is curious about electronics or has already built an Arduino blink project, and now wants a bridge to advanced work. It covers four platforms. Arduino is for fast prototyping and learning; ESP32 is the standard for connected projects thanks to Wi-Fi/Bluetooth, a capable dual-core CPU and low cost; Raspberry Pi is a single-board computer that runs Linux and becomes a server, Pi-hole, router, VPN or media centre; STM32 is an ARM Cortex-M family preferred in industrial products for its real-time behaviour and strong peripherals.`
+          ),
+          p(
+            `Kullanım alanları bu rehberde bilinçli olarak geniş tutulur. Bir öğrenci tıbbi cihaz prototipi veya bitirme projesi için ESP32 ve STM32 öğrenebilir; bir hobi kullanıcısı Raspberry Pi ile Pi-hole kurup ağının reklamlarını engelleyebilir; bir geliştirici OpenWrt destekli router yönetip ağını izleyebilir; bir siber güvenlik öğrencisi ise yalnızca kendi laboratuvarında veya yazılı izin aldığı ağlarda ESP32 tabanlı Wi-Fi/BLE keşif kartlarını, UART/JTAG hata ayıklamayı ve ürün yazılımı (firmware) analizini öğrenebilir.`,
+            `The applications are deliberately broad. A student can learn ESP32 and STM32 for a medical-device prototype or graduation project; a hobbyist can install Pi-hole on a Raspberry Pi to block ads on the network; a developer can manage an OpenWrt-capable router and monitor the network; a security learner can study ESP32-based Wi-Fi/BLE discovery boards, UART/JTAG debugging and firmware analysis only in their own lab or on networks where they have written authorisation.`
+          ),
+          callout(
+            "info",
+            "Bu bir kopyala-yapıştır proje listesi değil",
+            "This is not a copy-paste project list",
+            `Rehberdeki her kod örneği İngilizce komut ve yorumlarla verilmiştir; amaç komutları ezberlemek değil, ne yaptıklarını ve hangi durumda tehlikeli olabileceklerini anlamaktır. Bilmediğiniz bir komutu çalıştırmadan önce hedefini, geri dönüşünü ve ölçüm yöntemini bilin.`,
+            `Every code example uses English commands and comments on purpose; the goal is not to memorise commands but to understand what they do and when they can be dangerous. Before running an unfamiliar command, know its target, rollback path and how you will verify the result.`
+          ),
+          callout(
+            "warn",
+            "Elektrik ve yasal güvenlik önce gelir",
+            "Electrical and legal safety comes first",
+            `5 V veya 3,3 V devrelerde bile yanlış kablolama kartı ve bağlı bilgisayarı yakabilir. Güvenlik testleri ise yalnızca kendi cihazınızda veya yazılı izinli kapsamda yapılmalıdır; başkasının Wi-Fi ağına paket enjeksiyonu, deauth veya port taraması birçok ülkede hukuki sorumluluk doğurur.`,
+            `Even in 5 V or 3.3 V circuits, wrong wiring can destroy the board and the attached computer. Security testing must stay on your own devices or within a scope you are authorised for in writing; packet injection, deauth or port scanning on someone else's Wi-Fi network creates legal liability in many countries.`
+          ),
+          links("Sitedeki ilgili içerikler", "Related content on the site", [
+            pageLink(
+              "article",
+              "linux-installation-guide",
+              "Linux kurulum rehberi",
+              "Linux installation guide",
+              "Raspberry Pi'ye işletim sistemi yazmadan önce USB/SD hazırlama ve ilk açılış mantığı.",
+              "USB/SD preparation and first-boot logic before writing an OS to a Raspberry Pi."
+            ),
+            pageLink(
+              "article",
+              "linux-terminal-guide",
+              "Linux terminal rehberi",
+              "Linux terminal guide",
+              "Raspberry Pi ve sunucu yönetiminde ihtiyaç duyacağınız kabuk komutları.",
+              "Shell commands you will need for Raspberry Pi and server administration."
+            ),
+            pageLink(
+              "article",
+              "network-security-and-pentest-basics",
+              "Ağ güvenliği ve pentest temelleri",
+              "Network security and pentest basics",
+              "Yetkili test kapsamı, keşif ve savunma tarafını öğrenmek için.",
+              "To learn authorised test scope, discovery and the defensive side."
+            ),
+            pageLink(
+              "category",
+              "terminal",
+              "Terminal araçları kategorisi",
+              "Terminal tools category",
+              "Gömülü geliştirme ve sunucu işleri için komut satırı araçları.",
+              "Command-line tools for embedded development and server work."
+            )
+          ])
+        ]
+      ),
+      section(
+        "secim",
+        "layers",
+        "Hangi kart, hangi iş için? Arduino, ESP32, Raspberry Pi, STM32",
+        "Which board for which job? Arduino, ESP32, Raspberry Pi, STM32",
+        [
+          p(
+            `Yeni başlayanların en sık hatası, ihtiyacı analiz etmeden popüler bir kart almak ve sonra ya çok zayıf ya da gereğinden karmaşık bir platformla uğraşmaktır. Doğru soru “hangi kart daha iyi?” değil, “proje ne kadar güç tüketecek, hangi arayüzleri kullanacak, ne kadar sürede teslim edilecek ve ürünleşecek mi?” sorusudur. Aşağıdaki tablo dört aileyi temel farklarıyla karşılaştırır.`,
+            `The most common beginner mistake is buying a popular board without analysing the need, then struggling with a platform that is either too weak or unnecessarily complex. The right question is not “which board is better?” but “how much power will the project use, which interfaces does it need, how soon must it ship and will it become a product?” The table below compares the four families at a high level.`
+          ),
+          table(
+            ["Platform", "Çekirdek ve bellek", "Güçlü yönü", "Dikkat", "En uygun kullanım"],
+            ["Platform", "Core and memory", "Strength", "Watch out", "Best fit"],
+            [
+              ["Arduino Uno / Nano", "ATmega328P, 16 MHz, 32 KB flash, 2 KB RAM", "Basit API, 5 V uyumluluğu, dev kütüphane ve shield ekosistemi", "Wi-Fi yok, RAM çok sınırlı, 5 V mantık", "İlk dersler, basit sensör ve motor denemeleri"],
+              ["ESP32 (WROOM/DevKit)", "Çift çekirdek Xtensa, 240 MHz, Wi-Fi + BLE", "Bağlantı, FreeRTOS, Uygun fiyat, geniş topluluk", "3,3 V mantık, ADC doğrusallığı zayıf, bazı GPIO'lar boot sırasında özel", "IoT, web sunucusu, MQTT, BLE, ağ taraması"],
+              ["ESP32-C3 / S3 / C6", "RISC-V veya Xtensa, Wi-Fi/BLE (C6'da Wi-Fi 6 + Thread/Zigbee)", "Daha düşük güç veya daha fazla GPIO/USB/FPU", "Model başına çevre birimi ve pin farklı", "Yeni tasarımlar, düşük güç, USB, Matter/Thread denemeleri"],
+              ["Raspberry Pi Pico / Pico 2", "RP2040 / RP2350, ARM Cortex-M0+ / M33", "MicroPython ve C/C++, PIO, çok düşük maliyet", "Pico W dışında Wi-Fi yok, 3,3 V", "MicroPython öğrenme, gerçek zamanlı I/O, düşük maliyetli ürün"],
+              ["STM32 (F103, F411, G0, H7...)", "ARM Cortex-M0+ ile M7 arası, zengin çevre birim", "Gerçek zamanlı kararlılık, zamanlayıcı/ADC/DMA, SWD hata ayıklama", "Öğrenme eğrisi dik, HAL/LL/register seçimi, orijinal çip tedariki", "Endüstriyel kontrol, motor sürme, ölçüm, ürün firmware'i"],
+              ["Raspberry Pi 4 / 5", "ARM Cortex-A, 1-16 GB RAM, tam Linux", "Sunucu, Pi-hole, router, VPN, medya, Docker", "Gerçek zamanlı değil, SD kart aşınması, güç ve soğutma gerekir", "Ağ servisleri, ev sunucusu, eğitim, kamera, masaüstü"]
+            ],
+            [
+              ["Arduino Uno / Nano", "ATmega328P, 16 MHz, 32 KB flash, 2 KB RAM", "Simple API, 5 V compatibility, huge library and shield ecosystem", "No Wi-Fi, very limited RAM, 5 V logic", "First lessons, simple sensors and motors"],
+              ["ESP32 (WROOM/DevKit)", "Dual-core Xtensa, 240 MHz, Wi-Fi + BLE", "Connectivity, FreeRTOS, low price, large community", "3.3 V logic, weak ADC linearity, some GPIOs are bootstrapping pins", "IoT, web server, MQTT, BLE, network scanning"],
+              ["ESP32-C3 / S3 / C6", "RISC-V or Xtensa, Wi-Fi/BLE (C6 adds Wi-Fi 6 + Thread/Zigbee)", "Lower power or more GPIO/USB/FPU", "Peripherals and pins differ per model", "New designs, low power, USB, Matter/Thread experiments"],
+              ["Raspberry Pi Pico / Pico 2", "RP2040 / RP2350, ARM Cortex-M0+ / M33", "MicroPython and C/C++, PIO, very low cost", "No Wi-Fi except Pico W, 3.3 V", "Learning MicroPython, real-time I/O, low-cost products"],
+              ["STM32 (F103, F411, G0, H7...)", "ARM Cortex-M0+ up to M7, rich peripherals", "Real-time determinism, timers/ADC/DMA, SWD debugging", "Steep learning curve, HAL/LL/register choice, genuine part sourcing", "Industrial control, motor drive, measurement, product firmware"],
+              ["Raspberry Pi 4 / 5", "ARM Cortex-A, 1-16 GB RAM, full Linux", "Server, Pi-hole, router, VPN, media, Docker", "Not real-time, SD card wear, needs power and cooling", "Network services, home server, education, camera, desktop"]
+            ]
+          ),
+          p(
+            `Kısa karar kılavuzu: İlk hafta pinleri, sensörleri ve seri portu öğrenmek istiyorsanız Arduino Uno yeterlidir; projede Wi-Fi, telefon bağlantısı, web arayüzü veya Bluetooth varsa ESP32'ye geçin; Linux, Pi-hole, router, VPN veya Docker gibi servisler çalıştıracaksanız Raspberry Pi seçin; ürünleşecek, zamanlaması kritik, düşük güçlü ve hata ayıklanabilir bir firmware hedefliyorsanız STM32 öğrenin. Birçok gerçek proje bunları birleştirir: STM32 motor kontrolü yapar, ESP32 ağa bağlanır, Raspberry Pi verileri toplar ve gösterir.`,
+            `Short decision guide: if you want to learn pins, sensors and the serial port in your first week, an Arduino Uno is enough; if the project needs Wi-Fi, a phone connection, a web UI or Bluetooth, move to ESP32; if you will run services such as Linux, Pi-hole, a router, VPN or Docker, choose a Raspberry Pi; if you target manufacturable, timing-critical, low-power and debuggable firmware, learn STM32. Many real projects combine them: STM32 drives motors, ESP32 connects to the network, and a Raspberry Pi collects and displays the data.`
+          ),
+          callout(
+            "warn",
+            "3,3 V ve 5 V karıştırmayın",
+            "Do not mix 3.3 V and 5 V blindly",
+            `ESP32, STM32 ve Raspberry Pi GPIO pinleri 3,3 V mantığındadır ve çoğu 5 V'a dayanmaz. Arduino Uno 5 V çalışır. 5 V sensör veya modülü 3,3 V karta bağlarken seviye dönüştürücü (level shifter) kullanın; ortak toprak (GND) bağlantısını unutmayın.`,
+            `ESP32, STM32 and Raspberry Pi GPIO pins use 3.3 V logic and most are not 5 V tolerant. Arduino Uno runs at 5 V. Use a level shifter when connecting a 5 V sensor or module to a 3.3 V board, and never forget the common ground (GND).`
+          )
+        ]
+      ),
+      section(
+        "temeller",
+        "cpu",
+        "Elektrik, GPIO ve haberleşmenin temelleri",
+        "Electrical basics, GPIO and communication",
+        [
+          p(
+            `Gömülü sistem geliştirmenin yarısı yazılım, yarısı ölçüm ve donanımdır. GPIO (General Purpose Input/Output) pinleri iki temel modda çalışır: giriş olarak bir düğmeyi veya sensörü okur, çıkış olarak LED, röle veya motor sürücüsüne sinyal verir. GPIO'dan doğrudan motor sürmek çoğu kartta akım sınırı nedeniyle kartı yakabilir; röle, transistör veya motor sürücü entegresi kullanın. LED için seri direnç, düğme için pull-up veya pull-down direnci gerekir; yüzen (floating) giriş rastgele değerler okur.`,
+            `Half of embedded development is software; the other half is measurement and hardware. GPIO (General Purpose Input/Output) pins work in two basic modes: as inputs they read a button or sensor, as outputs they signal an LED, relay or motor driver. Driving a motor directly from a GPIO often exceeds the current limit and destroys the board; use a relay, transistor or motor-driver IC. An LED needs a series resistor and a button needs a pull-up or pull-down resistor; a floating input reads random values.`
+          ),
+          table(
+            ["Kavram", "Ne işe yarar?", "Pratik not"],
+            ["Concept", "What it does", "Practical note"],
+            [
+              ["Dijital giriş/çıkış", "0 veya 1 (LOW/HIGH) okumak veya yazmak", "Butonlarda dahili pull-up kullanıp aktif-low okumak yaygındır"],
+              ["PWM", "LED parlaklığı, servo, motor hızı", "ESP32'de LEDC, STM32'de zamanlayıcı kanalı, Arduino'da analogWrite"],
+              ["ADC", "Analog gerilimi sayıya çevirmek", "ESP32 ADC doğrusal değildir; kalibrasyon ve gerilim bölücü gerekir"],
+              ["Kesme (interrupt)", "Olay olunca ana döngüyü bölmeden tepki vermek", "Kesme içinde uzun işlem yapılmaz; bayrak set edilip loop'ta işlenir"],
+              ["Zamanlayıcı", "Periyodik görev ve hassas gecikme", "delay() yerine millis() veya donanım zamanlayıcısı kullanın"],
+              ["UART", "İki cihaz arasında noktadan noktaya seri veri", "TX-RX çaprazlanır, ortak GND şart; debug için hız 115200 yaygındır"],
+              ["I2C", "Aynı iki tel üzerinde çok sayıda sensör", "SDA/SCL hatlarında pull-up gerekir; adres çakışmasına dikkat"],
+              ["SPI", "Yüksek hızlı ekran, flash ve sensör bağlantısı", "CS/SCK/MOSI/MISO; her cihazın ayrı CS hattı olur"]
+            ],
+            [
+              ["Digital I/O", "Read or write 0 or 1 (LOW/HIGH)", "Buttons commonly use internal pull-up and active-low reading"],
+              ["PWM", "LED brightness, servo, motor speed", "LEDC on ESP32, a timer channel on STM32, analogWrite on Arduino"],
+              ["ADC", "Convert an analog voltage to a number", "ESP32 ADCs are non-linear; calibration and a voltage divider are needed"],
+              ["Interrupt", "React to an event without polling the main loop", "Keep ISRs short; set a flag and handle it in loop"],
+              ["Timer", "Periodic tasks and precise delays", "Prefer millis() or a hardware timer over delay()"],
+              ["UART", "Point-to-point serial data between two devices", "Cross TX-RX, share GND; 115200 baud is common for debug"],
+              ["I2C", "Many sensors on two shared wires", "SDA/SCL need pull-ups; watch for address conflicts"],
+              ["SPI", "High-speed display, flash and sensor links", "CS/SCK/MOSI/MISO; each device needs its own CS line"]
+            ]
+          ),
+          code(
+            "Seri porttan sensör okuma ve güvenli LED blink iskeleti",
+            "Sensor read over serial and a safe LED blink skeleton",
+            `// Tested pattern for Arduino / ESP32 (adapt the pin numbers)
+const int LED_PIN = 2;
+const int BUTTON_PIN = 4;
+unsigned long lastBlink = 0;
+bool ledState = false;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  Serial.begin(115200);
+  Serial.println("Board ready");
+}
+
+void loop() {
+  // Non-blocking blink every 500 ms
+  if (millis() - lastBlink >= 500) {
+    lastBlink = millis();
+    ledState = !ledState;
+    digitalWrite(LED_PIN, ledState);
+  }
+
+  // Button is active-low because of INPUT_PULLUP
+  if (digitalRead(BUTTON_PIN) == LOW) {
+    Serial.println("Button pressed");
+    delay(50); // simple software debounce for the example
+  }
+}`,
+            `delay() ana döngüyü durdurur; millis() ile bloklamayan zamanlama kurun. Gerçek üründe buton için kesme veya kütüphane tabanlı debounce kullanın.`,
+            `delay() blocks the main loop; use millis() for non-blocking timing. In a real product use an interrupt or a debounce library for the button.`
+          ),
+          bulletList([
+            [`Ölçüm olmadan hata ayıklamayın: multimetre ile gerilim ve süreklilik ölçün, UART çıktısını okuyun, gerekirse mantık analizörü veya osiloskop kullanın.`, `Never debug without measurement: check voltage and continuity with a multimeter, read UART output, and use a logic analyser or oscilloscope when needed.`],
+            [`Toprak (GND) ortak değilse UART, I2C ve SPI sessizce çalışmaz; iki kart arasındaki ilk kontrol her zaman GND bağlantısıdır.`, `UART, I2C and SPI fail silently without a common ground; the first check between two boards is always the GND connection.`],
+            [`LED'i doğrudan pin ile sürmeyin: 220-1 kΩ seri direnç ve pin akım sınırını kontrol edin.`, `Do not drive an LED directly from a pin: use a 220 Ω to 1 kΩ series resistor and check the pin current limit.`],
+            [`USB'den beslenen devrede motor veya röle gibi yüksek akım çeken yükleri ayrı besleyin ve toprakları birleştirin; ani akım çekimi kartı resetler.`, `Power high-current loads such as motors or relays separately from the USB supply and tie the grounds together; sudden current draw resets the board.`]
+          ])
+        ]
+      ),
+      section(
+        "kurulum",
+        "terminal",
+        "Araç zinciri: IDE, derleyici, sürücü ve yükleme",
+        "Toolchain: IDE, compiler, driver and flashing",
+        [
+          p(
+            `Arduino IDE 2 hızlı başlangıç için yeterlidir; PlatformIO (VS Code eklentisi) çok kartlı projelerde, kütüphane sürümlerini sabitlemede ve otomatik derlemede daha güçlüdür. ESP32 için Espressif'in resmi ESP-IDF'i ileri seviye özellikleri (FreeRTOS, güvenli önyükleme, OTA, düşük güç) doğrudan sunar. STM32'de STM32CubeMX pin/clock yapılandırmasını üretir, STM32CubeIDE derleyip SWD üzerinden hata ayıklar. Raspberry Pi Pico için MicroPython Thonny ile, C/C++ ise Pico SDK ile geliştirilir.`,
+            `Arduino IDE 2 is enough for a quick start; PlatformIO (a VS Code extension) is stronger for multi-board projects, pinned library versions and automated builds. For ESP32, Espressif's official ESP-IDF exposes advanced features (FreeRTOS, secure boot, OTA, low power) directly. On STM32, STM32CubeMX generates pin/clock configuration and STM32CubeIDE compiles and debugs over SWD. Raspberry Pi Pico uses MicroPython with Thonny, or the Pico SDK for C/C++.`
+          ),
+          code(
+            "Linux'ta seri port ve yükleme araçlarını kurma",
+            "Installing serial and flashing tools on Linux",
+            `# Debian / Ubuntu / Linux Mint
+sudo apt update
+sudo apt install python3 python3-pip python3-venv git picocom minicom \
+  android-tools-adb
+
+# Fedora
+sudo dnf install python3 python3-pip git picocom minicom
+
+# Arch Linux
+sudo pacman -S python python-pip git picocom minicom
+
+# Add your user to the serial group (log out and back in afterwards)
+sudo usermod -aG dialout "$USER"
+
+# Identify the USB-to-serial chip and the kernel driver
+lsusb
+dmesg | tail -n 20
+
+# ESP32: install esptool in a virtual environment
+python3 -m venv ~/.venvs/esp
+source ~/.venvs/esp/bin/activate
+pip install esptool
+esptool.py chip_id
+
+# STM32: install stlink tools or OpenOCD
+sudo apt install stlink-tools openocd
+st-info --probe`,
+            `Kart takıldığında /dev/ttyUSB0, /dev/ttyACM0 veya /dev/ttyS* oluşur. Windows'ta CP210x/CH340 sürücüsü gerekebilir. Arduino IDE'de Tools > Board ve Port seçimini her yüklemeden önce doğrulayın.`,
+            `The board appears as /dev/ttyUSB0, /dev/ttyACM0 or /dev/ttyS*. Windows may need a CP210x/CH340 driver. Verify Tools > Board and Port in Arduino IDE before every upload.`
+          ),
+          table(
+            ["Platform", "Önerilen araç", "Yükleme / hata ayıklama", "Simülatör"],
+            ["Platform", "Recommended tool", "Flashing / debugging", "Simulator"],
+            [
+              ["Arduino Uno", "Arduino IDE 2 veya PlatformIO", "USB bootloader, avrdude", "Wokwi, Tinkercad Circuits"],
+              ["ESP32", "Arduino IDE (ESP32 core), PlatformIO, ESP-IDF", "USB-UART veya yerleşik USB; esptool", "Wokwi, QEMU (ESP32 desteği sınırlı)"],
+              ["Raspberry Pi Pico", "Thonny + MicroPython, Pico SDK, PlatformIO", "BOOTSEL + UF2 dosyası veya picotool", "Wokwi"],
+              ["STM32", "STM32CubeIDE / CubeMX, PlatformIO, arm-none-eabi-gcc", "ST-Link SWD, DFU veya UART bootloader", "Renode, QEMU (bazı kartlar)"],
+              ["Raspberry Pi 5", "Raspberry Pi Imager, SSH, VS Code Remote", "SSH / VNC / headless", "Docker (servisler için)"]
+            ],
+            [
+              ["Arduino Uno", "Arduino IDE 2 or PlatformIO", "USB bootloader, avrdude", "Wokwi, Tinkercad Circuits"],
+              ["ESP32", "Arduino IDE (ESP32 core), PlatformIO, ESP-IDF", "USB-UART or native USB; esptool", "Wokwi, QEMU (limited ESP32 support)"],
+              ["Raspberry Pi Pico", "Thonny + MicroPython, Pico SDK, PlatformIO", "BOOTSEL + UF2 file or picotool", "Wokwi"],
+              ["STM32", "STM32CubeIDE / CubeMX, PlatformIO, arm-none-eabi-gcc", "ST-Link SWD, DFU or UART bootloader", "Renode, QEMU (some boards)"],
+              ["Raspberry Pi 5", "Raspberry Pi Imager, SSH, VS Code Remote", "SSH / VNC / headless", "Docker (for services)"]
+            ]
+          ),
+          callout(
+            "tip",
+            "Donanım olmadan başlayın",
+            "Start without hardware",
+            `Wokwi gibi çevrimiçi simülatörlerde ESP32, Arduino ve Pico kodlarını deneyebilir, sensörleri sanal bağlayabilirsiniz. Yine de gerçek kartta ilk denemeyi yapmadan önce pin gerilimlerini ve besleme sınırlarını okuyun.`,
+            `Online simulators such as Wokwi let you test ESP32, Arduino and Pico code and wire virtual sensors. Still, read pin voltages and supply limits before your first run on a real board.`
+          )
+        ]
+      ),
+      section(
+        "esp32",
+        "wifi",
+        "ESP32 derinlemesine: Wi-Fi, BLE, web sunucusu, OTA ve uyku",
+        "ESP32 in depth: Wi-Fi, BLE, web server, OTA and sleep",
+        [
+          p(
+            `ESP32, Espressif'in Wi-Fi ve Bluetooth Low Energy'yi aynı çipte sunduğu ailesidir. Klasik ESP32 iki Xtensa çekirdeği, 520 KB SRAM ve zengin çevre birimlerine sahiptir; ESP32-C3/C6 RISC-V tabanlıdır, ESP32-S2/S3 ise USB OTG, daha fazla GPIO ve güvenlik özellikleriyle gelir. Arduino çekirdeğiyle hızlıca prototip yapılabilir; ESP-IDF ise FreeRTOS görevleri, güvenli önyükleme, flash şifreleme, NVS ve OTA gibi ürün özelliklerini yönetir.`,
+            `ESP32 is Espressif's family that integrates Wi-Fi and Bluetooth Low Energy on one chip. Classic ESP32 has two Xtensa cores, 520 KB SRAM and rich peripherals; ESP32-C3/C6 use RISC-V, while ESP32-S2/S3 add USB OTG, more GPIO and security features. The Arduino core is fast for prototypes; ESP-IDF manages product features such as FreeRTOS tasks, secure boot, flash encryption, NVS and OTA.`
+          ),
+          code(
+            "ESP32: Wi-Fi ağına bağlanıp basit web sunucusu başlatma",
+            "ESP32: connect to Wi-Fi and start a simple web server",
+            `// Arduino IDE example. Replace SSID_NAME and WIFI_PASSWORD.
+#include <WiFi.h>
+#include <WebServer.h>
+
+const char* ssid = "SSID_NAME";
+const char* password = "WIFI_PASSWORD";
+WebServer server(80);
+
+void handleRoot() {
+  String html = "<!doctype html><meta charset='utf-8'><title>ESP32</title>"
+                "<h1>ESP32 is online</h1><p>Uptime: " + String(millis() / 1000) + " s</p>";
+  server.send(200, "text/html", html);
+}
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.print("IP address: ");
+  Serial.println(WiFi.localIP());
+  server.on("/", handleRoot);
+  server.begin();
+}
+
+void loop() {
+  server.handleClient();
+}`,
+            `Gizli bilgileri kaynak koda gömmeyin; örnek için bile ayrı bir secrets.h veya NVS kullanın. Wi-Fi şifresini paylaşmadan önce seri çıktıyı temizleyin.`,
+            `Do not hard-code secrets in source; use a separate secrets.h or NVS even in examples. Clean serial output before sharing logs.`
+          ),
+          code(
+            "ESP32: derin uyku ve zamanlayıcıyla uyanma",
+            "ESP32: deep sleep and timer wake-up",
+            `#include <esp_sleep.h>
+
+#define WAKE_INTERVAL_SECONDS 60
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Booted from timer");
+  // Your measurement and transmission code goes here.
+  // Use Wi-Fi only when needed and call WiFi.disconnect(true) afterwards.
+  esp_sleep_enable_timer_wakeup((uint64_t)WAKE_INTERVAL_SECONDS * 1000000ULL);
+  esp_sleep_pd_config(ESP_PD_DOMAIN_RTC_PERIPH, ESP_PD_OPTION_OFF);
+  Serial.flush();
+  esp_deep_sleep_start();
+}
+
+void loop() {
+  // Deep sleep never returns here.
+}`,
+            `Derin uykuda RAM kaybolur; kalıcı verileri NVS veya RTC belleğinde tutun. Uyanma kaynağını cihazın ömrünü ve güç bütçesini hesaplayarak seçin.`,
+            `RAM is lost in deep sleep; store persistent data in NVS or RTC memory. Choose the wake source by calculating device lifetime and power budget.`
+          ),
+          p(
+            `ESP32'de sık karşılaşılan tuzaklar: bazı GPIO'lar (örneğin GPIO 0, 2, 12, 15) önyükleme sırasında özel anlam taşır ve çevre donanımı önyüklemeyi bozabilir; sadece girdi olarak çalışan pinler vardır; Wi-Fi açıkken ADC2 pinleri kullanılamaz; dahili ADC doğrusal değildir. Ayrıca OTA güncellemesi kullanılacaksa partition tablosunda en az iki uygulama alanı ve imza doğrulaması gerekir. Ürünleşen cihazlarda güvenli önyükleme (Secure Boot) ve flash şifreleme açılmalı, varsayılan parola bırakılmamalıdır.`,
+            `Common ESP32 traps: some GPIOs (for example GPIO 0, 2, 12, 15) have special boot-time roles and attached hardware can break boot; some pins are input-only; ADC2 pins are unavailable while Wi-Fi is active; the built-in ADC is not linear. If OTA updates are used, the partition table needs at least two application slots and signature verification. Shipping devices should enable Secure Boot and flash encryption and must not keep default passwords.`
+          ),
+          links("ESP32 ile ağ ve sunucu projeleri", "Networking and server projects with ESP32", [
+            pageLink(
+              "article",
+              "build-your-own-home-server",
+              "Kendi ev sunucunu kur",
+              "Build your own home server",
+              "Raspberry Pi veya eski PC üzerinde Docker, Pi-hole, Nextcloud ve servis yönetimi.",
+              "Docker, Pi-hole, Nextcloud and service management on a Raspberry Pi or old PC."
+            ),
+            pageLink(
+              "article",
+              "linux-firewall-and-networking-basics",
+              "Linux güvenlik duvarı ve ağ temelleri",
+              "Linux firewall and networking basics",
+              "Bir IoT cihazını ağ segmentine ayırmadan önce öğrenmeniz gereken temel kavramlar.",
+              "Core concepts to learn before isolating an IoT device in a network segment."
+            )
+          ])
+        ]
+      ),
+      section(
+        "arduino",
+        "cpu",
+        "Arduino ekosistemi: hızlı prototipin gücü ve sınırları",
+        "The Arduino ecosystem: the power and limits of fast prototyping",
+        [
+          p(
+            `Arduino bir çip değil, kart ve yazılım ekosistemidir. Arduino Uno ATmega328P, Nano aynı çipi küçük formda kullanır; MKR, Portenta ve Nano 33 gibi modeller ARM tabanlıdır. asıl güç, pinMode/digitalRead/analogWrite gibi sade API, binlerce kütüphane ve fiziksel shield uyumluluğudur. İlk öğrenme, hızlı prototip, sanat enstalasyonu ve basit otomasyon için mükemmeldir; ancak 2 KB RAM, Wi-Fi eksikliği ve 5 V mantık seviyesi ciddi projelerde sınır olur.`,
+            `Arduino is not a chip but a board and software ecosystem. Arduino Uno uses an ATmega328P and Nano puts the same chip in a small form; MKR, Portenta and Nano 33 models are ARM-based. Its real power is the simple pinMode/digitalRead/analogWrite API, thousands of libraries and physical shield compatibility. It is excellent for first lessons, quick prototypes, art installations and simple automation, but 2 KB of RAM, no Wi-Fi and 5 V logic become limits in serious projects.`
+          ),
+          code(
+            "Arduino: kesme ile buton sayacı ve EEPROM kontrolü",
+            "Arduino: interrupt-based button counter and EEPROM check",
+            `#include <EEPROM.h>
+
+volatile unsigned long pressCount = 0;
+volatile unsigned long lastPressMs = 0;
+
+void onButtonPress() {
+  unsigned long now = millis();
+  if (now - lastPressMs > 50) { // simple debounce
+    lastPressMs = now;
+    pressCount++;
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(2, INPUT_PULLUP); // Uno pin 2 is INT0
+  attachInterrupt(digitalPinToInterrupt(2), onButtonPress, FALLING);
+  Serial.print("Stored counter: ");
+  Serial.println(EEPROM.read(0));
+}
+
+void loop() {
+  static unsigned long lastReport = 0;
+  if (millis() - lastReport >= 1000) {
+    lastReport = millis();
+    Serial.print("Presses: ");
+    Serial.println(pressCount);
+    if (pressCount < 256) EEPROM.update(0, (uint8_t)pressCount);
+  }
+}`,
+            `EEPROM yazma ömrü sınırlıdır; her döngüde yazmayın, değişiklik olduğunda veya belirli aralıklarla yazın. Kesme içinde Serial.println çağırmak gerçek zamanlılığı bozabilir.`,
+            `EEPROM has a limited write endurance; do not write every loop, write on change or at long intervals. Calling Serial.println inside an ISR can break real-time behaviour.`
+          ),
+          p(
+            `Arduino'dan sonraki adımınız ihtiyaca göre ESP32 veya STM32 olmalıdır. Arduino kütüphanelerinin çoğu ESP32'de de çalışır; ancak pin tanımları, 3,3 V mantık, çift çekirdek ve FreeRTOS farklarını öğrenmeniz gerekir. STM32'ye geçerken ise HAL kütüphanesi, saat ağacı (clock tree), kesme öncelikleri ve SWD hata ayıklama kavramlarını öğrenmek şarttır.`,
+            `Your next step after Arduino should be ESP32 or STM32 depending on need. Many Arduino libraries also work on ESP32, but you must learn pin definitions, 3.3 V logic, dual cores and FreeRTOS differences. Moving to STM32 requires understanding the HAL library, the clock tree, interrupt priorities and SWD debugging.`
+          )
+        ]
+      ),
+      section(
+        "raspberry-pi",
+        "server",
+        "Raspberry Pi: tek kart bilgisayar, sunucu ve ağ aracı",
+        "Raspberry Pi: single-board computer, server and network tool",
+        [
+          p(
+            `Raspberry Pi bir mikrodenetleyici değil, tam Linux çalıştıran tek kart bilgisayardır. Bu yüzden gerçek zamanlı pin kontrolü için uygun değildir; ancak Pi-hole, DNS/DHCP sunucusu, WireGuard VPN, Nextcloud, Home Assistant, Node-RED, kameralı izleme, küçük web siteleri ve medya merkezi gibi servisler için mükemmeldir. Raspberry Pi Pico ise ayrı bir üründür: RP2040/RP2350 mikrodenetleyici çiplidir ve MicroPython/C++ ile gerçek zamanlı I/O yapar.`,
+            `A Raspberry Pi is not a microcontroller but a single-board computer running full Linux. It is therefore unsuitable for hard real-time pin control, yet excellent for Pi-hole, a DNS/DHCP server, WireGuard VPN, Nextcloud, Home Assistant, Node-RED, camera monitoring, small websites and media centres. Raspberry Pi Pico is a separate product: an RP2040/RP2350 microcontroller chip for real-time I/O in MicroPython/C++.`
+          ),
+          code(
+            "Raspberry Pi: güvenli ilk kurulum ve temel sertleştirme",
+            "Raspberry Pi: secure first setup and basic hardening",
+            `# 1) On your workstation, write Raspberry Pi OS Lite with Raspberry Pi Imager.
+#    Enable SSH, set a username, a strong password and Wi-Fi in the imager settings.
+# 2) After boot, find the Pi and connect:
+ssh user@raspberrypi.local
+
+# 3) Update the system and install basic tools
+sudo apt update && sudo apt full-upgrade -y
+sudo apt install -y unattended-upgrades ufw fail2ban htop
+
+# 4) Enable automatic security updates
+sudo dpkg-reconfigure -plow unattended-upgrades
+
+# 5) Firewall: allow SSH and DNS/DHCP only where needed
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH
+sudo ufw enable
+
+# 6) Disable SSH password login after copying your key
+# (edit /etc/ssh/sshd_config carefully, keep a second session open)
+sudo systemctl restart ssh
+
+# 7) Check services and temperatures
+systemctl --failed
+vcgencmd measure_temp`,
+            `Bu adımlar Pi'yi İnternet'e açmadan önce yapılmalıdır. Varsayılan kullanıcı/parola bırakmayın, SSH'ı başka bir ağa yönlendirmeyin ve yönetim erişimini mümkünse VPN arkasına alın.`,
+            `Do this before exposing the Pi to the Internet. Never leave default credentials, do not forward SSH directly from the Internet, and keep management access behind a VPN where possible.`
+          ),
+          p(
+            `Pi-hole, ağınızdaki cihazların DNS sorgularını filtreleyerek reklam ve izleyici alan adlarını engelleyen bir DNS boşluğudur (sinkhole). Bir antivirüs veya güvenlik duvarı değildir; yalnızca DNS seviyesinde çalışır. Kurmadan önce yönlendiricinizde Pi'ye sabit bir IP verin, DHCP'nin DNS olarak Pi'yi dağıttığından emin olun ve tek arıza noktası oluşturmamak için ikinci bir DNS örneği veya yedek plan düşünün.`,
+            `Pi-hole is a DNS sinkhole that filters DNS queries from devices on your network and blocks ad and tracker domains. It is not an antivirus or a firewall; it only works at the DNS layer. Before installing, give the Pi a static IP on your router, make sure DHCP hands out the Pi as DNS, and consider a second DNS instance or a fallback plan to avoid a single point of failure.`
+          ),
+          code(
+            "Raspberry Pi: Pi-hole resmi kurulumunu indirip inceleyerek çalıştırma",
+            "Raspberry Pi: download, inspect and run the official Pi-hole installer",
+            `# Do not pipe an unreviewed remote script directly into bash.
+curl -sSL https://install.pi-hole.net -o install-pihole.sh
+less install-pihole.sh
+sudo bash install-pihole.sh
+
+# After installation, set the admin password
+sudo pihole setpassword
+
+# Test DNS filtering from a client
+dig ads.example.com @192.168.1.10
+nslookup doubleclick.net 192.168.1.10
+
+# Update gravity lists regularly
+sudo pihole -g
+pihole status`,
+            `Kurulum betiğini her sürümde inceleyin ve indirdiğiniz adresin resmi olduğundan emin olun. Pi-hole yönetim arayüzünü yalnızca yerel ağdan erişilebilir tutun; dışarıya açmayın.`,
+            `Review the installer script on every version and confirm the download URL is official. Keep the Pi-hole admin interface reachable only from the local network; do not expose it to the Internet.`
+          ),
+          p(
+            `Raspberry Pi'yi router olarak kullanmak için USB Ethernet/Wi-Fi adaptörü, ikinci arayüz ve yönlendirme bilgisi gerekir; tek kablolu bir Pi ile router yapmak darboğaz oluşturur. Desteklenen bir router'da OpenWrt çoğu zaman daha düşük güç, daha iyi kablosuz ve daha az bakım sunar. Pi'yi yetkili bir güvenlik laboratuvarında ağ sensörü veya saldırı hedefi olarak kullanacaksanız ayrı bir VLAN/segment oluşturun ve test kapsamını yazılı hale getirin.`,
+            `Using a Raspberry Pi as a router requires a USB Ethernet/Wi-Fi adapter, a second interface and routing knowledge; a single-cable Pi makes a bottleneck router. OpenWrt on a supported router often offers lower power, better wireless and less maintenance. If you use a Pi as a network sensor or attack target in an authorised security lab, put it in a separate VLAN/segment and document the test scope in writing.`
+          )
+        ]
+      ),
+      section(
+        "stm32",
+        "cpu",
+        "STM32: gerçek zamanlı kontrol ve endüstriyel güvenilirlik",
+        "STM32: real-time control and industrial reliability",
+        [
+          p(
+            `STM32, STMicroelectronics'in ARM Cortex-M çekirdekli 32 bit mikrodenetleyici ailesidir. F0/F1 düşük maliyetli giriş, F3/F4 karışık sinyal ve DSP, G0/G4 düşük güç ve analog, H7 yüksek performans, L4/L5 ultra düşük güç içindir. Endüstriyel kontrol, motor sürme, güç elektroniği, tıbbi cihazlar, drone ve otomotiv alt sistemlerinde yaygındır. Arduino'ya kıyasla daha karmaşıktır; karşılığında hassas zamanlama, zengin zamanlayıcı/PWM/ADC/DMA, donanım hata ayıklama ve uzun ömürlü tedarik sunar.`,
+            `STM32 is STMicroelectronics' 32-bit ARM Cortex-M microcontroller family. F0/F1 target low-cost entry, F3/F4 mixed-signal and DSP, G0/G4 low power and analog, H7 high performance, L4/L5 ultra-low power. It is common in industrial control, motor drive, power electronics, medical devices, drones and automotive subsystems. It is more complex than Arduino; in return it offers precise timing, rich timers/PWM/ADC/DMA, hardware debugging and long-term availability.`
+          ),
+          steps([
+            [`STM32CubeMX'te kart veya çipi seçin; harici kristal, saat ağacı, hata ayıklama (SWD) ve gerekli çevre birimlerini yapılandırın.`, `Select the board or chip in STM32CubeMX; configure the external crystal, clock tree, debug (SWD) and required peripherals.`],
+            [`Pin çakışmalarını kontrol edin; her GPIO için mod, hız ve pull-up/pull-down ayarını bilinçli seçin.`, `Check pin conflicts; choose each GPIO mode, speed and pull-up/pull-down deliberately.`],
+            [`Kod üretin ve STM32CubeIDE veya PlatformIO ile derleyin; ilk denemede yalnızca LED ve UART çıktısı test edin.`, `Generate code and build with STM32CubeIDE or PlatformIO; on the first run test only an LED and UART output.`],
+            [`ST-Link ile SWD üzerinden yükleyin; kesme önceliklerini ve zamanlayıcı periyotlarını ölçerek doğrulayın.`, `Flash over SWD with ST-Link; verify interrupt priorities and timer periods by measurement.`],
+            [`Ürünleşmeden önce watchdog, brown-out, flash okuma koruması, güncelleme yolu ve hata günlüğü ekleyin.`, `Before shipping add a watchdog, brown-out detection, flash read protection, an update path and error logging.`]
+          ]),
+          code(
+            "STM32 HAL: zamanlayıcı kesmesiyle LED toggle ve UART raporu",
+            "STM32 HAL: toggle an LED from a timer interrupt and report over UART",
+            `/* CubeMX: enable TIM3 with 1 Hz update interrupt and USART2 at 115200.
+   Keep the generated MX_* init calls in main(). */
+volatile uint32_t tick_seconds = 0;
+
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
+  if (htim->Instance == TIM3) {
+    tick_seconds++;
+    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+  }
+}
+
+int main(void) {
+  HAL_Init();
+  SystemClock_Config();
+  MX_GPIO_Init();
+  MX_TIM3_Init();
+  MX_USART2_UART_Init();
+
+  HAL_TIM_Base_Start_IT(&htim3);
+
+  char msg[64];
+  while (1) {
+    if (tick_seconds % 5 == 0) {
+      int len = snprintf(msg, sizeof(msg), "uptime=%lu s\\r\\n",
+                         (unsigned long)tick_seconds);
+      HAL_UART_Transmit(&huart2, (uint8_t *)msg, len, 100);
+      HAL_Delay(1000); // replace with a non-blocking task in production
+    }
+  }
+}`,
+            `Kesme geri çağrılarında uzun işlem yapmayın; bayrak set edip ana döngüde işleyin. Gerçek üründe HAL_Delay yerine zamanlayıcı tabanlı durum makinesi veya RTOS kullanın.`,
+            `Keep interrupt callbacks short; set a flag and process it in the main loop. In production replace HAL_Delay with a timer-driven state machine or an RTOS.`
+          ),
+          code(
+            "STM32: komut satırından derleme, yükleme ve hata ayıklama",
+            "STM32: build, flash and debug from the command line",
+            `# Inspect the connected ST-Link probe
+st-info --probe
+
+# Flash a compiled ELF image (use the exact file name from your build)
+st-flash write firmware.bin 0x08000000
+
+# Read back and compare the first 256 bytes
+st-flash read readback.bin 0x08000000 256
+xxd readback.bin | head
+
+# Start OpenOCD for GDB debugging
+openocd -f interface/stlink.cfg -f target/stm32f4x.cfg
+
+# In a second terminal, connect GDB to OpenOCD
+arm-none-eabi-gdb firmware.elf
+(gdb) target extended-remote :3333
+(gdb) monitor reset halt
+(gdb) break main
+(gdb) continue`,
+            `Flash adresi çipe göre değişir (STM32F4'te çoğunlukla 0x08000000). Yanlış adres veya yanlış çip için üretilmiş binary çalışmaz; okuma koruması (RDP) açıksa okuma başarısız olur.`,
+            `The flash address depends on the chip (usually 0x08000000 on STM32F4). The wrong address or a binary built for another chip will not run; if read protection (RDP) is enabled reads fail.`
+          )
+        ]
+      ),
+      section(
+        "haberlesme",
+        "network",
+        "Sensörler, protokoller ve güvenilir iletişim",
+        "Sensors, protocols and reliable communication",
+        [
+          p(
+            `Gömülü bir sistemde en pahalı hata, protokolü yanlış seçmek veya sinyal seviyesini yanlış bağlamaktır. UART hızlı debug ve GPS/GSM modülleri için idealdir; I2C birçok düşük hızlı sensörü iki kabloyla bağlar; SPI ekran, SD kart ve yüksek hızlı ADC'ler için uygundur. Araba ve endüstride CAN, uzun mesafede RS485, düşük güçlü geniş alanda LoRa kullanılır. Kablosuz tarafta Wi-Fi, BLE, Zigbee/Thread ve LoRaWAN farklı menzil/güç ödünleşimleri sunar.`,
+            `The most expensive mistake in an embedded system is choosing the wrong protocol or wiring the wrong signal level. UART is ideal for fast debug and GPS/GSM modules; I2C connects many low-speed sensors with two wires; SPI suits displays, SD cards and high-speed ADCs. CAN is used in cars and industry, RS485 over long distances and LoRa for low-power wide-area links. On the wireless side Wi-Fi, BLE, Zigbee/Thread and LoRaWAN trade range against power.`
+          ),
+          table(
+            ["Protokol", "Hız / mesafe", "Kablolar", "Tipik kullanım", "Dikkat"],
+            ["Protocol", "Speed / distance", "Wires", "Typical use", "Watch out"],
+            [
+              ["UART", "Genelde 9600-921600 bps, kısa", "TX, RX, GND", "Debug, GPS, GSM, bootloader", "Baud hızı iki tarafta aynı olmalı; RX/TX çaprazlanmalı"],
+              ["I2C", "100 kHz-1 MHz, kart üzeri", "SDA, SCL, GND + pull-up", "Sıcaklık, nem, IMU, OLED", "Adres çakışması, pull-up direnci, saat uzama (clock stretching)"],
+              ["SPI", "MHz mertebesi, kısa", "SCK, MOSI, MISO, CS, GND", "TFT, SD kart, flash, yüksek hızlı sensör", "Her cihaz için ayrı CS; uzun kabloda sinyal bozulması"],
+              ["CAN", "1 Mbps'e kadar, yüzlerce metre", "CAN_H, CAN_L, sonlandırma", "Otomotiv, robotik, endüstriyel", "120 Ω sonlandırma ve transceiver gerekir"],
+              ["Wi-Fi", "Yüksek hız, onlarca metre", "Kablosuz", "Web, MQTT, kamera, OTA", "Güç tüketimi, güvenlik, kanal kalabalığı"],
+              ["BLE", "Düşük güç, onlarca metre", "Kablosuz", "Sensör çevre birimleri, telefon bağlantısı", "Eşleştirme güvenliği ve GATT tasarımı"],
+              ["LoRa", "Çok düşük hız, kilometreler", "Kablosuz", "Tarım, sayaç, uzak sensör", "Duty-cycle ve yerel regülasyonlar"]
+            ],
+            [
+              ["UART", "Usually 9600-921600 bps, short", "TX, RX, GND", "Debug, GPS, GSM, bootloader", "Both sides need the same baud; cross RX/TX"],
+              ["I2C", "100 kHz-1 MHz, on-board", "SDA, SCL, GND + pull-ups", "Temperature, humidity, IMU, OLED", "Address conflicts, pull-up values, clock stretching"],
+              ["SPI", "MHz range, short", "SCK, MOSI, MISO, CS, GND", "TFT, SD card, flash, high-speed sensors", "A separate CS per device; signal integrity on long wires"],
+              ["CAN", "Up to 1 Mbps, hundreds of metres", "CAN_H, CAN_L, termination", "Automotive, robotics, industrial", "Needs 120 Ω termination and a transceiver"],
+              ["Wi-Fi", "High speed, tens of metres", "Wireless", "Web, MQTT, camera, OTA", "Power draw, security, channel congestion"],
+              ["BLE", "Low power, tens of metres", "Wireless", "Sensor peripherals, phone links", "Pairing security and GATT design"],
+              ["LoRa", "Very low rate, kilometres", "Wireless", "Agriculture, metering, remote sensors", "Duty-cycle and local regulations"]
+            ]
+          ),
+          p(
+            `IoT cihazlarında güvenlik çoğu zaman sonradan düşünülür. Ürün yazılımına gömülü Wi-Fi şifresi, varsayılan parola, şifresiz MQTT veya HTTP, imzasız OTA güncellemesi ve açık hata ayıklama portu en yaygın açıklardır. Mümkünse TLS (MQTT over TLS, HTTPS), cihaz başına benzersiz anahtar, güncelleme imzası, güvenli önyükleme ve üretim sonrası JTAG/SWD kilitleme kullanın.`,
+            `Security in IoT devices is often an afterthought. Hard-coded Wi-Fi passwords, default credentials, unencrypted MQTT or HTTP, unsigned OTA updates and open debug ports are the most common weaknesses. Where possible use TLS (MQTT over TLS, HTTPS), per-device unique keys, update signatures, secure boot and JTAG/SWD locking after production.`
+          )
+        ]
+      ),
+      section(
+        "sunucu-ag",
+        "server",
+        "Sunucu, ağ ve ev otomasyonu: Pi ve ESP32 ile gerçek projeler",
+        "Server, network and home automation: real projects with a Pi and ESP32",
+        [
+          p(
+            `Dört platformu birleştiren projeler öğrenmeyi hızlandırır. Aşağıdaki tarifler her biri tek başına bir hafta sonu projesi olacak şekilde seçildi; hepsi yerel ağda, yetkili olduğunuz cihazlarda ve düşük riskle denenebilir.`,
+            `Projects that combine the four platforms accelerate learning. The recipes below are each a weekend project; all run on your local network, on devices you own and with low risk.`
+          ),
+          table(
+            ["Proje", "Donanım", "Yazılım", "Öğrendikleriniz"],
+            ["Project", "Hardware", "Software", "What you learn"],
+            [
+              ["Ağ reklam engelleyici", "Raspberry Pi 4/5 veya eski PC", "Pi-hole + dnsmasq / Unbound", "DNS, DHCP, sabit IP, log ve filtreleme"],
+              ["Sıcaklık/nem kaydı", "ESP32 + BME280", "Arduino/ESP-IDF + MQTT", "I2C, kalibrasyon, MQTT, Kalıcı veri"],
+              ["Uzaktan röle kontrolü", "ESP32 + röle modülü", "Web sunucusu veya MQTT + kimlik doğrulama", "GPIO, güvenli web, OTA"],
+              ["Ev otomasyonu", "Raspberry Pi + Zigbee dongle", "Home Assistant + Mosquitto", "Servis yönetimi, yedek, otomasyon"],
+              ["Motor kontrolü", "STM32 + sürücü kartı + encoder", "STM32 HAL veya PlatformIO", "PWM, zamanlayıcı, kesme, PID temelleri"],
+              ["Kablosuz ağ keşfi", "ESP32 (yalnızca kendi ağınız)", "Wi-Fi scan örneği / Bruce (yetkili)", "802.11 kanalları, RSSI, BLE reklamları"]
+            ],
+            [
+              ["Network ad blocker", "Raspberry Pi 4/5 or an old PC", "Pi-hole + dnsmasq / Unbound", "DNS, DHCP, static IP, logging and filtering"],
+              ["Temperature/humidity logging", "ESP32 + BME280", "Arduino/ESP-IDF + MQTT", "I2C, calibration, MQTT, persistent data"],
+              ["Remote relay control", "ESP32 + relay module", "Web server or MQTT + authentication", "GPIO, secure web, OTA"],
+              ["Home automation", "Raspberry Pi + Zigbee dongle", "Home Assistant + Mosquitto", "Service management, backup, automation"],
+              ["Motor control", "STM32 + driver board + encoder", "STM32 HAL or PlatformIO", "PWM, timers, interrupts, PID basics"],
+              ["Wireless network survey", "ESP32 (your own network only)", "Wi-Fi scan example / Bruce (authorised)", "802.11 channels, RSSI, BLE advertisements"]
+            ]
+          ),
+          code(
+            "Raspberry Pi: servislerin durumunu ve ağ dinlemelerini kontrol etme",
+            "Raspberry Pi: check services and network listeners",
+            `# List failed services
+systemctl --failed
+
+# Show listening TCP/UDP ports with process names
+sudo ss -tulpn
+
+# Show recent logs for a service
+journalctl -u pihole-FTL --no-pager -n 50
+
+# Check disk usage; SD cards fill quickly with logs and containers
+df -h
+sudo du -xh /var/log | sort -h | tail
+
+# If Docker is installed, list containers and their health
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+
+# Back up configuration before changing firewall or DHCP
+sudo tar czf /root/network-config-backup-$(date +%F).tar.gz /etc/dnsmasq.d /etc/network/interfaces*`,
+            `Servisleri dışarıya açmadan önce hangi portların dinlendiğini görün. SSH, web arayüzü ve veritabanı portlarını yalnızca gerekli ağlara sınırlayın.`,
+            `See which ports listen before exposing services. Limit SSH, web UI and database ports to the networks that need them.`
+          ),
+          callout(
+            "warn",
+            "Ev sunucusunu İnternet'e doğrudan açmayın",
+            "Do not expose a home server directly to the Internet",
+            `Port yönlendirme (port forwarding) ile 22, 80 veya 443'ü doğrudan açmak, güncellemeyi geciktirdiğiniz anda cihazı tarama botlarına hedef yapar. Tailscale/WireGuard gibi bir VPN veya ters vekil (reverse proxy) + kimlik doğrulama kullanın; yönetim arayüzlerini yalnızca yerel ağda tutun.`,
+            `Forwarding ports 22, 80 or 443 directly turns the device into a target for scanning bots the moment you delay an update. Use a VPN such as Tailscale/WireGuard or a reverse proxy with authentication, and keep admin interfaces local-only.`
+          )
+        ]
+      ),
+      section(
+        "pentest",
+        "shield-check",
+        "Siber güvenlik, kablosuz keşif ve yetkili test sınırları",
+        "Cybersecurity, wireless discovery and authorised testing limits",
+        [
+          p(
+            `ESP32 ve Raspberry Pi, güvenlik öğreniminde ucuz ve etkili laboratuvar araçlarıdır. ESP32 tabanlı hazır firmware'ler (örneğin Bruce veya ESP32 Marauder) Wi-Fi ağlarını tarar, BLE cihazlarını listeler, RSSI ölçer, bazı sürümlerde yakalama (capture) ve yetkili ortamda deauth/beacon testleri yapar; SD karta log yazabilir. Raspberry Pi ise Pi-hole, Suricata/Zeek (öğrenme amaçlı), Wireshark uzaktan yakalama, WireGuard ve küçük bir kırmızı takım köprüsü olarak kullanılabilir.`,
+            `ESP32 and Raspberry Pi are cheap, effective lab tools for security learning. Ready-made ESP32 firmware (such as Bruce or ESP32 Marauder) scans Wi-Fi networks, lists BLE devices, measures RSSI, performs captures and, where authorised, deauth/beacon tests, and logs to an SD card. A Raspberry Pi can run Pi-hole, learning setups of Suricata/Zeek, remote Wireshark capture, WireGuard or a small red-team bridge.`
+          ),
+          callout(
+            "warn",
+            "Yazılı izin olmadan kablosuz saldırı yapmayın",
+            "Do not perform wireless attacks without written authorisation",
+            `Deauth, sahte erişim noktası (evil portal), beacon spam ve parola yakalama girişimleri hedef ağdaki kullanıcıları etkiler. Yalnızca kendi laboratuvarınızda, izole bir SSID'de veya imzalı test kapsamı içinde çalışın. Kamuya açık Wi-Fi'da yalnızca pasif dinleme bile yerel yasalara tabidir.`,
+            `Deauth, fake access points (evil portal), beacon spam and password-capture attempts affect users on the target network. Work only in your own lab, on an isolated SSID or within a signed test scope. Even passive monitoring on public Wi-Fi is subject to local law.`
+          ),
+          table(
+            ["Kullanım", "Platform", "Yetkili senaryo", "Risk / not"],
+            ["Use", "Platform", "Authorised scenario", "Risk / note"],
+            [
+              ["Wi-Fi/BLE keşfi", "ESP32 + Bruce/Marauder", "Kendi ofisinizde kapsam dışı cihazları görmek", "Pasif tarama genelde düşük risk; yayın yapan saldırılar değil"],
+              ["DNS filtreleme ve log", "Raspberry Pi + Pi-hole", "Ev/aile ağında reklam ve izleyici engelleme", "DNS'i atlayan uygulamaları durdurmaz"],
+              ["Ağ trafiği yakalama", "Raspberry Pi + tcpdump/Wireshark", "Kendi cihazlarınızın trafiğini analiz etmek", "Üçüncü taraf trafiğini kaydetmek gizlilik ve hukuk sorunu"],
+              ["VPN geçidi", "Raspberry Pi + WireGuard", "Dış ağdan ev laboratuvarına güvenli erişim", "Zayıf anahtar ve açık port riski"],
+              ["UART/JTAG inceleme", "ESP32/STM32 + USB-TTL/ST-Link", "Kendi cihazınızın firmware'ini okumak", "Cihazı tuğlalayabilir; yedek alın"],
+              ["Firmware analizi", "Linux + binwalk/Ghidra", "Satın aldığınız cihazın yazılımını incelemek", "Lisans ve garanti koşullarını kontrol edin"]
+            ],
+            [
+              ["Wi-Fi/BLE discovery", "ESP32 + Bruce/Marauder", "See out-of-scope devices in your own office", "Passive scanning is usually low risk; transmitting attacks are not"],
+              ["DNS filtering and logs", "Raspberry Pi + Pi-hole", "Block ads and trackers on a home/family network", "Does not stop apps that bypass DNS"],
+              ["Traffic capture", "Raspberry Pi + tcpdump/Wireshark", "Analyse your own devices' traffic", "Recording third-party traffic raises privacy and legal issues"],
+              ["VPN gateway", "Raspberry Pi + WireGuard", "Secure remote access to a home lab", "Weak keys and open ports are a risk"],
+              ["UART/JTAG inspection", "ESP32/STM32 + USB-TTL/ST-Link", "Read firmware from your own device", "Can brick the device; take a backup"],
+              ["Firmware analysis", "Linux + binwalk/Ghidra", "Study software on a device you bought", "Check licence and warranty terms"]
+            ]
+          ),
+          code(
+            "Yetkili laboratuvarda ESP32/STM32 firmware yedeği alma (yalnızca kendi cihazınız)",
+            "Backing up ESP32/STM32 firmware in an authorised lab (your own device only)",
+            `# ESP32: identify the chip and read the whole flash to a file
+esptool.py --port /dev/ttyUSB0 chip_id
+esptool.py --port /dev/ttyUSB0 read_flash 0x0 0x400000 backup-esp32-4mb.bin
+
+# Verify the dump and inspect readable strings
+sha256sum backup-esp32-4mb.bin
+strings -n 8 backup-esp32-4mb.bin | less
+
+# STM32: read flash through OpenOCD (address and size depend on the chip)
+openocd -f interface/stlink.cfg -f target/stm32f4x.cfg \\
+  -c "init; reset halt; flash read_bank 0 backup-stm32.bin 0 0x100000; shutdown"
+
+# Analyse extracted firmware in an isolated VM, never on the host
+binwalk backup-esp32-4mb.bin`,
+            `Yalnızca sahibi olduğunuz veya yazılı izin aldığınız cihazlarda okuma yapın. Okuma korumalı (RDP/readout protection) çiplerde okuma başarısız olur veya korumayı kaldırmak cihazı silebilir.`,
+            `Read only devices you own or are authorised for in writing. On read-protected chips (RDP) the read fails, and removing protection may erase the device.`
+          ),
+          p(
+            `ESP32'yi savunma tarafında da kullanabilirsiniz: BLE reklamlarını dinleyen bir izleyici, Wi-Fi kanal yoğunluğunu ölçen bir sensör veya fiziksel bir alarm girişi yapabilirsiniz. Ürünleşen firmware'de en kritik konular güvenli önyükleme, flash şifreleme, imzalı OTA, benzersiz cihaz kimliği ve hata ayıklama portlarının üretimde kapatılmasıdır.`,
+            `You can also use ESP32 on the defensive side: a BLE advertisement monitor, a Wi-Fi channel-congestion sensor or a physical alarm input. In shipping firmware the critical items are secure boot, flash encryption, signed OTA, unique device identity and closing debug ports in production.`
+          )
+        ]
+      ),
+      section(
+        "guvenlik",
+        "lock",
+        "Güvenlik, güç ve sağlamlık: prototipten ürüne",
+        "Security, power and robustness: from prototype to product",
+        [
+          p(
+            `Prototip çalışmak zorunda değildir; ürün her koşulda çalışmak zorundadır. Ürünleşen bir gömülü tasarımda besleme düzenleyici, giriş sigortası, ESD koruması, decoupling kondansatörleri, doğru toprak düzeni ve kutu içi termal yönetim gerekir. Yazılımda watchdog zamanlayıcı, brown-out algılama, güvenli başlangıç durumu, hata kaydı ve güncelleme sonrası geri dönüş (rollback) bulunmalıdır.`,
+            `A prototype only has to work once; a product must work in every condition. A shipping embedded design needs a power regulator, input fuse, ESD protection, decoupling capacitors, proper grounding and thermal management inside the enclosure. Firmware needs a watchdog timer, brown-out detection, a safe boot state, error logging and rollback after updates.`
+          ),
+          checklist([
+            [`Besleme gerilimi, akım sınırı ve polarite ters bağlantıya karşı koruma doğrulandı.`, `Supply voltage, current limit and reverse-polarity protection were verified.`],
+            [`Harici watchdog ve brown-out algılama etkin; hata sonrası güvenli duruma dönüş test edildi.`, `External watchdog and brown-out detection are enabled; recovery to a safe state was tested.`],
+            [`Ürün yazılımı imzalı OTA ile güncellenebiliyor ve başarısız güncellemede eski sürüme dönüyor.`, `Firmware updates over signed OTA and rolls back after a failed update.`],
+            [`Seri port ve hata ayıklama arayüzleri üretim modunda kilitli veya kapalı.`, `Serial and debug interfaces are locked or disabled in production mode.`],
+            [`Wi-Fi/BLE parolaları ve API anahtarları kaynak kodda değil, güvenli depolama veya şifreli NVS'te.`, `Wi-Fi/BLE passwords and API keys are not in source; they live in secure storage or encrypted NVS.`],
+            [`Cihaz benzersiz kimliği ve üretim testi (self-test) tanımlı.`, `A unique device identity and a manufacturing self-test are defined.`],
+            [`Kutu, konektör, kablo gerilme boşluğu ve kullanıcı hatası senaryoları test edildi.`, `Enclosure, connectors, cable strain relief and user-error scenarios were tested.`],
+            [`Lisans, açık kaynak yükümlülükleri ve varsa CE/FCC gibi sertifikasyon gereksinimleri gözden geçirildi.`, `Licences, open-source obligations and certification requirements such as CE/FCC were reviewed where applicable.`]
+          ]),
+          callout(
+            "tip",
+            "Ölçmeden optimize etmeyin",
+            "Do not optimise without measuring",
+            `Uyku modu akımını multimetre veya güç profiler ile ölçün, RSSI ve haberleşme menzilini sahada test edin, sıcaklığı kutunun içinde ölçün. “Daha düşük güç” veya “daha güvenli” gibi ifadeler ölçüm ve test olmadan mühendislik iddiası değildir.`,
+            `Measure sleep current with a multimeter or power profiler, test RSSI and communication range in the field, and measure temperature inside the enclosure. Claims such as “lower power” or “more secure” are not engineering without measurement and testing.`
+          )
+        ]
+      ),
+      section(
+        "projeler",
+        "list",
+        "Öğrenme yolu, altı uygulamalı proje ve sorun giderme",
+        "Learning path, six hands-on projects and troubleshooting",
+        [
+          p(
+            `Sağlam bir öğrenme sırası şöyledir: önce Arduino ile GPIO, düğme, LED, PWM ve seri port; ardından ESP32 ile Wi-Fi, web sunucusu, MQTT ve düşük güç; paralelde Linux komutları ve Raspberry Pi ile SSH, servis yönetimi, Pi-hole; sonra STM32 ile CubeMX, HAL, zamanlayıcı, kesme, ADC ve SWD hata ayıklama. Her aşamada ölçüm yapın, kodunuzu sürüm kontrolüne (Git) alın ve küçük testler yazın.`,
+            `A solid learning order is: first Arduino for GPIO, buttons, LEDs, PWM and serial; then ESP32 for Wi-Fi, a web server, MQTT and low power; in parallel Linux commands and a Raspberry Pi for SSH, service management and Pi-hole; then STM32 for CubeMX, HAL, timers, interrupts, ADC and SWD debugging. At every stage measure, put your code under version control (Git) and write small tests.`
+          ),
+          steps([
+            [`Blink ve buton: LED yak, düğmeyle durumu değiştir, seri porttan raporla ve debounce yap.`, `Blink and button: toggle an LED, report over serial and debounce.`],
+            [`Sensör ve ekran: I2C üzerinden BME280 oku, OLED'de göster, ADC kalibrasyonunu öğren.`, `Sensor and display: read a BME280 over I2C, show it on an OLED and learn ADC calibration.`],
+            [`Bağlantılı cihaz: ESP32'de web arayüzü veya MQTT yayını yap; kimlik doğrulama ve OTA ekle.`, `Connected device: build a web UI or MQTT publish on ESP32; add authentication and OTA.`],
+            [`Sunucu ve ağ: Raspberry Pi'de Pi-hole kur, sabit IP ve yedek planını test et.`, `Server and network: install Pi-hole on a Raspberry Pi, configure a static IP and test the fallback plan.`],
+            [`Gerçek zamanlı kontrol: STM32 ile bir DC motorun PWM hızını ve zamanlayıcı kesmesini kontrol et.`, `Real-time control: control a DC motor's PWM speed and timer interrupt with STM32.`],
+            [`Yetkili güvenlik laboratuvarı: izole SSID'de ESP32 ile pasif Wi-Fi/BLE taraması yap ve raporla.`, `Authorised security lab: perform and report a passive Wi-Fi/BLE scan with ESP32 on an isolated SSID.`]
+          ]),
+          table(
+            ["Belirti", "Olası neden", "İlk kontrol"],
+            ["Symptom", "Likely cause", "First check"],
+            [
+              ["Yükleme başarısız", "Yanlış port, sürücü, 3,3 V/USB kablo veya boot pin", "Kart/port seçimi, USB kablosu, boot düğmesi, dmesg/aygıt yöneticisi"],
+              ["Kart sürekli reset atıyor", "Yetersiz besleme, brown-out veya watchdog", "5 V hattını ve akımı ölçün, decoupling ekleyin, harici yükü ayırın"],
+              ["I2C cihaz bulunamıyor", "Pull-up yok, yanlış adres, kablo uzunluğu veya GND eksik", "SDA/SCL gerilimi, i2c scanner, ortak GND, kısa kablo"],
+              ["Wi-Fi kopuyor", "Zayıf RSSI, kanal çakışması, güç düşüşü", "RSSI ölçün, kanalı değiştirin, besleme kondansatörü ekleyin"],
+              ["Raspberry Pi'ye SSH yok", "IP değişmiş, SSH kapalı, anahtar/parola yanlış", "Router istemci listesi, monitör/klavye, SD kartı yeniden yazma"],
+              ["Raspberry Pi SD kart bozuluyor", "Ucuz kart, yazma yoğunluğu, ani güç kesintisi", "A2/U3 kart, log2ram, UPS veya NVMe, düzenli yedek"],
+              ["STM32 flash'lanmıyor", "ST-Link bağlantısı, BOOT pinleri veya RDP", "SWDIO/SWCLK/GND, NRST, st-info --probe, RDP durumu"]
+            ],
+            [
+              ["Upload fails", "Wrong port, driver, cable or boot pin", "Board/port selection, USB cable, boot button, dmesg/device manager"],
+              ["Board keeps resetting", "Insufficient supply, brown-out or watchdog", "Measure the 5 V rail and current, add decoupling, isolate external load"],
+              ["I2C device not found", "Missing pull-up, wrong address, long wire or missing GND", "SDA/SCL voltage, i2c scanner, common GND, short wires"],
+              ["Wi-Fi drops", "Weak RSSI, channel congestion, voltage droop", "Measure RSSI, change channel, add a bulk capacitor"],
+              ["No SSH to Raspberry Pi", "IP changed, SSH disabled, wrong key/password", "Router client list, monitor/keyboard, reflash the SD card"],
+              ["Raspberry Pi SD card fails", "Cheap card, write load, sudden power loss", "A2/U3 card, log2ram, UPS or NVMe, regular backups"],
+              ["STM32 will not flash", "ST-Link wiring, BOOT pins or RDP", "SWDIO/SWCLK/GND, NRST, st-info --probe, RDP state"]
+            ]
+          )
+        ]
+      ),
+      section(
+        "video-resources",
+        "clapperboard",
+        "Videolu kaynaklar ve rehberler",
+        "Video sources and guides",
+        [
+          p(
+            `Aşağıdaki iki ana video, rehberdeki iki temel platformu uygulamalı olarak görmenizi sağlar: ilki İngilizce olarak ESP32'ye girişi, ikincisi Türkçe olarak Raspberry Pi 5'i baştan sona kurmayı anlatır. Ek videolar İngilizce olarak STM32'yi sıfırdan tanıtır, Türkçe olarak STM32 gömülü sistem dersine giriş yapar. Videolardaki kart ve sürümler örnektir; kendi donanımınızın pin ve gerilim değerlerini resmi belgeden doğrulayın.`,
+            `The two main videos below show the guide's two foundational platforms in practice: the first introduces ESP32 in English, the second walks through setting up a Raspberry Pi 5 in Turkish. The extra videos introduce STM32 from scratch in English and start a Turkish STM32 embedded-systems course. Boards and versions in videos are examples; verify your own hardware's pin and voltage details from the official datasheet.`
+          ),
+          videos("", "", "", "", [
+            video(
+              "xPlN_Tk3VLQ",
+              "Introduction to ESP32 - Getting Started",
+              "Introduction to ESP32 - Getting Started",
+              "DroneBot Workshop (İngilizce)",
+              "DroneBot Workshop (English)",
+              "ESP32 kart aileleri, Arduino IDE kurulumu, blink, Wi-Fi taraması ve web sunucusu gibi temel uygulamaları gösterir.",
+              "Covers ESP32 board families, Arduino IDE setup, blink, Wi-Fi scanning and a simple web server."
+            ),
+            video(
+              "X7PbNBtGReY",
+              "Raspberry Pi Nedir? Ne Yapılır? | Tam Başlangıç Rehberi (Raspberry Pi 5)",
+              "Raspberry Pi Nedir? Ne Yapılır? | Tam Başlangıç Rehberi (Raspberry Pi 5)",
+              "Robolink (Türkçe)",
+              "Robolink (Turkish)",
+              "Raspberry Pi 5 kutusundan çıkarıp Raspberry Pi OS kurulumu, SSH/VNC bağlantısı ve temel kullanımı uygulamalı gösterir.",
+              "Unboxes Raspberry Pi 5 and demonstrates Raspberry Pi OS installation, SSH/VNC access and basic use."
+            )
+          ]),
+          videos(
+            "Ek videolar",
+            "Extra videos",
+            `İki ek kaynak STM32 ailesini temel alır: ilki İngilizce olarak STM32'nin ne olduğunu, ARM Cortex-M mimarisini ve kullanım alanlarını anlatır; ikincisi Türkçe olarak gömülü sistemlere ve STM32'ye giriş dersi yapar.`,
+            `Two extras focus on the STM32 family: the first explains what STM32 is, the ARM Cortex-M architecture and its applications in English; the second is a Turkish introduction to embedded systems and STM32.`,
+            [
+              video(
+                "UwRNGYLCtHg",
+                "STM32 Microcontroller Explained from Scratch | Complete Introduction for Beginners",
+                "STM32 Microcontroller Explained from Scratch | Complete Introduction for Beginners",
+                "Embedded System (İngilizce)",
+                "Embedded System (English)",
+                "STM32'nin ne olduğunu, ARM Cortex-M çekirdeğini, ailelerini, Arduino ile farkını ve gerçek uygulamalarını anlatır.",
+                "Explains what STM32 is, the ARM Cortex-M core, its families, how it differs from Arduino and real-world applications."
+              ),
+              video(
+                "F4gB6cgla_c",
+                "STM32 Ders 1 Gömülü Sistemler Nedir?",
+                "STM32 Ders 1 Gömülü Sistemler Nedir?",
+                "Fixaj (Türkçe)",
+                "Fixaj (Turkish)",
+                "Gömülü sistem nedir, STM32 neden kullanılır, HAL kütüphanesi ve ARM mimarisinin sağladığı kararlılık üzerine giriş dersi.",
+                "An introductory lesson on what embedded systems are, why STM32 is used, the HAL library and the determinism of ARM."
+              )
+            ]
+          )
+        ]
+      ),
+      section(
+        "additional-resources",
+        "link",
+        "Ek kaynaklar ve güvenilir bağlantılar",
+        "Extra resources and trusted links",
+        [
+          p(
+            `Aşağıdaki sekiz resmi kaynak, kart veri sayfaları, bellek ve çevre birim dokümantasyonu, araç zinciri ve güvenlik konularında birincil başvuru kaynağınızdır. Rastgele blog yazıları yerine üretici ve proje dokümantasyonunu esas alın; bir videodaki eski sürüm bilgisini resmi belgeyle doğrulayın.`,
+            `The eight official resources below are your primary references for board datasheets, memory and peripheral documentation, toolchains and security. Rely on vendor and project documentation rather than random blog posts, and verify outdated video information against the official source.`
+          ),
+          links("", "", [
+            ext("https://www.espressif.com/en/products/socs/esp32", "Espressif — ESP32 SoC", "ESP32 çip ailesi, veri sayfaları ve ürün seçici.", "ESP32 chip family, datasheets and product selector."),
+            ext("https://docs.espressif.com/projects/esp-idf/en/stable/esp32/index.html", "ESP-IDF Documentation", "Resmi ESP32 geliştirme çerçevesi, FreeRTOS, güvenli önyükleme ve OTA belgeleri.", "Official ESP32 development framework, FreeRTOS, secure boot and OTA documentation."),
+            ext("https://docs.arduino.cc/", "Arduino Documentation", "Arduino kartları, dil referansı, kütüphaneler ve öğretici projeler.", "Arduino boards, language reference, libraries and tutorial projects."),
+            ext("https://www.arduino.cc/en/software", "Arduino IDE", "Arduino IDE 2 indirme sayfası ve sürüm notları.", "Arduino IDE 2 download page and release notes."),
+            ext("https://www.raspberrypi.com/documentation/", "Raspberry Pi Documentation", "Raspberry Pi bilgisayarları, Raspberry Pi OS, GPIO ve güvenlik belgeleri.", "Raspberry Pi computers, Raspberry Pi OS, GPIO and security documentation."),
+            ext("https://www.raspberrypi.com/documentation/microcontrollers/", "Raspberry Pi Microcontrollers", "Pico, RP2040/RP2350, Pico SDK ve MicroPython belgeleri.", "Pico, RP2040/RP2350, Pico SDK and MicroPython documentation."),
+            ext("https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html", "STMicroelectronics — STM32", "STM32 aileleri, ürün seçici ve resmi üretici belgeleri.", "STM32 families, product selector and official vendor documentation."),
+            ext("https://wiki.st.com/stm32mcu/", "STM32 Wiki", "STM32Cube, HAL/LL, kart ve çevre birim öğreticileri.", "STM32Cube, HAL/LL, board and peripheral tutorials.")
+          ])
+        ]
+      )
+    ]
+  };
+
+  var guideAndroidDebloat = {
+    id: "android-debloat-adb-guide",
+    category: "privacy-security",
+    order: 32,
+    icon: "smartphone",
+    tone: "ink",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingTime: 67,
+    level: L("İleri", "Advanced"),
+    title: L(
+      "Telefon ve Tabletini Arındır: ADB ile Root'suz Debloat, Hızlandırma ve Gizlilik",
+      "Clean Up Your Phone and Tablet: Root-Free Debloat, Speed-Up and Privacy with ADB"
+    ),
+    summary: L(
+      "Root atmadan, bilgisayar ve ADB ile Android telefon ve tabletlerdeki gereksiz uygulamaları güvenle devre dışı bırakma veya kaldırma; Samsung, Xiaomi, Pixel, Huawei, Oppo/Realme/OnePlus, Vivo, Motorola, Sony ve Nothing için ayrı betik örnekleri; RethinkDNS ile ağı kesip uygulamaları izole etme, hızlandırma, kritik sistem dosyaları, uyarılar ve kurtarma.",
+      "Safely disable or remove unnecessary apps on Android phones and tablets with a computer and ADB, without root; brand-specific script examples for Samsung, Xiaomi, Pixel, Huawei, Oppo/Realme/OnePlus, Vivo, Motorola, Sony and Nothing; cutting network access and isolating apps with RethinkDNS, speed-ups, critical system packages, warnings and recovery."
+    ),
+    highlights: L(
+      [
+        "ADB ile root'suz debloat: disable, uninstall --user 0, install-existing farkları",
+        "Marka bazlı ayrı betik örnekleri ve güvenli geri alma mantığı",
+        "RethinkDNS + Firewall + VPN ile DNS filtreleme, ağ kesme ve uygulama izolasyonu",
+        "Animasyon, arka plan ve pil ayarları; asla kaldırılmaması gereken sistem paketleri",
+        "Bootloop, OTA sonrası geri gelme, Play Integrity ve fabrika ayarlarına dönüş"
+      ],
+      [
+        "Root-free debloat with ADB: disable, uninstall --user 0 and install-existing compared",
+        "Separate brand-specific script examples and a safe rollback model",
+        "DNS filtering, network cut-off and app isolation with RethinkDNS + Firewall + VPN",
+        "Animation, background and battery tuning; system packages you should never remove",
+        "Bootloops, apps returning after OTA, Play Integrity and factory reset"
+      ]
+    ),
+    tags: L(
+      ["Android", "ADB", "Debloat", "Bloatware", "RethinkDNS", "Gizlilik", "Hızlandırma", "Samsung", "Xiaomi"],
+      ["Android", "ADB", "Debloat", "Bloatware", "RethinkDNS", "Privacy", "Speed-up", "Samsung", "Xiaomi"]
+    ),
+    sections: [
+      section(
+        "kapsam",
+        "circle-help",
+        "Bu rehber ne yapar, ne yapmaz ve neden dikkatli olmalısınız?",
+        "What this guide does, what it does not do and why to be careful",
+        [
+          p(
+            `Android telefon ve tabletlerde üretici, operatör ve iş ortaklarının önceden yüklediği birçok uygulama arka planda çalışır, pil ve veri tüketir, bazen reklam veya telemetri gönderir. Debloat, bu uygulamaların cihazın sistem bölümünü kalıcı olarak bozmadan, kullanıcı profilinizden devre dışı bırakılması veya kaldırılmasıdır. Bu rehber bunu root atmadan, yalnızca bilgisayardan Android Debug Bridge (ADB) ile yapmayı anlatır.`,
+            `Android phones and tablets ship with many preinstalled apps from the vendor, carrier and partners. They run in the background, consume battery and data and sometimes send ads or telemetry. Debloating disables or removes those apps from your user profile without permanently damaging the system partition. This guide does it without root, using only Android Debug Bridge (ADB) from a computer.`
+          ),
+          p(
+            `Bu yöntem güçlüdür ama sihir değildir. Root'suz ADB yalnızca cihazda USB hata ayıklama etkinlendikten sonra çalışır; yeni Android sürümlerinde bazı komutlar kısıtlanmıştır. Bir uygulamayı kaldırmak, gerçekte sistem imajından silmez; yalnızca kullanıcı 0 (birincil kullanıcı) için kaydını kaldırır. Fabrika ayarlarına döndüğünüzde veya bazı büyük güncellemelerden sonra uygulamalar geri gelebilir. Sistem bölümündeki APK dosyası yerinde kaldığı için disk alanı kazancı çoğu zaman sınırlıdır; asıl kazanç arka plan etkinliğinin, izinlerin ve bildirimlerin azalmasıdır.`,
+            `This method is powerful but not magic. Root-free ADB only works after enabling USB debugging on the device, and some commands are restricted on newer Android versions. Uninstalling an app does not actually delete it from the system image; it removes its record for user 0 (the primary user). Apps can return after a factory reset or some major updates. Because the APK stays in the system partition, storage savings are often limited; the real gain is less background activity, permissions and notifications.`
+          ),
+          table(
+            ["Yapabilecekleri", "Yapamayacakları"],
+            ["What it can do", "What it cannot do"],
+            [
+              ["Üçüncü taraf ve birçok sistem uygulamasını kullanıcı 0 için kaldırmak", "Çekirdeği değiştirmek, root vermek veya imzasız ROM yüklemek"],
+              ["İzinsiz arka plan servislerini devre dışı bırakmak", "Donanım kilitlerini (bootloader, network lock) açmak"],
+              ["Animasyon, pil ve ağ ayarlarını komutla değiştirmek", "Play Integrity veya bankacılık uygulamalarının tüm kontrollerini aşmak"],
+              ["RethinkDNS ile ağ erişimini uygulama bazında kesmek", "Antivirüs gibi zararlı yazılımı garanti etmek veya verileri kurtarmak"],
+              ["Kritik olmayan uygulamaları geri yüklemek (install-existing)", "Sistem bölümünü büyütmek veya resmi OTA güncellemelerini engellemek"]
+            ],
+            [
+              ["Uninstall third-party and many system apps for user 0", "Change the kernel, grant root or flash unsigned ROMs"],
+              ["Disable unwanted background services", "Unlock hardware locks (bootloader, network lock)"],
+              ["Change animation, battery and network settings by command", "Defeat every Play Integrity or banking-app check"],
+              ["Cut per-app network access with RethinkDNS", "Guarantee malware removal or recover data like antivirus software"],
+              ["Restore non-critical apps (install-existing)", "Enlarge the system partition or block official OTA updates"]
+            ]
+          ),
+          callout(
+            "warn",
+            "Yalnızca kendi cihazınız ve yedekle başlayın",
+            "Your own device only, and start with a backup",
+            `İş yerinizin yönettiği (MDM) cihazlarda veya başkasının telefonunda bu işlemleri yapmayın. Bankacılık, iki adımlı doğrulama, eSIM, şifreli mesaj yedekleri ve kimlik doğrulayıcı uygulamaları kaldırmadan önce kurtarma kodlarınızı başka bir cihaza kaydedin. Kritik bir paketi kaldırırsanız telefon açılmayabilir veya arama yapamayabilir.`,
+            `Do not do this on a work-managed (MDM) device or someone else's phone. Before removing banking, two-factor authentication, eSIM, encrypted messaging backups or authenticator apps, save recovery codes to another device. Removing a critical package can stop the phone from booting or making calls.`
+          )
+        ]
+      ),
+      section(
+        "nasil-calisir",
+        "layers",
+        "Android paket modeli: disable, uninstall --user 0 ve clear arasındaki fark",
+        "The Android package model: disable, uninstall --user 0 and clear compared",
+        [
+          p(
+            `Android'de her uygulama bir paket adıyla (örneğin com.google.android.youtube) temsil edilir ve sistem imajı salt okunur bölümlerden (system, vendor, product, odm) oluşur. ADB ile gönderdiğiniz pm (package manager) komutları package manager servisine gider. Root olmadığı için sistem imajındaki dosyayı silemezsiniz; ancak mevcut kullanıcı için paketi devre dışı bırakabilir, verisini temizleyebilir veya kaydını kaldırabilirsiniz.`,
+            `On Android every app is represented by a package name (for example com.google.android.youtube) and the system image consists of read-only partitions (system, vendor, product, odm). The pm (package manager) commands you send over ADB go to the package manager service. Without root you cannot delete files from the system image, but you can disable a package for the current user, clear its data or remove its registration.`
+          ),
+          table(
+            ["Komut", "Etkisi", "Geri dönüş", "Ne zaman kullanılır?"],
+            ["Command", "Effect", "Rollback", "When to use it"],
+            [
+              ["pm disable-user --user 0 <paket>", "Uygulamayı kullanıcı için devre dışı bırakır; simgesi kaybolur, çalışmaz", "pm enable <paket> veya pm enable --user 0 <paket>", "İlk deneme, kritik görünen ama emin olmadığınız OEM uygulamaları"],
+              ["pm uninstall --user 0 <paket>", "Paketi kullanıcı 0 kaydından kaldırır; sistem APK'sı kalır", "cmd package install-existing --user 0 <paket>", "Kesin olarak istemediğiniz ve geri dönüşünü bildiğiniz uygulamalar"],
+              ["pm uninstall -k --user 0 <paket>", "Kullanıcı kaydını kaldırır, veriyi korur (bazı sürümlerde farklı davranır)", "install-existing; veri kalıp kalmadığını kontrol edin", "Nadiren; veri kaybı istemiyorsanız önce test edin"],
+              ["pm clear <paket>", "Uygulama verisini ve önbelleğini siler", "Geri alınamaz", "Bozulan uygulamayı sıfırlamak, depolama temizliği"],
+              ["am force-stop <paket>", "Uygulamayı geçici olarak durdurur", "Kullanıcı açınca yeniden başlar", "Anlık test / arka plan davranışını gözlemek"],
+              ["pm suspend <paket> / unsuspend", "Paketi askıya alır (destekleyen sürümlerde)", "pm unsuspend", "Deneysel; genelde disable tercih edilir"]
+            ],
+            [
+              ["pm disable-user --user 0 <package>", "Disables the app for the user; icon disappears, app cannot run", "pm enable <package> or pm enable --user 0 <package>", "First try, OEM apps that look critical but you are unsure about"],
+              ["pm uninstall --user 0 <package>", "Removes the package from user 0; the system APK remains", "cmd package install-existing --user 0 <package>", "Apps you definitely do not want and whose rollback you know"],
+              ["pm uninstall -k --user 0 <package>", "Removes the user record and keeps data (behaviour varies by version)", "install-existing; verify whether data survived", "Rarely; test first if you care about data"],
+              ["pm clear <package>", "Deletes app data and cache", "Irreversible", "Resetting a broken app, storage cleanup"],
+              ["am force-stop <package>", "Stops the app temporarily", "Starts again when the user opens it", "Quick test / observing background behaviour"],
+              ["pm suspend <package> / unsuspend", "Suspends the package (on supported versions)", "pm unsuspend", "Experimental; prefer disable in most cases"]
+            ]
+          ),
+          code(
+            "Bir paketin durumunu ve hangi kullanıcıda kurulu olduğunu inceleme",
+            "Inspecting a package's state and which users have it installed",
+            `# List all packages installed for any user (system + third-party)
+adb shell pm list packages -f
+
+# Only third-party apps, only disabled apps, only enabled apps
+adb shell pm list packages -3
+adb shell pm list packages -d
+adb shell pm list packages -e
+
+# Search for a keyword (use findstr on Windows)
+adb shell pm list packages | grep -i samsung
+
+# Details about one package, including installer and enabled state
+adb shell dumpsys package com.samsung.android.app.tips | head -n 60
+adb shell cmd package resolve-activity --brief com.samsung.android.app.tips
+
+# Check whether the package is currently installed for user 0
+adb shell pm list packages --user 0 | grep com.samsung.android.app.tips
+
+# Test before making a permanent change: disable, reboot, use the phone for a day
+adb shell pm disable-user --user 0 com.samsung.android.app.tips
+# Re-enable if anything breaks
+adb shell pm enable --user 0 com.samsung.android.app.tips`,
+            `pm uninstall --user 0 yalnızca birincil kullanıcıyı etkiler; iş profili veya ikinci kullanıcı varsa --user seçeneğini kontrol edin. Bazı üretici paketleri disable edildiğinde sistem arayüzünde hata üretebilir; bu yüzden her seferinde birkaç paket deneyin.`,
+            `pm uninstall --user 0 affects only the primary user; if a work profile or second user exists, check the --user option. Disabling some vendor packages can cause System UI errors, so test a few packages at a time.`
+          ),
+          p(
+            `“Kaldırdım ama hâlâ çalışıyor” durumu sıklıkla şu nedenlerle olur: paket yeniden adlandırılmıştır (aynı işlevi gören başka paket vardır), uygulama başka bir sistem bileşeni tarafından yeniden başlatılır, ya da güncelleme sonrası sistem paketi yeniden etkinleştirilir. Bu yüzden önce 'dumpsys package' ve 'pm list packages -d' ile durumu doğrulayın; kaydettiğiniz paket listesini (özellikle debloat öncesi yedeği) saklayın.`,
+            `“I removed it but it still runs” usually means the package was renamed (another package does the same job), another system component restarts it, or an update re-enabled the system package. Verify the state with dumpsys package and pm list packages -d; keep the package list you saved (especially the pre-debloat backup).`
+          )
+        ]
+      ),
+      section(
+        "hazirlik",
+        "archive",
+        "Hazırlık: yedek, hesaplar ve bilgisayar bağlantısı",
+        "Preparation: backup, accounts and computer connection",
+        [
+          p(
+            `Debloat öncesi ilk kural: her zaman geri dönebileceğiniz bir kayıt alın. Fotoğraf ve belgeler için bulut veya harici disk yeterli değildir; mesajlaşma yedekleri, 2FA kurtarma kodları, şifre yöneticisi acil durum kiti ve eSIM profil bilgisi ayrı bir yerde olsun. Ayrıca debloat öncesi tüm paket listesini ve etkinlik durumunu dosyaya yazın; sonradan hangi paketi kaldırdığınızı hatırlamak zorunda kalmazsınız.`,
+            `The first rule before debloating is to keep a way back. Cloud or an external disk is not enough for photos and documents; keep messaging backups, 2FA recovery codes, a password-manager emergency kit and eSIM profile details somewhere separate. Also save the full package list and enabled state before changes so you never have to remember what you removed.`
+          ),
+          code(
+            "Debloat öncesi tam yedek ve kayıt",
+            "Full pre-debloat backup and record",
+            `# Create a working directory on the computer
+mkdir -p android-backup && cd android-backup
+
+# Verify the device is connected and authorised
+adb devices
+
+# Save device identity, Android version and build
+adb shell getprop > device-properties.txt
+adb shell getprop ro.product.model > device-model.txt
+adb shell getprop ro.build.version.release > android-version.txt
+
+# Save the complete package list (this is your rollback reference)
+adb shell pm list packages -f > packages-all.txt
+adb shell pm list packages -3 > packages-third-party.txt
+adb shell pm list packages -d > packages-disabled-before.txt
+adb shell pm list packages -e > packages-enabled-before.txt
+
+# Pull shared storage (photos, downloads, documents)
+adb pull /sdcard/DCIM ./DCIM
+adb pull /sdcard/Download ./Download
+adb pull /sdcard/Documents ./Documents
+
+# Optional: a bug report for troubleshooting
+adb bugreport bugreport.zip
+
+# Record current animation and battery-related settings
+adb shell settings list global > settings-global-before.txt`,
+            `adb pull uygulama verilerini (WhatsApp/Signal sohbetleri, bankacılık, kimlik doğrulayıcı) kopyalamaz; bu uygulamaların kendi dışa aktarma özelliğini kullanın. Cihaz şifreliyse bugreport bazı tanılama bilgileri içerebilir, paylaşmadan önce inceleyin.`,
+            `adb pull does not copy app data (WhatsApp/Signal chats, banking, authenticators); use each app's own export. If the device is encrypted, a bug report may contain diagnostics, so review it before sharing.`
+          ),
+          steps([
+            [`Telefonda Ayarlar > Telefon hakkında > Yapı numarasına yedi kez dokunup geliştirici seçeneklerini açın.`, `On the phone open Settings > About phone and tap Build number seven times to enable Developer options.`],
+            [`Geliştirici seçeneklerinde USB hata ayıklamayı açın; kablosuz hata ayıklamayı yalnızca güvenilir yerel ağda kullanın.`, `Enable USB debugging in Developer options; use wireless debugging only on a trusted local network.`],
+            [`Telefonu bilgisayara güvenilir bir USB veri kablosuyla bağlayın; bilgisayardaki RSA parmak izi isteğini kabul edin.`, `Connect the phone to the computer with a reliable USB data cable; accept the RSA fingerprint prompt on the computer.`],
+            [`Bilgisayara resmi Android SDK Platform-Tools paketini kurun; Linux'ta paket yöneticisi sürümü genelde yeterlidir.`, `Install the official Android SDK Platform-Tools on the computer; on Linux the distribution package is usually enough.`],
+            [`adb devices çıktısında cihazın yanında "device" yazdığını doğrulayın; "unauthorized" yazıyorsa ekrandaki izni kabul edin.`, `Confirm adb devices lists your device as "device"; if it says "unauthorized", accept the prompt on screen.`],
+            [`Pili en az %50'ye getirin ve işlem sırasında ekran kilidini geçici olarak açık tutun.`, `Charge above 50% and keep the screen unlocked temporarily during the session.`]
+          ]),
+          code(
+            "Platform-Tools kurulumu ve bağlantı doğrulama",
+            "Installing platform-tools and verifying the connection",
+            `# Debian / Ubuntu / Linux Mint
+sudo apt install android-sdk-platform-tools
+
+# Fedora
+sudo dnf install android-tools
+
+# Arch Linux
+sudo pacman -S android-tools
+
+# macOS with Homebrew
+brew install --cask android-platform-tools
+
+# Windows: download the official platform-tools zip from developer.android.com,
+# extract it to C:\\platform-tools and open a terminal in that folder.
+
+# Verify and authorise
+adb version
+adb devices -l
+adb shell getprop ro.product.model
+adb shell getprop ro.build.version.release
+
+# If the device is not listed on Linux, check USB mode and udev:
+lsusb
+adb kill-server
+adb start-server
+adb devices`,
+            `"unauthorized" görüyorsanız telefonda "USB hata ayıklamaya izin ver" penceresini onaylayın; görünmüyorsa bildirim çubuğundan USB modunu "Dosya aktarımı" yapın ve kabloyu değiştirin.`,
+            `If you see "unauthorized", accept the "Allow USB debugging" prompt on the phone; if it does not appear, set the USB mode to File transfer from the notification shade and try another cable.`
+          ),
+          callout(
+            "warn",
+            "Kablosuz hata ayıklamayı açık bırakmayın",
+            "Do not leave wireless debugging enabled",
+            `Android 11 ve sonrasında kablosuz hata ayıklama eşleştirme koduyla çalışır. İşiniz bitince Ayarlar > Geliştirici seçenekleri > Kablosuz hata ayıklama seçeneğini kapatın; aynı ağdaki başka bir cihaz ADB bağlantınızı ele geçirebilir.`,
+            `On Android 11 and later wireless debugging uses a pairing code. Turn it off when done in Settings > Developer options > Wireless debugging; another device on the same network could hijack your ADB session.`
+          )
+        ]
+      ),
+      section(
+        "adb-temel",
+        "terminal",
+        "ADB komut rehberi: keşif, izin, günlük ve güvenli işlemler",
+        "ADB command reference: discovery, permissions, logs and safe operations",
+        [
+          p(
+            `ADB yalnızca uygulama kaldırma aracı değildir; cihazı anlamak için de kullanılır. Hangi paketlerin izin aldığını, hangi uygulamanın arka planda pil yediğini, hangi ayarın değiştiğini görmek debloat kararlarınızı tahmine değil veriye dayandırır. Aşağıdaki komutların bir kısmı salt okunurdur, bir kısmı cihazı değiştirir; her komutun yanında ne yaptığı yazılıdır.`,
+            `ADB is not only an uninstall tool; it is also how you understand the device. Seeing which packages hold permissions, which app drains the battery in the background and which setting changed makes debloat decisions data-driven rather than guesses. Some commands below are read-only, some modify the device; each explains what it does.`
+          ),
+          code(
+            "Salt okunur inceleme komutları",
+            "Read-only inspection commands",
+            `# Device identity and build
+adb shell getprop ro.product.manufacturer
+adb shell getprop ro.product.model
+adb shell getprop ro.build.version.release
+adb shell getprop ro.build.version.security_patch
+
+# Storage overview
+adb shell df -h
+adb shell du -h /data/local/tmp 2>/dev/null | head
+
+# Battery and wake locks
+adb shell dumpsys battery
+adb shell dumpsys batterystats | head -n 80
+adb shell dumpsys power | grep -E "Wake Locks|mWakefulness"
+
+# Running processes and memory
+adb shell ps -A | head -n 40
+adb shell dumpsys meminfo | head -n 60
+
+# Installed package details (permissions, installer, version)
+adb shell dumpsys package com.example.app | grep -E "versionName|installerPackageName|granted="
+
+# Recent logs (filter by package or tag)
+adb shell logcat -d -t 200 | tail -n 80
+adb shell logcat -d | grep -i "com.example.app" | tail -n 50
+
+# Network and connectivity summary
+adb shell dumpsys connectivity | head -n 80
+adb shell settings get global airplane_mode_on`,
+            `Bu komutların çıktısı cihaz ve Android sürümüne göre değişir. Günlüklerde kişisel veri (hesap adları, ağ adları) bulunabilir; paylaşmadan önce temizleyin.`,
+            `Output varies by device and Android version. Logs can contain personal data (account names, network names); sanitise before sharing.`
+          ),
+          code(
+            "Uygulama izinlerini ve arka plan kısıtlarını görme",
+            "Inspecting app permissions and background restrictions",
+            `# List runtime permissions and their grant state
+adb shell dumpsys package com.example.app | grep -A 3 "runtime permissions"
+
+# Check app ops (camera, location, background activity, etc.)
+adb shell cmd appops get com.example.app
+
+# See whether the app is restricted in the background
+adb shell cmd appops get com.example.app RUN_IN_BACKGROUND
+adb shell cmd appops get com.example.app RUN_ANY_IN_BACKGROUND
+
+# Doze / standby buckets
+adb shell dumpsys deviceidle whitelist
+adb shell am get-standby-bucket com.example.app
+
+# Disable an app's background execution without uninstalling it (reversible)
+adb shell cmd appops set com.example.app RUN_IN_BACKGROUND ignore
+adb shell cmd appops set com.example.app RUN_ANY_IN_BACKGROUND ignore
+# Undo
+adb shell cmd appops set com.example.app RUN_IN_BACKGROUND allow
+adb shell cmd appops set com.example.app RUN_ANY_IN_BACKGROUND allow
+
+# Clear only the cache of one app where supported
+adb shell pm trim-caches 500M`,
+            `appops ayarları uygulama bazlıdır ve güncellemelerle sıfırlanabilir. "ignore" yapmadan önce uygulamanın arka planda çalışmasına gerçekten ihtiyaç duyup duymadığınızı değerlendirin (örneğin mesajlaşma, alarm, e-posta).`,
+            `appops settings are per-app and can reset with updates. Before setting "ignore", consider whether the app genuinely needs background execution (messaging, alarms, email, for example).`
+          ),
+          bulletList([
+            [`adb exec-out screencap -p > screen.png ekran görüntüsü alır; hata ayıklama için kanıt toplamada kullanışlıdır.`, `adb exec-out screencap -p > screen.png captures a screenshot; useful for evidence while debugging.`],
+            [`adb shell screenrecord /sdcard/demo.mp4 ekran kaydı alır; işiniz bitince dosyayı adb pull ile alıp cihazdan silin.`, `adb shell screenrecord /sdcard/demo.mp4 records the screen; pull the file with adb pull and delete it from the device when done.`],
+            [`adb install app.apk ve adb uninstall com.example.app yalnızca üçüncü taraf uygulamalar için çalışır; sistem paketlerini kaldırmaz.`, `adb install app.apk and adb uninstall com.example.app only work for third-party apps; they do not remove system packages.`],
+            [`adb reboot recovery / bootloader / fastboot cihazı ilgili moda yeniden başlatır; kurtarma seçeneklerinizi önceden öğrenin.`, `adb reboot recovery / bootloader / fastboot reboots into the respective mode; learn your recovery options beforehand.`]
+          ])
+        ]
+      ),
+      section(
+        "siniflandirma",
+        "grid-2x2",
+        "Bloat sınıfları: ne kaldırılır, ne devre dışı bırakılır, ne asla dokunulmaz?",
+        "Bloat classes: what to remove, what to disable, what never to touch",
+        [
+          p(
+            `Her önceden yüklenmiş uygulama zararlı değildir. Bazıları cihazın temel işlevini sağlar (arama, mesajlaşma, kamera, klavye, sistem arayüzü, paket yükleyici, WebView). Bazıları ise gerçekten isteğe bağlıdır (mağaza tanıtımları, oyun merkezleri, tema mağazaları, haber akışları, çift tarayıcılar, dergi ve video uygulamaları). Karar vermek için uygulamanın ne yaptığını, kaldırıldığında hangi işlevin kaybolacağını ve geri dönüşünü bilin.`,
+            `Not every preinstalled app is harmful. Some provide core device functions (dialer, messaging, camera, keyboard, System UI, package installer, WebView). Others are genuinely optional (store promotions, game centres, theme stores, news feeds, duplicate browsers, magazine and video apps). To decide, know what the app does, which function disappears if removed and how to roll back.`
+          ),
+          table(
+            ["Sınıf", "Örnekler", "Öneri", "Risk"],
+            ["Class", "Examples", "Recommendation", "Risk"],
+            [
+              ["Reklam / analitik / telemetri", "com.miui.analytics, com.miui.msa.global, OEM bug report, Facebook App Manager", "Disable first, then uninstall", "Düşük-orta; bazı servisler anonim veri gönderir"],
+              ["Tanıtım / mağaza / içerik", "GetApps, Game Center, Theme Store, Video/Music/News", "Disable or uninstall", "Düşük; içerik ve güncelleme işlevi kaybolur"],
+              ["Çift / gereksiz araç", "İkinci tarayıcı, dosya yöneticisi, not uygulaması, hava durumu", "Tercih ettiğiniz alternatifi kurduktan sonra kaldırın", "Düşük; varsayılan uygulama ataması değişebilir"],
+              ["Operatör uygulamaları", "Carrier apps, voicemail, Wi-Fi calling yardımcıları", "Operatörünüz kullanmıyorsa devre dışı bırakın", "Orta; VoLTE/Wi-Fi arama etkilenebilir"],
+              ["Google servisleri", "YouTube, Meet, Maps, Photos, Play Games", "Alternatif kurduysanız kaldırın; Play Services'a dokunmayın", "Orta; hesap, yedek, bildirim ve bankacılık etkilenebilir"],
+              ["Sistem altyapısı", "System UI, Launcher, Settings, Package Installer, Permission Controller, WebView, Phone, SIM Toolkit", "ASLA kaldırmayın/devre dışı bırakmayın", "Kritik; cihaz açılmaz veya kullanılamaz hale gelir"]
+            ],
+            [
+              ["Ads / analytics / telemetry", "com.miui.analytics, com.miui.msa.global, OEM bug report, Facebook App Manager", "Disable first, then uninstall", "Low-medium; some services send anonymous data"],
+              ["Promotions / stores / content", "GetApps, Game Center, Theme Store, Video/Music/News", "Disable or uninstall", "Low; content and update features disappear"],
+              ["Duplicates / extra tools", "Second browser, file manager, notes app, weather", "Remove after installing your preferred alternative", "Low; default app assignments may change"],
+              ["Carrier apps", "Carrier apps, voicemail, Wi-Fi calling helpers", "Disable if your carrier does not use them", "Medium; VoLTE/Wi-Fi calling may be affected"],
+              ["Google services", "YouTube, Meet, Maps, Photos, Play Games", "Remove if you installed alternatives; never touch Play Services", "Medium; accounts, backup, notifications and banking may be affected"],
+              ["System infrastructure", "System UI, Launcher, Settings, Package Installer, Permission Controller, WebView, Phone, SIM Toolkit", "NEVER remove or disable", "Critical; the phone may not boot or be usable"]
+            ]
+          ),
+          callout(
+            "tip",
+            "Önce devre dışı bırak, sonra kaldır",
+            "Disable first, uninstall later",
+            `Bir paketten emin değilseniz önce pm disable-user --user 0 ile devre dışı bırakın, telefonu yeniden başlatın ve bir gün normal kullanın. Arama, mesaj, kamera, klavye, bankacılık, harita, bildirim ve pil davranışı sorunsuzsa kaldırmayı düşünün. Tek seferde onlarca paketi kaldırmak sorunun kaynağını bulmayı zorlaştırır.`,
+            `If unsure about a package, first disable it with pm disable-user --user 0, reboot and use the phone normally for a day. If calls, messages, camera, keyboard, banking, maps, notifications and battery behave correctly, consider uninstalling. Removing dozens of packages at once makes the culprit hard to find.`
+          )
+        ]
+      ),
+      section(
+        "samsung",
+        "smartphone",
+        "Samsung (One UI): güvenli debloat betiği örneği",
+        "Samsung (One UI): safe debloat script example",
+        [
+          p(
+            `Samsung cihazlarda One UI, Galaxy Store, Bixby, Samsung Cloud, Game Launcher ve birçok Google uygulaması birlikte gelir. Aşağıdaki örnek yalnızca sık kaldırılan/ devre dışı bırakılan paketleri listeler; bölge, model ve One UI sürümüne göre adlar değişebilir. Betik önce paketin var olup olmadığını kontrol eder, işlemi kaydeder ve yalnızca açıkça istediğiniz paketlere dokunur.`,
+            `Samsung devices ship One UI, Galaxy Store, Bixby, Samsung Cloud, Game Launcher and many Google apps together. The example below lists commonly removed/disabled packages; names can vary by region, model and One UI version. The script checks whether each package exists, logs the operation and only touches packages you explicitly list.`
+          ),
+          code(
+            "Samsung: seçili paketleri devre dışı bırakma / kaldırma (Linux, macOS, WSL)",
+            "Samsung: disable / uninstall selected packages (Linux, macOS, WSL)",
+            `#!/usr/bin/env bash
+# Samsung One UI debloat example. Review every package before running.
+set -euo pipefail
+
+MODE="disable"   # disable | uninstall
+LOG="samsung-debloat-$(date +%F-%H%M).log"
+
+# Packages commonly safe to disable at first. Verify on your model.
+PACKAGES=(
+  "com.samsung.android.app.tips"
+  "com.samsung.android.app.spage"
+  "com.samsung.android.bixby.wakeup"
+  "com.samsung.android.bixby.agent"
+  "com.samsung.android.game.gamehome"
+  "com.samsung.android.game.gametools"
+  "com.samsung.android.app.reminder"
+  "com.samsung.android.scloud"
+  "com.samsung.android.app.social"
+  "com.sec.android.app.sbrowser"          # only if another browser is installed
+  "com.samsung.android.messaging"         # only if another SMS app is installed
+)
+
+echo "Device: $(adb shell getprop ro.product.model | tr -d '\\r')" | tee -a "$LOG"
+for pkg in "\${PACKAGES[@]}"; do
+  if adb shell pm list packages | grep -q "package:$pkg"; then
+    if [ "$MODE" = "uninstall" ]; then
+      echo "Uninstalling for user 0: $pkg" | tee -a "$LOG"
+      adb shell pm uninstall --user 0 "$pkg" | tee -a "$LOG"
+    else
+      echo "Disabling for user 0: $pkg" | tee -a "$LOG"
+      adb shell pm disable-user --user 0 "$pkg" | tee -a "$LOG"
+    fi
+  else
+    echo "Not installed on this device, skipping: $pkg" | tee -a "$LOG"
+  fi
+done
+
+echo "Reboot the phone and test calls, messages, camera, keyboard and banking." | tee -a "$LOG"
+
+# Rollback examples:
+# adb shell pm enable --user 0 com.samsung.android.app.tips
+# adb shell cmd package install-existing --user 0 com.samsung.android.app.tips`,
+            `Bu betik root gerektirmez, ancak her paket adını kendi cihazınızda pm list packages ile doğrulamalısınız. Özellikle varsayılan tarayıcı veya mesajlaşma uygulamasını kaldırmadan önce alternatifinizi kurun ve varsayılan olarak atayın.`,
+            `This script needs no root, but verify every package name on your device with pm list packages. Before removing the default browser or messaging app, install and set your alternative as default.`
+          )
+        ]
+      ),
+      section(
+        "xiaomi",
+        "smartphone",
+        "Xiaomi / Redmi / POCO (MIUI ve HyperOS): debloat betiği örneği",
+        "Xiaomi / Redmi / POCO (MIUI and HyperOS): debloat script example",
+        [
+          p(
+            `MIUI ve HyperOS'ta reklam kimliği, MSA (MIUI System Ads), GetApps, Mi Browser, Mi Video, Mi Music ve tema/galeri gibi uygulamalar öne çıkar. Bazı paketler Çin ve Global ROM'da farklı adlandırılır; örneğin com.miui.msa.global yalnızca Global ROM'da bulunur. HyperOS güncellemeleri bazı sistem paketlerini geri getirebilir; bu yüzden işlem sonrası listeyi tekrar kontrol edin.`,
+            `On MIUI and HyperOS the usual candidates include the advertising ID, MSA (MIUI System Ads), GetApps, Mi Browser, Mi Video, Mi Music and theme/gallery apps. Some packages are named differently in China and Global ROMs; for example com.miui.msa.global exists only on Global ROMs. HyperOS updates can restore some system packages, so recheck the list after updates.`
+          ),
+          code(
+            "Xiaomi / Redmi / POCO: seçili paketleri kaldırma (önce disable önerilir)",
+            "Xiaomi / Redmi / POCO: uninstall selected packages (disable first recommended)",
+            `#!/usr/bin/env bash
+# Xiaomi MIUI/HyperOS debloat example. Test with MODE=disable first.
+set -euo pipefail
+
+MODE="disable"   # disable | uninstall
+LOG="xiaomi-debloat-$(date +%F-%H%M).log"
+
+PACKAGES=(
+  "com.miui.msa.global"            # MSA ads (Global ROM)
+  "com.miui.analytics"             # analytics
+  "com.miui.bugreport"             # bug report
+  "com.miui.yellowpage"            # caller ID / yellow pages
+  "com.xiaomi.mipicks"             # GetApps
+  "com.xiaomi.glgm"                # Games
+  "com.mi.globalbrowser"           # Mi Browser (keep if you use it)
+  "com.miui.player"                # Mi Music
+  "com.miui.videoplayer"           # Mi Video
+  "com.miui.fm"                    # FM radio
+  "com.miui.android.fashiongallery" # Wallpaper carousel
+  "com.mi.globalminusscreen"       # Mi Minus screen
+  "com.miui.cleanmaster"           # Cleaner
+)
+
+for pkg in "\${PACKAGES[@]}"; do
+  if adb shell pm list packages | grep -q "package:$pkg"; then
+    if [ "$MODE" = "uninstall" ]; then
+      adb shell pm uninstall --user 0 "$pkg" | tee -a "$LOG"
+    else
+      adb shell pm disable-user --user 0 "$pkg" | tee -a "$LOG"
+    fi
+  else
+    echo "Not present: $pkg" | tee -a "$LOG"
+  fi
+done
+
+# Verify disabled packages and check that no launcher or system UI package was touched
+adb shell pm list packages -d | tee -a "$LOG"
+adb shell getprop ro.miui.ui.version.name | tee -a "$LOG"`,
+            `com.miui.daemon, com.xiaomi.joyose ve com.miui.powerkeeper gibi paketler performans, güç yönetimi ve oyun optimizasyonuyla ilişkilidir; kaldırmadan önce etkisini araştırın. Global ve Çin ROM'larında paket adları farklıdır.`,
+            `Packages such as com.miui.daemon, com.xiaomi.joyose and com.miui.powerkeeper relate to performance, power management and game optimisation; research their impact before removing them. Package names differ between Global and China ROMs.`
+          )
+        ]
+      ),
+      section(
+        "diger-markalar",
+        "layers",
+        "Diğer markalar: Pixel, Huawei, Oppo/Realme/OnePlus, Vivo, Motorola, Sony, Nothing",
+        "Other brands: Pixel, Huawei, Oppo/Realme/OnePlus, Vivo, Motorola, Sony, Nothing",
+        [
+          p(
+            `Aşağıdaki örnekler her marka için ayrı ayrı verilmiştir; hepsi aynı güvenli kalıbı kullanır: önce paket listesini kontrol et, yalnızca açıkça seçilen paketleri devre dışı bırak veya kaldır, log tut ve geri alma komutlarını hazırda tut. Paket adları Android sürümü, bölge ve marka alt markasına göre değişebilir; bu nedenle her komutu kendi cihazınızda doğrulayın.`,
+            `The examples below are provided separately for each brand; all use the same safe pattern: check the package list, disable or uninstall only explicitly selected packages, keep a log and have rollback commands ready. Package names vary by Android version, region and sub-brand; verify every command on your own device.`
+          ),
+          code(
+            "Google Pixel / Android One: temiz ve sade örnek",
+            "Google Pixel / Android One: clean and minimal example",
+            `#!/usr/bin/env bash
+# Pixel / Android One example. Never remove Play Services, GSF or WebView.
+set -euo pipefail
+MODE="disable"  # disable | uninstall
+
+PACKAGES=(
+  "com.google.android.apps.tachyon"      # Google Meet
+  "com.google.android.apps.wellbeing"    # Digital Wellbeing
+  "com.google.android.videos"            # Google TV / Play Movies
+  "com.google.android.apps.youtube.music"
+  "com.google.android.youtube"
+  "com.google.android.apps.maps"         # only after installing a maps alternative
+  "com.google.android.apps.photos"       # only after backing up / exporting photos
+  "com.google.android.apps.docs"         # Drive (if not needed)
+  "com.google.android.apps.subscriptions.red"
+)
+
+for pkg in "\${PACKAGES[@]}"; do
+  if adb shell pm list packages | grep -q "package:$pkg"; then
+    if [ "$MODE" = "uninstall" ]; then
+      adb shell pm uninstall --user 0 "$pkg"
+    else
+      adb shell pm disable-user --user 0 "$pkg"
+    fi
+  else
+    echo "Not present: $pkg"
+  fi
+done
+adb shell pm list packages -d`,
+            `Pixel'de Google Camera, Dialer, Messages, Play Services ve Android System Intelligence bazı akıllı özellikleri (arama ekranı, güvenlik uyarıları, otomatik çeviri) sağlar; dokunmadan önce alternatifinizin bu işlevleri karşılayıp karşılamadığını kontrol edin.`,
+            `On Pixel, Google Camera, Dialer, Messages, Play Services and Android System Intelligence enable smart features (call screen, safety warnings, live translate); before touching them, check whether your alternative covers those functions.`
+          ),
+          code(
+            "Huawei / Honor (EMUI / MagicOS): örnek betik",
+            "Huawei / Honor (EMUI / MagicOS): example script",
+            `#!/usr/bin/env bash
+# Huawei / Honor example. Some models use HMS instead of GMS.
+set -euo pipefail
+MODE="disable"
+
+PACKAGES=(
+  "com.huawei.browser"
+  "com.huawei.appmarket"
+  "com.huawei.thememanager"
+  "com.huawei.gamebox"
+  "com.huawei.himovie"
+  "com.huawei.hicloud"
+  "com.huawei.android.email"
+  "com.huawei.health"
+  "com.huawei.smarthome"
+  "com.huawei.vassistant"
+  "com.huawei.android.pushagent"   # keep if you rely on push notifications
+)
+
+for pkg in "\${PACKAGES[@]}"; do
+  if adb shell pm list packages | grep -q "package:$pkg"; then
+    if [ "$MODE" = "uninstall" ]; then
+      adb shell pm uninstall --user 0 "$pkg" || true
+    else
+      adb shell pm disable-user --user 0 "$pkg" || true
+    fi
+  fi
+done
+adb shell pm list packages -d | tee huawei-disabled.txt`,
+            `Huawei cihazlarda Hesap Merkezi (com.huawei.hwid) ve Push servisi bazı uygulamaların oturum açması ve bildirimleri için gereklidir. Kaldırmadan önce yedek hesabınızın çalıştığını test edin.`,
+            `On Huawei devices Account Center (com.huawei.hwid) and the push service are needed by some apps for sign-in and notifications. Test that your backup account works before removing them.`
+          ),
+          code(
+            "Oppo / Realme / OnePlus (ColorOS / OxygenOS): örnek betik",
+            "Oppo / Realme / OnePlus (ColorOS / OxygenOS): example script",
+            `#!/usr/bin/env bash
+# ColorOS / OxygenOS example. Partner apps differ by region and carrier.
+set -euo pipefail
+MODE="disable"
+
+PACKAGES=(
+  "com.heytap.browser"
+  "com.heytap.music"
+  "com.heytap.themestore"
+  "com.heytap.market"
+  "com.heytap.gamecenter"
+  "com.coloros.weather"
+  "com.coloros.assistantscreen"
+  "com.coloros.video"
+  "com.oplus.linker"
+  "com.facebook.appmanager"
+  "com.facebook.services"
+  "com.facebook.system"
+  "com.google.android.apps.tachyon"
+)
+
+for pkg in "\${PACKAGES[@]}"; do
+  if adb shell pm list packages | grep -q "package:$pkg"; then
+    if [ "$MODE" = "uninstall" ]; then
+      adb shell pm uninstall --user 0 "$pkg" || true
+    else
+      adb shell pm disable-user --user 0 "$pkg" || true
+    fi
+  fi
+done
+adb shell pm list packages -d`,
+            `ColorOS'ta teması, galeri ve launcher bileşenleri aynı paket içinde birleştirilmiştir; com.coloros.gallery3d veya launcher paketini kaldırmak ana ekranı bozabilir. Facebook servis paketleri bölgeye göre farklı adlandırılır.`,
+            `In ColorOS theme, gallery and launcher components are bundled; removing com.coloros.gallery3d or the launcher package can break the home screen. Facebook service packages have different names by region.`
+          ),
+          code(
+            "Vivo / iQOO (Funtouch OS / OriginOS): örnek betik",
+            "Vivo / iQOO (Funtouch OS / OriginOS): example script",
+            `#!/usr/bin/env bash
+# Vivo / iQOO example. Verify package names on your Funtouch/OriginOS build.
+set -euo pipefail
+MODE="disable"
+
+PACKAGES=(
+  "com.vivo.browser"
+  "com.vivo.appstore"
+  "com.vivo.video"
+  "com.vivo.music"
+  "com.vivo.gamecube"
+  "com.bbk.theme"
+  "com.vivo.gallery"              # only if another gallery app is installed
+  "com.vivo.email"
+  "com.vivo.weather"
+  "com.vivo.compass"
+  "com.vivo.easyshare"
+)
+
+for pkg in "\${PACKAGES[@]}"; do
+  if adb shell pm list packages | grep -q "package:$pkg"; then
+    if [ "$MODE" = "uninstall" ]; then
+      adb shell pm uninstall --user 0 "$pkg" || true
+    else
+      adb shell pm disable-user --user 0 "$pkg" || true
+    fi
+  fi
+done
+adb shell pm list packages -d | tee vivo-disabled.txt`,
+            `com.vivo.pushservice ve com.vivo.abe gibi servisler bildirim ve sistem tanılama için kullanılabilir; kaldırmadan önce bildirimlerin çalıştığını doğrulayın.`,
+            `Services such as com.vivo.pushservice and com.vivo.abe may support notifications and system diagnostics; verify notifications still work before removing them.`
+          ),
+          code(
+            "Motorola: örnek betik",
+            "Motorola: example script",
+            `#!/usr/bin/env bash
+# Motorola example (near-stock Android with Moto apps and partner bloat).
+set -euo pipefail
+MODE="disable"
+
+PACKAGES=(
+  "com.motorola.moto"
+  "com.motorola.help"
+  "com.motorola.motocare"
+  "com.motorola.demo"
+  "com.motorola.livewallpaper3"
+  "com.motorola.mya"
+  "com.motorola.audiomonitor"
+  "com.motorola.email"
+  "com.facebook.appmanager"
+  "com.facebook.services"
+  "com.facebook.system"
+  "com.google.android.apps.tachyon"
+)
+
+for pkg in "\${PACKAGES[@]}"; do
+  if adb shell pm list packages | grep -q "package:$pkg"; then
+    if [ "$MODE" = "uninstall" ]; then
+      adb shell pm uninstall --user 0 "$pkg" || true
+    else
+      adb shell pm disable-user --user 0 "$pkg" || true
+    fi
+  fi
+done
+adb shell pm list packages -d`,
+            `com.motorola.ccc.ota güncelleme aracıdır; kaldırırsanız güvenlik yamalarını alamayabilirsiniz. Launcher ve kamera paketlerine dokunmayın.`,
+            `com.motorola.ccc.ota is the update tool; removing it may stop security patches. Do not touch the launcher or camera packages.`
+          ),
+          code(
+            "Sony: örnek betik",
+            "Sony: example script",
+            `#!/usr/bin/env bash
+# Sony Xperia example. Some apps are region-specific.
+set -euo pipefail
+MODE="disable"
+
+PACKAGES=(
+  "com.sonymobile.sketch"
+  "com.sonymobile.lifelog"
+  "com.sonymobile.support"
+  "com.sonymobile.assist"
+  "com.sonymobile.weather"
+  "com.sonymobile.xperialounge.services"
+  "com.sonymobile.trackid"
+  "com.sonymobile.moviecreator"
+  "com.sonymobile.email"
+  "com.sonymobile.entrance"
+  "com.sonymobile.remotedevice"
+)
+
+for pkg in "\${PACKAGES[@]}"; do
+  if adb shell pm list packages | grep -q "package:$pkg"; then
+    if [ "$MODE" = "uninstall" ]; then
+      adb shell pm uninstall --user 0 "$pkg" || true
+    else
+      adb shell pm disable-user --user 0 "$pkg" || true
+    fi
+  fi
+done
+adb shell pm list packages -d | tee sony-disabled.txt`,
+            `Sony'nin kamera, albüm ve ses iyileştirme paketleri donanıma özeldir; kaldırırsanız kamera kalitesi veya ses efektleri azalabilir. Yalnızca kullanmadığınız yardımcı uygulamaları seçin.`,
+            `Sony camera, album and audio-enhancement packages are hardware-specific; removing them may reduce camera quality or audio effects. Stick to helper apps you do not use.`
+          ),
+          code(
+            "Nothing: örnek betik",
+            "Nothing: example script",
+            `#!/usr/bin/env bash
+# Nothing OS example. The system is close to stock Android.
+set -euo pipefail
+MODE="disable"
+
+PACKAGES=(
+  "com.google.android.apps.tachyon"
+  "com.google.android.apps.wellbeing"
+  "com.google.android.youtube"
+  "com.google.android.apps.youtube.music"
+  "com.google.android.videos"
+  "com.android.chrome"              # only if another browser is set as default
+  "com.nothing.hearing"             # only if you do not use Nothing earbuds features
+)
+
+for pkg in "\${PACKAGES[@]}"; do
+  if adb shell pm list packages | grep -q "package:$pkg"; then
+    if [ "$MODE" = "uninstall" ]; then
+      adb shell pm uninstall --user 0 "$pkg" || true
+    else
+      adb shell pm disable-user --user 0 "$pkg" || true
+    fi
+  fi
+done
+adb shell pm list packages -d`,
+            `Nothing launcher, Glyph arayüzü ve kamera paketleri markanın temel deneyimidir; bunları kaldırmayın. Diğer markalarda olduğu gibi işlem sonrası OTA güncellemesi paketleri geri getirebilir.`,
+            `The Nothing launcher, Glyph interface and camera packages define the brand experience; do not remove them. As with other brands, an OTA update may restore packages afterwards.`
+          )
+        ]
+      ),
+      section(
+        "betik",
+        "terminal",
+        "Tekrar kullanılabilir güvenli debloat betiği: dry-run, log ve geri yükleme",
+        "Reusable safe debloat script: dry-run, log and restore",
+        [
+          p(
+            `Marka örneklerini tek tek çalıştırmak yerine paket listesini bir dosyadan okuyan, önce ne yapacağını gösteren (dry-run), her işlemi loglayan ve geri yükleme için ayrı bir komut sunan bir betik kullanmak daha güvenlidir. Aşağıdaki betik Bilinmeyen paketleri atlar, cihazın bağlı olduğunu doğrular ve yalnızca sizin onayladığınız paketleri işler.`,
+            `Instead of running brand examples one by one, it is safer to use a script that reads package names from a file, previews actions first (dry-run), logs every operation and offers a separate restore command. The script below skips unknown packages, verifies that a device is connected and only processes packages you have approved.`
+          ),
+          code(
+            "Güvenli ADB debloat / geri yükleme betiği",
+            "Safe ADB debloat / restore script",
+            `#!/usr/bin/env bash
+# adb-debloat.sh - review-and-apply helper for root-free Android debloat
+# Usage:
+#   ./adb-debloat.sh preview packages.txt disable
+#   ./adb-debloat.sh apply   packages.txt disable
+#   ./adb-debloat.sh apply   packages.txt uninstall
+#   ./adb-debloat.sh restore packages.txt
+set -euo pipefail
+
+ACTION="\${1:-preview}"
+LIST="\${2:-packages.txt}"
+MODE="\${3:-disable}"
+LOG="debloat-$(date +%F-%H%M%S).log"
+
+if [ ! -f "$LIST" ]; then
+  echo "Package list not found: $LIST" >&2
+  exit 1
+fi
+
+DEVICE_COUNT=$(adb devices | awk 'NR>1 && $2=="device" {count++} END {print count+0}')
+if [ "$DEVICE_COUNT" -ne 1 ]; then
+  echo "Connect exactly one authorised device. Found: $DEVICE_COUNT" >&2
+  adb devices
+  exit 1
+fi
+
+installed_packages=$(adb shell pm list packages | sed 's/^package://' | tr -d '\\r')
+
+while IFS= read -r pkg; do
+  pkg="$(echo "$pkg" | sed 's/#.*//' | tr -d '[:space:]')"
+  [ -z "$pkg" ] && continue
+
+  if ! echo "$installed_packages" | grep -qx "$pkg"; then
+    echo "SKIP (not installed): $pkg" | tee -a "$LOG"
+    continue
+  fi
+
+  case "$ACTION" in
+    preview)
+      if [ "$MODE" = "uninstall" ]; then
+        echo "WOULD UNINSTALL: adb shell pm uninstall --user 0 $pkg" | tee -a "$LOG"
+      else
+        echo "WOULD DISABLE: adb shell pm disable-user --user 0 $pkg" | tee -a "$LOG"
+      fi
+      ;;
+    apply)
+      if [ "$MODE" = "uninstall" ]; then
+        echo "UNINSTALL: $pkg" | tee -a "$LOG"
+        adb shell pm uninstall --user 0 "$pkg" | tee -a "$LOG"
+      else
+        echo "DISABLE: $pkg" | tee -a "$LOG"
+        adb shell pm disable-user --user 0 "$pkg" | tee -a "$LOG"
+      fi
+      ;;
+    restore)
+      echo "RESTORE: $pkg" | tee -a "$LOG"
+      adb shell pm enable --user 0 "$pkg" >>"$LOG" 2>&1 || true
+      adb shell cmd package install-existing --user 0 "$pkg" >>"$LOG" 2>&1 || true
+      ;;
+    *)
+      echo "Unknown action: $ACTION" >&2
+      exit 1
+      ;;
+  esac
+done < "$LIST"
+
+echo "Done. Log: $LOG"
+[ "$ACTION" = "apply" ] && echo "Reboot the phone and test core features before removing more packages."`,
+            `packages.txt dosyasında her satıra bir paket adı yazın; # ile yorum ekleyebilirsiniz. Önce preview ile listeyi gözden geçirin, ilk turda yalnızca disable kullanın. Geri yükleme için aynı dosyayla restore çalıştırın.`,
+            `Put one package name per line in packages.txt; # starts a comment. Review with preview first and use disable for the first round. To roll back, run restore with the same file.`
+          )
+        ]
+      ),
+      section(
+        "rethinkdns",
+        "shield-check",
+        "RethinkDNS ile ağı kesmek, DNS filtrelemek ve uygulamaları sandbox'a almak",
+        "Cutting the network, filtering DNS and isolating apps with RethinkDNS",
+        [
+          p(
+            `Debloat bir uygulamayı kaldıramıyorsanız veya kaldırmak istemiyorsanız ikinci savunma hattı ağ erişimini kesmektir. RethinkDNS + Firewall + VPN, Android'in VPN hizmetini kullanarak cihaz trafiğini yerel olarak işleyen açık kaynaklı bir DNS çözümleyici, filtreleyici ve güvenlik duvarıdır. Uygulama başına Wi-Fi, mobil veri, arka plan ve ekran kilitliyken erişim kuralları tanımlayabilir; DNS isteklerini DoH/DoT ile şifreleyebilir ve engel listeleri uygulayabilir.`,
+            `If you cannot or do not want to uninstall an app, the second line of defence is cutting its network access. RethinkDNS + Firewall + VPN is an open-source DNS resolver, filter and firewall that uses Android's VPN service to process device traffic locally. It supports per-app Wi-Fi, mobile data, background and screen-locked rules, can encrypt DNS with DoH/DoT and apply blocklists.`
+          ),
+          steps([
+            [`Uygulamayı yalnızca F-Droid veya resmi mağazadan kurun; kaynak kodunu ve sürüm notlarını inceleyin.`, `Install only from F-Droid or the official store; check the source code and release notes.`],
+            [`İlk açılışta DNS filtresini etkinleştirin; varsayılan engel listeleriyle başlayıp gerektiğinde genişletin.`, `Enable DNS filtering on first run; start with default blocklists and expand only as needed.`],
+            [`Firewall bölümünde uygulama başına kuralları açın: kullanmadığınız uygulamalara mobil veri, Wi-Fi ve arka plan erişimini kapatın.`, `Open per-app rules in Firewall: turn off mobile data, Wi-Fi and background access for apps you do not use.`],
+            [`Ekran kilitliyken ağ erişimini kapatma, "block all except allowed" veya lockdown seçeneklerini ihtiyacınıza göre değerlendirin.`, `Consider blocking network access while the screen is locked, block-all-except-allowed or lockdown options based on your needs.`],
+            [`Günlük (logs) ekranından hangi uygulamanın hangi alan adına veya IP'ye bağlandığını izleyin; şüpheli bağlantıları bloğa alın.`, `Use the logs screen to see which app connects to which domain or IP; block suspicious destinations.`],
+            [`Always-on VPN veya pil optimizasyonu ayarlarını kontrol edin; arka planda kapatılırsa koruma kesintiye uğrar.`, `Check Always-on VPN and battery optimisation; if the system kills it in the background, protection stops.`]
+          ]),
+          table(
+            ["Korumaz", "Güçlü tarafı"],
+            ["Does not protect", "Strength"],
+            [
+              ["Sunucu tarafı veri ihlalleri, hesap ele geçirme veya oltalama", "Uygulama bazında ağ erişimini kesebilir"],
+              ["Root'lu cihazlarda tüm izlemeyi kesin olarak engellemek", "DNS isteklerini şifreler ve engel listeleri uygular"],
+              ["Cihaz çalındıktan sonra veriyi şifrelemek", "Hangi uygulamanın nereye bağlandığını görünür kılar"],
+              ["Sistem güncellemelerini veya Play Services'ı tamamen devre dışı bırakmak", "Açık kaynak, denetlenebilir ve ücretsizdir"],
+              ["Zararlı yazılımı kaldırmak (antivirüs değildir)", "Trafiği VPN slotunu kullanarak yerel cihazda işler"]
+            ],
+            [
+              ["Server-side data breaches, account takeover or phishing", "Can cut network access per app"],
+              ["Deterministically stopping all tracking on rooted devices", "Encrypts DNS queries and applies blocklists"],
+              ["Encrypting data after device theft", "Makes app-to-destination connections visible"],
+              ["Completely disabling system updates or Play Services", "Open source, auditable and free"],
+              ["Removing malware (it is not antivirus)", "Processes traffic locally using the VPN slot"]
+            ]
+          ),
+          code(
+            "ADB ile ağ erişimini ve arka plan ayarlarını doğrulama",
+            "Verifying network access and background settings with ADB",
+            `# These commands check the state; RethinkDNS itself is configured in the app.
+adb shell dumpsys connectivity | grep -i "VPN" | head -n 20
+adb shell settings get global always_on_vpn_app
+adb shell cmd appops get com.example.app | grep -E "RUN_IN_BACKGROUND|RUN_ANY_IN_BACKGROUND"
+
+# Check whether the app has a VPN permission and active network
+adb shell dumpsys package com.celzero.bravedns | grep -E "granted=|ACTIVITY"
+
+# On Android 12+, a VPN app must be excluded from battery optimisation
+# or users must allow unrestricted battery usage in system settings.
+adb shell dumpsys deviceidle whitelist | grep -i brave`,
+            `RethinkDNS, Android'in yalnızca bir VPN yuvası olduğu için gerçek bir VPN (örneğin WireGuard) ile aynı anda çalışmak istediğinizde çakışabilir; bunun yerine RethinkDNS içindeki proxy/WireGuard entegrasyonunu veya ikinci bir profili değerlendirin.`,
+            `Because Android has only one VPN slot, RethinkDNS can conflict with a real VPN (such as WireGuard). Consider RethinkDNS's built-in proxy/WireGuard integration or a second profile instead.`
+          ),
+          callout(
+            "warn",
+            "RethinkDNS bir sandbox değildir, ağ sandbox'ıdır",
+            "RethinkDNS is a network sandbox, not a full sandbox",
+            `Uygulamayı ağdan kesmek onun dosyalarınıza, kişilerinize veya sensörlerinize erişimini engellemez. Gerçek izolasyon için iş profili, ikinci kullanıcı, Android'in Private Space özelliği veya uygulama izinlerini birlikte kullanın.`,
+            `Cutting an app's network does not stop it accessing your files, contacts or sensors. For real isolation combine it with a work profile, a second user, Android's Private Space feature or app-permission restrictions.`
+          )
+        ]
+      ),
+      section(
+        "hizlandirma",
+        "zap",
+        "Hızlandırma: animasyonlar, arka plan, pil ve gerçekçi kazançlar",
+        "Speed-up: animations, background, battery and realistic gains",
+        [
+          p(
+            `Telefonu hızlandırma adı altında önerilen "RAM temizleyici" ve görev öldürücü uygulamalar çoğu zaman ters etki yapar; Android zaten arka plandaki süreçleri yönetir. Gerçek hızlanma şu sırayla ölçülmelidir: önce gereksiz uygulamaları devre dışı bırakın, animasyon sürelerini kısaltın, arka plan kısıtlarını uygulama bazında uygulayın, güncellemeleri ve gereksiz senkronizasyonları azaltın, depolamada yer açın, pil sağlığı ve sıcaklığı kontrol edin.`,
+            `Apps sold as "RAM cleaners" and task killers often make things worse; Android already manages background processes. Real speed-ups should be measured in this order: disable unnecessary apps, shorten animation scales, apply background restrictions per app, reduce updates and unnecessary sync, free storage space, and check battery health and temperature.`
+          ),
+          code(
+            "Animasyon ölçeği ve temel performans ayarları (geri alınabilir)",
+            "Animation scale and basic performance settings (reversible)",
+            `# Slow down / speed up animations. 0.5 is faster; 1.0 is default.
+adb shell settings get global window_animation_scale
+adb shell settings put global window_animation_scale 0.5
+adb shell settings put global transition_animation_scale 0.5
+adb shell settings put global animator_duration_scale 0.5
+
+# Restore defaults
+adb shell settings put global window_animation_scale 1.0
+adb shell settings put global transition_animation_scale 1.0
+adb shell settings put global animator_duration_scale 1.0
+
+# Check battery optimisation whitelist (fewer apps = better standby)
+adb shell dumpsys deviceidle whitelist
+
+# Check storage and large caches
+adb shell df -h /data
+adb shell pm trim-caches 1G
+
+# List packages that are disabled (review your debloat)
+adb shell pm list packages -d`,
+            `Animasyon ayarları yalnızca algılanan akıcılığı artırır, gerçek CPU gücünü değiştirmez. Geliştirici seçeneklerinde "Don't keep activities" gibi ayarlar uygulamaları sürekli yeniden başlatıp pil tüketimini artırabilir; günlük kullanımda açık bırakmayın.`,
+            `Animation settings only improve perceived smoothness; they do not change real CPU power. Developer options such as "Don't keep activities" constantly restart apps and can increase battery drain; do not leave them on for daily use.`
+          ),
+          table(
+            ["Sorun", "Yanlış çözüm", "Doğru yaklaşım"],
+            ["Problem", "Wrong fix", "Right approach"],
+            [
+              ["Pil çabuk bitiyor", "Arka plandaki her şeyi öldürmek", "Pil istatistiklerinde en çok tüketen uygulamayı bulup kısıtlamak"],
+              ["Cihaz yavaş", "RAM temizleme uygulamaları", "Depolama boşaltmak, animasyonları kısaltmak, gereksiz paketleri devre dışı bırakmak"],
+              ["Isınıyor", "CPU ayarı düşüren gizli uygulamalar", "Ağır oyun/şarj sırasında sıcaklığı ölçmek, kılıfı çıkarmak, arka plan senkronunu azaltmak"],
+              ["Depolama dolu", "Sistem uygulamalarını silmeye çalışmak", "Önbellek ve gereksiz medya temizliği, bulut yedeği, ikinci profil temizliği"],
+              ["Bildirimler gelmiyor", "Tüm optimizasyonu kapatmak", "Yalnızca kritik uygulamaları pil optimizasyonundan muaf tutmak"]
+            ],
+            [
+              ["Battery drains fast", "Killing everything in the background", "Find the top consumer in battery stats and restrict it"],
+              ["Device is slow", "RAM cleaner apps", "Free storage, shorten animations, disable unneeded packages"],
+              ["It gets hot", "Hidden apps that lower CPU settings", "Measure temperature during heavy use/charging, remove the case, reduce background sync"],
+              ["Storage is full", "Trying to delete system apps", "Clear caches and unneeded media, cloud backup, clean secondary profiles"],
+              ["Notifications stop", "Turning off all optimisation", "Exempt only critical apps from battery optimisation"]
+            ]
+          )
+        ]
+      ),
+      section(
+        "sistem-dosyalari",
+        "shield-check",
+        "Kritik sistem paketleri: dokunmamanız gerekenler",
+        "Critical system packages: what you must not touch",
+        [
+          p(
+            `Aşağıdaki tablo, kaldırıldığında veya devre dışı bırakıldığında cihazın açılmamasına, arama yapamamasına, klavye kaybolmasına veya yükseltme alamamasına yol açabilecek paketleri listeler. Liste cihaza göre değişir; ancak bu adların çoğu AOSP veya üretici temel bileşenleridir. Şüphede kaldığınızda kaldırmayın, 'dumpsys package' ile ne olduğunu okuyun ve önce disable deneyin.`,
+            `The table below lists packages whose removal or disabling can stop the device booting, calling, typing or receiving updates. The exact list varies by device, but most of these names are AOSP or vendor core components. When in doubt, do not remove; read what it does with dumpsys package and try disable first.`
+          ),
+          table(
+            ["Paket / bileşen", "İşlevi", "Kaldırılırsa ne olur?"],
+            ["Package / component", "Function", "What happens if removed?"],
+            [
+              ["com.android.systemui", "Durum çubuğu, bildirimler, gezinme çubuğu", "Ekran arayüzü çöker; cihaz kullanılamaz"],
+              ["Varsayılan launcher (com.android.launcher3, com.sec.android.app.launcher, com.miui.home...)", "Ana ekran ve uygulama çekmecesi", "Ana ekran açılmaz; alternatif launcher önceden kurulmalı"],
+              ["com.android.settings", "Sistem ayarları", "Ayarlar açılmaz; Wi-Fi/hesap yönetimi zorlaşır"],
+              ["com.google.android.packageinstaller / com.android.packageinstaller", "APK yükleme ve izin ekranları", "Uygulama yüklenemez, güncellemeler başarısız olur"],
+              ["com.google.android.permissioncontroller / com.android.permissioncontroller", "Çalışma zamanı izinleri", "Uygulamalar izin isteyemez, çöker"],
+              ["com.google.android.webview / com.android.webview", "Uygulama içi tarayıcı motoru", "Birçok uygulama ve giriş ekranı açılmaz"],
+              ["com.google.android.gms (Play Services)", "Hesap, bildirim, konum, güvenlik, bankacılık", "Play Store, Google hesapları ve birçok uygulama çalışmaz"],
+              ["com.google.android.gsf", "Google Services Framework", "Hesap ve senkronizasyon sorunları"],
+              ["Telefon/SMS sağlayıcısı (com.android.dialer, com.android.messaging, OEM karşılıkları)", "Arama, acil çağrı, SMS", "Arama yapılamaz; alternatif kurulmadan kaldırılmamalı"],
+              ["SIM Toolkit / com.android.stk", "SIM menüsü ve bazı operatör işlemleri", "SIM yönetimi ve bazı operatör özellikleri bozulur"],
+              ["com.android.keychain / keystore", "Sertifika ve anahtar deposu", "VPN, bankacılık ve güvenli oturumlar çalışmaz"],
+              ["com.android.providers.*", "Rehber, takvim, medya, ayarlar veritabanı", "Veri kaybı ve uygulama çökmeleri"]
+            ],
+            [
+              ["com.android.systemui", "Status bar, notifications, navigation bar", "System UI crashes; device unusable"],
+              ["Default launcher (com.android.launcher3, com.sec.android.app.launcher, com.miui.home...)", "Home screen and app drawer", "Home screen fails; install an alternative launcher first"],
+              ["com.android.settings", "System settings", "Settings will not open; Wi-Fi/account management becomes hard"],
+              ["com.google.android.packageinstaller / com.android.packageinstaller", "APK install and permission dialogs", "Cannot install apps; updates fail"],
+              ["com.google.android.permissioncontroller / com.android.permissioncontroller", "Runtime permissions", "Apps cannot request permissions and crash"],
+              ["com.google.android.webview / com.android.webview", "In-app browser engine", "Many apps and login screens fail"],
+              ["com.google.android.gms (Play Services)", "Accounts, notifications, location, security, banking", "Play Store, Google accounts and many apps stop working"],
+              ["com.google.android.gsf", "Google Services Framework", "Account and sync problems"],
+              ["Phone/SMS provider (com.android.dialer, com.android.messaging, OEM equivalents)", "Calls, emergency calls, SMS", "Calls fail; never remove without an alternative"],
+              ["SIM Toolkit / com.android.stk", "SIM menu and some carrier operations", "SIM management and carrier features break"],
+              ["com.android.keychain / keystore", "Certificate and key store", "VPN, banking and secure sessions fail"],
+              ["com.android.providers.*", "Contacts, calendar, media, settings databases", "Data loss and app crashes"]
+            ]
+          ),
+          callout(
+            "warn",
+            "Yedek almadan denemeyin",
+            "Do not experiment without a backup",
+            `Yanlış bir paketi kaldırdıktan sonra telefon açılmıyorsa tek çıkış genellikle kurtarma modundan fabrika ayarlarına dönmektir. Bu yüzden kritik paketleri asla kaldırmayın; kaldırdıysanız 'adb shell cmd package install-existing <paket>' komutunu deneyin, olmuyorsa üreticinin resmi kurtarma aracını kullanın.`,
+            `If the phone will not boot after removing a wrong package, the usual way out is a factory reset from recovery. Never remove critical packages; if you did, try adb shell cmd package install-existing <package>, and if that fails use the vendor's official recovery tool.`
+          )
+        ]
+      ),
+      section(
+        "uyarilar",
+        "alert-circle",
+        "Uyarılar, geri alma ve sorun giderme",
+        "Warnings, rollback and troubleshooting",
+        [
+          p(
+            `Debloat sonrası en sık görülen sorunlar: ana ekranın kaybolması (yanlış launcher kaldırma), klavyenin çalışmaması (Gboard/Samsung Keyboard kaldırma), arama veya SMS'in bozulması (varsayılan telefon uygulamasını kaldırma), bildirimlerin gelmemesi (Play Services veya push servisini kaldırma), bankacılık uygulamalarının açılmaması (Play Integrity/GMS) ve OTA sonrası uygulamaların geri gelmesidir. Çözüm çoğunlukla ilgili paketi 'install-existing' ile geri yüklemek veya fabrika ayarlarına dönmektir.`,
+            `The most common post-debloat problems are: missing home screen (removing the wrong launcher), broken keyboard (removing Gboard/Samsung Keyboard), broken calls or SMS (removing the default phone app), missing notifications (removing Play Services or push services), banking apps refusing to open (Play Integrity/GMS) and apps returning after OTA. The fix is usually restoring the package with install-existing or performing a factory reset.`
+          ),
+          code(
+            "Geri yükleme, kurtarma ve tanılama komutları",
+            "Rollback, recovery and diagnostic commands",
+            `# Re-enable a disabled package
+adb shell pm enable --user 0 com.example.package
+
+# Reinstall a package removed for user 0 from the system image
+adb shell cmd package install-existing --user 0 com.example.package
+
+# List disabled packages and verify the restore
+adb shell pm list packages -d
+adb shell pm list packages -e | grep com.example.package
+
+# If the phone boots but the UI is broken, install a launcher/keyboard APK
+adb install -r launcher.apk
+adb install -r keyboard.apk
+
+# Enter recovery from a working ADB connection
+adb reboot recovery
+
+# If ADB is unavailable, boot to recovery with hardware keys:
+# Power + Volume Down (most devices), then select Recovery / Wipe data/factory reset.
+# WARNING: factory reset erases all data.
+
+# Start a fresh log if something crashes
+adb logcat -d -t 300 > crash-log.txt`,
+            `Fabrika ayarlarına dönüş tüm verilerinizi siler; önce mümkünse ADB ile /sdcard kopyalayın. Cihaz açılmıyorsa üreticinin resmi kurtarma yazılımını (örneğin Samsung Smart Switch, Xiaomi Mi Flash Tool) kullanmadan önce model ve bölge kodunu doğrulayın.`,
+            `A factory reset erases all data; copy /sdcard over ADB first if possible. If the device will not boot, verify model and region code before using the vendor's official recovery tool (for example Samsung Smart Switch, Xiaomi Mi Flash Tool).`
+          ),
+          table(
+            ["Belirti", "Olası neden", "İlk çözüm"],
+            ["Symptom", "Likely cause", "First fix"],
+            [
+              ["Ana ekran yok / siyah ekran", "Launcher kaldırıldı veya devre dışı", "Kurtarma/ADB ile alternatif launcher APK yükleyin veya launcher paketini install-existing yapın"],
+              ["Klavye açılmıyor", "Gboard veya OEM klavye kaldırıldı", "Adb install ile klavye APK yükleyin veya geri yükleyin"],
+              ["Arama yapılamıyor", "Telefon uygulaması / SIM servisi kaldırıldı", "Varsayılan telefon paketini geri yükleyin, SIM Toolkit'e dokunmayın"],
+              ["Bildirim gelmiyor", "Push servisi veya Play Services kısıtlandı", "Geri yükleyin, pil optimizasyonundan muaf tutun"],
+              ["Bankacılık uygulaması açılmıyor", "GMS/Play Integrity veya güvenlik kontrolü", "Play Services ve GSF'yi geri yükleyin; root olmadığı için genelde yeterlidir"],
+              ["OTA sonrası uygulamalar geri geldi", "Sistem paketi güncellemeyle yeniden etkinleşti", "Betiği tekrar çalıştırın; kalıcı çözüm için root/custom ROM gerekir"],
+              ["Cihaz bootloop", "Kritik sistem paketi kaldırıldı", "Recovery üzerinden fabrika ayarları; veri kaybı olur, yedekten dönün"]
+            ],
+            [
+              ["No home screen / black screen", "Launcher removed or disabled", "Install an alternative launcher APK via recovery/ADB or restore the launcher package"],
+              ["Keyboard will not open", "Gboard or OEM keyboard removed", "Install a keyboard APK with adb install or restore the package"],
+              ["Cannot make calls", "Phone app / SIM service removed", "Restore the default phone package; never touch SIM Toolkit"],
+              ["No notifications", "Push service or Play Services restricted", "Restore them and exempt from battery optimisation"],
+              ["Banking app refuses to open", "GMS/Play Integrity or security check", "Restore Play Services and GSF; without root this is usually enough"],
+              ["Apps returned after OTA", "System package re-enabled by update", "Run the script again; a permanent fix needs root/custom ROM"],
+              ["Device bootloop", "Critical system package removed", "Factory reset from recovery; data is lost, restore from backup"]
+            ]
+          )
+        ]
+      ),
+      section(
+        "senaryo",
+        "checklist",
+        "İleri senaryolar ve kontrol listesi",
+        "Advanced scenarios and checklist",
+        [
+          p(
+            `Debloat tek seferlik bir işlem değil, cihazın yaşam döngüsü boyunca yönetilmesi gereken bir süreçtir. Aşağıdaki senaryolar gerçek kullanım durumlarıdır: eski bir tableti mutfak panosu veya duvar ekranı yapmak, çocuk cihazını kilitlemek, iş profilini ayırmak, ikinci kullanıcı oluşturmak, yalnızca yerel ağda çalışan bir cihaz hazırlamak.`,
+            `Debloating is not a one-off task; it is a process to manage across the device lifecycle. The scenarios below are real use cases: turning an old tablet into a kitchen dashboard or wall display, locking down a child's device, separating a work profile, creating a second user, or preparing a local-network-only device.`
+          ),
+          checklist([
+            [`Debloat öncesi paket listesi, ayarlar ve ortak depolama yedeklendi.`, `Package list, settings and shared storage were backed up before debloating.`],
+            [`Her paket önce disable ile denendi, cihaz yeniden başlatılıp bir gün kullanıldı.`, `Each package was tried with disable first, then the device was rebooted and used for a day.`],
+            [`Arama, SMS, acil çağrı, kamera, klavye, Wi-Fi, Bluetooth, bankacılık ve bildirimler test edildi.`, `Calls, SMS, emergency calls, camera, keyboard, Wi-Fi, Bluetooth, banking and notifications were tested.`],
+            [`RethinkDNS kuruldu; gerekli uygulamalar dışında arka plan ağı kesildi ve Always-on VPN kontrol edildi.`, `RethinkDNS is installed; background network is cut except for necessary apps and Always-on VPN was checked.`],
+            [`İkinci kullanıcı/iş profili oluşturuldu ve debloat yalnızca ana kullanıcıda uygulandı.`, `A second user/work profile was created and debloat was applied only to the primary user.`],
+            [`Geri yükleme komutları ve kritik paket listesi yazılı olarak saklanıyor.`, `Restore commands and the critical package list are kept in writing.`],
+            [`Kablosuz hata ayıklama kapatıldı; geliştirici seçenekleri günlük kullanımda kapatılabilir.`, `Wireless debugging is off; Developer options can be turned off for daily use.`],
+            [`Aylık kontrol: yeni OTA sonrası paket listesi karşılaştırıldı, pil ve depolama istatistikleri gözden geçirildi.`, `Monthly check: package list compared after new OTA, battery and storage stats reviewed.`]
+          ]),
+          code(
+            "İkinci kullanıcı ve cihaz sağlığı kontrolü",
+            "Second user and device health check",
+            `# Create a separate user (if the device supports multiple users)
+adb shell pm create-user "Work"
+adb shell pm list users
+
+# Switch to a user id shown by pm list users (example: 10)
+# adb shell am switch-user 10
+
+# Remove a test user carefully (never remove user 0)
+# adb shell pm remove-user 10
+
+# Check battery health-related info and storage before/after
+adb shell dumpsys battery | grep -E "level|temperature|health|voltage"
+adb shell df -h /data
+adb shell dumpsys package | grep -c "Package \\["
+
+# Save a fresh package snapshot after updates
+adb shell pm list packages -f > "packages-$(date +%F).txt"`,
+            `Kullanıcı 0 cihazın sahibidir ve kaldırılamaz. İş profili oluşturmak için üretici ayarları veya Android Enterprise akışı gerekir; iş cihazınızda yönetici izni olmadan profil silmeyin.`,
+            `User 0 owns the device and cannot be removed. A work profile requires vendor settings or the Android Enterprise flow; do not delete profiles on a managed device without admin approval.`
+          )
+        ]
+      ),
+      section(
+        "video-resources",
+        "clapperboard",
+        "Videolu kaynaklar ve rehberler",
+        "Video sources and guides",
+        [
+          p(
+            `Aşağıdaki iki ana video ADB ile root'suz debloat işlemini uygulamalı gösterir: ilki İngilizce olarak bloatware kaldırmayı ve geri yüklemeyi, ikincisi Türkçe olarak Samsung, Xiaomi ve Huawei gibi cihazlarda sistem uygulamalarını ADB ile kaldırmayı anlatır. Ek videolar İngilizce olarak RethinkDNS + Firewall + VPN kurulumunu, Türkçe olarak ise Xiaomi/Android cihazlarda ADB ile sistem uygulaması silmeyi gösterir. Videolardaki paket adları cihazınıza göre farklı olabilir.`,
+            `The two main videos demonstrate root-free debloat with ADB: the first covers removing and restoring bloatware in English, the second explains removing system apps over ADB on Samsung, Xiaomi and Huawei devices in Turkish. The extra videos show RethinkDNS + Firewall + VPN setup in English and removing system apps over ADB on Xiaomi/Android devices in Turkish. Package names in the videos may differ on your device.`
+          ),
+          videos("", "", "", "", [
+            video(
+              "3odkrsXpSBA",
+              "Android Phone – How to Remove Bloatware on Any Android Phone without Root (ADB)",
+              "Android Phone – How to Remove Bloatware on Any Android Phone without Root (ADB)",
+              "HardReset.Info (İngilizce)",
+              "HardReset.Info (English)",
+              "ADB kurulumu, paket listeleme, pm uninstall --user 0 ile kaldırma ve uygulamayı geri yükleme adımlarını gösterir.",
+              "Shows ADB setup, listing packages, removing apps with pm uninstall --user 0 and restoring them."
+            ),
+            video(
+              "J9MVZEAZojU",
+              "Android'de KULLANMADIĞINIZ Uygulamaları (Bloatware) KALDIRMA! (Kök Erişim Olmadan ADB ile)",
+              "Android'de KULLANMADIĞINIZ Uygulamaları (Bloatware) KALDIRMA! (Kök Erişim Olmadan ADB ile)",
+              "MD Bilişim (Türkçe)",
+              "MD Bilişim (Turkish)",
+              "Gereksiz sistem uygulamalarını root olmadan ADB komutlarıyla devre dışı bırakma ve kaldırma sürecini uygulamalı anlatır.",
+              "Practically demonstrates disabling and removing unnecessary system apps with ADB without root."
+            )
+          ]),
+          videos(
+            "Ek videolar",
+            "Extra videos",
+            `İki ek kaynak: ilki İngilizce olarak RethinkDNS + Firewall + VPN kurulumunu, DNS filtrelerini, uygulama bazlı güvenlik duvarı kurallarını ve proxy/VPN ayarlarını gösterir; ikincisi Türkçe olarak Xiaomi ve diğer Android cihazlarda kaldırılamayan sistem uygulamalarını root ve bootloader açmadan ADB ile silmeyi anlatır.`,
+            `Two extras: the first shows RethinkDNS + Firewall + VPN setup, DNS filters, per-app firewall rules and proxy/VPN settings in English; the second explains removing uninstallable system apps on Xiaomi and other Android devices with ADB without root or bootloader unlock in Turkish.`,
+            [
+              video(
+                "8qxR-sguZFU",
+                "RethinkDNS + Firewall + VPN",
+                "RethinkDNS + Firewall + VPN",
+                "Irish TechConnect (İngilizce)",
+                "Irish TechConnect (English)",
+                "RethinkDNS kurulumu, DNS engel listeleri, uygulama bazlı firewall kuralları, proxy/VPN ve etkinlik günlüklerini gösterir.",
+                "Demonstrates RethinkDNS setup, DNS blocklists, per-app firewall rules, proxy/VPN and activity logs."
+              ),
+              video(
+                "HneqlIjjZXo",
+                "Android & Xiaomi Cihazlarda Kaldırılamayan Uygulamaları Silme – Root ve Bootloader Gerekmez!",
+                "Android & Xiaomi Cihazlarda Kaldırılamayan Uygulamaları Silme – Root ve Bootloader Gerekmez!",
+                "ViraLWeb (Türkçe)",
+                "ViraLWeb (Turkish)",
+                "Xiaomi ve diğer Android cihazlarda ADB komutlarıyla sistem uygulamalarını kaldırma ve depolama/performans kazancını gösterir.",
+                "Shows removing system apps with ADB on Xiaomi and other Android devices and the resulting storage/performance gain."
+              )
+            ]
+          )
+        ]
+      ),
+      section(
+        "additional-resources",
+        "link",
+        "Ek kaynaklar ve güvenilir bağlantılar",
+        "Extra resources and trusted links",
+        [
+          p(
+            `Aşağıdaki sekiz resmi kaynak; ADB komutları, güvenli debloat listeleri, RethinkDNS belgeleri ve Android pil/arka plan yönetimi hakkında birincil başvuru kaynağınızdır. Üçüncü taraf “tek tıkla debloat” sitelerinden paket listesi kopyalarken mutlaka kendi cihazınızda doğrulayın.`,
+            `The eight official resources below are your primary reference for ADB commands, safe debloat lists, RethinkDNS documentation and Android battery/background management. When copying a package list from a third-party "one-click debloat" site, always verify it on your own device.`
+          ),
+          links("", "", [
+            ext("https://developer.android.com/tools/releases/platform-tools", "Android SDK Platform-Tools", "adb ve fastboot araçlarının resmi indirme sayfası ve sürüm notları.", "Official download page and release notes for adb and fastboot."),
+            ext("https://developer.android.com/tools/adb", "Android Debug Bridge (adb)", "adb komutları, cihaz bağlantısı ve hata ayıklama belgeleri.", "adb commands, device connection and debugging documentation."),
+            ext("https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation", "Universal Android Debloater Next Generation", "Topluluk tarafından bakımı yapılan, paket açıklamaları içeren açık kaynak debloat aracı.", "Community-maintained open-source debloat tool with package descriptions."),
+            ext("https://rethinkdns.com/", "RethinkDNS", "DNS filtreleme, güvenlik duvarı ve VPN özellikli açık kaynak uygulamanın resmi sitesi.", "Official site of the open-source DNS filtering, firewall and VPN app."),
+            ext("https://docs.rethinkdns.com/", "RethinkDNS Documentation", "DNS yapılandırması, firewall kuralları ve uygulama kullanım belgeleri.", "DNS configuration, firewall rules and app usage documentation."),
+            ext("https://github.com/celzero/rethink-app", "Rethink App (GitHub)", "Kaynak kodu, sürüm notları ve sorun takibi.", "Source code, release notes and issue tracker."),
+            ext("https://developer.android.com/training/monitoring-device-state/doze-standby", "Android Doze and App Standby", "Pil optimizasyonu, Doze ve uygulama bekleme modlarının resmi açıklaması.", "Official explanation of battery optimisation, Doze and App Standby."),
+            ext("https://f-droid.org/", "F-Droid", "RethinkDNS ve debloat sonrası özgür alternatif uygulamalar için imzalı mağaza.", "Signed store for RethinkDNS and free alternatives after debloating.")
+          ])
+        ]
+      )
+    ]
+  };
+
+  var guideOfficeProductivity = {
+    id: "open-source-office-productivity-guide",
+    category: "office-public",
+    order: 33,
+    icon: "briefcase",
+    tone: "amber",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingTime: 19,
+    level: L("Başlangıç", "Beginner"),
+    title: L(
+      "Ofis ve Üretkenlikte Açık Kaynak: Ücretsiz ve Güvenli Araçlarla Çalışmak",
+      "Open Source for Office and Productivity: Getting Work Done with Free and Secure Tools"
+    ),
+    summary: L(
+      "Belge, tablo, sunum, PDF, not, e-posta, takvim ve bulut senkronizasyonu için açık kaynaklı araçlarla tanışın; Microsoft/Google dosyalarıyla uyumluluk, kurulum, güvenlik, yedekleme ve gerçek iş akışlarıyla 19 dakikada kolay bir başlangıç.",
+      "Meet open-source tools for documents, spreadsheets, presentations, PDFs, notes, email, calendars and cloud sync; compatibility with Microsoft/Google files, installation, security, backup and real workflows in an easy 19-minute introduction."
+    ),
+    highlights: L(
+      [
+        "LibreOffice ve OnlyOffice: Writer, Calc, Impress ve PDF araçları",
+        "DOCX/XLSX/PPTX uyumluluğu, yazı tipleri ve ortak düzenleme",
+        "Joplin, Thunderbird, Nextcloud, CryptPad ve diğer günlük araçlar",
+        "Güvenlik, yedekleme, lisans uyumu ve geçiş kontrol listesi"
+      ],
+      [
+        "LibreOffice and OnlyOffice: Writer, Calc, Impress and PDF tools",
+        "DOCX/XLSX/PPTX compatibility, fonts and real-time collaboration",
+        "Joplin, Thunderbird, Nextcloud, CryptPad and other daily tools",
+        "Security, backup, licence compliance and a migration checklist"
+      ]
+    ),
+    tags: L(
+      ["LibreOffice", "OnlyOffice", "Açık kaynak", "Ofis", "Üretkenlik", "PDF", "Joplin", "Thunderbird"],
+      ["LibreOffice", "OnlyOffice", "Open source", "Office", "Productivity", "PDF", "Joplin", "Thunderbird"]
+    ),
+    sections: [
+      section(
+        "neden",
+        "circle-help",
+        "Neden açık kaynak ofis ve üretkenlik araçları?",
+        "Why open-source office and productivity tools?",
+        [
+          p(
+            `Günlük işlerin çoğu birkaç temel araçla yapılır: belge yazmak, hesap tablosu tutmak, sunum hazırlamak, PDF okumak/düzenlemek, not almak, e-posta ve takvim yönetmek, dosyaları yedeklemek. Bu araçların açık kaynaklı alternatifleri uzun zamandır olgun; ücretsizdir, kaynak kodu denetlenebilir, dosyalarınız çoğunlukla kendi cihazınızda kalır ve abonelik baskısı olmadan çalışır.`,
+            `Most daily work uses a handful of core tools: writing documents, keeping spreadsheets, making presentations, reading or editing PDFs, taking notes, managing email and calendars, and backing up files. Open-source alternatives for these tools have long been mature: they are free, their source code is auditable, your files usually stay on your own device, and they work without subscription pressure.`
+          ),
+          p(
+            `Açık kaynak her iş için tek bir “mucize uygulama” değildir. Bazen bir iş akışı için iki aracı birleştirmek gerekir; bazen Microsoft Office'e özgü bir makro veya eklenti doğrudan çalışmaz. Bu rehber kolay seviyede başlar: önce günlük ihtiyaçların çoğunu karşılayan güvenilir araçları, sonra uyumluluk ve güvenlik ipuçlarını anlatır. Amaç sizi bir gecede her şeyi değiştirmeye zorlamak değil, bilinçli ve kontrollü bir geçiş yapmanızı sağlamaktır.`,
+            `Open source is not one magic app for every job. Sometimes a workflow needs two tools combined; sometimes a Microsoft Office-specific macro or add-in will not work directly. This guide starts at an easy level: first reliable tools that cover most daily needs, then compatibility and security tips. The goal is not to force you to change everything overnight but to help you migrate deliberately and safely.`
+          ),
+          links("Siteden ilgili rehberler", "Related guides on the site", [
+            pageLink(
+              "article",
+              "microsoft-office-to-libreoffice-migration",
+              "Microsoft Office'ten LibreOffice'e geçiş",
+              "Migrating from Microsoft Office to LibreOffice",
+              "Dosya uyumluluğu, menü karşılıkları ve kurumsal geçiş için daha ayrıntılı rehber.",
+              "A more detailed guide to file compatibility, menu equivalents and organisational migration."
+            ),
+            pageLink(
+              "article",
+              "public-sector-open-source-migration",
+              "Kamu kurumlarında açık kaynağa geçiş",
+              "Open-source migration in public institutions",
+              "Kurumsal planlama, eğitim ve maliyet değerlendirmesi.",
+              "Organisational planning, training and cost assessment."
+            ),
+            pageLink(
+              "category",
+              "office",
+              "Ofis kategorisindeki uygulamalar",
+              "Apps in the Office category",
+              "Sitedeki açık kaynak ofis ve üretkenlik uygulamalarının tam listesi.",
+              "The full list of open-source office and productivity apps on the site."
+            )
+          ])
+        ]
+      ),
+      section(
+        "baslangic",
+        "briefcase",
+        "İhtiyaca göre başlangıç seti",
+        "A starter stack by need",
+        [
+          p(
+            `Her aracı tek tek öğrenmek yerine önce ihtiyacınızı tanımlayın. Aşağıdaki tablo, en sık ihtiyaç duyulan görevler için önerilen açık kaynak araçları ve hangi durumda alternatif düşünmeniz gerektiğini özetler. Bir ihtiyaç için listeden birini seçin, bir hafta deneyin; alışkanlık kazanmadan üç uygulamayı birlikte kurmayın.`,
+            `Instead of learning tools one by one, define your need first. The table below summarises recommended open-source tools for the most common tasks and when to consider an alternative. Pick one tool per need, try it for a week, and do not install three apps before building a habit with one.`
+          ),
+          table(
+            ["İhtiyaç", "Öneri", "Alternatif / not"],
+            ["Need", "Recommendation", "Alternative / note"],
+            [
+              ["Belge yazma", "LibreOffice Writer", "OnlyOffice Desktop Editors, AbiWord (basit belgeler)"],
+              ["Hesap tablosu", "LibreOffice Calc", "OnlyOffice, Gnumeric; karmaşık Excel makroları uyumluluğu sınırlı olabilir"],
+              ["Sunum", "LibreOffice Impress", "OnlyOffice; animasyon ve yazı tipi uyumluluğunu test edin"],
+              ["PDF birleştirme/bölme/sıkıştırma", "LibreOffice Draw, Stirling PDF", "Okuma için Okular veya Evince; tarama için OCRmyPDF/Tesseract"],
+              ["Not ve bilgi tabanı", "Joplin, Logseq", "Zettlr, Standard Notes, Trilium; Markdown ile dışa aktarım kolaydır"],
+              ["E-posta ve takvim", "Thunderbird", "Betterbird; Nextcloud Calendar/Contacts ile senkronizasyon"],
+              ["Dosya senkronizasyonu ve bulut", "Nextcloud (kendi sunucunuz veya sağlayıcı)", "Syncthing ile cihazlar arası eşitleme"],
+              ["Çevrimiçi ortak belge", "CryptPad", "OnlyOffice + Nextcloud veya Collabora Online gibi kendi sunucunuzda çalışan seçenekler"],
+              ["Görev takibi", "Super Productivity", "Taskwarrior veya Nextcloud Tasks"],
+              ["Şifre yöneticisi", "KeePassXC veya Bitwarden/Vaultwarden", "Açık kaynak istemciler; acil durum kitini yedekleyin"]
+            ],
+            [
+              ["Document writing", "LibreOffice Writer", "OnlyOffice Desktop Editors, AbiWord (simple documents)"],
+              ["Spreadsheets", "LibreOffice Calc", "OnlyOffice, Gnumeric; complex Excel macros may have limited compatibility"],
+              ["Presentations", "LibreOffice Impress", "OnlyOffice; test animations and font compatibility"],
+              ["PDF merge/split/compress", "LibreOffice Draw, Stirling PDF", "Okular or Evince for reading; OCRmyPDF/Tesseract for scanning"],
+              ["Notes and knowledge base", "Joplin, Logseq", "Zettlr, Standard Notes, Trilium; Markdown makes export easy"],
+              ["Email and calendar", "Thunderbird", "Betterbird; sync with Nextcloud Calendar/Contacts"],
+              ["File sync and cloud", "Nextcloud (your own server or a provider)", "Syncthing for device-to-device sync"],
+              ["Online collaborative docs", "CryptPad", "Self-hosted options such as OnlyOffice + Nextcloud or Collabora Online"],
+              ["Task tracking", "Super Productivity", "Taskwarrior or Nextcloud Tasks"],
+              ["Password manager", "KeePassXC or Bitwarden/Vaultwarden", "Open-source clients; back up your emergency kit"]
+            ]
+          ),
+          callout(
+            "tip",
+            "Tek araçla başlayın",
+            "Start with one tool",
+            `Geçişi kolaylaştırmanın yolu aynı anda on uygulama kurmak değil, en sık kullandığınız işten başlamaktır. Örneğin yalnızca metin yazıyorsanız LibreOffice Writer ile başlayın; e-posta sizin için kritikse önce Thunderbird'ü kurup hesap ayarlarını doğrulayın.`,
+            `The way to make migration easy is not installing ten apps at once but starting with your most frequent task. If you only write text, start with LibreOffice Writer; if email is critical, install Thunderbird first and verify your account settings.`
+          )
+        ]
+      ),
+      section(
+        "libreoffice",
+        "file-text",
+        "LibreOffice: altı bileşenli özgür ofis paketi",
+        "LibreOffice: a free office suite with six components",
+        [
+          p(
+            `LibreOffice, The Document Foundation tarafından geliştirilen açık kaynaklı bir ofis paketidir; Writer (kelime işlemci), Calc (hesap tablosu), Impress (sunum), Draw (çizim ve PDF), Base (veritabanı) ve Math (formül) bileşenlerini içerir. Windows, macOS, Linux ve web tarayıcıları (Collabora Online üzerinden) için sürümleri vardır. Varsayılan açık belge biçimi ODF'dir (.odt, .ods, .odp); istenirse Microsoft biçimlerine (.docx, .xlsx, .pptx) de kaydedilebilir.`,
+            `LibreOffice is an open-source office suite developed by The Document Foundation; it includes Writer (word processor), Calc (spreadsheet), Impress (presentations), Draw (drawing and PDF), Base (database) and Math (formulas). Versions exist for Windows, macOS, Linux and web browsers (through Collabora Online). Its default open document format is ODF (.odt, .ods, .odp); it can also save to Microsoft formats (.docx, .xlsx, .pptx).`
+          ),
+          steps([
+            [`Dosyayı açın, içeriği düzenleyin ve ilk kaydı yerel diske yapın; bulut senkronizasyonu kullanıyorsanız sürüm çakışmasına dikkat edin.`, `Open the file, edit it and save the first copy locally; if you use cloud sync, watch for version conflicts.`],
+            [`Biçimlendirmeyi yazı tipi, sayfa düzeni, tablo ve başlık stilleriyle denetleyin; karmaşık şablonları PDF olarak paylaşın.`, `Check formatting with fonts, page layout, tables and heading styles; share complex layouts as PDF.`],
+            [`Dışa aktarma için Dosya > Farklı Kaydet ile .docx/.xlsx/.pptx seçin veya PDF olarak dışa aktarın; orijinali ODF olarak saklayın.`, `To export choose File > Save As with .docx/.xlsx/.pptx or export to PDF; keep the original as ODF.`],
+            [`Belgeyi başka biriyle paylaşmadan önce yazı tiplerini gömebiliyorsanız gömün, değilse PDF/A veya yazı tipi güvenli bir sürüm gönderin.`, `Before sharing, embed fonts if possible; otherwise send PDF/A or a font-safe version.`],
+            [`Değişiklikleri sürüm kontrolü veya tarihli dosya adlarıyla saklayın; “final”, “final2” gibi adlandırmalardan kaçının.`, `Keep changes in version control or dated file names; avoid names like "final", "final2".`]
+          ]),
+          table(
+            ["Microsoft Office", "LibreOffice karşılığı", "Not"],
+            ["Microsoft Office", "LibreOffice equivalent", "Note"],
+            [
+              ["Word", "Writer", ".docx açılır; karmaşık sayfa düzeni ve alan kodları farklı görünebilir"],
+              ["Excel", "Calc", ".xlsx açılır; pivot, gelişmiş formüller ve VBA makroları sınırlı olabilir"],
+              ["PowerPoint", "Impress", ".pptx açılır; yazı tipleri, animasyonlar ve SmartArt dönüşümü değişebilir"],
+              ["Publisher", "Draw", "Sayfa düzeni ve vektör çizim için kullanılabilir"],
+              ["Access", "Base", "Karmaşık Access veritabanları için tam uyumluluk beklemeyin"],
+              ["OneNote", "Joplin / Logseq", "Not alma yaklaşımı farklıdır; Markdown ile dışa aktarma mümkündür"],
+              ["Outlook", "Thunderbird", "Takvim ve kişiler CalDAV/CardDAV veya Nextcloud ile eşitlenir"],
+              ["Teams", "Jitsi Meet / Element", "Kurumsal toplantılar için tarayıcı tabanlı Jitsi veya kendi sunucunuz"]
+            ],
+            [
+              ["Word", "Writer", ".docx opens; complex page layouts and field codes may differ"],
+              ["Excel", "Calc", ".xlsx opens; pivot tables, advanced formulas and VBA macros may be limited"],
+              ["PowerPoint", "Impress", ".pptx opens; fonts, animations and SmartArt conversion may change"],
+              ["Publisher", "Draw", "Usable for page layout and vector drawing"],
+              ["Access", "Base", "Do not expect full compatibility with complex Access databases"],
+              ["OneNote", "Joplin / Logseq", "Note-taking approach differs; Markdown export is possible"],
+              ["Outlook", "Thunderbird", "Calendar and contacts sync over CalDAV/CardDAV or Nextcloud"],
+              ["Teams", "Jitsi Meet / Element", "Browser-based Jitsi or your own server for meetings"]
+            ]
+          ),
+          links("Sitede ilgili uygulamalar ve rehber", "Related apps and guide on the site", [
+            pageLink("app", "libreoffice", "LibreOffice uygulama sayfası", "LibreOffice app page", "Kurulum komutları, lisans bilgisi ve alternatifler.", "Install commands, licence details and alternatives."),
+            pageLink("app", "onlyoffice", "OnlyOffice Desktop Editors", "OnlyOffice Desktop Editors", "Microsoft biçimlerine yakın arayüz arayanlar için.", "For those wanting an interface closer to Microsoft formats."),
+            pageLink("app", "stirling-pdf", "Stirling PDF", "Stirling PDF", "PDF birleştirme, bölme, sıkıştırma ve dönüştürme.", "PDF merge, split, compress and convert."),
+            pageLink("mobileapp", "net-cozic-joplin", "Joplin mobil uygulaması", "Joplin mobile app", "Notlarınızı telefon ve bilgisayar arasında şifreli eşitleyin.", "Sync notes between phone and computer with encryption.")
+          ])
+        ]
+      ),
+      section(
+        "uyumluluk",
+        "layers",
+        "Dosya uyumluluğu, yazı tipleri ve ortak çalışma",
+        "File compatibility, fonts and collaboration",
+        [
+          p(
+            `Açık kaynak ofis araçlarının en sık şikâyet aldığı konu, Microsoft dosyalarının birebir aynı görünmemesidir. Bu çoğu zaman içeriğin kaybolması değil, yazı tipi değişimi, sayfa kenar boşluğu, satır sonu veya animasyon farkıdır. Önemli belgeleri paylaşmadan önce hem LibreOffice hem de hedef uygulamada kontrol edin; kritik sunumları PDF olarak da saklayın. Kurumsal belgelerde ODF ana kopya, DOCX/PDF ise paylaşım kopyası olarak tutulabilir.`,
+            `The most common complaint about open-source office tools is that Microsoft files do not look exactly the same. Usually content is not lost; fonts, margins, line breaks or animations differ. Check important documents in both LibreOffice and the target application before sharing, and keep critical presentations as PDF too. In organisational documents, keep ODF as the master and DOCX/PDF as sharing copies.`
+          ),
+          bulletList([
+            [`Yazı tipleri: Microsoft yazı tipleri yerine Liberation, DejaVu, Carlito ve Caladea gibi metrik uyumlu açık yazı tipleri kullanın.`, `Fonts: use metric-compatible open fonts such as Liberation, DejaVu, Carlito and Caladea instead of Microsoft fonts.`],
+            [`PDF/A: uzun süreli arşiv ve yazı tipi sorunu olmadan paylaşım için PDF/A dışa aktarımını tercih edin.`, `PDF/A: prefer PDF/A export for long-term archiving and sharing without font issues.`],
+            [`İzlenen değişiklikler: Writer ve Calc değişiklikleri izleyebilir; ancak karmaşık Word izleme verileri kaybolabilir, önemli geri bildirimleri ayrıca not edin.`, `Track changes: Writer and Calc can track changes; complex Word tracking data may be lost, so record important feedback separately.`],
+            [`Ortak düzenleme: CryptPad tarayıcıda uçtan uca şifreli ortak çalışma sunar; kendi sunucunuzda OnlyOffice/Collabora + Nextcloud kurmak daha fazla kontrol verir.`, `Real-time collaboration: CryptPad offers end-to-end encrypted collaboration in the browser; self-hosting OnlyOffice/Collabora + Nextcloud gives more control.`],
+            [`Makrolar ve eklentiler: LibreOffice Basic/JavaScript makroları vardır; VBA uyumluluğu sınırlıdır, güvenilmeyen belgelerde makroları kapatın.`, `Macros and add-ins: LibreOffice has Basic/JavaScript macros; VBA compatibility is limited, so disable macros in untrusted documents.`],
+            [`Büyük dosyalar: çok büyük elektronik tablolarda Calc yavaşlayabilir; veriyi veritabanına veya CSV'ye bölmeyi düşünün.`, `Large files: Calc can slow down on very large spreadsheets; consider splitting data into a database or CSV.`]
+          ]),
+          callout(
+            "warn",
+            "Dosya kaybına karşı sürüm ve yedek",
+            "Versioning and backup against data loss",
+            `Bir belgeyi yalnızca bulut senkronizasyonuna güvenerek saklamayın. 3-2-1 kuralına uygun olarak en az iki yerel kopya ve bir farklı konumda yedek tutun; şifreli yedekler için parola kasası ve kurtarma kodlarınızı ayrı saklayın.`,
+            `Do not store a document relying only on cloud sync. Follow the 3-2-1 rule with at least two local copies and one backup in a different location; keep password-manager recovery codes separately for encrypted backups.`
+          )
+        ]
+      ),
+      section(
+        "notlar-email",
+        "message-square",
+        "Notlar, e-posta, takvim ve bulut: günlük iş akışı",
+        "Notes, email, calendar and cloud: daily workflow",
+        [
+          p(
+            `Üretkenlik yalnızca belge yazmak değildir; bilgiyi bulmak, planlamak ve güvenle paylaşmak da iştir. Notlarınızı Markdown gibi taşınabilir bir biçimde tutmak, bir uygulamadan diğerine geçmeyi kolaylaştırır. E-posta hesabınızı Thunderbird'de IMAP ile yapılandırırsanız iletiler sunucuda kalır ve farklı cihazlardan erişebilirsiniz. Takvim ve kişiler için CalDAV/CardDAV destekli bir sağlayıcı veya kendi Nextcloud sunucunuz kullanılabilir.`,
+            `Productivity is not only writing documents; finding, planning and safely sharing information is work too. Keeping notes in a portable format such as Markdown makes moving between apps easier. Configure your email in Thunderbird over IMAP and messages remain on the server and stay accessible from multiple devices. For calendar and contacts use a CalDAV/CardDAV provider or your own Nextcloud server.`
+          ),
+          table(
+            ["Araç", "Ne için?", "İpucu"],
+            ["Tool", "What for?", "Tip"],
+            [
+              ["Joplin", "Not, yapılacaklar, web kırpma, şifreli senkronizasyon", "Uçtan uca şifreleme anahtarını ve veritabanı yedeğini saklayın"],
+              ["Logseq", "Bağlantılı notlar ve günlük planlama (yerel Markdown)", "Grafik dosyalarınızı düzenli arşivleyin; bulut senkronizasyonunda çakışmaya dikkat"],
+              ["Super Productivity", "Görev, zaman takibi, Pomodoro", "Yerel veri + yedek; iş araçları entegrasyonlarını yalnızca gerekirse açın"],
+              ["Thunderbird", "E-posta, takvim, kişiler, RSS", "IMAP kullanın, 2FA açın, eklentileri resmi kaynaktan kurun"],
+              ["Nextcloud", "Dosya, takvim, kişiler, görevler, ortak çalışma", "Kendi sunucunuzda HTTPS, düzenli yedek ve güncelleme şart"],
+              ["CryptPad", "Tarayıcıda şifreli belge ve anket", "Parola paylaşımını güvenli kanaldan yapın; yönetici hesabı gerekmez"]
+            ],
+            [
+              ["Joplin", "Notes, to-dos, web clipping, encrypted sync", "Keep the end-to-end encryption key and a database backup"],
+              ["Logseq", "Linked notes and daily planning (local Markdown)", "Archive graph files regularly; watch sync conflicts"],
+              ["Super Productivity", "Tasks, time tracking, Pomodoro", "Local data + backup; enable work integrations only if needed"],
+              ["Thunderbird", "Email, calendar, contacts, RSS", "Use IMAP, enable 2FA, install add-ons only from official sources"],
+              ["Nextcloud", "Files, calendar, contacts, tasks, collaboration", "Self-hosting requires HTTPS, regular backups and updates"],
+              ["CryptPad", "Encrypted documents and polls in the browser", "Share passwords over a secure channel; no admin account needed"]
+            ]
+          ),
+          code(
+            "Linux'ta ofis ve üretkenlik araçlarını kurma",
+            "Installing office and productivity tools on Linux",
+            `# Debian / Ubuntu / Linux Mint
+sudo apt update
+sudo apt install libreoffice libreoffice-l10n-tr thunderbird joplin keepassxc
+
+# Fedora
+sudo dnf install libreoffice libreoffice-langpack-tr thunderbird keepassxc
+
+# Arch Linux
+sudo pacman -S libreoffice-fresh thunderbird keepassxc
+
+# Flatpak alternatives (sandboxed, easy to remove)
+flatpak install flathub org.libreoffice.LibreOffice
+flatpak install flathub net.cozic.joplin_desktop
+flatpak install flathub org.mozilla.Thunderbird
+flatpak install flathub org.keepassxc.KeePassXC
+
+# OnlyOffice Desktop Editors from Flathub
+flatpak install flathub org.onlyoffice.desktopeditors
+
+# Verify versions and remove an app cleanly
+flatpak list --app | grep -Ei "libreoffice|joplin|thunderbird|onlyoffice"
+flatpak uninstall org.onlyoffice.desktopeditors`,
+            `Paket adları dağıtıma ve sürüme göre değişebilir. Flatpak sürümleri sistemden daha bağımsız çalışır ve kaldırması kolaydır; ancak dosya erişim izinlerini Flatseal ile kontrol etmek iyi bir alışkanlıktır.`,
+            `Package names vary by distribution and release. Flatpak builds are more isolated from the system and easy to remove, but reviewing file-access permissions with Flatseal is a good habit.`
+          )
+        ]
+      ),
+      section(
+        "guvenlik",
+        "lock",
+        "Güvenlik, gizlilik ve lisans uyumu",
+        "Security, privacy and licence compliance",
+        [
+          p(
+            `Açık kaynak “otomatik olarak güvenli” demek değildir; kaynak kodu denetlenebilir demektir. Güvenlik yine sizin alışkanlıklarınıza bağlıdır: güncellemeleri zamanında yükleyin, güvenilmeyen belgelerde makroları kapatın, e-posta eklerini açmadan önce doğrulayın, güçlü ve benzersiz parolalar kullanın, iki adımlı doğrulamayı açın ve önemli verileri şifreli yedekleyin. Kurumsal ortamda lisans uyumluluğu için her açık kaynak bileşenin lisansını (GPL, LGPL, MIT, Apache 2.0, MPL gibi) belgeleyin.`,
+            `Open source does not mean “automatically secure”; it means the source can be audited. Security still depends on your habits: install updates in time, disable macros in untrusted documents, verify email attachments before opening, use strong unique passwords, enable two-factor authentication and back up important data encrypted. In organisations, document the licence of every open-source component (GPL, LGPL, MIT, Apache 2.0, MPL and so on) for compliance.`
+          ),
+          checklist([
+            [`İşletim sistemi ve uygulamalar güncel; otomatik güvenlik güncellemeleri açık.`, `The operating system and apps are up to date; automatic security updates are enabled.`],
+            [`Belge makroları varsayılan olarak kapalı; yalnızca güvendiğiniz kaynaktan gelen belgelerde açılıyor.`, `Document macros are off by default and enabled only for documents from trusted sources.`],
+            [`E-posta ve bulut hesabında iki adımlı doğrulama açık; kurtarma kodları çevrimdışı saklanıyor.`, `Two-factor authentication is on for email and cloud accounts; recovery codes are stored offline.`],
+            [`Yedekler şifreli ve en az iki farklı konumda; geri yükleme denenmiş.`, `Backups are encrypted and in at least two locations; restore has been tested.`],
+            [`Paylaşılan belgelerde kişisel/ticari veri kontrol edildi; PDF'lerde meta veriler temizlendi.`, `Shared documents were checked for personal/confidential data; PDF metadata was cleaned.`],
+            [`Kullanılan açık kaynak lisanslar listelendi; uygulama dağıtımı yapılıyorsa yükümlülükler incelendi.`, `Used open-source licences are listed; if you distribute software, obligations were reviewed.`]
+          ]),
+          callout(
+            "warn",
+            "Ücretsiz çevrimiçi dönüştürücülere dikkat",
+            "Be careful with free online converters",
+            `Gizli sözleşmeleri, kimlik belgelerini veya müşteri verilerini tanımadığınız çevrimiçi PDF/dönüştürme sitelerine yüklemeyin. Mümkünse dönüştürmeyi yerelde LibreOffice, Stirling PDF veya açık kaynak araçlarla yapın.`,
+            `Do not upload confidential contracts, identity documents or customer data to unknown online PDF/conversion sites. Where possible convert locally with LibreOffice, Stirling PDF or open-source tools.`
+          )
+        ]
+      ),
+      section(
+        "is-akisi",
+        "checklist",
+        "Örnek iş akışları ve 7 günlük geçiş planı",
+        "Sample workflows and a 7-day migration plan",
+        [
+          p(
+            `Geçişi küçük ve ölçülebilir adımlara bölmek başarı şansını artırır. Aşağıdaki plan bir öğrenci, ofis çalışanı veya serbest çalışan için uyarlanabilir. Her gün yeni bir araç denemek yerine bir işi baştan sona tamamlayın; sorun çıkarsa hangi adımda çıktığını not edin.`,
+            `Breaking migration into small, measurable steps increases success. The plan below can be adapted for a student, office worker or freelancer. Instead of trying a new tool every day, complete one task end to end; if something fails, note where it failed.`
+          ),
+          steps([
+            [`1. gün: Mevcut dosyalarınızı ve aboneliklerinizi listeleyin; hangi biçimleri gerçekten kullanıyorsunuz?`, `Day 1: List your current files and subscriptions; which formats do you actually use?`],
+            [`2. gün: LibreOffice veya OnlyOffice kurun; bir belge, bir tablo ve bir sunumu açıp düzenleyin.`, `Day 2: Install LibreOffice or OnlyOffice; open and edit one document, one spreadsheet and one presentation.`],
+            [`3. gün: PDF ve yazı tipi uyumluluğunu test edin; kritik dosyaları PDF olarak dışa aktarın.`, `Day 3: Test PDF and font compatibility; export critical files as PDF.`],
+            [`4. gün: Thunderbird'e e-posta hesabınızı IMAP ile ekleyin; takvim ve kişileri içe aktarın.`, `Day 4: Add your email account to Thunderbird over IMAP; import calendar and contacts.`],
+            [`5. gün: Notlarınızı Joplin/Logseq'e aktarın; Markdown dışa aktarımını ve yedeği deneyin.`, `Day 5: Import notes into Joplin/Logseq; test Markdown export and backup.`],
+            [`6. gün: Dosya senkronizasyonu için Nextcloud veya Syncthing kurun; paylaşım ve izinleri test edin.`, `Day 6: Set up Nextcloud or Syncthing for file sync; test sharing and permissions.`],
+            [`7. gün: Eski araçları hemen silmeyin; iki hafta boyunca yedek olarak tutun ve geri bildirim notlarınızı gözden geçirin.`, `Day 7: Do not delete the old tools yet; keep them as backup for two weeks and review your feedback notes.`]
+          ]),
+          table(
+            ["Senaryo", "Önerilen araçlar", "Dikkat"],
+            ["Scenario", "Suggested tools", "Watch out"],
+            [
+              ["Öğrenci: ödev, not, kaynakça", "LibreOffice, Joplin, Zotero, Nextcloud", "Kaynakça biçimlerini ve üniversite şablonlarını test edin"],
+              ["Ofis: sözleşme, rapor, tablo", "LibreOffice/OnlyOffice, Thunderbird, Stirling PDF", "Kurumsal şablon ve e-imza uyumluluğunu önceden doğrulayın"],
+              ["Serbest çalışan: teklif, fatura, müşteri", "LibreOffice Calc, Super Productivity, CryptPad", "Müşteri verilerini şifreli saklayın; yedek ve erişim kontrolü"],
+              ["Aile: ortak takvim ve dosya", "Nextcloud, Joplin, Jitsi Meet", "Sunucu güncellemesi ve yedek sorumluluğu sizde"],
+              ["Kamu/kurum: belge yönetimi", "LibreOffice, Nextcloud/Collabora, OpenProject", "KVKK/GDPR, lisans envanteri ve kullanıcı eğitimi"]
+            ],
+            [
+              ["Student: assignments, notes, references", "LibreOffice, Joplin, Zotero, Nextcloud", "Test citation styles and university templates"],
+              ["Office: contracts, reports, spreadsheets", "LibreOffice/OnlyOffice, Thunderbird, Stirling PDF", "Verify corporate templates and e-signature compatibility first"],
+              ["Freelancer: proposals, invoices, clients", "LibreOffice Calc, Super Productivity, CryptPad", "Store client data encrypted; backup and access control"],
+              ["Family: shared calendar and files", "Nextcloud, Joplin, Jitsi Meet", "You own server updates and backups"],
+              ["Public sector: document management", "LibreOffice, Nextcloud/Collabora, OpenProject", "Privacy law, licence inventory and user training"]
+            ]
+          )
+        ]
+      ),
+      section(
+        "video-resources",
+        "clapperboard",
+        "Videolu kaynaklar ve rehberler",
+        "Video sources and guides",
+        [
+          p(
+            `Aşağıdaki iki ana video konuyu iki farklı açıdan özetler: ilki İngilizce olarak Microsoft 365 yerine kullanılabilecek açık kaynak araçları tek tek gösterir; ikincisi Türkçe olarak Microsoft Office alternatiflerini (LibreOffice ve OnlyOffice) karşılaştırır. Ek videolarda İngilizce olarak Joplin not uygulamasının yerel/şifreli çalışma mantığı, Türkçe olarak ise LibreOffice Writer'ın temel kullanımı anlatılır.`,
+            `The two main videos summarise the topic from two angles: the first shows open-source replacements for Microsoft 365 one by one in English; the second compares Microsoft Office alternatives (LibreOffice and OnlyOffice) in Turkish. The extras cover Joplin's local/encrypted note-taking model in English and basic LibreOffice Writer use in Turkish.`
+          ),
+          videos("", "", "", "", [
+            video(
+              "0ejfUUCevMg",
+              "Replace Microsoft 365 for Free: The Best Open-Source App for Every Job (2026)",
+              "Replace Microsoft 365 for Free: The Best Open-Source App for Every Job (2026)",
+              "GeekyGoo (İngilizce)",
+              "GeekyGoo (English)",
+              "LibreOffice/OnlyOffice, Thunderbird, Nextcloud, Joplin, Jitsi Meet ve diğer açık kaynak araçları Microsoft 365 karşılıklarıyla karşılaştırır.",
+              "Compares LibreOffice/OnlyOffice, Thunderbird, Nextcloud, Joplin, Jitsi Meet and other open-source tools with their Microsoft 365 equivalents."
+            ),
+            video(
+              "auB3wNvKhh0",
+              "Microsoft Ofis Alternatifleri",
+              "Microsoft Ofis Alternatifleri",
+              "Yusuf İpek (Türkçe)",
+              "Yusuf İpek (Turkish)",
+              "LibreOffice ve OnlyOffice'in temel özelliklerini, Microsoft dosyalarıyla uyumluluğunu ve kullanım deneyimini anlatır.",
+              "Discusses the basic features, Microsoft file compatibility and user experience of LibreOffice and OnlyOffice."
+            )
+          ]),
+          videos(
+            "Ek videolar",
+            "Extra videos",
+            `İki ek kaynak: Joplin'in açık kaynak, yerel öncelikli ve şifreli senkronizasyon yaklaşımını İngilizce anlatan uzun bir inceleme ve LibreOffice Writer'ın temel kullanımını Türkçe gösteren bir eğitim videosu.`,
+            `Two extras: a longer English review of Joplin's open-source, local-first and encrypted-sync approach, and a Turkish tutorial showing basic LibreOffice Writer use.`,
+            [
+              video(
+                "jyzcDIudczA",
+                "Joplin Notes: Open Source Notes Without Lock-In",
+                "Joplin Notes: Open Source Notes Without Lock-In",
+                "Lawrence Systems (İngilizce)",
+                "Lawrence Systems (English)",
+                "Joplin'in özelliklerini, Markdown yapısını, senkronizasyon seçeneklerini ve kendi sunucunuzda barındırma yaklaşımını gösterir.",
+                "Demonstrates Joplin's features, Markdown structure, sync options and self-hosting approach."
+              ),
+              video(
+                "znrO0QUbuk0",
+                "LibreOffice Writer Online Eğitim : 1 : Kelime İşlemci - 1",
+                "LibreOffice Writer Online Eğitim : 1 : Kelime İşlemci - 1",
+                "Şenol ALDIBAŞ (Türkçe)",
+                "Şenol ALDIBAŞ (Turkish)",
+                "LibreOffice bileşenlerini tanıtır ve Writer'da temel belge işlemlerini Türkçe olarak anlatır.",
+                "Introduces the LibreOffice components and covers basic document operations in Writer in Turkish."
+              )
+            ]
+          )
+        ]
+      ),
+      section(
+        "additional-resources",
+        "link",
+        "Ek kaynaklar ve güvenilir bağlantılar",
+        "Extra resources and trusted links",
+        [
+          p(
+            `Aşağıdaki sekiz resmi kaynak; LibreOffice, OnlyOffice, Nextcloud, Joplin, Thunderbird, Zotero ve CryptPad hakkında indirme, belge ve güvenlik bilgilerine ulaşmanızı sağlar. Uygulamaları yalnızca resmi sitelerinden veya güvenilir paket yöneticilerinden kurun.`,
+            `The eight official resources below provide downloads, documentation and security information for LibreOffice, OnlyOffice, Nextcloud, Joplin, Thunderbird, Zotero and CryptPad. Install apps only from their official sites or trusted package managers.`
+          ),
+          links("", "", [
+            ext("https://www.libreoffice.org/", "LibreOffice", "Özgür ofis paketinin resmi sitesi, indirme ve topluluk bağlantıları.", "Official site of the free office suite, downloads and community links."),
+            ext("https://documentation.libreoffice.org/en/english-documentation/", "LibreOffice Documentation", "Writer, Calc, Impress ve diğer bileşenler için resmi kullanım kılavuzları.", "Official user guides for Writer, Calc, Impress and other components."),
+            ext("https://www.onlyoffice.com/", "OnlyOffice", "Microsoft biçimlerine yakın arayüz sunan açık kaynak ofis paketi.", "Open-source office suite with an interface close to Microsoft formats."),
+            ext("https://nextcloud.com/", "Nextcloud", "Dosya, takvim, kişiler ve ortak belge düzenleme için kendi sunucunuza kurulabilen bulut.", "Self-hostable cloud for files, calendar, contacts and collaborative editing."),
+            ext("https://joplinapp.org/", "Joplin", "Markdown tabanlı, şifreli senkronizasyon destekli açık kaynak not uygulaması.", "Open-source Markdown notes app with encrypted sync support."),
+            ext("https://www.thunderbird.net/", "Thunderbird", "Açık kaynak e-posta, takvim ve kişiler istemcisi.", "Open-source email, calendar and contacts client."),
+            ext("https://www.zotero.org/", "Zotero", "Öğrenciler ve araştırmacılar için kaynakça ve literatür yönetimi.", "Reference and literature management for students and researchers."),
+            ext("https://cryptpad.fr/", "CryptPad", "Tarayıcıda uçtan uca şifreli belge, tablo, sunum ve anket.", "End-to-end encrypted documents, sheets, slides and polls in the browser.")
+          ])
+        ]
+      )
+    ]
+  };
+
+  var guideReverseEngineering = {
+    id: "reverse-engineering-guide",
+    category: "privacy-security",
+    order: 34,
+    icon: "bug",
+    tone: "plum",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingTime: 38,
+    level: L("Orta", "Intermediate"),
+    title: L(
+      "Başlangıçtan İleri Seviyeye Tersine Mühendislik Rehberi",
+      "Reverse Engineering from Beginner to Advanced: A Practical Guide"
+    ),
+    summary: L(
+      "Derlenmiş bir programın nasıl çalıştığını anlamak için güvenli laboratuvar kurulumu, ELF/PE biçimleri, Assembly ve bellek temelleri, statik ve dinamik analiz, Ghidra/x64dbg/GDB, gömülü firmware, kötü amaçlı yazılım analizi, Android/.NET/Java, otomasyon ve etik sınırlar üzerine uygulamalı orta seviye rehber.",
+      "An applied intermediate guide to understanding how compiled software works: a safe lab, ELF/PE formats, Assembly and memory basics, static and dynamic analysis, Ghidra/x64dbg/GDB, embedded firmware, malware analysis, Android/.NET/Java, automation and ethical boundaries."
+    ),
+    highlights: L(
+      [
+        "Güvenli ve izole analiz laboratuvarı: VM, anlık görüntü, ağ ve hash kaydı",
+        "ELF/PE/Mach-O, x86/x64/ARM, yığın, çağrı kuralları ve korumalar",
+        "Statik analiz: strings, readelf, objdump, rizin, Ghidra iş akışı",
+        "Dinamik analiz: GDB, x64dbg, strace, Frida ve bellek inceleme",
+        "Firmware, kötü amaçlı yazılım, Android ve otomasyon temelleri"
+      ],
+      [
+        "A safe, isolated analysis lab: VM, snapshots, network and hashing",
+        "ELF/PE/Mach-O, x86/x64/ARM, stack, calling conventions and mitigations",
+        "Static analysis: strings, readelf, objdump, rizin and a Ghidra workflow",
+        "Dynamic analysis: GDB, x64dbg, strace, Frida and memory inspection",
+        "Firmware, malware, Android and automation fundamentals"
+      ]
+    ),
+    tags: L(
+      ["Tersine mühendislik", "Ghidra", "x64dbg", "GDB", "Assembly", "ELF", "PE", "Firmware", "Kötü amaçlı yazılım"],
+      ["Reverse engineering", "Ghidra", "x64dbg", "GDB", "Assembly", "ELF", "PE", "Firmware", "Malware"]
+    ),
+    sections: [
+      section(
+        "kapsam",
+        "circle-help",
+        "Tersine mühendislik nedir, neden yapılır ve yasal sınırı nedir?",
+        "What is reverse engineering, why do it and where is the legal line?",
+        [
+          p(
+            `Tersine mühendislik, hazır bir ürünün veya yazılımın çalışma şeklini, zaman içinde kaybolmuş kaynak kodu olmadan anlamaya çalışmaktır. Bir kaynak dosyası derlendiğinde değişken adları, yorumlar ve büyük ölçüde orijinal yapı kaybolur; geriye makine kodu, sembol tabloları, sabitler, içe aktarılan fonksiyonlar ve davranış kalır. Tersine mühendis bu parçaları birleştirerek “bu program hangi veriyi nereden okuyor, hangi kararı nasıl veriyor, hangi ağ isteğini gönderiyor?” sorularını yanıtlar.`,
+            `Reverse engineering is the practice of understanding how a finished product or program works without its original source code, which may be unavailable or lost. When source is compiled, variable names, comments and much of the original structure disappear; what remains is machine code, symbol tables, constants, imported functions and behaviour. A reverse engineer combines these pieces to answer “where does this program read data from, how does it make a decision, which network request does it send?”.`
+          ),
+          p(
+            `Kullanım alanları geniştir: güvenlik açığı araştırması ve yamaların doğrulanması, kötü amaçlı yazılım analizi, eski veya kaynağı kaybolmuş bir yazılımın bakımı, birlikte çalışabilirlik (dosya biçimleri ve protokoller), donanım firmware'lerinin incelenmesi, CTF yarışmaları ve mühendislik eğitimi. Günlük işin çoğu bir programı kırmak değil, davranışını anlamak ve belgelemektir.`,
+            `Its uses are broad: vulnerability research and patch verification, malware analysis, maintaining legacy or orphaned software, interoperability (file formats and protocols), studying hardware firmware, CTF competitions and engineering education. Most day-to-day work is not cracking a program but understanding and documenting its behaviour.`
+          ),
+          callout(
+            "warn",
+            "Yasal ve etik sınırlar",
+            "Legal and ethical boundaries",
+            `Tersine mühendislik birçok ülkede yasaldır; ancak lisans sözleşmeleri, telif hakları, anti-circumvention (DRM) düzenlemeleri ve kötüye kullanım yasaları sınırlar koyabilir. Yalnızca size ait olan, lisansı izin veren veya yazılı yetki aldığınız yazılımları analiz edin. Kötü amaçlı yazılım örneklerini asla ana makinenizde çalıştırmayın; lisans anahtarlarını kırmak veya başkasının yazılımını dağıtmak için kullanmayın.`,
+            `Reverse engineering is legal in many countries, but licence agreements, copyright, anti-circumvention (DRM) rules and misuse laws may impose limits. Analyse only software you own, that is licensed for analysis, or for which you have written authorisation. Never run malware samples on your host machine, and do not use these skills to crack licence keys or redistribute someone else's software.`
+          ),
+          links("Bu rehberle birlikte okuyun", "Read together with this guide", [
+            pageLink(
+              "article",
+              "network-security-and-pentest-basics",
+              "Ağ güvenliği ve pentest temelleri",
+              "Network security and pentest basics",
+              "Yetkili test kapsamı, keşif ve raporlama alışkanlıkları.",
+              "Authorised test scope, discovery and reporting habits."
+            ),
+            pageLink(
+              "article",
+              "microcontrollers-embedded-systems-guide",
+              "Mikrodenetleyiciler ve gömülü sistemler",
+              "Microcontrollers and embedded systems",
+              "UART/JTAG/SWD, ESP32 ve STM32 firmware analizine köprü."
+            ),
+            pageLink(
+              "article",
+              "linux-terminal-guide",
+              "Linux terminal rehberi",
+              "Linux terminal guide",
+              "GDB, objdump, strace ve komut satırı araçlarını rahat kullanmak için.",
+              "For comfortable use of GDB, objdump, strace and command-line tools."
+            ),
+            pageLink(
+              "article",
+              "free-your-phone-android-guide",
+              "Telefonunu özgürleştir",
+              "Free your phone",
+              "Android paket yapısı, ADB ve uygulama analizine arka plan.",
+              "Background on Android packages, ADB and app analysis."
+            )
+          ])
+        ]
+      ),
+      section(
+        "lab",
+        "shield-check",
+        "Güvenli laboratuvar: izolasyon, anlık görüntü ve kayıt",
+        "A safe lab: isolation, snapshots and record keeping",
+        [
+          p(
+            `Tersine mühendislikte en pahalı hata, analiz edilen kodu kendi bilgisayarınızda çalıştırmaktır. Zararsız görünen bir program bile ağ taraması yapabilir, dosyaları silebilir veya kalıcı olmaya çalışabilir. Bu yüzden analiz için ayrı bir sanal makine (VM), yeterli bellek, CPU ve disk ayırın; ağ bağlantısını “host-only” veya izole bir NAT ağına alın ve ilk açılışta anlık görüntü (snapshot) oluşturun.`,
+            `The costliest mistake in reverse engineering is running analysed code on your own computer. Even a seemingly harmless program can scan the network, delete files or attempt persistence. For analysis use a separate virtual machine (VM) with enough memory, CPU and disk; set its network to host-only or an isolated NAT and create a snapshot on first boot.`
+          ),
+          code(
+            "Analiz öncesi temel kayıt: hash, tür ve ortam",
+            "Basic record before analysis: hash, type and environment",
+            `# Work in a dedicated folder, never directly in Downloads
+mkdir -p ~/re-lab/samples ~/re-lab/notes ~/re-lab/dumps
+cd ~/re-lab/samples
+
+# Record the exact sample identity
+sha256sum sample.bin | tee sample.sha256
+stat sample.bin
+
+# Identify the binary type, architecture and linking
+file sample.bin
+file -k sample.bin
+
+# Check security mitigations on ELF binaries (install checksec if missing)
+checksec --file=./sample.bin || true
+
+# Inspect PE headers on Windows samples from Linux (install pefile)
+python3 -m pip install --user pefile
+python3 -c "import pefile; pe=pefile.PE('sample.exe'); print(pe.FILE_HEADER.Machine, hex(pe.OPTIONAL_HEADER.AddressOfEntryPoint))"
+
+# List strings with offsets; useful for a first quick triage
+strings -a -n 6 sample.bin | head -n 80
+
+# Keep a notes file next to the sample
+printf "%s\\n" "Sample: sample.bin" "Goal: understand licence check" "Date: $(date -I)" > ~/re-lab/notes/sample-notes.md`,
+            `Örnekleri indirirken kaynak, tarih, hash ve lisans bilgisini not edin. Zararlı yazılım analizinde örneği asla ana makineden dışarı çıkarmayın; paylaşım gerekiyorsa şifreli arşiv kullanın.`,
+            `When obtaining samples, record source, date, hash and licence. For malware analysis never move the sample out of the isolated VM; use a password-protected archive if sharing is required.`
+          ),
+          table(
+            ["Bileşen", "Öneri", "Neden?"],
+            ["Component", "Recommendation", "Why?"],
+            [
+              ["VM", "VirtualBox, VMware veya KVM/QEMU; 8 GB+ RAM", "Ana sistemi korur, anlık görüntüyle geri dönüş sağlar"],
+              ["Ağ", "Host-only / izole NAT; isteğe bağlı INetSim veya sahte DNS", "Dışarı sızma ve yanlışlıkla zararlı yayılımını önler"],
+              ["Statik araçlar", "file, strings, readelf, objdump, rizin, Ghidra", "Kodu çalıştırmadan yapı ve sabitleri görür"],
+              ["Dinamik araçlar", "GDB/pwndbg, x64dbg, strace/ltrace, Frida, Wireshark", "Çalışma sırasında davranışı ve belleği izler"],
+              ["Windows VM", "FLARE VM veya temiz Windows + araçlar", "PE örnekleri için uygun ortam"],
+              ["Linux VM", "REMnux veya temiz Debian/Ubuntu", "ELF, script, ağ ve gömülü firmware analizi"],
+              ["Kayıt", "Markdown not, hash, ekran görüntüsü, komut geçmişi", "Bulguları tekrarlanabilir ve raporlanabilir kılar"]
+            ],
+            [
+              ["VM", "VirtualBox, VMware or KVM/QEMU; 8 GB+ RAM", "Protects the host and enables snapshot rollback"],
+              ["Network", "Host-only / isolated NAT; optionally INetSim or fake DNS", "Prevents exfiltration and accidental malicious spread"],
+              ["Static tools", "file, strings, readelf, objdump, rizin, Ghidra", "Shows structure and constants without executing code"],
+              ["Dynamic tools", "GDB/pwndbg, x64dbg, strace/ltrace, Frida, Wireshark", "Observes behaviour and memory at runtime"],
+              ["Windows VM", "FLARE VM or a clean Windows with tools", "Suitable environment for PE samples"],
+              ["Linux VM", "REMnux or a clean Debian/Ubuntu", "ELF, script, network and embedded firmware analysis"],
+              ["Records", "Markdown notes, hashes, screenshots, command history", "Makes findings reproducible and reportable"]
+            ]
+          ),
+          callout(
+            "tip",
+            "Ağ bağlantısını bilinçli açın",
+            "Enable networking deliberately",
+            `Dinamik analizde programın ağ çıkışı yapmasını görmek isteyebilirsiniz. Bu durumda host-only ağda Wireshark ile izleyin veya INetSim gibi bir servisle sahte internet sağlayın. Gerçek interneti yalnızca gerektiğinde, riski kabul ederek açın.`,
+            `During dynamic analysis you may want to observe outbound traffic. Capture it with Wireshark on a host-only network or provide a fake internet with a service such as INetSim. Enable real Internet only when needed and with accepted risk.`
+          )
+        ]
+      ),
+      section(
+        "temeller",
+        "cpu",
+        "İkililer, mimari ve bellek: tersine mühendisliğin dili",
+        "Binaries, architecture and memory: the language of reverse engineering",
+        [
+          p(
+            `Bir yürütülebilir dosya (binary) diskte başlık, bölümler ve makine kodu içeren bir kapsayıcıdır. Linux'ta ELF, Windows'ta PE (COFF), macOS'ta Mach-O biçimi kullanılır. Başlıklar; giriş noktası, bellek izinleri, içe aktarılan (import) ve dışa aktarılan (export) fonksiyonlar, bölüm adresleri ve bazen sembol isimleri hakkında bilgi verir. Semboller derleme sırasında kaldırılmışsa (stripped binary) fonksiyon adlarını Ghidra gibi araçların ürettiği anlamlı isimlerle takip etmeniz gerekir.`,
+            `An executable file (binary) is a container on disk with headers, sections and machine code. Linux uses ELF, Windows uses PE (COFF) and macOS uses Mach-O. Headers describe the entry point, memory permissions, imported and exported functions, section addresses and sometimes symbol names. If symbols were removed during compilation (a stripped binary), you must track functions using meaningful names generated by tools such as Ghidra.`
+          ),
+          table(
+            ["Kavram", "Açıklama", "Neden önemli?"],
+            ["Concept", "Explanation", "Why it matters"],
+            [
+              ["Önek/section", ".text (kod), .data (başlatılmış veri), .rodata (sabitler), .bss (sıfır veri), .plt/.got ( dinamik çağrılar)", "Hangi verinin sabit, hangisinin değişken olduğunu gösterir"],
+              ["Giriş noktası", "Programın ilk çalıştırılan adresi", "Analize başlamak için referans noktası"],
+              ["İçe aktarma (import)", "Programın kütüphanelerden çağırdığı fonksiyonlar", "Davranışı hakkında ipucu verir (socket, CryptDecrypt, CreateFile)"],
+              ["Sembol (symbol)", "Fonksiyon ve değişken adları; stripped ise yok", "Okunabilirlik; yoksa desen tanıma gerekir"],
+              ["Yığın (stack)", "Yerel değişkenler, dönüş adresleri, parametreler", "Fonksiyon çağrılarını ve tampon taşmalarını anlamak için"],
+              ["Heap", "Çalışma sırasında ayrılan dinamik bellek", "Nesneler, tamponlar ve şifre çözme işlemleri"],
+              ["Kayıtçı (register)", "CPU'nun hızlı geçici alanları (RAX, RBX, RSP, RIP...)", "Karşılaştırma ve dallanma kararları burada oluşur"],
+              ["Çağrı kuralı", "x64 Windows RCX/RDX/R8/R9; Linux RDI/RSI/RDX/RCX/R8/R9; ARM r0-r3", "Fonksiyon argümanlarını takip etmek için"]
+            ],
+            [
+              ["Section", ".text (code), .data (initialised data), .rodata (constants), .bss (zero data), .plt/.got (dynamic calls)", "Shows what data is constant and what is variable"],
+              ["Entry point", "First executed address", "Starting reference for analysis"],
+              ["Import", "Functions the program calls from libraries", "Hints at behaviour (socket, CryptDecrypt, CreateFile)"],
+              ["Symbol", "Function and variable names; absent if stripped", "Readability; otherwise pattern recognition is needed"],
+              ["Stack", "Local variables, return addresses, parameters", "For understanding calls and buffer overflows"],
+              ["Heap", "Memory allocated at runtime", "Objects, buffers and decryption"],
+              ["Register", "CPU fast temporary storage (RAX, RBX, RSP, RIP...)", "Comparison and branch decisions happen here"],
+              ["Calling convention", "x64 Windows RCX/RDX/R8/R9; Linux RDI/RSI/RDX/RCX/R8/R9; ARM r0-r3", "For tracking function arguments"]
+            ]
+          ),
+          table(
+            ["Koruma", "Ne yapar?", "Nasıl fark edilir?"],
+            ["Mitigation", "What it does", "How to spot it"],
+            [
+              ["NX / DEP", "Yığında bulunan verinin kod olarak çalıştırılmasını engeller", "checksec, PE Characteristics'te NX_COMPAT"],
+              ["ASLR / PIE", "Her çalışmada adresleri rastgeleleştirir", "checksec PIE, ELF Type DYN"],
+              ["Stack canary", "Yığın taşmasını fark eder", "fs:0x28 referansı, __stack_chk_fail importu"],
+              ["RELRO", "GOT gibi çağrı tablolarını salt okunur yapar", "checksec RELRO Full/Partial"],
+              ["CFG / Control Flow Guard", "Dolaylı çağrıları doğrular", "PE Load Config dizininde görünür"],
+              ["Kod imzalama", "Binary'nin değiştirilmediğini doğrular", "Authenticode / codesign / GPG ile kontrol edilir"]
+            ],
+            [
+              ["NX / DEP", "Prevents data on the stack from executing as code", "checksec, NX_COMPAT in PE characteristics"],
+              ["ASLR / PIE", "Randomises addresses on every run", "checksec PIE, ELF Type DYN"],
+              ["Stack canary", "Detects stack corruption", "fs:0x28 reference, __stack_chk_fail import"],
+              ["RELRO", "Makes call tables such as GOT read-only", "checksec RELRO Full/Partial"],
+              ["CFG / Control Flow Guard", "Validates indirect calls", "Visible in the PE Load Config directory"],
+              ["Code signing", "Verifies the binary was not modified", "Check with Authenticode / codesign / GPG"]
+            ]
+          ),
+          p(
+            `Assembly okumak kelime kelime çeviri yapmak değildir; desen tanımaktır. Karşılaştırmadan sonra gelen 'cmp'/'test' ve 'jz'/'jnz'/'je'/'jne' gibi dallanmalar if koşullarına karşılık gelir. 'call' bir fonksiyonu çağırır, 'lea' adres hesaplar (bazen sadece toplama/çarpma için), 'mov' veri taşır, 'xor eax, eax' çoğunlukla 0 döndürmek veya sıfırlamak içindir. Derleyici optimizasyonları ('-O2') kodu kısaltır ve kaynakla eşleştirmeyi zorlaştırır; öğrenirken kendi yazdığınız küçük C programlarını farklı optimizasyon seviyelerinde derleyip karşılaştırın.`,
+            `Reading assembly is not word-by-word translation; it is pattern recognition. Comparisons followed by branches such as cmp/test and jz/jnz/je/jne correspond to if conditions. call invokes a function, lea computes an address (sometimes only for addition/multiplication), mov moves data, and xor eax, eax usually zeroes a register or returns 0. Compiler optimisations (-O2) shrink code and make source matching harder; while learning, compile small C programs you wrote yourself at different optimisation levels and compare them.`
+          )
+        ]
+      ),
+      section(
+        "statik",
+        "search",
+        "Statik analiz: çalıştırmadan önce anlamak",
+        "Static analysis: understanding before running",
+        [
+          p(
+            `Statik analiz, örneği çalıştırmadan yapı, sabitler, semboller ve çağrı grafiği üzerinden inceleme yapar. İlk dakikalarda amaç kodun tamamını okumak değil, “bu dosya ne tür, hangi kütüphaneleri kullanıyor, hangi ilginç metinler ve API'ler var, nereden başlamalı?” sorularına yanıt bulmaktır. Ghidra, rizin/radare2 ve objdump gibi araçlar bu aşamada birlikte kullanılır.`,
+            `Static analysis inspects structure, constants, symbols and the call graph without running the sample. In the first minutes the goal is not reading all the code but answering “what kind of file is this, which libraries does it use, which interesting strings and APIs exist, where should I start?” Tools such as Ghidra, rizin/radare2 and objdump are used together at this stage.`
+          ),
+          code(
+            "ELF örneği üzerinde hızlı statik triyaj",
+            "Quick static triage on an ELF sample",
+            `# Headers, sections, segments, symbols and dynamic dependencies
+readelf -h sample.elf
+readelf -S sample.elf
+readelf -l sample.elf
+readelf -s sample.elf | head -n 60
+readelf -d sample.elf
+
+# Disassemble with Intel syntax (easier for many beginners)
+objdump -d -M intel sample.elf | head -n 120
+objdump -d -M intel --disassemble=main sample.elf
+
+# Strings and interesting constants
+strings -a -t x -n 6 sample.elf | head -n 100
+grep -aE "pass|key|http|token|flag|error|success" sample.elf | head
+
+# Rizin / radare2 quick overview
+rizin -q -c "iI;iS;iz;ii;ie" sample.elf
+rabin2 -I -S -z -i -E sample.elf
+
+# Ghidra headless import and auto-analysis (optional automation)
+$GHIDRA_HOME/support/analyzeHeadless /tmp/ghidra-project MyProject \\
+  -import sample.elf -postScript PrintFunctions.py`,
+            `Ghidra'da analiz ederken önce entry point'ten başlayıp 'main' veya 'entry' fonksiyonunu bulun; import tablosundan ilginç API'leri (strcmp, memcmp, fopen, socket) seçip çapraz referanslara (XREF) bakın. Şüpheli sabitleri yorumlayın ve anlamlı isimler verin.`,
+            `In Ghidra start from the entry point and find main or entry; pick interesting APIs from the import table (strcmp, memcmp, fopen, socket) and follow cross-references (XREF). Annotate suspicious constants and give meaningful names.`
+          ),
+          steps([
+            [`Hash ve türü doğrulayın; aynı örneğin farklı bir sürümü olmadığından emin olun.`, `Verify hash and type; ensure the sample is not a different version.`],
+            [`Strings ve sabitlerden dil, protokol, hata mesajları ve olası kimlik bilgilerini çıkarın.`, `Extract language, protocol, error messages and possible credentials from strings and constants.`],
+            [`Sembolleri ve içe aktarmaları listeleyin; hangi kütüphane ve API aileleri kullanılıyor?`, `List symbols and imports; which libraries and API families are used?`],
+            [`Giriş noktasından başlayarak fonksiyon çağrı grafiğini çıkarın ve kritik dallanmaları işaretleyin.`, `Starting from the entry point, sketch the call graph and mark critical branches.`],
+            [`Ghidra'da decompiler çıktısını değişkenleri yeniden adlandırarak okuyun; kod ile assembly arasındaki bağı koruyun.`, `Read the decompiler output in Ghidra while renaming variables; keep the link between code and assembly.`],
+            [`Bulgularınızı ekran görüntüsü, adres ve hash ile not edin; sizden sonra okuyacak kişi için tekrar üretilebilir olun.`, `Record findings with screenshots, addresses and hashes so they are reproducible for the next reader.`]
+          ]),
+          callout(
+            "tip",
+            "Ghidra'da gürültüyü azaltın",
+            "Reduce noise in Ghidra",
+            `Analize başlamadan önce kütüphane fonksiyonlarını tanıyın (symbol server/import), yinelenen printf/malloc çağrılarını işaretleyip ana mantığa odaklanın. main yoksa entry fonksiyonundan __libc_start_main çağrısındaki ilk argümana bakın.`,
+            `Before diving in, identify library functions (symbol server/import) and flag repeated printf/malloc calls to focus on core logic. If main is missing, look at the first argument of the __libc_start_main call from entry.`
+          )
+        ]
+      ),
+      section(
+        "dinamik",
+        "activity",
+        "Dinamik analiz: debugger, bellek ve sistem çağrıları",
+        "Dynamic analysis: debugger, memory and system calls",
+        [
+          p(
+            `Statik analiz kodun ne yapabileceğini gösterir; dinamik analiz gerçekte ne yaptığını. GDB (Linux/ELF), x64dbg (Windows/PE), lldb (macOS/ELF) ve WinDbg (Windows çekirdek/kullanıcı) adım adım yürütme, kayıtçı ve bellek inceleme, kesme noktaları (breakpoint) ve yama denemeleri sağlar. strace/ltrace sistem ve kütüphane çağrılarını, Wireshark ağ trafiğini, Frida ise çalışan uygulamalara dinamik enstrümantasyon uygulamayı sağlar.`,
+            `Static analysis shows what code could do; dynamic analysis shows what it actually does. GDB (Linux/ELF), x64dbg (Windows/PE), lldb (macOS/ELF) and WinDbg (Windows kernel/user) provide step-by-step execution, register and memory inspection, breakpoints and patch attempts. strace/ltrace trace system and library calls, Wireshark captures network traffic, and Frida instruments running apps dynamically.`
+          ),
+          code(
+            "GDB ile adım adım inceleme",
+            "Step-by-step inspection with GDB",
+            `# Start the program and stop at main
+gdb -q ./crackme
+(gdb) set disassembly-flavor intel
+(gdb) break main
+(gdb) run
+
+# Inspect registers, disassembly and stack
+(gdb) info registers
+(gdb) x/20i $pc
+(gdb) x/16gx $rsp
+(gdb) disassemble /m main
+
+# Step over/into and continue
+(gdb) nexti
+(gdb) stepi
+(gdb) continue
+
+# Break on a library call, inspect arguments, print a string
+(gdb) break strcmp
+(gdb) run
+(gdb) x/s $rdi
+(gdb) x/s $rsi
+(gdb) finish
+
+# Examine memory and change a value at runtime (test only)
+(gdb) set $eax = 1
+(gdb) info registers eax`,
+            `GDB'de adresler ASLR açıkken her çalışmada değişir; tekrarlanabilir analiz için 'set disable-randomization on' kullanın. Yama yaptığınız binary'yi önce yedekleyin.`,
+            `With ASLR enabled GDB addresses change every run; use set disable-randomization on for reproducible analysis. Back up the binary before patching.`
+          ),
+          code(
+            "strace, ltrace ve Frida ile davranış izleme",
+            "Observing behaviour with strace, ltrace and Frida",
+            `# Follow file, process and network syscalls (Linux)
+strace -f -s 200 -o trace.log ./sample
+strace -f -e trace=file,network ./sample 2>&1 | head -n 100
+
+# Library calls (if the binary is dynamically linked)
+ltrace -f -s 200 ./sample 2>&1 | head -n 100
+
+# List loaded libraries and opened files during run
+cat /proc/$(pidof sample)/maps 2>/dev/null | head
+lsof -p $(pidof sample) 2>/dev/null | head
+
+# Frida: trace common file and crypto APIs on a connected Android app
+# (only on apps you own or are authorised to test)
+frida-trace -U -f com.example.app -i "open*" -i "fopen*"
+frida-trace -U -f com.example.app -i "strcmp" -i "memcmp"
+
+# Frida script: print arguments of a Java method (Android)
+# frida -U -f com.example.app -l hook.js --no-pause
+# Java.perform(function () {
+#   var Target = Java.use("com.example.app.LicenseCheck");
+#   Target.check.implementation = function (key) {
+#     console.log("check called with: " + key);
+#     var result = this.check(key);
+#     console.log("result: " + result);
+#     return result;
+#   };
+# });`,
+            `Frida ve debugger kullanımı uygulamanın hizmet şartlarına ve yerel yasalara tabidir. Üretim uygulamalarında anti-hata ayıklama algılandığında davranış değişebilir; testleri kendi kopyanızda yapın.`,
+            `Using Frida and debuggers is subject to the app's terms and local law. Behaviour may change when anti-debugging detects you; test on your own copies.`
+          ),
+          table(
+            ["Araç", "Platform", "Ne için?"],
+            ["Tool", "Platform", "What for?"],
+            [
+              ["GDB / pwndbg", "Linux, ELF", "Kayıtçı, bellek, adım adım yürütme, exploit geliştirme"],
+              ["x64dbg", "Windows, PE", "Görsel debugger, bellek haritası, yama, anti-debug eklentileri"],
+              ["strace / ltrace", "Linux", "Sistem ve kütüphane çağrıları; dosya/ağ erişimi"],
+              ["Process Monitor", "Windows", "Dosya, kayıt defteri, süreç ve ağ olayları"],
+              ["Wireshark", "Her platform", "Ağ protokollerini ve sızan veriyi görmek"],
+              ["Frida", "Android, iOS, Windows, Linux", "Çalışan sürece kanca (hook), API izleme, fonksiyon değiştirme"],
+              ["Cheat Engine", "Windows", "Oyunlarda bellek taraması ve değişken bulma (öğrenme)"]
+            ],
+            [
+              ["GDB / pwndbg", "Linux, ELF", "Registers, memory, stepping, exploit development"],
+              ["x64dbg", "Windows, PE", "Visual debugger, memory map, patching, anti-debug plugins"],
+              ["strace / ltrace", "Linux", "System and library calls; file/network access"],
+              ["Process Monitor", "Windows", "File, registry, process and network events"],
+              ["Wireshark", "Any platform", "Seeing network protocols and exfiltrated data"],
+              ["Frida", "Android, iOS, Windows, Linux", "Hooking running processes, API tracing, function replacement"],
+              ["Cheat Engine", "Windows", "Memory scanning and variable finding in games (learning)"]
+            ]
+          )
+        ]
+      ),
+      section(
+        "gomulu",
+        "cpu",
+        "Gömülü ve firmware tersine mühendisliği",
+        "Embedded and firmware reverse engineering",
+        [
+          p(
+            `Router, IP kamera, akıllı ev cihazı veya bir mikrodenetleyici kartı gibi ürünlerde yazılım genellikle flash çipinde saklanır. İlk adım cihazın üzerindeki UART, SWD/JTAG veya SPI flash pinlerini bulmak, seri konsoldan önyükleme mesajlarını okumak ve mümkünse firmware imajını çıkarmaktır. Bu işlem donanıma zarar verebilir; yalnızca kendi cihazınızda veya izinli kapsamda yapın.`,
+            `Products such as routers, IP cameras, smart-home devices or microcontroller boards usually store software in flash memory. The first step is finding UART, SWD/JTAG or SPI flash pins on the board, reading boot messages on the serial console and extracting the firmware image if possible. This can damage hardware; do it only on devices you own or within an authorised scope.`
+          ),
+          code(
+            "Firmware imajı çıkarma ve ilk inceleme",
+            "Extracting and triaging a firmware image",
+            `# Identify the flash chip or UART pads with a multimeter/logic analyser first.
+# UART console example (115200 8N1 is common):
+picocom -b 115200 /dev/ttyUSB0
+
+# ESP32 flash dump (own device only)
+esptool.py --port /dev/ttyUSB0 chip_id
+esptool.py --port /dev/ttyUSB0 read_flash 0x0 0x400000 router-backup.bin
+
+# STM32 SWD read with OpenOCD (address/size depend on the MCU)
+openocd -f interface/stlink.cfg -f target/stm32f4x.cfg \\
+  -c "init; reset halt; flash read_bank 0 firmware.bin 0 0x100000; shutdown"
+
+# Identify container formats and entropy; extract readable parts
+binwalk router-backup.bin
+binwalk -e router-backup.bin
+file router-backup.bin
+strings -a -n 8 router-backup.bin | grep -Ei "password|admin|token|http|ssh|key" | head -n 50
+
+# Inspect a SquashFS/JFFS2/UBI image extracted by binwalk
+unsquashfs -l _router-backup.bin.extracted/*.squashfs | head`,
+            `binwalk çıktısı her zaman dosya sistemini otomatik çözmez; SquashFS, JFFS2, UBI ve şifreli bölümler için ek araçlar gerekebilir. Okuma korumalı (RDP) STM32 veya güvenli önyüklemeli ESP32'lerde okuma başarısız olabilir.`,
+            `binwalk does not always unpack every filesystem; SquashFS, JFFS2, UBI and encrypted partitions may need extra tools. Reads on read-protected (RDP) STM32 or secure-boot ESP32 devices may fail.`
+          ),
+          p(
+            `Firmware analizinde sık bulunan sorunlar: sabit kodlanmış parolalar ve API anahtarları, güncelleme imzası olmaması veya doğrulanmaması, varsayılan olarak açık Telnet/SSH, hata ayıklama konsolu, kullanılmayan servisler, eski kütüphaneler ve bilinen CVE'ler. Ghidra'da firmware'i doğru yükleme adresiyle (base address) açmak kritik önemdedir; yanlış adres tüm çağrıları ve veri referanslarını bozar.`,
+            `Common findings in firmware analysis: hard-coded passwords and API keys, missing or unverified update signatures, Telnet/SSH open by default, debug consoles, unused services, outdated libraries and known CVEs. Loading firmware at the correct base address in Ghidra is critical; the wrong address breaks every call and data reference.`
+          )
+        ]
+      ),
+      section(
+        "kotu-yazilim",
+        "alert-circle",
+        "Kötü amaçlı yazılım analizine giriş",
+        "Introduction to malware analysis",
+        [
+          p(
+            `Kötü amaçlı yazılım analizi, tersine mühendisliğin en hassas alanıdır; çünkü analiz edilen kodun amacı bilinçli olarak zarar vermektir. Tüm çalışma izole VM'de, anlık görüntüyle ve tercihen internet olmadan yapılır. Önce statik triyaj (hash, tür, strings, import, packer tespiti), sonra kontrollü dinamik analiz (süreç, dosya, kayıt defteri, ağ) ve en sonunda bulguların raporlanması gelir.`,
+            `Malware analysis is the most sensitive area of reverse engineering because the code being analysed is deliberately harmful. All work happens in an isolated VM with a snapshot and preferably no Internet. First static triage (hash, type, strings, imports, packer detection), then controlled dynamic analysis (processes, files, registry, network) and finally reporting findings.`
+          ),
+          table(
+            ["Aşama", "Yapılanlar", "Çıktı"],
+            ["Phase", "Activities", "Output"],
+            [
+              ["Statik triyaj", "Hash, dosya türü, paketleme (UPX), strings, import/export, YARA taraması", "Ön değerlendirme ve IOC adayları"],
+              ["Unpacking", "UPX veya özel unpacker ile paketi açma, OEP bulma", "Gerçek kod ve daha okunabilir binary"],
+              ["Davranış analizi", "Süreç ağacı, dosya/kayıt defteri değişiklikleri, servis ve zamanlanmış görevler", "Kalıcılık ve yürütme zinciri"],
+              ["Ağ analizi", "DNS, HTTP/TLS, C2 adresleri, JA3, beacon aralıkları", "Ağ IOC ve iletişim protokolü"],
+              ["Kod analizi", "Ghidra/IDA/x64dbg ile kritik fonksiyonları çözme", "Şifreleme, komut akışı, sınırlamalar"],
+              ["Rapor", "Zaman çizelgesi, IOC, MITRE ATT&CK eşlemesi, öneriler", "Tespit ve müdahale için kullanılabilir belge"]
+            ],
+            [
+              ["Static triage", "Hash, file type, packing (UPX), strings, imports/exports, YARA scan", "Initial assessment and candidate IOCs"],
+              ["Unpacking", "Unpack with UPX or a custom unpacker, find OEP", "Real code and a more readable binary"],
+              ["Behaviour analysis", "Process tree, file/registry changes, services and scheduled tasks", "Persistence and execution chain"],
+              ["Network analysis", "DNS, HTTP/TLS, C2 addresses, JA3, beacon intervals", "Network IOCs and communication protocol"],
+              ["Code analysis", "Resolve key functions with Ghidra/IDA/x64dbg", "Encryption, command flow, limitations"],
+              ["Report", "Timeline, IOCs, MITRE ATT&CK mapping, recommendations", "Document usable for detection and response"]
+            ]
+          ),
+          code(
+            "Kötü amaçlı yazılım örneği için güvenli ilk adımlar (izole VM)",
+            "Safe first steps for a malware sample (isolated VM)",
+            `# Never run these on your host. Work inside the isolated VM only.
+mkdir -p ~/malware-lab && cd ~/malware-lab
+sha256sum sample.exe | tee sample.sha256
+file sample.exe
+
+# Check whether the sample is packed with UPX
+upx -t sample.exe || true
+# If packed and you accept the risk, unpack a copy
+cp sample.exe sample-unpacked.exe
+upx -d sample-unpacked.exe || true
+
+# YARA rule scan example
+yara -r rules/suspicious.yar sample.exe
+
+# Inspect PE imports and sections without executing (pefile)
+python3 - <<'PY'
+import pefile, sys
+pe = pefile.PE("sample.exe")
+print("Entry point:", hex(pe.OPTIONAL_HEADER.AddressOfEntryPoint))
+for section in pe.sections:
+    print(section.Name.decode(errors="ignore").strip("\\x00"), hex(section.SizeOfRawData))
+for entry in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
+    print(entry.dll.decode(errors="ignore"))
+    for imp in entry.imports[:20]:
+        print("  ", imp.name)
+PY
+
+# Start dynamic analysis only after snapshotting the VM.
+# Capture traffic on the host-only interface with tcpdump/Wireshark.
+sudo tcpdump -i eth0 -w capture.pcap`,
+            `Zararlı yazılım örneklerini açık platformlara (VirusTotal dahil) yüklemek örneğin paylaşılmasına ve gizli bilgilerin sızmasına yol açabilir. Kurumsal veya gizli bir örnekse iç politikanızı uygulayın.`,
+            `Uploading malware samples to public platforms (including VirusTotal) may share the sample and leak confidential data. For corporate or confidential samples follow your internal policy.`
+          )
+        ]
+      ),
+      section(
+        "ileri",
+        "layers",
+        "İleri seviye konular: Android, .NET/Java, paketleme, anti-debug ve sembolik analiz",
+        "Advanced topics: Android, .NET/Java, packing, anti-debug and symbolic analysis",
+        [
+          p(
+            `Birçok modern hedef tek bir ham binary değildir: Android uygulamaları APK içinde DEX kodudur, .NET uygulamaları IL bayt kodudur, Java uygulamaları JAR/class dosyalarıdır, web uygulamaları JavaScript'tir. Bu ortamlarda önce uygun decompiler kullanılır (jadx/apktool, dnSpy/ILSpy, decompyle/cfr, browser devtools), ardından gerekiyorsa yerel kütüphanelere (JNI, P/Invoke) geçilir.`,
+            `Many modern targets are not a single raw binary: Android apps are DEX code inside an APK, .NET apps are IL bytecode, Java apps are JAR/class files and web apps are JavaScript. Use the right decompiler first (jadx/apktool, dnSpy/ILSpy, decompyle/cfr, browser devtools), then move to native libraries (JNI, P/Invoke) if needed.`
+          ),
+          code(
+            "Android APK ve .NET/Java örneklerini açma (kendi uygulamanızda)",
+            "Unpacking Android APK and .NET/Java samples (your own apps)",
+            `# Android: pull an installed APK and unpack it
+adb shell pm path com.example.app
+adb pull /data/app/.../base.apk ./base.apk
+apktool d base.apk -o apk-out
+jadx -d jadx-out base.apk
+
+# Inspect manifest permissions and exported components
+grep -E "uses-permission|exported" apk-out/AndroidManifest.xml | head -n 40
+
+# .NET: decompile IL to C# with ilspycmd (install with dotnet tool)
+ilspycmd sample.dll -o decompiled/
+
+# Java: decompile a JAR with a decompiler such as cfr
+java -jar cfr.jar sample.jar --outputdir cfr-out
+
+# WebAssembly: inspect sections and imports
+wasm-objdump -x sample.wasm | head -n 80
+
+# Anti-debug / VM detection strings often reveal analysis awareness
+strings -a sample.bin | grep -Ei "debugger|virtualbox|vmware|sandbox|ptrace|isdebuggerpresent" | head`,
+            `Decompile edilen kod her zaman orijinal kaynakla aynı değildir; obfuscation, dinamik yükleme ve yerel kütüphaneler bazı mantığı gizler. Mobil uygulamalarda SSL pinning, root tespiti ve Play Integrity gibi kontroller ek adım gerektirir.`,
+            `Decompiled code is never identical to the original source; obfuscation, dynamic loading and native libraries hide some logic. Mobile apps add SSL pinning, root detection and Play Integrity checks that need extra steps.`
+          ),
+          p(
+            `İleri seviye teknikler arasında paketleme ve unpacking (UPX, Themida benzeri koruyucular), anti-debug ve anti-VM teknikleri, kod sanallaştırma, kontrol akışı bozma (control-flow flattening), sembolik yürütme (angr), fuzzing (AFL++), yama farkı analizi (patch diffing), protokol tersine mühendisliği ve ROP/exploit geliştirme sayılabilir. Bu teknikler puzzle parçaları gibidir: önce temel statik/dinamik analizi sağlam yapın, sonra ihtiyaca göre derinleşin.`,
+            `Advanced techniques include packing and unpacking (UPX and commercial protectors), anti-debug and anti-VM tricks, code virtualisation, control-flow flattening, symbolic execution (angr), fuzzing (AFL++), patch diffing, protocol reverse engineering and ROP/exploit development. Think of these as puzzle pieces: first become solid at basic static/dynamic analysis, then deepen as needed.`
+          ),
+          callout(
+            "warn",
+            "Anti-analiz tuzaklarına hazır olun",
+            "Be ready for anti-analysis traps",
+            `Anti-debug kontrolleri (ptrace, IsDebuggerPresent, zamanlama ölçümü) debugger altında farklı davranışa yol açabilir. Önce bu kontrolleri tespit edip devre dışı bırakmayı veya doğru koşulları taklit etmeyi öğrenin. Yama yapmadan önce orijinal dosyanın hash'ini ve yedeklerini koruyun.`,
+            `Anti-debug checks (ptrace, IsDebuggerPresent, timing measurement) can change behaviour under a debugger. First learn to find and bypass them or emulate the expected conditions. Keep the original hash and backups before patching.`
+          )
+        ]
+      ),
+      section(
+        "otomasyon",
+        "terminal",
+        "Python ile otomasyon: tekrarlayan analizi hızlandırmak",
+        "Automation with Python: speeding up repetitive analysis",
+        [
+          p(
+            `Manuel inceleme öğrenmek için şarttır, ancak gerçek işlerde yüzlerce fonksiyonu veya dosyayı taramak gerekir. Python; pefile/lief ile binary başlıklarını okumak, capstone ile disassembly parçalarını çözmek, r2pipe ile rizin/radare2'yi komutla yönetmek, yara-python ile kural taramak ve angr ile sembolik yürütme yapmak için yaygın kullanılır. Kod örneklerini kendi örneklerinizde ve izole ortamda çalıştırın.`,
+            `Manual inspection is essential for learning, but real work often requires scanning hundreds of functions or files. Python is widely used with pefile/lief to read binary headers, capstone to disassemble code snippets, r2pipe to drive rizin/radare2, yara-python for rule scanning and angr for symbolic execution. Run examples on your own samples in an isolated environment.`
+          ),
+          code(
+            "Python: PE import listesi ve şüpheli string taraması",
+            "Python: PE import listing and suspicious string scan",
+            `# pip install pefile capstone r2pipe yara-python
+import pefile
+import re
+
+pe = pefile.PE("sample.exe")
+print("Machine:", hex(pe.FILE_HEADER.Machine))
+print("Entry point:", hex(pe.OPTIONAL_HEADER.AddressOfEntryPoint))
+
+suspicious = re.compile(r"(http|cmd\\.exe|powershell|CreateRemoteThread|VirtualAlloc|socket|CryptEncrypt)", re.I)
+for entry in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
+    dll = entry.dll.decode(errors="ignore")
+    names = [imp.name.decode(errors="ignore") for imp in entry.imports if imp.name]
+    hits = [n for n in names if suspicious.search(n)]
+    if hits:
+        print(dll, "->", hits)
+
+# Extract printable strings from any binary
+data = open("sample.bin", "rb").read()
+for match in re.finditer(rb"[ -~]{6,}", data):
+    text = match.group().decode("ascii", errors="ignore")
+    if suspicious.search(text):
+        print(hex(match.start()), text[:120])`,
+            `Otomatik tarama sonuçları yanlış pozitif üretebilir; her ilginç bulguyu manuel olarak doğrulayın. Analiz betiklerinizde örnek dosyayı çalıştırmayın, yalnızca okuyun.`,
+            `Automated scans produce false positives; verify every interesting finding manually. Analyse samples without executing them in your scripts; only read them.`
+          )
+        ]
+      ),
+      section(
+        "pratik",
+        "list",
+        "Pratik yol haritası, alıştırmalar ve sorun giderme",
+        "Practical roadmap, exercises and troubleshooting",
+        [
+          p(
+            `Tersine mühendislik öğrenmenin en etkili yolu küçük ve yasal hedeflerle başlamaktır. Kendi yazdığınız bir C programını derleyip tersine çevirin; ardından crackmes.one gibi platformlardaki başlangıç seviyesi crackme'leri, picoCTF'nin reverse kategorisini, Flare-On'un geçmiş yarışma sorularını ve OWASP MASTG'yi deneyin. Her hedefte amaç “flag'i bulmak” değil, kullandığınız yöntemi not etmek ve tekrar edilebilir hale getirmektir.`,
+            `The most effective way to learn reverse engineering is to start with small, legal targets. Compile and reverse a C program you wrote; then try beginner crackmes on crackmes.one, the picoCTF reverse category, past Flare-On challenges and OWASP MASTG. In every target the goal is not just finding the flag but recording and making your method repeatable.`
+          ),
+          steps([
+            [`Kendi C programınızı yazın: bir parola kontrolü, basit bir hesaplama ve dosya okuma içersin; -O0 ve -O2 ile derleyip karşılaştırın.`, `Write your own C program: a password check, a simple calculation and a file read; compile with -O0 and -O2 and compare.`],
+            [`Statik araçlarla sembolleri, strings ve importları çıkarın; kritik fonksiyonu Ghidra'da bulup yeniden adlandırın.`, `Use static tools to extract symbols, strings and imports; find and rename the critical function in Ghidra.`],
+            [`GDB/x64dbg ile kesme noktası koyun, kayıtçıları ve belleği inceleyin, koşulun nasıl oluştuğunu adım adım izleyin.`, `Set a breakpoint in GDB/x64dbg, inspect registers and memory, and trace step by step how the condition is formed.`],
+            [`Bir baytı yamayı deneyin, yedeği geri yükleyin ve yamanın etkisini doğrulayın; hash'i not edin.`, `Try patching one byte, restore the backup and verify the effect; record the hash.`],
+            [`Bulduğunuz her ipucunu (adres, fonksiyon, string) not dosyanıza yazın; 30 günlük düzenli pratik planı yapın.`, `Write every clue (address, function, string) to your notes file; keep a regular 30-day practice plan.`]
+          ]),
+          table(
+            ["Sorun", "Olası neden", "Çözüm"],
+            ["Problem", "Likely cause", "Fix"],
+            [
+              ["Ghidra yanlış fonksiyonları gösteriyor", "Yanlış base address veya analiz tamamlanmadı", "Binary'yi doğru adresle yeniden içe aktarın, Auto Analyze çalıştırın"],
+              ["Debugger altında farklı davranış", "Anti-debug / zamanlama kontrolü", "ptrace/IsDebuggerPresent kontrollerini arayın, eklenti veya yama ile atlatın"],
+              ["Program çöküyor", "Eksik DLL/kütüphane veya yanlış ortam", "Bağımlılıkları yükleyin, doğru VM/platform mimarisini kullanın"],
+              ["Decompile çıktısı okunmuyor", "Stripped binary, obfuscation veya optimizasyon", "Sembolleri/desenleri tanıyın, dinamik izleme ve yama farkı ile karşılaştırın"],
+              ["Firmware açılmıyor", "Şifreli/özel dosya sistemi veya yanlış çıkarım", "binwalk çıktısını ve entropiyi inceleyin, doğru dosya sistemi aracını kullanın"],
+              ["Örnek zararlı çalıştı", "İzolasyon ihlali", "VM anlık görüntüsüne dönün, ağı kesin, ana makineyi tarayın"]
+            ],
+            [
+              ["Ghidra shows wrong functions", "Wrong base address or unfinished analysis", "Reimport at the correct address, run Auto Analyze"],
+              ["Different behaviour under debugger", "Anti-debug / timing check", "Look for ptrace/IsDebuggerPresent checks, bypass with a plugin or patch"],
+              ["Program crashes", "Missing DLL/library or wrong environment", "Install dependencies, use the correct VM/platform architecture"],
+              ["Decompiler output unreadable", "Stripped binary, obfuscation or optimisation", "Recognise symbols/patterns, compare with dynamic tracing and patch diffing"],
+              ["Firmware will not open", "Encrypted/custom filesystem or wrong extraction", "Inspect binwalk output and entropy, use the right filesystem tool"],
+              ["Sample executed on host", "Isolation failure", "Roll back the VM snapshot, disconnect the network, scan the host"]
+            ]
+          ),
+          code(
+            "Bir örneği analiz ederken kullandığınız komutları kaydetme",
+            "Recording commands while analysing a sample",
+            `# Keep a per-sample analysis journal in the isolated VM
+mkdir -p ~/re-lab/samples/sample01
+cd ~/re-lab/samples/sample01
+printf "%s\\n" "# Sample 01" "Source: own test binary" "Date: $(date -I)" "SHA256: $(sha256sum ../sample.bin | cut -d' ' -f1)" > notes.md
+
+# Append every important command and observation
+echo 'file sample.bin' >> commands.txt
+file ../sample.bin >> observations.txt
+strings -a -n 6 ../sample.bin | grep -Ei "pass|flag|error" >> observations.txt
+
+# Export a quick report skeleton
+cat notes.md observations.txt`,
+            `Not tutmak isteğe bağlı bir alışkanlık değildir; aynı örneğe bir hafta sonra döndüğünüzde zaman kazandırır. Kurumsal işlerde her adımın kanıtı ve tarihi önemlidir.`,
+            `Keeping notes is not optional; it saves time when you return to the same sample a week later. In professional work, the evidence and timestamp of every step matters.`
+          )
+        ]
+      ),
+      section(
+        "video-resources",
+        "clapperboard",
+        "Videolu kaynaklar ve rehberler",
+        "Video sources and guides",
+        [
+          p(
+            `Aşağıdaki iki ana video tersine mühendisliğe girişi iki dilde sunar: ilki İngilizce olarak temel kavramları, araçları ve öğrenme yolunu anlatır; ikincisi Türkçe olarak tersine mühendisliğin ne olduğunu ve mühendislik yaklaşımını ele alır. Ek videolarda İngilizce olarak debugger ile pratik bir örnek, Türkçe olarak ise siber eğitim serisinde tersine mühendislik temelleri ve araçları anlatılır.`,
+            `The two main videos introduce reverse engineering in two languages: the first covers basic concepts, tools and a learning path in English; the second discusses what reverse engineering is and its engineering approach in Turkish. The extras show a practical debugger example in English and reverse engineering fundamentals and tools in a Turkish cybersecurity series.`
+          ),
+          videos("", "", "", "", [
+            video(
+              "U4k5Upct680",
+              "Reverse Engineering: A Beginner's Guide",
+              "Reverse Engineering: A Beginner's Guide",
+              "Zilox (İngilizce)",
+              "Zilox (English)",
+              "Tersine mühendisliğin ne olduğunu, Ghidra gibi araçları, assembly ve debugger temellerini ve öğrenme aşamalarını anlatır.",
+              "Explains what reverse engineering is, tools such as Ghidra, assembly and debugger basics and learning stages."
+            ),
+            video(
+              "CSpaOv_2kzQ",
+              "Tersine Mühendislik Nedir? | Tersine Mühendisliğe Giriş Serisi #1",
+              "Tersine Mühendislik Nedir? | Tersine Mühendisliğe Giriş Serisi #1",
+              "ARMADA YAZILIM (Türkçe)",
+              "ARMADA YAZILIM (Turkish)",
+              "Tersine mühendisliğin tanımını, tasarım/imalat ve yazılım alanlarındaki kullanımını Türkçe olarak ele alır.",
+              "Discusses the definition of reverse engineering and its use in design/manufacturing and software in Turkish."
+            )
+          ]),
+          videos(
+            "Ek videolar",
+            "Extra videos",
+            `İki ek kaynak: ilki İngilizce olarak koşullu atlamaları ve debugger kullanımını pratik bir C örneği üzerinden gösterir; ikincisi Türkçe olarak siber eğitim serisinde tersine mühendisliğin temellerini ve kullanılan uygulamaları tanıtır.`,
+            `Two extras: the first demonstrates conditional jumps and debugger use with a practical C example in English; the second introduces reverse engineering fundamentals and tools in a Turkish cybersecurity series.`,
+            [
+              video(
+                "95aTDECt-1Q",
+                "Reverse Engineering Tutorial - from zero to advance",
+                "Reverse Engineering Tutorial - from zero to advance",
+                "Fixbyte (İngilizce)",
+                "Fixbyte (English)",
+                "Basit bir C programında JE/JNE gibi koşullu atlamaları, Zero Flag mantığını ve x64dbg ile yama yapmayı gösterir.",
+                "Shows conditional jumps such as JE/JNE, Zero Flag logic and patching with x64dbg in a simple C program."
+              ),
+              video(
+                "MRLd17MEFwk",
+                "DÜSİBER: Siber Eğitim Serisi II – Tamer Burak Telseren ile Tersine Mühendislik",
+                "DÜSİBER: Siber Eğitim Serisi II – Tamer Burak Telseren ile Tersine Mühendislik",
+                "DÜSİBER (Türkçe)",
+                "DÜSİBER (Turkish)",
+                "Tersine mühendislik nedir, yazılımda nasıl başlanır, hangi araçlar kullanılır sorularını eğitim formatında ele alır.",
+                "Covers what reverse engineering is, how to start in software and which tools are used in a training format."
+              )
+            ]
+          )
+        ]
+      ),
+      section(
+        "additional-resources",
+        "link",
+        "Ek kaynaklar ve güvenilir bağlantılar",
+        "Extra resources and trusted links",
+        [
+          p(
+            `Aşağıdaki sekiz resmi kaynak; Ghidra, x64dbg, rizin, ELF/PE belgeleri, Frida ve yasal pratik platformu hakkında birincil başvuru kaynağınızdır. Araçları yalnızca resmi sitelerinden veya güvenilir paket depolarından indirin; rastgele üçüncü taraf paketlerinden kaçının.`,
+            `The eight official resources below are your primary references for Ghidra, x64dbg, rizin, ELF/PE documentation, Frida and a legal practice platform. Download tools only from their official sites or trusted package repositories, and avoid random third-party builds.`
+          ),
+          links("", "", [
+            ext("https://ghidra-sre.org/", "Ghidra", "NSA tarafından geliştirilen açık kaynak tersine mühendislik aracının resmi sitesi.", "Official site of the open-source reverse engineering tool developed by the NSA."),
+            ext("https://github.com/NationalSecurityAgency/ghidra", "Ghidra (GitHub)", "Kaynak kodu, sürüm notları, eklentiler ve sorun takibi.", "Source code, release notes, extensions and issue tracker."),
+            ext("https://x64dbg.com/", "x64dbg", "Windows için açık kaynak x64/x32 debugger ve eklenti ekosistemi.", "Open-source x64/x32 debugger and plugin ecosystem for Windows."),
+            ext("https://rizin.re/", "Rizin", "radare2 tabanlı açık kaynak binary analiz çerçevesi ve komut satırı araçları.", "Open-source binary analysis framework and CLI tools based on radare2."),
+            ext("https://learn.microsoft.com/en-us/windows/win32/debug/pe-format", "Microsoft — PE Format", "Windows yürütülebilir dosya biçiminin resmi yapı belgesi.", "Official structure specification of the Windows executable format."),
+            ext("https://man7.org/linux/man-pages/man5/elf.5.html", "Linux man-pages — ELF(5)", "ELF başlıkları, bölümler ve segmentler için referans.", "Reference for ELF headers, sections and segments."),
+            ext("https://frida.re/docs/home/", "Frida Documentation", "Dinamik enstrümantasyon, kanca (hook) ve script API belgeleri.", "Dynamic instrumentation, hooking and scripting API documentation."),
+            ext("https://crackmes.one/", "crackmes.one", "Yasal tersine mühendislik alıştırmaları ve crackme arşivi.", "Legal reverse engineering exercises and a crackme archive.")
+          ])
+        ]
+      )
+    ]
+  };
+
+  LP.data.addArticles([
+    guideMicrocontrollers,
+    guideAndroidDebloat,
+    guideOfficeProductivity,
+    guideReverseEngineering
+  ]);
+})();
