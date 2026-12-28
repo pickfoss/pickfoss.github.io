@@ -535,15 +535,6 @@ LP.ui = (function () {
     if (!Array.isArray(tags)) tags = [];
 
     var badges = "";
-    if (article.pinned) {
-      badges +=
-        '<span class="badge badge-accent article-pin">' +
-        LP.icon("pin") +
-        '<span class="visually-hidden">' +
-        esc(t("articles.pinnedLabel")) +
-        "</span>" +
-        "</span>";
-    }
     if (level) {
       badges += '<span class="badge">' + esc(level) + "</span>";
     }
@@ -584,6 +575,14 @@ LP.ui = (function () {
         esc(articleCategoryLabel(article.category)) +
         "</span>"
       : "";
+    var pinHtml = article.pinned
+      ? '<span class="badge badge-accent article-pin">' +
+        LP.icon("pin") +
+        '<span class="visually-hidden">' +
+        esc(t("articles.pinnedLabel")) +
+        "</span>" +
+        "</span>"
+      : "";
 
     var sectionCount = articleSectionCount(article);
     var cta =
@@ -607,6 +606,7 @@ LP.ui = (function () {
       '" aria-hidden="true">' +
       LP.icon(article.icon || "book-open") +
       "</span>" +
+      pinHtml +
       categoryHtml +
       "</div>" +
       '<div class="article-card-badges">' +

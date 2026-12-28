@@ -413,6 +413,14 @@ LP.pages.article = (function () {
         esc(LP.ui.articleCategoryLabel(article.category)) +
         "</a>"
       : "";
+    var pinBadge = article.pinned
+      ? '<span class="badge badge-accent article-pin">' +
+        LP.icon("pin") +
+        '<span class="visually-hidden">' +
+        esc(t("articles.pinnedLabel")) +
+        "</span>" +
+        "</span>"
+      : "";
     if (level) {
       badgeHtml += '<span class="badge">' + esc(level) + "</span>";
     }
@@ -475,6 +483,7 @@ LP.pages.article = (function () {
       '" aria-hidden="true">' +
       LP.icon(article.icon || "book-open") +
       "</span>" +
+      pinBadge +
       categoryBadge +
       "</div>" +
       '<div class="article-hero-badges">' +
