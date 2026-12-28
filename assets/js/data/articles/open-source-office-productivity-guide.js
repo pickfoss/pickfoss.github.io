@@ -150,7 +150,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "neden",
+        "why",
         "circle-help",
         "Neden açık kaynak ofis ve üretkenlik araçları?",
         "Why open-source office and productivity tools?",
@@ -192,7 +192,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "baslangic",
+        "getting-started",
         "briefcase",
         "İhtiyaca göre başlangıç seti",
         "A starter stack by need",
@@ -288,7 +288,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "uyumluluk",
+        "compatibility",
         "layers",
         "Dosya uyumluluğu, yazı tipleri ve ortak çalışma",
         "File compatibility, fonts and collaboration",
@@ -315,7 +315,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "notlar-email",
+        "notes-email",
         "message-square",
         "Notlar, e-posta, takvim ve bulut: günlük iş akışı",
         "Notes, email, calendar and cloud: daily workflow",
@@ -375,7 +375,7 @@ flatpak uninstall org.onlyoffice.desktopeditors`,
         ]
       ),
       section(
-        "guvenlik",
+        "security",
         "lock",
         "Güvenlik, gizlilik ve lisans uyumu",
         "Security, privacy and licence compliance",
@@ -402,7 +402,7 @@ flatpak uninstall org.onlyoffice.desktopeditors`,
         ]
       ),
       section(
-        "is-akisi",
+        "workflow",
         "checklist",
         "Örnek iş akışları ve 7 günlük geçiş planı",
         "Sample workflows and a 7-day migration plan",

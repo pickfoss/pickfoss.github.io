@@ -490,7 +490,7 @@ LP.data.addArticles([
               tr: "Active Directory'ye katılım (laboratuvar örneği)",
               en: "Joining Active Directory (lab example)"
             },
-            text: "sudo apt install realmd sssd-ad adcli samba-common-bin\nsudo realm discover ornek.kurum.gov.tr\nsudo realm join --user=yonetici ornek.kurum.gov.tr",
+            text: "sudo apt install realmd sssd-ad adcli samba-common-bin\nsudo realm discover example.gov.tr\nsudo realm join --user=administrator example.gov.tr",
             note: {
               tr: "Alan adını ve kullanıcı adını kendi ortamınıza göre değiştirin. Bu komutları üretimde değil önce test laboratuvarında deneyin; katılım sonrası oturum açma, ev dizini oluşturma, parola değiştirme ve sudo yetkilerini ayrı ayrı sınayın.",
               en: "Replace the domain and username with your own environment. Run these commands in a test lab, not in production; after joining, test login, home directory creation, password changes, and sudo privileges separately."

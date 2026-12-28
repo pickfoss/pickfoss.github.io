@@ -151,7 +151,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "Lisans neden okunur ve bu rehber kime hitap eder?",
         "Why read a licence and who is this guide for?",
@@ -208,7 +208,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "tanimlar",
+        "definitions",
         "book-open",
         "Açık kaynak, özgür yazılım, source-available ve kamu malı",
         "Open source, free software, source-available and public domain",
@@ -380,7 +380,7 @@ grep -RIn "SPDX-License-Identifier" src/ | head -n 40`,
         ]
       ),
       section(
-        "uygulama",
+        "practice",
         "search",
         "Uyumluluk denetimi: SPDX, SBOM ve lisans taraması",
         "Compliance audit: SPDX, SBOM and licence scanning",
@@ -449,7 +449,7 @@ cat supplier-licence-questions.txt`,
         ]
       ),
       section(
-        "secim",
+        "choosing",
         "list",
         "Kendi projeniz için lisans seçimi ve satın alma kontrol listesi",
         "Choosing a licence for your project and a procurement checklist",

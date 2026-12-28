@@ -151,7 +151,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "Görüntü sunucusu ne yapar, tartışma neden önemli?",
         "What does a display server do and why does the debate matter?",
@@ -228,7 +228,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "mimari",
+        "architecture",
         "layers",
         "X11 ve Wayland mimarisi: perde arkasında ne oluyor?",
         "X11 and Wayland architecture: what happens behind the scenes?",
@@ -268,7 +268,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "oturum",
+        "session",
         "monitor",
         "Hangi oturumdasınız ve nasıl güvenle geçilir?",
         "Which session are you running and how to switch safely?",
@@ -331,7 +331,7 @@ cat /etc/gdm3/custom.conf`,
         ]
       ),
       section(
-        "suruculer",
+        "drivers",
         "cpu",
         "Grafik sürücüleri: Mesa, Vulkan, NVIDIA, AMD ve Intel",
         "Graphics drivers: Mesa, Vulkan, NVIDIA, AMD and Intel",
@@ -398,7 +398,7 @@ switcherooctl list 2>/dev/null || true`,
         ]
       ),
       section(
-        "oyun",
+        "gaming",
         "gamepad-2",
         "Oyun: Proton, XWayland, gamescope, VRR ve HDR",
         "Gaming: Proton, XWayland, gamescope, VRR and HDR",
@@ -462,7 +462,7 @@ kscreen-doctor --outputs 2>/dev/null || true`,
         ]
       ),
       section(
-        "ekran-paylasimi",
+        "screen-sharing",
         "share-2",
         "Ekran paylaşımı, kayıt ve uzak masaüstü: portal ve PipeWire",
         "Screen sharing, recording and remote desktop: portal and PipeWire",
@@ -588,7 +588,7 @@ echo "GDK_BACKEND=$GDK_BACKEND QT_QPA_PLATFORM=$QT_QPA_PLATFORM"`,
         ]
       ),
       section(
-        "sorun-giderme",
+        "troubleshooting",
         "alert-circle",
         "Sık görülen sorunlar: tanı ve somut çözümler",
         "Common issues: diagnosis and concrete fixes",
@@ -653,7 +653,7 @@ flatpak run com.obsproject.Studio`,
         ]
       ),
       section(
-        "gecis",
+        "migration",
         "git-branch",
         "X11'de kalmak mı, Wayland'a geçmek mi? Karar ve geri dönüş planı",
         "Stay on X11 or move to Wayland? Decision and rollback plan",
@@ -692,7 +692,7 @@ flatpak run com.obsproject.Studio`,
         ]
       ),
       section(
-        "kontrol-listesi",
+        "checklist",
         "list",
         "Son kontrol listesi",
         "Final checklist",

@@ -151,7 +151,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "Depolama yığınına bakış ve veri kaybına karşı ilk kurallar",
         "An overview of the storage stack and first rules against data loss",
@@ -208,7 +208,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "kesif",
+        "discovery",
         "search",
         "Aygıtları tanıma: hangi disk, hangi bölüm, hangi dosya sistemi?",
         "Identifying devices: which disk, which partition, which filesystem?",
@@ -263,7 +263,7 @@ cat /proc/partitions`,
         ]
       ),
       section(
-        "bolumleme",
+        "partitioning",
         "grid-2x2",
         "GPT bölümleme ve dosya sistemi oluşturma: güvenli sıra",
         "GPT partitioning and filesystem creation: the safe sequence",
@@ -563,7 +563,7 @@ sudo cryptsetup luksDump /dev/nvme0n1p3 | grep -E "Version|Cipher|Key|PBKDF|Keys
         ]
       ),
       section(
-        "baglama",
+        "mounting",
         "link",
         "fstab, mount seçenekleri ve systemd bağlama birimleri",
         "fstab, mount options and systemd mount units",
@@ -602,7 +602,7 @@ UUID=FFFFFFFF-0000-1111-2222-333333333333 /mnt/archive ext4 defaults,noatime,nof
         ]
       ),
       section(
-        "yedekleme",
+        "backup",
         "archive",
         "Otomatik yedekleme: 3-2-1 kuralı, restic, Borg ve systemd zamanlayıcıları",
         "Automated backups: the 3-2-1 rule, restic, Borg and systemd timers",
@@ -687,7 +687,7 @@ sudo zfs send -L tank/data@2026-12-28 | ssh backup@backup.example "sudo zfs rece
         ]
       ),
       section(
-        "izleme",
+        "monitoring",
         "activity",
         "İzleme: SMART, scrub, doluluk ve sessiz arızalar",
         "Monitoring: SMART, scrub, capacity and silent failures",
@@ -744,7 +744,7 @@ sudo systemctl enable --now btrfs-scrub.timer`,
         ]
       ),
       section(
-        "sorun-giderme",
+        "troubleshooting",
         "alert-circle",
         "Sorun giderme: dolu disk, bozuk dosya sistemi, fstab ve kurtarma",
         "Troubleshooting: full disk, corrupt filesystem, fstab and recovery",
@@ -799,7 +799,7 @@ sudo journalctl -k -p err --no-pager | tail -n 80`,
         ]
       ),
       section(
-        "kontrol-listesi",
+        "checklist",
         "list",
         "Son kontrol listesi",
         "Final checklist",

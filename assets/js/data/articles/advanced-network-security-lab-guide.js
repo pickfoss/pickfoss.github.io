@@ -152,7 +152,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "Bu laboratuvar ne kurar, neden gerekli ve yasal sınırı nedir?",
         "What this lab builds, why it matters and where the legal line is",
@@ -213,7 +213,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "topoloji",
+        "topology",
         "layers",
         "Topoloji ve IP/VLAN planı: kabloya dokunmadan önce kağıt üzerinde tasarlayın",
         "Topology and IP/VLAN plan: design on paper before touching a cable",
@@ -282,7 +282,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "donanim",
+        "hardware",
         "hard-drive",
         "Donanım ve fiziksel katman: Proxmox, switch ve erişim noktası",
         "Hardware and physical layer: Proxmox, switch and access point",
@@ -777,7 +777,7 @@ sudo tcpdump -ni vmbr1 -c 20 'udp port 53 or tcp port 853'`,
         ]
       ),
       section(
-        "servisler",
+        "services",
         "server",
         "İzole servis ağı: Docker, ters vekil, veritabanı ve yedekleme",
         "Isolated service network: Docker, reverse proxy, database and backup",
@@ -884,7 +884,7 @@ docker compose logs --tail=50 proxy`,
         ]
       ),
       section(
-        "izleme",
+        "monitoring",
         "activity",
         "Merkezi günlükleme, izleme ve temel oluşturma",
         "Centralised logging, monitoring and baselining",
@@ -972,7 +972,7 @@ chronyc tracking 2>/dev/null || true`,
         ]
       ),
       section(
-        "saldiri-savunma",
+        "attack-defense",
         "bug",
         "Yetkili saldırı-savunma alıştırmaları: segmentasyonu kanıtlamak",
         "Authorised attack-defence exercises: proving segmentation works",
@@ -1044,7 +1044,7 @@ sudo nmap -Pn -oN nmap-mgmt.txt -p 22,80,443,8006,8443 10.10.10.1 10.10.10.2 >> 
         ]
       ),
       section(
-        "sertlestirme",
+        "hardening",
         "shield-check",
         "Sertleştirme, yedekleme ve işletim: laboratuvarı üretime yaklaştırmak",
         "Hardening, backup and operations: bringing the lab closer to production",
@@ -1072,7 +1072,7 @@ sudo nmap -Pn -oN nmap-mgmt.txt -p 22,80,443,8006,8443 10.10.10.1 10.10.10.2 >> 
         ]
       ),
       section(
-        "sorun-giderme",
+        "troubleshooting",
         "alert-circle",
         "Sorun giderme: VLAN, DHCP, güvenlik duvarı ve VPN hataları",
         "Troubleshooting: VLAN, DHCP, firewall and VPN failures",

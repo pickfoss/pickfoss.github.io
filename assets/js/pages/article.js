@@ -404,16 +404,15 @@ LP.pages.article = (function () {
         "</span>" +
         "</span>";
     }
-    if (article.category) {
-      badgeHtml +=
-        '<a class="badge badge-link article-category-link" href="' +
+    var categoryBadge = article.category
+      ? '<a class="badge badge-link article-category-link" href="' +
         LP.routes.href("articles", null, LP.i18n.lang) +
         "?category=" +
         encodeURIComponent(article.category) +
         '">' +
         esc(LP.ui.articleCategoryLabel(article.category)) +
-        "</a>";
-    }
+        "</a>"
+      : "";
     if (level) {
       badgeHtml += '<span class="badge">' + esc(level) + "</span>";
     }
@@ -470,11 +469,14 @@ LP.pages.article = (function () {
       ]) +
       '<header class="article-hero">' +
       '<div class="article-hero-top">' +
+      '<div class="article-hero-id">' +
       '<span class="article-icon article-icon-lg" data-tone="' +
       esc(article.tone || "teal") +
       '" aria-hidden="true">' +
       LP.icon(article.icon || "book-open") +
       "</span>" +
+      categoryBadge +
+      "</div>" +
       '<div class="article-hero-badges">' +
       badgeHtml +
       "</div>" +

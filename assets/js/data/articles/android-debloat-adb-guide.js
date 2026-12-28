@@ -152,7 +152,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "Bu rehber ne yapar, ne yapmaz ve neden dikkatli olmalısınız?",
         "What this guide does, what it does not do and why to be careful",
@@ -193,7 +193,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "nasil-calisir",
+        "how-it-works",
         "layers",
         "Android paket modeli: disable, uninstall --user 0 ve clear arasındaki fark",
         "The Android package model: disable, uninstall --user 0 and clear compared",
@@ -257,7 +257,7 @@ adb shell pm enable --user 0 com.samsung.android.app.tips`,
         ]
       ),
       section(
-        "hazirlik",
+        "preparation",
         "archive",
         "Hazırlık: yedek, hesaplar ve bilgisayar bağlantısı",
         "Preparation: backup, accounts and computer connection",
@@ -349,7 +349,7 @@ adb devices`,
         ]
       ),
       section(
-        "adb-temel",
+        "adb-basics",
         "terminal",
         "ADB komut rehberi: keşif, izin, günlük ve güvenli işlemler",
         "ADB command reference: discovery, permissions, logs and safe operations",
@@ -431,7 +431,7 @@ adb shell pm trim-caches 500M`,
         ]
       ),
       section(
-        "siniflandirma",
+        "classification",
         "grid-2x2",
         "Bloat sınıfları: ne kaldırılır, ne devre dışı bırakılır, ne asla dokunulmaz?",
         "Bloat classes: what to remove, what to disable, what never to touch",
@@ -586,7 +586,7 @@ adb shell getprop ro.miui.ui.version.name | tee -a "$LOG"`,
         ]
       ),
       section(
-        "diger-markalar",
+        "other-brands",
         "layers",
         "Diğer markalar: Pixel, Huawei, Oppo/Realme/OnePlus, Vivo, Motorola, Sony, Nothing",
         "Other brands: Pixel, Huawei, Oppo/Realme/OnePlus, Vivo, Motorola, Sony, Nothing",
@@ -842,7 +842,7 @@ adb shell pm list packages -d`,
         ]
       ),
       section(
-        "betik",
+        "script",
         "terminal",
         "Tekrar kullanılabilir güvenli debloat betiği: dry-run, log ve geri yükleme",
         "Reusable safe debloat script: dry-run, log and restore",
@@ -990,7 +990,7 @@ adb shell dumpsys deviceidle whitelist | grep -i brave`,
         ]
       ),
       section(
-        "hizlandirma",
+        "speed-up",
         "zap",
         "Hızlandırma: animasyonlar, arka plan, pil ve gerçekçi kazançlar",
         "Speed-up: animations, background, battery and realistic gains",
@@ -1046,7 +1046,7 @@ adb shell pm list packages -d`,
         ]
       ),
       section(
-        "sistem-dosyalari",
+        "system-files",
         "shield-check",
         "Kritik sistem paketleri: dokunmamanız gerekenler",
         "Critical system packages: what you must not touch",
@@ -1097,7 +1097,7 @@ adb shell pm list packages -d`,
         ]
       ),
       section(
-        "uyarilar",
+        "warnings",
         "alert-circle",
         "Uyarılar, geri alma ve sorun giderme",
         "Warnings, rollback and troubleshooting",
@@ -1160,7 +1160,7 @@ adb logcat -d -t 300 > crash-log.txt`,
         ]
       ),
       section(
-        "senaryo",
+        "scenario",
         "checklist",
         "İleri senaryolar ve kontrol listesi",
         "Advanced scenarios and checklist",

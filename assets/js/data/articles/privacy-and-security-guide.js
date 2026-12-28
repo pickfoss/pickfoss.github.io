@@ -471,8 +471,8 @@ LP.data.addArticles([
           {
             type: "table",
             headers: {
-              tr: ["Arama motoru", "Not"],
-              en: ["Search engine", "Note"]
+              tr: ["Arama motoru", "Öne çıkanlar", "Notlar"],
+              en: ["Search engine", "Highlights", "Notes"]
             },
             rows: {
               tr: [
@@ -907,10 +907,10 @@ LP.data.addArticles([
               tr: "Linux'ta şifreli kapsayıcı oluşturma (LUKS)",
               en: "Create an encrypted container on Linux (LUKS)"
             },
-            text: "sudo dd if=/dev/zero of=~/kasa.img bs=1M count=2048\nsudo cryptsetup luksFormat ~/kasa.img\nsudo cryptsetup open ~/kasa.img kasa\nsudo mkfs.ext4 /dev/mapper/kasa\nsudo mount /dev/mapper/kasa /mnt\n# işiniz bitince\nsudo umount /mnt\nsudo cryptsetup close kasa",
+            text: "sudo dd if=/dev/zero of=~/vault.img bs=1M count=2048\nsudo cryptsetup luksFormat ~/vault.img\nsudo cryptsetup open ~/vault.img vault\nsudo mkfs.ext4 /dev/mapper/vault\nsudo mount /dev/mapper/vault /mnt\n# when you are done\nsudo umount /mnt\nsudo cryptsetup close vault",
             note: {
-              tr: "Bu adımlar 2 GB'lık bir dosya kapsayıcı oluşturur; gerçek disk bölümü için /dev/sdX kullanın ve verilerin yedekli olduğundan emin olun. luksFormat o bölümdeki her şeyi siler. Başlık yedeği: sudo cryptsetup luksHeaderBackup ~/kasa.img --header-backup-file kasa-header.img (bu dosyayı ayrı ve güvenli saklayın).",
-              en: "These steps create a 2 GB file container; for a real disk partition use /dev/sdX and make sure data is backed up. luksFormat erases everything on that partition. Header backup: sudo cryptsetup luksHeaderBackup ~/kasa.img --header-backup-file kasa-header.img (store this file separately and securely)."
+              tr: "Bu adımlar 2 GB'lık bir dosya kapsayıcı oluşturur; gerçek disk bölümü için /dev/sdX kullanın ve verilerin yedekli olduğundan emin olun. luksFormat o bölümdeki her şeyi siler. Başlık yedeği: sudo cryptsetup luksHeaderBackup ~/vault.img --header-backup-file vault-header.img (bu dosyayı ayrı ve güvenli saklayın).",
+              en: "These steps create a 2 GB file container; for a real disk partition use /dev/sdX and make sure data is backed up. luksFormat erases everything on that partition. Header backup: sudo cryptsetup luksHeaderBackup ~/vault.img --header-backup-file vault-header.img (store this file separately and securely)."
             }
           },
           {
@@ -1475,7 +1475,7 @@ LP.data.addArticles([
               tr: "Yedeği şifreleyip bütünlüğünü doğrulama",
               en: "Encrypt a backup and verify its integrity"
             },
-            text: "tar -czf yedek.tar.gz ~/Belgeler ~/Resimler\ngpg --symmetric --cipher-algo AES256 yedek.tar.gz\nsha256sum yedek.tar.gz.gpg > backup.sha256\nsha256sum -c backup.sha256\n# geri yükleme testi\ngpg --decrypt yedek.tar.gz.gpg | tar -tzf - | head",
+            text: "tar -czf backup.tar.gz ~/Documents ~/Pictures\ngpg --symmetric --cipher-algo AES256 backup.tar.gz\nsha256sum backup.tar.gz.gpg > backup.sha256\nsha256sum -c backup.sha256\n# restore test\ngpg --decrypt backup.tar.gz.gpg | tar -tzf - | head",
             note: {
               tr: "gpg --symmetric parola ister; bu parolayı yedekten ayrı saklayın. tar -tzf - arşivin içeriğini açmadan listeler; böylece geri yükleme provası yapmış olursunuz. Büyük arşivler için restic veya Borg gibi artımlı araçlar daha uygundur.",
               en: "gpg --symmetric asks for a passphrase; store it separately from the backup. tar -tzf - lists the archive without extracting, giving you a restore rehearsal. For large archives, incremental tools such as restic or Borg are more suitable."

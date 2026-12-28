@@ -373,7 +373,7 @@ LP.data.addArticles([
           {
             "type": "p",
             "text": {
-              "tr": "Timer'ları sadece kök kullanıcı için değil, kullanıcı bazında da kullanabilirsiniz: ~/.config/systemd/user/ altında birim dosyaları oluşturup 'systemctl --user enable --now backup.timer' çalıştırın. Kullanıcı oturumu kapalıyken de çalışması için 'loginctl enable-linger kullanici' gerekir. Kullanıcı timer'ları root gerektirmeyen işler için daha güvenlidir. Zamanlanmış işlerin çıktılarını izlemek için her çalışmanın sonucunu bir izleme servisine (Healthchecks.io, ntfy veya e-posta) bildirmek sessiz hataları ortaya çıkarır.",
+              "tr": "Timer'ları sadece kök kullanıcı için değil, kullanıcı bazında da kullanabilirsiniz: ~/.config/systemd/user/ altında birim dosyaları oluşturup 'systemctl --user enable --now backup.timer' çalıştırın. Kullanıcı oturumu kapalıyken de çalışması için 'loginctl enable-linger username' gerekir. Kullanıcı timer'ları root gerektirmeyen işler için daha güvenlidir. Zamanlanmış işlerin çıktılarını izlemek için her çalışmanın sonucunu bir izleme servisine (Healthchecks.io, ntfy veya e-posta) bildirmek sessiz hataları ortaya çıkarır.",
               "en": "You can use timers not only for root but also per user: create unit files under ~/.config/systemd/user/ and run 'systemctl --user enable --now backup.timer'. To keep them running while the user is logged out, enable 'loginctl enable-linger username'. User timers are safer for jobs that do not need root. To monitor scheduled jobs, report each run's result to a monitoring service (Healthchecks.io, ntfy, or email) so silent failures become visible."
             }
           }
@@ -705,7 +705,7 @@ LP.data.addArticles([
                 [
                   "Ansible 'UNREACHABLE'",
                   "SSH anahtarı yok, yanlış kullanıcı/port veya güvenlik duvarı.",
-                  "ssh kullanici@sunucu ile elle deneyin; envanterdeki ansible_user/port değerlerini kontrol edin."
+                  "ssh user@server ile elle deneyin; envanterdeki ansible_user/port değerlerini kontrol edin."
                 ],
                 [
                   "Ansible 'permission denied' (become)",

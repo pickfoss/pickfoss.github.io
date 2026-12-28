@@ -479,7 +479,7 @@ LP.data.addArticles([
           {
             "type": "p",
             "text": {
-              "tr": "Dovecot, kullanıcıların posta kutularına IMAP veya POP3 ile erişmesini sağlar, Postfix'ten gelen postayı LMTP ile teslim eder ve submission portunda kullanıcı adı/parola doğrulaması için Postfix'e SASL hizmeti verir. Sanal kullanıcılar /etc/dovecot/users dosyasında kullanıcı adı ve şifreli parola olarak tutulur; her kullanıcının posta kutusu /var/vmail/alanadi/kullanici altında Maildir biçiminde saklanır. Şifreler asla düz metin olarak tutulmaz; doveadm pw ile SHA512-CRYPT özeti üretilir.",
+              "tr": "Dovecot, kullanıcıların posta kutularına IMAP veya POP3 ile erişmesini sağlar, Postfix'ten gelen postayı LMTP ile teslim eder ve submission portunda kullanıcı adı/parola doğrulaması için Postfix'e SASL hizmeti verir. Sanal kullanıcılar /etc/dovecot/users dosyasında kullanıcı adı ve şifreli parola olarak tutulur; her kullanıcının posta kutusu /var/vmail/domain/user altında Maildir biçiminde saklanır. Şifreler asla düz metin olarak tutulmaz; doveadm pw ile SHA512-CRYPT özeti üretilir.",
               "en": "Dovecot lets users access their mailboxes over IMAP or POP3, delivers mail from Postfix over LMTP, and provides SASL authentication to Postfix on the submission port. Virtual users are stored in /etc/dovecot/users as usernames and hashed passwords; each user's mailbox lives under /var/vmail/domain/user in Maildir format. Passwords are never stored in plain text; generate a SHA512-CRYPT hash with doveadm pw."
             }
           },

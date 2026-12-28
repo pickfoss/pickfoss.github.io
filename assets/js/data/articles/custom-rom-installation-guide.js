@@ -160,7 +160,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "Bu rehber neyi kapsıyor, neden dikkatli olmalısınız?",
         "What does this guide cover and why should you be careful?",
@@ -209,7 +209,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "cihaz-uyumluluk",
+        "device-compatibility",
         "smartphone",
         "Cihaz uyumluluğu: codename, model ve firmware",
         "Device compatibility: codename, model and firmware",
@@ -257,7 +257,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "rom-secimi",
+        "rom-selection",
         "layers",
         "Hangi ROM, hangi kurulum ailesi?",
         "Which ROM and which installation family?",
@@ -339,7 +339,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "hazirlik-ve-yedek",
+        "preparation-and-backup",
         "archive",
         "Hazırlık ve yedekleme: her şey silinecek",
         "Preparation and backup: everything will be erased",
@@ -391,7 +391,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "araclar",
+        "tools",
         "terminal",
         "Araç kutusu: ADB, fastboot ve sürücüler",
         "Toolbox: ADB, fastboot and drivers",
@@ -443,7 +443,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "onyukleyici-kilidi",
+        "bootloader-unlock",
         "key",
         "Önyükleyici kilidini açma ve marka politikaları",
         "Unlocking the bootloader and brand policies",
@@ -493,7 +493,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "kurtarma-ve-slotlar",
+        "recovery-and-slots",
         "hard-drive",
         "Recovery, A/B slotları ve fastbootd mantığı",
         "Recovery, A/B slots and fastbootd logic",
@@ -523,7 +523,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "indirme-ve-dogrulama",
+        "download-and-verification",
         "download",
         "Resmi kaynaktan indirme ve dosya doğrulama",
         "Downloading from official sources and verifying files",
@@ -559,7 +559,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "kurulum-akisi",
+        "installation-flow",
         "package",
         "Evrensel kurulum akışı ve yükleyiciler",
         "Universal installation flow and installers",
@@ -600,7 +600,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "rom-ozel-ornekler",
+        "rom-examples",
         "smartphone",
         "Sitedeki 16 ROM için kurulum örnekleri ve özel notlar",
         "Installation examples and specific notes for all 16 ROMs on the site",
@@ -674,7 +674,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "gapps-ve-uyumluluk",
+        "gapps-and-compatibility",
         "sparkles",
         "Google servisleri, varyantlar ve Play Integrity",
         "Google services, variants and Play Integrity",
@@ -741,7 +741,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "ilk-acilis-ve-sonrasi",
+        "first-boot-and-after",
         "shield-check",
         "İlk açılış ve kurulum sonrası kontrol listesi",
         "First boot and post-install checklist",
@@ -791,7 +791,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "sorun-giderme",
+        "troubleshooting",
         "alert-circle",
         "Sorun giderme: açılmama, algılanmama ve yanlış slot",
         "Troubleshooting: boot failure, detection and wrong slot",

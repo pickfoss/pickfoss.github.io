@@ -151,7 +151,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "Neden kendi bulutunuz ve Nextcloud ile Immich neden birlikte?",
         "Why self-host and why Nextcloud and Immich together?",
@@ -230,7 +230,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "donanim",
+        "hardware",
         "server",
         "Donanım ve kapasite planı: ne kadar RAM, disk ve CPU?",
         "Hardware and capacity planning: how much RAM, disk and CPU?",
@@ -272,7 +272,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "mimari",
+        "architecture",
         "layers",
         "Önerilen mimari: ters proxy, ayrı yığınlar ve ağ izolasyonu",
         "Recommended architecture: reverse proxy, separate stacks and network isolation",
@@ -320,7 +320,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "hazirlik",
+        "preparation",
         "terminal",
         "Sunucu hazırlığı: işletim sistemi, Docker, güvenlik duvarı ve dizinler",
         "Server preparation: operating system, Docker, firewall and directories",
@@ -554,7 +554,7 @@ sudo grep -E "UPLOAD_LOCATION|DB_DATA_LOCATION|TZ|IMMICH_VERSION|DB_PASSWORD" /s
         ]
       ),
       section(
-        "ters-proxy",
+        "reverse-proxy",
         "globe",
         "Caddy ile otomatik HTTPS ve alan adı yönlendirmesi",
         "Automatic HTTPS and domain routing with Caddy",
@@ -612,7 +612,7 @@ curl -I https://photos.example.com`,
         ]
       ),
       section(
-        "goc",
+        "migration",
         "download",
         "Google Drive ve Photos'tan göç: Takeout, rclone ve immich-go",
         "Migrating from Google Drive and Photos: Takeout, rclone and immich-go",
@@ -666,7 +666,7 @@ sudo docker compose -f /srv/immich/docker-compose.yml logs --tail=80 immich-serv
         ]
       ),
       section(
-        "istemciler",
+        "clients",
         "users",
         "İstemciler, kullanıcı yönetimi ve mobil yedekleme",
         "Clients, user management and mobile backup",
@@ -712,7 +712,7 @@ sudo docker exec -u www-data nextcloud-aio-nextcloud php occ group:list`,
         ]
       ),
       section(
-        "guvenlik",
+        "security",
         "shield-check",
         "Güvenlik sertleştirme: erişim, sırlar ve güncellemeler",
         "Security hardening: access, secrets and updates",
@@ -753,7 +753,7 @@ sudo docker exec -u www-data nextcloud-aio-nextcloud php occ app:list | grep -E 
         ]
       ),
       section(
-        "yedekleme",
+        "backup",
         "archive",
         "3-2-1 yedekleme: veritabanı, arşiv ve yapılandırmayı birlikte korumak",
         "3-2-1 backups: protecting database, archive and configuration together",
@@ -811,7 +811,7 @@ sudo -E restic restore latest --target /srv/restore-test --include /srv/backup/d
         ]
       ),
       section(
-        "performans",
+        "performance",
         "activity",
         "Performans ve kaynak kullanımı: darboğazı ölçerek bulun",
         "Performance and resource use: find the bottleneck by measuring",
@@ -859,7 +859,7 @@ sudo iostat -xz 1 3 2>/dev/null || true`,
         ]
       ),
       section(
-        "sorun-giderme",
+        "troubleshooting",
         "alert-circle",
         "Sorun giderme: yaygın hatalar ve günlük okuma",
         "Troubleshooting: common errors and reading logs",
@@ -915,7 +915,7 @@ sudo dmesg --level=err,warn | tail -n 60`,
         ]
       ),
       section(
-        "kontrol-listesi",
+        "checklist",
         "list",
         "Son kontrol listesi",
         "Final checklist",

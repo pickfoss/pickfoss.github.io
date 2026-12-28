@@ -151,7 +151,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "Eski bir bilgisayardan ne beklenir, bu rehber neyi vaat eder?",
         "What to expect from an old computer and what this guide promises",
@@ -208,7 +208,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "olcum",
+        "measurement",
         "activity",
         "Değişiklikten önce ölçüm: darboğaz nerede?",
         "Measure before changing: where is the bottleneck?",
@@ -273,7 +273,7 @@ ps -eo pid,comm,%mem,%cpu --sort=-%mem | head -n 15`,
         ]
       ),
       section(
-        "dagitim",
+        "distro",
         "download",
         "Hafif dağıtım ve masaüstü seçimi",
         "Choosing a lightweight distribution and desktop",
@@ -396,7 +396,7 @@ cat /proc/pressure/memory`,
         ]
       ),
       section(
-        "masaustu",
+        "desktop",
         "monitor",
         "Masaüstü, servisler ve tarayıcı: gereksiz yükü kaldırmak",
         "Desktop, services and browser: removing unnecessary load",
@@ -445,7 +445,7 @@ sudo journalctl --vacuum-size=100M`,
         ]
       ),
       section(
-        "cekirdek",
+        "kernel",
         "zap",
         "Çekirdek, önyükleme ve güç ayarları",
         "Kernel, boot and power settings",
@@ -507,7 +507,7 @@ cat /etc/default/earlyoom`,
         ]
       ),
       section(
-        "donanim",
+        "hardware",
         "hard-drive",
         "Donanım tarafı: SSD, RAM, batarya ve termal bakım",
         "Hardware side: SSD, RAM, battery and thermal maintenance",
@@ -546,7 +546,7 @@ sudo tune2fs -l /dev/sda1 | grep -E "state|Last checked"`,
         ]
       ),
       section(
-        "guvenlik",
+        "security",
         "shield-check",
         "Güvenlikten ödün vermeyen optimizasyon",
         "Optimisation without sacrificing security",
@@ -572,7 +572,7 @@ sudo tune2fs -l /dev/sda1 | grep -E "state|Last checked"`,
         ]
       ),
       section(
-        "sorun-giderme",
+        "troubleshooting",
         "alert-circle",
         "Sık görülen sorunlar ve çözümleri",
         "Common problems and fixes",
@@ -619,7 +619,7 @@ sensors`,
         ]
       ),
       section(
-        "kontrol-listesi",
+        "checklist",
         "list",
         "Son kontrol listesi",
         "Final checklist",

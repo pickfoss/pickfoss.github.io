@@ -151,7 +151,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "Doğru aracı seçmek: uyumluluk katmanı mı, sanal makine mi?",
         "Choosing the right tool: compatibility layer or virtual machine?",
@@ -346,7 +346,7 @@ flatpak permission-show com.usebottles.bottles`,
         ]
       ),
       section(
-        "uygulamalar",
+        "applications",
         "file-text",
         "Hangi uygulamalar gerçekten çalışır, hangileri sanal makine ister?",
         "Which applications actually work and which need a virtual machine?",
@@ -439,7 +439,7 @@ MANGOHUD=1 gamemoderun "$PROTON_PATH" run retro.exe`,
         ]
       ),
       section(
-        "kvm-hazirlik",
+        "kvm-preparation",
         "server",
         "KVM, QEMU ve libvirt: sanallaştırma ortamını hazırlamak",
         "KVM, QEMU and libvirt: preparing the virtualisation environment",
@@ -474,7 +474,7 @@ virt-host-validate qemu`,
         ]
       ),
       section(
-        "vm-kurulum",
+        "vm-setup",
         "download",
         "Windows 11 sanal makinesi: UEFI, TPM 2.0, VirtIO ve kurulum",
         "Windows 11 virtual machine: UEFI, TPM 2.0, VirtIO and installation",
@@ -573,7 +573,7 @@ dmesg | grep -i vfio`,
         ]
       ),
       section(
-        "paylasim",
+        "sharing",
         "share-2",
         "Dosya, pano ve USB paylaşımı: VM ile ana makine arasında",
         "Sharing files, clipboard and USB between VM and host",
@@ -627,7 +627,7 @@ dmesg | grep -i vfio`,
         ]
       ),
       section(
-        "guvenlik",
+        "security",
         "shield-check",
         "Güvenlik, izolasyon ve lisans sınırları",
         "Security, isolation and licence boundaries",
@@ -648,7 +648,7 @@ dmesg | grep -i vfio`,
         ]
       ),
       section(
-        "sorun-giderme",
+        "troubleshooting",
         "alert-circle",
         "Sorun giderme: Wine, Bottles, VM ve GPU geçişi",
         "Troubleshooting: Wine, Bottles, VM and GPU passthrough",
@@ -696,7 +696,7 @@ systemctl status libvirtd --no-pager`,
         ]
       ),
       section(
-        "kontrol-listesi",
+        "checklist",
         "list",
         "Son kontrol listesi",
         "Final checklist",

@@ -150,7 +150,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "Mikrodenetleyici nedir ve bu rehber kimin için?",
         "What is a microcontroller and who is this guide for?",
@@ -218,7 +218,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "secim",
+        "selection",
         "layers",
         "Hangi kart, hangi iş için? Arduino, ESP32, Raspberry Pi, STM32",
         "Which board for which job? Arduino, ESP32, Raspberry Pi, STM32",
@@ -261,7 +261,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "temeller",
+        "basics",
         "cpu",
         "Elektrik, GPIO ve haberleşmenin temelleri",
         "Electrical basics, GPIO and communication",
@@ -336,7 +336,7 @@ void loop() {
         ]
       ),
       section(
-        "kurulum",
+        "setup",
         "terminal",
         "Araç zinciri: IDE, derleyici, sürücü ve yükleme",
         "Toolchain: IDE, compiler, driver and flashing",
@@ -705,7 +705,7 @@ arm-none-eabi-gdb firmware.elf
         ]
       ),
       section(
-        "haberlesme",
+        "communication",
         "network",
         "Sensörler, protokoller ve güvenilir iletişim",
         "Sensors, protocols and reliable communication",
@@ -743,7 +743,7 @@ arm-none-eabi-gdb firmware.elf
         ]
       ),
       section(
-        "sunucu-ag",
+        "server-network",
         "server",
         "Sunucu, ağ ve ev otomasyonu: Pi ve ESP32 ile gerçek projeler",
         "Server, network and home automation: real projects with a Pi and ESP32",
@@ -869,7 +869,7 @@ binwalk backup-esp32-4mb.bin`,
         ]
       ),
       section(
-        "guvenlik",
+        "security",
         "lock",
         "Güvenlik, güç ve sağlamlık: prototipten ürüne",
         "Security, power and robustness: from prototype to product",
@@ -898,7 +898,7 @@ binwalk backup-esp32-4mb.bin`,
         ]
       ),
       section(
-        "projeler",
+        "projects",
         "list",
         "Öğrenme yolu, altı uygulamalı proje ve sorun giderme",
         "Learning path, six hands-on projects and troubleshooting",

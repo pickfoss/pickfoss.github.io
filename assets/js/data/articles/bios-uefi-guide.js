@@ -499,7 +499,7 @@ LP.data.addArticles([
               tr: "Secure Boot durumunu sorgulama",
               en: "Query Secure Boot status"
             },
-            text: "mokutil --sb-state\nmokutil --list-enrolled\n# Windows PowerShell (yönetici)\nConfirm-SecureBootUEFI",
+            text: "mokutil --sb-state\nmokutil --list-enrolled\n# Windows PowerShell (administrator)\nConfirm-SecureBootUEFI",
             note: {
               tr: "SecureBoot enabled görüyorsanız Secure Boot etkindir. Bazı sistemlerde kurulumdan sonra anahtar değişikliği için bir kez BIOS'tan “Restore Factory Keys” ya da MOK listesini temizlemek gerekebilir.",
               en: "If you see SecureBoot enabled, Secure Boot is active. On some systems you may need a one-time “Restore Factory Keys” from BIOS or to clear the MOK list after enrollment."

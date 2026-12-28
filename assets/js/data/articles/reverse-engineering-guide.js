@@ -152,7 +152,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "Tersine mühendislik nedir, neden yapılır ve yasal sınırı nedir?",
         "What is reverse engineering, why do it and where is the legal line?",
@@ -186,7 +186,8 @@ window.LP = window.LP || {};
               "microcontrollers-embedded-systems-guide",
               "Mikrodenetleyiciler ve gömülü sistemler",
               "Microcontrollers and embedded systems",
-              "UART/JTAG/SWD, ESP32 ve STM32 firmware analizine köprü."
+              "UART/JTAG/SWD, ESP32 ve STM32 firmware analizine köprü.",
+              "UART/JTAG/SWD, a bridge to ESP32 and STM32 firmware analysis."
             ),
             pageLink(
               "article",
@@ -279,7 +280,7 @@ printf "%s\\n" "Sample: sample.bin" "Goal: understand licence check" "Date: $(da
         ]
       ),
       section(
-        "temeller",
+        "basics",
         "cpu",
         "İkililer, mimari ve bellek: tersine mühendisliğin dili",
         "Binaries, architecture and memory: the language of reverse engineering",
@@ -339,7 +340,7 @@ printf "%s\\n" "Sample: sample.bin" "Goal: understand licence check" "Date: $(da
         ]
       ),
       section(
-        "statik",
+        "static",
         "search",
         "Statik analiz: çalıştırmadan önce anlamak",
         "Static analysis: understanding before running",
@@ -394,7 +395,7 @@ $GHIDRA_HOME/support/analyzeHeadless /tmp/ghidra-project MyProject \\
         ]
       ),
       section(
-        "dinamik",
+        "dynamic",
         "activity",
         "Dinamik analiz: debugger, bellek ve sistem çağrıları",
         "Dynamic analysis: debugger, memory and system calls",
@@ -494,7 +495,7 @@ frida-trace -U -f com.example.app -i "strcmp" -i "memcmp"
         ]
       ),
       section(
-        "gomulu",
+        "embedded",
         "cpu",
         "Gömülü ve firmware tersine mühendisliği",
         "Embedded and firmware reverse engineering",
@@ -536,7 +537,7 @@ unsquashfs -l _router-backup.bin.extracted/*.squashfs | head`,
         ]
       ),
       section(
-        "kotu-yazilim",
+        "malware",
         "alert-circle",
         "Kötü amaçlı yazılım analizine giriş",
         "Introduction to malware analysis",
@@ -604,7 +605,7 @@ sudo tcpdump -i eth0 -w capture.pcap`,
         ]
       ),
       section(
-        "ileri",
+        "advanced",
         "layers",
         "İleri seviye konular: Android, .NET/Java, paketleme, anti-debug ve sembolik analiz",
         "Advanced topics: Android, .NET/Java, packing, anti-debug and symbolic analysis",
@@ -653,7 +654,7 @@ strings -a sample.bin | grep -Ei "debugger|virtualbox|vmware|sandbox|ptrace|isde
         ]
       ),
       section(
-        "otomasyon",
+        "automation",
         "terminal",
         "Python ile otomasyon: tekrarlayan analizi hızlandırmak",
         "Automation with Python: speeding up repetitive analysis",
@@ -693,7 +694,7 @@ for match in re.finditer(rb"[ -~]{6,}", data):
         ]
       ),
       section(
-        "pratik",
+        "practice",
         "list",
         "Pratik yol haritası, alıştırmalar ve sorun giderme",
         "Practical roadmap, exercises and troubleshooting",

@@ -642,7 +642,7 @@ LP.data.addArticles([
               tr: "DXVK tanılama katmanı ve Gamescope örneği",
               en: "DXVK diagnostic overlay and a Gamescope example"
             },
-            text: "DXVK_HUD=fps,frametime,gpuload %command%\n# Gamescope ile belirli çözünürlük ve yenileme hızı:\ngamescope -W 2560 -H 1440 -r 165 -f -- %command%",
+            text: "DXVK_HUD=fps,frametime,gpuload %command%\n# Gamescope with a fixed resolution and refresh rate:\ngamescope -W 2560 -H 1440 -r 165 -f -- %command%",
             note: {
               tr: "DXVK_HUD yalnızca tanılama içindir; FPS ve kare süresi ölçtükten sonra kapatın. Gamescope örneğindeki 2560, 1440 ve 165 değerlerini kendi ekranınıza göre değiştirin; -f tam ekran içindir. Her iki seçeneği aynı anda yazmak yerine ayrı ayrı test edin.",
               en: "DXVK_HUD is for diagnostics only; turn it off after measuring FPS and frame time. Replace 2560, 1440, and 165 in the Gamescope example with your display's values; -f means fullscreen. Test each option separately instead of stacking both at once."
@@ -738,7 +738,7 @@ LP.data.addArticles([
               tr: "İzole bir Wine prefix'i oluşturup küçük bir kurulum çalıştırma",
               en: "Creating an isolated Wine prefix and running a small installer"
             },
-            text: "export WINEPREFIX=\"$HOME/Games/prefixes/eski-oyun\"\nexport WINEARCH=win64\nwineboot -u\nwinetricks -q corefonts vcrun2022\nwine setup.exe",
+            text: "export WINEPREFIX=\"$HOME/Games/prefixes/old-game\"\nexport WINEARCH=win64\nwineboot -u\nwinetricks -q corefonts vcrun2022\nwine setup.exe",
             note: {
               tr: "Bu komutları tek bir terminal oturumunda çalıştırın; WINEPREFIX ve WINEARCH yalnızca o terminali etkiler. WINEARCH yalnızca prefix ilk kez oluşturulurken belirlenir; sonradan değiştirmek prefix'i bozar. winetricks bileşenleri internetten indirir; yalnızca güvenilir kaynaktan indirdiğiniz setup.exe dosyalarını çalıştırın.",
               en: "Run these commands in one terminal session; WINEPREFIX and WINEARCH only affect that terminal. WINEARCH is fixed when the prefix is first created; changing it later corrupts the prefix. winetricks components download from the internet; only run setup.exe files you obtained from a trusted source."
@@ -1202,7 +1202,7 @@ LP.data.addArticles([
               tr: "Performans ve görüntü için başlatma seçeneği örnekleri",
               en: "Example launch options for performance and display"
             },
-            text: "# GameMode + MangoHud\ngamemoderun mangohud %command%\n\n# Gamescope ile sabit çözünürlük, yenileme ve tam ekran\ngamescope -W 2560 -H 1440 -r 144 -f -- %command%\n\n# Gamescope + GameMode + MangoHud birlikte\ngamescope -W 2560 -H 1440 -r 144 -f -- gamemoderun mangohud %command%",
+            text: "# GameMode + MangoHud\ngamemoderun mangohud %command%\n\n# Gamescope with a fixed resolution, refresh rate and fullscreen\ngamescope -W 2560 -H 1440 -r 144 -f -- %command%\n\n# Gamescope + GameMode + MangoHud together\ngamescope -W 2560 -H 1440 -r 144 -f -- gamemoderun mangohud %command%",
             note: {
               tr: "2560, 1440 ve 144 değerlerini kendi ekranınıza göre değiştirin. Gamescope'u her oyunda açmak gerekmez; kompozitör takılması, çoklu monitör sorunları, yapay kare sınırı veya ölçekleme ihtiyacı varsa deneyin. Bu komutları Steam'de oyunun Özellikler → Genel → Başlatma Seçenekleri alanına tek satır olarak yazın.",
               en: "Replace 2560, 1440, and 144 with your display's values. Gamescope is not needed for every game; try it for compositor stutter, multi-monitor issues, software frame limiting, or scaling. Paste these commands as a single line into the game's Properties → General → Launch Options in Steam."
@@ -1531,7 +1531,7 @@ LP.data.addArticles([
               tr: "Güncelleme, temizlik ve yedekleme için pratik komutlar",
               en: "Practical commands for updates, cleanup, and backups"
             },
-            text: "flatpak update\nflatpak uninstall --unused\n\n# Steam prefix'lerinin ve oyun klasörlerinin boyutu:\ndu -sh ~/.local/share/Steam/steamapps/compatdata 2>/dev/null\ndu -sh ~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/compatdata 2>/dev/null\ndu -sh ~/Games 2>/dev/null\n\n# Örnek: bir oyunun compatdata klasörünü yedekleme (Steam kapalıyken)\ntar -czf ~/Yedekler/steam-prefix-$(date +%F).tar.gz \\\n  ~/.local/share/Steam/steamapps/compatdata/<APPID>",
+            text: "flatpak update\nflatpak uninstall --unused\n\n# Size of Steam prefixes and game folders:\ndu -sh ~/.local/share/Steam/steamapps/compatdata 2>/dev/null\ndu -sh ~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/compatdata 2>/dev/null\ndu -sh ~/Games 2>/dev/null\n\n# Example: back up a game's compatdata folder (with Steam closed)\ntar -czf ~/Backups/steam-prefix-$(date +%F).tar.gz \\\n  ~/.local/share/Steam/steamapps/compatdata/<APPID>",
             note: {
               tr: "Yedekleme örneğindeki yolu kendi kurulumunuza göre düzeltin (Flatpak Steam'de ~/.var/app/... yolu). Yedeği başka bir diskte veya bulutta ayrıca saklayın ve ara sıra geri yüklemeyi deneyerek çalıştığını doğrulayın. flatpak uninstall --unused yalnızca artık hiçbir uygulamanın ihtiyaç duymadığı çalışma zamanlarını kaldırır; oyun verilerinize dokunmaz.",
               en: "Adjust the path in the backup example for your setup (the ~/.var/app/... path for Flatpak Steam). Keep a copy on another disk or in the cloud and occasionally test a restore. flatpak uninstall --unused only removes runtimes no app needs anymore; it does not touch game data."

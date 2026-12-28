@@ -648,10 +648,10 @@ LP.data.addArticles([
               tr: "rsync ile harici diske kopya",
               en: "Copy to an external drive with rsync"
             },
-            text: "mkdir -p \"/media/$USER/YEDEK/Belgeler\"\nrsync -avh --delete ~/Belgeler/ \"/media/$USER/YEDEK/Belgeler/\"",
+            text: "mkdir -p \"/media/$USER/BACKUP/Documents\"\nrsync -avh --delete ~/Documents/ \"/media/$USER/BACKUP/Documents/\"",
             note: {
-              tr: "YEDEK yerine takılı diskinizin etiketini yazın; disk otomatik bağlandığında /media/kullanıcı/ETİKET altında görünür. Belgeler klasörünüz farklı adlandırılmışsa yolu ona göre değiştirin. Kaynak ve hedef yolun sonundaki / işareti önemlidir: kaynakta dizinin içeriğini, hedefte o dizinin kendisini hedefler. --delete hedefte kaynakta olmayan dosyaları siler; ilk denemede bu seçeneği kaldırıp deneme kopyası alın.",
-              en: "Replace YEDEK with your mounted drive's label; when the drive mounts automatically it appears under /media/user/LABEL. Adjust ~/Belgeler if your folders use English names. The trailing / matters: on the source it means the directory's contents, on the destination the directory itself. --delete removes files on the target that no longer exist in the source; for a first run, omit it or test on a copy."
+              tr: "BACKUP yerine takılı diskinizin etiketini yazın; disk otomatik bağlandığında /media/kullanıcı/ETİKET altında görünür. Documents klasörünüz farklı adlandırılmışsa yolu ona göre değiştirin. Kaynak ve hedef yolun sonundaki / işareti önemlidir: kaynakta dizinin içeriğini, hedefte o dizinin kendisini hedefler. --delete hedefte kaynakta olmayan dosyaları siler; ilk denemede bu seçeneği kaldırıp deneme kopyası alın.",
+              en: "Replace BACKUP with your mounted drive's label; when the drive mounts automatically it appears under /media/user/LABEL. Adjust ~/Documents if your folders use different names. The trailing / matters: on the source it means the directory's contents, on the destination the directory itself. --delete removes files on the target that no longer exist in the source; for a first run, omit it or test on a copy."
             }
           },
           {

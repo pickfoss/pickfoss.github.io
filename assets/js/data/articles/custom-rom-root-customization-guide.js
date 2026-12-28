@@ -151,7 +151,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "root-nedir",
+        "what-is-root",
         "circle-help",
         "Root nedir, ne değildir? Özelleştirme ve risk dengesi",
         "What is root and what is it not? The balance of customisation and risk",
@@ -200,7 +200,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "hazirlik",
+        "preparation",
         "shield-check",
         "Root öncesi hazırlık, yedek ve geri dönüş planı",
         "Preparation, backup and rollback plan before root",
@@ -231,7 +231,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "root-cozumleri",
+        "root-solutions",
         "layers",
         "Magisk, KernelSU ve APatch: hangisi kime uygun?",
         "Magisk, KernelSU and APatch: which one fits whom?",
@@ -264,7 +264,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "magisk-kurulum",
+        "magisk-installation",
         "terminal",
         "Magisk ile adım adım root: boot imajını yamalama",
         "Step-by-step root with Magisk: patching the boot image",
@@ -327,7 +327,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "root-gizleme",
+        "root-hiding",
         "lock",
         "Root gizleme, Play Integrity ve bankacılık uygulamaları",
         "Root hiding, Play Integrity and banking apps",
@@ -371,7 +371,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "moduller",
+        "modules",
         "package",
         "Systemless modüller, LSPosed ve modül hijyeni",
         "Systemless modules, LSPosed and module hygiene",
@@ -417,7 +417,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "rom-ozellestirme",
+        "rom-customisation",
         "palette",
         "Sitedeki 16 ROM'da özelleştirme seçenekleri ve root notları",
         "Customisation options and root notes across all 16 ROMs on the site",
@@ -491,7 +491,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "sistem-araclari",
+        "system-tools",
         "layout-dashboard",
         "Root'lu telefon için açık kaynak araçlar ve otomasyon",
         "Open-source tools and automation for a rooted phone",
@@ -537,7 +537,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "performans-pil",
+        "performance-battery",
         "zap",
         "Performans ve pil: ayarlar, profiller ve çekirdek ince ayarları",
         "Performance and battery: settings, profiles and kernel tuning",
@@ -572,7 +572,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "gizlilik-guvenlik",
+        "privacy-security",
         "shield-check",
         "Root'lu cihazı sertleştirme ve güvenlik dengesi",
         "Hardening a rooted phone and the security balance",
@@ -622,7 +622,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "yedekleme-geri-donus",
+        "backup-and-rollback",
         "archive",
         "Yedekleme, geri alma ve root'u kaldırma",
         "Backup, rollback and removing root",
@@ -652,7 +652,7 @@ window.LP = window.LP || {};
         ]
       ),
       section(
-        "sorun-giderme",
+        "troubleshooting",
         "alert-circle",
         "Sorun giderme: bootloop, modül çakışması ve güncelleme sonrası root",
         "Troubleshooting: bootloop, module conflicts and root after updates",

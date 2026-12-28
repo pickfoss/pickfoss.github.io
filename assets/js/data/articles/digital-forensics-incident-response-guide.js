@@ -152,7 +152,7 @@ window.LP = window.LP || {};
     ),
     sections: [
       section(
-        "kapsam",
+        "scope",
         "circle-help",
         "DFIR nedir, adli inceleme neyi kanıtlar ve yasal sınır nerede?",
         "What is DFIR, what does forensics prove and where is the legal line?",
@@ -282,7 +282,7 @@ sudo dmesg | tail -n 30`,
         ]
       ),
       section(
-        "mudahale",
+        "response",
         "activity",
         "Olay müdahalesi yaşam döngüsü: hazırlık, tespit, sınırlama, iyileştirme",
         "Incident response lifecycle: preparation, detection, containment, recovery",
@@ -325,7 +325,7 @@ sudo dmesg | tail -n 30`,
         ]
       ),
       section(
-        "ucucu-veri",
+        "volatile-data",
         "terminal",
         "Uçucu veri toplama: canlı Linux ve Windows sistem yanıtı",
         "Volatile data collection: live Linux and Windows response",
@@ -449,7 +449,7 @@ Get-ChildItem -Recurse -File $out | Get-FileHash -Algorithm SHA256 |
         ]
       ),
       section(
-        "disk-imaj",
+        "disk-image",
         "hard-drive",
         "Disk imajı: write blocker, doğrulama, salt okunur bağlama ve Sleuth Kit",
         "Disk imaging: write blocker, verification, read-only mounting and Sleuth Kit",
@@ -545,7 +545,7 @@ find /cases/2026-001/exports -type f -exec sha256sum {} + > /cases/2026-001/logs
         ]
       ),
       section(
-        "bellek",
+        "memory",
         "cpu",
         "Bellek adli incelemesi: LiME, WinPmem ve Volatility 3",
         "Memory forensics: LiME, WinPmem and Volatility 3",
@@ -642,7 +642,7 @@ vol -f /cases/2026-001/evidence/mem.raw windows.pslist > /cases/2026-001/analysi
         ]
       ),
       section(
-        "disk-analiz",
+        "disk-analysis",
         "search",
         "Disk analizi: Autopsy, zaman çizelgesi, anahtar kelime ve sanat eserleri",
         "Disk analysis: Autopsy, timelines, keywords and artefacts",
@@ -886,7 +886,7 @@ cat "$ROOT/etc/sudoers" 2>/dev/null | grep -v '^#' | grep -v '^$'`,
         ]
       ),
       section(
-        "ag-analiz",
+        "network-analysis",
         "network",
         "Ağ adli incelemesi: PCAP, günlükler, DNS ve korelasyon",
         "Network forensics: PCAP, logs, DNS and correlation",
@@ -932,7 +932,7 @@ cat dns.log | zeek-cut query answers | sort | uniq -c | sort -rn | head -n 30` ,
         ]
       ),
       section(
-        "mobil-bulut",
+        "mobile-cloud",
         "smartphone",
         "Mobil, bulut ve e-posta incelemesi: sınırlar ve yetkiler",
         "Mobile, cloud and email examination: limits and authority",
@@ -996,7 +996,7 @@ PY`,
         ]
       ),
       section(
-        "rapor",
+        "report",
         "file-text",
         "Zaman çizelgesi, bulgu doğrulama ve adli rapor",
         "Timeline, finding verification and the forensic report",
@@ -1045,7 +1045,7 @@ PY`,
         ]
       ),
       section(
-        "sorun-giderme",
+        "troubleshooting",
         "alert-circle",
         "Sorun giderme, yaygın hatalar ve kalite kontrol listesi",
         "Troubleshooting, common mistakes and a quality checklist",

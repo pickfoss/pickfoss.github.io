@@ -195,8 +195,8 @@ LP.data.addArticles([
           {
             type: "p",
             text: {
-              tr: "Sunucuya grafik masaüstü kurmak zorunda değilsiniz; başsız (headless) bir Debian Stable veya Ubuntu Server LTS kurulumu daha az kaynak kullanır ve daha az güncelleme yüzeyi sunar. Kurulumdan sonra yönlendiricinizin DHCP ayarlarından sunucuya sabit bir IP ayırın; böylece adres değişmez ve erişim sorunları ortadan kalkar. Örneklerde sunucunun yerel adresinin 192.168.1.50 ve kullanıcı adının kullanici olduğunu varsayacağız.",
-              en: "You do not need a graphical desktop on a server; a headless Debian Stable or Ubuntu Server LTS install uses fewer resources and offers a smaller update surface. After installation, reserve a fixed IP for the server in your router's DHCP settings so the address never changes and access problems disappear. The examples assume the server's LAN address is 192.168.1.50 and your username is kullanici."
+              tr: "Sunucuya grafik masaüstü kurmak zorunda değilsiniz; başsız (headless) bir Debian Stable veya Ubuntu Server LTS kurulumu daha az kaynak kullanır ve daha az güncelleme yüzeyi sunar. Kurulumdan sonra yönlendiricinizin DHCP ayarlarından sunucuya sabit bir IP ayırın; böylece adres değişmez ve erişim sorunları ortadan kalkar. Örneklerde sunucunun yerel adresinin 192.168.1.50 ve kullanıcı adının admin olduğunu varsayacağız.",
+              en: "You do not need a graphical desktop on a server; a headless Debian Stable or Ubuntu Server LTS install uses fewer resources and offers a smaller update surface. After installation, reserve a fixed IP for the server in your router's DHCP settings so the address never changes and access problems disappear. The examples assume the server's LAN address is 192.168.1.50 and your username is admin."
             }
           },
           {
@@ -217,7 +217,7 @@ LP.data.addArticles([
               tr: "2. SSH anahtarı oluşturup sunucuya kopyalayın (kendi bilgisayarınızda çalıştırın)",
               en: "2. Create an SSH key and copy it to the server (run this on your own computer)"
             },
-            text: "ssh-keygen -t ed25519 -C \"ev-sunucu\"\nssh-copy-id kullanici@192.168.1.50\nssh kullanici@192.168.1.50",
+            text: "ssh-keygen -t ed25519 -C \"home-server\"\nssh-copy-id admin@192.168.1.50\nssh admin@192.168.1.50",
             note: {
               tr: "Parola yerine SSH anahtarı kullanmak, İnternet'e açık olsun olmasın her sunucunun ilk güvenlik adımıdır. Anahtar oluştururken bir parola belirlemeniz, anahtar dosyanız çalınırsa onu da korur.",
               en: "Using an SSH key instead of a password is the first security step for any server, exposed or not. Setting a passphrase on the key protects it if the key file itself is stolen."
@@ -227,8 +227,8 @@ LP.data.addArticles([
             type: "checklist",
             items: [
               {
-                tr: "Yeni bir terminalde ssh kullanici@192.168.1.50 komutunun parola sormadan çalıştığını doğruladınız.",
-                en: "You confirmed in a new terminal that ssh kullanici@192.168.1.50 works without asking for a password."
+                tr: "Yeni bir terminalde ssh admin@192.168.1.50 komutunun parola sormadan çalıştığını doğruladınız.",
+                en: "You confirmed in a new terminal that ssh admin@192.168.1.50 works without asking for a password."
               },
               {
                 tr: "Sunucudaki /etc/ssh/sshd_config dosyasında (veya sshd_config.d altındaki bir dosyada) PasswordAuthentication no ve PermitRootLogin no ayarlarını yaptınız.",
@@ -250,7 +250,7 @@ LP.data.addArticles([
               tr: "3. Docker Engine ve Compose eklentisini kurun",
               en: "3. Install Docker Engine and the Compose plugin"
             },
-            text: "sudo apt install docker.io docker-compose-v2\nsudo systemctl enable --now docker\nsudo usermod -aG docker \"$USER\"\n# Oturumu kapatıp yeniden açtıktan sonra:\ndocker --version && docker compose version\ndocker run --rm hello-world",
+            text: "sudo apt install docker.io docker-compose-v2\nsudo systemctl enable --now docker\nsudo usermod -aG docker \"$USER\"\n# After logging out and back in:\ndocker --version && docker compose version\ndocker run --rm hello-world",
             note: {
               tr: "docker grubuna eklenme yalnızca yeni bir oturumda geçerli olur; oturumu kapatıp açın. Sürümünüzde docker-compose-v2 paketi yoksa Docker'ın resmî belgelerindeki depo kurulumunu veya dağıtımınızın compose eklentisi paketini kullanın. Fedora, Pardus ve Arch'ta paket adları farklıdır. Docker'ı root'suz çalıştırmak güvenlik açısından geniş yetki verir; bu sunucuyu yalnızca siz yönetiyorsanız kabul edilebilir.",
               en: "Group membership only takes effect in a new session, so log out and back in. If your release has no docker-compose-v2 package, use the repository instructions in Docker's official docs or your distribution's Compose plugin package. Package names differ on Fedora, Pardus, and Arch. Running Docker without root grants broad privileges; that is acceptable when you are the only administrator of this server."
@@ -423,7 +423,7 @@ LP.data.addArticles([
               tr: "1. /srv/docker/nextcloud/.env dosyasını oluşturun",
               en: "1. Create /srv/docker/nextcloud/.env"
             },
-            text: "DB_ROOT_PASSWORD=uzun-rastgele-bir-root-parolasi\nDB_PASSWORD=uzun-rastgele-bir-veritabani-parolasi\nNC_ADMIN_USER=admin\nNC_ADMIN_PASSWORD=uzun-rastgele-bir-yonetici-parolasi",
+            text: "DB_ROOT_PASSWORD=long-random-root-password\nDB_PASSWORD=long-random-database-password\nNC_ADMIN_USER=admin\nNC_ADMIN_PASSWORD=long-random-admin-password",
             note: {
               tr: "Bu değerleri kendiniz üretin; örneğin openssl rand -base64 24 komutu her çalıştırmada güçlü bir parola verir. Parolalarda boşluk kullanmayın ve .env dosyasını başkalarına okumayacak şekilde chmod 600 .env ile koruyun. Bu dosyayı Git gibi bir sürüm kontrol deposuna asla eklemeyin.",
               en: "Generate these values yourself; for example, openssl rand -base64 24 outputs a strong password on each run. Avoid spaces in the passwords and protect the file with chmod 600 .env. Never commit this file to version control such as Git."
@@ -435,7 +435,7 @@ LP.data.addArticles([
               tr: "2. /srv/docker/nextcloud/compose.yaml dosyasını oluşturun",
               en: "2. Create /srv/docker/nextcloud/compose.yaml"
             },
-            text: "services:\n  db:\n    image: mariadb:lts\n    restart: unless-stopped\n    command: --transaction-isolation=READ-COMMITTED\n    environment:\n      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}\n      MARIADB_DATABASE: nextcloud\n      MARIADB_USER: nextcloud\n      MARIADB_PASSWORD: ${DB_PASSWORD}\n      MARIADB_AUTO_UPGRADE: \"1\"\n    volumes:\n      - ./data/db:/var/lib/mysql\n\n  redis:\n    image: redis:alpine\n    restart: unless-stopped\n\n  app:\n    image: nextcloud:apache\n    restart: unless-stopped\n    ports:\n      - \"127.0.0.1:8080:80\"\n    environment:\n      MYSQL_HOST: db\n      MYSQL_DATABASE: nextcloud\n      MYSQL_USER: nextcloud\n      MYSQL_PASSWORD: ${DB_PASSWORD}\n      REDIS_HOST: redis\n      NEXTCLOUD_ADMIN_USER: ${NC_ADMIN_USER}\n      NEXTCLOUD_ADMIN_PASSWORD: ${NC_ADMIN_PASSWORD}\n      NEXTCLOUD_TRUSTED_DOMAINS: sunucu.ornek-alan.org localhost 192.168.1.50\n    volumes:\n      - ./data/nextcloud:/var/www/html\n    depends_on:\n      - db\n      - redis\n\n  cron:\n    image: nextcloud:apache\n    restart: unless-stopped\n    entrypoint: /cron.sh\n    volumes:\n      - ./data/nextcloud:/var/www/html\n    depends_on:\n      - db\n      - redis",
+            text: "services:\n  db:\n    image: mariadb:lts\n    restart: unless-stopped\n    command: --transaction-isolation=READ-COMMITTED\n    environment:\n      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}\n      MARIADB_DATABASE: nextcloud\n      MARIADB_USER: nextcloud\n      MARIADB_PASSWORD: ${DB_PASSWORD}\n      MARIADB_AUTO_UPGRADE: \"1\"\n    volumes:\n      - ./data/db:/var/lib/mysql\n\n  redis:\n    image: redis:alpine\n    restart: unless-stopped\n\n  app:\n    image: nextcloud:apache\n    restart: unless-stopped\n    ports:\n      - \"127.0.0.1:8080:80\"\n    environment:\n      MYSQL_HOST: db\n      MYSQL_DATABASE: nextcloud\n      MYSQL_USER: nextcloud\n      MYSQL_PASSWORD: ${DB_PASSWORD}\n      REDIS_HOST: redis\n      NEXTCLOUD_ADMIN_USER: ${NC_ADMIN_USER}\n      NEXTCLOUD_ADMIN_PASSWORD: ${NC_ADMIN_PASSWORD}\n      NEXTCLOUD_TRUSTED_DOMAINS: server.example.org localhost 192.168.1.50\n    volumes:\n      - ./data/nextcloud:/var/www/html\n    depends_on:\n      - db\n      - redis\n\n  cron:\n    image: nextcloud:apache\n    restart: unless-stopped\n    entrypoint: /cron.sh\n    volumes:\n      - ./data/nextcloud:/var/www/html\n    depends_on:\n      - db\n      - redis",
             note: {
               tr: "127.0.0.1:8080:80 bağlaması Nextcloud'u yalnızca sunucunun kendisine açar; aşağıdaki adımlarda Tailscale veya Caddy ile güvenli erişim ekleyeceğiz. NEXTCLOUD_TRUSTED_DOMAINS satırına Nextcloud'a hangi alan adı veya IP üzerinden erişecekseniz onları yazın; SSH tüneliyle localhost üzerinden bağlanacaksanız localhost da listede kalsın. Yanlış adresle açtığınızda \"güvenilmeyen alan adı\" uyarısı alırsınız. SELinux kullanan Fedora/RHEL tabanlı sistemlerde bağlama satırlarının sonuna :Z eklemeniz gerekir.",
               en: "Binding 127.0.0.1:8080:80 exposes Nextcloud only to the server itself; you will add secure access with Tailscale or Caddy below. In NEXTCLOUD_TRUSTED_DOMAINS, list the domain names or IPs you will use to reach Nextcloud; keep localhost in the list if you connect through an SSH tunnel. Opening it under an unlisted address triggers an \"untrusted domain\" warning. On SELinux systems such as Fedora/RHEL, append :Z to the bind-mount lines."
@@ -447,10 +447,10 @@ LP.data.addArticles([
               tr: "3. Klasörü hazırlayıp başlatın",
               en: "3. Prepare the folder and start it"
             },
-            text: "sudo mkdir -p /srv/docker/nextcloud\nsudo chown -R \"$USER\":\"$USER\" /srv/docker\ncd /srv/docker/nextcloud\n# .env ve compose.yaml dosyalarını buraya kaydedin\nchmod 600 .env\ndocker compose up -d\ndocker compose ps\ndocker compose logs -f app",
+            text: "sudo mkdir -p /srv/docker/nextcloud\nsudo chown -R \"$USER\":\"$USER\" /srv/docker\ncd /srv/docker/nextcloud\n# Save the .env and compose.yaml files here\nchmod 600 .env\ndocker compose up -d\ndocker compose ps\ndocker compose logs -f app",
             note: {
-              tr: "İlk açılış veritabanının hazırlanmasıyla birlikte bir-iki dakika sürebilir. Sunucuda curl -I http://127.0.0.1:8080 komutuyla yanıt geldiğini gördükten sonra kendi bilgisayarınızdan SSH tüneli açabilirsiniz: ssh -L 8080:127.0.0.1:8080 kullanici@192.168.1.50 ve tarayıcıda http://localhost:8080 adresine gidin. Nextcloud'un yönetim ekranında güncelleme ve güvenlik uyarılarını kontrol edin.",
-              en: "The first start can take a minute or two while the database initialises. Once curl -I http://127.0.0.1:8080 on the server returns a response, open an SSH tunnel from your own computer with ssh -L 8080:127.0.0.1:8080 kullanici@192.168.1.50 and browse to http://localhost:8080. Check Nextcloud's administration overview for update and security warnings."
+              tr: "İlk açılış veritabanının hazırlanmasıyla birlikte bir-iki dakika sürebilir. Sunucuda curl -I http://127.0.0.1:8080 komutuyla yanıt geldiğini gördükten sonra kendi bilgisayarınızdan SSH tüneli açabilirsiniz: ssh -L 8080:127.0.0.1:8080 admin@192.168.1.50 ve tarayıcıda http://localhost:8080 adresine gidin. Nextcloud'un yönetim ekranında güncelleme ve güvenlik uyarılarını kontrol edin.",
+              en: "The first start can take a minute or two while the database initialises. Once curl -I http://127.0.0.1:8080 on the server returns a response, open an SSH tunnel from your own computer with ssh -L 8080:127.0.0.1:8080 admin@192.168.1.50 and browse to http://localhost:8080. Check Nextcloud's administration overview for update and security warnings."
             }
           },
           {
@@ -532,7 +532,7 @@ LP.data.addArticles([
               tr: "Immich: resmî sürüm dosyalarıyla kurulum",
               en: "Immich: install with the official release files"
             },
-            text: "sudo mkdir -p /srv/docker/immich\nsudo chown -R \"$USER\":\"$USER\" /srv/docker/immich\ncd /srv/docker/immich\nwget -O docker-compose.yml https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml\nwget -O .env https://github.com/immich-app/immich/releases/latest/download/example.env\n# .env içinde UPLOAD_LOCATION, DB_DATA_LOCATION, DB_PASSWORD ve TZ değerlerini düzenleyin\nchmod 600 .env\ndocker compose up -d\ndocker compose ps",
+            text: "sudo mkdir -p /srv/docker/immich\nsudo chown -R \"$USER\":\"$USER\" /srv/docker/immich\ncd /srv/docker/immich\nwget -O docker-compose.yml https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml\nwget -O .env https://github.com/immich-app/immich/releases/latest/download/example.env\n# In .env, set UPLOAD_LOCATION, DB_DATA_LOCATION, DB_PASSWORD and TZ\nchmod 600 .env\ndocker compose up -d\ndocker compose ps",
             note: {
               tr: "Immich hızlı geliştirilen bir projedir; compose dosyasını ve .env şablonunu mutlaka aynı sürümün resmî sürüm sayfasından indirin, ana daldan kopyalamayın. .env içindeki DB_PASSWORD yalnızca harf ve rakamlardan oluşmalıdır. Immich'in resmî belgeleri en az 6 GB RAM, önerilen 8 GB RAM ve 2-4 çekirdek bildirir; fotoğraf kitaplığınız büyükse UPLOAD_LOCATION'ı yeterli alana sahip ayrı bir diske yönlendirin. Büyük sürüm yükseltmelerinden önce sürüm notlarını okuyun ve hem veritabanını hem kütüphaneyi yedekleyin.",
               en: "Immich evolves quickly; always download the compose file and .env template from the same official release page, never copy them from the main branch. DB_PASSWORD in .env should contain only letters and numbers. Immich's official docs state at least 6 GB RAM, 8 GB RAM recommended, and 2-4 cores; if your photo library is large, point UPLOAD_LOCATION at a separate disk with enough space. Before major upgrades, read the release notes and back up both the database and the library."
@@ -546,8 +546,8 @@ LP.data.addArticles([
             },
             text: "services:\n  pihole:\n    container_name: pihole\n    image: pihole/pihole:latest\n    restart: unless-stopped\n    ports:\n      - \"53:53/tcp\"\n      - \"53:53/udp\"\n      - \"127.0.0.1:8081:80/tcp\"\n    environment:\n      TZ: \"Europe/Istanbul\"\n      FTLCONF_webserver_api_password: \"${PIHOLE_PASSWORD}\"\n      FTLCONF_dns_listeningMode: \"ALL\"\n    volumes:\n      - ./etc-pihole:/etc/pihole",
             note: {
-              tr: "Aynı klasördeki .env dosyasına PIHOLE_PASSWORD=uzun-rastgele-bir-parola yazın. Pi-hole 53 numaralı portu kullanır; sisteminizde systemd-resolved çalışıyorsa /etc/systemd/resolved.conf içinde DNSStubListener=no ayarlayıp sudo systemctl restart systemd-resolved komutunu çalıştırın, aksi hâlde 53 portu dolu olduğu için konteyner başlamaz. Çalıştıktan sonra yönlendiricinizin DHCP ayarlarında DNS adresi olarak sunucunun IP'sini (192.168.1.50) verin; yönetim arayüzüne http://127.0.0.1:8081 adresinden SSH tüneli veya Tailscale ile ulaşın. FTLCONF_dns_listeningMode: ALL, Docker köprüsünde gelen yerel ağ sorgularına izin vermek için gerekir.",
-              en: "Add PIHOLE_PASSWORD=uzun-rastgele-bir-parola to the .env file in the same folder. Pi-hole uses port 53; if systemd-resolved is running, set DNSStubListener=no in /etc/systemd/resolved.conf and run sudo systemctl restart systemd-resolved, or the container will fail to start because port 53 is taken. Once it runs, set your router's DHCP DNS address to the server's IP (192.168.1.50); reach the admin UI at http://127.0.0.1:8081 through an SSH tunnel or Tailscale. FTLCONF_dns_listeningMode: ALL is needed to accept local-network queries arriving over Docker's bridge."
+              tr: "Aynı klasördeki .env dosyasına PIHOLE_PASSWORD=long-random-password yazın. Pi-hole 53 numaralı portu kullanır; sisteminizde systemd-resolved çalışıyorsa /etc/systemd/resolved.conf içinde DNSStubListener=no ayarlayıp sudo systemctl restart systemd-resolved komutunu çalıştırın, aksi hâlde 53 portu dolu olduğu için konteyner başlamaz. Çalıştıktan sonra yönlendiricinizin DHCP ayarlarında DNS adresi olarak sunucunun IP'sini (192.168.1.50) verin; yönetim arayüzüne http://127.0.0.1:8081 adresinden SSH tüneli veya Tailscale ile ulaşın. FTLCONF_dns_listeningMode: ALL, Docker köprüsünde gelen yerel ağ sorgularına izin vermek için gerekir.",
+              en: "Add PIHOLE_PASSWORD=long-random-password to the .env file in the same folder. Pi-hole uses port 53; if systemd-resolved is running, set DNSStubListener=no in /etc/systemd/resolved.conf and run sudo systemctl restart systemd-resolved, or the container will fail to start because port 53 is taken. Once it runs, set your router's DHCP DNS address to the server's IP (192.168.1.50); reach the admin UI at http://127.0.0.1:8081 through an SSH tunnel or Tailscale. FTLCONF_dns_listeningMode: ALL is needed to accept local-network queries arriving over Docker's bridge."
             }
           },
           {
@@ -568,7 +568,7 @@ LP.data.addArticles([
               tr: "Vaultwarden: /srv/docker/vaultwarden/compose.yaml",
               en: "Vaultwarden: /srv/docker/vaultwarden/compose.yaml"
             },
-            text: "services:\n  vaultwarden:\n    container_name: vaultwarden\n    image: vaultwarden/server:latest\n    restart: unless-stopped\n    ports:\n      - \"127.0.0.1:8222:80\"\n    volumes:\n      - ./vw-data:/data\n    environment:\n      DOMAIN: \"https://vault.ornek-alan.org\"\n      SIGNUPS_ALLOWED: \"false\"",
+            text: "services:\n  vaultwarden:\n    container_name: vaultwarden\n    image: vaultwarden/server:latest\n    restart: unless-stopped\n    ports:\n      - \"127.0.0.1:8222:80\"\n    volumes:\n      - ./vw-data:/data\n    environment:\n      DOMAIN: \"https://vault.example.org\"\n      SIGNUPS_ALLOWED: \"false\"",
             note: {
               tr: "Vaultwarden, Bitwarden istemcileriyle uyumlu açık kaynak bir sunucudur; resmî Bitwarden bulut hizmeti değildir. Tarayıcılar Web Crypto API'yi yalnızca HTTPS veya localhost üzerinde açtığı için web kasasına düz HTTP ile girmeyin; Caddy veya Tailscale Serve ile HTTPS sağlayın. SIGNUPS_ALLOWED: \"false\" yeni kayıtları kapatır; ilk hesabınızı oluşturmak için değeri geçici olarak \"true\" yapın, hesabınızı açtıktan sonra yeniden \"false\" yapıp docker compose up -d ile uygulayın. /srv/docker/vaultwarden/vw-data klasörü veritabanını ve ekleri tutar; yedekte bu klasörün tamamını alın.",
               en: "Vaultwarden is an open-source server compatible with Bitwarden clients; it is not the official Bitwarden cloud service. Because browsers only enable Web Crypto on HTTPS or localhost, never open the web vault over plain HTTP; provide HTTPS with Caddy or Tailscale Serve. SIGNUPS_ALLOWED: \"false\" disables new registrations; temporarily set it to \"true\" to create your first account, then switch it back to \"false\" and apply with docker compose up -d. The /srv/docker/vaultwarden/vw-data folder holds the database and attachments; back up the entire folder."
@@ -650,7 +650,7 @@ LP.data.addArticles([
               tr: "Caddy ile otomatik HTTPS (yalnızca genel erişim istiyorsanız)",
               en: "Automatic HTTPS with Caddy (only if you need public access)"
             },
-            text: "# /etc/caddy/Caddyfile\ncloud.ornek-alan.org {\n    reverse_proxy 127.0.0.1:8080\n}\n# Ardından:\nsudo caddy validate --config /etc/caddy/Caddyfile\nsudo systemctl reload caddy",
+            text: "# /etc/caddy/Caddyfile\ncloud.example.org {\n    reverse_proxy 127.0.0.1:8080\n}\n# Then:\nsudo caddy validate --config /etc/caddy/Caddyfile\nsudo systemctl reload caddy",
             note: {
               tr: "Bu yöntem için alan adınızın DNS kaydı evinizin genel IP'sine bakmalı, yönlendiricide 80 ve 443 portları Caddy'ye yönlendirilmeli ve Caddy'nin kurulu olması gerekir (Debian/Ubuntu'da sudo apt install caddy). Caddy Let's Encrypt sertifikasını otomatik alır ve yeniler. Nextcloud'u ters vekil arkasında kullanırken resmî belgelerdeki güvenilen vekil (trusted_proxies) ve protokol ayarlarını da uygulayın; yalnızca Tailscale kullanacaksanız port açmanıza gerek kalmaz, Tailscale Serve ile HTTPS yönlendirmesini inceleyin.",
               en: "For this method your domain's DNS record must point to your home's public IP, ports 80 and 443 must be forwarded to Caddy on the router, and Caddy must be installed (sudo apt install caddy on Debian/Ubuntu). Caddy obtains and renews the Let's Encrypt certificate automatically. When Nextcloud runs behind a reverse proxy, also apply the trusted-proxy and protocol settings in its official docs. If you only use Tailscale, you do not need to open ports; look into Tailscale Serve for HTTPS forwarding."
@@ -735,10 +735,10 @@ LP.data.addArticles([
               tr: "Restic ile şifreli yedek ve geri yükleme provası",
               en: "Encrypted backup and restore drill with Restic"
             },
-            text: "sudo apt install restic\nexport RESTIC_PASSWORD=\"uzun-rastgele-bir-yedek-parolasi\"\nrestic -r /mnt/yedek/restic init\nrestic -r /mnt/yedek/restic backup /srv/docker /etc /home\nrestic -r /mnt/yedek/restic snapshots\nrestic -r /mnt/yedek/restic restore latest --target /tmp/geri-yukleme-testi",
+            text: "sudo apt install restic\nexport RESTIC_PASSWORD=\"long-random-backup-password\"\nrestic -r /mnt/backup/restic init\nrestic -r /mnt/backup/restic backup /srv/docker /etc /home\nrestic -r /mnt/backup/restic snapshots\nrestic -r /mnt/backup/restic restore latest --target /tmp/restore-test",
             note: {
-              tr: "/mnt/yedek, sunucudan ayrı fiziksel bir disk olmalıdır ve yedek bittikten sonra çıkarılabilir. RESTIC_PASSWORD'ü kabuk geçmişine yazmamak için parola dosyası kullanın (chmod 600) veya komut isteminde sorulmasını sağlayın; bu parolayı kaybederseniz yedeği açamazsınız. Gerçek yedeği almadan önce /srv/docker içindeki veritabanlarını durdurup dump alın ya da bakım penceresinde servisleri kısa süreli durdurun. Uzak kopya için restic'in SFTP, S3 veya rclone arka uçlarını kullanabilirsiniz; ayrıntılar resmî belgelerde.",
-              en: "/mnt/yedek should be a separate physical disk that you can unplug after the backup. To keep RESTIC_PASSWORD out of shell history, use a password file (chmod 600) or let restic prompt you; if you lose this password, the backup cannot be opened. Before the real backup, dump the databases under /srv/docker or briefly stop services during a maintenance window. For off-site copies, restic supports SFTP, S3, and rclone backends; see the official docs for details."
+              tr: "/mnt/backup, sunucudan ayrı fiziksel bir disk olmalıdır ve yedek bittikten sonra çıkarılabilir. RESTIC_PASSWORD'ü kabuk geçmişine yazmamak için parola dosyası kullanın (chmod 600) veya komut isteminde sorulmasını sağlayın; bu parolayı kaybederseniz yedeği açamazsınız. Gerçek yedeği almadan önce /srv/docker içindeki veritabanlarını durdurup dump alın ya da bakım penceresinde servisleri kısa süreli durdurun. Uzak kopya için restic'in SFTP, S3 veya rclone arka uçlarını kullanabilirsiniz; ayrıntılar resmî belgelerde.",
+              en: "/mnt/backup should be a separate physical disk that you can unplug after the backup. To keep RESTIC_PASSWORD out of shell history, use a password file (chmod 600) or let restic prompt you; if you lose this password, the backup cannot be opened. Before the real backup, dump the databases under /srv/docker or briefly stop services during a maintenance window. For off-site copies, restic supports SFTP, S3, and rclone backends; see the official docs for details."
             }
           },
           {
@@ -860,8 +860,8 @@ LP.data.addArticles([
             },
             text: "docker compose ps\ndocker stats --no-stream\ndf -h\nsudo du -sh /srv/docker/*\ndocker system df",
             note: {
-              tr: "Bu beş komut disk doluluğunu, konteyner sağlığını ve hangi servisin ne kadar kaynak kullandığını gösterir. Disk dolmaya başladıysa önce günlükleri ve kullanılmayan imajları kontrol edin; asla veri klasörlerini silerek yer açmaya çalışmayın. Yedeklerin de diskte yer kapladığını hatırlayın; /mnt/yedek ayrı bir diskte değilse 3-2-1 kuralı uygulanmıyor demektir.",
-              en: "These five commands show disk usage, container health, and how much each service consumes. If the disk is filling up, check logs and unused images first; never free space by deleting data folders. Remember that backups take space too; if /mnt/yedek is not on a separate disk, you are not applying the 3-2-1 rule."
+              tr: "Bu beş komut disk doluluğunu, konteyner sağlığını ve hangi servisin ne kadar kaynak kullandığını gösterir. Disk dolmaya başladıysa önce günlükleri ve kullanılmayan imajları kontrol edin; asla veri klasörlerini silerek yer açmaya çalışmayın. Yedeklerin de diskte yer kapladığını hatırlayın; /mnt/backup ayrı bir diskte değilse 3-2-1 kuralı uygulanmıyor demektir.",
+              en: "These five commands show disk usage, container health, and how much each service consumes. If the disk is filling up, check logs and unused images first; never free space by deleting data folders. Remember that backups take space too; if /mnt/backup is not on a separate disk, you are not applying the 3-2-1 rule."
             }
           },
           {

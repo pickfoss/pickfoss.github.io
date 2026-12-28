@@ -544,12 +544,6 @@ LP.ui = (function () {
         "</span>" +
         "</span>";
     }
-    if (article.category) {
-      badges +=
-        '<span class="badge badge-muted article-card-category">' +
-        esc(articleCategoryLabel(article.category)) +
-        "</span>";
-    }
     if (level) {
       badges += '<span class="badge">' + esc(level) + "</span>";
     }
@@ -585,6 +579,12 @@ LP.ui = (function () {
         "</div>"
       : "";
 
+    var categoryHtml = article.category
+      ? '<span class="badge badge-muted article-card-category">' +
+        esc(articleCategoryLabel(article.category)) +
+        "</span>"
+      : "";
+
     var sectionCount = articleSectionCount(article);
     var cta =
       options.cta ||
@@ -601,11 +601,14 @@ LP.ui = (function () {
       esc(article.category || "") +
       '">' +
       '<div class="article-card-top">' +
+      '<div class="article-card-id">' +
       '<span class="article-icon" data-tone="' +
       esc(article.tone || "teal") +
       '" aria-hidden="true">' +
       LP.icon(article.icon || "book-open") +
       "</span>" +
+      categoryHtml +
+      "</div>" +
       '<div class="article-card-badges">' +
       badges +
       "</div>" +
@@ -617,6 +620,7 @@ LP.ui = (function () {
       esc(summary) +
       "</p>" +
       highlightHtml +
+      '<div class="article-card-bottom">' +
       tagHtml +
       '<div class="article-card-foot">' +
       (sectionCount
@@ -629,6 +633,7 @@ LP.ui = (function () {
       esc(cta) +
       LP.icon("arrow-right") +
       "</span>" +
+      "</div>" +
       "</div>" +
       "</a>"
     );
