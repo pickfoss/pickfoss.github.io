@@ -3,4 +3,4 @@ Allow: /
 Disallow: /404.html
 Disallow: /*?q=
 
-Sitemap: https://pickfoss.github.io/sitemap.xml
+Sitemap: https://pickfoss.org/sitemap.xml

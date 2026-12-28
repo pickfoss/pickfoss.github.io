@@ -239,7 +239,7 @@ LP.pages.mobilechooser = (function () {
 
   function shareUrl() {
     var code = encodeAnswers(state.answers, state.marks);
-    var origin = "https://pickfoss.github.io";
+    var origin = "https://pickfoss.org";
     try {
       if (LP.config && LP.config.siteUrl) {
         origin = String(LP.config.siteUrl).replace(/\/+$/g, "");

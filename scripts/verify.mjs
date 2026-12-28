@@ -8,7 +8,7 @@ import { parse } from "node-html-parser";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
-const ORIGIN = "https://pickfoss.github.io";
+const ORIGIN = "https://pickfoss.org";
 
 const issues = [];
 const stats = { pages: 0, links: 0, assets: 0, schemas: 0, sitemapUrls: 0 };

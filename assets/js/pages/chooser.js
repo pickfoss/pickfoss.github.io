@@ -385,7 +385,7 @@ LP.pages.chooser = (function () {
     var answers = sanitizeAnswers(state.mode, state.answers);
     var marks = sanitizeMarks(state.mode, answers, state.marks);
     var code = encodeState(state.mode, answers, marks);
-    var origin = "https://pickfoss.github.io";
+    var origin = "https://pickfoss.org";
     try {
       if (LP.config && LP.config.siteUrl) origin = String(LP.config.siteUrl).replace(/\/+$/g, "");
     } catch (_) {}

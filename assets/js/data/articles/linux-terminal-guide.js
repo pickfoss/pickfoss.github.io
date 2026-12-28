@@ -763,7 +763,7 @@ LP.data.addArticles([
               tr: "Temel ağ kontrolleri",
               en: "Basic network checks"
             },
-            text: "ip -br a\nip route\nping -c 4 1.1.1.1\nping -c 4 example.com\nss -tulpn\ncurl -I https://pickfoss.github.io\ndig +short pickfoss.github.io",
+            text: "ip -br a\nip route\nping -c 4 1.1.1.1\nping -c 4 example.com\nss -tulpn\ncurl -I https://pickfoss.org\ndig +short pickfoss.org",
             note: {
               tr: "ip -br a arayüzleri özetler. ss -tulpn dinleyen TCP/UDP portlarını ve varsa süreçlerini gösterir. curl -I yalnızca HTTP başlıklarını ister; TLS sertifikası ve yanıt kodu hakkında hızlı fikir verir.",
               en: "ip -br a summarizes interfaces. ss -tulpn shows listening TCP/UDP ports and their processes where permitted. curl -I requests only HTTP headers and quickly reveals the status code and TLS details."

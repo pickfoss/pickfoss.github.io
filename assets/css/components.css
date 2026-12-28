@@ -7426,7 +7426,6 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-/* Article search and category filters */
 .articles-controls {
   display: grid;
   gap: 14px;
@@ -7471,9 +7470,6 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-/* ==========================================================================
-   Mobile & Custom ROMs section
-   ========================================================================== */
 
 .m-rom-logo {
   display: inline-flex;
@@ -7791,7 +7787,6 @@ input[type="search"]::-webkit-search-cancel-button {
   transform: translateX(2px);
 }
 
-/* Hub */
 .m-hub-hero {
   padding: 36px 0 8px;
 }
@@ -8401,7 +8396,6 @@ input[type="search"]::-webkit-search-cancel-button {
   margin-top: 16px;
 }
 
-/* ROM detail */
 .m-rom-hero {
   padding: 32px 0 0;
 }
@@ -8903,7 +8897,6 @@ input[type="search"]::-webkit-search-cancel-button {
   height: 16px;
 }
 
-/* Devices index */
 .m-device-controls {
   display: grid;
   gap: 14px;
@@ -9101,7 +9094,6 @@ input[type="search"]::-webkit-search-cancel-button {
   border-color: var(--accent);
 }
 
-/* Device detail */
 .m-device-hero {
   padding: 32px 0 0;
 }
@@ -9282,7 +9274,6 @@ input[type="search"]::-webkit-search-cancel-button {
   height: 13px;
 }
 
-/* Chooser */
 .m-chooser-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 310px;
@@ -9314,7 +9305,6 @@ input[type="search"]::-webkit-search-cancel-button {
   color: var(--danger);
 }
 
-/* Credits */
 .m-credits-body .content-block {
   margin-top: 22px;
 }
@@ -9671,7 +9661,6 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-/* Mobile apps & F-Droid */
 .m-app-icon {
   overflow: hidden;
   padding: 4px;
@@ -9863,7 +9852,6 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-/* Home hero scene */
 .hero-side {
   width: 100%;
   max-width: 500px;
