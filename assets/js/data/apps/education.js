@@ -2223,5 +2223,1412 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "fretboard",
+    "categoryId": "education",
+    "subcategoryId": "learning",
+    "name": "Fretboard",
+    "icon": "dev.bragefuglseth.Fretboard",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Fretboard",
+    "tags": [
+      "Education & Science",
+      "Öğrenme ve Çalışma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Gitar akorlarına bakın",
+      "en": "Look up guitar chords"
+    },
+    "description": {
+      "tr": "Bu akor nasıl çalınıyordu? Fretboard, gitar akorlarını adlarını yazarak veya etkileşimli bir gitar sapı üzerinde çizerek bulmanızı sağlar. Bir akor belirlediğinizde, değiştirmeyi deneyebilir, çalmanın daha çok yolunu görebilir ya da daha sonra kaydetmek için yer imlerine ekleyebilirsiniz. İster yeni başlayan ister ileri düzey bir gitarist olun, Fretboard’u en sevdiğiniz şarkıları pratik yapmak, öğrenmek ve ustalaşmak için kullanabilirsiniz! Fretboard, GNOME platformu için var olan harika yazılımları destekleyen bir girişim olan GNOME Circleʼın bir parçasıdır.",
+      "en": "How was that chord played, again? Fretboard lets you find guitar chords by typing their names or plotting them on an interactive guitar neck. When you have identified a chord, you can experiment with changing it, see more ways to play it, or bookmark it to save it for later. No matter if you are a beginner or an advanced guitarist, you can use Fretboard to practice, learn, and master your favorite songs! Fretboard is proudly part of GNOME Circle, an initiative that champions the great software that is available for the GNOME platform. For more information, visit the GNOME Circle website."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub dev.bragefuglseth.Fretboard",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/bragefuglseth/fretboard",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Fretboard uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.bragefuglseth.Fretboard",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update dev.bragefuglseth.Fretboard",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Fretboard from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.bragefuglseth.Fretboard",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update dev.bragefuglseth.Fretboard",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "hieroglyphic",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "Hieroglyphic",
+    "icon": "io.github.finefindus.Hieroglyphic",
+    "license": "GPL-3.0",
+    "url": "https://apps.gnome.org/Hieroglyphic/",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "LaTeX ve Typst simgelerini bul",
+      "en": "Find LaTeX and Typst symbols"
+    },
+    "description": {
+      "tr": "LaTeX ya da Typst ile çalışıyorsanız tüm simgelerin adlarını ezberlemenin zor olduğunu bilirsiniz. Hiyeroglif, 1000ʼden çok simge arasında çizim yaparak arama yapmanızı sağlar.",
+      "en": "If you work with LaTeX or Typst, you know it's difficult to memorize the names of all the symbols. Hieroglyphic allows you to search through over 1000 different symbols by sketching."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.finefindus.Hieroglyphic",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/FineFindus/Hieroglyphic/issues",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Hieroglyphic uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.finefindus.Hieroglyphic",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.finefindus.Hieroglyphic",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Hieroglyphic from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.finefindus.Hieroglyphic",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.finefindus.Hieroglyphic",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "length",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "Length",
+    "icon": "io.github.herve4m.Length",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/herve4m/length",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ekrandaki nesneleri ölç",
+      "en": "Measure objects on screen"
+    },
+    "description": {
+      "tr": "Ekrandaki mesafeleri ölçerek düzen ve grafik tasarlamanıza ve incelemenize yardımcı olan GNOME uygulaması. Length şu özellikleri içerir: Birim olarak piksel, santimetre, inç, pika, nokta veya yüzde Yatay veya dikey yönlendirme Soldan sağa veya sağdan sola yönlendirme Saydamlık seviyeleri İmleç konumunu izle",
+      "en": "GNOME application for measuring distances on screen to help you design and inspect layouts and graphics. Length includes the following features: Pixels, centimeters, inches, picas, points, or percentages as units Horizontal or vertical orientation Left-to-right or right-to-left orientation Transparency levels Track pointer position"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.herve4m.Length",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/herve4m/length",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Length uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.herve4m.Length",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.herve4m.Length",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Length from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.herve4m.Length",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.herve4m.Length",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "khushu",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "Khushu",
+    "icon": "io.github.sniper1720.khushu",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/sniper1720/khushu",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Linux için hepsi bir arada Müslüman uygulaması",
+      "en": "An all-in-one Muslim app for Linux"
+    },
+    "description": {
+      "tr": "Khushu, Linux masaüstü bilgisayarlar, tabletler ve akıllı telefonlar için hepsi bir arada bir Müslüman uygulamasıdır. Günlük ibadetinizi doğru namaz vakitleri, yerel ve kademeli ezkâr bildirimleri ve ayet ayet tilavet sunan özel Kur'an-ı Kerim okuyucusuyla tek bir uygulamada bir araya getirir. Çevrimdışı doğru namaz vakti hesaplama yöntemleri, yüksek enlemler ve kutup bölgeleri için önerilen tahmin yöntemlerini içerir.",
+      "en": "Khushu is your all-in-one Muslim app for Linux desktop, tablets, and smartphones. It centralizes your daily worship by providing accurate prayer times, native staggered Adkar notifications, and a dedicated Noble Quran reader with ayah-by-ayah recitation. Accurate offline prayer (Salah) calculation methods, including recommended high-latitude and polar estimation methods."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.sniper1720.khushu",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/sniper1720/khushu/issues",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Khushu uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.sniper1720.khushu",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.sniper1720.khushu",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Khushu from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.sniper1720.khushu",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.sniper1720.khushu",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "keypunch",
+    "categoryId": "education",
+    "subcategoryId": "learning",
+    "name": "Keypunch",
+    "icon": "no.bragefuglseth.Keypunch",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Keypunch",
+    "tags": [
+      "Education & Science",
+      "Öğrenme ve Çalışma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Yazma becerilerinizi geliştirin",
+      "en": "Practice your typing skills"
+    },
+    "description": {
+      "tr": "Klavye ile yazmak sayısal çağ için önemli bir beceri. Hızlı ve doğru yazmak sizin için önemli olan şeylere daha fazla vakit ayırmanızı sağlar. Keypunch, yazım alıştırması yapmanızı sağlar. Ardına anlık geri bildirim veren hızlı oturum ve var olan birçok dil seçeneği sayesinde biraz eğlenmenizi bile sağlar. Adanmışlık, doğru teknik ve biraz zaman ile hem düşüncelerinizi ve görüşlerinizi ekrana doğruca koyabilmenizi, hem de hızınızı önemli biçimde yükseltmeyi sağladığını göreceksiniz. Eğer halihazırda yazım yarışçısıysanız, yine de Keypunch’ın size sunacakları vardır.",
+      "en": "There is no doubt that typing on a keyboard is an essential skill in the digital age. Typing fast and accurately gives you more opportunities, more time for what matters to you, and a sense of self-accomplishment. Keypunch lets you practice typing. Thanks to fast-paced sessions with instant feedback afterwards and a plethora of available languages, you might even have a little fun doing so. With determination, proper technique and some time, you will observe a noticeable increase in both the speed and the accuracy of which your thoughts and ideas are put into words on the screen."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub no.bragefuglseth.Keypunch",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/bragefuglseth/keypunch",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Keypunch uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run no.bragefuglseth.Keypunch",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update no.bragefuglseth.Keypunch",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Keypunch from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run no.bragefuglseth.Keypunch",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update no.bragefuglseth.Keypunch",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-calculator",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "GNOME Calculator",
+    "icon": "org.gnome.Calculator",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Calculator",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Aritmetik, bilimsel ve finansal hesaplamalar gerçekleştirir",
+      "en": "Perform arithmetic, scientific or financial calculations"
+    },
+    "description": {
+      "tr": "Hesap Makinesi matematiksel denklemleri çözen bir uygulamadır. Başlangıçta yalnızca temel aritmetik işlemleri yapabileceğiniz basit hesap makinesi gibi görünse de Gelişmiş, Finansal ve Programlama kiplerine geçerek şaşırtıcı türlü yeteneklerini bulabilirsiniz. Gelişmiş hesap makinesi bir çok işlemi destekler, örneğin: logaritmalar, faktöriyeller, trigonometrik ve hiperbolik fonksiyonlar, modüler bölme, karmaşık sayılar, rastgele sayı üretimi ve asal çarpanlara ayırma.",
+      "en": "Calculator is an application that solves mathematical equations. Though it at first appears to be a simple calculator with only basic arithmetic operations, you can switch into Advanced, Financial, or Programming mode to find a surprising set of capabilities. The Advanced calculator supports many operations, including: logarithms, factorials, trigonometric and hyperbolic functions, modulus division, complex numbers, random number generation and prime factorization."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Calculator",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.gnome.org/users/gnome-calculator/stable/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Calculator uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Calculator",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Calculator",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Calculator from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Calculator",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Calculator",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "artikulate",
+    "categoryId": "education",
+    "subcategoryId": "learning",
+    "name": "Artikulate",
+    "icon": "org.kde.artikulate.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://edu.kde.org/artikulate/",
+    "tags": [
+      "Education & Science",
+      "Öğrenme ve Çalışma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Sesletim Eğiticisi",
+      "en": "Artikulate Pronunciation Trainer"
+    },
+    "description": {
+      "tr": "Artikulate yabancı dil öğrenmeye çalışanların sesletimlerini geliştirmelerine ve mükemmelleştirmelerine yardım eden bir sesletim eğiticisidir. Birçok eğitim dili için doğal konuşma kayıtlarını içeren dersler sağlar. Öğrenci kursları indirir, çalışacağı kategoriyi seçer ve kendi seslendirdiği ifadeleri kaydederek o dili ana dili olarak konuşanların kayıtlarıyla karşılaştırmaya başlar. Kendi sesletimini ayarlayarak ve yineleyerek öğrenci, becerilerini artırabilir.",
+      "en": "Artikulate is a pronunciation trainer that helps improving and perfecting a learner's pronunciation skills for a foreign language. It provides courses with native speaker recordings for several training languages. The learner downloads those courses, selects a category of phrases to train, then starts with recording her/his own voice when speaking the phrases and comparing the results to the native speaker's recordings by listening to both. By adjusting and repeating the own pronunciation, the learner can improve his/her skill."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.artikulate.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=artikulate",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Artikulate uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.artikulate.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.artikulate.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Artikulate from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.artikulate.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.artikulate.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cantor",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "Cantor",
+    "icon": "org.kde.cantor.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://cantor.kde.org/",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Matematik yazılımları için ön uç",
+      "en": "Frontend to mathematical software"
+    },
+    "description": {
+      "tr": "Cantor güçlü matematik ve istatistik paketleri için bir ön uçtur. Cantor onları KDE platformunda tümleştirir ve güzel, çalışma sayfası temelli bir grafik arayüz sağlar. K Cebir, Lua, Maxima, R, Sage, Octave, Python, Scilab ve Qalculate gibi ortamları destekler!",
+      "en": "Cantor is a front-end to powerful mathematics and statistics packages. Cantor integrates them into the KDE Platform and provides a nice, worksheet-based, graphical user interface. It supports environments for KAlgebra, Lua, Maxima, R, Sage, Octave, Python, Scilab, and Qalculate!"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.cantor.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=cantor",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Cantor uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.cantor.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.cantor.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Cantor from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.cantor.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.cantor.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gcompris-teachers",
+    "categoryId": "education",
+    "subcategoryId": "learning",
+    "name": "GCompris-teachers",
+    "icon": "org.kde.gcompris-teachers",
+    "license": "AGPL-3.0",
+    "url": "https://gcompris.net/",
+    "tags": [
+      "Education & Science",
+      "Öğrenme ve Çalışma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "GCompris öğretmen yardımcısı",
+      "en": "GCompris teachers companion"
+    },
+    "description": {
+      "tr": "GCompris-Teachers, öğretmenlerin GCompris’i sınıflarında daha etkili kullanmalarını sağlayan yardımcı bir uygulamadır. Bu özellik, öğretmenlerin özelleştirilmiş veri kümeleri oluşturmasına ve bazı etkinlikler için öğrencilerin sonuçlarını almasına olanak tanır.",
+      "en": "GCompris-teachers is a companion application for teachers to enhance their use of GCompris in their classroom. It allows teachers to create customized datasets and receive pupils results for some activities."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.gcompris-teachers",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=gcompris-teachers-handbook",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GCompris-teachers uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.gcompris-teachers",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.gcompris-teachers",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GCompris-teachers from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.gcompris-teachers",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.gcompris-teachers",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kalgebra",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "KAlgebra",
+    "icon": "org.kde.kalgebra",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/kalgebra",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Grafik Hesap Makinesi",
+      "en": "Graph Calculator"
+    },
+    "description": {
+      "tr": "K Cebir, grafik hesap makinenizin yerine geçebilecek bir uygulamadır. Sayısal, mantıksal, sembolik ve analiz özellikleriyle, uçbirim üzerinden matematiksel ifadeleri hesaplayabilir ve sonuçları 2B veya 3B olarak olarak grafik olarak çizdirebilirsiniz. K Cebir, Matematiksel İşaret Dili (MathML) üzerine yapılmıştır; ancak K Cebir kullanmak için MathML bilmek zorunda değilsiniz.",
+      "en": "KAlgebra is an application that can replace your graphing calculator. It has numerical, logical, symbolic, and analysis features that let you calculate mathematical expressions on the console and graphically plot the results in 2D or 3D. KAlgebra is rooted in the Mathematical Markup Language (MathML); however, one does not need to know MathML to use KAlgebra."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kalgebra",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kalgebra",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KAlgebra uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kalgebra",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kalgebra",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KAlgebra from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kalgebra",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kalgebra",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kalzium",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "Kalzium",
+    "icon": "org.kde.kalzium.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/kalzium",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Elementlerin periyodik tablosu",
+      "en": "Periodic Table of Elements"
+    },
+    "description": {
+      "tr": "Kalzium, elementlerin periyodik tablosunu gösteren bir programdır. Kalzium’u elementler hakkında bilgi aramak veya periyodik tablo hakkında gerçekleri öğrenmek için kullanabilirsiniz. Önemli verilerin (erime noktaları, elektron ilgisi, elektron negatifliği, elektron konfigürasyonu, yarıçaplar, kütle, iyonlaşma enerjisi gibi) genel bir görünümünü, izotop tablosunu ve periyodik tablonun farklı renkli görünümlerini (farklı blokların ayrılması, yıl simülatörü, sıcaklık simülatörü) sağlar.",
+      "en": "Kalzium is a program that shows you the Periodic Table of Elements. You can use Kalzium to search for information about the elements or to learn facts about the periodic table. It provides an overview of the important data (like melting points, electron affinity, electron negativity, electron configuration, radii, mass, ionisation energy), an isotope table, and different colored views of the periodic table (separation of the different blocks, year simulator, temperature simulator)."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kalzium.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kalzium",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kalzium uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kalzium.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kalzium.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kalzium from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kalzium.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kalzium.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kbruch",
+    "categoryId": "education",
+    "subcategoryId": "learning",
+    "name": "KBruch",
+    "icon": "org.kde.kbruch.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://edu.kde.org/kbruch/",
+    "tags": [
+      "Education & Science",
+      "Öğrenme ve Çalışma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Kesir Alıştırmaları Yap",
+      "en": "Exercise Fractions"
+    },
+    "description": {
+      "tr": "KBruch kesir ve ondalık sayılarla alıştırma yapabileceğiniz küçük bir programdır. Bu amaçla çeşitli alıştırmalar sunulmuştur. Program kullanıcı girdisini alır ve geri dönüşler yapar. Özellikleri: Aritmetik alıştırma — bu alıştırmada verilen bir kesir görevini çözmeniz gerekir. Payı ve paydayı girmeniz gerekir. Bu ana alıştırmadır. Karşılaştırma alıştırması — bu alıştırmada verilen 2 kesrin boyutlarını >, < veya = ifadeleriyle karşılaştırırsınız. Dönüşüm alıştırması — bu alıştırmada verilen bir sayıyı kesre dönüştürmeniz gerekir.",
+      "en": "KBruch is a small program to practice calculating with fractions and percentages. Different exercises are provided for this purpose and you can use the learning mode to practice with fractions. The program checks the user's input and gives feedback. Features: Arithmetic exercise - in this exercise you have to solve a given fraction task. You have to enter the numerator and the denominator. This is the main exercise. Comparison exercise - in this exercise you have to compare the size of 2 given fractions, using the symbols >, < or =."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kbruch.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kbruch",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KBruch uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kbruch.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kbruch.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KBruch from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kbruch.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kbruch.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kcalc",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "KCalc",
+    "icon": "org.kde.kcalc.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/kcalc",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Bilimsel hesap makinesi",
+      "en": "Scientific calculator"
+    },
+    "description": {
+      "tr": "KCalc, bilimsel bir hesap makinesinden bekleyebileceğiniz her şeye sahiptir. Ayrıca: Trigonometrik işlevler, mantık işlemleri ve istatistiksel hesaplamalar Bir önceki hesaplama sonuçlarını size anımsatan kullanıcı dostu bir sonuçlar rafı Hesaplama kesinliği kullanıcı tarafından tanımlanabilir Görüntü, sayıların kesimine ve yapıştırmasına izin verir Görüntü renkleri ve yazıtipleri yapılandırılabilir, böylelikle kullanılabilirliğe katkıda bulunur Düğme bağıntılarının kullanımı, bir işaret aygıtı olmadan rahatça kullanıma olanak verir",
+      "en": "KCalc has everything you would expect from a scientific calculator, plus: Trigonometric functions, logic operations and statistical calculations A results stack which enables convenient recall of previous calculation results Precision is user-definable The display allows cut and paste of numbers The display colors and font are configurable, aiding usability The use of key-bindings make it easy to use without a pointing device"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kcalc.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kcalc",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KCalc uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kcalc.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kcalc.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KCalc from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kcalc.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kcalc.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kig",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "Kig",
+    "icon": "org.kde.kig.desktop",
+    "license": "GPL-2.0-or-later",
+    "url": "https://edu.kde.org/kig/",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Etkileşimli Geometri",
+      "en": "Interactive Geometry"
+    },
+    "description": {
+      "tr": "Kig, geometriyi öğrenmek ve öğretmek için etkileşimli bir matematik yazılımıdır. Matematiksel şekilleri ve bilgisayarda kullanılan konseptleri keşfetmenize olanak tanır, ayrıca matematiksel şekilleri için bir çizim aracı sağlar. Nokta, vektör, çizgi ve poligonlar ile yapılar yapılabilir ve tüm ögeler fare yardımı ile çizilebilirler. Kig, öğretmen ve öğrencilere bazı varsayımlar yaparak, geometrik kuramların nasıl sağlandığını anlatmaya yardımcı olur.",
+      "en": "Kig is an interactive mathematics software for learning and teaching geometry. It allows to explore mathematical figures and concepts using the computer and also can serve as a drawing tool for mathematical figures. Constructions can be made with points, vectors, lines, and polygons and all elements can be modified directly by using the mouse. Kig helps teachers and students to make conjectures and to understand how to prove geometric theorems."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kig.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kig",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kig uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kig.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kig.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kig from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kig.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kig.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "klettres",
+    "categoryId": "education",
+    "subcategoryId": "learning",
+    "name": "KLettres",
+    "icon": "org.kde.klettres.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/klettres",
+    "tags": [
+      "Education & Science",
+      "Öğrenme ve Çalışma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Abece Öğreticisi",
+      "en": "Learn The Alphabet"
+    },
+    "description": {
+      "tr": "K Harfler, kullanıcının yeni bir dilde alfabeyi öğrenmesine ve ardından basit heceleri okumayı öğrenmesine yardımcı olmak için özel olarak tasarlanmış bir uygulamadır. Kullanıcı, iki buçuk yaşında küçük bir çocuk veya bir yabancı dilin temellerini öğrenmek isteyen bir yetişkin olabilir.",
+      "en": "KLettres is an application specially designed to help the user to learn an alphabet in a new language and then to learn to read simple syllables. The user can be a young child aged from two and a half or an adult that wants to learn the basics of a foreign language. There are currently 25 languages available: Arabian, Brazilian Portuguese, Czech, Danish, Dutch, British English, US English, Phonics English, French, German, Hebrew, Hungarian, Italian, Kannada, Low Saxon, Malayalam, Norwegian Bokmål, Punjabi, Luganda, Romanized Hindi, Russian, Spanish, Slovak, Telugu and Ukrainian."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.klettres.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=klettres",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KLettres uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.klettres.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.klettres.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KLettres from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.klettres.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.klettres.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kmplot",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "KmPlot",
+    "icon": "org.kde.kmplot.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://edu.kde.org/kmplot/",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Matematiksel İşlev Çizicisi",
+      "en": "Mathematical Function Plotter"
+    },
+    "description": {
+      "tr": "Kmplot; işlevlerin, integrallerinin veya türevlerinin grafiklerini çizen bir programdır. Grafikler renklendirilebilir ve görünüm oldukça yapılandırılabilir, ölçeklenebilir ve yakınlaştırılabilir. Program, güçlü bir matematiksel ayrıştırıcı, farklı çizim türleri (Kartezyen, Parametrik, Polar, Örtük, Diferansiyel) içerir ve bir işlevin en yüksek/en düşük değerini bulmak için temel matematiksel araçlar sağlar. Parametreli işlevler, değişken parametrenin bir sürgüyle ayarlanmasıyla görselleştirilebilir. Grafikler biteşlem biçimde (BMP, PNG) dışa aktarılabilir ve bastırılabilir.",
+      "en": "KmPlot is a program to plot graphs of functions, their integrals or derivatives. The graphs can be colorized and the view is highly configurable, is scalable, and can be zoomed. The program features a powerful mathematical parser, different plot types (cartesian, parametric, polar, implicit, differential), and provides simple mathematical tools like for finding maximum/minimum of a function. Parametrized functions can be visualized by adjusting the variable parameter via a slider. Plots can be exported as bitmap format pictures (BMP, PNG) and can be printed."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kmplot.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kmplot",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KmPlot uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kmplot.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kmplot.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KmPlot from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kmplot.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kmplot.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "wordquiz",
+    "categoryId": "education",
+    "subcategoryId": "learning",
+    "name": "WordQuiz",
+    "icon": "org.kde.kwordquiz.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/kwordquiz",
+    "tags": [
+      "Education & Science",
+      "Öğrenme ve Çalışma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Bilgi kartı çalıştırıcısı",
+      "en": "Flash card trainer"
+    },
+    "description": {
+      "tr": "KWordQuiz, genel amaçlı bir bilgi kartı çalıştırma programıdır. Söz dağarcığı genişletmek veya başka birçok konu için kullanılabilir. Bir düzenleyici ve beş farklı bilgi kartı sınav kipi içerir. KVTML dosya biçimini kullanır ve katkı verilmiş dosyalar uygulama içinden indirilebilir.",
+      "en": "KWordQuiz is a general purpose flash card program. It can be used for vocabulary learning and many other subjects. It provides an editor and five different flashcard quiz modes. It uses the KVTML file format and contributed files can be downloaded from within the application."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kwordquiz.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kwordquiz",
+    "usage": {
+      "tr": {
+        "steps": [
+          "WordQuiz uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kwordquiz.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kwordquiz.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch WordQuiz from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kwordquiz.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kwordquiz.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "minuet",
+    "categoryId": "education",
+    "subcategoryId": "learning",
+    "name": "Minuet",
+    "icon": "org.kde.minuet.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://minuet.kde.org",
+    "tags": [
+      "Education & Science",
+      "Öğrenme ve Çalışma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Müzik eğitimi yazılımı",
+      "en": "Music education software"
+    },
+    "description": {
+      "tr": "Minuet, müzik eğitimi için bir uygulamadır. Aralıklar, akorlar, gamlar ve daha fazlasıyla ilgili bir dizi kulak eğitimi alıştırması içerir.",
+      "en": "Minuet is an application for music education. It features a set of ear training exercises regarding intervals, chords, scales, and more."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.minuet.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=minuet",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Minuet uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.minuet.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.minuet.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Minuet from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.minuet.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.minuet.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "rocs",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "Rocs",
+    "icon": "org.kde.rocs.desktop",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/rocs",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Rocs Grafik Kuramı",
+      "en": "Rocs Graph Theory"
+    },
+    "description": {
+      "tr": "Rocs, grafik algoritmalarının tasarımı ve çözümlemesi için geliştirilmiş bir Grafik Kuramı tümleşik geliştirme ortamıdır. Grafikleri yaratmak için kolay kullanımlı bir görsel düzenleyicisi, algoritmaları çalıştırmak için bir betik işletkesi, benzetim ve deneyler içinse birçok yardımcı araç sunar. Algoritmalar, JavaScript olarak belirtilirler.",
+      "en": "Rocs is a Graph Theory IDE for designing and analyzing graph algorithms. It provides an easy to use visual editor for creating graphs, a scripting engine to execute algorithms, and several helper tools for simulations and experiments. Algorithms are specified in JavaScript."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.rocs.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=rocs",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Rocs uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.rocs.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.rocs.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Rocs from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.rocs.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.rocs.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "graphs",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "Graphs",
+    "icon": "se.sjoerd.Graphs",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Graphs/",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Veri çiz ve değiştir",
+      "en": "Plot and manipulate data"
+    },
+    "description": {
+      "tr": "Graphs, verinizi kolayca çizmenizi ve düzenlemenizi sağlayan basit ve güçlü araçtır. Birçok dosya türünden içeri yeni veri aktarılabilir ya da denklemle oluşturulabilir. Tüm veri; veri seçme, kesme, çevirme, çarpma, ortalama ve yumuşatma gibi türlü işlemlerle düzenlenebilir, ayrıca veri üzerinde herhangi bir özel dönüşüm uygulanabilir. Ayrıca, Graphs içe aktarılan veri üzerinde eğri sığdırmayı destekler ve grafiklerin biçemi için kapsamlı özelleştirme seçenekleri sunar. Biçem sayfalarını beğeninize göre ayarlayabilir ve kişiselleştirebilirsiniz. Graphs hem çizim hem de veri düzenlemek için eksiksiz seçimdir.",
+      "en": "Graphs is a simple, yet powerful tool that allows you to plot and manipulate your data with ease. New data can be imported from a wide variety of filetypes, or generated by equation. All data can be manipulated using a variety of operations such as the ability to select, cut, translate, multiply, center and smoothen data, as well as apply any custom transformations on the data. Moreover, Graphs supports curve fitting on imported data and offers extensive customization options for the style of the plots. You can fine-tune and personalize stylesheets to your liking."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub se.sjoerd.Graphs",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.gnome.org/graphs/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Graphs uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run se.sjoerd.Graphs",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update se.sjoerd.Graphs",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Graphs from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run se.sjoerd.Graphs",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update se.sjoerd.Graphs",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ikooskar",
+    "categoryId": "education",
+    "subcategoryId": "science",
+    "name": "ikoOSKAR",
+    "icon": "tr.com.ikooskar.ikoOSKAR",
+    "license": "GPL-3.0-or-later",
+    "url": "https://ikooskar.com.tr",
+    "tags": [
+      "Education & Science",
+      "Bilim ve Matematik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Liseler için Kelebek Karma Programı",
+      "en": "Random Seating Schemes for Exams"
+    },
+    "description": {
+      "tr": "ikoOSKAR (iko Ortak Sınav Karma Sistemi) ile ortaöğretimde sınıf geçme yönetmeliğine uygun olarak öğrenci sınav düzenleri oluşturun! ikoOSKAR, Linux'ta çalışan ilk ve tek kelebek karma programıdır. ikoOSKAR ile; Aynı sınıf düzeyindeki öğrencilerin mümkün olan en uzak yerlere oturtulduğu sınav düzenleri oluşturun. Her derslik / sınav salonu için oturma planları oluşturun. Her sınıftaki öğrencilerin derslik ve sıra numarasının yazılı olduğu sınıf karma listeleri oluşturun. Sınavlarda öğrencilerin kopya çekmesini önleyin. Öğrenci verilerini kolaylıkla düzenleyin. Her bir sınıf ve şubeyi ayrı ayrı düzenleyin.",
+      "en": "ikoOSKAR (short for iko Ortak Sınav Karma Sistemi) allows you to easily generate and manage randomized student seating schemes for exams. This program is especially targeted for Turkish high schools and only available in Turkish language. With ikoOSKAR you can: Create student placement schemes with minimum same-grade student interaction. Get placement schemes for each classroom / exam hall. Create the list of students' exam places (the classroom / exam hall and the desk number) for each class / section, respectively. Prevent students from cheating in exams. Easily manage the student database."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub tr.com.ikooskar.ikoOSKAR",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/ikolomiko/ikooskar-qt",
+    "usage": {
+      "tr": {
+        "steps": [
+          "ikoOSKAR uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run tr.com.ikooskar.ikoOSKAR",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update tr.com.ikooskar.ikoOSKAR",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch ikoOSKAR from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run tr.com.ikooskar.ikoOSKAR",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update tr.com.ikooskar.ikoOSKAR",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);

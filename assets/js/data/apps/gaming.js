@@ -3055,5 +3055,72 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "protonplus",
+    "categoryId": "gaming",
+    "subcategoryId": "launchers-compat",
+    "name": "ProtonPlus",
+    "icon": "com.vysp3r.ProtonPlus",
+    "license": "GPL-3.0-or-later",
+    "url": "https://protonplus.vysp3r.com/",
+    "tags": [
+      "Oyun ve Öykünme",
+      "Başlatıcılar ve Uyumluluk",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Proton ve Wine uyumluluk araçlarını yönetmek için grafiksel araç.",
+      "en": "Manage compatibility tools"
+    },
+    "description": {
+      "tr": "Proton ve Wine uyumluluk araçlarını yönetmek için grafiksel araç. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Install and update compatibility tools for Steam and other Linux game launchers. Browse installed games, launch them with their saved settings, and preview Steam launch options before applying them. Browse Proton, Wine, DXVK, VKD3D, and related tools by category, including preview builds for selected tools Manage tools for Steam, Faugus Launcher, Lutris, Heroic Games Launcher, Bottles, and WineZGUI Manage Proton builds and game profiles for Proton-Autogen Edit compatibility tools and launch options for one or more Steam games Launch games and open their folders in Lutris, Faugus Launcher, Heroic Games Launcher,..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.vysp3r.ProtonPlus",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/Vysp3r/ProtonPlus/tree/main/docs",
+    "usage": {
+      "tr": {
+        "steps": [
+          "ProtonPlus uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.vysp3r.ProtonPlus",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.vysp3r.ProtonPlus",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch ProtonPlus from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.vysp3r.ProtonPlus",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.vysp3r.ProtonPlus",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);

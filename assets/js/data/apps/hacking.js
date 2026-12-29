@@ -2163,5 +2163,139 @@ window.LP.data.addApps([
         "tips": []
       }
     }
+  },
+  {
+    "id": "ghidra",
+    "categoryId": "hacking",
+    "subcategoryId": "forensics",
+    "name": "Ghidra",
+    "icon": "org.ghidra_sre.Ghidra",
+    "license": "Apache-2.0",
+    "url": "https://ghidra-sre.org/",
+    "tags": [
+      "Hacking & Pentest",
+      "Adli Analiz ve Tersine Mühendislik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "NSA tarafından geliştirilen açık kaynak tersine mühendislik ve ikili analiz paketi.",
+      "en": "Ghidra Reverse Engineering Suite"
+    },
+    "description": {
+      "tr": "NSA tarafından geliştirilen açık kaynak tersine mühendislik ve ikili analiz paketi. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Ghidra is a software reverse engineering (SRE) framework. This framework includes a suite of full-featured, high-end software analysis tools that enable users to analyze compiled code. Capabilities include disassembly, assembly, decompilation, graphing, and scripting, along with hundreds of other features. Ghidra supports a wide variety of processor instruction sets and executable formats and can be run in both user-interactive and automated modes. Users may also develop their own Ghidra plug-in components and/or scripts using Java or Python."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.ghidra_sre.Ghidra",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://htmlpreview.github.io/?https://github.com/NationalSecurityAgency/ghidra/blob/stable/GhidraDocs/CheatSheet.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Ghidra uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.ghidra_sre.Ghidra",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.ghidra_sre.Ghidra",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Ghidra from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.ghidra_sre.Ghidra",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.ghidra_sre.Ghidra",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cutter",
+    "categoryId": "hacking",
+    "subcategoryId": "forensics",
+    "name": "Cutter",
+    "icon": "re.rizin.cutter",
+    "license": "GPL-3.0",
+    "url": "https://cutter.re/",
+    "tags": [
+      "Hacking & Pentest",
+      "Adli Analiz ve Tersine Mühendislik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "radare2 tabanlı, açık kaynak tersine mühendislik ve ikili analiz arayüzü.",
+      "en": "Free and Open Source Reverse Engineering Platform powered by Rizin and Qt"
+    },
+    "description": {
+      "tr": "radare2 tabanlı, açık kaynak tersine mühendislik ve ikili analiz arayüzü. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Cutter is a free and open-source GUI for Rizin. Willing to create an advanced, customizable and free reverse engineering framework."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub re.rizin.cutter",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://cutter.re/docs",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Cutter uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run re.rizin.cutter",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update re.rizin.cutter",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Cutter from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run re.rizin.cutter",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update re.rizin.cutter",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);

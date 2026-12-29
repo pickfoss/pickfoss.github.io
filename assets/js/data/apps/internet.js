@@ -3227,5 +3227,2149 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "dialect",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Dialect",
+    "icon": "app.drey.Dialect",
+    "license": "GPL-3.0-or-later",
+    "url": "https://dialectapp.org/",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Diller arasında çevir",
+      "en": "Translate between languages"
+    },
+    "description": {
+      "tr": "GNOME için çeviri uygulaması. Özellikler: Google Translate tabanlı çeviri LibreTranslate API tabanlı çeviri, herhangi bir çevrim içi örneği kullanmanıza izin verir Lingva Translate API tabanlı çeviri Bing tabanlı çeviri Yandex tabanlı çeviri DeepL tabanlı çeviri Metinden sese Çeviri geçmişi Otomatik dil algılama Pano düğmeleri",
+      "en": "A translation app for GNOME. Features: Translation based on Google Translate Translation based on the LibreTranslate API, allowing you to use any public instance Translation based on Lingva Translate API Translation based on Bing Translation based on Yandex Translation based on DeepL Text to speech Translation history Automatic language detection Clipboard buttons"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub app.drey.Dialect",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/dialect-app/dialect/discussions/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Dialect uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run app.drey.Dialect",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update app.drey.Dialect",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Dialect from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run app.drey.Dialect",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update app.drey.Dialect",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "wike",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Wike",
+    "icon": "com.github.hugolabe.Wike",
+    "license": "GPL-3.0-or-later",
+    "url": "https://hugolabe.github.io/Wike/",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Wikipedia makalelerini arayın ve okuyun",
+      "en": "Search and read Wikipedia articles"
+    },
+    "description": {
+      "tr": "Wike, GNOME Masaüstü için Wikipedia okuyucusudur. Çevrimiçi ansiklopedinin tüm içeriğine, makalelerin daha basit ve dikkat dağıtıcı olmayan görünümü ile yerel uygulama ile erişimeyi sağlar. 300ʼden fazla dili destekler ve masaüstü aramalarıyla tümleşik olarak herhangi bir içeriği bulmayı kolaylaştıran öneriler sunar. Diğer özellikler şunlardır: birden fazla liste içeren yer imleri, makale içindekiler tablosu, tarih, metin aramaları ve çok daha fazlası...",
+      "en": "Wike is a Wikipedia reader for the GNOME Desktop. Provides access to all the content of this online encyclopedia in a native application, with a simpler and distraction-free view of articles. It supports more than 300 languages and integrates with desktop searches, providing suggestions that make it easier to find any content. Other features are: bookmarks with multiple lists, article table of contents, history, text searches and much more…"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.hugolabe.Wike",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/hugolabe/Wike",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Wike uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.hugolabe.Wike",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.hugolabe.Wike",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Wike from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.hugolabe.Wike",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.hugolabe.Wike",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "comic-sticks",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Comic Sticks",
+    "icon": "com.github.rkoesters.xkcd-gtk",
+    "license": "GPL-3.0+",
+    "url": "https://github.com/rkoesters/xkcd-gtk",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "xkcd'yi okuyun: aşk, iğneleme, matematik ve dil ile ilgi bir web çizgi romanı",
+      "en": "Read xkcd: a webcomic of romance, sarcasm, math, and language"
+    },
+    "description": {
+      "tr": "Karikatürler, hızlı çizgi roman arama, çevrimdışı çalışma ve sezgisel klavye kısayollarıyla xkcd karikatürlerini masaüstünüze getirir. Özellikler: Karikatür ara Yer imleriyle karikatürleri takip edin Karikatürleri daha sonra çevrimdışı görüntülemek için önbelleğe al Gece geç saatlerde okumak için koyu kip Karikatür üst verisini görüntüle",
+      "en": "Comic Sticks brings xkcd comics to your desktop with quick comic searching, offline browsing, and intuitive keyboard shortcuts. Features: Search for comics Keep track of comics with bookmarks Cache comics for later offline viewing Dark mode for late night reading View comic metadata Quickly access comic explainations via explainxkcd.com"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.rkoesters.xkcd-gtk",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/rkoesters/xkcd-gtk",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Comic Sticks uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.rkoesters.xkcd-gtk",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.rkoesters.xkcd-gtk",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Comic Sticks from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.rkoesters.xkcd-gtk",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.rkoesters.xkcd-gtk",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "video-downloader",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Video Downloader",
+    "icon": "com.github.unrud.VideoDownloader",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/Unrud/video-downloader",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "İnternet sitelerinden video indirin",
+      "en": "Download web videos"
+    },
+    "description": {
+      "tr": "Kullanımı kolay bir arayüz ile web sitelerinden video indirin. Aşağıdaki özellikleri sağlar: Videoları MP3'e dönüştür Parola korumalı ve özel videoları destekler Tek videoları veya tüm çalma listelerini indirin Kalite taleplerinize göre kendiliğinden video biçimi seçer yt-dlp temelli.",
+      "en": "Download videos from websites with an easy-to-use interface. Provides the following features: Convert videos to MP3 Supports password-protected and private videos Download single videos or whole playlists Automatically selects a video format based on your quality demands Based on yt-dlp."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.unrud.VideoDownloader",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/Unrud/video-downloader",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Video Downloader uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.unrud.VideoDownloader",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.unrud.VideoDownloader",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Video Downloader from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.unrud.VideoDownloader",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.unrud.VideoDownloader",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "flare",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Flare",
+    "icon": "de.schmidhuberj.Flare",
+    "license": "AGPL-3.0",
+    "url": "https://mobile.schmidhuberj.de/flare",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Signal üstünden arkadaşlarınla sohbet et",
+      "en": "Chat with your friends on Signal"
+    },
+    "description": {
+      "tr": "Flare, Signal için resmi olmayan bir uygulamadır. Geliştirme aşamasındadır ve resmi Signal uygulamalarının sahip olduğu tüm özellikleri içermemektedir. Daha çok bilgiyi özellik yol haritasında bulabilirsiniz. Lütfen bu uygulamayı kullanmanın, resmi Signal uygulamalarını kullanmaya kıyasla güvenliğinizi muhtemelen daha da kötüleştireceğini unutmayın. Hassas verileri işlerken dikkatli kullanın. Güvenlik hakkında daha fazla bilgi için projenin README dosyasına bakın.",
+      "en": "Flare is an unofficial app for Signal. It is still in development and doesn't include all the features that the official Signal apps do. More information can be found on its feature roadmap. Please note that using this application will probably worsen your security compared to using official Signal applications. Use with care when handling sensitive data. Look at the projects README for more information about security."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub de.schmidhuberj.Flare",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.com/schmiddi-on-mobile/flare",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Flare uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.schmidhuberj.Flare",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update de.schmidhuberj.Flare",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Flare from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.schmidhuberj.Flare",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update de.schmidhuberj.Flare",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tuba",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Tuba",
+    "icon": "dev.geopjr.Tuba",
+    "license": "GPL-3.0-only",
+    "url": "https://tuba.geopjr.dev/",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Fediverseʼe Göz Atın",
+      "en": "Browse the Fediverse"
+    },
+    "description": {
+      "tr": "GNOME için Tuba ile federe sosyal ağı keşfedin. Mastodon, GoToSocial, Akkoma ve benzeri popüler Fediverse platformlarını destekleyerek en sevdiğiniz topluluklara, ailenize ve arkadaşlarınıza bağlı kalın! Fediverse, kullanıcıların farklı ağlar ve sunucular arasında iletişim kurmasına ve içerik paylaşmasını sağlayan, birbirine bağlı birden fazla platform ve topluluktan oluşan merkezi olmayan bir sosyal ağdır. Kullanıcı gizliliğini ve veri sahipliğini teşvik eder ve merkezi sosyal medya platformlarına bir alternatif sunar.",
+      "en": "Explore the federated social web with Tuba for GNOME. Stay connected to your favorite communities, family and friends with support for popular Fediverse platforms like Mastodon, GoToSocial, Akkoma & more! The Fediverse is a decentralized social network that consists of multiple interconnected platforms and communities, allowing users to communicate and share content across different networks and servers. It promotes user privacy and data ownership, and offers an alternative to centralized social media platforms."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub dev.geopjr.Tuba",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://matrix.to/#/#tuba:gnome.org",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Tuba uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.geopjr.Tuba",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update dev.geopjr.Tuba",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Tuba from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.geopjr.Tuba",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update dev.geopjr.Tuba",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mimick",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Mimick",
+    "icon": "dev.nicx.mimick",
+    "license": "GPL-3.0-or-later",
+    "url": "https://mimick.nicx.dev",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Fotoğraflarınızı yedekleyin ve göz atın",
+      "en": "Back up and browse your photos"
+    },
+    "description": {
+      "tr": "Mimick, kendi sunucunuzda barındırılan Immich sunucuları için yerel bir Linux masaüstü istemcisidir. Arka planda klasörlerinizi izler ve fotoğraf ile videoları sunucunuzla otomatik olarak eşzamanlar. Klasör başına eşzamanlama yöntemleri: yalnızca yükleme, yalnızca indirme veya isteğe bağlı silme yansıtmalı tam çift yönlü eşzamanlama. Zaman tünelinize göz atmak, albümleri yönetmek ve Akıllı Arama, OCR ve üst veri süzgeçleriyle arama yapmak için yerleşik Kitaplık Görünümü. Güvenilir aktarımlar için SHA-1 tekilleştirme, paralel yükleme iş parçacıkları ve çevrim dışı yeniden deneme kuyruğu.",
+      "en": "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server. Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring. Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters. SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers. Environment-aware: automatically pauses on battery or metered connections."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub dev.nicx.mimick",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/nicx17/mimick/wiki",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Mimick uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.nicx.mimick",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update dev.nicx.mimick",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Mimick from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.nicx.mimick",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update dev.nicx.mimick",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dino",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Dino",
+    "icon": "im.dino.Dino",
+    "license": "GPL-3.0+",
+    "url": "https://dino.im",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Modern XMPP Sohbet İstemcisi",
+      "en": "Modern XMPP chat client"
+    },
+    "description": {
+      "tr": "Dino masaüstü bilgisayarlar için modern, açık kaynaklı bir sohbet uygulamasıdır. Gizlilik hassasiyetinizi göz önünde bulundurarak temiz ve güvenilir bir Jabber/XMPP deneyimi sunmaya odaklanır. OMEMO ve OpenPGP ile baştan sona şifreleme destekler ve \"okundu\" bilgisi, \"yazıyor...\" bildirimi gibi gizlilikle alakalı özelliklerin ayarlanabilmesini sağlar. Dino sunucudan konuşma geçmişini sunucudan çeker ve diğer cihazlara senkronize eder.",
+      "en": "Dino is a modern open-source chat client for the desktop. It focuses on providing a clean and reliable Jabber/XMPP experience while having your privacy in mind. It supports end-to-end encryption with OMEMO and OpenPGP and allows configuring privacy-related features such as read receipts and typing notifications. Dino fetches history from the server and synchronizes messages with other devices."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub im.dino.Dino",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/dino/dino",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Dino uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run im.dino.Dino",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update im.dino.Dino",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Dino from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run im.dino.Dino",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update im.dino.Dino",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kaidan",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Kaidan",
+    "icon": "im.kaidan.kaidan",
+    "license": "GPL-3.0+",
+    "url": "https://kaidan.im",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Her aygıt için çağdaş sohbet uygulaması",
+      "en": "Modern chat app for every device"
+    },
+    "description": {
+      "tr": "Kaidan, her tür aygıt için kullanıcı dostu ve çağdaş teknolojilerle yaratılmış bir sohbet uygulamasıdır. Açık bir sohbet protokolü olan XMPP’yi (Jabber) kullanır. Diğer sohbet uygulamalarının aksine, belirli bir hizmet sağlayıcıya bağlı kalmazsınız. Kaidan henüz kimi temel özellikleri desteklemez ve kararlılık sorunları olabilir. Ancak onu iyileştirmek için elimizden gelenin en iyisini yapıyoruz!",
+      "en": "Kaidan is a user-friendly and modern chat app for every device. It uses the open communication protocol XMPP (Jabber). Unlike other chat apps, you are not dependent on one specific service provider. Kaidan does not have all basic features yet and has still some stability issues. But we do our best to improve it!"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub im.kaidan.kaidan",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/network/kaidan/-/wikis/home",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kaidan uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run im.kaidan.kaidan",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update im.kaidan.kaidan",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kaidan from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run im.kaidan.kaidan",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update im.kaidan.kaidan",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "komikku",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Komikku",
+    "icon": "info.febvre.Komikku",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Komikku/",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Manga & çizgi romanları keşfet ve oku",
+      "en": "Discover and read manga & comics"
+    },
+    "description": {
+      "tr": "Basit, zarif ve uyarlanabilir arayüzü ile bu okuyucu, serilerinizi kolaylıkla aramanızı, sıralamanızı ve okumanızı sağlar. Komikkuʼyu neden seveceksiniz? Düzinelerce sunucudan çevrim içi ve çevrim dışı okuma Yerel olarak depolanan seriler için destek (CBZ/CBR/CBT, EPUB ve PDF formatlarında) Sağdan Sola, Soldan Sağa, Dikey ve Webtoon okuma kipleri Çeşitli gezinti türlerini destekler: klavye ok tuşları, fare tıklaması veya dokunma yoluyla sağ ve sol gezinme düzeni (dokunmatik yüzey/dokunmatik ekran), fare tekerleği, 2 parmakla kaydırma hareketi (dokunmatik yüzey), kaydırma hareketi (dokunmatik ekran) Kitaplığınızı...",
+      "en": "With its simple, elegant and adaptive interface, this reader lets you search, sort and read your series with ease. Why you will love Komikku? Online and offline reading from dozens of servers Support for locally stored series (in CBZ/CBR/CBT, EPUB and PDF formats) RTL, LTR, Vertical and Webtoon reading modes Double page view Support several types of navigation: keyboard arrow keys, right and left navigation layout via mouse click or tapping (touchpad/touch screen), mouse wheel, 2-fingers swipe gesture (touchpad), swipe gesture (touch screen) Categories to organize your library OCR Translator Automatic tracking..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub info.febvre.Komikku",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://codeberg.org/valos/Komikku",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Komikku uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run info.febvre.Komikku",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update info.febvre.Komikku",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Komikku from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run info.febvre.Komikku",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update info.febvre.Komikku",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "aerion",
+    "categoryId": "internet",
+    "subcategoryId": "email",
+    "name": "Aerion",
+    "icon": "io.github.hkdb.Aerion",
+    "license": "Apache-2.0",
+    "url": "https://aerion.3df.io",
+    "tags": [
+      "İnternet ve İletişim",
+      "E-posta",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Linux için hafif, açık kaynaklı e-posta istemcisi",
+      "en": "Lightweight open-source email client for Linux"
+    },
+    "description": {
+      "tr": "Aerion, Geary'den esinlenen; kaynak verimliliğine ve temiz bir kullanıcı deneyimine odaklanan modern ve hafif bir e-posta istemcisidir. Özellikler: Birleşik gelen kutusuyla birden çok e-posta hesabı Gmail, Outlook ve genel IMAP/SMTP desteği Konu dizisi (thread) görünümü TipTap düzenleyicili zengin metin (WYSIWYG) ileti oluşturucu Otomatik tamamlama için kişi senkronizasyonu (CardDAV, Google, Microsoft) Koyu tema, birden çok renk teması ve kendi özel temalarınız Özelleştirilebilir Vim tarzı kısayollarla klavyeye uygun gezinme Komut başlatıcı: tek bir kutudan hesaplara ve klasörlere geçin, Ayarlar'ı açın veya tüm...",
+      "en": "Aerion is a modern, lightweight email client inspired by Geary, focused on resource efficiency and a clean user experience. Features: Multiple email accounts with unified inbox Support for Gmail, Outlook, and generic IMAP/SMTP Conversation threading Rich text WYSIWYG composer with TipTap editor Contact sync (CardDAV, Google, Microsoft) for auto-completion Dark mode, multiple color themes, and your own custom themes Keyboard-friendly navigation with customizable, vim-style shortcuts Command launcher: jump to accounts and folders, open Settings, or search mail across all accounts from one box Local and IMAP server..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.hkdb.Aerion",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://aerion.3df.io/docs/intro",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Aerion uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.hkdb.Aerion",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.hkdb.Aerion",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Aerion from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.hkdb.Aerion",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.hkdb.Aerion",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "karere",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Karere",
+    "icon": "io.github.tobagin.karere",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/tobagin/karere",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "WhatsApp'ta Sohbet Et",
+      "en": "Chat on WhatsApp"
+    },
+    "description": {
+      "tr": "Karere, WhatsApp'ı yerel bir görünüm ve hisle Linux masaüstünüze getirir. Ortamınızla sorunsuz biçimde bütünleşir; sisteminizin temasına ve iş akışına saygı duyan temiz, modern bir arayüz sunar. WhatsApp Web'i sararak en güncel tüm özelliklere erişebilmenizi sağlarken güçlü masaüstüne özgü yetenekler de ekler. Temel özellikler şunlardır: Yerel sistem bildirimleri ve tepsi simgesi desteği Her seferinde QR kodu taramanıza gerek kalmaması için kalıcı oturum açma oturumları Gizlilik denetimleri ve kapsamlı yazım denetimi ayarları Donanım hızlandırması ile akıcı başarım Metin ve görseller için düzgün pano bütünleşmesi",
+      "en": "Karere brings WhatsApp to your Linux desktop with a native look and feel. It integrates seamlessly with your environment, offering a clean, modern interface that respects your system's theme and workflow. By wrapping WhatsApp Web, it ensures you have access to all the latest features while adding powerful desktop-specific capabilities."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.tobagin.karere",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/tobagin/karere/discussions",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Karere uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.tobagin.karere",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.tobagin.karere",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Karere from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.tobagin.karere",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.tobagin.karere",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "meron",
+    "categoryId": "internet",
+    "subcategoryId": "email",
+    "name": "Meron",
+    "icon": "jp.nonbili.meron",
+    "license": "AGPL-3.0-or-later",
+    "url": "https://meron.im",
+    "tags": [
+      "İnternet ve İletişim",
+      "E-posta",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Panolu, sohbet tarzı e-posta",
+      "en": "Chat-style email with boards"
+    },
+    "description": {
+      "tr": "Fark yaratan e-posta istemcisi: birleşik gelen kutusu, kanban panoları ve sohbet görünümü, her platformda açık kaynaklı. Birleşik gelen kutusu, kanban panoları ve sohbet tarzı e-posta E-postalarınızın yanında Telegram, Signal ve Matrix sohbetleri IMAP anahtar sözcükleri olarak eşitlenen etiketler ve otomatik düzenleme için posta kuralları Birden fazla hesaptaki klasörleri birleştiren akıllı klasörler ve kayıtlı aramalar IMAP/SMTP e-posta ve RSS/Atom beslemeleri Zengin metin düzenleyici ve medya galerileriyle zincirleme konuşmalar Yerleşik takvim, görevler ve kişiler Daha sonra gönderme, hatırlatıcılar ve sessize...",
+      "en": "The one-in-a-melon email client: unified inbox, kanban boards and chat view, open source on every platform. Unified inbox, kanban boards and chat-style mail Telegram, Signal and Matrix chats next to your mail Tags synced as IMAP keywords and mail rules for automatic organization Smart folders that merge folders across accounts, including saved searches IMAP/SMTP email and RSS/Atom feeds Threaded conversations with rich-text composing and media galleries Built-in calendar, tasks, and contacts Send later, reminders and muted conversations Easy setup with OAuth or automatic mailbox discovery End-to-end OpenPGP..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub jp.nonbili.meron",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/nonbili/meron",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Meron uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run jp.nonbili.meron",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update jp.nonbili.meron",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Meron from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run jp.nonbili.meron",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update jp.nonbili.meron",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "convey",
+    "categoryId": "internet",
+    "subcategoryId": "email",
+    "name": "Convey",
+    "icon": "net.donnybeelo.Convey",
+    "license": "LGPL-2.1-or-later",
+    "url": "https://gitlab.gnome.org/donnybeelo/convey",
+    "tags": [
+      "İnternet ve İletişim",
+      "E-posta",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "E-posta gönder ve al",
+      "en": "Send and receive email"
+    },
+    "description": {
+      "tr": "Convey, GNOME masaüstü için konuşmalar etrafında inşa edilmiş bir e-posta uygulamasıdır. Dolambaçsız çağdaş bir arayüzle e-posta okumanızı, bulmanızı ve göndermenizi sağlar. Konuşmalar, arayıp bulmanızı ve iletiden iletiye tıklamanızı gerektirmeden tüm tartışmayı okumanızı sağlar. Convey’nin özellikleri şunlardır: Hızlı e-posta hesabı kurulumu İlişkili iletileri konuşmalarda bir arada gösterir Hızlı, tam metin ve anahtar sözcük arama Tam donanımlı HTML ve düz metin ileti oluşturucu Yeni postanın masaüstü bildirimi GMail, Yahoo! Mail, Outlook.com ve diğer IMAP sunucularıyla uyumludur",
+      "en": "Convey is an email application built around conversations, for the GNOME desktop. It allows you to read, find and send email with a straightforward, modern interface. Conversations allow you to read a complete discussion without having to find and click from message to message. Convey is a fork of Geary, originally developed by the Geary Development Team and the Software Freedom Conservancy."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub net.donnybeelo.Convey",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/donnybeelo/convey",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Convey uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run net.donnybeelo.Convey",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update net.donnybeelo.Convey",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Convey from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run net.donnybeelo.Convey",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update net.donnybeelo.Convey",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tremotesf",
+    "categoryId": "internet",
+    "subcategoryId": "torrent-rss",
+    "name": "Tremotesf",
+    "icon": "org.equeim.Tremotesf",
+    "license": "GPL-3.0+",
+    "url": "https://github.com/equeim/tremotesf2",
+    "tags": [
+      "İnternet ve İletişim",
+      "Torrent ve RSS",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Transmission BitTorrent istemcisi için uzaktan uygulama",
+      "en": "Remote GUI for Transmission BitTorrent client"
+    },
+    "description": {
+      "tr": "Tremotesf, Transmission BitTorrent istemcisi için uzaktan bir GUI'dir. Transmission-daemon örneğinizi tamamen kontrol edebilir, torrentleri yönetebilir, transmission ayarlarını yapabilir, sunucu istatistiklerini görüntüleyebilirsiniz. Birkaç sunucu profili ekleyebilir ve bunlar arasında geçiş yapabilirsiniz (aynı anda yalnızca bir tanesi bağlanabilir). Tremotesf, kendinden imzalı sertifikalar ve istemci sertifikası kimlik doğrulaması dahil olmak üzere HTTPS desteğine sahiptir.",
+      "en": "Tremotesf is a remote GUI for Transmission BitTorrent client. You can fully control your transmission-daemon instance, manage torrents, set Transmission settings, view server statistics. You can add several servers profiles and switch between them (only one can be connected at a time). Tremotesf has support of HTTPS, including self-signed certificates and client certificate authentication. You can set mounted directories for servers and quickly open torrents' files and choose download directory from file dialog."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.equeim.Tremotesf",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/equeim/tremotesf2",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Tremotesf uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.equeim.Tremotesf",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.equeim.Tremotesf",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Tremotesf from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.equeim.Tremotesf",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.equeim.Tremotesf",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-calls",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "GNOME Calls",
+    "icon": "org.gnome.Calls",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/GNOME/calls",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Telefon ve SIP aramaları yap",
+      "en": "Make phone and SIP calls"
+    },
+    "description": {
+      "tr": "Calls; GNOME için basit, şık telefon çevirici ve arama işleyicidir. Geleneksel telefon aramaları için hücresel modemle de, VoIP aramaları için SIP iletişim kuralıyla da kullanılabilir.",
+      "en": "Calls is a simple, elegant phone dialer and call handler for GNOME. It can be used with a cellular modem for plain old telephone calls as well as VoIP calls using the SIP protocol."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Calls",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/calls",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Calls uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Calls",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Calls",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Calls from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Calls",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Calls",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-connections",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "GNOME Connections",
+    "icon": "org.gnome.Connections",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Connections",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Diğer masaüstlerini görüntüle ve kullan",
+      "en": "View and use other desktops"
+    },
+    "description": {
+      "tr": "Bağlantılar, diğer masaüstlerine bağlanmanızı ve kullanmanızı sağlar. Bu, başka masaüstü işletim sistemindeki içeriğe veya yazılama erişmenin harika yoludur. Yardım isteyen kullanıcılara destek vermek için de kullanılabilir. Linux ve Windows masaüstüleri gibi birçok başka işletim sistemine bağlanabilirsiniz. Sanal makinelere de bağlanabilirsiniz. Bağlantılar; geniş çapta desteklenen VNC ve RDP iletişim kurallarını kullanır, bu iletişim kurallarından biri bağlanmak istediğiniz bilgisayarda etkinleştirilmelidir.",
+      "en": "Connections allows you to connect to and use other desktops. This can be a great way to access content or software on a different desktop operating system. It can also be used as a way to provide support to users who might need help. A range of different operating systems can be connected to, including Linux and Windows desktops. You can also connect to virtual machines. Connections uses the widely supported VNC and RDP protocols, and one of these must be enabled on the desktop that you want to connect to."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Connections",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/gnome-connections",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Connections uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Connections",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Connections",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Connections from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Connections",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Connections",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-polari",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "GNOME Polari",
+    "icon": "org.gnome.Polari.desktop",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.gnome.org/Polari",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "IRC’deki insanlarla konuş",
+      "en": "Talk to people on IRC"
+    },
+    "description": {
+      "tr": "GNOME ile sorunsuzca tümleşecek biçimde tasarlanmış, basit, İnternet Aktarımlı Sohbet (IRC) istemcisi; konuşmalarınıza odaklanmanıza sağlayan basit ve güzel arayüzü vardır. Polari’yi insanlarla kanalda genele açık ve özel birebir konuşmalarda kullanabilirsiniz. Bildirimler, önemli iletiyi asla kaçırmayacağınızdan emin olmanızı sağlar.",
+      "en": "A simple Internet Relay Chat (IRC) client that is designed to integrate seamlessly with GNOME; it features a simple and beautiful interface which allows you to focus on your conversations. You can use Polari to publicly chat with people in a channel, and to have private one-to-one conversations. Notifications make sure that you never miss an important message."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Polari.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.gnome.org/users/polari/stable/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Polari uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Polari.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Polari.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Polari from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Polari.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Polari.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "alligator",
+    "categoryId": "internet",
+    "subcategoryId": "torrent-rss",
+    "name": "Alligator",
+    "icon": "org.kde.alligator",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/alligator",
+    "tags": [
+      "İnternet ve İletişim",
+      "Torrent ve RSS",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "RSS Beslemesi Okuyucusu",
+      "en": "RSS feed reader"
+    },
+    "description": {
+      "tr": "Aligatör, standart RSS/Atom beslemelerini destekleyen; yakınsak, çapraz platform bir besleme okuyucusudur.",
+      "en": "Alligator is a convergent, cross-platform feed reader, supporting standard RSS/Atom feeds"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.alligator",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/network/alligator",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Alligator uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.alligator",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.alligator",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Alligator from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.alligator",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.alligator",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "angelfish",
+    "categoryId": "internet",
+    "subcategoryId": "browsers",
+    "name": "Angelfish",
+    "icon": "org.kde.angelfish",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/angelfish",
+    "tags": [
+      "İnternet ve İletişim",
+      "Tarayıcılar",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Taşınabilir aygıtlar için web tarayıcısı",
+      "en": "Webbrowser for mobile devices"
+    },
+    "description": {
+      "tr": "Angelfish, çağdaş ve taşınabilir bir web tarayıcısıdır Aşağıda bir listesini görebileceğiniz standart web tarayıcısı özelliklerine sahiptir: yer imleri geçmiş sekmeler",
+      "en": "Angelfish is a modern mobile webbrowser It supports typical browser features, such as bookmarks history tabs"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.angelfish",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/network/angelfish",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Angelfish uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.angelfish",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.angelfish",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Angelfish from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.angelfish",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.angelfish",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "arianna",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Arianna",
+    "icon": "org.kde.arianna",
+    "license": "GPL-3.0",
+    "url": "https://apps.kde.org/arianna/",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "E-kitap Okuyucusu",
+      "en": "EBook reader"
+    },
+    "description": {
+      "tr": "“.epub” dosyalarını destekleyen bir e-kitap okuyucusu ve kitaplık yönetim uygulaması. Arianna kitaplarınızı kendiliğinden bulur ve onları kategoriye, türe ve yazarlara göre sıralar.",
+      "en": "An ebook reader and library management app supporting \".epub\" files. Arianna discovers your books automatically, and sorts them by categories, genres and authors."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.arianna",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/graphics/arianna",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Arianna uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.arianna",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.arianna",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Arianna from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.arianna",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.arianna",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kget",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "KGet",
+    "icon": "org.kde.kget",
+    "license": "GPL-2.0+",
+    "url": "https://www.kde.org/applications/internet/kget/",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "İndirme Yöneticisi",
+      "en": "Download manager"
+    },
+    "description": {
+      "tr": "K İndir, geniş kapsamlı ve kullanıcı dostu bir indirme yöneticisidir. Özellikler: FTP ve HTTP(S) kaynaklarından dosya indirme. İndirilen dosyaların duraklatılması ve sürdürülmesi ve aynı zamanda yeniden başlatılması. Geçerli ve bekleyen indirmeler hakkında ek bilgiler. Sistem tepsisinde çalışabilme. Konqueror web tarayıcısı ile tümleşme. İndirmeler için birden çok bağlantı ve/veya sağlama toplamları ve başka bilgiler içeren Metalink desteği.",
+      "en": "KGet is a versatile and user-friendly download manager. Features: Downloading files from FTP and HTTP(S) sources. Pausing and resuming of downloading files, as well as the ability to restart a download. Tells lots of information about current and pending downloads. Embedding into system tray. Integration with the Konqueror web browser. Metalink support which contain multiple URLs for downloads, along with checksums and other information."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kget",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kget",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KGet uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kget",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kget",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KGet from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kget",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kget",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "konversation",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Konversation",
+    "icon": "org.kde.konversation.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://konversation.kde.org/",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "IRC istemcisi",
+      "en": "IRC client"
+    },
+    "description": {
+      "tr": "Konversation, KDE tarafından yapılan, kullanıcı dostu bir IRC istemcisidir. KDE IRC kanallarının bulunduğu Libera gibi standart IRC ağlarına kolay erişim sağlar. Özellikler: Standart IRC özellikleri SSL sunucu desteği Yer imi desteği Kullanımı kolay grafik kullanıcı arayüzü Tek bir pencerede birden çok sunucu ve kanal DCC dosya aktarımı Farklı sunucular için birden fazla kimlik Metin süslemeleri ve renkleri Bildirimler için Ekran Üzeri Görüntü Otomatik UTF-8 algılaması Kanal başına şifreleme desteği Takma ad simgeleri için tema desteği Son derece yapılandırılabilir",
+      "en": "Konversation is a user-friendly Internet Relay Chat (IRC) client by KDE. It provides easy access to standard IRC networks such as Libera, where the KDE IRC channels can be found. Features: Standard IRC features SSL server support Bookmarking support Easy to use graphical user interface Multiple servers and channels in one single window DCC file transfer Multiple identities for different servers Text decorations and colors OnScreen Display for notifications Automatic UTF-8 detection Per channel encoding support Theme support for nick icons Highly configurable"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.konversation.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=konversation",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Konversation uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.konversation.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.konversation.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Konversation from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.konversation.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.konversation.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "neochat",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "NeoChat",
+    "icon": "org.kde.neochat",
+    "license": "GPL-3.0",
+    "url": "https://apps.kde.org/neochat",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Matrix Üzerinde sohbet edin",
+      "en": "Chat on Matrix"
+    },
+    "description": {
+      "tr": "NeoChat, Matrix ağının tüm özelliklerini kullanan bir sohbet uygulamasıdır. Ailenize, arkadaşlarınıza ve iş arkadaşlarınıza metin iletileri, ses ve video dosyaları göndermenin kolay ve güvenli bir yolunu sunar. NeoChat, Matrix belirtimi için tam özellikli bir uygulama olmayı hedefler. Bu nedenle; VoIP, ileti zincirleri ve Uçtan Uca Şifreleme’nin bazı yönleri gibi dikkate değer istisnalar dışında var olan kararlı belirtimdeki her şey desteklenir. Matrix belirtiminin sürekli gelişmesi nedeniyle birkaç küçük eksiklik daha var; ancak amaç tüm belirtim için nihâî destek sağlamak olmayı sürdürüyor.",
+      "en": "NeoChat is a chat app that lets you take full advantage of the Matrix network. It provides you with a secure way to send text messages, videos and audio files to your family, colleagues and friends. NeoChat aims to be a fully featured application for the Matrix specification. As such everything in the current stable specification with the notable exceptions of VoIP, threads and some aspects of End-to-End Encryption are supported. There are a few other smaller omissions due to the fact that the Matrix spec is constantly evolving but the aim remains to provide eventual support for the entire spec."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.neochat",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/network/neochat",
+    "usage": {
+      "tr": {
+        "steps": [
+          "NeoChat uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.neochat",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.neochat",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch NeoChat from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.neochat",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.neochat",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ruqola",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Ruqola",
+    "icon": "org.kde.ruqola",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/ruqola",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Rocket.Chat İstemcisi",
+      "en": "Rocket Chat Client"
+    },
+    "description": {
+      "tr": "Roka, Rocket.Chat için bir istemcidir. Şu RC özelliklerini destekler: Doğrudan İleti grup kanalı kanal Kendiliğinden çeviri desteği (RC’de varsa) Oda bildirimini yapılandırma Odayı yapılandırma İlmekli ileti desteği Tartışma odası Takım odası desteği Hesabınızı yapılandırma Yeni hesap kaydı Çoklu hesap desteği Odada ileti ara Söz etme/ek/iğneli ileti/başlangıç iletisi gösterme Emoji desteği Video desteği Yönetici olarak yapılandırma desteği (rol ekle/kaldır, kullanıcı ekle/kaldır, izin ekle/kaldır, odaları yapılandır vb.) Kayıt Dışı (OTR) desteği (yapım aşamasında) gif görseli desteği İlişik dosyaları karşıya...",
+      "en": "Ruqola is a client for Rocket.Chat. It supports RC features: Direct Message group channel channel Support autotranslate (when RC has it) Configuring room notification Configuring room Thread message support Discussion room Teams room support Configuring own account Registering new account Support multi account Search message in room Show mention/attachment/Pinned message/start message Support emoji Video support Configure administrator support (add/remove roles, add/remove users, add/remove permissions, configure rooms etc.) Support OTR (in progress) support gif image Add support for uploading attachment files..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.ruqola",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/network/ruqola",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Ruqola uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.ruqola",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.ruqola",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Ruqola from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.ruqola",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.ruqola",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tokodon",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Tokodon",
+    "icon": "org.kde.tokodon",
+    "license": "GPL-3.0",
+    "url": "https://apps.kde.org/tokodon/",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Fediverse’i Tarayın",
+      "en": "Browse the Fediverse"
+    },
+    "description": {
+      "tr": "Tokodon, bir Mastodon istemcisidir. Fediverse topluluğu ile etkileşmenize izin verir.",
+      "en": "Tokodon is a Mastodon client. It allows you to interact with the Fediverse community."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.tokodon",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/network/tokodon/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Tokodon uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.tokodon",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.tokodon",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Tokodon from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.tokodon",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.tokodon",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sabnzbd",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "SABnzbd",
+    "icon": "org.sabnzbd.sabnzbd",
+    "license": "GPL-2.0-or-later",
+    "url": "https://sabnzbd.org",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Özgür ve kullanımı kolay Usenet ikili okuyucu",
+      "en": "Free and easy binary newsreader"
+    },
+    "description": {
+      "tr": "SABnzbd, popüler nzb biçimini destekleyen özgür ve ücretsiz bir ikili haber grupları okuyucusudur. Kullanıcı dostu Web tabanlı arayüzü ve indirilen mesajları otomatik olarak doğrulama, tamir etme, çıkarma ve temizleme kabiliyetine sahip gelişmiş yerleşik son işlem seçenekleri sayesinde Usenet ağından indirmeyi büyük ölçüde kolaylaştırır. Her yerde çalışabilir, bir düzineden fazla dil desteği sunar ve indirme sürecini otomatik hâle getirmeye yardımcı olan birçok araç, uygulama ve hizmet ile birlikte çalışabilir.",
+      "en": "SABnzbd is a free and Open Source web-based binary newsreader, with support for the popular nzb file format. It greatly simplifies the process of downloading from Usenet, thanks to a friendly web-based user interface and advanced built-in post-processing options including the ability to automatically verify, repair, extract and clean up downloaded posts. It runs anywhere, comes in over a dozen languages, and integrates with a host of tools, apps and services that help automate the download process."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.sabnzbd.sabnzbd",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://sabnzbd.org/wiki/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "SABnzbd uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.sabnzbd.sabnzbd",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.sabnzbd.sabnzbd",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch SABnzbd from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.sabnzbd.sabnzbd",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.sabnzbd.sabnzbd",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tangram",
+    "categoryId": "internet",
+    "subcategoryId": "browsers",
+    "name": "Tangram",
+    "icon": "re.sonny.Tangram",
+    "license": "GPL-3.0",
+    "url": "https://tangram.sonny.re",
+    "tags": [
+      "İnternet ve İletişim",
+      "Tarayıcılar",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Sabitlenmiş sekmeleriniz için tarayıcı",
+      "en": "Browser for your pinned tabs"
+    },
+    "description": {
+      "tr": "Tangram yeni bir tarayıcı türüdür. Web uygulamalarınızı organize etmek ve çalıştırmak için tasarlanmıştır. Her sekme kalıcı ve bağımsızdır. Aynı uygulama için farklı hesaplara sahip birden fazla sekme ayarlayabilirsiniz. Yaygın kullanım durumları: Birden fazla belge veya bilgi kaynağı için tek durak",
+      "en": "Tangram is a new kind of browser. It is designed to organize and run your Web applications. Each tab is persistent and independent. You can set multiple tabs with different accounts for the same application. Common use cases: Stay up to date with your favorite communities Merge all these chat applications into one Group your organization tools under one application One-stop for multiple sources of documentation or information"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub re.sonny.Tangram",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://tangram.sonny.re/source",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Tangram uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run re.sonny.Tangram",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update re.sonny.Tangram",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Tangram from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run re.sonny.Tangram",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update re.sonny.Tangram",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chats",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Chats",
+    "icon": "sm.puri.Chatty",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/World/Chatty",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Mobil ve masaüstü için mesajlaşma uygulaması",
+      "en": "Messaging application for mobile and desktop"
+    },
+    "description": {
+      "tr": "Konuşmalar, birebir ve küçük grupların iletişimi için SMS, MMS, XMPP ve Matrix’i destekleyen kullanımı basit mesajlaşma uygulamasıdır.",
+      "en": "Chats is a simple to use to messaging app for 1:1 communication and small groups supporting SMS, MMS, XMPP and Matrix."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub sm.puri.Chatty",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/Chatty",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Chats uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run sm.puri.Chatty",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update sm.puri.Chatty",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Chats from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run sm.puri.Chatty",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update sm.puri.Chatty",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "proton-meet",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Proton Meet",
+    "icon": "me.proton.Meet",
+    "license": "GPL-3.0",
+    "url": "https://proton.me/meet",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Proton'un uçtan uca şifreli görüntülü toplantı uygulaması.",
+      "en": "End-to-end encrypted video meetings"
+    },
+    "description": {
+      "tr": "Proton'un uçtan uca şifreli görüntülü toplantı uygulaması. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Proton Meet is end-to-end encrypted video conferencing from Proton. Only the people in a meeting can see or hear what is said and shared. Start or join encrypted video and audio calls Share your screen Open proton-meet:// meeting links directly in the app"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub me.proton.Meet",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://proton.me/support",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Proton Meet uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run me.proton.Meet",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update me.proton.Meet",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Proton Meet from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run me.proton.Meet",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update me.proton.Meet",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "briar",
+    "categoryId": "internet",
+    "subcategoryId": "messaging",
+    "name": "Briar",
+    "icon": "org.briarproject.Briar",
+    "license": "AGPL-3.0-only",
+    "url": "https://code.briarproject.org/briar/briar-desktop",
+    "tags": [
+      "İnternet ve İletişim",
+      "Mesajlaşma",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Tor ve çevrimdışı eşler arası ağ üzerinden güvenli mesajlaşma.",
+      "en": "Secure messaging, anywhere"
+    },
+    "description": {
+      "tr": "Tor ve çevrimdışı eşler arası ağ üzerinden güvenli mesajlaşma. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Briar is a messaging app designed for activists, journalists, and anyone else who needs a safe, easy and robust way to communicate. Unlike traditional messaging apps, Briar doesn't rely on a central server - messages are synchronized directly between the users' devices. If the internet's down, Briar can sync via Bluetooth or Wi-Fi, keeping the information flowing in a crisis. If the internet's up, Briar can sync via the Tor network, protecting users and their relationships from surveillance."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.briarproject.Briar",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://briarproject.org/manual/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Briar uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.briarproject.Briar",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.briarproject.Briar",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Briar from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.briarproject.Briar",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.briarproject.Briar",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "proton-mail-bridge",
+    "categoryId": "internet",
+    "subcategoryId": "email",
+    "name": "Proton Mail Bridge",
+    "icon": "ch.protonmail.protonmail-bridge",
+    "license": "GPL-3.0",
+    "url": "https://proton.me/mail/bridge",
+    "tags": [
+      "İnternet ve İletişim",
+      "E-posta",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Proton Mail'i masaüstü e-posta istemcilerine bağlayan köprü.",
+      "en": "Seamlessly encrypts and decrypts your mail as it enters and leaves your computer"
+    },
+    "description": {
+      "tr": "Proton Mail'i masaüstü e-posta istemcilerine bağlayan köprü. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "The Proton Mail Bridge is an application for paid users that runs on your computer in the background and seamlessly encrypts and decrypts your mail as it enters and leaves your computer. It allows for full integration of your Proton Mail account with any program that supports IMAP and SMTP such as Microsoft Outlook, Mozilla Thunderbird and Apple Mail."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub ch.protonmail.protonmail-bridge",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://proton.me/support/mail",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Proton Mail Bridge uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run ch.protonmail.protonmail-bridge",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update ch.protonmail.protonmail-bridge",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Proton Mail Bridge from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run ch.protonmail.protonmail-bridge",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update ch.protonmail.protonmail-bridge",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);

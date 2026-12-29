@@ -734,8 +734,8 @@ window.LP = window.LP || {};
               null,
               "Mobil uygulamalar kataloğu",
               "Mobile apps catalogue",
-              "728 açık kaynak Android uygulamasını kategorilere göre keşfet.",
-              "Explore 728 open-source Android apps by category."
+              "926 açık kaynak Android uygulamasını kategorilere göre keşfet.",
+              "Explore 926 open-source Android apps by category."
             )
           ])
         ]
@@ -768,8 +768,8 @@ window.LP = window.LP || {};
               null,
               "Mobil uygulamalar",
               "Mobile apps",
-              "12 kategoride 728 açık kaynak Android uygulaması.",
-              "728 open-source Android apps in 12 categories."
+              "12 kategoride 926 açık kaynak Android uygulaması.",
+              "926 open-source Android apps in 12 categories."
             ),
             pageLink(
               "article",

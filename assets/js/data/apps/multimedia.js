@@ -4039,5 +4039,5566 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "ear-tag",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Ear Tag",
+    "icon": "app.drey.EarTag",
+    "license": "MIT",
+    "url": "https://gitlab.gnome.org/World/eartag",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ses dosyası etiketlerini düzenle",
+      "en": "Edit audio file tags"
+    },
+    "description": {
+      "tr": "Ear Tag, basit bir ses dosyası etiketi düzenleyicisidir. Temel olarak albüm/uzun çalar parçalarında hızlı düzenlemeler yapmak ya da toplu düzenlemeler yapmak için tasarlanmıştır. Diğer etiketleme programlarının aksine, Ear Tag kullanıcının bir müzik kütüphanesi klasörü kurmasını gerektirmez. Yetenekleri şunlardır: MP3, WAV, M4A, FLAC, OGG ve WMA dosyalarının etiketlerini düzenleme Birden fazla dosyanın üst verilerini aynı anda düzenleme Etiketlerdeki bilgileri kullanarak dosyaları yeniden adlandırma AcoustID kullanarak dosyaları tanımla Ağ erişimi yalnızca \"Seçilen Dosyaları Tanımla\" seçeneği için kullanılır.",
+      "en": "Ear Tag is a simple audio file tag editor. It is primarily geared towards making quick edits or bulk-editing tracks in albums/EPs. Unlike other tagging programs, Ear Tag does not require the user to set up a music library folder. It can: Edit tags of MP3, WAV, M4A, FLAC, OGG and WMA files Modify metadata of multiple files at once Rename files using information from present tags Identify files using AcoustID Network access is only used for the \"Identify selected files\" option."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub app.drey.EarTag",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/eartag/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Ear Tag uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run app.drey.EarTag",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update app.drey.EarTag",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Ear Tag from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run app.drey.EarTag",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update app.drey.EarTag",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gradia",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Gradia",
+    "icon": "be.alexandervanhee.gradia",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gradia.alexandervanhee.be/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ekran görüntülerine açıklama ekle",
+      "en": "Annotate your screenshots"
+    },
+    "description": {
+      "tr": "Gradia, ekran görüntülerinizi arkadaşlarınızla, iş arkadaşlarınızla ya da tüm dünyayla profesyonel olarak paylaşmaya hazır hale getirmenizi sağlar. Temel özellikler: Metin, ok ve sansür dahil on açıklama kipi İsteğe bağlı görüntü ve renk geçişi arka planları Gölge, dolgu ve kendiliğinden denge gibi görüntü ayarları Imgur gibi hizmetler aracılığıyla görüntüleri kolayca paylaşmak için hızlı yükleme akışı Kod parçacıklarını temiz, yüksek çözünürlüklü görüntülere dönüştür",
+      "en": "Gradia helps you get your screenshots ready for sharing, whether quickly with friends or colleagues, or professionally with the entire world. Key features: Ten annotation modes, including text, arrow, and censor Optional image and gradient backgrounds Image settings like shadow, padding, and auto-balance Quick upload flow to easily share images via services like Imgur Convert code snippets into clean high-resolution images"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub be.alexandervanhee.gradia",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/AlexanderVanhee/Gradia",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Gradia uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run be.alexandervanhee.gradia",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update be.alexandervanhee.gradia",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Gradia from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run be.alexandervanhee.gradia",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update be.alexandervanhee.gradia",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "recordbox",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Recordbox",
+    "icon": "ca.edestcroix.Recordbox",
+    "license": "GPL-3.0-or-later",
+    "url": "https://codeberg.org/edestcroix/Recordbox/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Yerel müziklerinize göz atın ve oynatın",
+      "en": "Browse and play your local music"
+    },
+    "description": {
+      "tr": "Recordbox, görece hafif ve kullanımı kolay olmasının yanında pek çok özelilk sunmayı amaçlayan müzik tarayıcı ve oynatıcıdır. GNOME masaüstüne sorunsuz tümleşen Recordbox, uyarlanabilir arayüz, GNOME arama sağlayıcısı tümleşimi, MPRIS özellikleri, kesintisiz oynatma, ReplayGain desteği ve daha çoğunu sunar. Özellikleri şunlardır: Esnek kitaplık gezintisi. Sanatçı ya da türe göre süzülmüş albümlere göz atın, albüm listesini daha da gruplamak için sanatçı→tür→albüm ya da tür→sanatçı→albüm şeklinde göz atma seçeneği de vardır. Kesintisiz oynatma ve ReplayGain desteği ile GStreamer kullanarak müzik oynatma.",
+      "en": "Recordbox is a music browser and player which aims to provide a respectable feature set while remaining relatively lightweight and simple to use. Seamlessly integrated with the GNOME desktop, Recordbox provides a responsive interface, GNOME search provider integration, MPRIS capabilities, gapless playback, ReplayGain support, and more. Features include: Flexible library navigation. Browse albums filtered by either artist or genre, with the option to further group the album list to then browse by artist→genre→album or genre→artist→album."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub ca.edestcroix.Recordbox",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://codeberg.org/edestcroix/Recordbox/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Recordbox uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run ca.edestcroix.Recordbox",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update ca.edestcroix.Recordbox",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Recordbox from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run ca.edestcroix.Recordbox",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update ca.edestcroix.Recordbox",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "decoder",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Decoder",
+    "icon": "com.belmoussaoui.Decoder",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Decoder/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "QR kodlarını tara ve oluştur",
+      "en": "Scan and generate QR codes"
+    },
+    "description": {
+      "tr": "Süslü ama basit QR Kod tarayıcı ve oluşturucu. Özellikleri: QR Kod oluşturma Kamera ile tarama Ekran görüntüsünden tarama Oluyorsa QR kod içeriğini ayrıştırır ve görüntüler",
+      "en": "Fancy yet simple QR Codes scanner and generator. Features: QR Code generation Scanning with a camera Scanning from a screenshot Parses and displays QR code content when possible"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.belmoussaoui.Decoder",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/decoder/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Decoder uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.belmoussaoui.Decoder",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.belmoussaoui.Decoder",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Decoder from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.belmoussaoui.Decoder",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.belmoussaoui.Decoder",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "parapara",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "ParaPara",
+    "icon": "com.github.aharotias2.parapara",
+    "license": "GPL-3.0",
+    "url": "https://github.com/aharotias2/parapara",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Kütüphanesiz resim görüntüleyici",
+      "en": "An image viewer without library"
+    },
+    "description": {
+      "tr": "Resimlerin üç stilden biriyle görüntülendiği resim görüntüleyici: tekli, geniş (kitap), sürekli (kaydırma). Jpg, png, bmp, ico, gif dosyalarının yanında hareketli gifleri de destekler.",
+      "en": "An image viewer in which images are displayed as one of three styles: single, spread (book), continuous (scrolling), and that supports jpg, png, bmp, ico, gif files. animated gifs are also supported."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.aharotias2.parapara",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/aharotias2/parapara/issues",
+    "usage": {
+      "tr": {
+        "steps": [
+          "ParaPara uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.aharotias2.parapara",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.aharotias2.parapara",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch ParaPara from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.aharotias2.parapara",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.aharotias2.parapara",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixer",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Mixer",
+    "icon": "com.github.childishgiant.mixer",
+    "license": "GPL-3.0+",
+    "url": "https://github.com/childishgiant/mixer",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Uygulamaların sesini değiştir",
+      "en": "Change the volume of apps"
+    },
+    "description": {
+      "tr": "Sade ve kullanılabilirliği hedefleyen basit bir ses karıştırıcı. Denge ve çıktı seçimi dahil basit ses denetimleri Her ses kaynağının sesini ayrı ayrı değiştir",
+      "en": "A no-frills volume mixer, with simplicity and usability at its core. Simple volume controls including balance and output selection Individually change each audio source's values"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.childishgiant.mixer",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/childishgiant/mixer/issues",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Mixer uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.childishgiant.mixer",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.childishgiant.mixer",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Mixer from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.childishgiant.mixer",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.childishgiant.mixer",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eyedropper",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Eyedropper",
+    "icon": "com.github.finefindus.eyedropper",
+    "license": "GPL-3.0",
+    "url": "https://apps.gnome.org/Eyedropper",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Renkleri seç ve biçimlendir",
+      "en": "Pick and format colors"
+    },
+    "description": {
+      "tr": "Renk gir ya da seç ve başka biçimlerde gör. Özellikler Renk Seç Gösterilen rengi basit HSL düzenleyicide düzenle Türlü biçimlerde renk gir Renkleri Onaltılık, RGB, HSV, HSL, CMYK, XYZ ve CIE-Lab gibi biçimlere dönüştür",
+      "en": "Enter or pick a color and view it in different formats. Features Pick a Color Edit the viewed color in a simple HSL editor Enter a color in various formats Convert colors into other formats such as Hex, RGB, HSV, HSL, CMYK, XYZ, CIE-Lab…"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.finefindus.eyedropper",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/FineFindus/eyedropper",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Eyedropper uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.finefindus.eyedropper",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.finefindus.eyedropper",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Eyedropper from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.finefindus.eyedropper",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.finefindus.eyedropper",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "curtail",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Curtail",
+    "icon": "com.github.huluti.Curtail",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/Huluti/Curtail",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Görüntülerinizi sıkıştırın",
+      "en": "Compress your images"
+    },
+    "description": {
+      "tr": "Curtail, PNG, JPEG, WebP ve SVG dosya türlerini destekleyen kullanışlı bir görüntü sıkıştırıcıdır. Görüntülerin üst verilerini koruma ya da korumama seçeneğiyle hem kayıpsız hem de kayıplı sıkıştırma kiplerini destekler.",
+      "en": "Optimize your images with Curtail, a useful image compressor that supports PNG, JPEG, WebP and SVG file types. It supports both lossless and lossy compression modes with an option to whether keep or not metadata of images."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.huluti.Curtail",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/Huluti/Curtail",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Curtail uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.huluti.Curtail",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.huluti.Curtail",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Curtail from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.huluti.Curtail",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.huluti.Curtail",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gabtag",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "GabTag",
+    "icon": "com.github.lachhebo.Gabtag",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/lachhebo/gabtag",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ses etiketleme aracı",
+      "en": "An audio tagging tool"
+    },
+    "description": {
+      "tr": "GabTag, GTK 4 ve Adwaita ile yazılmış Linux ses etiketleme aracıdır. GTK tabanlı masaüstü kullanıcıları için idealdir. Kullanıcıların dosya seçmesine ve etiketlerini değiştirmesini sağlar. GabTag, MusicBrainz kullanarak ses dosyası için etiketleri kendiliğinden de bulabilir.",
+      "en": "GabTag is a Linux audio tagging tool written in GTK 4 and Adwaita, which makes it very suitable for GTK based desktop users. It allows users to select several files and modify their tags. It is also possible to let GabTag automatically find tags for an audio file using MusicBrainz."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.lachhebo.Gabtag",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/lachhebo/gabtag",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GabTag uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.lachhebo.Gabtag",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.lachhebo.Gabtag",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GabTag from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.lachhebo.Gabtag",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.lachhebo.Gabtag",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "drawing",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Drawing",
+    "icon": "com.github.maoschanz.drawing",
+    "license": "GPL-3.0-or-later",
+    "url": "https://maoschanz.github.io/drawing",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ekran görüntülerini veya memleri düzenleyin",
+      "en": "Edit screenshots or memes"
+    },
+    "description": {
+      "tr": "Bu temel görüntü düzenleyici, bir görüntüyü yeniden boyutlandırabilir, kırpabilir veya döndürebilir, basit filtreler uygulayabilir, metin ekleyebilir veya sansürleyebilir ve resmin seçilen bir bölümünü değiştirebilir (kes/kopyala/yapıştır/sürükle/…) Ve elbette çizebilirsin! Kurşun kalem, düz çizgi, eğri aracı, birçok şekil, birkaç fırça ve bunların çeşitli renk ve seçenekleri gibi araçları kullanma. Desteklenen dosya türleri PNG, JPEG ve BMP'yi içerir.",
+      "en": "This basic image editor can resize, crop, or rotate an image, apply simple filters, insert or censor text, and manipulate a selected portion of the picture (cut/copy/paste/drag/…) And of course, you can draw! Using tools such as the pencil, the straight line, the curve tool, many shapes, several brushes, and their various colors and options. Supported file types include PNG, JPEG and BMP."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.maoschanz.drawing",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://maoschanz.github.io/drawing",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Drawing uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.maoschanz.drawing",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.maoschanz.drawing",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Drawing from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.maoschanz.drawing",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.maoschanz.drawing",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gapless",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Gapless",
+    "icon": "com.github.neithern.g4music",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/neithern/g4music",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Müziğinizi zarifçe çalın",
+      "en": "Play your music elegantly"
+    },
+    "description": {
+      "tr": "Gapless (Yani: G4Music), GTK4 ile yazılmış hafif bir müzik oynatıcıdır ve büyük müzik derlemelerine odaklanır. Özellikler Çoğu müzik dosyası türününün yanında Samba ve diğer uzak iletişim kurallarını destekler (GIO ve GStreamerʼa bağlıdır). Binlerce müzik dosyasını birkaç saniyede yükleme ve ayrıştırma, yerel değişiklikleri izleme. Albüm kapakları (gömülü ve harici) içeren büyük müzik derlemeleri için düşük bellek kullanımı, küçük resim önbellekleri depolanmaz. Albüme/sanatçıya/başlığa göre gruplama ve sıralama, liste karıştırma, tam metin arama.",
+      "en": "Gapless (AKA: G4Music) is a light weight music player written in GTK4, focuses on large music collection. Features Supports most music file types, Samba and any other remote protocols (depends on GIO and GStreamer). Fast loading and parsing thousands of music files in very few seconds, monitor local changes. Low memory usage for large music collection with album covers (embedded and external), no thumbnail caches to store. Group and sorts by album/artist/title, shuffle list, full-text searching. Fluent adaptive user interface for different screen (Desktop, Tablet, Mobile)."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.neithern.g4music",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/neithern/g4music",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Gapless uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.neithern.g4music",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.neithern.g4music",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Gapless from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.neithern.g4music",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.neithern.g4music",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ciano",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Ciano",
+    "icon": "com.github.robertsanseries.ciano",
+    "license": "GPL-3.0+",
+    "url": "https://robertsanseries.github.io/ciano/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Çoklu ortam dosya dönüştürücü",
+      "en": "A multimedia file converter"
+    },
+    "description": {
+      "tr": "Çoklu ortam dosyalarını en yaygın biçimlere dönüştürmenin en kolay yolu. Özellikleri: Aynı anda birden fazla dosya dönüştürülebilir Çıktı klasörünü değiştirmek mümkündür Bildirim desteği vardır Ctrl + Q kısayolu ile uygulamadan dilediğiniz zamanda çıkabilirsiniz Aşağıdaki biçimleri destekler: Video - MP4, MPG, AVI, WMV, FLV, MKV, 3GP, MOV, VOB, OGV, WEBM Ses - MP3, WMA, OGG, WAV, AAC, FLAC, AIFF, MMF, M4A Görüntü - JPG, BMP, PNG, TIF, GIF, TGA",
+      "en": "The easiest way to convert your multimedia files to the most popular formats. Characteristics: Conversion of multiple files at the same time Possibility of changing the output folder Notification support Close the application at any time with Ctrl + Q Supports the conversion of: Video - MP4, MPG, AVI, WMV, FLV, MKV, 3GP, MOV, VOB, OGV, WEBM Audio - MP3, WMA, OGG, WAV, AAC, FLAC, AIFF, MMF, M4A Images - JPG, BMP, PNG, TIF, GIF, TGA"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.robertsanseries.ciano",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/robertsanseries/ciano/issues",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Ciano uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.robertsanseries.ciano",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.robertsanseries.ciano",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Ciano from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.robertsanseries.ciano",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.robertsanseries.ciano",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "reco",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Reco",
+    "icon": "com.github.ryonakano.reco",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/ryonakano/reco",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Kayda odaklan",
+      "en": "Focus on recording"
+    },
+    "description": {
+      "tr": "Konuşulan kelimeleri, sistem sesini, doğaçlama melodileri, bir mikrofon yada hopörlür ile yapabileceğiniz her şeyi kaydetmek ve hatırlamak için kullanabilirsiniz. Özellikler: Hem mikrofonunuzdan hem de sisteminizden gelen sesleri aynı anda kaydedin. Bu, aramaları kaydetmek ya da internette video akışı yapmak için kullanışlıdır. Yaygın olarak kullanılan pek çok biçimde kaydetme. ALAC, FLAC, MP3, Ogg Vorbis, Opus ve WAV'ı destekler. Zamanlanmış kayıt. Kayıttan önce 15 saniyeye kadar gecikme ve 600 saniyeye kadar kayıt uzunluğu ayarlayabilirsiniz. Kayıtların nereye kaydedileceğini seçme.",
+      "en": "An audio recorder focused on being concise and simple to use. You can use it to record and remember spoken words, system audio, improvized melodies, and anything else you can do with a microphone, speaker, or both. Features include: Recording sounds from both your microphone and system at the same time. This is useful for recording calls or streaming videos on the Internet. Saving in many commonly used formats. It supports ALAC, FLAC, MP3, Ogg Vorbis, Opus, and WAV. Timed recording. You can set a delay before recording up to 15 seconds, and set the length of recording up to 600 seconds."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.ryonakano.reco",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/ryonakano/reco/discussions",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Reco uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.ryonakano.reco",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.ryonakano.reco",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Reco from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.ryonakano.reco",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.ryonakano.reco",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "frog",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Frog",
+    "icon": "com.github.tenderowl.frog",
+    "license": "MIT",
+    "url": "https://getfrog.app",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Görüntülerden metin ayıkla",
+      "en": "Extract text from images"
+    },
+    "description": {
+      "tr": "Kaynağın fotoğrafını çekerek görüntülerden, web sitelerinden, videolardan ve QR kodlarından metin ayıkla.",
+      "en": "Extract text from images, websites, videos, and QR codes by taking a picture of the source."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.tenderowl.frog",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/tenderowl/frog/issues",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Frog uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.tenderowl.frog",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.tenderowl.frog",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Frog from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.tenderowl.frog",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.tenderowl.frog",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "scans-to-pdf",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Scans to PDF",
+    "icon": "com.github.unrud.djpdf",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/Unrud/djpdf",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Taranmış belgelerden küçük, aranabilir PDF'ler oluşturun",
+      "en": "Create small, searchable PDFs from scanned documents"
+    },
+    "description": {
+      "tr": "Program, görüntüleri ikiye ayırır: ikitonlu ön plan görüntüsü (metin) ve renkli arka plan görüntüsü. Bu katmanlar ayrı sıkıştırılır. PDF'ye görünmez bir OCR metin katmanı eklenir ve bu sayede belge aranabilir hâle gelir. Renkli ve gri tonlamalı taramalar için iyi sonuçlar elde etmek adına bazı ön işlemler gereklidir. Önerilen araçlar Scan Tailor veya GIMP’tir. Grafiksel arayüz (GUI) ve komut satırı arayüzü dahildir.",
+      "en": "Create small, searchable PDFs from scanned documents. The program divides images into bitonal foreground images (text) and a color background image, then compresses them separately. An invisible OCR text layer is added, making the PDF searchable. Color and grayscale scans need some preparation for good results. Recommended tools are Scan Tailor or GIMP. A GUI and command line interface are included."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.unrud.djpdf",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/Unrud/djpdf",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Scans to PDF uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.unrud.djpdf",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.unrud.djpdf",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Scans to PDF from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.unrud.djpdf",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.unrud.djpdf",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "nocturne",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Nocturne",
+    "icon": "com.jeffser.Nocturne",
+    "license": "GPL-3.0-or-later",
+    "url": "https://jeffser.com/nocturne",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Müzik kitaplığınızı bir araya getirin",
+      "en": "Bring your music library together"
+    },
+    "description": {
+      "tr": "Özellikler Şarkılar, sanatçılar, albümler, radyolar ve çalma listeleri arasında keşif Çalma listesi yönetimi Ses ekolayzırı ve ses görselleştirici MPRIS entegrasyonu Entegre Navidrome sunucu yönetimi Otomatik şarkı sözü getirme İndirmeler ve çevrimdışı mod Şık arayüz",
+      "en": "A modern music client Features Compatibility with Jellyfin, OpenSubsonic, Bandcamp and local files Exploration by songs, artists, albums, radios and playlists Playlist management Audio equalizer and audio visualizer Mpris integration Integrated Navidrome instance management Automatic lyrics fetching Downloads and offline mode Cool interface"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.jeffser.Nocturne",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/Jeffser/Nocturne/discussions",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Nocturne uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.jeffser.Nocturne",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.jeffser.Nocturne",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Nocturne from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.jeffser.Nocturne",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.jeffser.Nocturne",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "blanket",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Blanket",
+    "icon": "com.rafaelmardojai.Blanket",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Blanket",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ortam seslerini dinleyin",
+      "en": "Listen to ambient sounds"
+    },
+    "description": {
+      "tr": "Farklı ortam seslerini dinleyerek odaklanma becerinizi iyileştirin ve üretkenliğinizi artırın Ayrıca sesli ortamlarda uyumanıza da yardımcı olabilir. Özellikler: Ön ayarları kaydet Özel ses ekle Arka planda kendiliğinden başlat MPRIS entegrasyonu Uygulamaya Dahil Olan Sesler: Kuşlar Tekne Şehir Kahve Dükkanı Şömine Pembe Gürültü Yağmur Yaz Gecesi Fırtına Akıntı Tren Dalgalar Beyaz Gürültü Rüzgar",
+      "en": "Improve focus and increase your productivity by listening to different ambient sounds Also can help you to fall asleep in a noisy environment. Features: Save presets Add custom sounds Auto start in background MPRIS integration Included Sounds in the App: Birds Boat City Coffee Shop Fireplace Pink Noise Rain Summer Night Storm Stream Train Waves White Noise Wind"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.rafaelmardojai.Blanket",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/rafaelmardojai/blanket",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Blanket uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.rafaelmardojai.Blanket",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.rafaelmardojai.Blanket",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Blanket from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.rafaelmardojai.Blanket",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.rafaelmardojai.Blanket",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "audio-sharing",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Audio Sharing",
+    "icon": "de.haeckerfelix.AudioSharing",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/AudioSharing/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Bilgisayarınızın sesini paylaşın",
+      "en": "Share your computer audio"
+    },
+    "description": {
+      "tr": "Ses Paylaşımı ile bilgisayarınızın kayıttan yürüttüğü sesi RTSP akışı biçiminde paylaşabilirsiniz. Bu akış, sonrasında diğer aygıtlarca, örneğin VLC kullanılarak oynatılabilir. Sesi ağ akışı olarak paylaşarak, ses alıcı amacıyla kullanılmayan yaygın aygıtları da (ör. akıllı telefonlar) alıcı olarak kullanabilirsiniz. Örneğin, bilgisayarda Bluetooth modülü olmadığından masaüstü bilgisayarlarla uyumsuz ses aksesuarları vardır. Bu uygulama yardımıyla, bilgisayar sesi sonrasında Bluetooth aksesuarına bağlanan akıllı telefonda çalınabilir.",
+      "en": "With Audio Sharing you can share your current computer audio playback in the form of an RTSP stream. This stream can then be played back by other devices, for example using VLC. By sharing the audio as a network stream, you can also use common devices that are not intended to be used as audio sinks (eg. smartphones) to receive it. For example, there are audio accessories that are not compatible with desktop computers (e.g. because the computer does not have a Bluetooth module installed)."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub de.haeckerfelix.AudioSharing",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/AudioSharing",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Audio Sharing uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.haeckerfelix.AudioSharing",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update de.haeckerfelix.AudioSharing",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Audio Sharing from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.haeckerfelix.AudioSharing",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update de.haeckerfelix.AudioSharing",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "shortwave",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Shortwave",
+    "icon": "de.haeckerfelix.Shortwave",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Shortwave/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "İnternet radyolarını dinle",
+      "en": "Listen to internet radio"
+    },
+    "description": {
+      "tr": "Shortwave, 50.000’i aşkın istasyon barındıran veri tabanına erişmenizi sağlayan internet radyo oynatıcısıdır. Özellikler: Beğendiğiniz istasyonları ekleyerek kendi kitaplığınızı oluşturun Yeni radyo istasyonlarını kolayca arayın ve keşfedin Parçaları kendiliğinden tanıma, ayrı ayrı kaydetme özelliği Küçük ve büyük ekranlarla uyumlu, duyarlı uygulama düzeni Desteklenen ağ aygıtlarında ses çalma (ör. Google Chromecast) GNOME masaüstü ortamı ile kusursuz tümleşim",
+      "en": "Shortwave is an internet radio player that provides access to a station database with over 50,000 stations. Features: Create your own library where you can add your favorite stations Easily search and discover new radio stations Automatic recognition of tracks, with the possibility to save them individually Responsive application layout, compatible for small and large screens Play audio on supported network devices (e.g. Google Chromecasts) Seamless integration into the GNOME desktop environment"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub de.haeckerfelix.Shortwave",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/Shortwave",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Shortwave uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.haeckerfelix.Shortwave",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update de.haeckerfelix.Shortwave",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Shortwave from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.haeckerfelix.Shortwave",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update de.haeckerfelix.Shortwave",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pipeline",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Pipeline",
+    "icon": "de.schmidhuberj.tubefeeder",
+    "license": "GPL-3.0-or-later",
+    "url": "https://mobile.schmidhuberj.de/pipeline/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Video oluşturucuları takip edin",
+      "en": "Follow video creators"
+    },
+    "description": {
+      "tr": "Pipeline, farklı web sitelerinde gezinmenize gerek kalmadan YouTube ve PeerTube videolarını izlemenizi ve indirmenizi sağlar. Uyumlu tasarımı, her tür ekranda içeriklerin keyfini çıkarmanızı sağlar. Pipeline'ın yapmanıza izin verdikleri: Gözde kanallarınızı arayıp abone olun. Bütün aboneliklerinizin videolarını tek bir akışta toplayın. Kısa videolar ve video serileri gibi istenmeyen ögeleri beslemeden süz. Videoları istediğiniz oynatıcıyla izleyin. Videoları çevrimdışı izlemek için indirin. Daha sonra izlemek istediğiniz videoları yönetin. Aboneliklerinizi YouTube veya NewPipe'dan içeri aktarın.",
+      "en": "Pipeline lets you watch and download videos from YouTube and PeerTube, all without needing to navigate through different websites. Its adaptive design allows you to enjoy content on any screen size. Pipeline allows you to: Search for you favorite channels and subscribe to them. Aggregate the videos of all subscriptions into a single feed. Filter out unwanted items from the feed, like short videos or videos from a series. Play those videos either in the built-in video player or with any other video player of your choice. Download videos for offline viewing. Manage videos you want to watch later."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub de.schmidhuberj.tubefeeder",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.com/schmiddi-on-mobile/pipeline/-/wikis/home",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Pipeline uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.schmidhuberj.tubefeeder",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update de.schmidhuberj.tubefeeder",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Pipeline from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.schmidhuberj.tubefeeder",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update de.schmidhuberj.tubefeeder",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "plattenalbum",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Plattenalbum",
+    "icon": "de.wagnermartin.Plattenalbum",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/SoongNoonien/plattenalbum",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Müziğinize bağlanın",
+      "en": "Connect to your music"
+    },
+    "description": {
+      "tr": "Music Player Daemon (MPD) için bir istemci. Büyük albüm kapaklarını görüntülerken koleksiyonunuza göz atın. Oynatma listelerini yönetmeden müziğinizi dinleyin.",
+      "en": "A client for the Music Player Daemon (MPD). Browse your collection while viewing large album covers. Play your music without managing playlists."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub de.wagnermartin.Plattenalbum",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/SoongNoonien/plattenalbum",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Plattenalbum uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.wagnermartin.Plattenalbum",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update de.wagnermartin.Plattenalbum",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Plattenalbum from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.wagnermartin.Plattenalbum",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update de.wagnermartin.Plattenalbum",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "amberol",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Amberol",
+    "icon": "io.bassi.Amberol",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/World/amberol",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Müzik çalar, daha çoğu değil",
+      "en": "Plays music, and nothing else"
+    },
+    "description": {
+      "tr": "Amberol, görkem sanrıları olmayan bir müzik çalardır. Yalnızca yerel sisteminizdeki müzikleri çalmak istiyorsanız, Amberol aradığınız müzik çalardır. Geçerli özellikleri: uyarlanır kullanıcı arayüzü albüm görselini kullanarak kullanıcı arayüzü renklendirme şarkıları sıralamak için sürükle ve bırak desteği karıştır ve yinele MPRIS tümleşimi",
+      "en": "Amberol is a music player with no delusions of grandeur. If you just want to play music available on your local system then Amberol is the music player you are looking for. Current features: adaptive UI UI recoloring using the album art drag and drop support to queue songs shuffle and repeat MPRIS integration"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.bassi.Amberol",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/amberol",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Amberol uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.bassi.Amberol",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.bassi.Amberol",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Amberol from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.bassi.Amberol",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.bassi.Amberol",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cine",
+    "categoryId": "multimedia",
+    "subcategoryId": "players",
+    "name": "Cine",
+    "icon": "io.github.diegopvlk.Cine",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/diegopvlk/Cine",
+    "tags": [
+      "Multimedya",
+      "Medya Oynatıcılar",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Videolarınızı oynatın",
+      "en": "Play your videos"
+    },
+    "description": {
+      "tr": "Cine, zarif arayüzü yüksek performanslı motorla birleştirerek sorunsuz izleme deneyimi sunar. Basit Tasarım: Zarif, dikkat dağıtıcı unsur içermeyen arayüz MPV Tabanlı: MPV'nin gücünden yararlanarak mükemmel oynatma ve dosya biçimi desteği Ses ve Alt Yazı: Her ikisi için de parça seçimi ve eşzamanlamayı denetleyin Video Denetimleri: Parlaklık, karşıtlık, yakınlaştırma, en boy oranı gibi ayarları kolayca yapın.",
+      "en": "Cine combines a clean interface with a high-performance engine to deliver a seamless viewing experience. Simple Design: A refined, distraction-free interface MPV-Based: Leverages the robust power of MPV for great playback and format support Audio and Subtitles: Control track selection and synchronization for both Video Controls: Easily adjust brightness, contrast, zoom, aspect ratio, etc."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.diegopvlk.Cine",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/diegopvlk/Cine",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Cine uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.diegopvlk.Cine",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.diegopvlk.Cine",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Cine from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.diegopvlk.Cine",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.diegopvlk.Cine",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "conjure",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Conjure",
+    "icon": "io.github.nate_xyz.Conjure.desktop",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/nate-xyz/conjure",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Görüntüleri sihirli bir şekilde dönüştürün",
+      "en": "Magically transform images"
+    },
+    "description": {
+      "tr": "Yeniden boyutlandırma, kırpma, döndürme, çevirme ve filtreler ve efektler dahil görüntülerinize çeşitli ImageMagick komutları uygulayın.",
+      "en": "Apply various ImageMagick commands to your images, including resizing, cropping, rotating, flipping, and applying filters and effects."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.nate_xyz.Conjure.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/nate-xyz/conjure",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Conjure uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.nate_xyz.Conjure.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.nate_xyz.Conjure.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Conjure from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.nate_xyz.Conjure.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.nate_xyz.Conjure.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ex-falso",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Ex Falso",
+    "icon": "io.github.quodlibet.ExFalso",
+    "license": "GPL-2.0-or-later",
+    "url": "https://quodlibet.readthedocs.org",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ses dosyalarınızdaki etiketleri düzenler",
+      "en": "Edit tags in your audio files"
+    },
+    "description": {
+      "tr": "Ex Falso, Quod Libet ile aynı etiket düzenleme arayüzüne sahip bir etiket düzenleyicidir. Desteklediği bütün dosya biçimleri için, dosyada istediğiniz bütün etiketleri görüntüleyip düzenlemenize izin verir. Desteklenen dosya biçimleri; Ogg Vorbis/Opus/Speex/FLAC, MP3, FLAC, MOD/XM/IT, Musepack, Wavpack, MPEG-4 AAC, Monkeys Audio, WMA, SPC ve MIDI içerir.",
+      "en": "Ex Falso is a tag editor with the same tag editing interface as Quod Libet. It lets you display and edit any tags you want in the file, for all the file formats it supports. Supported file formats include Ogg Vorbis/Opus/Speex/FLAC, MP3, FLAC, MOD/XM/IT, Musepack, Wavpack, MPEG-4 AAC, Monkeys Audio, WMA, SPC, MIDI."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.quodlibet.ExFalso",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://quodlibet.readthedocs.io/en/latest/guide/index.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Ex Falso uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.quodlibet.ExFalso",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.quodlibet.ExFalso",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Ex Falso from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.quodlibet.ExFalso",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.quodlibet.ExFalso",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "drum-machine",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Drum Machine",
+    "icon": "io.github.revisto.drum-machine",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/revisto/drum-machine",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Davul ritimleri oluştur ve çal",
+      "en": "Create and play drum beats"
+    },
+    "description": {
+      "tr": "Davul Makinesi; davul örüntülerini oluşturmak, oynatmak ve yönetmek için çağdaş ve sezgisel uygulamadır. Müzisyenler, yapımcılar ve ritim oluşturmayla ilgilenenler için dört dörtlüktür, bu uygulama davul örüntüsü programlama için basit arayüz sağlar. İyi eğlenceler! Özellikler: Ayarlanabilir BPM denetimi Genel karışım için ses denetimi Bas davulu, trampet, hi-hat ve daha çoğunu içeren çoklu davul sesleri Sanatçı adı, şarkı adı ve kapak resmi gömmek için üst veri desteği Tüm işlevlere hızlı erişim için klavye kısayolları",
+      "en": "Drum Machine is a modern and intuitive application for creating, playing, and managing drum patterns. Perfect for musicians, producers, and anyone interested in rhythm creation, this application provides a simple interface for drum pattern programming."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.revisto.drum-machine",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/revisto/drum-machine",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Drum Machine uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.revisto.drum-machine",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.revisto.drum-machine",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Drum Machine from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.revisto.drum-machine",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.revisto.drum-machine",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mousai",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Mousai",
+    "icon": "io.github.seadve.Mousai",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/SeaDve/Mousai",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Şarkıları saniyeler içinde tanıyın",
+      "en": "Identify songs in seconds"
+    },
+    "description": {
+      "tr": "Kullanımı kolay bir arayüzle bilmek istediğiniz şarkıları keşfedin. Mousai, Shazam'a benzer şekilde şarkıları tanıyabilen basit bir uygulamadır. Sadece dinle düğmesine tıklayın ve ardından birkaç saniye bekleyin. Sihirli bir şekilde o şarkının adını ve sanatçısını getirecektir! Not: Bu, audd.io API'sini kullanır, bu nedenle daha fazla deneme almak için sitelerinde oturum açmak gerekir.",
+      "en": "Discover songs you are aching to know with an easy-to-use interface. Mousai is a simple application that can recognize songs similar to Shazam. Just click the listen button, and then wait a few seconds. It will magically return the title and artist of that song! Note: This uses the API of audd.io, so it is necessary to log in to their site to get more trials."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.seadve.Mousai",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/SeaDve/Mousai",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Mousai uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.seadve.Mousai",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.seadve.Mousai",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Mousai from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.seadve.Mousai",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.seadve.Mousai",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "constrict",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Constrict",
+    "icon": "io.github.wartybix.Constrict",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Constrict",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Videoları hedef boyutlara sıkıştır",
+      "en": "Compress videos to target sizes"
+    },
+    "description": {
+      "tr": "Constrict, videolarınızı seçtiğiniz dosya boyutuna sıkıştırır. Bu, belirli dosya boyutu sınırları olan hizmetlere yüklemek için kullanışlıdır. Artık video sıkıştırmak için çevrim içi hizmetlere ya da başka bit hızlarında yeniden kodlamanın elle deneme yanılma yöntemine güvenmek zorunda kalmayacaksınız. Özellikleri: Sezgisel, kullanımı kolay arayüz. Her videonun hedef dosya boyutunu karşılamak için yeniden kodlanacağı ortalama bit hızı, çözünürlük, kare hızı ve ses kalitesinin kendiliğinden hesaplanması. Birden çok videonun tek çıktı dizinine toplu sıkıştırılması.",
+      "en": "Constrict compresses your videos to your chosen file size — useful for uploading to services with specific file size limits. No more relying on online services for video compression, or the manual trial-and-error of re-encoding at various bitrates yourself. Features include: An intuitive, easy to use interface. Automatic calculation of average bitrate (ABR), resolution, framerate, and audio quality each video is re-encoded with to meet the target file size. Bulk compression of multiple videos to one output directory. Customization of framerate limits, to ensure a clearer or smoother image."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.wartybix.Constrict",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/Constrict",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Constrict uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.wartybix.Constrict",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.wartybix.Constrict",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Constrict from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.wartybix.Constrict",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.wartybix.Constrict",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "goodvibes",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Goodvibes",
+    "icon": "io.gitlab.Goodvibes",
+    "license": "GPL-3.0",
+    "url": "https://gitlab.com/goodvibes/goodvibes",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "İnternet radyolarını dinleyin",
+      "en": "Play web radios"
+    },
+    "description": {
+      "tr": "Goodvibes, GNU/Linux için basit bir internet radyo oynatıcısıdır. Çoklu ortam tuşları, bildirimler, sistem uyku engellemesi ve MPRIS2 desteği gibi bir ses oynatıcıdan bekleyebileceğiniz tüm temel özelliklerle birlikte gelmektedir.",
+      "en": "Goodvibes is a simple internet radio player for GNU/Linux. It comes with every basic features you can expect from an audio player, such as multimedia keys, notifications, system sleep inhibition, and MPRIS2 support."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.gitlab.Goodvibes",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://goodvibes.readthedocs.io",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Goodvibes uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.gitlab.Goodvibes",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.gitlab.Goodvibes",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Goodvibes from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.gitlab.Goodvibes",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.gitlab.Goodvibes",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "daikhan",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Daikhan",
+    "icon": "io.gitlab.daikhan.stable",
+    "license": "AGPL-3.0-or-later",
+    "url": "https://gitlab.com/daikhan/daikhan",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Video/Müzik oynatırken stiliniz olsun",
+      "en": "Play Videos/Music with style"
+    },
+    "description": {
+      "tr": "Güzel bir arayüze sahip, basit fakat güçlü bir medya oynatıcı. Hoş klavye kısayolları, oturumu geri getirme kabiliyeti, ve çok daha fazlasına sahip. NOT: Bu uygulama henüz geliştirme aşamasının başında olup gelecekte büyük değişiklikler geçirmesi mümkündür.",
+      "en": "A simple yet powerful media player with a beautiful interface. It has nice keyboard shortcuts, session restore capabilities, and much more. NOTE: The app is in early stages of development and bound to change significantly in the future."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.gitlab.daikhan.stable",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.com/daikhan/daikhan",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Daikhan uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.gitlab.daikhan.stable",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.gitlab.daikhan.stable",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Daikhan from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.gitlab.daikhan.stable",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.gitlab.daikhan.stable",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gaupol",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "Gaupol",
+    "icon": "io.otsaloma.gaupol.desktop",
+    "license": "GPL-3.0+",
+    "url": "https://otsaloma.io/gaupol/",
+    "tags": [
+      "Multimedya",
+      "Video ve Ekran Kaydı",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Metin tabanlı altyazılar için düzenleyici.",
+      "en": "Editor for text-based subtitles"
+    },
+    "description": {
+      "tr": "Gaupol, metin tabanlı altyazı dosyaları için bir düzenleyicidir. Birçok altyazı dosya biçimini destekler ve video eşleştirmek için altyazı oluşturma, metinleri düzenleme ve altyazıları zamanlama araçları sağlar.",
+      "en": "Gaupol is an editor for text-based subtitle files. It supports multiple subtitle file formats and provides means of creating subtitles, editing texts and timing subtitles to match video."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.otsaloma.gaupol.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/otsaloma/gaupol/tree/master/doc",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Gaupol uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.otsaloma.gaupol.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.otsaloma.gaupol.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Gaupol from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.otsaloma.gaupol.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.otsaloma.gaupol.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "aegisub",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "Aegisub",
+    "icon": "org.aegisub.Aegisub",
+    "license": "BSD-3-Clause AND MIT AND MPL-1.1",
+    "url": "https://aegisub.org",
+    "tags": [
+      "Multimedya",
+      "Video ve Ekran Kaydı",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Altyazı oluştur ve düzenle",
+      "en": "Create and modify subtitles"
+    },
+    "description": {
+      "tr": "Aegisub özgür ve açık kaynak kodlu bir platformlar arası altyazı düzenleme programıdır. Aegisub, altyazıları sesle eşleştirmeyi hızlı ve kolay hale getirir ve yerleşik gerçek zamanlı video önizlemesi de dahil olmak üzere, yazı biçimlendirme için birçok güçlü araç sunar. Aegisub, başlangıçta dizgi işlemini, özellikle anime fansub'larında, daha az zahmetli bir deneyim haline getirmek için oluşturuldu.",
+      "en": "Aegisub is a free, cross-platform open source tool for creating and modifying subtitles. Aegisub makes it quick and easy to time subtitles to audio, and features many powerful tools for styling them, including a built-in real-time video preview. Aegisub was originally created as a tool to make typesetting, particularly in anime fansubs, a less painful experience."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.aegisub.Aegisub",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://aegisub.org/docs/latest/main_page",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Aegisub uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.aegisub.Aegisub",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.aegisub.Aegisub",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Aegisub from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.aegisub.Aegisub",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.aegisub.Aegisub",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "entangle",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Entangle",
+    "icon": "org.entangle_photo.Manager",
+    "license": "GPL-3.0+",
+    "url": "https://entangle-photo.org/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Bağlı Kamera Denetleme ve Yakalama",
+      "en": "Tethered Camera Control & Capture"
+    },
+    "description": {
+      "tr": "Entangle, bilgisayara USB ile bağlı dijital kameraları denetlemek için kullanılan bir programdır. Entangle yeni görüntüler yakalamak için kamera deklanşörünü tetikleyebilir. Kamera tarafından desteklendiğinde, çekimden önce görüntünün sürekli güncellenen bir önizlemesi görüntülenebilir. Görüntüler kamera tarafından yakalandığında indirilecek ve görüntülenecektir. Entangle ayrıca kamera ayarlarının bilgisayardan değiştirilmesine de izin vermektedir. Entangle, Nikon ve Canon'un çoğu DSLR kamerası, bunların bazı kompakt kamera modelleri ve diğer üreticilerin çeşitli kameralarıyla uyumludur.",
+      "en": "Entangle is a program used to control digital cameras that are connected to the computer via USB. Entangle can trigger the camera shutter to capture new images. When supported by the camera, a continuously updating preview of the scene can be displayed prior to capture. Images will be downloaded and displayed as they are captured by the camera. Entangle also allows the settings of the camera to be changed from the computer. Entangle is compatible with most DSLR cameras from Nikon and Canon, some of their compact camera models, and a variety of cameras from other manufacturers."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.entangle_photo.Manager",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://entangle-photo.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Entangle uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.entangle_photo.Manager",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.entangle_photo.Manager",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Entangle from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.entangle_photo.Manager",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.entangle_photo.Manager",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-brasero",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "GNOME Brasero",
+    "icon": "org.gnome.Brasero",
+    "license": "GPL-2.0-or-later",
+    "url": "https://wiki.gnome.org/Apps/Brasero",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "CD/DVD yaz ve kopyala",
+      "en": "Create and copy CDs and DVDs"
+    },
+    "description": {
+      "tr": "Brasero, GNOME Masaüstü için bir CD/DVD yazma uygulamasıdır. Mümkün olduğunca sade olacak şekilde tasarlanmıştır ve kullanıcıların disklerini kolayca ve hızlı bir şekilde oluşturmalarına olanak tanıyan bazı özgün özelliklere sahiptir. Brasero Veri ve Ses CD/DVD'lerini oluşturabilir, kopyalayabilir ve diske yazabilir. CD-TEXT, çoklu oturum ve joliet uzantılarına tam destek sunar. Diğer yerel uygulamalardan ya da paylaşılan uzak sürücülerden dosyaları sürükleyip bırakarak, kolayca diske yazabilirsiniz.",
+      "en": "Brasero is a application to burn CD/DVD for the GNOME Desktop. It is designed to be as simple as possible and has some unique features to enable users to create their discs easily and quickly. Brasero can create, copy and burn Data and Audio CD/DVDs. It fully supports CD-TEXT, multisession and joliet extensions. You can simply drag and drop files from other local applications or from remote shared drives to easily burn them to a disc."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Brasero",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.gnome.org/users/brasero/stable/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Brasero uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Brasero",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Brasero",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Brasero from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Brasero",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Brasero",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-audio-player",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "GNOME Audio Player",
+    "icon": "org.gnome.Decibels",
+    "license": "GPL-3.0",
+    "url": "https://apps.gnome.org/Decibels/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ses dosyalarını oynat",
+      "en": "Play audio files"
+    },
+    "description": {
+      "tr": "Yalnızca ses dosyalarını oynatan bir ses oynatıcı. Düzenlenmiş müzik kitaplığı gerektirmez ve sizi tonlarca işlevsellikle doldurmaz. Ses Oynatıcı yine de şu gelişmiş özellikleri sunar: Parçanın şık bir dalga biçimi Ayarlanır oynatma hızı Kolay yönetim denetimleri Aynı anda birden çok dosya oynatımı",
+      "en": "An audio player that just plays audio files. It doesn't require an organized music library and won't overload you with tons of functionality. Audio Player still offers advanced features such as: An elegant waveform of the track Adjustable playback speed Easy seek controls Playing multiple files at the same time"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Decibels",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/decibels/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Audio Player uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Decibels",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Decibels",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Audio Player from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Decibels",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Decibels",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-easytag",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "GNOME EasyTAG",
+    "icon": "org.gnome.EasyTAG",
+    "license": "GPL-2.0+",
+    "url": "https://wiki.gnome.org/Apps/EasyTAG",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ses dosyası üstverilerini düzenleyin",
+      "en": "Edit audio file metadata"
+    },
+    "description": {
+      "tr": "MP3, MP2, MP4/AAC, FLAC, Ogg Opus, Ogg Speex, Ogg Vorbis, MusePack, Monkey's Audio ve WavPack dosyalarının etiketlerini görüntüleyin ve düzenleyin. Çevrimiçi veritabanlarında albümleri arayın, etiketleri topluca düzenleyin, çalma listeleri oluşturun ve bir grup dosyayı yeniden adlandrın. Basit ve hoş GTK+ arayüzü; GNU/Linux ve Windows ortamında etiketlemeyi kolaylaştırır.",
+      "en": "View and edit tags for MP3, MP2, MP4/AAC, FLAC, Ogg Opus, Ogg Speex, Ogg Vorbis, MusePack, Monkey's Audio and WavPack files. Look up albums in online databases, bulk edit tags, create playlists and rename a collection of files. A simple and nice GTK+ interface makes tagging easier under GNU/Linux and Windows."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.EasyTAG",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.gnome.org/users/easytag/stable/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME EasyTAG uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.EasyTAG",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.EasyTAG",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME EasyTAG from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.EasyTAG",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.EasyTAG",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-image-viewer",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "GNOME Image Viewer",
+    "icon": "org.gnome.Loupe",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Loupe/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Resimleri görüntüle ve düzenle",
+      "en": "View and edit images"
+    },
+    "description": {
+      "tr": "Resimlere göz at, üst verilerini görüntüle; kırpma, döndürme ya da çevirme gibi hızlı düzenlemeler yap.",
+      "en": "Explore images, view their metadata, and make quick edits by cropping, rotating, or flipping them."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Loupe",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/loupe",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Image Viewer uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Loupe",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Loupe",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Image Viewer from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Loupe",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Loupe",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-music",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "GNOME Music",
+    "icon": "org.gnome.Music",
+    "license": "GPL-2.0+ and LGPL-2.0+ and CC-BY-SA-4.0",
+    "url": "https://apps.gnome.org/Music/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Müzik derleminizi çalın ve yönetin",
+      "en": "Play and organize your music collection"
+    },
+    "description": {
+      "tr": "Müziğinizi dinlemenin kolay ve hoş yolu. Yerel derleminizdeki parçaları bulun, kendiliğinden oluşturulan çalma listelerini kullanın veya yenisini oluşturun.",
+      "en": "An easy and pleasant way to play your music. Find tracks in your local collection, use automatically generated playlists or curate a fresh one."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Music",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.gnome.org/users/gnome-music/stable/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Music uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Music",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Music",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Music from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Music",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Music",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-network-displays",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "GNOME Network Displays",
+    "icon": "org.gnome.NetworkDisplays.desktop",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/GNOME/gnome-network-displays",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "GNOME için ekran aktarımı",
+      "en": "Screencasting for GNOME"
+    },
+    "description": {
+      "tr": "GNOME Ağ Ekranları, masaüstünüzü uzaktaki ekrana aktarmanızı sağlar. Miracast ve Chromecast iletişim kurallarını destekler.",
+      "en": "GNOME Network Displays allows you to cast your desktop to a remote display. Supports the Miracast and Chromecast protocols."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.NetworkDisplays.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/gnome-network-displays",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Network Displays uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.NetworkDisplays.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.NetworkDisplays.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Network Displays from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.NetworkDisplays.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.NetworkDisplays.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-podcasts",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "GNOME Podcasts",
+    "icon": "org.gnome.Podcasts",
+    "license": "GPL-3.0",
+    "url": "https://apps.gnome.org/Podcasts/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Gözde gösterilerinizi dinleyin",
+      "en": "Listen to your favorite shows"
+    },
+    "description": {
+      "tr": "GNOME ile pürüzsüzce tümleşen hafif arayüzde podcastlerinizi oynatın, güncelleyin ve yönetin. Podcastler, türlü ses biçimlerini oynatır ve dinlemeyi nerede durdurduğunuzu anımsar. RSS/Atom, iTunes ve Soundcloud bağlantıları aracılığıyla gösterilere abone olabilirsiniz. Diğer uygulamalardaki abonelikler OPML dosyaları aracılığıyla içe aktarılabilir.",
+      "en": "Play, update, and manage your podcasts from a lightweight interface that seamlessly integrates with GNOME. Podcasts can play various audio formats and remember where you stopped listening. You can subscribe to shows via RSS/Atom, iTunes, and Soundcloud links. Subscriptions from other apps can be imported via OPML files."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Podcasts",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/podcasts",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Podcasts uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Podcasts",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Podcasts",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Podcasts from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Podcasts",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Podcasts",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-video-player",
+    "categoryId": "multimedia",
+    "subcategoryId": "players",
+    "name": "GNOME Video Player",
+    "icon": "org.gnome.Showtime",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Showtime/",
+    "tags": [
+      "Multimedya",
+      "Medya Oynatıcılar",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Dikkat dağılmadan izle",
+      "en": "Watch without distraction"
+    },
+    "description": {
+      "tr": "Gözde film ve video dosyalarınızı zahmetsizce oynatın. Video Oynatıcı izlerken gözden yiten basit yürütme denetimleri, ayarlanır oynatma hızı, çoklu dil ve alt yazı parçaları ve ekran görüntüleriyle yani kolay izleme deneyimi için gerekli her şeyle donatılmıştır.",
+      "en": "Play your favorite movies and video files without hassle. Video Player features simple playback controls that fade out of your way when you're watching, fullscreen, adjustable playback speed, multiple language and subtitle tracks, and screenshots — everything you need for a straightforward viewing experience."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Showtime",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/showtime",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Video Player uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Showtime",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Showtime",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Video Player from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Showtime",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Showtime",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-sound-juicer",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "GNOME Sound Juicer",
+    "icon": "org.gnome.SoundJuicer.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://wiki.gnome.org/Apps/SoundJuicer",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Temiz arayüzlü ve basit seçenekli CD kopyalayıcısı",
+      "en": "CD ripper with a clean interface and simple preferences"
+    },
+    "description": {
+      "tr": "Ses Sıkıcı, basit ve temiz CD kopyalama aracıdır. Sesi ses CDʼlerinden aktarmanızı, bilgisayarınızın anlayabileceği ve çalabileceği ses dosyalarına çevirmenizi sağlar. Ses Sıkıcı, ses parçalarını doğrudan CDʼden çalmayı da sağlar böylece CDʼyi kopyalamadan önce önizlemenize izin verir. Ses Sıkıcı, kolay kullanım için tasarlanmıştır ve azıcık kullanıcı etkileşimiyle çalışır. Ses Sıkıcıʼyı çalıştırdığınızda sürücüdeki CDʼyi inceleyecek ve özgürce edinilebilen MusicBrainz hizmetini kullanarak ses parçaları hakkında bilgi edinmeyi deneyecektir.",
+      "en": "Sound Juicer is a simple and clean CD ripping tool. It allows you to extract the audio from audio compact discs and convert them into audio files that your computer can understand and play. Sound Juicer can also play the audio tracks directly from the CD, allowing you to preview the CD before ripping it. Sound Juicer is designed to be easy to use, and to work with little user intervention. When you start Sound Juicer, it will examine the CD in the drive and try to locate information about the audio tracks using the freely-available MusicBrainz service."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.SoundJuicer.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.gnome.org/users/sound-juicer/stable/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Sound Juicer uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.SoundJuicer.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.SoundJuicer.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Sound Juicer from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.SoundJuicer.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.SoundJuicer.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-sound-recorder",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "GNOME Sound Recorder",
+    "icon": "org.gnome.SoundRecorder.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://wiki.gnome.org/Apps/SoundRecorder",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "GNOME için sade, çağdaş bir ses kaydedici",
+      "en": "A simple, modern sound recorder for GNOME"
+    },
+    "description": {
+      "tr": "Ses Kaydedicisi, ses kaydetmeniz ve oynatmanız için kolay bir yol sunan sade ve çağdaş bir arayüz sağlar. Temel düzenlemeler yapmanıza ve sesli notlar oluşturmanıza olanak tanır. Ses Kaydedicisi, kaydetme sürecini kendi kendine yönetir; böylece, bir önceki kaydı yanlışlıkla silmekten korkmanıza gerek kalmaz. Desteklenen ses biçimleri: Ogg Vorbis, Opus, FLAC, MP3 ve MOV",
+      "en": "Sound Recorder provides a simple and modern interface that provides a straight-forward way to record and play audio. It allows you to do basic editing, and create voice memos. Sound Recorder automatically handles the saving process so that you do not need to worry about accidentally discarding the previous recording. Supported audio formats: Ogg Vorbis, Opus, FLAC, MP3 and MOV"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.SoundRecorder.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/vocalis/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Sound Recorder uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.SoundRecorder.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.SoundRecorder.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Sound Recorder from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.SoundRecorder.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.SoundRecorder.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-frogr",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "GNOME frogr",
+    "icon": "org.gnome.frogr",
+    "license": "GPL-3.0-only",
+    "url": "https://wiki.gnome.org/Apps/Frogr",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "GNOME için Flickr karşıya yükleyici",
+      "en": "A flickr uploader for GNOME"
+    },
+    "description": {
+      "tr": "frogr, kullanıcıların Flickr fotoğraf barındırma hizmetindeki hesaplarını basit ve doğrudan bir arayüzle yönetmelerini sağlar. Tüm temel Flickr özelliklerini destekler, resimlerin yüklenmesi, açıklama eklenmesi, etiketlerin ayarlanması ve küme ve grup havuzlarının yönetilmesi dahil.",
+      "en": "frogr allows users to manage their accounts on the Flickr photo hosting service with a simple and direct interface. It supports all the basic Flickr features, including uploading pictures, adding descriptions, setting tags and managing sets and groups pools."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.frogr",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/frogr",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME frogr uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.frogr",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.frogr",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME frogr from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.frogr",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.frogr",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-video-trimmer",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "GNOME Video Trimmer",
+    "icon": "org.gnome.gitlab.YaLTeR.VideoTrimmer",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/YaLTeR/video-trimmer",
+    "tags": [
+      "Multimedya",
+      "Video ve Ekran Kaydı",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Videoları hızlıca kırp",
+      "en": "Trim videos quickly"
+    },
+    "description": {
+      "tr": "Video Kırpıcı, video içinde başı ve sonu belirtilmiş bir bölümü kesip dışarı aktarır. Videolar asla yeniden işlenmez, bu yüzden kırpa işlemi hızlı gerçekleşir ve videonun niteliği azalmaz.",
+      "en": "Video Trimmer cuts out a fragment of a video given the start and end timestamps. The video is never re-encoded, so the process is very fast and does not reduce the video quality."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.gitlab.YaLTeR.VideoTrimmer",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/YaLTeR/video-trimmer",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Video Trimmer uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.gitlab.YaLTeR.VideoTrimmer",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.gitlab.YaLTeR.VideoTrimmer",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Video Trimmer from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.gitlab.YaLTeR.VideoTrimmer",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.gitlab.YaLTeR.VideoTrimmer",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "symboleditor",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "SymbolEditor",
+    "icon": "org.kde.SymbolEditor.desktop",
+    "license": "GPL-2.0-or-later",
+    "url": "https://userbase.kde.org/Special:myLanguage/SymbolEditor",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Çapraz köşe sembol düzenleyicisi",
+      "en": "A cross stitch symbol editor"
+    },
+    "description": {
+      "tr": "SymbolEditor, nasıl gerçekleneceğine dair ipucu içeren QPainterPath nesneleri kitaplıkları oluşturabilen bir programdır. Aslında KXStitch uygulaması için sembol kitaplıkları oluşturmak için tasarlanmıştı fakat benzer özellikteki diğer uygulamalar da kullanabilir. Sembol tasarlamak için çizgi, bezier eğrisi, dikdörtgen ve elipsi de içeren bir takım araçlar vardır. Herhangi bir yazı tipiden metin karakterler ve sembolller döndürülebilir ya da aynalanabilir. Semboller doldurulabilir ya da doldurulmayabilir, çizgi bitiş türü ve birleştirme biçem değiştirilebilir ve çizgi kalınlığı değişken olabilir.",
+      "en": "SymbolEditor is a program that can create libraries of QPainterPath objects with hints on how to render them. It was originally designed to create symbol libraries for the KXStitch application, but other applications using similar functionality could also make use of them. There are a number of tools to aid the designing of symbols, including lines, bezier curves, rectangle and ellipse. Text characters can be selected from any font and the symbols can be mirrored or rotated. Symbols can be filled or unfilled, the line end type and joining style can be changed and the line thickness can be varied."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.SymbolEditor.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "http://docs.kde.org/development/en/extragear-graphics/SymbolEditor/index.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "SymbolEditor uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.SymbolEditor.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.SymbolEditor.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch SymbolEditor from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.SymbolEditor.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.SymbolEditor.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "amarok",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Amarok",
+    "icon": "org.kde.amarok",
+    "license": "GPL-2.0+",
+    "url": "https://amarok.kde.org",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Müziğinizi yeniden keşfedin",
+      "en": "Rediscover your music"
+    },
+    "description": {
+      "tr": "Amarok; ücretsiz, çapraz platformlu, çok amaçlı, güçlü ve çok özellikli bir müzikçalar ve koleksiyon yöneticisidir. Özellikler: Farklı kriterlerle eşleşen devingen çalma listeleri Derecelendirme desteği ile koleksiyon yönetimi Temel iPod, MTP ve UMS müzikçalar aygıtlar desteği Tümleştirilmiş İnternet hizmetleri: last.fm, Magnatune, Ampache ve daha fazlası Betik yazımı desteği Kapak görseli yöneticisi Ses düzeyi dengeleme desteği",
+      "en": "Amarok is a free, cross-platform, versatile, powerful and feature-rich music player and collection manager. Features: Dynamic playlists matching different criteria Collection managing with rating support Support for basic iPod, MTP and UMS music player devices Integrated Internet services: last.fm, Magnatune, Ampache and more. Scripting support Cover manager Replay gain support"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.amarok",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=amarok",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Amarok uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.amarok",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.amarok",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Amarok from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.amarok",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.amarok",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "audex",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Audex",
+    "icon": "org.kde.audex",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.kde.org/audex",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "CD-ROM’larınızdaki sesleri bilgisayarınıza aktarın",
+      "en": "Grab the audio from your CD-ROMs"
+    },
+    "description": {
+      "tr": "Audeks bir ses CD’si aktarıcısı uygulamadır. CD’lerinizden sesleri çıkarmanıza ve onları bilgisayarınızda veya başka bir aygıtınızda dinlemenize olanak tanır. Kullanılabiliyorsa CD’lerinizin kapak bilgisini ve sanatçı/şarkı üst verisini almanızı sağlamak için CDDB ve MusicBrainz tümleştirmesi sunar.",
+      "en": "Audex is a CD ripper application. It lets you extract the audio from your CDs to let you listen to them on your computer and your other devices. It includes CDDB and MusicBrainz integrations to fetch the metadata and covers for your CDs if available."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.audex",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.kde.org/audex",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Audex uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.audex",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.audex",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Audex from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.audex",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.audex",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "audiotube",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "AudioTube",
+    "icon": "org.kde.audiotube",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/en/audiotube",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "YouTube Müzik Uygulaması",
+      "en": "YouTube Music app"
+    },
+    "description": {
+      "tr": "AudioTube, YouTube Müzik’te arama yapabilir; albümleri, sanatçıları listeler; kendiliğinden üretilmiş çalma listelerini, albümleri çalar ve kendi çalma listenizi oluşturmanıza izin verir. Masaüstü bilgisayarlar ve cep telefonları için uyarlanmıştır.",
+      "en": "AudioTube can search YouTube Music, list albums and artists, play automatically generated playlists, albums and allows to put your own playlist together. It is adapted to mobile phones and desktop computers."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.audiotube",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.kde.org/en/audiotube",
+    "usage": {
+      "tr": {
+        "steps": [
+          "AudioTube uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.audiotube",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.audiotube",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch AudioTube from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.audiotube",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.audiotube",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dragon-player",
+    "categoryId": "multimedia",
+    "subcategoryId": "players",
+    "name": "Dragon Player",
+    "icon": "org.kde.dragonplayer",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/dragonplayer",
+    "tags": [
+      "Multimedya",
+      "Medya Oynatıcılar",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Video dosyalarını ve akışlarını oynatın",
+      "en": "Play video files and streams"
+    },
+    "description": {
+      "tr": "Dragon, özellikler yerine yalınlığa odaklanan bir çoklu ortam oynatıcısıdır. Basit arayüzü, yolunuza çıkmayacak şekilde tasarlanmıştır ve çoklu ortam dosyalarını kolayca oynatmanızı sağlar. Özellikler: Oynatmak veya duraklatmak için tıklayın ve tam ekran kipine girmek veya çıkmak için çift tıklayın. Alt yazı dilini seçin ve varsa diliniz için olan alt yazıyı kendiliğinden yükleyin. Ses parçasını seçin. Video parçasını seçin. Sararak ses düzeyini ayarlayın.",
+      "en": "Dragon Player is a video player focusing on simplicity instead of features. Its easy-to-use interface is designed to get out of your way and simply play your video files and streams. Features: Click to play or pause, and double-click to enter or exit full screen mode. Choose the subtitle language, and automatically load the right one for your language, if possible. Choose the audio track. Choose the video track. Adjust the volume by scrolling."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.dragonplayer",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=dragonplayer",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Dragon Player uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.dragonplayer",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.dragonplayer",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Dragon Player from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.dragonplayer",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.dragonplayer",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "drawy",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Drawy",
+    "icon": "org.kde.drawy",
+    "license": "GPL-3.0-or-later",
+    "url": "https://invent.kde.org/graphics/drawy",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Kullanışlı, sınırsız beyin fırtınası aracın!",
+      "en": "Your handy, infinite brainstorming tool"
+    },
+    "description": {
+      "tr": "Drawy, akıcı ve duyarlı bir tuval üzerinde sonsuz bir beyaz tahtada fikirler, diyagramlar ve görsel notlar oluşturmanıza olanak tanır. Basınca duyarlı tablet desteğiyle çizim yapabilir, metin ekleyebilir, görseller ekleyebilir ve içeriğinizi net bir şekilde düzenlemek için dikdörtgenler, elipsler, oklar ve çizgiler gibi temel şekilleri kullanabilirsiniz. Kendi renk paletinizi seçebilir ve gerektiğinde çalışmalarınızı görsel dosyaları olarak dışa aktarabilirsiniz. Drawy, hafif ve hızlı kalacak şekilde tasarlanmıştır, bu da fikirleri yakalamayı ve dikkat dağıtıcı unsurlar olmadan özgürce çalışmayı kolaylaştırır.",
+      "en": "Drawy lets you create ideas, diagrams, and visual notes on an infinite whiteboard with a smooth and responsive canvas. You can draw with pressure-sensitive tablet support, add text, insert images, and use basic shapes such as rectangles, ellipses, arrows, and lines to organise your content clearly. You can choose your own color palette and export your work as image files whenever needed. Drawy is built to stay lightweight and fast, making it easy to capture ideas and work freely without distractions."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.drawy",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/graphics/drawy",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Drawy uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.drawy",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.drawy",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Drawy from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.drawy",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.drawy",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "glaxnimate",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Glaxnimate",
+    "icon": "org.kde.glaxnimate",
+    "license": "GPL-3.0+",
+    "url": "https://glaxnimate.org/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Vektör Canlandırma Düzenleyicisi",
+      "en": "Vector Animation Editor"
+    },
+    "description": {
+      "tr": "Glaxnimate bir açık kaynaklı vektör canlandırma ve hareket tasarımı uygulamasıdır. Özellikler: Ara Doldurma Ön Kompozisyonlar Zaman Germe Yol Üzerinde Hareket Şekil Niteleyicileri Metin Desteği Hareketli Gradyanlar Rasterden Vektöre Betik Yazımı Desteği Desteklenen dosya biçimleri: Lottie Hareketli SVG Hareketli WebP Hareketli Vektör Çizilebilirleri RIVE Video Dışa Aktarım Grafik Sayfası Dışa Aktarım",
+      "en": "Glaxnimate is an open-source vector animation and motion design desktop application. Features: Tweening Precompositions Time Stretching Motion Along Path Shape Modifiers Text Support Animated Gradients Raster to Vector Scripting Support Supported file formats: Lottie Animated SVG Animated WebP Animated Vector Drawables RIVE Video Export Spritesheet Export"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.glaxnimate",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.glaxnimate.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Glaxnimate uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.glaxnimate",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.glaxnimate",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Glaxnimate from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.glaxnimate",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.glaxnimate",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gwenview",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Gwenview",
+    "icon": "org.kde.gwenview.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/gwenview",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Görsel görüntüleyicisi",
+      "en": "Image Viewer"
+    },
+    "description": {
+      "tr": "Gwenview, KDE için hızlı ve kolay kullanılır bir görsel görüntüleyicisidir; bir görsel koleksiyonu içinde gezinmek ve onu görüntülemek için idealdir. Özellikler: Temel görsel düzenlemesi: Döndürme, kırpma, yeniden boyutlandırma, yansıtma, ters çevirme, kırmızı göz azaltma ve parlaklık/karşıtlık/gama ayarlama Görsellere oklar, şekiller, metin kutuları, görsel damgaları ve çok daha fazlasını ekleyin Kopyalama, taşıma, silme ve benzer temel dosya yönetimi işlevleri",
+      "en": "Gwenview is a fast and easy to use image viewer by KDE, ideal for browsing and displaying a collection of images. Features: Simple image editing: rotate, crop, resize, mirror, flip, reduce red eye, and adjust brightness, contrast, or gamma Annotate and mark up images with arrows, shapes, text boxes, image stamps, and more Basic file management actions such as copy, move, delete, and others"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.gwenview.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=gwenview",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Gwenview uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.gwenview.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.gwenview.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Gwenview from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.gwenview.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.gwenview.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "hana",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Hana",
+    "icon": "org.kde.hana",
+    "license": "GPL-3.0-or-later",
+    "url": "https://invent.kde.org/georgefb/hana",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Video küçük görseli üreteci",
+      "en": "Video thumbnails generator"
+    },
+    "description": {
+      "tr": "Hana, video dosyalarından küçük görseller oluşturmak ve onları tek bir görselde birleştirmek için bir uygulamadır. Özellikler Paralel işleme Satır ve sütün sayısını ayarlayabilme olanağı Dosya bilgisini gösterme olanağı Küçük görsel genişliğini ve boşluklandırmayı ayarla Arka plan ve metin renklerini ayarla",
+      "en": "Application to create thumbnail images from video files and join them in one image. Features parallel processing set number of rows and columns toggle file info set thumbnail width and spacing set background and text colors"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.hana",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/georgefb/hana",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Hana uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.hana",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.hana",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Hana from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.hana",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.hana",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "juk",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "JuK",
+    "icon": "org.kde.juk.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://juk.kde.org/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Müzikçalar",
+      "en": "Music Player"
+    },
+    "description": {
+      "tr": "JuK; MP3, Ogg Vorbis ve FLAC ses dosyalarını destekleyen bir müzik kutusu uygulamasıdır. Ses dosyalarının “künyelerini” düzenlemenize ve koleksiyon ve çalma listelerini yönetmenize izin verir. Ana odak noktası müzik yönetimidir.",
+      "en": "JuK is an audio jukebox application, supporting collections of MP3, Ogg Vorbis, and FLAC audio files. It allows you to edit the \"tags\" of your audio files, and manage your collection and playlists. Its main focus, in fact, is on music management."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.juk.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=juk",
+    "usage": {
+      "tr": {
+        "steps": [
+          "JuK uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.juk.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.juk.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch JuK from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.juk.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.juk.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kaffeine",
+    "categoryId": "multimedia",
+    "subcategoryId": "players",
+    "name": "Kaffeine",
+    "icon": "org.kde.kaffeine.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://kde.org/applications/multimedia/kaffeine/",
+    "tags": [
+      "Multimedya",
+      "Medya Oynatıcılar",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Çoklu Ortam Oynatıcısı",
+      "en": "Multimedia Player"
+    },
+    "description": {
+      "tr": "Kafein birçoklu ortam oynatıcısıdır. Onu diğerlerinden farklı kılan özellik, sayısal TV'nin (DVB) mükemmel bir şekilde desteklenmesidir. Kafein, kullanıcı dostu bir arayüze sahiptir, böylece ilk kez tanışan kullanıcılar bile filmlerini hemen DVD’den (DVD menüleri, alt yazılar, bölümler vb.), VCD’den veya herhangi bir dosyadan oynatmaya başlayabilirler.",
+      "en": "Kaffeine is a media player. What makes it different from the others is its excellent support of digital TV (DVB). Kaffeine has user-friendly interface, so that even first time users can start immediately playing their movies: from DVD (including DVD menus, titles, chapters, etc.), VCD, or a file."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kaffeine.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://kde.org/applications/multimedia/kaffeine/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kaffeine uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kaffeine.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kaffeine.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kaffeine from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kaffeine.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kaffeine.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kamoso",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Kamoso",
+    "icon": "org.kde.kamoso",
+    "license": "GPL-2.0+",
+    "url": "https://userbase.kde.org/Kamoso",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Fotoğraf veya video çekmek için web kameranızı kullanın",
+      "en": "Use your webcam to take pictures and make videos"
+    },
+    "description": {
+      "tr": "Kamoso, kameranızı kullanmak için basit ve kullanıcı dostu bir programdır. Fotoğraf çekmek ve paylaşmak için videolar oluşturmak için kullanın.",
+      "en": "Kamoso is a simple and friendly program to use your camera. Use it to take pictures and make videos to share."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kamoso",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kamoso",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kamoso uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kamoso",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kamoso",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kamoso from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kamoso",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kamoso",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kasts",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Kasts",
+    "icon": "org.kde.kasts",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/kasts/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Pod yayını uygulaması",
+      "en": "Podcast application"
+    },
+    "description": {
+      "tr": "Kasts, hem masaüstü hem de taşınabilirde iyi çalışan, yakınsak bir pod yayını uygulamasıdır. Temel özellikleri: Çalma kuyruğu üzerinden bölüm yönetimi Çalma konumlarını, gpodder.net veya gpodder-nextcloud üzerinden eşzamanlama Değişken çalma hızı Pod yayını arama Tam sistem tümleşimi; örn. dinlerken sistem uykusunu engelleme",
+      "en": "Kasts is a convergent podcast application that looks good on desktop and mobile. Its main features are: Episode management through play queue Sync playback positions with other clients through gpodder.net or gpodder-nextcloud Variable playback speed Search for podcasts Full system integration: e.g. inhibit system suspend while listening"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kasts",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/multimedia/kasts/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kasts uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kasts",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kasts",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kasts from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kasts",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kasts",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kcolorchooser",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "KColorChooser",
+    "icon": "org.kde.kcolorchooser.desktop",
+    "license": "MIT",
+    "url": "https://apps.kde.org/kcolorchooser/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Renk seçici ve palet düzenleyici",
+      "en": "Color selector and palette editor"
+    },
+    "description": {
+      "tr": "KColorChooser, renkleri karıştırmak ve özel renk paletleri oluşturmak için kullanılan bir renk paleti aracıdır. Damlacığı kullanarak, ekrandaki herhangi bir pikselin rengini alabilir. Birkaç yaygın renk paleti içerilmiştir; örneğin standart Web renkleri ve Oksijen renk şeması.",
+      "en": "KColorChooser is a color palette tool, used to mix colors and create custom color palettes. Using the dropper, it can obtain the color of any pixel on the screen. A number of common color palettes are included, such as the standard Web colors and the Oxygen color scheme."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kcolorchooser.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.kde.org/kcolorchooser/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KColorChooser uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kcolorchooser.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kcolorchooser.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KColorChooser from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kcolorchooser.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kcolorchooser.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kgraphviewer",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "KGraphViewer",
+    "icon": "org.kde.kgraphviewer.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/kgraphviewer",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Graphviz DOT graf görüntüleyicisi",
+      "en": "A Graphviz DOT graph viewer"
+    },
+    "description": {
+      "tr": "K Grafik Görüntüleyicisi bir Graphiz DOT graf dosyası görüntüleyicisidir. Zamanı dolmuş diğer GraphViz araçlarının yerini alması amaçlanmıştır. Grafikler genel olarak bilimsel alanda ve bilgisayar bilişmlerinde kullanılmaktadır.",
+      "en": "KGraphViewer is a Graphviz DOT graph file viewer, aimed to replace the other outdated Graphviz tools. Graphs are commonly used in scientific domains and particularly in computer science. Features: Zooming Threaded loading of several graphs in tabs Saving of the recent files list Manual reload of files Display of a bird-eye view of the graph Moving of the graph by dragging Full featured printing Perfect drawing of all graphviz example graphs Automatically choose dot for directed graphs and neato for undirected Possibility to use an arbitrary layout algorithm as soon as it produces xdot format Automatic reloading..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kgraphviewer.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kgraphviewer",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KGraphViewer uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kgraphviewer.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kgraphviewer.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KGraphViewer from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kgraphviewer.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kgraphviewer.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kid3",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Kid3",
+    "icon": "org.kde.kid3",
+    "license": "GPL-2.0+",
+    "url": "https://kid3.kde.org/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ses dosyalarının üst verisini düzenleyin",
+      "en": "Edit audio file metadata"
+    },
+    "description": {
+      "tr": "Kid3 ses etiketi düzenleyicisi ile MP3, Ogg/Vorbis, DSF, FLAC, Opus, MPC, APE, MP4/AAC, MP2, Speex, TrueAudio, WavPack, WMA, WAV, AIFF ve izleyici dosyalardaki etiketleri düzenleyebilirsiniz. MP3 dosyalarındaki ID3 etiketlerinin tüm kareleri düzenlenebilir ve ID3v1.1, ID3v2.3 and ID3v2.4 arasında dönüştürülebilir. Uyuşturulan şarkı sözleri düzenlenebilir ve LRC Karaoke dosyası olarak içe/dışa aktarılabilir. Birden çok dosyanın etiketi bir araya getirilebilir. Dosya adlarından, diğer etiket alanlarının içeriğinden etiket oluşturulabilir.",
+      "en": "With Kid3, an audio tag editor, you can edit tags in MP3, Ogg/Vorbis, DSF, FLAC, Opus, MPC, APE, MP4/AAC, MP2, Speex, TrueAudio, WavPack, WMA, WAV, AIFF and tracker files. All frames in the ID3 tags of MP3 files can be edited, and it is possible to convert between ID3v1.1, ID3v2.3 and ID3v2.4. Synchronized lyrics can be edited, imported and exported to LRC Karaoke files. The tags of multiple files can be set together. It is possible to generate tags from file names or the contents of other tag fields and to generate file names from tags and rename folders from tags."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kid3",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/index.php?application=kid3",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kid3 uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kid3",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kid3",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kid3 from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kid3",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kid3",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kolourpaint",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "KolourPaint",
+    "icon": "org.kde.kolourpaint.desktop",
+    "license": "BSD-2-Clause and LGPL-2.0+ and GFDL-1.2",
+    "url": "https://apps.kde.org/kolourpaint/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Resim yapma programı",
+      "en": "Paint Program"
+    },
+    "description": {
+      "tr": "KolourPaint, tez raster görseller oluşturabileceğiniz basit bir boyama programıdır. Bir rötuş aracı ve basit görsel düzenleme görevleri için kullanışlıdır. Özellikler: Çeşitli şekiller, çizgiler, dörtgenler, yuvarlatılmış dörtgenler, ovaller ve çokgenler desteği Eğriler, çizgiler ve metin Renk seçicisi Seçimler Döndürme, tek renkli resim ve diğer gelişmiş efektler",
+      "en": "KolourPaint is a simple painting program to quickly create raster images. It is useful as a touch-up tool and for simple image editing tasks. Features: Support for drawing various shapes - lines, rectangles, rounded rectangles, ovals and polygons Curves, lines and text Color picker Selections Rotation, monochrome and other advanced effects"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kolourpaint.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kolourpaint",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KolourPaint uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kolourpaint.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kolourpaint.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KolourPaint from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kolourpaint.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kolourpaint.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kontrast",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Kontrast",
+    "icon": "org.kde.kontrast",
+    "license": "GPL-3.0-or-later",
+    "url": "https://kde.org/applications/en/kontrast",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Renk karşıtlığını denetle",
+      "en": "Check color contrast"
+    },
+    "description": {
+      "tr": "Kontrast, bir renk karşıtlığı denetleyicisidir ve renk kombinasyonlarınızın okunabilir ve erişilebilir olduğundan emin olmanızı sağlar.",
+      "en": "Kontrast is a color contrast checker and tells you if your color combinations are distinct enough to be readable and accessible."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kontrast",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/accessibility/kontrast/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kontrast uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kontrast",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kontrast",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kontrast from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kontrast",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kontrast",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kphotoalbum",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "KPhotoAlbum",
+    "icon": "org.kde.kphotoalbum",
+    "license": "GPL-3.0",
+    "url": "https://kphotoalbum.org",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "KDE görsel yönetimi yazılımı",
+      "en": "KDE image management software"
+    },
+    "description": {
+      "tr": "K Fotoğraf Albümü; bir fotoğraf koleksiyonunu künyelemek, yönetmek ve onu aranabilir kılmak için bir uygulamadır.",
+      "en": "KPhotoAlbum is an application for tagging and managing a photo collection and making it searchable."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kphotoalbum",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://kphotoalbum.org",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KPhotoAlbum uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kphotoalbum",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kphotoalbum",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KPhotoAlbum from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kphotoalbum",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kphotoalbum",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kruler",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "KRuler",
+    "icon": "org.kde.kruler.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://www.kde.org/applications/graphics/kruler/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ekran Cetveli",
+      "en": "Screen Ruler"
+    },
+    "description": {
+      "tr": "K Cetvel, pikselleri ölçmek için ekran üstü bir cetveldir. 0’ı başlangıç noktanızda konumlandırın ve başlangıç noktası ile imleciniz arasındaki kesin piksel uzaklığını ölçün.",
+      "en": "KRuler is an on-screen ruler for measuring pixels. Position the 0 at your starting point and measure the precise pixel distance between the starting point and your cursor."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kruler.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/graphics/kruler",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KRuler uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kruler.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kruler.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KRuler from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kruler.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kruler.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kwave",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Kwave",
+    "icon": "org.kde.kwave",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/kwave/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ses Düzenleyicisi",
+      "en": "Sound editor"
+    },
+    "description": {
+      "tr": "K Dalga, birçok dosya biçimini kaydedebilen, çalabilen, açabilen ve düzenleyebilen bir ses düzenleyicisidir. K Dalga, sesi birçok şekilde düzenlemeyi kolaylaştırır. Ses düzeyini ayarla: Solma, kaybolma veya özel genlik eğrisi Ses düzeyini sabit bir çarpanla ölçeklendir Ses düzeyini normalleştir Frekans içeriğini ayarla Düşük geçiş süzgeci Bant geçişi süzgeci Çentik süzgeci Perde kayması Diğer özellikler: Gürültü ekle Sessizlik ekle Ses örneklem hızını dönüştür Konuma git Panodan ses ekle Sesi tersine çevir Etiketler arasındaki ses bloklarını ayrı dosyalar olarak kaydet Sonagram (Spektogram) Desteklenen dosya...",
+      "en": "Kwave is a sound editor that can record to, play, open, and edit many file formats. Kwave makes it simple to edit audio in many ways. Adjust volume level: Fade in, fade out, or custom amplitude curve Scale volume by a constant factor Normalize volume Adjust frequency content: Lowpass filter Bandpass filter Notch filter Pitch shift Other features: Add noise Add silence Convert audio sample rate Go to position Insert audio from clipboard Reverse audio Save audio blocks between labels as separate files Sonagram (spectrogram) Supported file formats: WAV (*.wav) Ogg/Opus (*.opus) Ogg/Vorbis (*.ogg) MP3 (*.mp3) FLAC..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kwave",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kwave",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kwave uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kwave",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kwave",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kwave from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kwave",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kwave",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kxstitch",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "KXStitch",
+    "icon": "org.kde.kxstitch",
+    "license": "GPL-2.0-or-later",
+    "url": "https://userbase.kde.org/Special:myLanguage/KXStitch",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Çapraz dikiş desen oluşturucusu",
+      "en": "A cross stitch pattern creator"
+    },
+    "description": {
+      "tr": "KXStitch, size çapraz dikiş desenler ve çizelgeler oluşturmanızı sağlayan bir programdır. Kalıplar sıfırdan ya da kullanıcı tarafından tanımlanmış ızgaradan oluşturulabilir. Bunlar sizin desen ilerlemenize göre büyüyebilir ya da küçülebilir. Alternatif olarak, çoğu resim dosya biçiminden görsel içe aktarabilir, renk sayısını düşürebilir ve dönüşümü yalnızca dikiş ile sınırlayabilir ya da kesirli dikiş kullanabilirsiniz. Ayrıca görselleri, üzerinden geçmek için arka planda kullanabilirsiniz. Bu içe aktarılan resimler, sağlanan araçlarla düzenlenebilir; böylece son tasarımınızı elde edebilirsiniz.",
+      "en": "KXStitch is a program that lets you create cross stitch patterns and charts. Patterns can be created from scratch on a user defined size of grid, which can be enlarged or reduced in size as your pattern progresses. Alternatively you can import images from many graphics file formats which will allow you to reduce the number of colors and to restrict the conversion to full stitches or optionally use fractional stitches. You may also use images as backgrounds allowing you to trace over them. These imported images can then be modified using the supplied tools to produce your final design."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kxstitch",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/stable_kf6/en/kxstitch/kxstitch/index.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KXStitch uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kxstitch",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kxstitch",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KXStitch from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kxstitch",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kxstitch",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "optiimage",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "OptiImage",
+    "icon": "org.kde.optiimage",
+    "license": "LGPL-2.1-only",
+    "url": "https://apps.kde.org/optiimage/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Görsel Boyutu Eniyileyicisi",
+      "en": "Image optimizer to reduce the size of images"
+    },
+    "description": {
+      "tr": "PNG, JPEG, WebP ve SVG türü görselleri destekleyen bir görsel sıkıştırıcısı olan OptiImage ile görsellerinizi eniyileyin. Görsellerin üst verisinin tutulup tutulmaması seçeneğiyle hem kayıpsız hem de kayıplı sıkıştırma kiplerini destekler. Ayrıca eskisinin üzerine yazmak yerine yeni bir görselin oluşturulduğu güvenli bir kipi de vardır. Aşağıdaki araçları kullanır: PNG görselleri için oxipng JPEG görselleri için jpegoptim SVG görselleri için scour WebP görselleri için cwebp",
+      "en": "Optimize your images with OptiImage, a useful image compressor that supports PNG, JPEG, WebP and SVG file types. It supports both lossless and lossy compression modes with an option whether to keep or not metadata of images. It additionally has a safe mode, where a new image is created instead of overwriting the old one. It uses the following tools: oxipng for PNG images jpegoptim for JPEG images scour for SVG images cwebp for WebP images"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.optiimage",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/graphics/optiimage",
+    "usage": {
+      "tr": {
+        "steps": [
+          "OptiImage uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.optiimage",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.optiimage",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch OptiImage from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.optiimage",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.optiimage",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "pix",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Pix",
+    "icon": "org.kde.pix.desktop",
+    "license": "LGPL-3.0",
+    "url": "https://apps.kde.org/pix",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Görsel Galerisi",
+      "en": "Image Gallery"
+    },
+    "description": {
+      "tr": "Piks, bir görsel galerisi ve görüntüleyicidir. Piks, bir görsel düzenleyici gibi diğer uygulamalarda görsel açmak için kullanılabilir, dosyalara künyeler, resimlere ek açıklamalar ekleyebilir, onları döndürebilir ve paylaşabilir.",
+      "en": "Pix is an image gallery and image viewer. Pix can be used to open images with other applications like an image editor, add tags to the files, add annotations to pictures, rotate and share them."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.pix.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/maui/pix",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Pix uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.pix.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.pix.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Pix from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.pix.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.pix.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "plasmatube",
+    "categoryId": "multimedia",
+    "subcategoryId": "players",
+    "name": "PlasmaTube",
+    "icon": "org.kde.plasmatube",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.kde.org/plasmatube/",
+    "tags": [
+      "Multimedya",
+      "Medya Oynatıcılar",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "YouTube Videolarını İzleyin",
+      "en": "Watch YouTube videos"
+    },
+    "description": {
+      "tr": "PlasmaTube, telefonunuzda veya masaüstünüzde Plasma ile bütünleşmiş zarif bir arayüz ile YouTube videolarını izlemenize olanak verir.",
+      "en": "PlasmaTube allows you to watch YouTube videos on your phone or desktop using a elegant user interface integrated with the rest of Plasma."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.plasmatube",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.kde.org/plasmatube/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "PlasmaTube uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.plasmatube",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.plasmatube",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch PlasmaTube from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.plasmatube",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.plasmatube",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "skanlite",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Skanlite",
+    "icon": "org.kde.skanlite.desktop",
+    "license": "GPL-2.0+ and GFDL-1.3",
+    "url": "https://apps.kde.org/skanlite",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Görsel Tarama Uygulaması",
+      "en": "Image Scanning Application"
+    },
+    "description": {
+      "tr": "Skanlite, görselleri taramak ve kaydetmek için basit bir görsel tarama uygulamasıdır. Düz yataklı tarayıcılarla tarama için eniyilenmiştir. Skanlite, desteklenen tarayıcılarla yalnızca fotoğraf ve belgeleri değil, saydam slaytları ve film şeritlerini de yakalayabilir. Özellikler: Her taranan görsel için kaydetme penceresi veya otomatik ad ve biçim oluşturma ile belirtilen klasöre anında kaydetme Ağ tarayıcıları desteği Son tarama için seçim özelliği ile önizleme Bir görselde birden çok seçimi tarama",
+      "en": "Skanlite is a simple image scanning application to scan and save images. It is optimized for scanning with flatbed scanners. Skanlite can capture not only photos and documents, but also transparent slides and filmstrips, with supported scanners. Features: Save dialog for every image scanned or saving the images immediately in a specified folder with auto-generated names and format Support for networks scanners Preview with selection feature for the final scan Scanning multiple selections of an image"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.skanlite.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=skanlite",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Skanlite uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.skanlite.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.skanlite.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Skanlite from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.skanlite.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.skanlite.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "skanpage",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Skanpage",
+    "icon": "org.kde.skanpage.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/skanpage/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Çok sayfalı belgeleri ve görselleri tarayın",
+      "en": "Scan multi-page documents and images"
+    },
+    "description": {
+      "tr": "Skanpage, çok sayfalı belgeleri taramak için eniyilenmiş yalın bir tarama uygulamasıdır. Ayrıca tek sayfalı belgeleri veya görselleri de tarayıp kaydedebilir. Özellikler: Düz yatak ve ADF tarayıcılardan tarama Tarama aygıtı için yapılandırılabilir seçenekler Taranan sayfaların yeniden sıralanması, döndürülmesi ve silinmesi Çoklu sayfalı PDF belgeleri ve görsel dosyaları olarak kayıt",
+      "en": "Skanpage is a simple scanning application optimized for multi-page document scanning. It can also scan and save single-page documents and images. Features: Scanning from flatbed and ADF scanners Configurable options for scanning device Reordering, rotation, and deletion of scanned pages Saving to multi-page PDF documents and image files"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.skanpage.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.kde.org/skanpage/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Skanpage uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.skanpage.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.skanpage.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Skanpage from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.skanpage.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.skanpage.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "subtitle-composer",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "Subtitle Composer",
+    "icon": "org.kde.subtitlecomposer",
+    "license": "GPL-2.0+",
+    "url": "https://invent.kde.org/multimedia/subtitlecomposer",
+    "tags": [
+      "Multimedya",
+      "Video ve Ekran Kaydı",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Temel ve gelişmiş düzenleme işlemlerini destekleyen video altyazı düzenleyici",
+      "en": "Video subtitle editor that supports basic and advanced editing operations"
+    },
+    "description": {
+      "tr": "Altyazı Oluşturucusu, temel ve gelişmiş düzenleme işlemlerini destekleyen, açık kaynaklı ve metin tabanlı bir altyazı düzenleyicidir. Özellikler Metin Altyazı Biçimlerini Aç/Kaydet - SubRip/SRT, MicroDVD, SSA/ASS, MPlayer, TMPlayer ve YouTube altyazıları Açık/OCR Grafik Altyazı Biçimleri - VobSub (.idx/.sub/.rar), BluRay/PGS (*.sup), ffmpeg tarafından desteklenen biçimler (DVD/Vob, DVB, XSUB, HDMV-PGS) Demux Graphics/video dosyasından Metin Altyazı Akışı - SRT, SSA/ASS, MOV metni, MicroDVD, DVD/Vob, DVB, XSUB, HDMV-PGS PocketSphinx kullanarak ses/video dosyasından konuşma tanıma Akıllı dil/metin kodlama**...",
+      "en": "Subtitle Composer is an open source text-based subtitle editor that supports basic and advanced editing operations. Features Open/Save Text Subtitle Formats - SubRip/SRT, MicroDVD, SSA/ASS, MPlayer, TMPlayer and YouTube captions Open/OCR Graphics Subtitle Formats - VobSub (.idx/.sub/.rar), BluRay/PGS (*.sup), formats supported by ffmpeg (DVD/Vob, DVB, XSUB, HDMV-PGS) Demux Graphics/Text Subtitle Stream from video file - SRT, SSA/ASS, MOV text, MicroDVD, DVD/Vob, DVB, XSUB, HDMV-PGS Speech recognition from audio/video file using PocketSphinx Smart language/text encoding** detection Live preview of subtitles in..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.subtitlecomposer",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/multimedia/subtitlecomposer",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Subtitle Composer uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.subtitlecomposer",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.subtitlecomposer",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Subtitle Composer from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.subtitlecomposer",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.subtitlecomposer",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "telly-skout",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Telly Skout",
+    "icon": "org.kde.telly-skout",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/telly-skout",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Yakınsak bir Kirigami TV Kılavuzu",
+      "en": "A convergent Kirigami TV guide"
+    },
+    "description": {
+      "tr": "Televizyon Çocuğu, yakınsak bir Kirigami TV kılavuzudur. Sık kullanılan kanallarınız için TV Spielfilm veya bir XMLTV dosyasından TV programlarını gösterir.",
+      "en": "Telly Skout is a convergent Kirigami TV guide. It shows the TV program for your favorite channels from TV Spielfilm or an XMLTV file."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.telly-skout",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/utilities/telly-skout",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Telly Skout uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.telly-skout",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.telly-skout",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Telly Skout from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.telly-skout",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.telly-skout",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "musicbrainz-picard",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "MusicBrainz Picard",
+    "icon": "org.musicbrainz.Picard",
+    "license": "GPL-2.0-or-later",
+    "url": "https://picard.musicbrainz.org/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Picard, MusicBrainz veri tabanı tarafından desteklenen, platformlar arası bir müzik etiketleme yazılımıdır.",
+      "en": "Picard is a cross-platform music tagger powered by the MusicBrainz database"
+    },
+    "description": {
+      "tr": "Müzik kitaplığınızı temizlemeniz mi gerekiyor? Picard, MusicBrainz'in açık kaynaklı, platformlar arası bir müzik etiketleyicisidir. Mevcut herhangi bir meta veri olmadan bile ses dosyalarını tanımlama yeteneğine sahiptir. Picard, müzik dosyalarınızı yeniden adlandırarak ve bunları tam istediğiniz gibi bir klasör yapısında sıralayarak müzik koleksiyonunuzu düzenlemenize yardımcı olur. Çeşitli eklentiler mevcuttur ve hatta kendinizinkini bile yazabilirsiniz. Picard çok çeşitli ses biçimlerini destekler ve ayrıca sizin için bir CD'nin tamamını arayabilir. Ses dosyalarını etiketlemek hiç bu kadar kolay olmamıştı.",
+      "en": "Do you need to clean up your music library? Picard is an open-source cross-platform music tagger by MusicBrainz. It has the ability to identify audio files even without any existing metadata. Picard helps you organize your music collection by renaming your music files and sorting them into a folder structure exactly the way you want it. A variety of plugins are available and you can even write your own. Picard supports a wide range of audio formats and can also lookup an entire CD for you. Tagging audio files has never been easier."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.musicbrainz.Picard",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://picard-docs.musicbrainz.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "MusicBrainz Picard uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.musicbrainz.Picard",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.musicbrainz.Picard",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch MusicBrainz Picard from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.musicbrainz.Picard",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.musicbrainz.Picard",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "volume-control",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Volume Control",
+    "icon": "org.pulseaudio.pavucontrol",
+    "license": "GPL-2.0+",
+    "url": "https://freedesktop.org/software/pulseaudio/pavucontrol/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Aygıt ve uygulama ses seviyelerini ayarlayın",
+      "en": "Adjust device and app volumes"
+    },
+    "description": {
+      "tr": "PulseAudio Ses Denetimi (pavucontrol) PulseAudio ses sunucusu için bir ses denetim aracıdır (“ karıştırıcı”). Geleneksel karıştırıcı araçlarının aksine, bu araç hem donanım aygıtlarının hem de her oynatım akışının ses seviyesini ayrı ayrı denetlemenize olanak tanır.",
+      "en": "PulseAudio Volume Control (pavucontrol) is a volume control tool (“mixer”) for the PulseAudio sound server. In contrast to classic mixer tools, this one allows you to control both the volume of hardware devices and of each playback stream separately."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.pulseaudio.pavucontrol",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://freedesktop.org/software/pulseaudio/pavucontrol/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Volume Control uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.pulseaudio.pavucontrol",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.pulseaudio.pavucontrol",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Volume Control from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.pulseaudio.pavucontrol",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.pulseaudio.pavucontrol",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ristretto",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "Ristretto",
+    "icon": "org.xfce.ristretto",
+    "license": "GPL-2.0+",
+    "url": "https://docs.xfce.org/apps/ristretto/start",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Hızlı ve hafif resim görüntüleyici",
+      "en": "Fast and lightweight image viewer"
+    },
+    "description": {
+      "tr": "Ristretto, Xfce masaüstü ortamı için resim göstericidir. Ristretto Resim Gösterici; resimleri görüntülemek, resimler arasında gezinmek, resimlerle sunum yapmak, resimleri resim düzenleyici gibi başka uygulamalarla açmak ya da resmi masaüstü arka planı olarak ayarlamak için kullanılabilecek uygulamadır.",
+      "en": "Ristretto is an image viewer for the Xfce desktop environment. The Ristretto Image Viewer is an application that can be used to view and scroll through images, run a slideshow of images, open images with other applications like an image-editor or configure an image as the desktop wallpaper."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.xfce.ristretto",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.xfce.org/apps/ristretto/start",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Ristretto uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.xfce.ristretto",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.xfce.ristretto",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Ristretto from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.xfce.ristretto",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.xfce.ristretto",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "songrec",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "SongRec",
+    "icon": "re.fossplant.songrec",
+    "license": "GPL-3.0+",
+    "url": "https://songrec.fossplant.re/",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Bir sesten şarkıları kolayca tanıyın",
+      "en": "Recognize songs from audio easily"
+    },
+    "description": {
+      "tr": "SongRec, Rust ile yazılmış gayri-resmi bir Shazam istemcisidir. Hoparlörünüzden, mikrofonunuzdan veya ses dosyalarınızdan kolayca şarkıları bulmanıza yardımcı olur. Özellikler: - Herhangi bir ses dosyasından şarkı tanıyabilir. - Mikrofondan şarkı tanır. - Hem komut satırı hem de grafiksel kullanım. - Grafiksel ortamda tanınan şarkıların CSV formatında dışa alınabilen bir geçmişini sunar. - Hangi cihazı dinleyeceğini seçebileceğiniz mikrofondan sürekli şarkı tanıma modu. - Mikrofon yerine hoparlörünüzden çıkan müziği tanıma özelliği.",
+      "en": "SongRec is an unofficial Shazam client for Linux, written in Rust. It allows you to easily recognize songs from your speakers, microphone or audio files. Features: - Recognize tracks from an arbitrary audio file. - Recognize audio from the microphone. - Usage from both GUI and command line. - Provide an history of the recognized songs on the GUI, exportable to CSV. - Continuous song detection from the microphone, with the ability to choose your input device. - Ability to recognize songs from your speakers rather than your microphone."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub re.fossplant.songrec",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/marin-m/SongRec",
+    "usage": {
+      "tr": {
+        "steps": [
+          "SongRec uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run re.fossplant.songrec",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update re.fossplant.songrec",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch SongRec from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run re.fossplant.songrec",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update re.fossplant.songrec",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "parlatype",
+    "categoryId": "multimedia",
+    "subcategoryId": "players",
+    "name": "Parlatype",
+    "icon": "xyz.parlatype.Parlatype",
+    "license": "GPL-3.0+",
+    "url": "https://www.parlatype.xyz",
+    "tags": [
+      "Multimedya",
+      "Medya Oynatıcılar",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Çeviri yazımı için ortam oynatıcı",
+      "en": "Media player for transcription"
+    },
+    "description": {
+      "tr": "Parlatype, kullanımı kolay bir ortam oynatıcısıdır. Asıl amacı, konuşmayı yazıya dönüştürmenize yardım etmektir.",
+      "en": "Parlatype is an easy to use media player. Its main purpose is to help you transcribing speech."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub xyz.parlatype.Parlatype",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.parlatype.xyz",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Parlatype uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run xyz.parlatype.Parlatype",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update xyz.parlatype.Parlatype",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Parlatype from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run xyz.parlatype.Parlatype",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update xyz.parlatype.Parlatype",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "avidemux",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "Avidemux",
+    "icon": "org.avidemux.Avidemux",
+    "license": "GPL-2.0+",
+    "url": "https://www.avidemux.org/",
+    "tags": [
+      "Multimedya",
+      "Video ve Ekran Kaydı",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Kesme, filtreleme ve kodlama için basit açık kaynak video düzenleyici.",
+      "en": "Multi-purpose video editing and processing software"
+    },
+    "description": {
+      "tr": "Kesme, filtreleme ve kodlama için basit açık kaynak video düzenleyici. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Avidemux is a free open-source program designed for multi-purpose video editing and processing, which can be used on almost all known operating systems and computer platforms."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.avidemux.Avidemux",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.avidemux.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Avidemux uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.avidemux.Avidemux",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.avidemux.Avidemux",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Avidemux from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.avidemux.Avidemux",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.avidemux.Avidemux",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "olive",
+    "categoryId": "multimedia",
+    "subcategoryId": "video-capture",
+    "name": "Olive",
+    "icon": "org.olivevideoeditor.Olive",
+    "license": "GPL-3.0",
+    "url": "https://www.olivevideoeditor.org",
+    "tags": [
+      "Multimedya",
+      "Video ve Ekran Kaydı",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Düğüm tabanlı, açık kaynak doğrusal olmayan video düzenleyici.",
+      "en": "Non-linear video editor"
+    },
+    "description": {
+      "tr": "Düğüm tabanlı, açık kaynak doğrusal olmayan video düzenleyici. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Olive is a free non-linear video editor aiming to provide a fully-featured alternative to high-end professional video editing software."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.olivevideoeditor.Olive",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.olivevideoeditor.org",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Olive uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.olivevideoeditor.Olive",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.olivevideoeditor.Olive",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Olive from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.olivevideoeditor.Olive",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.olivevideoeditor.Olive",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tenacity",
+    "categoryId": "multimedia",
+    "subcategoryId": "audio-music",
+    "name": "Tenacity",
+    "icon": "org.tenacityaudio.Tenacity",
+    "license": "GPL-2.0 and CC-BY-3.0",
+    "url": "https://tenacityaudio.org",
+    "tags": [
+      "Multimedya",
+      "Ses ve Müzik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ses kaydı ve düzenleme için topluluk tarafından sürdürülen Audacity fork'u.",
+      "en": "Record and edit audio files"
+    },
+    "description": {
+      "tr": "Ses kaydı ve düzenleme için topluluk tarafından sürdürülen Audacity fork'u. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Tenacity is a free, easy-to-use, multi-track audio editor and recorder for Windows, Mac OS X, GNU/Linux and other operating systems. The interface is translated into many languages. You can use Tenacity to: Record live audio Convert tapes and records into digital recordings or CDs Edit WAV, AIFF, FLAC, MP2, MP3 or Ogg Vorbis sound files Cut, copy, splice or mix sounds together Change the speed or pitch of a recording Apply a wide range of other effects to audio recordings"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.tenacityaudio.Tenacity",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://tenacityaudio.org/docs/index.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Tenacity uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.tenacityaudio.Tenacity",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.tenacityaudio.Tenacity",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Tenacity from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.tenacityaudio.Tenacity",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.tenacityaudio.Tenacity",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-camera",
+    "categoryId": "multimedia",
+    "subcategoryId": "graphics",
+    "name": "GNOME Camera",
+    "icon": "org.gnome.Snapshot",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Snapshot/",
+    "tags": [
+      "Multimedya",
+      "Görsel ve Vektör Tasarım",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Resim ve video çek",
+      "en": "Take pictures and videos"
+    },
+    "description": {
+      "tr": "Resim ve video çek Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Take pictures and videos on your computer, tablet, or phone."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Snapshot",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/snapshot",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Camera uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Snapshot",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Snapshot",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Camera from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Snapshot",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Snapshot",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);

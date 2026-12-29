@@ -2810,5 +2810,2886 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "read-it-later",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Read It Later",
+    "icon": "com.belmoussaoui.ReadItLater",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/World/read-it-later",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Web makalelerini kaydedin ve okuyun",
+      "en": "Save and read web articles"
+    },
+    "description": {
+      "tr": "Read It Later, yalın bir Wallabag istemcisidir. Makalelerinizi yönetmek için temel özellikleri vardır. Yeni makaleler ekle Makaleyi arşivle Makaleyi sil Makaleyi gözdelere ekle Ayrıca, kod söz dizimi vurgulamayı ve karanlık kipi destekleyen, göze hoş gelen okuyucu kipi ile birlikte gelir.",
+      "en": "Read It Later, is a simple Wallabag client. It has the basic features to manage your articles. Add new articles Archive an article Delete an article Favorite an article It also comes with a nice on eyes reader mode that supports code syntax highlighting and a dark mode."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.belmoussaoui.ReadItLater",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/read-it-later",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Read It Later uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.belmoussaoui.ReadItLater",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.belmoussaoui.ReadItLater",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Read It Later from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.belmoussaoui.ReadItLater",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.belmoussaoui.ReadItLater",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "rnote",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Rnote",
+    "icon": "com.github.flxzt.rnote",
+    "license": "GPL-3.0-or-later",
+    "url": "https://rnote.flxzt.net",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Eskiz yap ve el yazısıyla notlar al",
+      "en": "Sketch and take handwritten notes"
+    },
+    "description": {
+      "tr": "Rnote, eskiz, el yazısı notlar almak ve belgelere ve resimlere açıklama eklemeye yarayan, vektör tabanlı çizim uygulamasıdır. Sorumluluk reddi: Dosya biçimi hala kararsız ve ilerde değişebilir. Sürümler arasındaki uyumluluk da bozulabilir.",
+      "en": "Rnote is a vector-based drawing app for sketching, handwritten notes and to annotate documents and pictures. Disclaimer: The file format is still unstable. It might change and break compatibility between versions."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.flxzt.rnote",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/flxzt/rnote",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Rnote uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.flxzt.rnote",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.flxzt.rnote",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Rnote from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.flxzt.rnote",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.flxzt.rnote",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "foliate",
+    "categoryId": "office",
+    "subcategoryId": "suites",
+    "name": "Foliate",
+    "icon": "com.github.johnfactotum.Foliate",
+    "license": "GPL-3.0-or-later",
+    "url": "https://johnfactotum.github.io/foliate/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Ofis Paketleri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "E-kitapları şık biçimde okuyun",
+      "en": "Read e-books in style"
+    },
+    "description": {
+      "tr": "GNOME için özel hazırlanmış modern e-kitap okuyucu Foliate ile okumada yeni bir sayfa açın. Özel tercihlerinize uyacak şekilde tasarlanmış özelleştirme özellikleriyle, dikkat dağıtmayan bir arayüze kendinizi kaptırın. Özellikleri şunlardır: EPUB, Mobipocket, Kindle, FB2, CBZ ve PDF dosyalarını açın Sayfalandırılmış kip ve kaydırmalı kip Yazı tipini ve satır aralığını özelleştirme Açık, sepya, koyu ve ters çevirme kipleri Bölüm imli okuma ilerleme kaydırıcısı Yer imleri ve notlar Kitapta bul Hızlı sözlük araması",
+      "en": "Discover a new chapter in reading with Foliate, the modern e-book reader tailored for GNOME. Immerse yourself in a distraction-free interface, with customization features designed to match your unique preferences. Features include: Open EPUB, Mobipocket, Kindle, FB2, CBZ, and PDF files Paginated mode and scrolled mode Customize font and line-spacing Light, sepia, dark, and invert mode Reading progress slider with chapter marks Bookmarks and annotations Find in book Quick dictionary lookup"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.johnfactotum.Foliate",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/johnfactotum/foliate",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Foliate uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.johnfactotum.Foliate",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.johnfactotum.Foliate",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Foliate from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.johnfactotum.Foliate",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.johnfactotum.Foliate",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sessions",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Sessions",
+    "icon": "com.pojtinger.felicitas.Sessions",
+    "license": "AGPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Sessions/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Zamanlanmış çalışma aralıklarıyla odaklan",
+      "en": "Focus with timed work intervals"
+    },
+    "description": {
+      "tr": "Oturumlar, Pomodoro tekniği için özel tasarlanmış basit bir görsel zamanlayıcıdır; işinizi düzenli molalarla bölünmüş odaklanma seanslarına ayırarak üretken kalmanıza yardımcı olur. Şu özellikleri sağlar: Özelleştirilebilir zamanlayıcı süreleriyle odaklanmış çalışma seanslarına başlayın Temiz ve dikkat dağıtmayan arayüzle ilerlemenizi takip edin Üretkenliği korumak için düzenli molalar verin",
+      "en": "Sessions is a simple visual timer application designed specifically for the pomodoro technique, helping you stay productive by breaking work into focused sessions with regular breaks. It enables you to: Start focused work sessions with customizable timer durations Track your progress with a clean, distraction-free interface Take regular breaks to maintain productivity"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.pojtinger.felicitas.Sessions",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://matrix.to/#/#sessions:matrix.org",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Sessions uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.pojtinger.felicitas.Sessions",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.pojtinger.felicitas.Sessions",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Sessions from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.pojtinger.felicitas.Sessions",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.pojtinger.felicitas.Sessions",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "folio",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Folio",
+    "icon": "com.toolstack.Folio",
+    "license": "GPL-3.0+",
+    "url": "https://github.com/toolstack/Folio",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Güzel markdown not alma uygulaması",
+      "en": "Beautiful markdown note-taking app"
+    },
+    "description": {
+      "tr": "Not defterleri oluşturun, markdown ile not alın Kimi özelikleri: Neredeyse WYSIWYG markdown oluşturma GNOME aramasıyla aranabilir Vurgulama ve üstünü çizme Not defteri rengine göre uygulama renklendirme Çöp kutusu Markdown belgesi İsteğe bağlı satır numaraları İsteğe bağlı kendiliğinden kayıt Ctrl tıklama ile bağlantıları açma Folio içindeki diğer notlara bağlantı Temel URL ve e-posta adreslerinden kendiliğinden bağlantılar oluştur",
+      "en": "Create notebooks and take notes in markdown Some features include: Almost WYSIWYG markdown rendering Searchable through GNOME search Highlight and strikethrough text formatting App themeing based on notebook color Trash can Markdown document Optional line numbers Optional auto save Open links with Control-Click Link to other notes in Folio Automatically create links for bare URL's and e-mail addresses"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.toolstack.Folio",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/toolstack/Folio",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Folio uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.toolstack.Folio",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.toolstack.Folio",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Folio from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.toolstack.Folio",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.toolstack.Folio",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "janus",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Janus",
+    "icon": "dev.pantheum.janus",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/gholmann16/janus",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Basit metin düzenleyici",
+      "en": "Simple text editor"
+    },
+    "description": {
+      "tr": "Janus, basit ve yerel bir Linux metin düzenleyicisidir. Yedek ikili düzenleme kipi sayesinde UTF-8 ve ikili verileri destekler. leafpad'in ruhani ardılıdır. İşlemci üzerindeki etkiyi azaltmak için özelliklerden ödün vererek olabildiğince küçük ve verimli olması amaçlanmıştır. Özellikler: Geri al/Yinele Diğer metin düzenleyicilerine benzer kısayol tuşları (örn. leafpad) İspanyolca/Fransızca/Almanca çeviriler Yazdırma özellikleri İsteğe bağlı sözdizimi vurgulama Yedek ikili düzenleme GVFS bağlantısı",
+      "en": "Janus is a simple, native linux text editor. Supports UTF-8 and binary data through its fallback binary editing mode. Spiritual successor to leafpad. Intended to be as small and efficient as possible, trading features for a smaller impact on cpu. Features include: Undo/redo Similar keybinds to other text editors (e.g. leafpad) Spanish/French/German Translations Printing capabilities Optional syntax highlighting Fallback binary editing GVFS connectivity"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub dev.pantheum.janus",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/gholmann16/janus",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Janus uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.pantheum.janus",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update dev.pantheum.janus",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Janus from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.pantheum.janus",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update dev.pantheum.janus",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "skribisto",
+    "categoryId": "office",
+    "subcategoryId": "suites",
+    "name": "Skribisto",
+    "icon": "eu.skribisto.skribisto",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/jacquetc/skribisto",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Ofis Paketleri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Romanlarınızı planlayın, yazın, yönetin",
+      "en": "Plan, write, manage your novels"
+    },
+    "description": {
+      "tr": "Skribisto, ilk fikirden bitmiş el yazmasına kadar romanlar için bir yazma uygulamasıdır. Bölünmüş görünüm ve sekmeler, ayrıca tek bir metin gibi, hatta okurunuzun alacağı biçimde okunabilen bütün bir bölüm, kısım ya da kitap Dikkat dağıtmayan mod ve yalnızca yazdığınız cümleyi tam renkli bırakan soldurma Mantar pano, hikâye rehberi, kenar boşluğunda yorumlar ve dipnotlar Hikâye rehberinizdeki adlar metninizde bulunur ve siz yazarken tamamlanır Herhangi bir öğeye eklenen resimler, dosyalar ve web bağlantıları, bir galeri ve resim görüntüleyiciyle Her metnin yanında kişisel notlarınız için, asla dışa aktarılmayan...",
+      "en": "Skribisto is a writing app for novels, from the first idea to the finished manuscript. Split panes and tabs, and a whole chapter, part or book readable as one text, even as your reader will receive it Distraction-free mode, and a fade that leaves only the sentence you are writing in full color Corkboard, story bible, margin comments and footnotes Names from your story bible found in your text and completed as you type Pictures, files and web links attached to any item, with a gallery and an image viewer A scratchpad beside each text for private notes, never exported or counted Word goals, writing sessions, pace..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub eu.skribisto.skribisto",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.skribisto.eu/help/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Skribisto uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run eu.skribisto.skribisto",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update eu.skribisto.skribisto",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Skribisto from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run eu.skribisto.skribisto",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update eu.skribisto.skribisto",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "whoswho",
+    "categoryId": "office",
+    "subcategoryId": "pdf",
+    "name": "WhosWho",
+    "icon": "fr.masson_informatique.WhosWho",
+    "license": "GPL-3.0+",
+    "url": "https://framagit.org/Yvan-Masson/WhosWho",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "PDF Araçları",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "\"Kim kimdir\", \"yıllık\" veya \"facebook\" olarak da adlandırılan, kişi resimleri ve ilgili adları içeren PDF belgeleri oluşturun",
+      "en": "Create PDF documents with people pictures and corresponding name, also called \"who's who\", \"yearbook\" or \"facebook\""
+    },
+    "description": {
+      "tr": "WhosWho, bir dizi resim ve isimden, okullarda kullanıldığı gibi yüzleri ve karşılık gelen isimleri içeren bir PDF belgesi oluşturur. WhosWho kullanıcı için işleri olabildiğince basitleştirmeye çalışır: Resimler yalnızca kişinin yüzünü korumak için otomatik olarak kırpılabilir. Kişilerin adını içeren bir ODS/XLSX dosyanız varsa, dosyayı CSV'ye dışa aktarmanız yeterlidir ve WhosWho bunu kullanabilir. Bir kişinin resmine sahip değilseniz öntanımlı bir resim kullanılabilir. Her biri 150 ve 300 DPI olan birden fazla sayfa düzeni mevcuttur (A4, A3, dikey, yatay...).",
+      "en": "From a set of pictures and names, WhosWho creates a PDF document with faces and corresponding names, as used in schools. WhosWho tries to make things as simple as possible for the user: Pictures can be automatically cropped to keep only the person's face. If you have a ODS/XLSX file containing people's name, just export it to CSV and WhosWho will be able to use it. A default picture can be used if you do not have a person's picture. Multiple sheet layouts are available (A4, A3, portrait, landscape…) each one in 150 and 300 DPI."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub fr.masson_informatique.WhosWho",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://framagit.org/Yvan-Masson/WhosWho",
+    "usage": {
+      "tr": {
+        "steps": [
+          "WhosWho uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run fr.masson_informatique.WhosWho",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update fr.masson_informatique.WhosWho",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch WhosWho from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run fr.masson_informatique.WhosWho",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update fr.masson_informatique.WhosWho",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "paper-clip",
+    "categoryId": "office",
+    "subcategoryId": "pdf",
+    "name": "Paper Clip",
+    "icon": "io.github.diegoivan.pdf_metadata_editor",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/Diego-Ivan/Paper-Clip",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "PDF Araçları",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "PDF belgesi üst verilerini düzenle",
+      "en": "Edit PDF document metadata"
+    },
+    "description": {
+      "tr": "PDF belgelerinin başlığını, yazarını, anahtar kelimelerini ve daha fazla ayrıntısını düzenle",
+      "en": "Edit the title, author, keywords and more details of your PDF documents"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.diegoivan.pdf_metadata_editor",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/Diego-Ivan/Paper-Clip",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Paper Clip uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.diegoivan.pdf_metadata_editor",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.diegoivan.pdf_metadata_editor",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Paper Clip from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.diegoivan.pdf_metadata_editor",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.diegoivan.pdf_metadata_editor",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "flowtime",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Flowtime",
+    "icon": "io.github.diegoivanme.flowtime",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/Diego-Ivan/Flowtime",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Zamanınızı akıllıca kullanın",
+      "en": "Spend your time wisely"
+    },
+    "description": {
+      "tr": "Pomodoro tekniği sıkıcı bulduğunuz görevler için etkilidir, ancak sevdiğiniz bir şeye %100 odaklandığınızda ara vermek zorunda kalmak can sıkıcı olabilir. Flowtime tekniği bu yüzden mevcuttur: **akışı** kaybetmeden uygun molalar verin.",
+      "en": "The Pomodoro technique is efficient for tasks you find boring, but having to take a break when you are 100% concentrated in something you like might be annoying. That's why the Flowtime technique exists: take appropiate breaks without loosing you **flow**."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.diegoivanme.flowtime",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/Diego-Ivan/Flowtime",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Flowtime uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.diegoivanme.flowtime",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.diegoivanme.flowtime",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Flowtime from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.diegoivanme.flowtime",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.diegoivanme.flowtime",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "valuta",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Valuta",
+    "icon": "io.github.idevecore.Valuta",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/ideveCore/valuta",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Para birimleri arasında dönüştür",
+      "en": "Convert between currencies"
+    },
+    "description": {
+      "tr": "Valuta, farklı para birimleri arasında dünüşüm yapması gerekenler için ideal basit ve hızlı bir dönüştürme aracıdır. Seyahat ederken, bütçe yaparken ya da para birimleri arasında hızlıca dönüştürme yapmanız gereken her zaman kullanın.",
+      "en": "Valuta is a simple and fast conversion tool, ideal for those who need to convert between different currencies repeatedly. Use it while traveling, budgeting, or anytime else you need to quickly convert between two currencies."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.idevecore.Valuta",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/ideveCore/valuta",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Valuta uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.idevecore.Valuta",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.idevecore.Valuta",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Valuta from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.idevecore.Valuta",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.idevecore.Valuta",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "nottodbox",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Nottodbox",
+    "icon": "io.github.mukonqi.nottodbox",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/mukonqi/nottodbox",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Notları, yapılacakları ve günlükleri düzenleyin",
+      "en": "Organize notes, to-dos and diaries"
+    },
+    "description": {
+      "tr": "Nottodbox pöpüler biçimlerde notları, yapılacakları ve günlüklerı oluşturmanızı ve organize etmenizi zengin metin desteğiyle sağlar. Günümüzün hızlı tempolu dünyasında, genellikle aynı anda birden fazla görevi yerine getirmemiz gerekir. Bu nedenle, istediğiniz satır x sütun düzeninde birden fazla belgeyi aynı anda açabilirsiniz. Uygulamanın stilini ve renk düzenini değiştirerek daha rahat hissedebilirsiniz. İşte belgeler/not defterleri için tüm özelleştirme seçenekleri: Bir yapılacağı tamamlanmış/tamamlanmamış olarak işaretleyebilirsiniz. Bir belgeyi günlüğe dönüştürmek için içerik kilidi ekleyebilirsiniz.",
+      "en": "Nottodbox allows you to create and organize notes, to-dos, and diaries with rich text support in popular formats. In today's fast-paced world, we often have multiple tasks to handle simultaneously. That's why you can open multiple documents at once in the desired row x column layout. You can change the style and color scheme of the application to make it feel more like home. All customization options for documents/notebooks: You can mark a to-do as completed or uncompleted. You can add a content lock to a document to turn it into a diary. This prevents the backup from being changed."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.mukonqi.nottodbox",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/mukonqi/nottodbox",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Nottodbox uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.mukonqi.nottodbox",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.mukonqi.nottodbox",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Nottodbox from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.mukonqi.nottodbox",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.mukonqi.nottodbox",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "progress",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Progress",
+    "icon": "io.github.smolblackcat.Progress",
+    "license": "MIT",
+    "url": "https://github.com/smolBlackCat/progress-tracker",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Kanban pano uygulaması",
+      "en": "Kanban board application"
+    },
+    "description": {
+      "tr": "İster yazılım geliştirici ya da proje yöneticisi olun, ister kişisel hedeflerinizi takip etmeyi seven biri olun, İlerleme görevlerinizi düzenlemek için gerekli altyapıyı sunan basit ve kullanımı kolay bir çatıdır.",
+      "en": "Whether you’re a software developer, a project manager, or simply someone who enjoys keeping track of personal goals, Progress gives you the essential framework to organize tasks effectively while also being simple and easy to use."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.smolblackcat.Progress",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/smolBlackCat/progress-tracker",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Progress uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.smolblackcat.Progress",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.smolblackcat.Progress",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Progress from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.smolblackcat.Progress",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.smolblackcat.Progress",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lifeograph",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Lifeograph",
+    "icon": "net.sourceforge.Lifeograph",
+    "license": "GPL-3.0",
+    "url": "https://lifeograph.sourceforge.net",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Lifeograph girişlerden veri-binası inşa eden çok-platformlu bir not tutma programıdır",
+      "en": "Lifeograph is a cross-platform note-taking application that turns entries into structured data"
+    },
+    "description": {
+      "tr": "Lifeograph, güçlü özellikleri sakin ve derinlemesine düşünülmüş arayüzle sunar. Bilgileriniz her zaman sizin cihazınızda kalır ve bütünleşik şifreleme mahremiyerinizi destekler. WYSIWYG düzenleme ile girişleriniz daima nihai şekilde görünür. Dahili veri çekme araçları günlük girişlerinizden dinamik tablo ve grafikler oluşturur.",
+      "en": "Lifeograph combines powerful features with a clean and thoughtfully designed interface. Your data stays on your device, and built-in encryption keeps privacy at the core. With WYSIWYG editing, your entries always appear in their final form. Integrated data extraction tools transform your journal entries into dynamic tables and charts. Main features of Lifeograph: Completely local workflow: all data is owned solely by the user Encrypted (with AES256) and unencrypted diaries Powerful and intuitive parametric tagging system Todo management system WYSIWYG rich text formatting (i.e."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub net.sourceforge.Lifeograph",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.com/bilheps/lifeograph",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Lifeograph uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run net.sourceforge.Lifeograph",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update net.sourceforge.Lifeograph",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Lifeograph from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run net.sourceforge.Lifeograph",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update net.sourceforge.Lifeograph",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-contacts",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "GNOME Contacts",
+    "icon": "org.gnome.Contacts",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.gnome.org/Contacts/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Kişilerinizi yönetin",
+      "en": "Manage your contacts"
+    },
+    "description": {
+      "tr": "Kişiler, kişilerinizin bilgilerini saklar ve düzenler. Kişilerinizle ilgili bilgileri oluşturabilir, düzenleyebilir, silebilir ve birbirine bağlayabilirsiniz. Kişiler, tüm kaynaklarınızdaki bilgileri birleştirerek tek yerden yönetmenizi sağlar. Kişiler, ayrıca çevrim içi adres defterleriyle de tümleşerek türlü çevrim içi kaynaklardaki kişileri kendiliğinden birbirine bağlar.",
+      "en": "Contacts keeps and organize your contacts information. You can create, edit, delete and link together pieces of information about your contacts. Contacts aggregates the details from all your sources providing a centralized place for managing your contacts. Contacts will also integrate with online address books and automatically link contacts from different online sources."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Contacts",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/gnome-contacts",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Contacts uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Contacts",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Contacts",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Contacts from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Contacts",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Contacts",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-notes",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "GNOME Notes",
+    "icon": "org.gnome.Notes",
+    "license": "GPL-3.0+ and LGPL-3.0 and LGPL-2.0+",
+    "url": "https://gitlab.gnome.org/GNOME/bijiben",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "GNOME için Notlar",
+      "en": "Notes for GNOME"
+    },
+    "description": {
+      "tr": "Serbest biçim notlar veya basit listeler oluşturmanın hızlı ve kolay yolu. İstediğiniz kadar not saklayın ve e-postayla paylaşın. Notlarınızı bilgisayarınızda yerel olarak saklayabilir veya ownCloud gibi çevrim içi hizmetlerle eşzamanlayabilirsiniz.",
+      "en": "A quick and easy way to make freeform notes or jot down simple lists. Store as many notes as you like and share them by email. You can store your notes locally on your computer or sync with online services like ownCloud."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Notes",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/bijiben",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Notes uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Notes",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Notes",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Notes from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Notes",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Notes",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-text-editor",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "GNOME Text Editor",
+    "icon": "org.gnome.TextEditor",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/TextEditor/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Metin dosyalarını düzenle",
+      "en": "Edit text files"
+    },
+    "description": {
+      "tr": "GNOME Metin Düzenleyici, hoş ve basitliğin deneyimine odaklanan metin düzenleyicidir.",
+      "en": "GNOME Text Editor is a simple text editor focused on a pleasing default experience."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.TextEditor",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/gnome-text-editor",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Text Editor uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.TextEditor",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.TextEditor",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Text Editor from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.TextEditor",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.TextEditor",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-iotas",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "GNOME Iotas",
+    "icon": "org.gnome.World.Iotas",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Iotas",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Basit not alma",
+      "en": "Simple note taking"
+    },
+    "description": {
+      "tr": "Iotas, mobil öncelikli tasarımıyla dikkat dağıtmayan not alma olanağı sunar. Öne çıkanlar Nextcloud Notes ile isteğe bağlı hızlı eşzamanlama Çevrim dışı not düzenleme, çevrim içi olunca eşzamanlama Kategori düzenleme ve süzme Gözdeler Yazım denetimi Derleme içinde ya da tek tek notlarda arama Odak kipi ve düzenleyici başlığı ve biçimlendirme çubuklarının isteğe bağlı olarak gizlenmesi Ön izlemede: PDF, ODT ve HTML olarak dışa aktarma Masaüstünde olduğu kadar mobil aygıtlarda da güzel görünen yakınsak tasarım GNOME Shell’den Ara Not yedekleme ve geri yükleme (komut satırından, eşzamanlama olmadan kullanmak için)...",
+      "en": "Iotas aims to provide distraction-free note taking via its mobile-first design. Featuring Optional speedy sync with Nextcloud Notes Offline note editing, syncing when back online Category editing and filtering Favorites Spell checking Search within the collection or individual notes Focus mode and optional hiding of the editor header and formatting bars In preview: export to PDF, ODT and HTML A convergent design, seeing Iotas as at home on desktop as mobile Search from GNOME Shell Note backup and restoration (from CLI, for using without sync) The ability to change font size and toggle monospace style Writing in..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.World.Iotas",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/iotas",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Iotas uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.World.Iotas",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.World.Iotas",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Iotas from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.World.Iotas",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.World.Iotas",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-bookup",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "GNOME Bookup",
+    "icon": "org.gnome.gitlab.ilhooq.Bookup",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/ilhooq/bookup",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Markdown ile notlarınızı sadeleştirin!",
+      "en": "Streamline notes with Markdown!"
+    },
+    "description": {
+      "tr": "Bookup, markdown sözdizimini kullanarak not almayı kolaylaştıran, kullanıcı dostu bir uygulamasıdır. İster öğrenci, ister profesyonel, ister sadece fikirlerini not almayı seven biri olun, Bookup not almayı ve düzenlemeyi kolaylaştıran etkili bir yol sunar. Bookup, çok beğenilen Notes-up uygulamasından ilham alıyor. Notes-upʼın en iyi yönlerini aldık ve bunları daha da kullanıcı dostu bir not alma deneyimi sağlayacak şekilde geliştirdik. Bookup, optimum hız ve verimlilik için C ile inşa edilmiş, hızlı performans ve düşük bellek ayak izi sunan bir uygulamadır.",
+      "en": "Bookup is a user-friendly note-taking application that streamlines the process with the use of markdown syntax. Whether you're a student, professional, or simply someone who loves to jot down ideas, Bookup offers a seamless and efficient way to capture and organize your notes. Bookup draws inspiration from the highly acclaimed Notes-up application. We have taken the best aspects of Notes-up and enhanced them to create an even more user-friendly note-taking experience. Bookup is built in C for optimal speed and efficiency, offering quick performance and a low memory footprint."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.gitlab.ilhooq.Bookup",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/ilhooq/bookup",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Bookup uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.gitlab.ilhooq.Bookup",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.gitlab.ilhooq.Bookup",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Bookup from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.gitlab.ilhooq.Bookup",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.gitlab.ilhooq.Bookup",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-apostrophe",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "GNOME Apostrophe",
+    "icon": "org.gnome.gitlab.somas.Apostrophe",
+    "license": "GPL-3.0+",
+    "url": "https://apps.gnome.org/Apostrophe/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Markdown’ı şıkça düzenle",
+      "en": "Edit Markdown in style"
+    },
+    "description": {
+      "tr": "Temiz, ilgi dağıtmayan markdown düzenleyiciyle yazınıza odaklanın. Özellikler: Rahat yazmaya uygun kullanıcı arayüzü İlgi dağıtmayan kip Karanlık, aydınlık ve sepya temalar Yazım denetimi veya belge istatistikleri gibi bir metin düzenleyiciden beklediğiniz her şey Yazdıklarınızın canlı ön izlemesi Her biçimde dışarıya aktarın: PDF, Word/Libreoffice, LaTeX ve hatta HTML slayt gösterileri",
+      "en": "Focus on your writing with a clean, distraction-free markdown editor. Features: An UI tailored to comfortable writing A distraction-free mode Dark, light and sepia themes Everything you expect from a text editor, such as spellchecking or document statistics Live preview of what you write Export to all kind of formats: PDF, Word/Libreoffice, LaTeX, or even HTML slideshows"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.gitlab.somas.Apostrophe",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/apostrophe/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Apostrophe uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.gitlab.somas.Apostrophe",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.gitlab.somas.Apostrophe",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Apostrophe from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.gitlab.somas.Apostrophe",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.gitlab.somas.Apostrophe",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "focuswriter",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "FocusWriter",
+    "icon": "org.gottcode.FocusWriter",
+    "license": "GPL-3.0+",
+    "url": "https://gottcode.org/focuswriter/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Tam ekran kelime işlemci",
+      "en": "Fullscreen word processor"
+    },
+    "description": {
+      "tr": "FocusWriter, dikkat dağıtıcı olmayan basit bir kelime işlemcidir. Farenizi ekranın kenarlarına hareket ettirerek eriştiğiniz bir gizleme arabirimi kullanır ve programın tanıdık bir görünüme sahip olmasını sağlarken, yine de yoldan çıkarken kendinizi işinize sokabilirsiniz. FocusWriter, ortam eklemek için yazı tipini, renkleri ve arka plan resmini kontrol eden temalar oluşturarak ortamınızı özelleştirmenizi sağlar. Ayrıca anında güncelleme istatistikleri, günlük hedefler, birden çok açık belge, yazım denetimi ve çok daha fazlasını içerir.",
+      "en": "FocusWriter is a simple, distraction-free word processor. It utilizes a hide-away interface that you access by moving your mouse to the edges of the screen, allowing the program to have a familiar look and feel to it while still getting out of the way so that you can immerse yourself in your work. FocusWriter allows you to customize your environment by creating themes that control the font, colors, and background image to add ambiance. It also features on-the-fly updating statistics, daily goals, multiple open documents, spell-checking, and much more."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gottcode.FocusWriter",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gottcode.org/focuswriter/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "FocusWriter uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gottcode.FocusWriter",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gottcode.FocusWriter",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch FocusWriter from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gottcode.FocusWriter",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gottcode.FocusWriter",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "crow-translate",
+    "categoryId": "office",
+    "subcategoryId": "suites",
+    "name": "Crow Translate",
+    "icon": "org.kde.CrowTranslate",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.kde.org/crowtranslate",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Ofis Paketleri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Mozhi’yi kullanarak metin çevirmenize ve seslendirmenize olanak tanıyan bir uygulama",
+      "en": "Application that allows you to translate and speak text using Mozhi"
+    },
+    "description": {
+      "tr": "C++/Qt ile yazılmış, Mozhi kullanarak metinleri çevirmenize ve seslendirmenize olanak tanıyan bir uygulama. Özellikler: Mozhi tarafından sağlanan birden çok çeviri işletkesi (bazı örnekler belirli işletkeleri devre dışı bırakabilir)* Ekrandan veya bir seçimden olan metni çevir ve konuş Yüksek derecede özelleştirilebilir kısayollar Zengin seçenekler içeren komut satırı arayüzü D-Bus API’si Linux ve Windows üzerinde kullanılabilir * Mozhi, gizliliğinizi korumak adına bir vekil olarak davranırken, kullandığı üçüncü parti hizmetlerin bazıları gönderdiğiniz metinleri depolayabilir ve çözümleyebilir.",
+      "en": "Application written in C++ / Qt that allows you to translate and speak text using Mozhi. Features: Multiple translation engines provided by Mozhi (some instances can disable specific engines)* Translate and speak text from screen or selection Highly customizable shortcuts Command-line interface with rich options D-Bus API Available for Linux and Windows *While Mozhi acts as a proxy to protect your privacy, the third-party services it uses may store and analyze the text you send."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.CrowTranslate",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.kde.org/crowtranslate",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Crow Translate uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.CrowTranslate",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.CrowTranslate",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Crow Translate from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.CrowTranslate",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.CrowTranslate",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "calindori",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Calindori",
+    "icon": "org.kde.calindori",
+    "license": "GPL-3.0+",
+    "url": "https://apps.kde.org/calindori/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Takvim uygulaması",
+      "en": "Calendar application"
+    },
+    "description": {
+      "tr": "Yapraklı Takvim, dokunmatik ekran dostu bir takvim uygulamasıdır. Taşınabilir aygıtlar için tasarlanmıştır; ancak masaüstü ortamlarında da çalışabilir. Yapraklı Takvim kullanıcıları, geçmiş ve gelecek tarihleri denetleyebilir, görevleri ve etkinlikleri düzenleyebilir. Uygulama ilk kez yürütülürken, ical standartını izleyen bir takvim dosyası oluşturulur. Alternatif olarak, kullanıcılar ek takvimler oluşturabilir veya var olanları içe aktarabilir. Özellikler: Ajanda Etkinlikler Yapılacaklar Çoklu takvimler Takvim içe aktarma",
+      "en": "Calindori is a touch friendly calendar application. It has been designed for mobile devices but it can also run on desktop environments. Users of Calindori are able to check previous and future dates and manage tasks and events. When executing the application for the first time, a new calendar file is created that follows the ical standard. Alternatively, users may create additional calendars or import existing ones. Features: Agenda Events Todos Multiple calendars Import calendar"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.calindori",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/plasma-mobile/calindori",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Calindori uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.calindori",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.calindori",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Calindori from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.calindori",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.calindori",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "org-kde-calligra",
+    "categoryId": "office",
+    "subcategoryId": "suites",
+    "name": "Calligra",
+    "icon": "org.kde.calligra",
+    "license": "GPL-2.0-or-later",
+    "url": "https://www.calligra.org/words/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Ofis Paketleri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Hepsi Bir Arada Ofis Paketi",
+      "en": "All-in-one office solution"
+    },
+    "description": {
+      "tr": "Calligra bir ofis ve grafik paketidir. Sözcük işleme, tablolar, sunum ve vektör grafikler için araçlar içerir. Calligra Sözcükler, sezgisel bir sözcük işlemcisi ve masaüstü yayım uygulamasıdır. Bununla, zevkle ve kolaylıkla bilgilendirici ve alımlı belgeler oluşturabilirsiniz. Calligra Tablolar, tam özellikli bir hesaplama ve elektronik tablo aracıdır. Gelir ve gider, çalışan çalışma saatleri vb. gibi çeşitli iş ile ilgili elektronik tabloları hızla oluşturmak ve hesaplamak için kullanın. Calligra Sahne, kullanımı kolay; ancak yine de esnek bir sunum uygulamasıdır.",
+      "en": "Calligra is an office and graphics suite. It contains applications for word processing, spreadsheets, presentation and vector graphics. Words is an intuitive word processor and desktop publisher application. With it, you can create informative and attractive documents with pleasure and ease. Calligra Sheets is a fully-featured calculation and spreadsheet tool. Use it to quickly create and calculate various business-related spreadsheets, such as income and expenditure, employee working hours, etc. Calligra Stage is an easy to use yet still flexible presentation application."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.calligra",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.calligra.org/words/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Calligra uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.calligra",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.calligra",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Calligra from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.calligra",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.calligra",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chessament",
+    "categoryId": "office",
+    "subcategoryId": "suites",
+    "name": "Chessament",
+    "icon": "org.kde.chessament",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.kde.org/chessament/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Ofis Paketleri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Satranç turnuvası yöneticisi",
+      "en": "Chess tournament manager"
+    },
+    "description": {
+      "tr": "Chessament, bir satranç turnuvası yöneticisidir. Şu anda yalnızca İsviçre tarzı turnuvaları destekler.",
+      "en": "Chessament is a chess tournament manager. It currently supports individual Swiss-system tournaments."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.chessament",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/games/chessament",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Chessament uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.chessament",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.chessament",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Chessament from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.chessament",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.chessament",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ghostwriter",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "ghostwriter",
+    "icon": "org.kde.ghostwriter.desktop",
+    "license": "GPL-3.0+",
+    "url": "https://ghostwriter.kde.org",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Dikkat dağıtmayan bir Markdown metin düzenleyicisi",
+      "en": "Distraction-free text editor for Markdown"
+    },
+    "description": {
+      "tr": "ghostwriter; Markdown için siz yazdıkça canlı bir HTML önizlemesi, tema oluşturma, odak kipi, tam ekran kipi, canlı sözcük sayımı ve estetik bir yazım ortamında belgede dolaşma sunan bir dikkat dağıtmayan metin düzenleyicisidir. cmark-gfm Markdown işleyicisi ile birlikte gelir ve eğer kurulularsa Pandoc, MultiMarkDown, Discount ve cmark işlemcileriyle tümleşebilir.",
+      "en": "ghostwriter is a distraction-free text editor for Markdown featuring a live HTML preview as you type, theme creation, focus mode, fullscreen mode, live word count, and document navigation in an aesthetic writing environment. It comes with the cmark-gfm Markdown processor built in, and can integrate with Pandoc, MultiMarkdown, Discount, and cmark processors if they are installed."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.ghostwriter.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://ghostwriter.kde.org",
+    "usage": {
+      "tr": {
+        "steps": [
+          "ghostwriter uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.ghostwriter.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.ghostwriter.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch ghostwriter from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.ghostwriter.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.ghostwriter.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kile",
+    "categoryId": "office",
+    "subcategoryId": "suites",
+    "name": "Kile",
+    "icon": "org.kde.kile",
+    "license": "GPL-2.0+",
+    "url": "https://kile.sourceforge.io",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Ofis Paketleri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "TeX/LaTeX Düzenleyicisi",
+      "en": "TeX/LaTeX Editor"
+    },
+    "description": {
+      "tr": "Kile, KDE tarafından yapılan kullanıcı dostu bir TeX/LaTeX düzenleyicisidir. Kile, LaTeX'in tüm işlevselliğini grafik bir arabirimde kullanmanıza izin verir ve düzenlemenizin sonuçlarını anında görebilmeniz için etkileşimli önizleme mekanizmaları sunar.",
+      "en": "Kile is a user-friendly TeX/LaTeX editor by KDE. Kile gives you the ability to use all the functionality of LaTeX in a graphical interface and has interactive preview mechanisms to readily see the results of editing."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kile",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kile",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kile uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kile",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kile",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kile from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kile",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kile",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "klevernotes",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "KleverNotes",
+    "icon": "org.kde.klevernotes",
+    "license": "GPL-3.0-or-later",
+    "url": "https://invent.kde.org/office/klevernotes",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Not Alma Uygulaması",
+      "en": "Take and manage your notes"
+    },
+    "description": {
+      "tr": "Akıllı Notlar, taşınabilir ve masaüstü uygulamalarınız için bir not alımı ve yönetimi uygulamasıdır. Markdown kullanır ve içeriğinizi önizlemenize izin verir.",
+      "en": "KleverNotes is a note taking and management application for your mobile and desktop devices. It uses markdown and allow you to preview your content."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.klevernotes",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/office/klevernotes",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KleverNotes uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.klevernotes",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.klevernotes",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KleverNotes from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.klevernotes",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.klevernotes",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "komodo",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "KomoDo",
+    "icon": "org.kde.komodo",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/komodo/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Yapılacaklar listeleri ile çalışın",
+      "en": "Work on To-Do lists"
+    },
+    "description": {
+      "tr": "KomoDo, todo.txt belirtimini kullanan bir yapılacaklar yöneticisidir. Uyumlu tüm todo.txt dosyalarını ayrıştırır ve bunları kullanımı kolay görev listelerine dönüştürür. KomoDo’nun todo.txt belirtimi için içsel yardımı vardır, bu nedenle yeni başlayanlar için de uygundur! Özellikler Yeni todo.txt dosyaları oluşturun ve onları açın Görevler ekleyin, onları düzenleyin veya silin Görevleri süzün ve içlerinde arama yapın",
+      "en": "KomoDo is a todo manager that uses todo.txt specification. It parses any compliant todo.txt files and turns them into easy to use list of tasks. KomoDo has built-in help for the todo.txt specification, so it's suitable for newcomers too! Features Open and create new todo.txt files Add, delete and edit tasks Filter and search tasks"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.komodo",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/utilities/komodo",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KomoDo uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.komodo",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.komodo",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KomoDo from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.komodo",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.komodo",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kongress",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Kongress",
+    "icon": "org.kde.kongress.desktop",
+    "license": "GPL-3.0+",
+    "url": "https://invent.kde.org/utilities/kongress",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Konferans Eşlikçisi",
+      "en": "Conference companion"
+    },
+    "description": {
+      "tr": "Kongre, KDE tarafından yapılan konferanslara yardımcı olması için geliştirilmiş bir uygulamadır",
+      "en": "Kongress is a companion application for conferences made by KDE"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kongress.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/utilities/kongress",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kongress uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kongress.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kongress.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kongress from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kongress.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kongress.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kontact",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Kontact",
+    "icon": "org.kde.kontact",
+    "license": "GPL-2.0+",
+    "url": "https://kontact.kde.org/components/kontact/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Tüm e-posta, takvim, kişiler ve daha fazlasını tek bir pencerede yönetin",
+      "en": "Handle all your emails, calendars, contacts and more within a single window"
+    },
+    "description": {
+      "tr": "E-posta, takvim, kişiler ve diğer kişisel verinizi Kontak ile yönetin. Kontak, her şeyi tek bir yerde toplar ve iletişiminizi yönetmenize, gününüzü organize etmenize ve iş arkadaşlarınızla verimli çalışmanıza yardımcı olur. Kontak, birkaç kişisel bilgi yönetim uygulamasını tek bir pencereye birleştirerek size olası en iyi deneyimi sunar ve üretkenliğinizi artırır. Kontak ile, güçlü bir takımın tüm araçlarını tek bir yerden kullanabilirsiniz. Müseccel web uygulamalarının yaptığının aksine, gizliliğinize önem verir ve açık standartları destekleriz. Kontak, size veriniz üzerinde tam denetim sunar.",
+      "en": "Handle your email, calendar, contacts and other personal data with Kontact. Kontact groups everything together in one place and helps you manage your communications, organize your day and work with your colleagues. Kontact unifies several personal information management applications into a single window to give you the best possible experience and boost your productivity. With Kontact you can use all the tools of our powerful suite in one place. Unlike proprietary web applications we value your privacy and support open standards, which is why Kontact gives you full control over your data."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kontact",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kontact",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kontact uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kontact",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kontact",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kontact from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kontact",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kontact",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ktimetracker",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "KTimeTracker",
+    "icon": "org.kde.ktimetracker",
+    "license": "GPL-2.0",
+    "url": "https://apps.kde.org/ktimetracker",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Kişisel Zaman Ölçer",
+      "en": "Personal Time Tracker"
+    },
+    "description": {
+      "tr": "K Zamanölçer, çeşitli görevler ve projeler üzerinde harcadığınız zamanı ölçmenize yarar. Fatura etmeniz gereken çalışma saatlerini ve görev ve tarih başına harcanan saatleri ölçmek için yararlıdır. K Zamanölçer ile, alt ögelere ayrılmış bir projeyi sınırsız dallandırma ile organize edebilirsiniz. Standart klavye ve fare kısayolları çok yalındır ve kullanımı olabildiğince konforlu ve rahat kılar.",
+      "en": "KTimeTracker helps you track your personal time spent on various tasks and projects. It is useful for tracking billable hours and can report the hours logged by task and day. With KTimeTracker, you can organize a broken-down project as subtasks with unlimited nesting. The standard keyboard and mouse shortcuts are simple and make the tool really comfortable and intuitive to use."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.ktimetracker",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/pim/ktimetracker",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KTimeTracker uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.ktimetracker",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.ktimetracker",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KTimeTracker from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.ktimetracker",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.ktimetracker",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kwrite",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "KWrite",
+    "icon": "org.kde.kwrite.desktop",
+    "license": "LGPL-2.1+",
+    "url": "https://kate-editor.org/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Yalın metin düzenleyicisi",
+      "en": "Text Editor"
+    },
+    "description": {
+      "tr": "KWrite, KDE için bir metin düzenleyicisidir. Kate’in düzenleyici bileşeni tabanını kullanır. Özellikler: Dosya türüne göre sözdizim vurgulama Sözcük tamamlama Otomatik girintileme Eklenti desteği Vi giriş kipi",
+      "en": "KWrite is a text editor by KDE, based on the Kate's editor component. Features: Syntax highlighting according to the file type Word completion Auto-indentation Plugin support Vi input mode"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kwrite.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kwrite",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KWrite uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kwrite.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kwrite.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KWrite from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kwrite.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kwrite.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "marknote",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Marknote",
+    "icon": "org.kde.marknote",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/marknote",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Markdown İstemcisi",
+      "en": "Write down your thoughts"
+    },
+    "description": {
+      "tr": "Marknote, zengin metin notlar oluşturmanıza ve onları defterlerde organize etmenize olanak tanır. Defterleriniz için bir simge ve vurgu rengi seçerek onları kişiselleştirebilir ve her birini kendi içinde öne çıkarabilirsiniz. Notlarınız, Belgeler klasörünüze Markdown dosyaları olarak kaydedilir; böylece hem Marknote içinden hem de dosya yöneticinizden onlara kolaylıkla erişebilirsiniz.",
+      "en": "Marknote lets you create rich text notes and easily organise them into notebooks. You can personalise your notebooks by choosing an icon and accent color for each one, making it easy to distinguish between them and keep your notes at your fingertips. Your notes are saved as Markdown files in your Documents folder, making it easy to use your notes outside of Marknote as well as inside the app."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.marknote",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/office/marknote",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Marknote uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.marknote",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.marknote",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Marknote from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.marknote",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.marknote",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "merkuro",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Merkuro",
+    "icon": "org.kde.merkuro",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.kde.org/merkuro/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Yapılacaklarınızı, etkinliklerinizi ve kişilerinizi kolaylıkla yönetin",
+      "en": "Manage your tasks, events and contacts with speed and ease"
+    },
+    "description": {
+      "tr": "Merkuro, görevlerinizi, etkinliklerinizi ve kişilerinizi yönetmenizi sağlayan bir takvim ve iletişim uygulamasıdır. Merkuro, hem yerel takvimleri hem de çok sayıda çevrim içi takvimi destekler: NextCloud, Google® Takvim, Outlook®, Caldav ve daha fazlası. Merkuro masaüstünde, taşınabilir aygıtlarda ve aradaki her şeyde kullanılabilir olma düşüncesiyle yapıldı.",
+      "en": "Merkuro is a calendar and contact application that allows you to manage your tasks, events and contacts. Merkuro supports both local calendars as well as a multitude of online calendars: Nextcloud, Google® Calendar, Outlook®, Caldav, and many more. Merkuro was built with the idea to be usable on desktop, on mobile and everything in between."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.merkuro",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://apps.kde.org/merkuro/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Merkuro uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.merkuro",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.merkuro",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Merkuro from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.merkuro",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.merkuro",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "skrooge",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Skrooge",
+    "icon": "org.kde.skrooge",
+    "license": "GPL-2.0+",
+    "url": "https://skrooge.org/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ev kullanımı için tek girişli muhasebe yönetimi",
+      "en": "Single-entry bookkeeping for home use"
+    },
+    "description": {
+      "tr": "Varyemez, basit ve sezgisel olmayı amaçlayan, KDE tarafından desteklenen bir kişisel finans yöneticisidir. Varyemez; harcamalarınızı ve gelirlerinizi takip etmenize, kategorilere ayırmanıza ve bunlarla ilgili raporlar oluşturmanıza olanak tanır.",
+      "en": "Skrooge is a personal finance manager powered by KDE that aims to be simple and intuitive. Skrooge allows you to keep track of your expenses and income, categorize them, and build reports of them. Features: QIF, CSV, SKROOGE, KMYMONEY import/export Microsoft Money, OFX, QFX, MT940, GNUCASH, GRISBI, HOMEBANK and MONEY MANAGER EX import Advanced Graphical Reports Multiple tabs to help you organize your work Infinite undo/redo (even after the file was closed !) Instant filtering on transactions and reports Infinite category levels Mass update of transactions Scheduled transactions Track refund of your expenses..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.skrooge",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=skrooge",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Skrooge uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.skrooge",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.skrooge",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Skrooge from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.skrooge",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.skrooge",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mmex-money-manager",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "MMEX Money Manager",
+    "icon": "org.moneymanagerex.MMEX",
+    "license": "GPL-2.0-only",
+    "url": "https://moneymanagerex.org/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Finansmanı organize edin ve nakit akışını takip edin",
+      "en": "Organize finances and track cash flow"
+    },
+    "description": {
+      "tr": "Money Manager Ex (MMEX), ücretsiz/özgür, açık kaynaklı, platformlar arası, kullanımı kolay kişisel finans ve para yönetimi yazılımıdır. Finansları düzenlemeye ve nakit akışını izlemeye yardımcı olur. MMEX, kullanıcıların %90'ının kişisel finans uygulamasında görmek isteyeceği tüm temel özellikleri içerir. Tasarım hedefleri, basitlik ve kullanıcı dostu olmaya odaklanmaktır; her gün kullanılabilen bir uygulama.",
+      "en": "Money Manager Ex (MMEX) is a free/libre, open-source, cross-platform, easy-to-use personal financial and money management software. It helps organize finances and track cash flow. MMEX includes all the basic features that 90% of users would want to see in a personal finance application. The design goals are to concentrate on simplicity and user-friendliness – an application that can be used everyday."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.moneymanagerex.MMEX",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://moneymanagerex.org/moneymanagerex/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "MMEX Money Manager uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.moneymanagerex.MMEX",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.moneymanagerex.MMEX",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch MMEX Money Manager from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.moneymanagerex.MMEX",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.moneymanagerex.MMEX",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "scratchmark",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Scratchmark",
+    "icon": "org.scratchmark.Scratchmark",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/sevonj/scratchmark",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Yazım için Markdown düzenleyici",
+      "en": "Markdown editor for writing"
+    },
+    "description": {
+      "tr": "# Yazım İçin Markdown Düzenleyici **Scratchmark**, yazım için metin düzenleyicidir. İhtiyacınız olan her şeyi sunmaya çalışır ve size engel olmaz, böylece metne odaklanabilirsiniz. Uygulama, makale yazmak ve not almak için kullanılabilir. Dosya yönetimi, çok sayıda dosya içeren büyük projeleri yönetebilen klasör yapısı etrafında oluşturulmuştur. Bilgisayarınızdaki herhangi bir klasörü kitaplığa ekleyebilir ve dosyaları sürükleyip bırakarak taşıyabilirsiniz. Markdown kullanır, yani ==tüm metin biçimlendirmeleri yazarak yapılabilir.== Basit ve sezgiseldir ve herkes kolayca kullanmaya ve yazmaya başlayabilir.",
+      "en": "# Markdown Editor for Writing **Scratchmark** is a pleasant text editor for writing. It tries to give you everything you need and otherwise stay out of your way so you can just focus on the text. The app can be used for writing essays and making quick notes alike. Its file management is built around a folder structure that can handle large projects with lots of files. You can add any folder on your computer to the library, and move files around by dragging and dropping."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.scratchmark.Scratchmark",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/sevonj/scratchmark",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Scratchmark uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.scratchmark.Scratchmark",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.scratchmark.Scratchmark",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Scratchmark from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.scratchmark.Scratchmark",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.scratchmark.Scratchmark",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mousepad",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Mousepad",
+    "icon": "org.xfce.mousepad",
+    "license": "GPL-2.0+",
+    "url": "https://xfce.org",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Mousepad, Xfce masaüstü ortamı için basit bir metin düzenleyicidir",
+      "en": "Mousepad is a simple text editor for the Xfce desktop environment"
+    },
+    "description": {
+      "tr": "Mousepad, kullanımı kolay ve hızlı düzenleyici olmayı amaçlar. Hedefimiz geliştirme ortamı sunmak veya epey büyük ve sayıca çok eklentili düzenleyici olmaktansa metin dosyalarını hızlıca düzenlemektir. Bunun yanında son GTK yeniliklerini kullanmaya çalışıyoruz; yani, GTK büyük güncellemelerle bizim için de yararlı yenilik eklerse, bu yeni özellikleri Mousepad'e eklemek için GTK gereksinim sürümünü artırabiliriz.",
+      "en": "Mousepad aims to be an easy-to-use and fast editor. Our target is an editor for quickly editing text files, not a development environment or an editor with a huge bunch of plugins. On the other hand we try to use the latest GTK features available, which means that if GTK adds something new in a major release that is useful for the editor, we will likely bump the GTK dependency and integrate this new feature in Mousepad."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.xfce.mousepad",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.xfce.org/apps/mousepad/start",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Mousepad uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.xfce.mousepad",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.xfce.mousepad",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Mousepad from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.xfce.mousepad",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.xfce.mousepad",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "koreader",
+    "categoryId": "office",
+    "subcategoryId": "suites",
+    "name": "KOReader",
+    "icon": "rocks.koreader.KOReader",
+    "license": "AGPL-3.0-only",
+    "url": "https://koreader.rocks/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Ofis Paketleri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "E-kitap okuyucu",
+      "en": "Ebook reader"
+    },
+    "description": {
+      "tr": "KOReader, e-mürekkep ekranları için optimize edilmiş bir e-kitap okuyucudur. Birçok formatı açabilir ve gelişmiş metin ayarlamaları sağlar. Birçok özelliğinden bir seçki için aşağıya bakın: Hem sabit sayfa formatlarını (PDF, DjVu, CBT, CBZ) hem de yeniden akıtılabilir e-kitap formatlarını (EPUB, FB2, Mobi, DOC, CHM, TXT, HTML) destekler. Taranan PDF/DjVu belgeleri yeniden akıtılabilir. Çift sütunlu PDF'leri ve mangaları okumak için özel akış yönleri. E-mürekkep ekranları için optimize edilmiş çok dilli kullanıcı arayüzü. Eksiksiz dizgi seçenekleriyle son derece özelleştirilebilir okuyucu görünümü.",
+      "en": "KOReader is an ebook reader optimized for e-ink screens. It can open many formats and provides advanced text adjustments. See below for a selection of its many features: Supports both fixed page formats (PDF, DjVu, CBT, CBZ) and reflowable e-book formats (EPUB, FB2, Mobi, DOC, CHM, TXT, HTML). Scanned PDF/DjVu documents can be reflowed. Special flow directions for reading double column PDFs and manga. Multi-lingual user interface optimized for e-ink screens. Highly customizable reader view with complete typesetting options. Multi-lingual hyphenation dictionaries are bundled in."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub rocks.koreader.KOReader",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/koreader/koreader",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KOReader uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run rocks.koreader.KOReader",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update rocks.koreader.KOReader",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KOReader from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run rocks.koreader.KOReader",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update rocks.koreader.KOReader",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "draw-io",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "draw.io",
+    "icon": "com.jgraph.drawio.desktop",
+    "license": "Apache-2.0",
+    "url": "https://about.draw.io",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Diyagram ve akış şemaları oluşturmak için açık kaynak masaüstü uygulaması.",
+      "en": "Create and share diagrams"
+    },
+    "description": {
+      "tr": "Diyagram ve akış şemaları oluşturmak için açık kaynak masaüstü uygulaması. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "draw.io is the most flexible and privacy-focused of any production grade diagramming tool. Create flowcharts, process diagrams, org charts, UML, ER diagrams, network diagrams and much more."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.jgraph.drawio.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/jgraph/drawio-desktop",
+    "usage": {
+      "tr": {
+        "steps": [
+          "draw.io uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.jgraph.drawio.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.jgraph.drawio.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch draw.io from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.jgraph.drawio.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.jgraph.drawio.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "freeplane",
+    "categoryId": "office",
+    "subcategoryId": "notes",
+    "name": "Freeplane",
+    "icon": "org.freeplane.App",
+    "license": "GPL-2.0-or-later",
+    "url": "https://www.freeplane.org",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Not ve Bilgi Yönetimi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Zihin haritaları, bilgi yönetimi ve proje planlama için açık kaynak araç.",
+      "en": "Mind Mapping, Knowledge Management, Project Management. Develop, organize and communicate your ideas and knowledge in the most effective way"
+    },
+    "description": {
+      "tr": "Zihin haritaları, bilgi yönetimi ve proje planlama için açık kaynak araç. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Application for Mind Mapping, Knowledge Management, Project Management. Develop, organize and communicate your ideas and knowledge in the most effective way. Freeplane is a free and open source software application that supports thinking, sharing information and getting things done at work, in school and at home. The software can be used for mind mapping and analyzing the information contained in mind maps."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.freeplane.App",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.freeplane.org/wiki/index.php/Home",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Freeplane uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.freeplane.App",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.freeplane.App",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Freeplane from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.freeplane.App",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.freeplane.App",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "actual-budget",
+    "categoryId": "office",
+    "subcategoryId": "planning",
+    "name": "Actual Budget",
+    "icon": "com.actualbudget.actual",
+    "license": "MIT",
+    "url": "https://actualbudget.org/",
+    "tags": [
+      "Ofis ve Üretkenlik",
+      "Planlama ve Finans",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Yerel ve eşitlenebilir, açık kaynak bütçe ve harcama takibi.",
+      "en": "Your Finances made simple"
+    },
+    "description": {
+      "tr": "Yerel ve eşitlenebilir, açık kaynak bütçe ve harcama takibi. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Actual Budget is a fast, privacy-focused finance app based on the Envelope Budgeting method. It prioritizes user control, allowing you to manage your data independently with multi-device sync and optional end-to-end encryption. The app emphasizes user involvement over automation, offering quick, intuitive tools while keeping you in charge of your financial decisions. Designed for speed, Actual Budget has a streamlined interface that minimizes distractions, making it easy to navigate your finances. It operates locally, ensuring functionality without a network connection while syncing data across devices."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.actualbudget.actual",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/actualbudget/actual",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Actual Budget uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.actualbudget.actual",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.actualbudget.actual",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Actual Budget from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.actualbudget.actual",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.actualbudget.actual",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);

@@ -3502,5 +3502,1881 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "antimatter",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Antimatter",
+    "icon": "io.github.comicalsoftwares.antimatter",
+    "license": "MIT",
+    "url": "https://comicalsoftwares.github.io/Antimatter",
+    "tags": [
+      "Geliştirme",
+      "Kod Düzenleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Python ve Markdown için hafif bir kod düzenleyici",
+      "en": "A lightweight Python and Markdown code editor"
+    },
+    "description": {
+      "tr": "Antimatter, diğer IDE'lerde görülen şişkinlik olmadan bilgisayarınızda akıcı çalışacak şekilde tasarlanmış bir Python ve Markdown IDE'sidir. Düzenleyicinin bu sürümü yalnızca dosya düzenlemeye ve hataları ayıklamanıza yardımcı olmaya odaklanır. Düzenleyici şu özelliklere sahiptir: Dikkat dağıtmayan bir arayüz. Python ve Markdown belgelerini rahatça düzenleme imkanı. Tam Discord Rich Presence desteği. Hafif ve hızlı yanıt veren arayüz. KDE Plasma masaüstü ortamıyla kusursuz bütünleşmek üzere sıfırdan tasarlanmış şık bir PyQt6 arayüzü.",
+      "en": "Antimatter is a Python and Markdown IDE designed to run smoothly on your computer without suffering from the bloat other IDEs tend to have. This edition of the editor focuses only on editing files and help you debug them. The editor features the following functions: A Distraction-free interface. Ability to comfortably edit Python and Markdown documents. Full Discord Rich Presence Support. Lightweight and responsive UI. A sleek, PyQT6 Interface built from the ground up to beautifully integrate with the KDE Plasma desktop environment. Quickly find the bugs that stop you from running your Python scripts using Ruff."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.comicalsoftwares.antimatter",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://comicalsoftwares.github.io/Antimatter/#docs",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Antimatter uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.comicalsoftwares.antimatter",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.comicalsoftwares.antimatter",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Antimatter from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.comicalsoftwares.antimatter",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.comicalsoftwares.antimatter",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bella",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Bella",
+    "icon": "io.github.josephmawa.Bella",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/josephmawa/Bella",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Ekrandan renk seç",
+      "en": "Pick a color from the screen"
+    },
+    "description": {
+      "tr": "Ekranınızın herhangi bir yerinden renk seçin ve yaygın renk biçimlerinin birinde kaydedin. Bellaʼnın temel özellikleri aşağıdadır: Ekrandan renk seç Seçilen rengi kaydetme Seçilen rengi değiştirme Koyu, açık ya da sistem kipine geç",
+      "en": "Pick a color from anywhere on your screen and save it in one of the common color formats. Below are the main features of Bella: Pick a color from the screen Save the picked color Modify the picked color Switch to dark, light, or system mode"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.josephmawa.Bella",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/josephmawa/Bella",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Bella uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.josephmawa.Bella",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.josephmawa.Bella",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Bella from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.josephmawa.Bella",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.josephmawa.Bella",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "diffuse",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Diffuse",
+    "icon": "io.github.mightycreak.Diffuse",
+    "license": "GPL-2.0-or-later",
+    "url": "https://mightycreak.github.io/diffuse/",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Metin dosyalarını birleştirmek ve karşılaştırmak için grafiksel araç",
+      "en": "Graphical tool for merging and comparing text files"
+    },
+    "description": {
+      "tr": "Diffuse, metin dosyalarını karşılaştırmak ve birleştirmek için grafiksel bir araçtır. Bazaar, CVS, Darcs, Git, Mercurial, Monotone, RCS ve Subversion depolarından karşılaştırma için dosya alabilir.",
+      "en": "Diffuse is a graphical tool for comparing and merging text files. It can retrieve files for comparison from Bazaar, CVS, Darcs, Git, Mercurial, Monotone, RCS, and Subversion repositories."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.mightycreak.Diffuse",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/MightyCreak/diffuse",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Diffuse uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.mightycreak.Diffuse",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.mightycreak.Diffuse",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Diffuse from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.mightycreak.Diffuse",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.mightycreak.Diffuse",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "minder",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Minder",
+    "icon": "io.github.phase1geo.minder",
+    "license": "GPL-3.0+",
+    "url": "https://github.com/phase1geo/minder/",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Fikirlerinizi oluşturun, geliştirin ve görselleştirin",
+      "en": "Create, develop and visualize your ideas"
+    },
+    "description": {
+      "tr": "Fikirlerinizi hayata geçirmek için zihin haritalamanın gücünü kullanın. Minder, temiz bir arayüze, akıcı animasyonlara ve fikirlerinizi hızlıca yakalayıp düzenlemenize ve akışınızda kalmanıza yardımcı olacak zengin, anlamlı öğelere odaklanan bir zihin haritası oluşturma ve keşfetme ortamı sunar. Klavye ve otomatik düzen ile hızlıca görsel zihin haritaları oluşturun. Birçok ağaç düzeni seçeneğinden birini seçin. Markdown biçimlendirmesi desteği. Unicode karakterlerinin eklenmesi desteği. Düğümlerinize notlar, görevler, resimler, formüller ve tablolar ekleyin.",
+      "en": "Use the power of mind-mapping to make your ideas come to life. Minder provides a mindmap creation and exploration environment that focuses on a clean interface with smooth animations and rich, expressive elements to help capture and organize your ideas quickly and stay in the your flow. Quickly create visual mind-maps using the keyboard and automatic layout. Choose from many tree layout choices. Support for Markdown formatting. Support for insertion of Unicode characters. Add notes, tasks, images, formulas and tables to your nodes. Add node-to-node connections with optional text and notes."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.phase1geo.minder",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://phase1geo.github.io/Minder/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Minder uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.phase1geo.minder",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.phase1geo.minder",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Minder from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.phase1geo.minder",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.phase1geo.minder",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "delineate",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Delineate",
+    "icon": "io.github.seadve.Delineate",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/SeaDve/Delineate",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Grafikleri görüntüle ve düzenle",
+      "en": "View and edit graphs"
+    },
+    "description": {
+      "tr": "Delineate, DOT dilinde belirtilen grafikleri düzenleme ve çizme olanağı sağlar. Kullanıcı deneyimine odaklanan grafik oluşturmak ve düzenlemek için basit ve sezgisel bir araç olarak tasarlanmıştır. Delineateʼin temel özellikleri şunlardır: 🖼️ Yazarken grafiğin canlı ve etkileşimli ön izlemesi ⏺️ Çoklu Graphviz düzen motoru desteği 📝 Tam özellikli DOT dil düzenleyici 📦 Grafiği PNG, SVG ya da JPEG olarak dışa aktarma",
+      "en": "Delineate provides facilities to edit and draw graphs specified in the DOT language It is designed to be a simple and intuitive tool for creating and editing graphs, with a focus on the user experience. The main features of Delineate include the following: 🖼️ Live and interactive preview of the graph as you type ⏺️ Multiple Graphviz layout engines support 📝 Fully-featured DOT language editor 📦 Export graph as PNG, SVG, or JPEG"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.seadve.Delineate",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/SeaDve/Delineate",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Delineate uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.seadve.Delineate",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.seadve.Delineate",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Delineate from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.seadve.Delineate",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.seadve.Delineate",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "hashes",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Hashes",
+    "icon": "io.github.zefr0x.hashes",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/zefr0x/hashes",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Özet algoritmalarını tanıla",
+      "en": "Identify hashing algorithms"
+    },
+    "description": {
+      "tr": "Bu araç, belirli bir dize üzerinde hangi özet algoritmasının kullanıldığını kolayca bulmanızı sağlar. Özellikler: 📺 Popülerlik Derecelendirmeleri - En gözde özetler önce gösterilir. 👵 Güncellendi! - Tanımlama sürecinde yeni özet algoritması veritabanı kullanılmaktadır.",
+      "en": "This utility lets you conveniently find out what hashing algorithm has been used on a particular string. Features: 📺 Popularity Ratings - Most popular hashes showed first. 👵 Updated! - A new hash algorithm database is used in the identification process."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.zefr0x.hashes",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/zefr0x/hashes",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Hashes uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.zefr0x.hashes",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.zefr0x.hashes",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Hashes from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.zefr0x.hashes",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.zefr0x.hashes",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "wildcard",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Wildcard",
+    "icon": "net.ffkkinos.Wildcard",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/World/Wildcard",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Düzenli ifadelerinizi sınayın",
+      "en": "Test your regular expressions"
+    },
+    "description": {
+      "tr": "Wildcard, düzenli ifadeleri sınamak/pratik yapmak için size güzel ve kullanımı basit bir arayüz sunar.",
+      "en": "Wildcard gives you a nice and simple to use interface to test/practice regular expressions."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub net.ffkkinos.Wildcard",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/Wildcard",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Wildcard uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run net.ffkkinos.Wildcard",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update net.ffkkinos.Wildcard",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Wildcard from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run net.ffkkinos.Wildcard",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update net.ffkkinos.Wildcard",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bustle",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Bustle",
+    "icon": "org.freedesktop.Bustle",
+    "license": "LGPL-2.1-or-later",
+    "url": "https://apps.gnome.org/Bustle/",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "D-Bus etkinliğini görselleştir",
+      "en": "Visualize D-Bus activity"
+    },
+    "description": {
+      "tr": "Bustle, D-Bus etkinliğinin sıra diyagramlarını çizer. Sinyal yayımlarını, yöntem çağrılarını, karşı dönüşlerini her tekil etkinlik için zaman damgalarıyla ve her yöntem çağrısının süresiyle gösterir. Bu istenmedik D-Bus trafiğini denetlemenize yardım eder ve D-Bus tabanlı uygulamanızın neden istediğiniz gibi işlemediğini vurgular. Ayrıca sinyal frekansları ve ortalama yöntem çağrı zamanları gibi istatistikleri sağlar.",
+      "en": "Bustle draws sequence diagrams of D-Bus activity. It shows signal emissions, method calls and their corresponding returns, with time stamps for each individual event and the duration of each method call. This can help you check for unwanted D-Bus traffic, and pinpoint why your D-Bus-based application is not performing as well as you like. It also provides statistics like signal frequencies and average method call times."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.freedesktop.Bustle",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/bustle",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Bustle uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.freedesktop.Bustle",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.freedesktop.Bustle",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Bustle from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.freedesktop.Bustle",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.freedesktop.Bustle",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-builder",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "GNOME Builder",
+    "icon": "org.gnome.Builder",
+    "license": "GPL-3.0+ and GPL-2.0+ and LGPL-3.0+ and LGPL-2.0+ and MIT",
+    "url": "https://apps.gnome.org/Builder",
+    "tags": [
+      "Geliştirme",
+      "Kod Düzenleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "GNOME için uygulama oluştur",
+      "en": "Create applications for GNOME"
+    },
+    "description": {
+      "tr": "Builder, GNOME için aktif olarak geliştirilen Tümleşik Geliştirme Ortamıdır. GTK+, GLib ve GNOME API’leri gibi başlıca GNOME teknolojileri için tümleşik destek ile söz dizimi vurgulama ve parçacık gibi her geliştiricinin işine yarayacak özellikleri birleştirir. Her altı ayda bir GNOME’un yeni sürümüyle birlikte Builder’ın da yeni bir sürümü çıkacağından emin olabilirsiniz.",
+      "en": "Builder is an actively developed Integrated Development Environment for GNOME. It combines integrated support for essential GNOME technologies such as GTK+, GLib, and GNOME APIs with features that any developer will appreciate, like syntax highlighting and snippets. You can rely on predictable releases of Builder with each new release of GNOME every six months."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Builder",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://builder.readthedocs.io",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Builder uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Builder",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Builder",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Builder from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Builder",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Builder",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-ghex",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "GNOME GHex",
+    "icon": "org.gnome.GHex",
+    "license": "GPL-2.0+",
+    "url": "https://gitlab.gnome.org/GNOME/ghex",
+    "tags": [
+      "Geliştirme",
+      "Konteynerler, API ve Veritabanı",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "İkilik dosyaları incele ve düzenle",
+      "en": "Inspect and edit binary files"
+    },
+    "description": {
+      "tr": "GHex, GNOME masaüstü için onaltılık düzenleyicidir. GHex ham verileri ikili dosyalardan yükleyebilir ve bunları geleneksel onaltılık düzenleyici görünümünde düzenlemek için görüntüleyebilir. Ekran, bir sütunda onaltılık değer ve diğerinde ASCII gösterimi ile iki sütuna bölünmüştür. GHex ham verilerle çalışmak için yararlı bir araçtır.",
+      "en": "GHex is a hex editor for the GNOME desktop. GHex can load raw data from binary files and display them for editing in the traditional hex editor view. The display is split in two columns, with hexadecimal values in one column and the ASCII representation in the other. GHex is a useful tool for working with raw data."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.GHex",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.gnome.org/users/ghex/stable/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME GHex uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.GHex",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.GHex",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME GHex from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.GHex",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.GHex",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-translation-editor",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "GNOME Translation Editor",
+    "icon": "org.gnome.Gtranslator",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/GNOME/gtranslator/",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Uygulamaları kendi dilinize çevirin",
+      "en": "Translate apps in your language"
+    },
+    "description": {
+      "tr": "Gtranslator, GNOME masaüstü ortamı için gelişmiş gettext po dosyası düzenleyicisidir. Her tür gettext po dosyası üzerinde işlem yapabilir ve bul/değiştir, çeviri belleği, başka çevirmen profilleri, ileti tablosu, çeviri iletilerinde kolay gezinme ve bunları kolay düzenleme, ayrıca uygun olan yerlerde çeviri notları gibi çok kullanışlı özellikler içerir. Gtranslatorʼda ayrıca alternatif dil, etiket ekleme, subversion tümleşimi ve kaynak kod görüntüleyicisi gibi ilgi çekici birçok eklenti içeren eklenti sistemi de bulunuyor.",
+      "en": "Gtranslator is an enhanced gettext po file editor for the GNOME desktop environment. It handles all forms of gettext po files and includes very useful features like find/replace, translation memory, different translator profiles, messages table (for having an overview of the translations/messages in the po file), easy navigation and editing of translation messages and comments of the translation where accurate. Gtranslator includes also a plugin system with many interesting plugins like alternate language, insert tags, integration with subversion and a source code viewer."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Gtranslator",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/gtranslator",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Translation Editor uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Gtranslator",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Gtranslator",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Translation Editor from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Gtranslator",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Gtranslator",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-manuals",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "GNOME Manuals",
+    "icon": "org.gnome.Manuals",
+    "license": "GPL-3.0-or-later",
+    "url": "https://apps.gnome.org/Manuals/",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Geliştirici belgelendirmesini oku",
+      "en": "Read developer documentation"
+    },
+    "description": {
+      "tr": "Kılavuzlar geliştirici kılavuzlarınızı dizinler ve güçlü göz atma ve arama yetenekleri sağlar. GTK platformuyla tümleşen birçok kütüphanece kullanılan devhelp belgelendirme biçimini destekler.",
+      "en": "Manuals indexes your developer manuals and provides robust browsing and searching capabilities. It supports the devhelp documentation format used by many libraries integrating with the GTK platform."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Manuals",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/manuals",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Manuals uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Manuals",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Manuals",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Manuals from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Manuals",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Manuals",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "icon-explorer",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Icon Explorer",
+    "icon": "org.kde.iconexplorer",
+    "license": "GPL-2.0+",
+    "url": "https://kde.org/plasma-desktop",
+    "tags": [
+      "Geliştirme",
+      "Kod Düzenleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Sanatçılar ve geliştiriciler için simge ön izleyicisi",
+      "en": "Icon Previewer for Artists and Developers"
+    },
+    "description": {
+      "tr": "Simge Gezgini, sanatçıların ve geliştiricilerin simgeleri önizlemesine ve seçmesine olanak tanır. Simge Gezgini, simgeleri tam olarak uygulamada çizilmiş gibi sunmaya çalışır. Kategori ve ada göre süzme yapmanızı sağlar. Simge Gezgini; genel amaçlı bir araç değil, sanatçıların ve geliştiricilerin kullanım durumlarına yöneliktir. Simge Gezgini, Kate ve K Geliştir’in simge seçici olarak kullanılması için bir eklenti de sağlar.",
+      "en": "Icon Explorer allows artists and developers to preview and pick icons. Icon Explorer attempts to render the icons exactly as they would look drawn in the application. It allows to filter based on category and name. Icon Explorer is not a general-purpose tool, but geared towards artists' and developers' use-cases. Icon Explorer also provides a plugin for Kate and KDevelop to be used as icon picker."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.iconexplorer",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://kde.org/plasma-desktop",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Icon Explorer uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.iconexplorer",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.iconexplorer",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Icon Explorer from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.iconexplorer",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.iconexplorer",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kbibtex",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "KBibTeX",
+    "icon": "org.kde.kbibtex.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://userbase.kde.org/KBibTeX",
+    "tags": [
+      "Geliştirme",
+      "Konteynerler, API ve Veritabanı",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Kaynakça dosyalarını LaTeX kullanarak düzenlemek için KDE BibTeX düzenleyicisi",
+      "en": "BibTeX editor by KDE to edit bibliographies used with LaTeX"
+    },
+    "description": {
+      "tr": "KBibTex, TeX/LaTeX kaynakçalarını toplamak ve çeşitli biçimlerde dışa aktarmak için kullanılabilecek bir başvuru yönetim uygulamasıdır. KBibTex aşağıdakileri yapabilir: Kaynakça girdilerini çeşitli biçimlerde önizleyin Kaynak (BibTeX), Kaynak (RIS), Wikipedia, standart (XML/XSLT), süslü (XML/XSLT) ve salt özet (XML/XSLT). Bibtex2html kurulduğunda ek önizleme biçemleri kullanılabilir hale gelir.",
+      "en": "KBibTeX is a reference management application which can be used to collect TeX/LaTeX bibliographies and export them in various formats. KBibTeX can do the following things: Preview bibliography entries in various formats (Source (BibTeX), Source (RIS), Wikipedia, standard (XML/XSLT), fancy (XML/XSLT), and abstract-only (XML/XSLT)). Additional preview styles become available when bibtex2html is installed. Import data in various bibliography file formats such as BibTeX, RIS and ISI (requires bibutils) and export data to PDF (requires pdflatex), PostScript (requires latex), RTF (requires latex2rtf), and HTML."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kbibtex.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kbibtex",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KBibTeX uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kbibtex.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kbibtex.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KBibTeX from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kbibtex.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kbibtex.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kcachegrind",
+    "categoryId": "development",
+    "subcategoryId": "containers-api-db",
+    "name": "KCachegrind",
+    "icon": "org.kde.kcachegrind.desktop",
+    "license": "GPL-2.0-or-later",
+    "url": "https://kde.org/applications/development/kcachegrind/",
+    "tags": [
+      "Geliştirme",
+      "Konteynerler, API ve Veritabanı",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Profilleyici Ön Yüzü",
+      "en": "Profiler Frontend"
+    },
+    "description": {
+      "tr": "KCachegrind, bir programın yürütülmesinde en çok zaman harcayan parçaları belirlemek için kullanılan bir profil verisi görselleştirme aracıdır. Özellikler: KCachegrind, başvuruların profillerini (diğer bir deyişle, çalışma zamanı özelliklerini) çeşitli şekillerde, çağrı grafiklerinin hazırlanması ve kaynak/ayrıştırıcı açıklaması içerilmek üzere görselleştirir. Valgrind aracı olan önbellek simülasyonu/çağrı izleyicisi Calltree tarafından oluşturulan profilleri yükleyebilir.",
+      "en": "KCachegrind is a profile data visualization tool, used to determine the most time consuming parts in the execution of a program. Features: KCachegrind visualizes profiles (i.e. runtime characteristics) of applications in various ways, including call graph visualisations and source/disassembler annotation. It can load profiles generated by the cache simulation/call tracer Calltree, a Valgrind tool. Thus, profiling does not need any preparation, can cope with shared libraries and plugin architectures, and does not influence the measuring itself. Converter scripts for OProfile, Perl, and PHP."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kcachegrind.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kcachegrind",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KCachegrind uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kcachegrind.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kcachegrind.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KCachegrind from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kcachegrind.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kcachegrind.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kdiff3",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "KDiff3",
+    "icon": "org.kde.kdiff3.desktop",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/kdiff3",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Dosya/klasör karşılaştırma ve birleştirme aracı",
+      "en": "A file and folder comparison and merge tool"
+    },
+    "description": {
+      "tr": "KDiff3, şunları yapabilen bir dosya/klasör diff ve birleştirme aracıdır dosyalardan ve klasörlerden iki veya üç metin girdi dosyasını karşılaştırır, ayrımları satır satır ve karakter karakter gösterir, otomatik bir birleştirme ortamı sağlar, birleştirme çakışmalarını çözmek için kolay kullanılabilir bir düzenleyicisi vardır, KIO ile ağ saydamlığı sağlar, boşluk veya yorum değişikliklerini vurgulamak veya gizlemek için seçenekleri vardır, Unicode, UTF-8 ve diğer dosya kodlamalarını destekler, ayrımları yazdırır, sürüm denetimi anahtar sözcüklerini ve geçmiş birleştirmesini destekler.",
+      "en": "KDiff3 is a file and folder diff and merge tool which compares and merges two or three text input files or folders, shows the differences line by line and character by character(!), provides an automatic merge-facility, has an editor for comfortable solving of merge-conflicts, provides network transparency via KIO, has options to highlight or hide changes in white-space or comments, supports Unicode, UTF-8 and other file encodings, prints differences, supports version control keyword and history merging."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kdiff3.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kdiff3",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KDiff3 uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kdiff3.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kdiff3.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KDiff3 from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kdiff3.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kdiff3.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kimagemapeditor",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "KImageMapEditor",
+    "icon": "org.kde.kimagemapeditor.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://www.kde.org/applications/development/kimagemapeditor/",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "HTML Görsel Haritası Düzenleyicisi",
+      "en": "HTML Image Map Editor"
+    },
+    "description": {
+      "tr": "K Görsel Haritacısı, HTML dosyaları içine gömülmüş görsel haritaları için bir düzenleyicidir.",
+      "en": "KImageMapEditor is an editor of image maps embedded inside HTML files, based on the <map> tag."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kimagemapeditor.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kimagemapeditor",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KImageMapEditor uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kimagemapeditor.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kimagemapeditor.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KImageMapEditor from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kimagemapeditor.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kimagemapeditor.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kompare",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Kompare",
+    "icon": "org.kde.kompare.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/kompare",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Diff/Yama Ön Yüzü",
+      "en": "Diff/Patch Frontend"
+    },
+    "description": {
+      "tr": "Kompare, kaynak dosyalar arasında görülecek ve birleştirilecek farklılıkları gösteren bir GUI ön uç programıdır. Dosyalar üzerindeki farklılıkları veya klasörlerin içeriğini karşılaştırmak için kullanılabilir, çeşitli fark biçimlerini destekler ve görüntülenen bilgi düzeyini özelleştirmek için pek çok seçenek sunar. Özellikler: Dosyaların ya da dizinlerin özyineli içeriğinin farklarının karşılaştırılması Bilgi görüntüleme düzeyini özelleştirebilmek için çeşitli diff biçimlerini destekler ve birçok seçenek sağlar. Yamaları oluşturma ve uygulama",
+      "en": "Kompare is a GUI front-end program that enables differences between source files to be viewed and merged. It can be used to compare differences on files or the contents of folders, and it supports a variety of diff formats and provide many options to customize the information level displayed. Features: Comparing differences on files or the contents of folders recursively. Supports a variety of diff formats and provides many options to customize the information level displayed. Creating and applying patches."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kompare.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=kompare",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kompare uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kompare.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kompare.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Kompare from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kompare.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kompare.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kuiviewer",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "KUIViewer",
+    "icon": "org.kde.kuiviewer",
+    "license": "LGPL-2.0",
+    "url": "https://userbase.kde.org/KUIViewer",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Qt Designer UI Dosyası Görüntüleyicisi",
+      "en": "Qt Designer UI File Viewer"
+    },
+    "description": {
+      "tr": "K Arayüzcü, Qt Designer içinde oluşturulmuş kullanıcı arabirim dosyalarını görüntülemek ve denetlemek için kullanılan bir araçtır.",
+      "en": "KUIViewer is a tool to display and check user interface (.ui) files created in Qt Designer."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kuiviewer",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://userbase.kde.org/KUIViewer",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KUIViewer uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kuiviewer",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kuiviewer",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KUIViewer from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kuiviewer",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kuiviewer",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lokalize",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Lokalize",
+    "icon": "org.kde.lokalize",
+    "license": "GPL-2.0+",
+    "url": "https://userbase.kde.org/Lokalize",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Bilgisayar destekli çeviri sistemi",
+      "en": "Computer-aided translation system"
+    },
+    "description": {
+      "tr": "Lokalize, KDE ve diğer açık kaynaklı yazılımlar için bir çeviri ve yerelleştirme aracıdır. Ayrıca OpenDocument dosyalarını (*.odt) çevirmenizi sağlayan genel bir bilgisayar destekli çeviri sistemidir (CAT). .ODT dosyasından metni .XLIFF dosyalarına çıkarmak ve geri dönüştürmek için içsel olarak Translate-Toolkit kullanılmaktadır.",
+      "en": "Lokalize is the localization tool for KDE software and other free and open source software. It is also a general computer-aided translation system (CAT) with which you can translate OpenDocument files (*.odt). Translate-Toolkit is used internally to extract text for translation from .odt to .xliff files and to merge translation back into .odt file."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.lokalize",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=lokalize",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Lokalize uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.lokalize",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.lokalize",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Lokalize from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.lokalize",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.lokalize",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "massif-visualizer",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Massif-Visualizer",
+    "icon": "org.kde.massif-visualizer",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/massif_visualizer/",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Valgrind Massif veri dosyaları için bir görselleyici",
+      "en": "A visualizer for Valgrind Massif data files"
+    },
+    "description": {
+      "tr": "Massif Görselleyicisi, Massif verilerini görselleştiren bir araçtır. Uygulamanızı --tool=massif ile Valgrind’de çalıştırdıktan sonra üretilen massif.out.%pid dosyasını görüntüleyicide açın. Gzip veya Bzip2 ile sıkıştırılmış Massif dosyaları da saydam bir biçimde açılabilir. Özellikler: Zaman içinde, etkileşimli bellek tüketim tablosu. Çağrı Grafiği görselleştirmesi (K Grafik Görüntüleyicisi gerektirir) ile ayrıntılı anlık çözümleme. Yer ayrılan tüm işlevlerin tepe bellek tüketiminin özeti.",
+      "en": "Massif Visualizer is a tool that - who'd guess that - visualizes massif data. You run your application in Valgrind with --tool=massif and then open the generated massif.out.%pid in the visualizer. Gzip or Bzip2 compressed massif files can also be opened transparently. Features: Interactive chart of memory consumption over time. Detailed snapshot analysis with callgraph visualization (requires KGraphViewer). Summary of peak memory consumption of all allocating functions."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.massif-visualizer",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://mail.kde.org/mailman/listinfo/massif-visualizer",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Massif-Visualizer uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.massif-visualizer",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.massif-visualizer",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Massif-Visualizer from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.massif-visualizer",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.massif-visualizer",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "umbrello",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "Umbrello",
+    "icon": "org.kde.umbrello.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://apps.kde.org/umbrello",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "UML Modelleyicisi",
+      "en": "UML Modeller"
+    },
+    "description": {
+      "tr": "Umbrello, Birleşik Modelleme Dili (UML) modelleme aracı ve kod üretecidir. Endüstri standardı UML biçiminde yazılım ve diğer sistem çizimlerini oluşturabilir ve ayrıca çeşitli programlama dillerinde UML çizimlerinden kod üretebilir. Özellikler: Desteklenen biçimler: XMI Çeşitli türde diyagramlar desteklenir: Kullanım senaryosu, sınıf, sıralama, iletişim, durum, eylem, bileşen, dağılım, varlık bağıntısı",
+      "en": "Umbrello is a Unified Modelling Language (UML) modelling tool and code generator. It can create diagrams of software and other systems in the industry-standard UML format, and can also generate code from UML diagrams in a variety of programming languages. Features: Supported formats: XMI Several type of diagrams supported: use case, class, sequence, communication, state, activity, component, deployment, entity relationship"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.umbrello.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=umbrello",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Umbrello uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.umbrello.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.umbrello.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Umbrello from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.umbrello.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.umbrello.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "jddesktopentryedit",
+    "categoryId": "development",
+    "subcategoryId": "vcs-compilers",
+    "name": "jdDesktopEntryEdit",
+    "icon": "page.codeberg.JakobDev.jdDesktopEntryEdit",
+    "license": "GPL-3.0-only",
+    "url": "https://jakobdev.codeberg.page/work/app/jdDesktopEntryEdit",
+    "tags": [
+      "Geliştirme",
+      "Sürüm Kontrolü ve Derleme",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Masaüstü Girişleri oluşturmak ve düzenlemek için grafiksel bir program",
+      "en": "A graphical Program to create and edit Desktop Entries"
+    },
+    "description": {
+      "tr": "jdDesktopEntryEdit, Freedesktop Spesifikasyonuna göre Masaüstü Girişleri oluşturmanıza ve düzenlemenize olanak tanır. Diğer programların sadece ana bölümleri uygulayarak işleri kolaylaştırmaya çalıştığından farklı olarak, jdDesktopEntryEdit'in amacı tüm özellikleri desteklemektir.",
+      "en": "jdDesktopEntryEdit allows you to create and edit Desktop Entries according to the Freedesktop Specification. Unlike other Programs, which try to make things easy by implementing only the main parts, the Goal of jdDesktopEntryEdit is to support the full specification."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub page.codeberg.JakobDev.jdDesktopEntryEdit",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://codeberg.org/JakobDev/jdDesktopEntryEdit",
+    "usage": {
+      "tr": {
+        "steps": [
+          "jdDesktopEntryEdit uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run page.codeberg.JakobDev.jdDesktopEntryEdit",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update page.codeberg.JakobDev.jdDesktopEntryEdit",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch jdDesktopEntryEdit from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run page.codeberg.JakobDev.jdDesktopEntryEdit",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update page.codeberg.JakobDev.jdDesktopEntryEdit",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "commit",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Commit",
+    "icon": "re.sonny.Commit",
+    "license": "GPL-3.0-or-later",
+    "url": "https://commit.sonny.re",
+    "tags": [
+      "Geliştirme",
+      "Kod Düzenleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Commit metin düzenleyici",
+      "en": "Commit message editor"
+    },
+    "description": {
+      "tr": "Commit, daha iyi Git ve Mercurial commit mesajları yazmanıza yardımcı olan bir düzenleyicidir. Kurulum tamamlandıktan sonra uygulamayı açıp talimatları izlediğinizden emin olun. Commit projelerinizde bir commit eylemi gerçekleştirdiğinizde otomatik olarak ortaya çıkar. Commit mesajınızı kaydetmek için, Commit butonunu yada <code>Ctrl+Return</code> kısayolunu kullanın. Commiti geri almak ve iptal etmek için Abort butonunu yada <code>Escape</code> tuşunu kullanın.",
+      "en": "Commit is an editor that helps you write better Git and Mercurial commit messages. After installing make sure to launch the application and follow the instructions. Commit will pop up automatically when you make a commit in one of your projects. To save your commit message, press the Commit button or the Ctrl+Return shortcut. To abort and dismiss Commit, press the Abort button or the Escape key."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub re.sonny.Commit",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://commit.sonny.re/source",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Commit uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run re.sonny.Commit",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update re.sonny.Commit",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Commit from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run re.sonny.Commit",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update re.sonny.Commit",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "qt-creator",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Qt Creator",
+    "icon": "io.qt.QtCreator",
+    "license": "GPL-3.0",
+    "url": "https://www.qt.io/product/development-tools",
+    "tags": [
+      "Geliştirme",
+      "Kod Düzenleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Qt ve C++ geliştirme için platformlar arası açık kaynak IDE.",
+      "en": "Cross-platform integrated development environment (IDE)"
+    },
+    "description": {
+      "tr": "Qt ve C++ geliştirme için platformlar arası açık kaynak IDE. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Qt Creator provides a cross-platform, complete integrated development environment (IDE) for application developers to create applications for multiple desktop and mobile device platforms, such as Android and iOS. Qt Creator enables a team of developers to share a project across different development platforms with a common tool for development and debugging. The main goal for Qt Creator is meeting the development needs of Qt developers who are looking for simplicity, usability, productivity, extendibility and openness, while aiming to lower the barrier of entry for newcomers to Qt."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.qt.QtCreator",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://doc.qt.io/qtcreator",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Qt Creator uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.qt.QtCreator",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.qt.QtCreator",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Qt Creator from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.qt.QtCreator",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.qt.QtCreator",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "apache-netbeans",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Apache NetBeans",
+    "icon": "org.apache.netbeans.desktop",
+    "license": "Apache-2.0",
+    "url": "https://netbeans.apache.org/",
+    "tags": [
+      "Geliştirme",
+      "Kod Düzenleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Java, PHP, HTML5 ve JavaScript geliştirme için açık kaynak IDE.",
+      "en": "IDE for Java, PHP, HTML5, JavaScript and more"
+    },
+    "description": {
+      "tr": "Java, PHP, HTML5 ve JavaScript geliştirme için açık kaynak IDE. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Apache NetBeans is a free, open-source integrated development environment (IDE) for quickly and easily developing desktop, web and server-side applications as well as cloud-ready services with Java, JavaScript, HTML5, PHP and more. First-class support for Java, JavaScript, PHP, HTML5 and more Editors, wizards and templates to help you create applications Integrated debugger and profiler Git integration Light and dark themes Extensible via plugins"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.apache.netbeans.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://netbeans.apache.org/front/main/help/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Apache NetBeans uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.apache.netbeans.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.apache.netbeans.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Apache NetBeans from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.apache.netbeans.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.apache.netbeans.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "code-blocks",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Code::Blocks",
+    "icon": "org.codeblocks.codeblocks",
+    "license": "GPL-3.0+",
+    "url": "https://codeblocks.org/",
+    "tags": [
+      "Geliştirme",
+      "Kod Düzenleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "C, C++ ve Fortran için hafif açık kaynak geliştirme ortamı.",
+      "en": "IDE for C, C++ and Fortran"
+    },
+    "description": {
+      "tr": "C, C++ ve Fortran için hafif açık kaynak geliştirme ortamı. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Code::Blocks is a highly extensible Integrated Development Environment (IDE) for the C, C++ and Fortran programming languages. It features support for a wide range of compilers, parallel builds, multi-target projects, and also provides an interface with GNU GDB. Note: Code::Blocks runs in an isolated space from the main system, it has the tools provided by the SDK and its extensions, it also has a plugin that can be installed to add more dependencies. More information at https://github.com/flathub/org.codeblocks.codeblocks."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.codeblocks.codeblocks",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://codeblocks.org/user-manual/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Code::Blocks uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.codeblocks.codeblocks",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.codeblocks.codeblocks",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Code::Blocks from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.codeblocks.codeblocks",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.codeblocks.codeblocks",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "eclipse-ide-for-java-developers",
+    "categoryId": "development",
+    "subcategoryId": "editors",
+    "name": "Eclipse IDE for Java Developers",
+    "icon": "org.eclipse.Java",
+    "license": "EPL-2.0",
+    "url": "https://eclipseide.org/",
+    "tags": [
+      "Geliştirme",
+      "Kod Düzenleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Java geliştiricileri için açık kaynak Eclipse IDE paketi.",
+      "en": "The essential tools for any Java developer, including a Java IDE, a Git client, XML Editor, Maven and Gradle integration"
+    },
+    "description": {
+      "tr": "Java geliştiricileri için açık kaynak Eclipse IDE paketi. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "The Eclipse IDE delivers what you need to rapidly innnovate. Polyglot language support: First class support for Java, JavaScript/TypeScript, C/C++, PHP, Rust, and others Community powered: More and more the Eclipse IDE is being powered by individual contributors all around the world Improved Java development tooling: Improved code templates and added various quick fixes Better UI: Streamlined the UI through inline rename, a brand new Quick Search dialog and a better dark theme Proven extensibility: A huge variety of platform plug-ins Free and open source: Free and open source released under the terms of the..."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.eclipse.Java",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://help.eclipse.org/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Eclipse IDE for Java Developers uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.eclipse.Java",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.eclipse.Java",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Eclipse IDE for Java Developers from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.eclipse.Java",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.eclipse.Java",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);

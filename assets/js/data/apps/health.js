@@ -2333,5 +2333,139 @@ window.LP.data.addApps([
         "tips": []
       }
     }
+  },
+  {
+    "id": "health",
+    "categoryId": "health",
+    "subcategoryId": "tracking",
+    "name": "Health",
+    "icon": "dev.Cogitri.Health",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/World/Health",
+    "tags": [
+      "Kişisel Sağlık ve Takip",
+      "Sağlık ve Alışkanlık Takibi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Spor hedeflerini takip et",
+      "en": "Track your fitness goals"
+    },
+    "description": {
+      "tr": "Sağlık, günlük kaç adım attığınızı, kilo gelişiminizi ve günlük etkinliklerinizi görselleştirebilir. Veriler Google Fit ile eşzamanlanabilir veya Sağlık’a elle girilebilir. Daha sonra Sağlık’ta görüntülenebilir ve düzenlenebilir.",
+      "en": "Health can visualize how many steps you’ve made daily, your weight development over time and your daily activities. Data can be synched from Google Fit or manually entered into Health. Afterwards, it can be viewed and edited in Health."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub dev.Cogitri.Health",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/Health",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Health uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.Cogitri.Health",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update dev.Cogitri.Health",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Health from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run dev.Cogitri.Health",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update dev.Cogitri.Health",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "dosage",
+    "categoryId": "health",
+    "subcategoryId": "tracking",
+    "name": "Dosage",
+    "icon": "io.github.diegopvlk.Dosage.desktop",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/diegopvlk/Dosage",
+    "tags": [
+      "Kişisel Sağlık ve Takip",
+      "Sağlık ve Alışkanlık Takibi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "İlaçlarınızı takip edin",
+      "en": "Keep track of your treatments"
+    },
+    "description": {
+      "tr": "Dozaj ile ilaç takibini kolayca yönetin: Bildirimler, Geçmiş, Çoklu Dozlar, Esnek Sıklık, Özelleştirme, Stok İzleme ve Süre Kontrolü Özellikler: Bildirimler - Doğru zamanda hatırlatıcılar Geçmiş - Hangi ilaçları aldığınızı, atladığınızı ya da unuttuğunuzu görün Dozaj yönetimi - Farklı zamanlarda çoklu doz Sıklık kipleri - Her gün, belirli günler, döngü ya da yalnızca ihtiyaç olduğunda Renk ve simge - İlacınızı şekillerle belirtin Envanter takibi - İlaç stoğunuzu izleyin ve azaldığında hatırlatılsın Süre - Başlangıç ve bitiş tarihlerini tanımlayın",
+      "en": "Easily manage and track treatments with Dosage: notifications, history, multiple doses, flexible frequency, customization, stock monitoring, and duration control Features: Notifications — Get reminders at the right time History — See which medications you took, skipped or missed Dosage management — Multiple doses with different times Frequency modes — Every day, specific days, cycle or just when necessary Color and icon — Give a shape for your treatment Inventory tracking — Monitor your stock and get reminded when it's low Duration — Define the start and end dates"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.diegopvlk.Dosage.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/diegopvlk/Dosage",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Dosage uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.diegopvlk.Dosage.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.diegopvlk.Dosage.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Dosage from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.diegopvlk.Dosage.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.diegopvlk.Dosage.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);

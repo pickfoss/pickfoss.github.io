@@ -2428,5 +2428,541 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "meteo",
+    "categoryId": "maps",
+    "subcategoryId": "navigation",
+    "name": "Meteo",
+    "icon": "com.gitlab.bitseater.meteo.desktop",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.com/bitseater/meteo",
+    "tags": [
+      "Haritalar ve Coğrafi Veri",
+      "Navigasyon ve Harita Görüntüleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Veriler ve haritalarla sonraki saatlerin ve günlerin hava durumu tahminlerini öğrenin",
+      "en": "Know the forecast of the next hours and days with data and maps"
+    },
+    "description": {
+      "tr": "Diğer özellikler: Metrik, imparatorluk veya İngiliz ölçü birimleri desteği Hava durumu bilgilerini harika haritalarda görün",
+      "en": "Other features: Choose your units from metric, imperial or british systems Watch awesome maps with weather information"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.gitlab.bitseater.meteo.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.com/bitseater/meteo",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Meteo uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.gitlab.bitseater.meteo.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.gitlab.bitseater.meteo.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Meteo from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.gitlab.bitseater.meteo.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.gitlab.bitseater.meteo.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "railway",
+    "categoryId": "maps",
+    "subcategoryId": "navigation",
+    "name": "Railway",
+    "icon": "de.schmidhuberj.DieBahn",
+    "license": "GPL-3.0-or-later",
+    "url": "https://mobile.schmidhuberj.de/railway",
+    "tags": [
+      "Haritalar ve Coğrafi Veri",
+      "Navigasyon ve Harita Görüntüleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Tüm seyahat bilgilerinizi bulun",
+      "en": "Find all your travel information"
+    },
+    "description": {
+      "tr": "Railway, farklı ağlar ve sınırlar arasında seyahat bilgilerini, farklı web sitelerinde gezinmek zorunda kalmadan bakmanızı sağlar. Uyum sağlayabilen tasarımı sayesinde, yolculuğunuzu önceden planlamak veya mobil olarak yolda kullanmak için uygundur: Peronlar ve gecikmeler dahil yolculuğunuza ait tüm ayrıntıları görün Şu anki ve gelecekteki yolculuklarınızı ve sık yapılan aramaları yer işaretlerine ekleyin Ulaşım türüne göre filtreleme gibi gelişmiş arama seçeneklerinden yararlanın Ve tüm bunlar dünyanın dört bir yanından, ama çoğunlukla Avrupa'dan gelen ağlar için.",
+      "en": "Railway lets you look up travel information across networks and borders without having to navigate through different websites. Due to the adaptive design, it is suitable to plan your trip in advance or mobile on the go: View your tripsʼ details including platforms and delays Bookmark current and future trips as well as frequent search Make use of advance search options like filtering by mode of transport And all that for networks from all around the world, but mostly from Europe."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub de.schmidhuberj.DieBahn",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.com/schmiddi-on-mobile/railway",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Railway uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.schmidhuberj.DieBahn",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update de.schmidhuberj.DieBahn",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Railway from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run de.schmidhuberj.DieBahn",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update de.schmidhuberj.DieBahn",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "mousam",
+    "categoryId": "maps",
+    "subcategoryId": "navigation",
+    "name": "Mousam",
+    "icon": "io.github.amit9838.mousam.desktop",
+    "license": "GPL-3.0-or-later",
+    "url": "https://amit9838.github.io/mousam/",
+    "tags": [
+      "Haritalar ve Coğrafi Veri",
+      "Navigasyon ve Harita Görüntüleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Bir bakışta hava durumu",
+      "en": "Weather at a glance"
+    },
+    "description": {
+      "tr": "Mousam, önem verdiğiniz yerlerin güncel hava durumunu ve tahminlerini saatlik ve 7 günlük grafikler, hava kalitesi ve önümüzdeki saatlere dair kısa bir özetle gösterir. Tüm veriler Open-Meteo'dan gelir, hesap gerekmez.",
+      "en": "Mousam shows the current weather and forecasts for the places you care about, with hourly and 7-day graphs, air quality and a short overview of the hours ahead. All data comes from Open-Meteo, with no account needed."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.amit9838.mousam.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/amit9838/mousam",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Mousam uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.amit9838.mousam.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.amit9838.mousam.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Mousam from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.amit9838.mousam.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.amit9838.mousam.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "gnome-weather",
+    "categoryId": "maps",
+    "subcategoryId": "navigation",
+    "name": "GNOME Weather",
+    "icon": "org.gnome.Weather",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.gnome.org/Weather/",
+    "tags": [
+      "Haritalar ve Coğrafi Veri",
+      "Navigasyon ve Harita Görüntüleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Hava durumunu ve tahminleri göster",
+      "en": "Show weather conditions and forecast"
+    },
+    "description": {
+      "tr": "Şehrinizin ya da dünyadaki herhangi bir yerin anlık hava durumunu gözleyebileceğiniz ufak bir uygulama. Türlü internet hizmetleri kullanarak 7 güne dek ayrıntılı tahminlerle birlikte şimdiki ve sonraki gün için saatlik ayrıntılara erişmeyi sağlar. İsteğe bağlı olarak GNOME Kabuğu ile tümleşir, Etkinlikler Genel Görünümüne son aranan şehirlerin yalnızca adını girerek geçerli hava durumlarını görmenizi sağlar.",
+      "en": "A small application that allows you to monitor the current weather conditions for your city, or anywhere in the world. It provides access to detailed forecasts, up to 7 days, with hourly details for the current and next day, using various internet services. It also optionally integrates with the GNOME Shell, allowing you to see the current conditions of the most recently searched cities by just typing the name in the Activities Overview."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.Weather",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/GNOME/gnome-weather",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME Weather uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Weather",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Weather",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME Weather from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.Weather",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.Weather",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kde-itinerary",
+    "categoryId": "maps",
+    "subcategoryId": "navigation",
+    "name": "KDE Itinerary",
+    "icon": "org.kde.itinerary",
+    "license": "LGPL-2.0-or-later",
+    "url": "https://apps.kde.org/itinerary",
+    "tags": [
+      "Haritalar ve Coğrafi Veri",
+      "Navigasyon ve Harita Görüntüleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Sayısal yolculuk asistanı",
+      "en": "Digital travel assistant"
+    },
+    "description": {
+      "tr": "KDE Itinerary, gizliliğinize öncelik veren bir sayısal yolculuk asistanıdır. Özellikler: Otomatik yolculuk gruplandırması ile birleşik yolcu belgelerinin zaman akışı görünümü Tren, otobüs ve uçak rezervasyonlarının yanı sıra otel, restoran ve kiralık araç rezervasyonlarını da destekler.",
+      "en": "KDE Itinerary is a digital travel assistant with a priority on protecting your privacy. Features: Timeline view of a unified travel itinerary with automatic trip grouping. Supports train, bus and flight bookings as well as hotel, restaurant, event and rental car reservations. Boarding pass management. Supports ticket management for multi-traveler and multi-ticket bookings. Automatic booking data extraction from various input formats, performed locally on your device. Real-time delay and platform change information for trains. Weather forecast for destination along your trip. Full control over all online access."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.itinerary",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/pim/itinerary",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KDE Itinerary uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.itinerary",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.itinerary",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KDE Itinerary from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.itinerary",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.itinerary",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ktrip",
+    "categoryId": "maps",
+    "subcategoryId": "navigation",
+    "name": "KTrip",
+    "icon": "org.kde.ktrip",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/ktrip",
+    "tags": [
+      "Haritalar ve Coğrafi Veri",
+      "Navigasyon ve Harita Görüntüleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Toplu Taşıma için Yol Bulucu",
+      "en": "Public transport navigator"
+    },
+    "description": {
+      "tr": "K Gezi, toplu taşımada yolunuzu bulmanıza yardımcı olur. Belirli konumlar arasındaki yolları, istasyon kalkışlarını, anlık gecikme ve iptal bilgilerini bulmanıza izin verir.",
+      "en": "KTrip helps you navigate in public transport. It allows you to find journeys between specified locations, departures for a specific station and shows real-time delay and disruption information."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.ktrip",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/utilities/ktrip",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KTrip uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.ktrip",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.ktrip",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KTrip from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.ktrip",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.ktrip",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kweather",
+    "categoryId": "maps",
+    "subcategoryId": "navigation",
+    "name": "KWeather",
+    "icon": "org.kde.kweather",
+    "license": "GPL-2.0-or-later",
+    "url": "https://invent.kde.org/utilities/kweather",
+    "tags": [
+      "Haritalar ve Coğrafi Veri",
+      "Navigasyon ve Harita Görüntüleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Gerçek Zamanlı Hava Durumu Tahminleri",
+      "en": "View real-time weather forecasts"
+    },
+    "description": {
+      "tr": "Plasma için yakınsak bir hava durumu uygulaması. Tahminleri ve diğer bilgileri göstermek için düz ve devingen/canlandırılmış görünümlere sahiptir.",
+      "en": "A convergent weather application for Plasma. Has flat and dynamic/animated views for showing forecasts and other information."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.kweather",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/utilities/kweather",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KWeather uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kweather",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.kweather",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KWeather from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.kweather",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.kweather",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "comaps",
+    "categoryId": "maps",
+    "subcategoryId": "navigation",
+    "name": "CoMaps",
+    "icon": "app.comaps.comaps",
+    "license": "Apache-2.0",
+    "url": "https://comaps.app",
+    "tags": [
+      "Haritalar ve Coğrafi Veri",
+      "Navigasyon ve Harita Görüntüleyiciler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Çevrimdışı kullanılabilen, gizlilik odaklı açık kaynak harita uygulaması.",
+      "en": "Free offline maps for everyone"
+    },
+    "description": {
+      "tr": "Çevrimdışı kullanılabilen, gizlilik odaklı açık kaynak harita uygulaması. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "CoMaps is a free Android, iOS & Linux offline maps app for travellers, tourists, hikers, drivers and cyclists. It uses crowd-sourced OpenStreetMap data and is developed as a non-profit project by the community. Forever no ads, tracking or data collection! The Linux version of CoMaps does not yet have feature parity with the Android and iOS versions, and has not yet been optimised for mobile devices. We welcome contributions over on our Codeberg!"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub app.comaps.comaps",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.comaps.app/community/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "CoMaps uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run app.comaps.comaps",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update app.comaps.comaps",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch CoMaps from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run app.comaps.comaps",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update app.comaps.comaps",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);

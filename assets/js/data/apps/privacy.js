@@ -3183,5 +3183,819 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "key-rack",
+    "categoryId": "privacy",
+    "subcategoryId": "passwords",
+    "name": "Key Rack",
+    "icon": "app.drey.KeyRack",
+    "license": "GPL-3.0",
+    "url": "https://gitlab.gnome.org/World/key-rack",
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Parola Yöneticileri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Parolaları görüntüle ve düzenle",
+      "en": "View and edit passwords"
+    },
+    "description": {
+      "tr": "Key Rack, uygulamalarca depolanan parolalar ya da jetonlar gibi gizleri görüntülemenizi, oluşturmanızı ve düzenlemenizi sağlar. Hem Flatpak gizlerini hem de sistem geneli anahtarlıklarını destekler.",
+      "en": "Key Rack allows you to view, create and edit secrets, such as passwords or tokens, stored by apps. It supports both Flatpak secrets and system-wide keyrings."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub app.drey.KeyRack",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/key-rack/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Key Rack uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run app.drey.KeyRack",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update app.drey.KeyRack",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Key Rack from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run app.drey.KeyRack",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update app.drey.KeyRack",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "authenticator",
+    "categoryId": "privacy",
+    "subcategoryId": "passwords",
+    "name": "Authenticator",
+    "icon": "com.belmoussaoui.Authenticator",
+    "license": "GPL-3.0-or-later",
+    "url": "https://gitlab.gnome.org/World/Authenticator",
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Parola Yöneticileri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "İki aşamalı kodlar oluştur",
+      "en": "Generate two-factor codes"
+    },
+    "description": {
+      "tr": "İki Aşamalı Kimlik Doğrulama Kodları oluşturmak için basit bir uygulama. Özellikler: Zaman temelli/Sayaç Temelli/Akış yöntemleri desteği SHA-1/SHA-256/SHA-512 algoritmalarını destekler Kamera kullanarak veya ekran görüntüsünden QR kod tarayıcı Uygulamayı parolayla kilitle Mükemmel kullanıcı arayüzü GNOME Kabuk arama sağlayıcısı FreeOTP+, Aegis (şifreli / düz metin) ve andOTP, Google Authenticator gibi bilinen uygulamalardan Yedekle/Geri Yükle",
+      "en": "Simple application for generating Two-Factor Authentication Codes. Features: Time-based/Counter-based/Steam methods support SHA-1/SHA-256/SHA-512 algorithms support QR code scanner using a camera or from a screenshot Lock the application with a password Beautiful UI GNOME Shell search provider Backup/Restore from/into known applications like FreeOTP+, Aegis (encrypted / plain-text), andOTP, Google Authenticator"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.belmoussaoui.Authenticator",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://gitlab.gnome.org/World/Authenticator",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Authenticator uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.belmoussaoui.Authenticator",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.belmoussaoui.Authenticator",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Authenticator from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.belmoussaoui.Authenticator",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.belmoussaoui.Authenticator",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "haguichi",
+    "categoryId": "privacy",
+    "subcategoryId": "network-vpn",
+    "name": "Haguichi",
+    "icon": "com.github.ztefn.haguichi",
+    "license": "GPL-3.0-or-later",
+    "url": "https://haguichi.net",
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Güvenlik Duvarı ve VPN",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Hamachi ağlarınızı yönetin",
+      "en": "Manage your Hamachi networks"
+    },
+    "description": {
+      "tr": "Haguichi, Hamachi ağlarına katılmayı, oluşturmayı ve yönetmeyi kolaylaştırır. Özellikler: Aranabilir, sıralanabilir ve daraltılabilir ağ listesi Ayrıntılara ve eylemlere kolay erişim için kenar çubuğu Birincil eylemlere hızlı erişim için gösterge desteği Ağ olaylarından haberdar olmak için masaüstü bildirimleri Tamamen özelleştirilebilen komutlar Hamachi yapılandırma klasörünüzün yedeklenmesi ve geri yüklenmesi <em>Lütfen dikkat: Kullanmak için sisteme Hamachiʼnin kurulması gerekir.</em>",
+      "en": "Haguichi makes it a breeze to join, create and administer Hamachi networks. Features: Searchable, sortable and collapsible network list Sidebar for easy access to details and actions Indicator support for quick access to primary actions Desktop notifications to stay up to date of network events Commands that can be completely customized Backup and restore of your Hamachi configuration folder Please note: Requires installation of Hamachi on the system in order to use."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.github.ztefn.haguichi",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://haguichi.net/tips-and-tricks/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Haguichi uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.ztefn.haguichi",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.github.ztefn.haguichi",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Haguichi from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.github.ztefn.haguichi",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.github.ztefn.haguichi",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "carburetor",
+    "categoryId": "privacy",
+    "subcategoryId": "network-vpn",
+    "name": "Carburetor",
+    "icon": "io.frama.tractor.carburetor",
+    "license": "GPL-3.0-or-later",
+    "url": "https://tractor.frama.io/carburetor",
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Güvenlik Duvarı ve VPN",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Gizli şekilde gezinin",
+      "en": "Browse anonymously"
+    },
+    "description": {
+      "tr": "Telefonlarınızda ve bilgisayarlarınızda Carburetor ile gizli gezinmeyi keşfedin. GNOME için özel olarak tasarlanan bu ürün, çevrim içi maceralar için TOR tarafından desteklenen gizli süper kahramanınızdır. Carburetor, IP adresinizi gizleyen yerel bir TOR vekili sağlayarak internet hareketlerinizin şifreli, gizli ve izlenemez kalmasını sağlar. Artık sistem dosyalarıyla ellerinizi kirletmeyin - yalnızca uygulamaya dokunun, çevrim içi dünyanızı güvenli ve gizli tutun. İsterseniz ayarları özelleştirin, ancak yapmak zorunda değilsiniz. Carburetor Özgür Yazılımdır ve denetimi size verir.",
+      "en": "Discover anonymous browsing with Carburetor on your phones and computers. Tailored for GNOME, it's your hidden superhero for online adventures, powered by TOR. Carburetor provides a local TOR proxy that hides your IP, ensuring your Internet activities remain encrypted, anonymized, and untraceable. Don't get your hands dirty with system files anymore – just tap into the app, keeping your online world safe and private. Customize settings if you want, but you don't have to. Carburetor is Free Software and puts you in control. No worries, just enjoy your anonymous browsing!"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.frama.tractor.carburetor",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://framagit.org/tractor/carburetor",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Carburetor uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.frama.tractor.carburetor",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.frama.tractor.carburetor",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Carburetor from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.frama.tractor.carburetor",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.frama.tractor.carburetor",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "vaults",
+    "categoryId": "privacy",
+    "subcategoryId": "encryption-privacy",
+    "name": "Vaults",
+    "icon": "io.github.mpobaschnig.Vaults",
+    "license": "GPL-3.0+",
+    "url": "https://github.com/mpobaschnig/vaults",
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Şifreleme ve Gizlilik",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Önemli dosyaları kasada ve güvende tutun",
+      "en": "Keep important files safe"
+    },
+    "description": {
+      "tr": "Vaults, dosyaları güvenle depolayabileceğiniz şifreli kasalar oluşturmanızı sağlar. Şifreleme için gocryptfs ve CryFS kullanır.",
+      "en": "Vaults lets you create encrypted vaults in which you can safely store files. It uses gocryptfs and CryFS for encryption."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.mpobaschnig.Vaults",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/mpobaschnig/vaults",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Vaults uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.mpobaschnig.Vaults",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.mpobaschnig.Vaults",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Vaults from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.mpobaschnig.Vaults",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.mpobaschnig.Vaults",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "keycord",
+    "categoryId": "privacy",
+    "subcategoryId": "passwords",
+    "name": "Keycord",
+    "icon": "io.github.noobping.keycord",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/noobping/keycord",
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Parola Yöneticileri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Parola depolarına göz atın ve onları düzenleyin",
+      "en": "Browse and edit password stores"
+    },
+    "description": {
+      "tr": "Keycord, standart pass düzenini kullanan parola klasörleri için uyarlanabilir bir grafik istemcidir. Var olan depolar diskte olağan pass depoları olarak kalır; böylece pass ve diğer uyumlu araçlarla çalışmayı sürdürür.",
+      "en": "Keycord is an adaptive graphical client for password folders that use the standard pass layout. Existing stores remain normal pass stores on disk, so they keep working with pass and other compatible tools."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.noobping.keycord",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/noobping/keycord",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Keycord uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.noobping.keycord",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.noobping.keycord",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Keycord from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.noobping.keycord",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.noobping.keycord",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "keepsecret",
+    "categoryId": "privacy",
+    "subcategoryId": "passwords",
+    "name": "KeepSecret",
+    "icon": "org.kde.keepsecret",
+    "license": "GPL-2.0-or-later",
+    "url": "https://apps.kde.org/keepsecret/",
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Parola Yöneticileri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Parolaları yönetin",
+      "en": "Manage passwords"
+    },
+    "description": {
+      "tr": "Hem masaüstü hem de taşınabilir platformlarda çalışması için uygun; parolalar oluşturmak ve onları düzenlemek, görüntülemek ve silmek için bir parola yöneticisi. KeepasXC, Gnome Keyring, oo7 veya “Secret Service” sistemiyle uyumlu herhangi bir parola arka ucuyla çalışabilir.",
+      "en": "Password manager for viewing, editing, creating, or deleting passwords, suitable for both desktop and mobile platforms. Works with KeepassXC, KWallet, Gnome Keyring, oo7, and any other password backend that's compatible with the Secret Service system."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.keepsecret",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://invent.kde.org/utilities/keepsecret",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KeepSecret uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.keepsecret",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.keepsecret",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KeepSecret from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.keepsecret",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.keepsecret",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "outline",
+    "categoryId": "privacy",
+    "subcategoryId": "network-vpn",
+    "name": "Outline",
+    "icon": "org.getoutline.OutlineClient",
+    "license": "Apache-2.0",
+    "url": "https://www.getoutline.org/",
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Güvenlik Duvarı ve VPN",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Sansüre ve engellere karşı açık kaynak VPN istemcisi.",
+      "en": "Access to the free and open Internet"
+    },
+    "description": {
+      "tr": "Sansüre ve engellere karşı açık kaynak VPN istemcisi. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "The Outline app allows users with access keys to connect to the Outline server and the open web through their connected devices. Connect to your server using your unique access key, generated by the Outline Manager. Since it’s primary function is to encrypt your device’s internet traffic, you must have an access key from an Outline server administrator in order to use it effectively. This access key contains an encryption code or password that allows your device to communicate with the Outline server."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.getoutline.OutlineClient",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://support.getoutline.org",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Outline uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.getoutline.OutlineClient",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.getoutline.OutlineClient",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Outline from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.getoutline.OutlineClient",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.getoutline.OutlineClient",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "proton-authenticator",
+    "categoryId": "privacy",
+    "subcategoryId": "passwords",
+    "name": "Proton Authenticator",
+    "icon": "me.proton.Authenticator",
+    "license": "GPL-3.0-only",
+    "url": "https://proton.me/authenticator",
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Parola Yöneticileri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Proton'un uçtan uca şifreli iki adımlı doğrulama kod yöneticisi.",
+      "en": "End-to-end encrypted 2FA code manager by Proton"
+    },
+    "description": {
+      "tr": "Proton'un uçtan uca şifreli iki adımlı doğrulama kod yöneticisi. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Proton Authenticator is a free and open-source two-factor authentication (2FA) app from Proton, the company behind Proton Mail and Proton VPN. Features include: End-to-end encrypted 2FA code storage and sync across devices Automatic backup of your 2FA codes to your Proton account Supports TOTP (time-based one-time passwords) Works offline -- generates codes without an internet connection Import tokens from other authenticator apps Compatible with any website or service that supports 2FA A free Proton account is required to use the sync and backup features."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub me.proton.Authenticator",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://proton.me/support/authenticator",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Proton Authenticator uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run me.proton.Authenticator",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update me.proton.Authenticator",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Proton Authenticator from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run me.proton.Authenticator",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update me.proton.Authenticator",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "fail2ban",
+    "categoryId": "privacy",
+    "subcategoryId": "network-vpn",
+    "name": "Fail2ban",
+    "icon": "",
+    "license": "GPL-2.0-or-later",
+    "url": "https://github.com/fail2ban/fail2ban",
+    "summary": {
+      "tr": "Günlük dosyalarındaki başarısız giriş denemelerini izleyip zararlı IP adreslerini geçici olarak engelleyen sunucu güvenlik aracı.",
+      "en": "Server security tool that watches log files for failed login attempts and temporarily bans abusive IP addresses."
+    },
+    "description": {
+      "tr": "Fail2ban; SSH, web sunucusu ve benzeri servislerin günlüklerini izleyerek tekrarlanan başarısız giriş denemelerini tespit eder ve yapılandırılan süre boyunca ilgili IP adresini güvenlik duvarı kurallarıyla engeller. Jail adı verilen filtreler ve eylemlerle servise özel politikalar tanımlanabilir.",
+      "en": "Fail2ban monitors logs from SSH, web servers and similar services, detects repeated failed login attempts and blocks the offending IP address with firewall rules for a configured duration. Service-specific policies are defined through filters and actions called jails."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install fail2ban",
+        "hint": "apt"
+      },
+      {
+        "label": "DNF (Fedora/RHEL)",
+        "cmd": "sudo dnf install fail2ban",
+        "hint": "dnf"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://github.com/fail2ban/fail2ban/wiki",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kurulumdan sonra /etc/fail2ban/jail.local dosyasını oluşturup korunacak servisleri etkinleştirin.",
+          "Yapılandırmayı fail2ban-client -t ile doğrulayın ve servisi yeniden başlatın.",
+          "Engellenen adresleri ve jail durumlarını düzenli olarak izleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo fail2ban-client status",
+            "desc": "Etkin jail listesini gösterir"
+          },
+          {
+            "cmd": "sudo fail2ban-client status sshd",
+            "desc": "SSH jail durumunu ve engellenen adresleri gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "After installation create /etc/fail2ban/jail.local and enable the services you want to protect.",
+          "Validate the configuration with fail2ban-client -t and restart the service.",
+          "Monitor banned addresses and jail status regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo fail2ban-client status",
+            "desc": "Shows the list of active jails"
+          },
+          {
+            "cmd": "sudo fail2ban-client status sshd",
+            "desc": "Shows SSH jail status and banned addresses"
+          }
+        ]
+      }
+    },
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Güvenlik Duvarı ve VPN",
+      "Açık kaynak"
+    ]
+  },
+  {
+    "id": "adguard-home",
+    "categoryId": "privacy",
+    "subcategoryId": "network-vpn",
+    "name": "AdGuard Home",
+    "icon": "",
+    "license": "GPL-3.0-only",
+    "url": "https://adguard.com/adguard-home/overview.html",
+    "summary": {
+      "tr": "Ağ genelinde DNS reklam ve izleyici engelleme sunan açık kaynak, kendi kendine barındırılan DNS sunucusu.",
+      "en": "Self-hosted open-source DNS server that provides network-wide ad and tracker blocking."
+    },
+    "description": {
+      "tr": "AdGuard Home, tüm ağınızdaki cihazlar için DNS sorgularını filtreler; reklamları, izleyicileri ve istenmeyen alan adlarını engeller. Web arayüzünden DNS ayarları, blok listeleri, istemci kuralları ve sorgu günlükleri yönetilebilir. Özellikle yönlendirici veya ev sunucusu üzerinde merkezî DNS olarak kullanılır.",
+      "en": "AdGuard Home filters DNS queries for every device on your network, blocking ads, trackers and unwanted domains. DNS settings, blocklists, client rules and query logs are managed from its web interface. It is commonly deployed as a central DNS server on a router or home server."
+    },
+    "install": [
+      {
+        "label": "Resmî kurulum betiği",
+        "cmd": "curl -s -S -L https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/scripts/install.sh | sh -s -- -v",
+        "hint": "script"
+      },
+      {
+        "label": "Docker",
+        "cmd": "docker run -d --name adguardhome --restart unless-stopped -p 53:53/tcp -p 53:53/udp -p 3000:3000/tcp -v adguardhome:/opt/adguardhome/work -v adguardhome_conf:/opt/adguardhome/conf/ adguard/adguardhome",
+        "hint": "docker"
+      }
+    ],
+    "type": "Web",
+    "docsUrl": "https://github.com/AdguardTeam/AdGuardHome/wiki",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kurulumdan sonra 3000 portundaki yönetim arayüzüne tarayıcıdan bağlanıp kurulum sihirbazını tamamlayın.",
+          "Yönlendiricinizde veya cihazlarda DNS sunucusu olarak sunucunuzun IP adresini tanımlayın.",
+          "Blok listelerini ve sorgu günlüğünü düzenli olarak gözden geçirin."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo systemctl status AdGuardHome",
+            "desc": "Servisin durumunu gösterir"
+          },
+          {
+            "cmd": "sudo journalctl -u AdGuardHome -n 50",
+            "desc": "Son servis günlüklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "After installation open the admin interface on port 3000 in a browser and complete the setup wizard.",
+          "Configure your router or devices to use the server IP as their DNS server.",
+          "Review blocklists and the query log regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo systemctl status AdGuardHome",
+            "desc": "Shows the service status"
+          },
+          {
+            "cmd": "sudo journalctl -u AdGuardHome -n 50",
+            "desc": "Shows the latest service logs"
+          }
+        ]
+      }
+    },
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Güvenlik Duvarı ve VPN",
+      "Açık kaynak"
+    ]
+  },
+  {
+    "id": "crowdsec",
+    "categoryId": "privacy",
+    "subcategoryId": "network-vpn",
+    "name": "CrowdSec",
+    "icon": "",
+    "license": "MIT",
+    "url": "https://www.crowdsec.net/",
+    "summary": {
+      "tr": "Davranış tabanlı saldırı tespiti ve topluluk imzalarıyla sunucuları koruyan açık kaynak güvenlik motoru.",
+      "en": "Open-source security engine that protects servers with behaviour-based attack detection and community signatures."
+    },
+    "description": {
+      "tr": "CrowdSec, sunucu günlüklerini ve sistem olaylarını analiz ederek saldırı kalıplarını tespit eder; yerel senaryolar ve topluluk tarafından paylaşılan imzalar sayesinde yeni tehditlere hızla uyum sağlar. Tespit edilen zararlı adresler yerel güvenlik duvarı, nginx veya bulut entegrasyonlarıyla engellenebilir.",
+      "en": "CrowdSec analyses server logs and system events to detect attack patterns and adapts quickly to new threats through local scenarios and community-shared signatures. Detected malicious addresses can be blocked with local firewall, nginx or cloud integrations."
+    },
+    "install": [
+      {
+        "label": "Resmî kurulum betiği",
+        "cmd": "curl -s https://install.crowdsec.net | sudo sh",
+        "hint": "script"
+      }
+    ],
+    "type": "CLI",
+    "docsUrl": "https://docs.crowdsec.net/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Resmî depoyu kurduktan sonra paket yöneticisiyle crowdsec ve isteğe bağlı bouncer paketlerini kurun.",
+          "Korunacak servis günlüklerini ve senaryoları /etc/crowdsec yapılandırmasında denetleyin.",
+          "cscli komutlarıyla kararları ve alarmları düzenli izleyin."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo cscli decisions list",
+            "desc": "Etkin engelleme kararlarını listeler"
+          },
+          {
+            "cmd": "sudo cscli collections list",
+            "desc": "Yüklü senaryo koleksiyonlarını gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "After installing the official repository install crowdsec and optional bouncer packages with your package manager.",
+          "Review protected service logs and scenarios in the /etc/crowdsec configuration.",
+          "Monitor decisions and alerts regularly with cscli commands."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo cscli decisions list",
+            "desc": "Lists active ban decisions"
+          },
+          {
+            "cmd": "sudo cscli collections list",
+            "desc": "Shows installed scenario collections"
+          }
+        ]
+      }
+    },
+    "tags": [
+      "Gizlilik ve Güvenlik",
+      "Güvenlik Duvarı ve VPN",
+      "Açık kaynak"
+    ]
   }
 ]);

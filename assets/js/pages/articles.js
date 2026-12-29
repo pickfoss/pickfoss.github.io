@@ -4,7 +4,8 @@ LP.pages = LP.pages || {};
 LP.pages.articles = (function () {
   "use strict";
 
-  var state = { query: "", category: "all" };
+  var PAGE_SIZE = 24;
+  var state = { query: "", category: "all", visible: PAGE_SIZE };
   var entriesCache = null;
 
   function normalize(value) {
@@ -148,15 +149,11 @@ LP.pages.articles = (function () {
     var tokens = phrase.split(/\s+/).filter(Boolean);
     var active = Boolean(state.query.trim() || state.category !== "all");
     var scores = {};
-    var shown = 0;
 
     entries.forEach(function (entry) {
       var allowed =
         state.category === "all" || entry.category === state.category;
-      var score = allowed ? scoreEntry(entry, tokens, phrase) : 0;
-      scores[entry.id] = score;
-      entry.el.hidden = score <= 0;
-      if (score > 0) shown += 1;
+      scores[entry.id] = allowed ? scoreEntry(entry, tokens, phrase) : 0;
     });
 
     var ordered = entries.slice().sort(function (a, b) {
@@ -169,6 +166,31 @@ LP.pages.articles = (function () {
       ordered.forEach(function (entry) {
         list.appendChild(entry.el);
       });
+    }
+
+    var shown = 0;
+    var matched = 0;
+    var rank = 0;
+    ordered.forEach(function (entry) {
+      var isMatch = (scores[entry.id] || 0) > 0;
+      var isVisible = false;
+      if (isMatch) {
+        matched += 1;
+        rank += 1;
+        isVisible = rank <= state.visible;
+        if (isVisible) shown += 1;
+      }
+      entry.el.hidden = !isVisible;
+    });
+
+    var remaining = Math.max(0, matched - shown);
+    var more = document.getElementById("article-more");
+    var moreWrap = document.getElementById("article-more-wrap");
+    var moreCount = document.getElementById("article-more-count");
+    if (moreWrap) moreWrap.hidden = remaining <= 0;
+    if (more) more.hidden = remaining <= 0;
+    if (moreCount) {
+      moreCount.textContent = t("articles.showMoreCount", { n: remaining });
     }
 
     if (count) {
@@ -290,10 +312,21 @@ LP.pages.articles = (function () {
         controls +
         '<div class="article-grid" id="article-list">' +
         all
-          .map(function (article) {
-            return LP.ui.articleCard(article);
+          .map(function (article, index) {
+            return LP.ui.articleCard(article, { hidden: index >= PAGE_SIZE });
           })
           .join("") +
+        "</div>" +
+        '<div class="articles-more" id="article-more-wrap">' +
+        '<button type="button" class="btn btn-secondary articles-more-btn" id="article-more" aria-controls="article-list">' +
+        '<span class="articles-more-label">' +
+        esc(t("articles.showMore")) +
+        "</span>" +
+        '<span class="articles-more-count" id="article-more-count">' +
+        esc(t("articles.showMoreCount", { n: Math.max(0, all.length - PAGE_SIZE) })) +
+        "</span>" +
+        LP.icon("chevron-down") +
+        "</button>" +
         "</div>" +
         '<div class="articles-no-results" id="article-empty" hidden>' +
         LP.ui.emptyState({
@@ -354,19 +387,23 @@ LP.pages.articles = (function () {
       });
       state.query = q;
       state.category = valid ? cat : "all";
+      state.visible = PAGE_SIZE;
       if (input) input.value = state.query;
     } catch (_) {
       state.query = state.query || "";
       state.category = state.category || "all";
+      state.visible = PAGE_SIZE;
     }
 
     if (input) {
       input.addEventListener("input", function () {
         state.query = input.value.slice(0, 80);
+        state.visible = PAGE_SIZE;
         sync(true);
       });
       input.addEventListener("search", function () {
         state.query = input.value.slice(0, 80);
+        state.visible = PAGE_SIZE;
         sync(true);
       });
     }
@@ -374,6 +411,7 @@ LP.pages.articles = (function () {
     if (clear) {
       clear.addEventListener("click", function () {
         state.query = "";
+        state.visible = PAGE_SIZE;
         if (input) {
           input.value = "";
           input.focus();
@@ -386,6 +424,7 @@ LP.pages.articles = (function () {
       reset.addEventListener("click", function () {
         state.query = "";
         state.category = "all";
+        state.visible = PAGE_SIZE;
         if (input) {
           input.value = "";
           input.focus();
@@ -399,9 +438,30 @@ LP.pages.articles = (function () {
       .forEach(function (button) {
         button.addEventListener("click", function () {
           state.category = button.getAttribute("data-article-category") || "all";
+          state.visible = PAGE_SIZE;
           sync(true);
         });
       });
+
+    var more = document.getElementById("article-more");
+    if (more) {
+      more.addEventListener("click", function () {
+        var cardsBefore = document.querySelectorAll(
+          "#article-list .article-card:not([hidden])"
+        );
+        var previous = cardsBefore.length;
+        state.visible += PAGE_SIZE;
+        sync(false);
+        var wrap = document.getElementById("article-more-wrap");
+        if (wrap && wrap.hidden) {
+          var cards = document.querySelectorAll(
+            "#article-list .article-card:not([hidden])"
+          );
+          var target = cards[previous];
+          if (target && typeof target.focus === "function") target.focus();
+        }
+      });
+    }
 
     sync(false);
   }

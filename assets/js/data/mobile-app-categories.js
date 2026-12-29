@@ -1,19 +1,4 @@
-window.LP = window.LP || {};
-
 LP.data.addMobileAppCategories([
- {
-  "id": "privacy",
-  "icon": "shield-check",
-  "color": "#1f6a5b",
-  "name": {
-   "tr": "Gizlilik ve Güvenlik",
-   "en": "Privacy & Security"
-  },
-  "description": {
-   "tr": "Parola yöneticileri, doğrulayıcılar, VPN ve güvenlik araçları.",
-   "en": "Password managers, authenticators, VPNs and security tools."
-  }
- },
  {
   "id": "internet",
   "icon": "globe",
@@ -28,16 +13,29 @@ LP.data.addMobileAppCategories([
   }
  },
  {
-  "id": "multimedia",
-  "icon": "film",
-  "color": "#b4562b",
+  "id": "games",
+  "icon": "gamepad-2",
+  "color": "#5e35b1",
   "name": {
-   "tr": "Multimedya ve Tasarım",
-   "en": "Multimedia & Design"
+   "tr": "Oyunlar",
+   "en": "Games"
   },
   "description": {
-   "tr": "Müzik, video, fotoğraf, kamera ve çizim uygulamaları.",
-   "en": "Music, video, photo, camera and drawing apps."
+   "tr": "Bulmaca, kart, strateji ve retro oyunlar.",
+   "en": "Puzzles, card games, strategy and retro games."
+  }
+ },
+ {
+  "id": "privacy",
+  "icon": "shield-check",
+  "color": "#1f6a5b",
+  "name": {
+   "tr": "Gizlilik ve Güvenlik",
+   "en": "Privacy & Security"
+  },
+  "description": {
+   "tr": "Parola yöneticileri, doğrulayıcılar, VPN ve güvenlik araçları.",
+   "en": "Password managers, authenticators, VPNs and security tools."
   }
  },
  {
@@ -54,42 +52,16 @@ LP.data.addMobileAppCategories([
   }
  },
  {
-  "id": "system",
-  "icon": "terminal",
-  "color": "#37474f",
+  "id": "multimedia",
+  "icon": "film",
+  "color": "#b4562b",
   "name": {
-   "tr": "Sistem ve Geliştirme",
-   "en": "System & Development"
+   "tr": "Multimedya ve Tasarım",
+   "en": "Multimedia & Design"
   },
   "description": {
-   "tr": "Dosya yöneticileri, başlatıcılar, terminaller ve sistem araçları.",
-   "en": "File managers, launchers, terminals and system tools."
-  }
- },
- {
-  "id": "life",
-  "icon": "map",
-  "color": "#6a1b9a",
-  "name": {
-   "tr": "Harita, Sağlık ve Yaşam",
-   "en": "Maps, Health & Life"
-  },
-  "description": {
-   "tr": "Haritalar, sağlık, eğitim, kitaplar ve günlük yaşam uygulamaları.",
-   "en": "Maps, health, education, books and everyday life apps."
-  }
- },
- {
-  "id": "games",
-  "icon": "gamepad-2",
-  "color": "#5e35b1",
-  "name": {
-   "tr": "Oyunlar",
-   "en": "Games"
-  },
-  "description": {
-   "tr": "Bulmaca, kart, strateji ve retro oyunlar.",
-   "en": "Puzzles, card games, strategy and retro games."
+   "tr": "Müzik, video, fotoğraf, kamera ve çizim uygulamaları.",
+   "en": "Music, video, photo, camera and drawing apps."
   }
  },
  {
@@ -132,16 +104,29 @@ LP.data.addMobileAppCategories([
   }
  },
  {
-  "id": "themes",
-  "icon": "palette",
-  "color": "#00838f",
+  "id": "life",
+  "icon": "map",
+  "color": "#6a1b9a",
   "name": {
-   "tr": "Temalar ve Başlatıcılar",
-   "en": "Themes & Launchers"
+   "tr": "Harita, Sağlık ve Yaşam",
+   "en": "Maps, Health & Life"
   },
   "description": {
-   "tr": "Duvar kağıtları, simge paketleri ve başlatıcılar.",
-   "en": "Wallpapers, icon packs and launchers."
+   "tr": "Haritalar, sağlık, eğitim, kitaplar ve günlük yaşam uygulamaları.",
+   "en": "Maps, health, education, books and everyday life apps."
+  }
+ },
+ {
+  "id": "system",
+  "icon": "terminal",
+  "color": "#37474f",
+  "name": {
+   "tr": "Sistem ve Geliştirme",
+   "en": "System & Development"
+  },
+  "description": {
+   "tr": "Dosya yöneticileri, başlatıcılar, terminaller ve sistem araçları.",
+   "en": "File managers, launchers, terminals and system tools."
   }
  },
  {
@@ -155,6 +140,19 @@ LP.data.addMobileAppCategories([
   "description": {
    "tr": "Kamera, galeri, tarama ve görsel düzenleme.",
    "en": "Cameras, galleries, scanning and image editing."
+  }
+ },
+ {
+  "id": "themes",
+  "icon": "palette",
+  "color": "#00838f",
+  "name": {
+   "tr": "Temalar ve Başlatıcılar",
+   "en": "Themes & Launchers"
+  },
+  "description": {
+   "tr": "Duvar kağıtları, simge paketleri ve başlatıcılar.",
+   "en": "Wallpapers, icon packs and launchers."
   }
  }
 ]);

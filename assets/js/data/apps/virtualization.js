@@ -2011,5 +2011,72 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "seafile-client",
+    "categoryId": "virtualization",
+    "subcategoryId": "cloud",
+    "name": "Seafile Client",
+    "icon": "com.seafile.Client",
+    "license": "Apache-2.0",
+    "url": "https://www.seafile.com/",
+    "tags": [
+      "Virtualization & Cloud",
+      "Bulut ve Kendi Sunucun",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Seafile sunucuları için dosya eşitleme masaüstü istemcisi.",
+      "en": "Seafile file sync desktop client"
+    },
+    "description": {
+      "tr": "Seafile sunucuları için dosya eşitleme masaüstü istemcisi. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Seafile is an open source file syncing and collaboration platform for teams. It comes with Dropbox-like file syncing, but is designed to be better suited to teamwork. You can build a file sharing and syncing service for your team on your servers."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub com.seafile.Client",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.seafile.com/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Seafile Client uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.seafile.Client",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update com.seafile.Client",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Seafile Client from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run com.seafile.Client",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update com.seafile.Client",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);

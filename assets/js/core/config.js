@@ -204,8 +204,8 @@ LP.config = {
   name: "PickFOSS",
   siteUrl: "https://pickfoss.org",
   siteDescription: {
-    tr: "PickFOSS — açık kaynak ve özgür yazılım rehberi. 816 uygulama, 60 Linux dağıtımı, 16 özel Android ROM'u, 728 mobil uygulama; doğrulanmış kurulum komutlarıyla.",
-    en: "PickFOSS — open-source and free software guide. Explore 816 apps, 60 Linux distros, 16 custom Android ROMs and 728 mobile apps with verified install commands."
+    tr: "PickFOSS — açık kaynak ve özgür yazılım rehberi. 1142 uygulama, 60 Linux dağıtımı, 16 özel Android ROM'u, 926 mobil uygulama; doğrulanmış kurulum komutlarıyla.",
+    en: "PickFOSS — open-source and free software guide. Explore 1142 apps, 60 Linux distros, 16 custom Android ROMs and 926 mobile apps with verified install commands."
   },
 
   featured: [

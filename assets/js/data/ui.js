@@ -6,7 +6,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Açık Kaynak ve Özgür Yazılım Rehberi",
         description:
-          "PickFOSS — açık kaynak ve özgür yazılım rehberi. 816 uygulama, 60 Linux dağıtımı, 16 özel Android ROM'u, 728 mobil uygulama; doğrulanmış kurulum komutlarıyla."
+          "PickFOSS — açık kaynak ve özgür yazılım rehberi. 1142 uygulama, 60 Linux dağıtımı, 16 özel Android ROM'u, 926 mobil uygulama; doğrulanmış kurulum komutlarıyla."
       },
       categories: {
         title: "Kategoriler — PickFOSS",
@@ -16,7 +16,7 @@ LP.data.setUi({
       apps: {
         title: "Uygulamalar — PickFOSS",
         description:
-          "816 açık kaynak uygulamayı 18 kategoride ara, filtrele ve doğrulanmış kurulum komutlarıyla incele."
+          "1142 açık kaynak uygulamayı 18 kategoride ara, filtrele ve doğrulanmış kurulum komutlarıyla incele."
       },
       about: {
         title: "Hakkında — PickFOSS",
@@ -247,6 +247,8 @@ LP.data.setUi({
       searchPlaceholder: "Rehberlerde ara: oyun, VPN, LibreOffice, yapay zekâ...",
       filterLabel: "Kategorilere göre filtrele",
       resultsCount: "{shown} / {total} rehber",
+      showMore: "Daha fazla göster",
+      showMoreCount: "{n} rehber daha",
       noResultsTitle: "Eşleşen rehber bulunamadı",
       noResultsText: "Farklı bir kelime deneyin veya kategori filtresini temizleyin.",
       clearFilters: "Filtreleri temizle",
@@ -640,7 +642,7 @@ LP.data.setUi({
       myth3Myth:
         "Açık kaynağın büyük kısmı günlük kullanıcılar için yazılır: tarayıcılar, ofis paketleri, medya oynatıcılar, fotoğraf düzenleyiciler, mesajlaşma uygulamaları ve oyun araçları.",
       myth3Fact:
-        "Bu rehberdeki 816 uygulama ve 728 mobil uygulama, kod yazmayı bilmeyen kullanıcıların günlük işlerini özgür yazılımla yapabilmesi için seçildi.",
+        "Bu rehberdeki 1142 uygulama ve 926 mobil uygulama, kod yazmayı bilmeyen kullanıcıların günlük işlerini özgür yazılımla yapabilmesi için seçildi.",
       myth4Q: "Açık kaynağa destek verilmez.",
       myth4Myth:
         "Kurumsal destek veren şirketler ve yerel bilişim firmaları vardır; ayrıca topluluk forumları, belgeler ve hata takip sistemleri yardım için her zaman açıktır.",
@@ -886,7 +888,7 @@ LP.data.setUi({
       featureSearchLink: "Uygulama ara",
       featureMobileLink: "Mobil bölümüne git",
       featureMobileAppsLink: "Mobil uygulamalara git",
-      mobileMeta: "16 ROM · 324 telefon · 728 mobil uygulama",
+      mobileMeta: "16 ROM · 324 telefon · 926 mobil uygulama",
       whyMoreTitle: "Açık kaynak ve Linux daha ayrıntılı",
       whyMoreText:
         "Açık kaynağın neden önemli olduğunu, Linux'un nasıl çalıştığını, kamu kurumlarından devletlere kadar neden bağımsızlık sağladığını, Pardus'un kamu sektöründeki örnek rolünü ve yeni başlayanlar için dağıtım önerilerini ayrı bir sayfada adım adım anlattık.",
@@ -1880,7 +1882,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Open Source & Free Software Guide",
         description:
-          "PickFOSS — open-source and free software guide. Explore 816 apps, 60 Linux distros, 16 custom Android ROMs and 728 mobile apps with verified install commands."
+          "PickFOSS — open-source and free software guide. Explore 1142 apps, 60 Linux distros, 16 custom Android ROMs and 926 mobile apps with verified install commands."
       },
       categories: {
         title: "Categories — PickFOSS",
@@ -1890,7 +1892,7 @@ LP.data.setUi({
       apps: {
         title: "Apps — PickFOSS",
         description:
-          "Search 816 open-source applications across 18 categories and explore them with verified install commands."
+          "Search 1142 open-source applications across 18 categories and explore them with verified install commands."
       },
       about: {
         title: "About — PickFOSS",
@@ -2120,6 +2122,8 @@ LP.data.setUi({
       searchPlaceholder: "Search guides: games, VPN, LibreOffice, AI...",
       filterLabel: "Filter by category",
       resultsCount: "{shown} / {total} guides",
+      showMore: "Show more",
+      showMoreCount: "{n} more guides",
       noResultsTitle: "No matching guides",
       noResultsText: "Try another keyword or clear the category filter.",
       clearFilters: "Clear filters",
@@ -2511,7 +2515,7 @@ LP.data.setUi({
       myth3Myth:
         "Most open source is written for everyday users: browsers, office suites, media players, photo editors, messaging apps, and gaming tools.",
       myth3Fact:
-        "The 816 apps and 728 mobile apps in this guide were chosen so that people who do not write code can do their daily work with free software.",
+        "The 1142 apps and 926 mobile apps in this guide were chosen so that people who do not write code can do their daily work with free software.",
       myth4Q: "Nobody offers support for open source.",
       myth4Myth:
         "Companies and local IT firms do provide commercial support, and community forums, documentation, and issue trackers are always open for help.",
@@ -2735,7 +2739,7 @@ LP.data.setUi({
         "If you notice a missing application, an outdated command, or a broken link, you can get in touch with the project team. Corrections are checked against the distribution's official documentation before publication.",
       feature1Title: "Application guide",
       feature1Text:
-        "816 open-source applications across eighteen categories, each with a summary, licence, official links, distribution-specific install commands, and usage notes.",
+        "1142 open-source applications across eighteen categories, each with a summary, licence, official links, distribution-specific install commands, and usage notes.",
       feature2Title: "Distribution comparison",
       feature2Text:
         "Sixty Linux distributions with their base, package manager, desktop environment, ease of use, and who they suit in one place.",
@@ -2757,7 +2761,7 @@ LP.data.setUi({
       featureSearchLink: "Search apps",
       featureMobileLink: "Go to the Mobile section",
       featureMobileAppsLink: "Go to mobile apps",
-      mobileMeta: "16 ROMs · 324 phones · 728 mobile apps",
+      mobileMeta: "16 ROMs · 324 phones · 926 mobile apps",
       whyMoreTitle: "Open source and Linux in more depth",
       whyMoreText:
         "We explain why open source matters, how Linux works, how it enables independence from public institutions to governments, where Pardus fits as a public-sector example, and which distributions suit newcomers, step by step on a separate page.",

@@ -598,7 +598,9 @@ LP.ui = (function () {
       esc(article.id) +
       '" data-category="' +
       esc(article.category || "") +
-      '">' +
+      '"' +
+      (options.hidden ? " hidden" : "") +
+      ">" +
       '<div class="article-card-top">' +
       '<div class="article-card-id">' +
       '<span class="article-icon" data-tone="' +

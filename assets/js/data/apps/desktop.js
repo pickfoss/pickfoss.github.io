@@ -3132,5 +3132,72 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "wallpaper-selector",
+    "categoryId": "desktop",
+    "subcategoryId": "themes-wallpapers",
+    "name": "Wallpaper Selector",
+    "icon": "io.github.davidoc26.wallpaper_selector",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/davidoc26/wallpaper-selector",
+    "tags": [
+      "Masaüstü",
+      "Temalar ve Simgeler",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Duvar kağıtlarını indirir ve uygular",
+      "en": "Downloads and applies wallpapers"
+    },
+    "description": {
+      "tr": "Wallhaven sitesinden duvar kağıtları indirmek ve uygulamak için basit bir uygulama",
+      "en": "Simple application to download and set wallpapers from wallhaven"
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.davidoc26.wallpaper_selector",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/davidoc26/wallpaper-selector",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Wallpaper Selector uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.davidoc26.wallpaper_selector",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.davidoc26.wallpaper_selector",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Wallpaper Selector from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.davidoc26.wallpaper_selector",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.davidoc26.wallpaper_selector",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);

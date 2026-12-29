@@ -2582,5 +2582,278 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "tv-remote",
+    "categoryId": "networking",
+    "subcategoryId": "remote-access",
+    "name": "TV Remote",
+    "icon": "io.github.erenseymen.android-tv-remote",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/erenseymen/android-tv-remote",
+    "tags": [
+      "Ağ ve Sunucu Yönetimi",
+      "Uzak Erişim",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Android TV'yi ağ üzerinden kontrol edin",
+      "en": "Control an Android TV over the network"
+    },
+    "description": {
+      "tr": "TV Remote, Android TV'nizi Linux masaüstünüzden kontrol etmenizi sağlar. Yerel ağınızdaki Android TV cihazlarını bulur, TV'de gösterilen PIN ile eşleşir (veya ADB ile bağlanır) ve kullanımı kolay bir kumanda arayüzü sunar.",
+      "en": "TV Remote is an application that lets you control your Android TV from your Linux desktop. It discovers Android TV devices on your local network, pairs with them using a PIN shown on the TV (or connects via ADB), and provides an intuitive remote control interface."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub io.github.erenseymen.android-tv-remote",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://github.com/erenseymen/android-tv-remote",
+    "usage": {
+      "tr": {
+        "steps": [
+          "TV Remote uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.erenseymen.android-tv-remote",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update io.github.erenseymen.android-tv-remote",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch TV Remote from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run io.github.erenseymen.android-tv-remote",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update io.github.erenseymen.android-tv-remote",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "krdc",
+    "categoryId": "networking",
+    "subcategoryId": "remote-access",
+    "name": "KRDC",
+    "icon": "org.kde.krdc.desktop",
+    "license": "GPL-2.0+",
+    "url": "https://www.kde.org/applications/internet/krdc/",
+    "tags": [
+      "Ağ ve Sunucu Yönetimi",
+      "Uzak Erişim",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Başka bir bilgisayara RDP veya VNC ile bağlanın",
+      "en": "Connect with RDP or VNC to another computer"
+    },
+    "description": {
+      "tr": "KDRC, uyumlu bir sunucu çalıştıran başka bir makinedeki masaüstü oturumunu görüntülemenize ve denetlemenize izin verir. VNC ve RDP desteklenir.",
+      "en": "KRDC is a client application that allows you to view or even control the desktop session on another machine that is running a compatible server. VNC and RDP is supported."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.kde.krdc.desktop",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://docs.kde.org/?application=krdc",
+    "usage": {
+      "tr": {
+        "steps": [
+          "KRDC uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.krdc.desktop",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.kde.krdc.desktop",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch KRDC from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.kde.krdc.desktop",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.kde.krdc.desktop",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "zenmap",
+    "categoryId": "networking",
+    "subcategoryId": "network-analysis",
+    "name": "Zenmap",
+    "icon": "org.nmap.Zenmap",
+    "license": "GPL-2.0-only",
+    "url": "https://nmap.org/",
+    "tags": [
+      "Ağ ve Sunucu Yönetimi",
+      "Ağ Analizi",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Nmap güvenlik tarayıcısı için grafiksel arayüz.",
+      "en": "A cross-platform GUI for the Nmap Security Scanner"
+    },
+    "description": {
+      "tr": "Nmap güvenlik tarayıcısı için grafiksel arayüz. Bu açık kaynak uygulama Linux masaüstünde Flatpak üzerinden kolayca kurulabilir.",
+      "en": "Zenmap is the official Nmap Security Scanner GUI. It is a multi-platform (Linux, Windows, Mac OS X, BSD, etc.) free and open source application which aims to make Nmap easy for beginners to use while providing advanced features for experienced Nmap users. Frequently used scans can be saved as profiles to make them easy to run repeatedly. A command creator allows interactive creation of Nmap command lines. Scan results can be saved and viewed later. Saved scan results can be compared with one another to see how they differ. The results of recent scans are stored in a searchable database."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.nmap.Zenmap",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://nmap.org/book/man.html",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Zenmap uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.nmap.Zenmap",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.nmap.Zenmap",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch Zenmap from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.nmap.Zenmap",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.nmap.Zenmap",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "kismet",
+    "categoryId": "networking",
+    "subcategoryId": "network-analysis",
+    "name": "Kismet",
+    "icon": "",
+    "license": "GPL-2.0-or-later",
+    "url": "https://www.kismetwireless.net/",
+    "summary": {
+      "tr": "Kablosuz ağları, erişim noktalarını ve istemcileri keşfetmek için açık kaynak izleme ve analiz aracı.",
+      "en": "Open-source wireless monitoring and analysis tool for discovering networks, access points and clients."
+    },
+    "description": {
+      "tr": "Kismet, Wi-Fi ve diğer kablosuz protokolleri pasif olarak dinleyerek yakındaki erişim noktalarını, istemcileri ve protokol ayrıntılarını kaydeder. Web arayüzü, GPS desteği ve çoklu kaynak birleştirme özellikleriyle kablosuz ağ envanteri ve güvenlik denetimleri için kullanılır.",
+      "en": "Kismet passively listens to Wi-Fi and other wireless protocols, recording nearby access points, clients and protocol details. With a web interface, GPS support and multi-source capture it is used for wireless inventory and security audits."
+    },
+    "install": [
+      {
+        "label": "APT (Debian/Ubuntu)",
+        "cmd": "sudo apt install kismet",
+        "hint": "apt"
+      },
+      {
+        "label": "DNF (Fedora/RHEL)",
+        "cmd": "sudo dnf install kismet",
+        "hint": "dnf"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://www.kismetwireless.net/docs/",
+    "usage": {
+      "tr": {
+        "steps": [
+          "Kablosuz arayüzünüzü izleme moduna alın ve gerekli izinleri yapılandırın.",
+          "Kismet servisini başlatıp web arayüzünden yakalanan ağları inceleyin.",
+          "Yalnızca yetkili olduğunuz ağlarda toplama yapın ve kayıtları güvenle saklayın."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo systemctl start kismet",
+            "desc": "Kismet servisini başlatır"
+          },
+          {
+            "cmd": "sudo kismet --help",
+            "desc": "Komut satırı seçeneklerini gösterir"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Put your wireless interface into monitor mode and configure the required permissions.",
+          "Start the Kismet service and inspect captured networks in the web interface.",
+          "Capture only on networks you are authorised to test and store records securely."
+        ],
+        "tips": [
+          {
+            "cmd": "sudo systemctl start kismet",
+            "desc": "Starts the Kismet service"
+          },
+          {
+            "cmd": "sudo kismet --help",
+            "desc": "Shows command line options"
+          }
+        ]
+      }
+    },
+    "tags": [
+      "Ağ ve Sunucu Yönetimi",
+      "Ağ Analizi",
+      "Açık kaynak"
+    ]
   }
 ]);

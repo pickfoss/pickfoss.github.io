@@ -1,6 +1,6 @@
 # PickFOSS
 
-> PickFOSS is an independent guide to open source and free software, covering Linux distributions, custom ROMs and open-source apps. It covers 816 curated applications with verified install commands, 60 Linux distributions with comparison metadata and 60 installation guides, 18 software categories, 48 in-depth guides, a Linux chooser with a 12-question quick quiz and a 22-question detailed quiz with shareable result cards, and a Mobile section with 16 custom ROMs (real screenshots and credits), 324 supported phones with detailed specs, 728 open-source mobile apps from F-Droid and official sources in 12 categories, and a 15-question ROM chooser with a downloadable share card and result link.
+> PickFOSS is an independent guide to open source and free software, covering Linux distributions, custom ROMs and open-source apps. It covers 1142 curated applications with verified install commands, 60 Linux distributions with comparison metadata and 60 installation guides, 18 software categories, 48 in-depth guides, a Linux chooser with a 12-question quick quiz and a 22-question detailed quiz with shareable result cards, and a Mobile section with 16 custom ROMs (real screenshots and credits), 324 supported phones with detailed specs, 926 open-source mobile apps from F-Droid and official sources in 12 categories, and a 15-question ROM chooser with a downloadable share card and result link.
 
 PickFOSS is a prerendered static site. Every page ships as complete HTML at a clean, trailing-slash URL with canonical tags, hreflang alternates, Open Graph and Twitter cards, RSS feeds, and schema.org JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication, Article). The canonical host is https://pickfoss.org/. English is the default and lives at the root; Turkish lives under `/tr/`; every path segment is English, only the `/tr/` prefix differs. Legacy `.html?query` URLs redirect to their clean equivalents.
 
@@ -8,7 +8,7 @@ PickFOSS is a prerendered static site. Every page ships as complete HTML at a cl
 
 - [Home](https://pickfoss.org/) ([Türkçe](https://pickfoss.org/tr/)): Overview of the guide, categories, featured tools, and distro highlights.
 - [Categories](https://pickfoss.org/categories/) ([Türkçe](https://pickfoss.org/tr/categories/)): Eighteen software categories with subcategories and app counts.
-- [Apps](https://pickfoss.org/apps/) ([Türkçe](https://pickfoss.org/tr/apps/)): Searchable catalogue of 816 open-source applications across 18 categories with category filter chips, instant search and links to install guides.
+- [Apps](https://pickfoss.org/apps/) ([Türkçe](https://pickfoss.org/tr/apps/)): Searchable catalogue of 1142 open-source applications across 18 categories with category filter chips, instant search and links to install guides.
 - [Why FOSS?](https://pickfoss.org/why/) ([Türkçe](https://pickfoss.org/tr/why/)): Explanation of free and open-source software, the four freedoms, the risks of closed-source ecosystems, public-sector independence, Pardus, common myths, a one-week switch plan, how to contribute and frequently asked questions.
 - [Linux Distributions](https://pickfoss.org/distros/) ([Türkçe](https://pickfoss.org/tr/distros/)): Sixty distributions with base, package manager, desktop, release model, ease, and best-for labels, plus filters for beginners, rolling releases, enterprise, privacy, and gaming.
 - [Distribution installation guide](https://pickfoss.org/distros/pardus/install/) ([Türkçe](https://pickfoss.org/tr/distros/pardus/install/)): Step-by-step installation guide for every distribution (download verification, USB media, installation steps, drivers, package commands, recommended apps, post-install checklist, troubleshooting, and official references).
@@ -18,7 +18,7 @@ PickFOSS is a prerendered static site. Every page ships as complete HTML at a cl
 - [Mobile](https://pickfoss.org/mobile/) ([Türkçe](https://pickfoss.org/tr/mobile/)): Mobile hub with live counters, F-Droid and derivative client information, 12 mobile app categories, recommended apps, featured and current custom ROMs, brand shortcuts, and the ROM chooser.
 - [Custom ROMs](https://pickfoss.org/mobile/roms/) ([Türkçe](https://pickfoss.org/tr/mobile/roms/)): Sixteen custom Android ROMs with search and filters.
 - [Supported Phones](https://pickfoss.org/mobile/devices/) ([Türkçe](https://pickfoss.org/tr/mobile/devices/)): 324 phones with brand icon filters, ROM support filters, release year filters, and detailed specs.
-- [Mobile Apps](https://pickfoss.org/mobile/apps/) ([Türkçe](https://pickfoss.org/tr/mobile/apps/)): 728 open-source Android apps from the F-Droid index and official sources across 12 categories, with licences and source code links.
+- [Mobile Apps](https://pickfoss.org/mobile/apps/) ([Türkçe](https://pickfoss.org/tr/mobile/apps/)): 926 open-source Android apps from the F-Droid index and official sources across 12 categories, with licences and source code links.
 - [ROM Chooser](https://pickfoss.org/mobile/chooser/) ([Türkçe](https://pickfoss.org/tr/mobile/chooser/)): A 15-question quiz ranking the five best matching custom ROMs with reasons and a PickFOSS PNG share card plus shareable result link. It allows up to 3 priorities, 2 interface styles and 2 Google service preferences, and supports Priority or Not my priority marks on selected answers.
 - [Mobile Image Credits](https://pickfoss.org/mobile/credits/) ([Türkçe](https://pickfoss.org/tr/mobile/credits/)): Sources, authors, licences, and copyright notice for ROM screenshots, phone images, brand icons, and app icons.
 - [About](https://pickfoss.org/about/) ([Türkçe](https://pickfoss.org/tr/about/)): Purpose, methodology, sources, and credits.
@@ -42,7 +42,7 @@ PickFOSS is a prerendered static site. Every page ships as complete HTML at a cl
 
 - Custom ROMs (16): LineageOS, GrapheneOS, CalyxOS, /e/OS, PixelOS, crDroid, Evolution X, DerpFest, Project Elixir, AlphaDroid, RisingOS Revived, VoltageOS, Nameless AOSP, Infinity-X, OmniROM, iodéOS.
 - Supported phones: 324 models across 25 brands, including 17 POCO X models (X2, X3, X3 NFC, X3 Pro, X3 GT, X4 Pro, X4 GT, X5, X5 Pro, X6, X6 Pro, X6 Neo, X7, X7 Pro, X8 Pro, X8 Pro Max, X8).
-- Mobile app categories (12): Privacy & Security; Internet & Communication; Multimedia & Design; Productivity & Office; System & Development; Maps, Health & Life; Games; Education & Science; Finance; News & Reading; Themes & Launchers; Photo & Graphics — 728 open-source apps selected from the F-Droid index and official sources.
+- Mobile app categories (12): Privacy & Security; Internet & Communication; Multimedia & Design; Productivity & Office; System & Development; Maps, Health & Life; Games; Education & Science; Finance; News & Reading; Themes & Launchers; Photo & Graphics — 926 open-source apps selected from the F-Droid index and official sources.
 - F-Droid and derivative clients: F-Droid Basic, Droid-ify, Neo Store and Obtainium are described in the Mobile hub and apps pages.
 - Every ROM screenshot, phone image, brand icon and app icon has source, author and licence information on its page and on the Mobile Image Credits page.
 
@@ -120,7 +120,7 @@ PickFOSS is a prerendered static site. Every page ships as complete HTML at a cl
 
 ## Sitemaps, feeds, and policies
 
-- [Sitemap](https://pickfoss.org/sitemap.xml): 4,204 indexable URLs (2,102 routes in English and Turkish) with hreflang alternates.
+- [Sitemap](https://pickfoss.org/sitemap.xml): 5,252 indexable URLs (2,626 routes in English and Turkish) with hreflang alternates.
 - [RSS feed — English](https://pickfoss.org/feed.xml)
 - [RSS feed — Türkçe](https://pickfoss.org/tr/feed.xml)
 - [Robots policy](https://pickfoss.org/robots.txt)

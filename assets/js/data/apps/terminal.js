@@ -3196,5 +3196,72 @@ window.LP.data.addApps([
         ]
       }
     }
+  },
+  {
+    "id": "gnome-moserial",
+    "categoryId": "terminal",
+    "subcategoryId": "emulators",
+    "name": "GNOME moserial",
+    "icon": "org.gnome.moserial",
+    "license": "GPL-3.0+",
+    "url": "https://wiki.gnome.org/Apps/Moserial",
+    "tags": [
+      "Terminal ve Kabuklar",
+      "Uçbirim Öykünücüleri",
+      "Açık kaynak"
+    ],
+    "summary": {
+      "tr": "Seri uçbirim",
+      "en": "Serial terminal"
+    },
+    "description": {
+      "tr": "Moserial, seri konsollarla ve gömülü aygıtlarla etkileşimde bulunmak için kullanılan seri uçbirimdir. Hem ASCII hem de onaltılık biçimlerde gelen ve giden verileri görüntülemeyi ve bu veriyi günlüklemeyi destekmektedir. Ayrıca, x, y ve z-modem dosyalarının gönderilip alınmasını desteklerken, iletişim kurduğunuz farklı aygıt yapılandırmaları arasında kolayca geçiş yapmanızı sağlayan profil desteğine de sahiptir.",
+      "en": "Moserial is a serial terminal used for interacting with serial consoles and embedded devices. It supports the view of incoming and outgoing data in both ASCII and hexadecimal formats with the option to log this data. It also supports sending and receiving of x, y, and z-modem files, and has profiles to easily switch between configurations for different devices you are communicating with."
+    },
+    "install": [
+      {
+        "label": "Flatpak",
+        "cmd": "flatpak install flathub org.gnome.moserial",
+        "hint": "flatpak"
+      }
+    ],
+    "type": "GUI",
+    "docsUrl": "https://wiki.gnome.org/Apps/Moserial",
+    "usage": {
+      "tr": {
+        "steps": [
+          "GNOME moserial uygulamasını uygulama menüsünden veya terminalden başlatın.",
+          "İlk açılışta temel tercihleri gözden geçirin ve gerekiyorsa gerekli izinleri verin.",
+          "Çalışmanızı kaydedin ve güncellemeleri düzenli olarak kontrol edin."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.moserial",
+            "desc": "Uygulamayı terminalden başlatır"
+          },
+          {
+            "cmd": "flatpak update org.gnome.moserial",
+            "desc": "Uygulamanın güncellemelerini denetler"
+          }
+        ]
+      },
+      "en": {
+        "steps": [
+          "Launch GNOME moserial from the application menu or a terminal.",
+          "Review the basic preferences on first launch and grant only the permissions you need.",
+          "Save your work and check for updates regularly."
+        ],
+        "tips": [
+          {
+            "cmd": "flatpak run org.gnome.moserial",
+            "desc": "Launches the application from the terminal"
+          },
+          {
+            "cmd": "flatpak update org.gnome.moserial",
+            "desc": "Checks for application updates"
+          }
+        ]
+      }
+    }
   }
 ]);
