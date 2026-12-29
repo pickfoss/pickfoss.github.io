@@ -6,7 +6,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Açık Kaynak ve Özgür Yazılım Rehberi",
         description:
-          "PickFOSS — bağımsız, iki dilli (İngilizce/Türkçe) bir açık kaynak ve özgür yazılım rehberi. 816 seçilmiş uygulama, 60 Linux dağıtımı ve kurulum rehberi, 16 özel Android ROM'u, 324 desteklenen telefon, 728 mobil uygulama, ayrıntılı yazılar, Linux ve ROM seçicileri ile doğrulanmış kurulum komutlarını tek yerde keşfedin."
+          "PickFOSS — açık kaynak ve özgür yazılım rehberi. 816 uygulama, 60 Linux dağıtımı, 16 özel Android ROM'u, 728 mobil uygulama; doğrulanmış kurulum komutlarıyla."
       },
       categories: {
         title: "Kategoriler — PickFOSS",
@@ -1880,7 +1880,7 @@ LP.data.setUi({
       home: {
         title: "PickFOSS — Open Source & Free Software Guide",
         description:
-          "PickFOSS — an independent, bilingual (English/Turkish) guide to open-source and free software. Explore 816 curated apps, 60 Linux distributions with install guides, 16 custom Android ROMs, 324 supported phones, 728 mobile apps, in-depth articles, and Linux and ROM choosers with verified install commands."
+          "PickFOSS — open-source and free software guide. Explore 816 apps, 60 Linux distros, 16 custom Android ROMs and 728 mobile apps with verified install commands."
       },
       categories: {
         title: "Categories — PickFOSS",

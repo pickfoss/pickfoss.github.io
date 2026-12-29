@@ -1,7 +1,7 @@
 {
   "name": "PickFOSS — Open Source & Free Software Guide",
   "short_name": "PickFOSS",
-  "description": "PickFOSS — an independent, bilingual (English/Turkish) guide to open-source and free software. Discover 816 curated apps, 60 Linux distributions, 16 custom Android ROMs, 324 supported phones, 728 mobile apps, software categories, in-depth guides, and interactive Linux and ROM choosers, with verified install commands and practical tips to switch to open source with confidence.",
+  "description": "PickFOSS — open-source and free software guide. Explore 816 apps, 60 Linux distros, 16 custom Android ROMs and 728 mobile apps with verified install commands.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",
