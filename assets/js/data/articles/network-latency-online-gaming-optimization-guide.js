@@ -114,7 +114,7 @@ window.LP = window.LP || {};
   var guideNetwork = {
     id: "network-latency-online-gaming-optimization-guide",
     category: "network-server",
-    order: 48,
+    order: 18.5,
     icon: "network",
     tone: "ink",
     published: "2026-12-30",

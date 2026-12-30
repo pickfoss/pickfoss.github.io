@@ -114,7 +114,7 @@ window.LP = window.LP || {};
   var guideRecording = {
     id: "game-recording-and-live-streaming-guide",
     category: "gaming",
-    order: 49,
+    order: 28.5,
     icon: "clapperboard",
     tone: "amber",
     published: "2026-12-30",

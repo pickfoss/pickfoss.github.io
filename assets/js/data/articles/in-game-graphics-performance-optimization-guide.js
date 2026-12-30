@@ -114,7 +114,7 @@ window.LP = window.LP || {};
   var guideGraphics = {
     id: "in-game-graphics-performance-optimization-guide",
     category: "gaming",
-    order: 47,
+    order: 12.5,
     icon: "monitor",
     tone: "teal",
     published: "2026-12-30",

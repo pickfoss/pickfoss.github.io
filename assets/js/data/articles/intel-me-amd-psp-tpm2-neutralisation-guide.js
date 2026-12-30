@@ -114,7 +114,7 @@ window.LP = window.LP || {};
   var guideFirmware = {
     id: "intel-me-amd-psp-tpm2-neutralisation-guide",
     category: "privacy-security",
-    order: 50,
+    order: 37.5,
     icon: "cpu",
     tone: "plum",
     published: "2026-12-30",
