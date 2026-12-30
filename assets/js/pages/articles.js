@@ -8,6 +8,23 @@ LP.pages.articles = (function () {
   var state = { query: "", category: "all", visible: PAGE_SIZE };
   var entriesCache = null;
 
+  function prefersReducedMotion() {
+    try {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function focusWithoutScroll(element) {
+    if (!element || typeof element.focus !== "function") return;
+    try {
+      element.focus({ preventScroll: true });
+    } catch (_) {
+      element.focus();
+    }
+  }
+
   function normalize(value) {
     return String(value == null ? "" : value)
       .toLocaleLowerCase("tr")
@@ -189,9 +206,15 @@ LP.pages.articles = (function () {
     var less = document.getElementById("article-less");
     var moreWrap = document.getElementById("article-more-wrap");
     var showMore = remaining > 0;
-    var showLess = !showMore && canCollapse;
+    var showLess = canCollapse;
     if (moreWrap) moreWrap.hidden = !showMore && !showLess;
-    if (more) more.hidden = !showMore;
+    if (more) {
+      more.hidden = !showMore;
+      var moreLabel = more.querySelector(".articles-more-label");
+      if (moreLabel) {
+        moreLabel.textContent = t("articles.showMoreCount", { n: remaining });
+      }
+    }
     if (less) less.hidden = !showLess;
 
     if (count) {
@@ -258,7 +281,8 @@ LP.pages.articles = (function () {
 
     var controls =
       '<div class="articles-controls" id="article-controls">' +
-      '<div class="field article-search-field">' +
+      '<div class="articles-controls-top">' +
+      '<div class="field articles-search-field">' +
       '<label class="visually-hidden" for="article-search">' +
       esc(t("articles.searchLabel")) +
       "</label>" +
@@ -280,11 +304,6 @@ LP.pages.articles = (function () {
       LP.icon("x") +
       "</button>" +
       "</div>" +
-      '<div class="chip-row" role="group" aria-label="' +
-      esc(t("articles.filterLabel")) +
-      '">' +
-      chips +
-      "</div>" +
       '<div class="articles-controls-meta">' +
       '<p class="result-count" id="article-result-count" aria-live="polite">' +
       esc(t("articles.resultsCount", { shown: all.length, total: all.length })) +
@@ -294,6 +313,12 @@ LP.pages.articles = (function () {
       "<span>" +
       esc(t("articles.clearFilters")) +
       "</span></button>" +
+      "</div>" +
+      "</div>" +
+      '<div class="chip-row" role="group" aria-label="' +
+      esc(t("articles.filterLabel")) +
+      '">' +
+      chips +
       "</div>" +
       "</div>";
 
@@ -323,7 +348,7 @@ LP.pages.articles = (function () {
         (all.length > PAGE_SIZE ? "" : " hidden") +
         '>' +
         '<span class="articles-more-label">' +
-        esc(t("articles.showMore")) +
+        esc(t("articles.showMoreCount", { n: Math.max(0, all.length - PAGE_SIZE) })) +
         "</span>" +
         LP.icon("chevron-down") +
         "</button>" +
@@ -456,26 +481,17 @@ LP.pages.articles = (function () {
         sync(false);
         var list = document.getElementById("article-list");
         if (!list) return;
-        var reduceMotion = false;
-        try {
-          reduceMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-          ).matches;
-        } catch (_) {}
-        if (typeof list.scrollIntoView === "function") {
-          list.scrollIntoView({
-            behavior: reduceMotion ? "auto" : "smooth",
-            block: "start"
+        var wrap = document.getElementById("article-more-wrap");
+        var cards = list.querySelectorAll(".article-card:not([hidden])");
+        var anchor =
+          wrap || cards[Math.min(state.visible, cards.length) - 1] || null;
+        if (anchor && typeof anchor.scrollIntoView === "function") {
+          anchor.scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "end"
           });
         }
-        var first = list.querySelector(".article-card:not([hidden])");
-        if (first && typeof first.focus === "function") {
-          try {
-            first.focus({ preventScroll: true });
-          } catch (_) {
-            first.focus();
-          }
-        }
+        focusWithoutScroll(document.getElementById("article-more"));
       });
     }
 
@@ -488,13 +504,18 @@ LP.pages.articles = (function () {
         var previous = cardsBefore.length;
         state.visible += PAGE_SIZE;
         sync(false);
-        var lessBtn = document.getElementById("article-less");
-        if (lessBtn && !lessBtn.hidden) {
-          var cards = document.querySelectorAll(
-            "#article-list .article-card:not([hidden])"
-          );
-          var target = cards[previous];
-          if (target && typeof target.focus === "function") target.focus();
+        var cards = document.querySelectorAll(
+          "#article-list .article-card:not([hidden])"
+        );
+        var target = cards[previous];
+        if (target) {
+          focusWithoutScroll(target);
+          if (typeof target.scrollIntoView === "function") {
+            target.scrollIntoView({
+              behavior: prefersReducedMotion() ? "auto" : "smooth",
+              block: "nearest"
+            });
+          }
         }
       });
     }
