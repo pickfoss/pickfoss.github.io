@@ -184,14 +184,15 @@ LP.pages.articles = (function () {
     });
 
     var remaining = Math.max(0, matched - shown);
+    var canCollapse = matched > PAGE_SIZE && state.visible > PAGE_SIZE;
     var more = document.getElementById("article-more");
+    var less = document.getElementById("article-less");
     var moreWrap = document.getElementById("article-more-wrap");
-    var moreCount = document.getElementById("article-more-count");
-    if (moreWrap) moreWrap.hidden = remaining <= 0;
-    if (more) more.hidden = remaining <= 0;
-    if (moreCount) {
-      moreCount.textContent = t("articles.showMoreCount", { n: remaining });
-    }
+    var showMore = remaining > 0;
+    var showLess = !showMore && canCollapse;
+    if (moreWrap) moreWrap.hidden = !showMore && !showLess;
+    if (more) more.hidden = !showMore;
+    if (less) less.hidden = !showLess;
 
     if (count) {
       count.textContent = t("articles.resultsCount", {
@@ -318,14 +319,19 @@ LP.pages.articles = (function () {
           .join("") +
         "</div>" +
         '<div class="articles-more" id="article-more-wrap">' +
-        '<button type="button" class="btn btn-secondary articles-more-btn" id="article-more" aria-controls="article-list">' +
+        '<button type="button" class="btn btn-secondary articles-more-btn" id="article-more" aria-controls="article-list"' +
+        (all.length > PAGE_SIZE ? "" : " hidden") +
+        '>' +
         '<span class="articles-more-label">' +
         esc(t("articles.showMore")) +
         "</span>" +
-        '<span class="articles-more-count" id="article-more-count">' +
-        esc(t("articles.showMoreCount", { n: Math.max(0, all.length - PAGE_SIZE) })) +
-        "</span>" +
         LP.icon("chevron-down") +
+        "</button>" +
+        '<button type="button" class="btn btn-secondary articles-more-btn articles-less-btn" id="article-less" aria-controls="article-list" hidden>' +
+        '<span class="articles-more-label">' +
+        esc(t("articles.showLess")) +
+        "</span>" +
+        LP.icon("chevron-up") +
         "</button>" +
         "</div>" +
         '<div class="articles-no-results" id="article-empty" hidden>' +
@@ -443,6 +449,36 @@ LP.pages.articles = (function () {
         });
       });
 
+    var less = document.getElementById("article-less");
+    if (less) {
+      less.addEventListener("click", function () {
+        state.visible = PAGE_SIZE;
+        sync(false);
+        var list = document.getElementById("article-list");
+        if (!list) return;
+        var reduceMotion = false;
+        try {
+          reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches;
+        } catch (_) {}
+        if (typeof list.scrollIntoView === "function") {
+          list.scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "start"
+          });
+        }
+        var first = list.querySelector(".article-card:not([hidden])");
+        if (first && typeof first.focus === "function") {
+          try {
+            first.focus({ preventScroll: true });
+          } catch (_) {
+            first.focus();
+          }
+        }
+      });
+    }
+
     var more = document.getElementById("article-more");
     if (more) {
       more.addEventListener("click", function () {
@@ -452,8 +488,8 @@ LP.pages.articles = (function () {
         var previous = cardsBefore.length;
         state.visible += PAGE_SIZE;
         sync(false);
-        var wrap = document.getElementById("article-more-wrap");
-        if (wrap && wrap.hidden) {
+        var lessBtn = document.getElementById("article-less");
+        if (lessBtn && !lessBtn.hidden) {
           var cards = document.querySelectorAll(
             "#article-list .article-card:not([hidden])"
           );
