@@ -16,6 +16,7 @@ LP.data = (function () {
   var mobileAppCategories = [];
   var distroGuides = [];
   var romGuides = [];
+  var useCases = [];
   var ui = {};
   var categoryIndex = {};
   var appIndex = {};
@@ -28,6 +29,7 @@ LP.data = (function () {
   var mobileAppCategoryIndex = {};
   var distroGuideIndex = {};
   var romGuideIndex = {};
+  var useCaseIndex = {};
   var ready = false;
 
   function addCategories(list) {
@@ -104,6 +106,10 @@ LP.data = (function () {
     romGuides = romGuides.concat(list || []);
   }
 
+  function addUseCases(list) {
+    useCases = useCases.concat(list || []);
+  }
+
   function addMobileApps(list) {
     mobileApps = mobileApps.concat(list || []);
   }
@@ -124,6 +130,7 @@ LP.data = (function () {
     mobileAppCategoryIndex = {};
     distroGuideIndex = {};
     romGuideIndex = {};
+    useCaseIndex = {};
 
     categories.forEach(function (category) {
       categoryIndex[category.id] = category;
@@ -147,6 +154,10 @@ LP.data = (function () {
 
     romGuides.forEach(function (guide) {
       romGuideIndex[guide.id] = guide;
+    });
+
+    useCases.forEach(function (item) {
+      useCaseIndex[item.id] = item;
     });
 
     mobileRoms.forEach(function (rom) {
@@ -255,6 +266,10 @@ LP.data = (function () {
 
   function romGuide(id) {
     return romGuideIndex[id] || null;
+  }
+
+  function useCase(id) {
+    return useCaseIndex[id] || null;
   }
 
   function mobileDevice(id) {
@@ -387,6 +402,7 @@ LP.data = (function () {
     addMobileAppCategories: addMobileAppCategories,
     addDistroGuides: addDistroGuides,
     addRomGuides: addRomGuides,
+    addUseCases: addUseCases,
     init: init,
     get categories() {
       return categories;
@@ -430,6 +446,9 @@ LP.data = (function () {
     get romGuides() {
       return romGuides;
     },
+    get useCases() {
+      return useCases;
+    },
     get isReady() {
       return ready;
     },
@@ -446,6 +465,7 @@ LP.data = (function () {
     featuredMobileApps: featuredMobileApps,
     distroGuide: distroGuide,
     romGuide: romGuide,
+    useCase: useCase,
     mobileDevicesForRom: mobileDevicesForRom,
     mobileDevicesByBrand: mobileDevicesByBrand,
     sortedArticles: sortedArticles,

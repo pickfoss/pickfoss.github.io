@@ -11,6 +11,7 @@ LP.layout = (function () {
     { page: "search", href: "app-search.html", key: "nav.search" },
     { page: "articles", href: "articles.html", key: "nav.articles" },
     { page: "mobile", href: "mobile.html", key: "nav.mobile" },
+    { page: "usecases", href: "use-cases.html", key: "nav.usecases" },
     { page: "about", href: "about.html", key: "nav.about" }
   ];
 
@@ -258,6 +259,9 @@ LP.layout = (function () {
       "</a></li>" +
       '<li><a href="' + route("mobile") + '">' +
       LP.ui.esc(LP.i18n.t("nav.mobile")) +
+      "</a></li>" +
+      '<li><a href="' + route("usecases") + '">' +
+      LP.ui.esc(LP.i18n.t("nav.usecases")) +
       "</a></li>" +
       '<li><a href="' + route("home") + '#featured">' +
       LP.ui.esc(LP.i18n.t("home.featuredTitle")) +

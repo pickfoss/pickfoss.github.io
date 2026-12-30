@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-palette="teal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Cases — PickFOSS</title>
+  <meta name="description" content="32 starter packs for your profession, sector, and purpose: recommended Linux distributions, open-source apps, verified install commands, migration steps, and guides.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="PickFOSS">
+  <meta name="color-scheme" content="light dark">
+  <meta name="application-name" content="PickFOSS">
+  <meta name="apple-mobile-web-app-title" content="PickFOSS">
+  <meta property="og:site_name" content="PickFOSS">
+  <meta property="og:title" content="About — PickFOSS">
+  <meta property="og:description" content="32 starter packs for your profession, sector, and purpose: recommended Linux distributions, open-source apps, verified install commands, migration steps, and guides.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pickfoss.org/use-cases.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About — PickFOSS">
+  <meta name="twitter:description" content="32 starter packs for your profession, sector, and purpose: recommended Linux distributions, open-source apps, verified install commands, migration steps, and guides.">
+  <meta property="og:image" content="https://pickfoss.org/assets/img/og-image-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PickFOSS — Open Source & Free Software Guide">
+  <meta name="twitter:image" content="https://pickfoss.org/assets/img/og-image-en.png">
+  <meta name="twitter:image:alt" content="PickFOSS — Open Source & Free Software Guide">
+  <meta name="theme-color" content="#0b1012">
+  <script type="application/ld+json" data-page-schema>
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pickfoss.org/#website",
+          "name": "PickFOSS",
+          "url": "https://pickfoss.org/",
+          "description": "PickFOSS — open-source and free software guide. Explore 1142 apps, 60 Linux distros, 16 custom Android ROMs and 926 mobile apps with verified install commands.",
+          "inLanguage": ["en", "tr"],
+          "publisher": { "@id": "https://pickfoss.org/#organization" }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://pickfoss.org/#organization",
+          "name": "PickFOSS",
+          "url": "https://pickfoss.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pickfoss.org/assets/img/icon-512.png",
+            "width": 512,
+            "height": 512
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://pickfoss.org/use-cases/#webpage",
+          "url": "https://pickfoss.org/use-cases/",
+          "name": "Use Cases — PickFOSS",
+          "description": "32 starter packs for your profession, sector, and purpose: recommended Linux distributions, open-source apps, verified install commands, migration steps, and guides.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pickfoss.org/#website" }
+        }
+      ]
+    }
+  </script>
+  <link rel="canonical" href="https://pickfoss.org/use-cases.html">
+  <link rel="alternate" hreflang="tr" href="https://pickfoss.org/use-cases.html?lang=tr">
+  <link rel="alternate" hreflang="en" href="https://pickfoss.org/use-cases.html">
+  <link rel="alternate" hreflang="x-default" href="https://pickfoss.org/use-cases.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var isFile = false;
+      try { isFile = window.location.protocol === "file:"; } catch (e) {}
+      function fromName() {
+        try {
+          if (window.name && window.name.indexOf("LP_PREFS:") === 0) {
+            var data = JSON.parse(window.name.slice(9));
+            return data && typeof data === "object" ? data : {};
+          }
+        } catch (e) {}
+        return {};
+      }
+      function cookie(name) {
+        var parts = document.cookie ? document.cookie.split("; ") : [];
+        for (var i = 0; i < parts.length; i++) {
+          var pair = parts[i].split("=");
+          if (pair[0] === name && pair.length > 1) {
+            try { return decodeURIComponent(pair.slice(1).join("=")); } catch (e) { return null; }
+          }
+        }
+        return null;
+      }
+      function stored(key) {
+        var named = fromName();
+        if (isFile && named[key]) return named[key];
+        var value = null;
+        try { value = localStorage.getItem(key); } catch (e) {}
+        if (!value) value = cookie(key);
+        if (!value && named[key]) value = named[key];
+        return value;
+      }
+      try {
+        var savedTheme = stored("lp-theme");
+        document.documentElement.setAttribute("data-theme", savedTheme === "light" ? "light" : "dark");
+        var savedPalette = stored("lp-palette");
+        var paletteIds = ["teal", "violet", "ocean", "forest", "rose", "slate"];
+        document.documentElement.setAttribute("data-palette", paletteIds.indexOf(savedPalette) !== -1 ? savedPalette : "teal");
+        var savedLang = stored("lp-lang");
+        var legacyPath = /\.html?$/.test(window.location.pathname || "");
+        if (legacyPath) {
+          if (savedLang === "tr" || savedLang === "en") document.documentElement.lang = savedLang;
+        } else if (window.location.pathname === "/" && savedLang === "tr") {
+          try { window.location.replace("/tr/" + (window.location.search || "") + (window.location.hash || "")); } catch (e2) {}
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body data-page="usecases">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <noscript><p class="noscript-note">Bu rehberi görüntülemek için JavaScript gerekir. / JavaScript is required to view this guide.</p></noscript>
+  <header class="site-header" id="site-header"></header>
+  <main class="site-main" id="main" tabindex="-1">
+    <div id="app"></div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/core/routes.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/i18n.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/icons.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/data/ui.js"></script>
+  <script src="assets/js/data/use-cases-ui.js"></script>
+  <script src="assets/js/data/categories.js"></script>
+  <script src="assets/js/data/developers.js"></script>
+  <script src="assets/js/data/distros.js"></script>
+  <script src="assets/js/data/flatpak.js"></script>
+  <script src="assets/js/data/apps/ai.js"></script>
+  <script src="assets/js/data/apps/desktop.js"></script>
+  <script src="assets/js/data/apps/development.js"></script>
+  <script src="assets/js/data/apps/gaming.js"></script>
+  <script src="assets/js/data/apps/graphics3d.js"></script>
+  <script src="assets/js/data/apps/internet.js"></script>
+  <script src="assets/js/data/apps/multimedia.js"></script>
+  <script src="assets/js/data/apps/networking.js"></script>
+  <script src="assets/js/data/apps/office.js"></script>
+  <script src="assets/js/data/apps/privacy.js"></script>
+  <script src="assets/js/data/apps/system.js"></script>
+  <script src="assets/js/data/apps/terminal.js"></script>
+  <script src="assets/js/data/apps/education.js"></script>
+  <script src="assets/js/data/apps/hacking.js"></script>
+  <script src="assets/js/data/apps/virtualization.js"></script>
+  <script src="assets/js/data/apps/maps.js"></script>
+  <script src="assets/js/data/apps/smarthome.js"></script>
+  <script src="assets/js/data/apps/health.js"></script>
+  <script src="assets/js/data/articles/linux-installation-guide.js"></script>
+  <script src="assets/js/data/articles/linux-post-install-first-10-steps.js"></script>
+  <script src="assets/js/data/articles/public-sector-open-source-migration.js"></script>
+  <script src="assets/js/data/articles/run-open-source-ai-locally.js"></script>
+  <script src="assets/js/data/articles/build-your-own-home-server.js"></script>
+  <script src="assets/js/data/articles/linux-gaming-guide.js"></script>
+  <script src="assets/js/data/articles/bios-uefi-guide.js"></script>
+  <script src="assets/js/data/articles/privacy-and-security-guide.js"></script>
+  <script src="assets/js/data/articles/linux-terminal-guide.js"></script>
+  <script src="assets/js/data/articles/best-40-open-source-llms.js"></script>
+  <script src="assets/js/data/articles/free-your-phone-android-guide.js"></script>
+  <script src="assets/js/data/articles/docker-and-containers-guide.js"></script>
+  <script src="assets/js/data/articles/revive-old-laptop-linux-guide.js"></script>
+  <script src="assets/js/data/articles/opsec-and-digital-privacy-guide.js"></script>
+  <script src="assets/js/data/articles/linux-firewall-and-networking-basics.js"></script>
+  <script src="assets/js/data/articles/microsoft-office-to-libreoffice-migration.js"></script>
+  <script src="assets/js/data/articles/build-your-own-vpn-server.js"></script>
+  <script src="assets/js/data/articles/public-sector-open-source-office-document-management.js"></script>
+  <script src="assets/js/data/articles/windows-games-on-linux.js"></script>
+  <script src="assets/js/data/articles/linux-game-console.js"></script>
+  <script src="assets/js/data/articles/local-ai-image-generation.js"></script>
+  <script src="assets/js/data/articles/25-linux-terminal-tools.js"></script>
+  <script src="assets/js/data/articles/virtual-machines-kvm-qemu-gpu-passthrough.js"></script>
+  <script src="assets/js/data/articles/linux-backup-and-data-recovery.js"></script>
+  <script src="assets/js/data/articles/self-hosted-email-server.js"></script>
+  <script src="assets/js/data/articles/linux-hardware-drivers-troubleshooting.js"></script>
+  <script src="assets/js/data/articles/network-security-and-pentest-basics.js"></script>
+  <script src="assets/js/data/articles/linux-desktop-audio-video-production.js"></script>
+  <script src="assets/js/data/articles/linux-automation-bash-systemd-ansible.js"></script>
+  <script src="assets/js/data/articles/k3s-kubernetes-gitops-guide.js"></script>
+  <script src="assets/js/data/articles/custom-rom-installation-guide.js"></script>
+  <script src="assets/js/data/articles/custom-rom-root-customization-guide.js"></script>
+  <script src="assets/js/data/articles/microcontrollers-embedded-systems-guide.js"></script>
+  <script src="assets/js/data/articles/android-debloat-adb-guide.js"></script>
+  <script src="assets/js/data/articles/open-source-office-productivity-guide.js"></script>
+  <script src="assets/js/data/articles/reverse-engineering-guide.js"></script>
+  <script src="assets/js/data/articles/advanced-network-security-lab-guide.js"></script>
+  <script src="assets/js/data/articles/digital-forensics-incident-response-guide.js"></script>
+  <script src="assets/js/data/articles/wayland-vs-x11-guide.js"></script>
+  <script src="assets/js/data/articles/self-hosted-cloud-photos-nextcloud-immich.js"></script>
+  <script src="assets/js/data/articles/open-source-licenses-guide.js"></script>
+  <script src="assets/js/data/articles/running-windows-apps-on-linux.js"></script>
+  <script src="assets/js/data/articles/reviving-old-low-spec-pcs.js"></script>
+  <script src="assets/js/data/articles/linux-storage-filesystems-disk-management.js"></script>
+  <script src="assets/js/data/articles/linux-bulk-app-install-permissions-guide.js"></script>
+  <script src="assets/js/data/articles/desktop-customization-personalization-guide.js"></script>
+  <script src="assets/js/data/articles/digital-censorship-bypass-guide.js"></script>
+  <script src="assets/js/data/articles/linux-init-systems-systemd-advanced-guide.js"></script>
+  <script src="assets/js/data/articles/linux-printer-scanner-office-hardware-guide.js"></script>
+  <script src="assets/js/data/articles/open-source-communication-community-tools.js"></script>
+  <script src="assets/js/data/articles/windows-macos-privacy-hardening-guide.js"></script>
+  <script src="assets/js/data/articles/software-supply-chain-security-provenance-guide.js"></script>
+  <script src="assets/js/data/articles/in-game-graphics-performance-optimization-guide.js"></script>
+  <script src="assets/js/data/articles/network-latency-online-gaming-optimization-guide.js"></script>
+  <script src="assets/js/data/articles/game-recording-and-live-streaming-guide.js"></script>
+  <script src="assets/js/data/articles/intel-me-amd-psp-tpm2-neutralisation-guide.js"></script>
+  <script src="assets/js/data/use-cases-public.js"></script>
+  <script src="assets/js/data/use-cases-society.js"></script>
+  <script src="assets/js/data/use-cases-tech.js"></script>
+  <script src="assets/js/data/use-cases-creative.js"></script>
+  <script src="assets/js/pages/use-cases.js"></script>
+  <script src="assets/js/core/seo.js"></script>
+  <script src="assets/js/boot.js"></script>
+</body>
+</html>

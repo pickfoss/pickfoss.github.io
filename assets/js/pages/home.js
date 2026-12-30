@@ -277,6 +277,106 @@ LP.pages.home = {
       "</div>" +
       "</section>";
 
+    var useCasesSection =
+      '<section class="section uc-promo-section" id="use-cases" aria-labelledby="home-usecases-title">' +
+      '<div class="container">' +
+      '<div class="uc-promo">' +
+      '<div class="uc-promo-copy">' +
+      '<span class="eyebrow uc-promo-eyebrow">' +
+      LP.icon("book-open") +
+      esc(t("home.useCasesEyebrow")) +
+      "</span>" +
+      '<h2 class="uc-promo-title" id="home-usecases-title">' +
+      esc(t("home.useCasesTitle")) +
+      "</h2>" +
+      '<p class="uc-promo-text">' +
+      esc(t("home.useCasesText")) +
+      "</p>" +
+      '<p class="uc-promo-hint">' +
+      LP.icon("info") +
+      "<span>" +
+      esc(t("home.useCasesHint")) +
+      "</span></p>" +
+      '<div class="uc-promo-actions">' +
+      '<a class="btn btn-primary" href="' +
+      LP.routes.href("usecases", null, LP.i18n.lang) +
+      '">' +
+      LP.icon("briefcase") +
+      esc(t("home.useCasesCta")) +
+      LP.icon("arrow-right") +
+      "</a>" +
+      '<a class="btn btn-secondary" href="' +
+      LP.routes.href("articles", null, LP.i18n.lang) +
+      '">' +
+      LP.icon("book-open") +
+      esc(t("home.useCasesGuides")) +
+      "</a>" +
+      "</div>" +
+      '<div class="uc-promo-links">' +
+      '<a href="' +
+      LP.routes.href("why", null, LP.i18n.lang) +
+      '">' +
+      LP.icon("sparkles") +
+      esc(t("home.useCasesWhy")) +
+      "</a>" +
+      '<a href="' +
+      LP.routes.href("distros", null, LP.i18n.lang) +
+      '">' +
+      LP.icon("layers") +
+      esc(t("home.useCasesDistros")) +
+      "</a>" +
+      '<a href="' +
+      LP.routes.href("chooser", null, LP.i18n.lang) +
+      '">' +
+      LP.icon("sparkles") +
+      esc(t("nav.chooser")) +
+      "</a>" +
+      '<span class="uc-promo-badge">' +
+      LP.icon("book-open") +
+      esc(t("home.useCasesBadge", { n: 32, g: LP.data.articles.length })) +
+      "</span>" +
+      "</div>" +
+      "</div>" +
+      '<div class="uc-promo-art" aria-hidden="true">' +
+      '<span class="uc-promo-glow uc-promo-glow-a"></span>' +
+      '<span class="uc-promo-glow uc-promo-glow-b"></span>' +
+      '<div class="uc-promo-laptop">' +
+      '<span class="uc-promo-laptop-bar"><i></i><i></i><i></i></span>' +
+      '<span class="uc-promo-laptop-row">' +
+      '<span class="uc-promo-app">' +
+      LP.icon("briefcase") +
+      '<span>' +
+      esc(t("home.useCasesStep1")) +
+      '</span></span>' +
+      '<span class="uc-promo-app">' +
+      LP.icon("monitor") +
+      '<span>' +
+      esc(t("home.useCasesStep2")) +
+      '</span></span>' +
+      '<span class="uc-promo-app">' +
+      LP.icon("book-open") +
+      '<span>' +
+      esc(t("home.useCasesStep3")) +
+      '</span></span>' +
+      '</span>' +
+      '<span class="uc-promo-laptop-lines"><i></i><i></i><i class="is-short"></i></span>' +
+      '</div>' +
+      '<span class="uc-promo-book uc-promo-book-a"></span>' +
+      '<span class="uc-promo-book uc-promo-book-b"></span>' +
+      '<span class="uc-promo-pencil"></span>' +
+      '<span class="uc-promo-chip uc-promo-chip-a">' +
+      LP.icon("book-open") +
+      esc(t("home.useCasesEyebrow")) +
+      '</span>' +
+      '<span class="uc-promo-chip uc-promo-chip-b">' +
+      LP.icon("check") +
+      esc(t("home.useCasesReady")) +
+      '</span>' +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</section>";
+
     var categorySection =
       '<section class="section" id="categories">' +
       '<div class="container">' +
@@ -550,6 +650,7 @@ LP.pages.home = {
       hero +
       whyCallout +
       toolsSection +
+      useCasesSection +
       categorySection +
       featuredSection +
       guidesSection +

@@ -833,6 +833,32 @@ LP.seo = (function () {
       return { "@context": "https://schema.org", "@graph": graph };
     }
 
+    if (page === "usecases") {
+      var useCaseList = LP.data.useCases || [];
+      graph.push(
+        webPageNode("CollectionPage", meta, url, base, {
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        listNode(
+          useCaseList.map(function (item) {
+            return {
+              name: pick(item.title),
+              url: url + "#usecase-" + item.id
+            };
+          }),
+          base
+        ),
+        breadcrumb(
+          [
+            home,
+            { name: safeT("nav.usecases", "Use Cases"), path: routePath("usecases", code) }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
     if (page === "mobile") {
       graph.push(
         webPageNode("CollectionPage", meta, url, base, {

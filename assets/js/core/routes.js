@@ -28,7 +28,8 @@ LP.routes = (function () {
     mobilechooser: { en: "mobile/chooser", tr: "mobile/chooser" },
     mobilecredits: { en: "mobile/credits", tr: "mobile/credits" },
     mobileapps: { en: "mobile/apps", tr: "mobile/apps" },
-    mobileapp: { en: "mobile/apps", tr: "mobile/apps" }
+    mobileapp: { en: "mobile/apps", tr: "mobile/apps" },
+    usecases: { en: "use-cases", tr: "use-cases" }
   };
 
   var ARTICLE_ALIASES = {
@@ -220,7 +221,8 @@ LP.routes = (function () {
         "why",
         "about",
         "developers",
-        "articles"
+        "articles",
+        "usecases"
       ];
       for (var i = 0; i < hubs.length; i++) {
         var hub = hubs[i];

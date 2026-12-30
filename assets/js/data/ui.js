@@ -71,6 +71,10 @@ LP.data.setUi({
       why: {
         title: "Neden Açık Kaynak ve Linux? — PickFOSS",
         description: "Açık kaynağın neden önemli olduğunu, kapalı kaynak ekosistemlerin risklerini, dört temel özgürlüğü, Linux dağıtımlarını, kamu sektöründe dijital bağımsızlığı, Pardus örneğini, sık bilinen yanlışları ve ilk adımlarınızı örneklerle ve sade bir dille açıklar."
+      },
+      usecases: {
+        title: "Kullanım Alanları — PickFOSS",
+        description: "Mesleğine, sektörüne ve kullanım amacına göre 32 başlangıç paketi: önerilen Linux dağıtımları, açık kaynak uygulamalar, doğrulanmış kurulum komutları, geçiş adımları ve rehberler."
       }
     },
 
@@ -113,6 +117,7 @@ LP.data.setUi({
     nav: {
       primary: "Ana menü",
       mobile: "Mobil",
+      usecases: "Kullanım Alanları",
       categories: "Kategoriler",
       apps: "Uygulamalar",
       why: "Neden FOSS?",
@@ -213,6 +218,19 @@ LP.data.setUi({
         "{r} özel Android ROM'u, {d} desteklenen telefon ve F-Droid'den seçilmiş {a} açık kaynak mobil uygulamayı tek yerde keşfedin; sana uygun ROM'u 15 soruluk seçiciyle bulun.",
       mobileAppsLink: "{n} mobil uygulama",
       mobileAll: "Mobil bölümü",
+      useCasesEyebrow: "Kullanım Alanları",
+      useCasesTitle: "Mesleğine ve kullanım amacına göre başlangıç paketleri",
+      useCasesText: "Kamu, ofis, eğitim, sağlık, hukuk, finans, yazılım, sunucu, tasarım, oyun ve daha fazlası için 32 alanda önerilen dağıtımlar, açık kaynak uygulamalar, kurulum komutları ve adım adım geçiş rehberleri.",
+      useCasesHint: "Önce Neden FOSS?, Dağıtımlar ve Linuxunu Seç sayfalarına göz atın; ardından alanınıza özel paketi açın. Tüm sektörler ve ilgi alanları için ileri rehberler Yazılar ve Rehberler bölümünde sizi bekliyor.",
+      useCasesCta: "Kullanım Alanlarını keşfet",
+      useCasesGuides: "Yazılar ve Rehberler",
+      useCasesWhy: "Neden açık kaynak?",
+      useCasesDistros: "Dağıtımları karşılaştır",
+      useCasesBadge: "{n} alan · {g} rehber",
+      useCasesStep1: "Planla",
+      useCasesStep2: "Kur",
+      useCasesStep3: "Geçiş yap",
+      useCasesReady: "Geçiş planı hazır",
       toolRomsTitle: "Özel ROM'lar",
       toolRomsText:
         "{r} popüler ROM'u özellikleri, gerçek ekran görüntüleri, artıları ve eksileriyle karşılaştır; hangi telefonları desteklediğini gör.",
@@ -1946,6 +1964,10 @@ LP.data.setUi({
       why: {
         title: "Why Open Source and Linux? — PickFOSS",
         description: "Why open source matters, the risks of closed-source ecosystems, the four essential freedoms, Linux distributions, digital independence for the public sector, the Pardus example, common myths, and your first steps — explained clearly with examples."
+      },
+      usecases: {
+        title: "Use Cases — PickFOSS",
+        description: "32 starter packs for your profession, sector, and purpose: recommended Linux distributions, open-source apps, verified install commands, migration steps, and guides."
       }
     },
 
@@ -1988,6 +2010,7 @@ LP.data.setUi({
     nav: {
       primary: "Main menu",
       mobile: "Mobile",
+      usecases: "Use Cases",
       categories: "Categories",
       apps: "Apps",
       why: "Why FOSS?",
@@ -2088,6 +2111,19 @@ LP.data.setUi({
         "Explore {r} custom Android ROMs, {d} supported phones, and {a} open-source mobile apps from F-Droid in one place — and find the ROM that suits you with a 15-question chooser.",
       mobileAppsLink: "{n} mobile apps",
       mobileAll: "Mobile section",
+      useCasesEyebrow: "Use Cases",
+      useCasesTitle: "Starter packs for your profession and purpose",
+      useCasesText: "Thirty-two fields — from public administration, office work, education, healthcare, law, finance, software, servers and design to gaming and more — with recommended distributions, open-source apps, install commands, and step-by-step migration guides.",
+      useCasesHint: "Start with the Why FOSS?, Distributions and Choose Your Linux pages, then open the pack for your field. In-depth guides for every sector and interest are waiting in Article & Guides.",
+      useCasesCta: "Explore Use Cases",
+      useCasesGuides: "Article & Guides",
+      useCasesWhy: "Why open source?",
+      useCasesDistros: "Compare distributions",
+      useCasesBadge: "{n} fields · {g} guides",
+      useCasesStep1: "Plan",
+      useCasesStep2: "Install",
+      useCasesStep3: "Migrate",
+      useCasesReady: "Migration plan ready",
       toolRomsTitle: "Custom ROMs",
       toolRomsText:
         "Compare {r} popular ROMs with their features, real screenshots, pros and cons, and see which phones they support.",

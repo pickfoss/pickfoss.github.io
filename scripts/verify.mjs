@@ -151,7 +151,7 @@ for (const entry of sitemapUrls) {
     const rest = segs[0] === "tr" ? segs.slice(1) : segs;
     const allowedHubs = new Set([
       "categories", "apps", "search", "distros", "chooser",
-      "why", "about", "developers", "articles", "mobile"
+      "why", "about", "developers", "articles", "mobile", "use-cases"
     ]);
     const allowedCollections = new Set(["categories", "apps", "distros", "articles"]);
     if (!/^[a-z0-9\-/]+$/.test(u.pathname) || !u.pathname.endsWith("/")) {

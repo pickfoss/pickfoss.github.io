@@ -35,6 +35,7 @@ const TEMPLATE_OF = {
   mobilecredits: "mobile-credits.html",
   mobileapps: "mobile-apps.html",
   mobileapp: "mobile-app.html",
+  usecases: "use-cases.html",
   notfound: "404.html"
 };
 
@@ -54,7 +55,8 @@ const STATIC_PAGES = [
   "mobiledevices",
   "mobilechooser",
   "mobilecredits",
-  "mobileapps"
+  "mobileapps",
+  "usecases"
 ];
 
 const LEGACY_STUBS = [
@@ -112,7 +114,8 @@ const SEGMENTS = {
   mobilechooser: { en: "mobile/chooser", tr: "mobile/chooser" },
   mobilecredits: { en: "mobile/credits", tr: "mobile/credits" },
   mobileapps: { en: "mobile/apps", tr: "mobile/apps" },
-  mobileapp: { en: "mobile/apps", tr: "mobile/apps" }
+  mobileapp: { en: "mobile/apps", tr: "mobile/apps" },
+  usecases: { en: "use-cases", tr: "use-cases" }
 };
 
 const ARTICLE_ALIASES = {
@@ -128,6 +131,7 @@ const ARTICLE_ALIASES = {
 
 const TR_SEGMENT_ALIASES = {
   kategoriler: "categories",
+  "kullanim-alanlari": "use-cases",
   uygulamalar: "apps",
   arama: "search",
   dagitimlar: "distros",
@@ -608,6 +612,24 @@ async function build() {
         gitLastMod(TEMPLATE_OF.apps)
       );
     }
+    if (entity.page === "usecases") {
+      return maxDate(
+        maxDate(
+          gitLastMod("assets/js/data/use-cases-public.js"),
+          gitLastMod("assets/js/data/use-cases-society.js")
+        ),
+        maxDate(
+          maxDate(
+            gitLastMod("assets/js/data/use-cases-tech.js"),
+            gitLastMod("assets/js/data/use-cases-creative.js")
+          ),
+          maxDate(
+            gitLastMod("assets/js/data/use-cases-ui.js"),
+            gitLastMod(TEMPLATE_OF.usecases)
+          )
+        )
+      );
+    }
     return gitLastMod(TEMPLATE_OF[entity.page] || "index.html");
   }
 
@@ -710,7 +732,7 @@ async function build() {
   const priorityOf = (page) => {
     if (page === "home") return "1.0";
     if (page === "categories" || page === "apps" || page === "distros" || page === "articles") return "0.9";
-    if (page === "mobile" || page === "mobileroms" || page === "mobiledevices" || page === "mobileapps") return "0.9";
+    if (page === "mobile" || page === "mobileroms" || page === "mobiledevices" || page === "mobileapps" || page === "usecases") return "0.9";
     if (page === "category") return "0.8";
     if (page === "article") return "0.8";
     if (page === "mobilerom" || page === "mobiledevice" || page === "mobileapp" || page === "mobilechooser") return "0.8";
@@ -729,7 +751,8 @@ async function build() {
       page === "mobile" ||
       page === "mobileroms" ||
       page === "mobiledevices" ||
-      page === "mobileapps"
+      page === "mobileapps" ||
+      page === "usecases"
     ) {
       return "weekly";
     }
