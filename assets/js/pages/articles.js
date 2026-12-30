@@ -8,6 +8,150 @@ LP.pages.articles = (function () {
   var state = { query: "", category: "all", visible: PAGE_SIZE };
   var entriesCache = null;
 
+  var BLOCKED_WORDS = {
+    am: 1,
+    amk: 1,
+    aq: 1,
+    oc: 1,
+    pic: 1,
+    pici: 1,
+    piclik: 1,
+    picler: 1,
+    got: 1,
+    gotu: 1,
+    gotunu: 1,
+    gotun: 1,
+    gote: 1,
+    sik: 1,
+    siki: 1,
+    sike: 1,
+    dilso: 1,
+    ass: 1,
+    dick: 1,
+    dicks: 1,
+    cock: 1,
+    cocks: 1,
+    pussy: 1,
+    cunt: 1,
+    whores: 1,
+    sluts: 1,
+    boob: 1,
+    boobs: 1,
+    tit: 1,
+    tits: 1,
+    nude: 1,
+    nudes: 1,
+    vibrator: 1,
+    vibrators: 1,
+    xxx: 1,
+    milf: 1,
+    anal: 1,
+    anus: 1,
+    nsfw: 1,
+    rape: 1,
+    incest: 1,
+    pedo: 1
+  };
+
+  var BLOCKED_PREFIXES = [
+    "amcik",
+    "amina",
+    "aminakoy",
+    "siktir",
+    "sikis",
+    "sikik",
+    "sikeyim",
+    "sikim",
+    "sikerim",
+    "sikiyim",
+    "sikmek",
+    "sikme",
+    "yarra",
+    "yarak",
+    "tasak",
+    "tassak",
+    "gotveren",
+    "gotlek",
+    "orospu",
+    "surtuk",
+    "fahis",
+    "pezevenk",
+    "gavat",
+    "yavsak",
+    "serefsiz",
+    "gerizekali",
+    "kaltak",
+    "kevase",
+    "kahpe",
+    "ibne",
+    "pust",
+    "godo",
+    "dumbuk",
+    "kancik",
+    "salak",
+    "aptal",
+    "ahmak",
+    "ezik",
+    "keko",
+    "dangalak",
+    "budala",
+    "namussuz",
+    "edepsiz",
+    "terbiyesiz",
+    "ahlaksiz",
+    "hiyar",
+    "okuz",
+    "esek",
+    "zibidi",
+    "sillik",
+    "sigir",
+    "dallama",
+    "kasar",
+    "seks",
+    "sex",
+    "porn",
+    "dildo",
+    "erotik",
+    "erotic",
+    "masturb",
+    "hentai",
+    "nudit",
+    "orgasm",
+    "blowjob",
+    "handjob",
+    "vibrat",
+    "escort",
+    "fuck",
+    "shit",
+    "bitch",
+    "asshole",
+    "whore",
+    "slut",
+    "penis",
+    "vagina",
+    "rape",
+    "raped",
+    "rapist",
+    "nigger",
+    "nigga",
+    "faggot",
+    "retard",
+    "pedophil"
+  ];
+
+  function isBlockedQuery(phrase) {
+    if (!phrase) return false;
+    var tokens = phrase.split(/[^a-z0-9]+/).filter(Boolean);
+    for (var i = 0; i < tokens.length; i++) {
+      var token = tokens[i];
+      if (BLOCKED_WORDS[token]) return true;
+      for (var j = 0; j < BLOCKED_PREFIXES.length; j++) {
+        if (token.indexOf(BLOCKED_PREFIXES[j]) === 0) return true;
+      }
+    }
+    return false;
+  }
+
   function prefersReducedMotion() {
     try {
       return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -164,13 +308,15 @@ LP.pages.articles = (function () {
 
     var phrase = normalize(state.query).replace(/\s+/g, " ").trim();
     var tokens = phrase.split(/\s+/).filter(Boolean);
+    var blocked = isBlockedQuery(phrase);
     var active = Boolean(state.query.trim() || state.category !== "all");
     var scores = {};
 
     entries.forEach(function (entry) {
       var allowed =
         state.category === "all" || entry.category === state.category;
-      scores[entry.id] = allowed ? scoreEntry(entry, tokens, phrase) : 0;
+      scores[entry.id] =
+        allowed && !blocked ? scoreEntry(entry, tokens, phrase) : 0;
     });
 
     var ordered = entries.slice().sort(function (a, b) {
@@ -208,13 +354,7 @@ LP.pages.articles = (function () {
     var showMore = remaining > 0;
     var showLess = canCollapse;
     if (moreWrap) moreWrap.hidden = !showMore && !showLess;
-    if (more) {
-      more.hidden = !showMore;
-      var moreLabel = more.querySelector(".articles-more-label");
-      if (moreLabel) {
-        moreLabel.textContent = t("articles.showMoreCount", { n: remaining });
-      }
-    }
+    if (more) more.hidden = !showMore;
     if (less) less.hidden = !showLess;
 
     if (count) {
@@ -348,7 +488,7 @@ LP.pages.articles = (function () {
         (all.length > PAGE_SIZE ? "" : " hidden") +
         '>' +
         '<span class="articles-more-label">' +
-        esc(t("articles.showMoreCount", { n: Math.max(0, all.length - PAGE_SIZE) })) +
+        esc(t("articles.showMore")) +
         "</span>" +
         LP.icon("chevron-down") +
         "</button>" +
