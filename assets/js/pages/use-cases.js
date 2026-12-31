@@ -30,8 +30,6 @@ LP.pages.usecases = (function () {
     if (LP.icons && !LP.icons[name]) LP.icons[name] = EXTRA_ICONS[name];
   });
 
-  var bound = false;
-
   function esc(value) {
     return LP.ui.esc(value);
   }
@@ -323,10 +321,8 @@ LP.pages.usecases = (function () {
     return (
       '<a class="uc-card uc-tone-' +
       esc(item.tone || "teal") +
-      '" href="#usecase-' +
-      esc(item.id) +
-      '" data-uc-open="' +
-      esc(item.id) +
+      '" href="' +
+      route("usecase", item.id) +
       '" data-uc-card data-uc-id="' +
       esc(item.id) +
       '" data-group="' +
@@ -371,563 +367,6 @@ LP.pages.usecases = (function () {
       LP.icon("arrow-right") +
       "</span>" +
       "</a>"
-    );
-  }
-
-  function distroCard(entry) {
-    var distro = LP.data.distro(entry.id);
-    if (!distro) return "";
-    return (
-      '<div class="uc-distro-card">' +
-      '<div class="uc-distro-head">' +
-      LP.ui.distroMark(distro, "uc-distro-mark") +
-      "<div>" +
-      '<h4 class="uc-distro-name">' +
-      esc(distro.name) +
-      "</h4>" +
-      '<span class="uc-distro-meta">' +
-      esc(distro.packageManager || "") +
-      "</span>" +
-      "</div>" +
-      "</div>" +
-      '<p class="uc-distro-reason">' +
-      esc(pick(entry.reason)) +
-      "</p>" +
-      '<div class="uc-distro-actions">' +
-      '<a class="uc-inline-link" href="' +
-      route("distro", distro.id) +
-      '">' +
-      esc(t("uc.case.distroPage")) +
-      LP.icon("arrow-right") +
-      "</a>" +
-      '<a class="uc-inline-link" href="' +
-      route("distroinstall", distro.id) +
-      '">' +
-      esc(t("uc.case.installGuide")) +
-      LP.icon("arrow-right") +
-      "</a>" +
-      "</div>" +
-      "</div>"
-    );
-  }
-
-  function appMethodsHtml(app) {
-    var methods = app.install || [];
-    if (!methods.length) return "";
-    return (
-      '<div class="uc-app-install">' +
-      '<span class="uc-app-install-label">' +
-      LP.icon("download") +
-      esc(t("uc.case.installTitle")) +
-      "</span>" +
-      '<ul class="uc-app-methods">' +
-      methods
-        .map(function (method) {
-          return (
-            '<li class="uc-app-method">' +
-            '<span class="uc-app-method-label">' +
-            esc(method.label) +
-            "</span>" +
-            '<code class="uc-app-cmd">' +
-            esc(method.cmd) +
-            "</code>" +
-            '<button type="button" class="uc-copy copy-btn" data-copy="' +
-            esc(method.cmd) +
-            '" aria-label="' +
-            esc(t("common.copy") + ": " + method.cmd) +
-            '">' +
-            LP.icon("copy") +
-            "<span>" +
-            esc(t("common.copy")) +
-            "</span>" +
-            "</button>" +
-            "</li>"
-          );
-        })
-        .join("") +
-      "</ul>" +
-      "</div>"
-    );
-  }
-
-  function appCard(entry) {
-    var app = LP.data.app(entry.id);
-    if (!app) return "";
-    var tags = Array.isArray(app.tags) ? app.tags.slice(0, 3) : [];
-    return (
-      '<article class="uc-app-card">' +
-      '<div class="uc-app-head">' +
-      LP.ui.appMark(app, "uc-app-mark") +
-      '<div class="uc-app-title-wrap">' +
-      "<h4 class=\"uc-app-name\"><a href=\"" +
-      route("app", app.id) +
-      '">' +
-      esc(app.name) +
-      "</a></h4>" +
-      '<div class="uc-app-badges">' +
-      (app.license ? '<span class="badge">' + esc(app.license) + "</span>" : "") +
-      (app.type ? '<span class="badge badge-muted">' + esc(app.type) + "</span>" : "") +
-      "</div>" +
-      "</div>" +
-      "</div>" +
-      '<p class="uc-app-summary">' +
-      esc(pick(app.summary)) +
-      "</p>" +
-      '<p class="uc-app-role">' +
-      esc(pick(entry.role)) +
-      "</p>" +
-      (tags.length
-        ? '<div class="uc-app-tags">' +
-          tags
-            .map(function (tag) {
-              return '<span class="tag">' + esc(tag) + "</span>";
-            })
-            .join("") +
-          "</div>"
-        : "") +
-      appMethodsHtml(app) +
-      '<a class="uc-inline-link uc-app-link" href="' +
-      route("app", app.id) +
-      '">' +
-      esc(t("uc.case.viewApp")) +
-      LP.icon("arrow-right") +
-      "</a>" +
-      "</article>"
-    );
-  }
-
-  function extrasHtml(item) {
-    var list = item.extras || [];
-    if (!list.length) return "";
-    var rows = list
-      .map(function (entry) {
-        var app = LP.data.app(entry.id);
-        if (!app) return "";
-        return (
-          '<li class="uc-extra-row">' +
-          LP.ui.appMark(app, "uc-extra-mark") +
-          '<div class="uc-extra-body">' +
-          '<a class="uc-extra-name" href="' +
-          route("app", app.id) +
-          '">' +
-          esc(app.name) +
-          "</a>" +
-          '<p class="uc-extra-role">' +
-          esc(pick(entry.role)) +
-          "</p>" +
-          "</div>" +
-          LP.icon("arrow-right") +
-          "</li>"
-        );
-      })
-      .join("");
-    return (
-      '<section class="uc-case-block">' +
-      '<h4 class="uc-case-block-title">' +
-      LP.icon("plus") +
-      esc(t("uc.case.extrasTitle")) +
-      "</h4>" +
-      '<p class="uc-case-block-lead">' +
-      esc(t("uc.case.extrasLead")) +
-      "</p>" +
-      '<ul class="uc-extras-list">' +
-      rows +
-      "</ul>" +
-      "</section>"
-    );
-  }
-
-  function stepsHtml(item) {
-    var steps = item.steps || [];
-    return (
-      '<section class="uc-case-block uc-steps-block">' +
-      '<h4 class="uc-case-block-title">' +
-      LP.icon("list") +
-      esc(t("uc.case.stepsTitle")) +
-      "</h4>" +
-      '<p class="uc-case-block-lead">' +
-      esc(t("uc.case.stepsLead")) +
-      "</p>" +
-      '<ol class="uc-steps">' +
-      steps
-        .map(function (step, index) {
-          var title = typeof step.title === "string" ? step.title : pick(step.title);
-          var text = typeof step.text === "string" ? step.text : pick(step.text);
-          return (
-            '<li class="uc-step">' +
-            '<span class="uc-step-num">' +
-            esc(String(index + 1).padStart(2, "0")) +
-            "</span>" +
-            '<div class="uc-step-body">' +
-            '<h5 class="uc-step-title">' +
-            esc(title) +
-            "</h5>" +
-            "<p>" +
-            esc(text) +
-            "</p>" +
-            "</div>" +
-            "</li>"
-          );
-        })
-        .join("") +
-      "</ol>" +
-      "</section>"
-    );
-  }
-
-  function commandsHtml(item) {
-    var list = item.commands || [];
-    if (!list.length) return "";
-    return (
-      '<section class="uc-case-block uc-commands-block">' +
-      '<h4 class="uc-case-block-title">' +
-      LP.icon("terminal") +
-      esc(t("uc.case.commandsTitle")) +
-      "</h4>" +
-      '<p class="uc-case-block-lead">' +
-      esc(t("uc.case.commandsLead")) +
-      "</p>" +
-      '<div class="uc-command-list">' +
-      list
-        .map(function (entry) {
-          var label = typeof entry.label === "string" ? entry.label : pick(entry.label);
-          var note = entry.note ? pick(entry.note) : "";
-          return (
-            '<div class="uc-command">' +
-            '<div class="uc-command-head">' +
-            '<span class="uc-command-label">' +
-            esc(label) +
-            "</span>" +
-            '<button type="button" class="uc-copy copy-btn" data-copy="' +
-            esc(entry.cmd) +
-            '" aria-label="' +
-            esc(t("common.copy") + ": " + entry.cmd) +
-            '">' +
-            LP.icon("copy") +
-            "<span>" +
-            esc(t("common.copy")) +
-            "</span>" +
-            "</button>" +
-            "</div>" +
-            '<pre class="uc-command-code"><span class="prompt" aria-hidden="true">$</span><code>' +
-            esc(entry.cmd) +
-            "</code></pre>" +
-            (note
-              ? '<p class="uc-command-note">' +
-                LP.icon("info") +
-                "<span>" +
-                esc(note) +
-                "</span></p>"
-              : "") +
-            "</div>"
-          );
-        })
-        .join("") +
-      "</div>" +
-      "</section>"
-    );
-  }
-
-  function listHtml(items, icon, className) {
-    if (!items || !items.length) return "";
-    return (
-      '<ul class="' +
-      className +
-      '">' +
-      items
-        .map(function (item) {
-          return (
-            "<li>" +
-            LP.icon(icon) +
-            "<span>" +
-            esc(item) +
-            "</span></li>"
-          );
-        })
-        .join("") +
-      "</ul>"
-    );
-  }
-
-  function articleRefsHtml(ids) {
-    var list = (ids || [])
-      .map(function (id) {
-        return LP.data.article(id);
-      })
-      .filter(Boolean);
-    if (!list.length) return "";
-    return (
-      '<section class="uc-case-block uc-refs-block">' +
-      '<h4 class="uc-case-block-title">' +
-      LP.icon("book-open") +
-      esc(t("uc.case.articlesTitle")) +
-      "</h4>" +
-      '<p class="uc-case-block-lead">' +
-      esc(t("uc.case.articlesLead")) +
-      "</p>" +
-      '<div class="uc-ref-list">' +
-      list
-        .map(function (article) {
-          return (
-            '<a class="uc-ref-card" href="' +
-            route("article", article.id) +
-            '">' +
-            '<span class="uc-ref-icon">' +
-            LP.icon("book-open") +
-            "</span>" +
-            '<span class="uc-ref-body">' +
-            '<span class="uc-ref-title">' +
-            esc(pick(article.title)) +
-            "</span>" +
-            '<span class="uc-ref-summary">' +
-            esc(pick(article.summary)) +
-            "</span>" +
-            '<span class="uc-ref-meta">' +
-            (article.level
-              ? '<span class="badge badge-muted">' + esc(pick(article.level)) + "</span>"
-              : "") +
-            (article.readingTime
-              ? '<span class="badge">' +
-                esc(t("articles.readingTime", { n: article.readingTime })) +
-                "</span>"
-              : "") +
-            "</span>" +
-            "</span>" +
-            '<span class="uc-ref-cta">' +
-            esc(t("uc.case.openGuide")) +
-            LP.icon("arrow-right") +
-            "</span>" +
-            "</a>"
-          );
-        })
-        .join("") +
-      "</div>" +
-      "</section>"
-    );
-  }
-
-  function categoriesHtml(ids) {
-    var list = (ids || [])
-      .map(function (id) {
-        return LP.data.category(id);
-      })
-      .filter(Boolean);
-    if (!list.length) return "";
-    return (
-      '<section class="uc-case-block">' +
-      '<h4 class="uc-case-block-title">' +
-      LP.icon("grid-2x2") +
-      esc(t("uc.case.categoriesTitle")) +
-      "</h4>" +
-      '<p class="uc-case-block-lead">' +
-      esc(t("uc.case.categoriesLead")) +
-      "</p>" +
-      '<div class="uc-cat-links">' +
-      list
-        .map(function (category) {
-          return (
-            '<a class="uc-cat-link" href="' +
-            route("category", category.id) +
-            '">' +
-            '<span class="uc-cat-icon">' +
-            LP.icon(category.icon || "grid-2x2") +
-            "</span>" +
-            "<span>" +
-            esc(pick(category.title)) +
-            "</span>" +
-            '<span class="badge badge-muted">' +
-            esc(category.appCount || "") +
-            "</span>" +
-            "</a>"
-          );
-        })
-        .join("") +
-      "</div>" +
-      "</section>"
-    );
-  }
-
-  function relatedHtml(ids) {
-    var list = (ids || [])
-      .map(function (id) {
-        return LP.data.useCase(id);
-      })
-      .filter(Boolean);
-    if (!list.length) return "";
-    return (
-      '<section class="uc-case-block">' +
-      '<h4 class="uc-case-block-title">' +
-      LP.icon("layers") +
-      esc(t("uc.case.relatedTitle")) +
-      "</h4>" +
-      '<div class="uc-related-list">' +
-      list
-        .map(function (item) {
-          return (
-            '<a class="uc-related-link uc-tone-' +
-            esc(item.tone || "teal") +
-            '" href="#usecase-' +
-            esc(item.id) +
-            '" data-uc-open="' +
-            esc(item.id) +
-            '">' +
-            '<span class="uc-related-icon">' +
-            LP.icon(extraIconsForCase(item)) +
-            "</span>" +
-            '<span class="uc-related-title">' +
-            esc(pick(item.title)) +
-            "</span>" +
-            LP.icon("arrow-right") +
-            "</a>"
-          );
-        })
-        .join("") +
-      "</div>" +
-      "</section>"
-    );
-  }
-
-  function caseHtml(item, index) {
-    var distros = (item.distros || []).map(distroCard).join("");
-    var apps = (item.apps || []).map(appCard).join("");
-    var overview = (item.overview && item.overview[LP.i18n.lang]) || [];
-    var outcomes = (item.outcomes && item.outcomes[LP.i18n.lang]) || [];
-    var checklist = (item.checklist && item.checklist[LP.i18n.lang]) || [];
-    var pitfalls = (item.pitfalls && item.pitfalls[LP.i18n.lang]) || [];
-    return (
-      '<details class="uc-case uc-tone-' +
-      esc(item.tone || "teal") +
-      '" id="usecase-' +
-      esc(item.id) +
-      '" data-uc-case data-uc-id="' +
-      esc(item.id) +
-      '" data-group="' +
-      esc(item.group) +
-      '" data-search="' +
-      esc(searchTextFor(item)) +
-      '"' +
-      (index === 0 ? " open" : "") +
-      ">" +
-      '<summary class="uc-case-summary">' +
-      '<span class="uc-case-summary-icon">' +
-      LP.icon(extraIconsForCase(item)) +
-      "</span>" +
-      '<span class="uc-case-summary-copy">' +
-      '<span class="uc-case-summary-group">' +
-      esc(t("uc.groups." + item.group)) +
-      "</span>" +
-      '<span class="uc-case-summary-title">' +
-      esc(pick(item.title)) +
-      "</span>" +
-      '<span class="uc-case-summary-sub">' +
-      esc(pick(item.subtitle)) +
-      "</span>" +
-      "</span>" +
-      '<span class="uc-case-summary-meta">' +
-      '<span class="badge">' +
-      LP.icon("book-open") +
-      esc(t("uc.explorer.readTime", { n: item.readMinutes || 50 })) +
-      "</span>" +
-      '<span class="badge badge-muted">' +
-      esc(t("uc.explorer.distrosN", { n: (item.distros || []).length })) +
-      "</span>" +
-      '<span class="badge badge-muted">' +
-      esc(t("uc.explorer.appsN", { n: (item.apps || []).length })) +
-      "</span>" +
-      '<span class="uc-case-chevron">' +
-      LP.icon("chevron-down") +
-      "</span>" +
-      "</span>" +
-      "</summary>" +
-      '<div class="uc-case-body">' +
-      '<section class="uc-case-block">' +
-      '<h4 class="uc-case-block-title">' +
-      LP.icon("info") +
-      esc(t("uc.case.overviewTitle")) +
-      "</h4>" +
-      '<div class="uc-overview">' +
-      overview
-        .map(function (paragraph) {
-          return "<p>" + esc(paragraph) + "</p>";
-        })
-        .join("") +
-      "</div>" +
-      (outcomes.length
-        ? '<div class="uc-outcomes"><span class="uc-subhead">' +
-          esc(t("uc.case.outcomesTitle")) +
-          "</span>" +
-          listHtml(outcomes, "check", "uc-outcomes-list") +
-          "</div>"
-        : "") +
-      "</section>" +
-      '<section class="uc-case-block">' +
-      '<h4 class="uc-case-block-title">' +
-      LP.icon("layers") +
-      esc(t("uc.case.distrosTitle")) +
-      "</h4>" +
-      '<p class="uc-case-block-lead">' +
-      esc(t("uc.case.distrosLead")) +
-      "</p>" +
-      '<div class="uc-distro-grid">' +
-      distros +
-      "</div>" +
-      "</section>" +
-      '<section class="uc-case-block">' +
-      '<h4 class="uc-case-block-title">' +
-      LP.icon("package") +
-      esc(t("uc.case.appsTitle")) +
-      "</h4>" +
-      '<p class="uc-case-block-lead">' +
-      esc(t("uc.case.appsLead")) +
-      "</p>" +
-      '<div class="uc-app-grid">' +
-      apps +
-      "</div>" +
-      "</section>" +
-      extrasHtml(item) +
-      stepsHtml(item) +
-      commandsHtml(item) +
-      '<section class="uc-case-block uc-two-col">' +
-      '<div class="uc-list-card uc-list-check">' +
-      '<h4 class="uc-case-block-title">' +
-      LP.icon("check") +
-      esc(t("uc.case.checklistTitle")) +
-      "</h4>" +
-      listHtml(checklist, "check", "uc-check-list") +
-      "</div>" +
-      '<div class="uc-list-card uc-list-warn">' +
-      '<h4 class="uc-case-block-title">' +
-      LP.icon("alert-circle") +
-      esc(t("uc.case.pitfallsTitle")) +
-      "</h4>" +
-      listHtml(pitfalls, "alert-circle", "uc-warn-list") +
-      "</div>" +
-      "</section>" +
-      articleRefsHtml(item.articles) +
-      categoriesHtml(item.categories) +
-      relatedHtml(item.related) +
-      '<div class="uc-case-foot">' +
-      '<a class="btn btn-secondary btn-sm" href="' +
-      route("chooser") +
-      '">' +
-      LP.icon("sparkles") +
-      esc(t("uc.final.ctaChooser")) +
-      "</a>" +
-      '<a class="btn btn-secondary btn-sm" href="' +
-      route("articles") +
-      '">' +
-      LP.icon("book-open") +
-      esc(t("uc.case.articlesTitle")) +
-      "</a>" +
-      '<a class="btn btn-secondary btn-sm" href="' +
-      route("distros") +
-      '">' +
-      LP.icon("layers") +
-      esc(t("uc.final.ctaDistros")) +
-      "</a>" +
-      "</div>" +
-      "</div>" +
-      "</details>"
     );
   }
 
@@ -1006,9 +445,11 @@ LP.pages.usecases = (function () {
       esc(t("uc.library.spotlightTitle")) +
       "</h3>" +
       '<div class="featured-grid">' +
-      featured.map(function (article) {
-        return LP.ui.articleCard(article, { cta: t("uc.case.openGuide") });
-      }).join("") +
+      featured
+        .map(function (article) {
+          return LP.ui.articleCard(article, { cta: t("uc.case.openGuide") });
+        })
+        .join("") +
       "</div>" +
       "</div>" +
       "</div>" +
@@ -1243,76 +684,14 @@ LP.pages.usecases = (function () {
       "</div>" +
       "</section>";
 
-    var casesSection =
-      '<section class="section uc-cases-section" id="baslangic-paketleri" aria-labelledby="uc-cases-title">' +
-      '<div class="container">' +
-      '<div class="section-head uc-cases-head">' +
-      "<div>" +
-      '<span class="eyebrow">' +
-      LP.icon("layers") +
-      esc(t("uc.explorer.eyebrow")) +
-      "</span>" +
-      '<h2 class="section-title" id="uc-cases-title">' +
-      esc(t("uc.explorer.title")) +
-      "</h2>" +
-      "</div>" +
-      '<div class="uc-cases-tools">' +
-      '<button type="button" class="uc-tool-btn" data-uc-expand-all>' +
-      LP.icon("plus") +
-      esc(t("uc.case.expandAll")) +
-      "</button>" +
-      '<button type="button" class="uc-tool-btn" data-uc-collapse-all>' +
-      LP.icon("minus") +
-      esc(t("uc.case.collapseAll")) +
-      "</button>" +
-      "</div>" +
-      "</div>" +
-      '<div class="uc-cases-list" id="uc-cases-list">' +
-      cases
-        .map(function (item, index) {
-          return caseHtml(item, index);
-        })
-        .join("") +
-      "</div>" +
-      "</div>" +
-      "</section>";
-
     return (
       hero +
       preflight +
       how +
       explorer +
-      casesSection +
       libraryHtml() +
       finalHtml()
     );
-  }
-
-  function openCase(id, updateHash) {
-    var detail = document.getElementById("usecase-" + id);
-    if (!detail) return;
-    detail.open = true;
-    var card = document.querySelector('[data-uc-card][data-uc-id="' + id + '"]');
-    if (card && card.hidden) {
-      clearFilters(false);
-    }
-    if (updateHash) {
-      try {
-        history.replaceState(null, "", "#usecase-" + id);
-      } catch (_) {}
-    }
-    var reduce = false;
-    try {
-      reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    } catch (_) {}
-    try {
-      detail.scrollIntoView({
-        behavior: reduce ? "auto" : "smooth",
-        block: "start"
-      });
-    } catch (_) {
-      detail.scrollIntoView();
-    }
   }
 
   function filterState() {
@@ -1321,7 +700,6 @@ LP.pages.usecases = (function () {
     var activeChip = document.querySelector(".uc-chip.is-active");
     var group = activeChip ? activeChip.getAttribute("data-uc-group") : "all";
     var cards = Array.prototype.slice.call(document.querySelectorAll("[data-uc-card]"));
-    var cases = Array.prototype.slice.call(document.querySelectorAll("[data-uc-case]"));
     var shown = 0;
     cards.forEach(function (card) {
       var haystack = card.getAttribute("data-search") || normalize(card.textContent);
@@ -1330,15 +708,6 @@ LP.pages.usecases = (function () {
       var visible = okGroup && okQuery;
       card.hidden = !visible;
       if (visible) shown++;
-    });
-    cases.forEach(function (detail) {
-      var post = detail.getAttribute("data-search") || "";
-      var title = detail.querySelector(".uc-case-summary-title");
-      var haystack = post || (title ? normalize(title.textContent) : "");
-      var okGroup = group === "all" || detail.getAttribute("data-group") === group;
-      var okQuery = !query || haystack.indexOf(query) !== -1;
-      detail.hidden = !(okGroup && okQuery);
-      if (!okGroup || !okQuery) detail.open = false;
     });
     var total = cards.length;
     var count = document.getElementById("uc-count");
@@ -1361,35 +730,21 @@ LP.pages.usecases = (function () {
     if (input && shouldFocus !== false) input.focus();
   }
 
-  function bind() {
-    if (bound) return;
-    bound = true;
-    document.addEventListener("click", function (event) {
-      var copyBtn = event.target.closest ? event.target.closest(".uc-copy[data-copy]") : null;
-      if (copyBtn) {
-        var text = copyBtn.getAttribute("data-copy") || "";
-        LP.ui.copyText(text, function (ok) {
-          LP.ui.copyFeedback(copyBtn, ok);
-        });
-        return;
-      }
-      var openLink = event.target.closest ? event.target.closest("[data-uc-open]") : null;
-      if (openLink) {
-        var id = openLink.getAttribute("data-uc-open");
-        if (id) {
-          event.preventDefault();
-          openCase(id, true);
-        }
-      }
-    });
-    window.addEventListener("hashchange", function () {
-      var match = /^#usecase-(.+)$/.exec(window.location.hash || "");
-      if (match) openCase(decodeURIComponent(match[1]), false);
-    });
+  function openLegacyHash() {
+    var match = /^#usecase-(.+)$/.exec(window.location.hash || "");
+    if (!match) return;
+    var id = "";
+    try {
+      id = decodeURIComponent(match[1]);
+    } catch (_) {
+      id = match[1];
+    }
+    if (LP.data.useCase(id)) {
+      window.location.replace(route("usecase", id));
+    }
   }
 
   function wire() {
-    bind();
     var input = document.getElementById("uc-search-input");
     if (input) {
       input.addEventListener("input", filterState);
@@ -1408,27 +763,8 @@ LP.pages.usecases = (function () {
     if (clearBtn) clearBtn.addEventListener("click", clearFilters);
     var emptyClear = document.getElementById("uc-empty-clear");
     if (emptyClear) emptyClear.addEventListener("click", clearFilters);
-    document.querySelectorAll("[data-uc-expand-all]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        document.querySelectorAll("[data-uc-case]").forEach(function (detail) {
-          if (!detail.hidden) detail.open = true;
-        });
-      });
-    });
-    document.querySelectorAll("[data-uc-collapse-all]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        document.querySelectorAll("[data-uc-case]").forEach(function (detail) {
-          detail.open = false;
-        });
-      });
-    });
     filterState();
-    var match = /^#usecase-(.+)$/.exec(window.location.hash || "");
-    if (match) {
-      setTimeout(function () {
-        openCase(decodeURIComponent(match[1]), false);
-      }, 0);
-    }
+    openLegacyHash();
   }
 
   function meta() {

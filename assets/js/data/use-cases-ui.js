@@ -110,6 +110,20 @@ LP.data.extendUi({
         referenceLabel: "Bağlantılı kaynaklar",
         readPrefix: "Okuma süresi"
       },
+      detail: {
+        backToCases: "Tüm kullanım alanlarına dön",
+        allCases: "Kullanım alanları ana sayfası",
+        otherTitle: "Diğer amaç ve kullanımlar",
+        otherLead: "Diğer meslek, sektör ve kullanım amaçları için hazırlanan başlangıç paketleri",
+        otherAll: "Tümünü gör",
+        current: "Şu an buradasın",
+        notFoundTitle: "Kullanım alanı bulunamadı",
+        notFoundText: "Bu kullanım alanı mevcut değil. Tüm alanlara dönüp başka bir paket seçebilirsiniz.",
+        statDistros: "Önerilen dağıtım",
+        statApps: "Önerilen uygulama",
+        statSteps: "Geçiş adımı",
+        statGuides: "İlgili rehber"
+      },
       library: {
         eyebrow: "Tüm sektörler için rehber kütüphanesi",
         title: "Alanınıza daha derin inmek ister misiniz?",
@@ -250,6 +264,20 @@ LP.data.extendUi({
         closeLabel: "Close pack",
         referenceLabel: "Linked resources",
         readPrefix: "Reading time"
+      },
+      detail: {
+        backToCases: "Back to all use cases",
+        allCases: "Use cases home",
+        otherTitle: "Other purposes and use cases",
+        otherLead: "Starter packs prepared for other professions, sectors, and purposes",
+        otherAll: "View all",
+        current: "You are here",
+        notFoundTitle: "Use case not found",
+        notFoundText: "This use case does not exist. Go back to all use cases and choose another pack.",
+        statDistros: "Recommended distros",
+        statApps: "Recommended apps",
+        statSteps: "Migration steps",
+        statGuides: "Related guides"
       },
       library: {
         eyebrow: "A guide library for every sector",

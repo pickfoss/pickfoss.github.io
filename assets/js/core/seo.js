@@ -68,7 +68,8 @@ LP.seo = (function () {
       page === "mobiledevice" ||
       page === "mobileapp" ||
       page === "distroinstall" ||
-      page === "rominstall"
+      page === "rominstall" ||
+      page === "usecase"
     ) {
       return LP.param("id") || null;
     }
@@ -102,6 +103,7 @@ LP.seo = (function () {
     if (page === "mobilerom") return LP.data.mobileRom(LP.param("id"));
     if (page === "mobiledevice") return LP.data.mobileDevice(LP.param("id"));
     if (page === "mobileapp") return LP.data.mobileApp(LP.param("id"));
+    if (page === "usecase") return LP.data.useCase(LP.param("id"));
     if (page === "distroinstall") {
       return LP.data.distroGuide(LP.param("id"))
         ? LP.data.distro(LP.param("id"))
@@ -127,7 +129,8 @@ LP.seo = (function () {
       page === "mobiledevice" ||
       page === "mobileapp" ||
       page === "distroinstall" ||
-      page === "rominstall"
+      page === "rominstall" ||
+      page === "usecase"
     ) {
       return !!entity(page);
     }
@@ -843,7 +846,7 @@ LP.seo = (function () {
           useCaseList.map(function (item) {
             return {
               name: pick(item.title),
-              url: url + "#usecase-" + item.id
+              url: absUrl(base, LP.routes.href("usecase", item.id, code))
             };
           }),
           base
@@ -852,6 +855,60 @@ LP.seo = (function () {
           [
             home,
             { name: safeT("nav.usecases", "Use Cases"), path: routePath("usecases", code) }
+          ],
+          base
+        )
+      );
+      return { "@context": "https://schema.org", "@graph": graph };
+    }
+
+    if (page === "usecase") {
+      var useCase = LP.data.useCase(LP.param("id"));
+      if (!useCase) {
+        graph.push(webPageNode("WebPage", meta, url, base));
+        return { "@context": "https://schema.org", "@graph": graph };
+      }
+      var useCaseKeywords = [pick(useCase.title), pick(useCase.subtitle)];
+      (useCase.distros || []).forEach(function (entry) {
+        var distro = LP.data.distro(entry.id);
+        if (distro && distro.name) useCaseKeywords.push(distro.name);
+      });
+      (useCase.apps || []).forEach(function (entry) {
+        var app = LP.data.app(entry.id);
+        if (app && app.name) useCaseKeywords.push(app.name);
+      });
+      graph.push(
+        webPageNode("WebPage", meta, url, base, {
+          mainEntity: { "@id": url + "#article" },
+          breadcrumb: { "@id": base + "#breadcrumb" }
+        }),
+        {
+          "@type": "Article",
+          "@id": url + "#article",
+          headline: pick(useCase.title),
+          description: pick(useCase.summary),
+          inLanguage: code,
+          author: { "@id": base + "#organization" },
+          publisher: { "@id": base + "#organization" },
+          mainEntityOfPage: { "@id": url + "#webpage" },
+          isPartOf: { "@id": base + "#website" },
+          articleSection: safeT("uc.groups." + useCase.group, useCase.group),
+          keywords: useCaseKeywords.join(", "),
+          image: {
+            "@type": "ImageObject",
+            url: shareImage(base),
+            width: 1200,
+            height: 630
+          }
+        },
+        breadcrumb(
+          [
+            home,
+            {
+              name: safeT("nav.usecases", "Use Cases"),
+              path: routePath("usecases", code)
+            },
+            { name: pick(useCase.title) }
           ],
           base
         )
@@ -1186,7 +1243,8 @@ LP.seo = (function () {
         page === "article" ||
         page === "mobilerom" ||
         page === "distroinstall" ||
-        page === "rominstall"
+        page === "rominstall" ||
+        page === "usecase"
         ? "article"
         : "website"
     );

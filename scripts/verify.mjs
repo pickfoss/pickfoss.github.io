@@ -153,7 +153,7 @@ for (const entry of sitemapUrls) {
       "categories", "apps", "search", "distros", "chooser",
       "why", "about", "developers", "articles", "mobile", "use-cases"
     ]);
-    const allowedCollections = new Set(["categories", "apps", "distros", "articles"]);
+    const allowedCollections = new Set(["categories", "apps", "distros", "articles", "use-cases"]);
     if (!/^[a-z0-9\-/]+$/.test(u.pathname) || !u.pathname.endsWith("/")) {
       fail(`sitemap URL path is not clean lowercase ASCII: ${u.pathname}`);
     }
@@ -316,6 +316,9 @@ for (const page of pages) {
         }
         if (/^(?:\/tr)?\/mobile\/apps\/[^/]+\/$/.test(page.pathname)) {
           return "SoftwareApplication";
+        }
+        if (/^(?:\/tr)?\/use-cases\/[^/]+\/$/.test(page.pathname)) {
+          return "Article";
         }
         const m = /^(?:\/tr)?\/(apps|distros|articles|categories)\/([^/]+)\/$/.exec(
           page.pathname

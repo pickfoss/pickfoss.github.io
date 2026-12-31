@@ -30,6 +30,9 @@ LP.layout = (function () {
     if (page === "article") {
       return "articles";
     }
+    if (page === "usecase") {
+      return "usecases";
+    }
     if (
       page === "mobile" ||
       page === "mobileroms" ||

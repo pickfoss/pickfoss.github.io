@@ -36,6 +36,7 @@ const TEMPLATE_OF = {
   mobileapps: "mobile-apps.html",
   mobileapp: "mobile-app.html",
   usecases: "use-cases.html",
+  usecase: "use-case.html",
   notfound: "404.html"
 };
 
@@ -115,7 +116,8 @@ const SEGMENTS = {
   mobilecredits: { en: "mobile/credits", tr: "mobile/credits" },
   mobileapps: { en: "mobile/apps", tr: "mobile/apps" },
   mobileapp: { en: "mobile/apps", tr: "mobile/apps" },
-  usecases: { en: "use-cases", tr: "use-cases" }
+  usecases: { en: "use-cases", tr: "use-cases" },
+  usecase: { en: "use-cases", tr: "use-cases" }
 };
 
 const ARTICLE_ALIASES = {
@@ -219,6 +221,21 @@ function loadSiteData() {
     w.eval(fs.readFileSync(path.join(ROOT, rel), "utf8"));
   }
 
+  const useCasesTemplate = fs.readFileSync(
+    path.join(ROOT, TEMPLATE_OF.usecases),
+    "utf8"
+  );
+  const useCaseScriptRe =
+    /<script src="assets\/(js\/data\/use-cases-[^"]+)"><\/script>/g;
+  const loadedScripts = new Set(dataScripts);
+  let useCaseMatch;
+  while ((useCaseMatch = useCaseScriptRe.exec(useCasesTemplate))) {
+    const rel = "assets/" + useCaseMatch[1];
+    if (loadedScripts.has(rel)) continue;
+    loadedScripts.add(rel);
+    w.eval(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+  }
+
   w.LP.data.init();
 
   const plain = (value) => JSON.parse(JSON.stringify(value));
@@ -235,6 +252,7 @@ function loadSiteData() {
     mobileApps: plain(w.LP.data.mobileApps),
     mobileAppCategories: plain(w.LP.data.mobileAppCategories),
     distroGuides: plain(w.LP.data.distroGuides),
+    useCases: plain(w.LP.data.useCases),
     routes: {
       href: (page, id, lang) => w.LP.routes.href(page, id, lang)
     },
@@ -542,6 +560,9 @@ async function build() {
   for (const app of site.mobileApps) {
     entities.push({ page: "mobileapp", id: app.id, key: "mobileapp:" + app.id });
   }
+  for (const useCase of site.useCases) {
+    entities.push({ page: "usecase", id: useCase.id, key: "usecase:" + useCase.id });
+  }
 
   const articleById = new Map(site.articles.map((a) => [a.id, a]));
   const appById = new Map(site.apps.map((a) => [a.id, a]));
@@ -612,7 +633,7 @@ async function build() {
         gitLastMod(TEMPLATE_OF.apps)
       );
     }
-    if (entity.page === "usecases") {
+    if (entity.page === "usecases" || entity.page === "usecase") {
       return maxDate(
         maxDate(
           gitLastMod("assets/js/data/use-cases-public.js"),
@@ -625,7 +646,15 @@ async function build() {
           ),
           maxDate(
             gitLastMod("assets/js/data/use-cases-ui.js"),
-            gitLastMod(TEMPLATE_OF.usecases)
+            maxDate(
+              gitLastMod(TEMPLATE_OF.usecases),
+              entity.page === "usecase"
+                ? maxDate(
+                    gitLastMod(TEMPLATE_OF.usecase),
+                    gitLastMod("assets/js/pages/use-case.js")
+                  )
+                : ""
+            )
           )
         )
       );
@@ -737,6 +766,7 @@ async function build() {
     if (page === "article") return "0.8";
     if (page === "mobilerom" || page === "mobiledevice" || page === "mobileapp" || page === "mobilechooser") return "0.8";
     if (page === "app" || page === "distro") return "0.7";
+    if (page === "usecase") return "0.8";
     if (page === "distroinstall") return "0.7";
     if (page === "rominstall") return "0.7";
     if (page === "mobilecredits") return "0.4";
@@ -900,6 +930,10 @@ function buildLegacyStubScript() {
     var pre = lang === "tr" ? "/tr" : "";
     if (page === "home") return pre + "/";
     if (page === "notfound") return "/404.html";
+    if (page === "usecase") {
+      if (!id) return pre + "/" + SEGMENTS.usecases[lang] + "/";
+      return pre + "/" + SEGMENTS.usecase[lang] + "/" + encodeURIComponent(id) + "/";
+    }
     if (page === "category") {
       if (!id) return pre + "/" + SEGMENTS.categories[lang] + "/";
       return pre + "/" + SEGMENTS.categories[lang] + "/" + encodeURIComponent(id) + "/";

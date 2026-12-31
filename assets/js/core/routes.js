@@ -29,7 +29,8 @@ LP.routes = (function () {
     mobilecredits: { en: "mobile/credits", tr: "mobile/credits" },
     mobileapps: { en: "mobile/apps", tr: "mobile/apps" },
     mobileapp: { en: "mobile/apps", tr: "mobile/apps" },
-    usecases: { en: "use-cases", tr: "use-cases" }
+    usecases: { en: "use-cases", tr: "use-cases" },
+    usecase: { en: "use-cases", tr: "use-cases" }
   };
 
   var ARTICLE_ALIASES = {
@@ -107,7 +108,7 @@ LP.routes = (function () {
       return pre + "/" + SEGMENTS.mobileroms[lang] + "/" + encodeId(id) + "/install/";
     }
 
-    if (page === "app" || page === "distro" || page === "article" || page === "mobilerom" || page === "mobiledevice" || page === "mobileapp") {
+    if (page === "app" || page === "distro" || page === "article" || page === "mobilerom" || page === "mobiledevice" || page === "mobileapp" || page === "usecase") {
       if (!id) {
         var fallback =
           page === "app"
@@ -120,6 +121,8 @@ LP.routes = (function () {
             ? "mobiledevices"
             : page === "mobileapp"
             ? "mobileapps"
+            : page === "usecase"
+            ? "usecases"
             : "articles";
         return href(fallback, null, lang);
       }
@@ -241,6 +244,9 @@ LP.routes = (function () {
     }
     if (!id) return null;
 
+    if (first === SEGMENTS.usecase[lang]) {
+      return { lang: lang, page: "usecase", id: normalizeId("usecase", id) };
+    }
     if (first === SEGMENTS.categories[lang]) {
       return { lang: lang, page: "category", id: normalizeId("category", id) };
     }
