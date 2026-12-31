@@ -8,9 +8,9 @@
 
 **İngilizce sürüm için** yukarıdaki **English README** düğmesine bas ya da [README.md](README.md) dosyasını aç.
 
-PickFOSS açık kaynak ve özgür yazılım için bağımsız bir rehber; Linux dağıtımları, özel ROM'lar ve açık kaynak uygulamaları kapsar. İki dilli, Türkçe ve İngilizce. Şu an 1142 uygulama, 60 kurulum rehberiyle birlikte 60 dağıtım, 18 yazılım kategorisi, 56 uzun rehber, 12 soruluk hızlı testiyle 22 soruluk detaylı testi olan bir Linux seçici ve 16 özel ROM, 324 desteklenen telefon, 12 kategoride 926 açık kaynak mobil uygulama ile 15 soruluk ROM seçici içeren bir Mobil bölümü var. Bu depoda sitenin kaynağı ve build sırasında her sayfayı gerçek HTML'e çeviren statik site hattı duruyor.
+PickFOSS açık kaynak ve özgür yazılım için bağımsız bir rehber; Linux dağıtımları, özel ROM'lar ve açık kaynak uygulamaları kapsar. İki dilli, Türkçe ve İngilizce. Şu an 1142 uygulama, 60 kurulum rehberiyle birlikte 60 dağıtım, 18 yazılım kategorisi, 56 uzun rehber, 32 ayrıntılı kullanım alanı (her biri kendi sayfasında), 12 soruluk hızlı testiyle 22 soruluk detaylı testi olan bir Linux seçici ve 16 özel ROM, 324 desteklenen telefon, 12 kategoride 926 açık kaynak mobil uygulama ile 15 soruluk ROM seçici içeren bir Mobil bölümü var. Bu depoda sitenin kaynağı ve build sırasında her sayfayı gerçek HTML'e çeviren statik site hattı duruyor.
 
-Site GitHub Pages'te tamamen statik olarak yayınlanıyor. `main` dalına gelen her push'ta yeniden build alınıyor, çıktı kontrol ediliyor ve yayınlanıyor. Yeni bir rehber, uygulama ya da dağıtım eklediğinde sonraki build'de kendi prerender sayfası, sitemap kaydı, RSS öğesi ve schema.org verisi otomatik geliyor.
+Site GitHub Pages'te tamamen statik olarak yayınlanıyor. `main` dalına gelen her push'ta yeniden build alınıyor, çıktı kontrol ediliyor ve yayınlanıyor. Yeni bir rehber, uygulama, dağıtım ya da kullanım alanı eklediğinde sonraki build'de kendi prerender sayfası, sitemap kaydı, RSS öğesi ve schema.org verisi otomatik geliyor.
 
 - Canlı site (İngilizce): https://pickfoss.org/
 - Canlı site (Türkçe): https://pickfoss.org/tr/
@@ -29,9 +29,10 @@ Site GitHub Pages'te tamamen statik olarak yayınlanıyor. `main` dalına gelen 
 | Açık kaynak mobil uygulama | 926 (F-Droid dizini ve resmî kaynaklardan) |
 | Linux seçici sorusu | 12 hızlı veya 22 detaylı |
 | ROM seçici sorusu | 15 |
+| Ayrıntılı kullanım alanı | 32 (her biri için ayrı iki dilli sayfa) |
 | Dil | 2 (İngilizce `/` altında, Türkçe `/tr/` altında) |
-| İndekslenebilir prerender URL | 5.270 (2.635 rota × 2 dil) |
-| Üretilen HTML sayfası | 5.271 (5.270 indekslenebilir sayfa ve `/404.html`) |
+| İndekslenebilir prerender URL | 5.334 (2.667 rota × 2 dil) |
+| Üretilen HTML sayfası | 5.335 (5.334 indekslenebilir sayfa ve `/404.html`) |
 | Eski URL yönlendirme sayfası | 12 |
 
 ## Site turu
@@ -53,6 +54,8 @@ Her sayfanın ne verdiğine kısa bir bakış. Her İngilizce URL'nin Türkçesi
 | Neden FOSS? | [`/why/`](https://pickfoss.org/why/) | [`/tr/why/`](https://pickfoss.org/tr/why/) | On iki bağlantılı bölüm: `#open-source` (terimler, tanımlar ve açık kaynakla karıştırılan kavramlar), `#why-it-matters` (dokuz fayda, dört özgürlük ve on satırlık kapalı/açık kaynak karşılaştırması), `#closed-source` (kapalı kaynak ekosistemlerin yedi yapısal riski, gerçek dünyadan dersler, dengeli bakış ve etkileşimli öz değerlendirme), `#public-sector` (bağımsızlık ve altı kamu alım ilkesi), `#linux` (bileşenler ve dağıtım aileleri), `#pardus`, `#choosing` (önerilen seçimler ve ihtiyaca göre hızlı seçim), `#myths` (yedi efsane ve gerçek), `#everyday` (bir haftada özgür yazılım), `#contribute`, `#getting-started` ve `#faq` (SSS yapılandırılmış verisiyle). |
 | Rehberler | [`/articles/`](https://pickfoss.org/articles/) | [`/tr/articles/`](https://pickfoss.org/tr/articles/) | Rehber kütüphanesi. Sabitlenmiş rehberler en üstte. Seviye rozetleri, okuma süreleri ve öne çıkan rehber paneli var. Uygulama ve dağıtım sayfalarına bağlantı verir. |
 | Rehber detayı | `/articles/{article-id}/` | `/tr/articles/{article-id}/` | Breadcrumb, başlık, seviye, okuma süresi, yayın ve güncelleme tarihleri, öne çıkan maddeler, içindekiler, tam metin, kopyalanabilir kod blokları, tablolar, çağrı kutuları, gömülü videolar, dış kaynaklar, kaynakça, ilgili rehberler ve `Article` ile `BreadcrumbList` yapılandırılmış verisi. |
+| Kullanım alanları | [`/use-cases/`](https://pickfoss.org/use-cases/) | [`/tr/use-cases/`](https://pickfoss.org/tr/use-cases/) | Meslek, sektör ve amaçlara göre 32 ayrıntılı başlangıç paketi; arama ve grup filtreleri. Her kart kendi ayrı sayfasına gider; üst bölümde katalog sayaçları tekrarlanmadan 32 ayrıntılı kullanım alanı vurgulanır. |
+| Kullanım alanı detayı | `/use-cases/{use-case-id}/` | `/tr/use-cases/{use-case-id}/` | İki dilli tam paket: 4 paragraf genel bakış ve 6 hedef, 6 önerilen dağıtım, 14-18 açık kaynak uygulama ve doğrulanmış kurulum komutları, 6 ek araç, 12 adımlı geçiş rehberi, 6 hızlı başlangıç komutu, 10 maddelik kontrol listesi, 6 tuzak, 8-12 ilgili rehber, 6 kategori, 6 ilgili paket, diğer 31 kullanım alanına bağlantılar ve `Article` ile `BreadcrumbList` JSON-LD. |
 | Mobil ve Özel ROM'lar | [`/mobile/`](https://pickfoss.org/mobile/) | [`/tr/mobile/`](https://pickfoss.org/tr/mobile/) | Canlı sayaçlar (ROM, telefon, kategori, uygulama), Mobil araçlar, F-Droid ve türev istemci bilgisi, 12 mobil uygulama kategorisi, önerilen uygulamalar, öne çıkan ROM'lar, güncel ROM'lar, marka kısayolları ve ROM seçici tanıtımı. |
 | Özel ROM'lar | [`/mobile/roms/`](https://pickfoss.org/mobile/roms/) | [`/tr/mobile/roms/`](https://pickfoss.org/tr/mobile/roms/) | 16 özel ROM'un tamamı; arama ve gizlilik, güvenlik, özelleştirme, Google'sız, Pixel benzeri, oyun ve aktif projeler filtreleriyle. |
 | Özel ROM detayı | `/mobile/roms/{rom-id}/` | `/tr/mobile/roms/{rom-id}/` | Kaynak ve lisans atıflı gerçek ekran görüntüsü galerisi, genel bakış, artılar ve eksiler, puanlar, aranabilir desteklenen telefonlar, kurulum notu, uyarılar, bağlantılar, benzer ROM'lar ve `SoftwareApplication` yapılandırılmış verisi. |
@@ -62,7 +65,7 @@ Her sayfanın ne verdiğine kısa bir bakış. Her İngilizce URL'nin Türkçesi
 | Mobil uygulama detayı | `/mobile/apps/{app-id}/` | `/tr/mobile/apps/{app-id}/` | Uygulama özeti, kategori, lisans, kaynak kodu, web sitesi, F-Droid bağlantısı, kurulum notu ve aynı kategoriden ilgili uygulamalar. |
 | ROM seçici | [`/mobile/chooser/`](https://pickfoss.org/mobile/chooser/) | [`/tr/mobile/chooser/`](https://pickfoss.org/tr/mobile/chooser/) | En uygun beş ROM'u gerekçeleriyle sıralayan 15 soruluk test; en fazla 3 öncelik, 2 arayüz tarzı ve 2 Google servis tercihi seçilebilir, yanıtlar Öncelikli veya Önceliğim Değil olarak işaretlenebilir; PickFOSS logolu paylaşım kartı (PNG indirme), kopyalanabilir sonuç bağlantısı ve yerel paylaşım. |
 | Mobil görsel kaynakları | [`/mobile/credits/`](https://pickfoss.org/mobile/credits/) | [`/tr/mobile/credits/`](https://pickfoss.org/tr/mobile/credits/) | Mobil bölümündeki tüm ROM ekran görüntüleri, telefon görselleri, marka ikonları ve uygulama ikonları için kaynak, yazar, lisans ve telif bildirimi. |
-| Hakkında | [`/about/`](https://pickfoss.org/about/) | [`/tr/about/`](https://pickfoss.org/tr/about/) | Amaç, özellik kartları, özgür yazılım tanımı ve faydaları, Pardus ve kamu sektörü bağlamı, yöntem, kaynaklar (FSF, GNU, OSI), ikonlar ve kaynaklar ile katkı bilgileri. |
+| Hakkında | [`/about/`](https://pickfoss.org/about/) | [`/tr/about/`](https://pickfoss.org/tr/about/) | Amaç, Kullanım Alanları kartı dahil özellik kartları, özgür yazılım tanımı ve faydaları, Pardus ve kamu sektörü bağlamı, yöntem, kaynaklar (FSF, GNU, OSI), ikonlar ve kaynaklar ile katkı bilgileri. |
 | Geliştiriciler | [`/developers/`](https://pickfoss.org/developers/) | [`/tr/developers/`](https://pickfoss.org/tr/developers/) | PickFOSS ekibi ve ne yaptıkları. |
 | 404 | `/404.html` | bilinmeyen yollarda gösterilir | Rehbere dönüş bağlantıları olan basit bir bulunamadı sayfası. `noindex` olarak işaretli. |
 
@@ -108,7 +111,8 @@ Rehberler İngilizce ve Türkçe olarak yayınlanıyor ve zamanla yenileri eklen
 
 - **Prerender:** her URL build sırasında tam HTML olarak yazılıyor. Arama motorları JavaScript çalıştırmadan içeriğin tamamını görüyor. Tarayıcıda görünüm aynı. CSS, fontlar, tema ve işaretleme değişmiyor.
 - **Temiz URL'ler:** normal sayfalarda sorgu dizesi yok (`/apps/firefox/`, `/categories/`). İngilizce kökte, Türkçe `/tr/` altında. Tüm yol parçaları ve slug'lar iki dilde de İngilizce.
-- **SEO:** benzersiz başlık ve meta açıklamalar, kendine referans veren canonical URL'ler, `hreflang` (`en`, `tr`, `x-default`), Open Graph ve Twitter kartları, `article:*` meta etiketleri, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, offers içeren SoftwareApplication ve Article), `robots.txt`, 5.270 URL'lik `sitemap.xml`, iki dilli RSS akışları ve `llms.txt`.
+- **SEO:** benzersiz başlık ve meta açıklamalar, kendine referans veren canonical URL'ler, `hreflang` (`en`, `tr`, `x-default`), Open Graph ve Twitter kartları, `article:*` meta etiketleri, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, offers içeren SoftwareApplication ve Article), `robots.txt`, 5.334 URL'lik `sitemap.xml`, iki dilli RSS akışları ve `llms.txt`.
+- **Kullanım alanları:** Her biri kendi sayfasında 32 ayrıntılı iki dilli başlangıç paketi: 6 önerilen dağıtım, doğrulanmış kurulum komutlarıyla 14-18 uygulama, 6 ek araç, 12 adımlı geçiş rehberi, 6 hızlı başlangıç komutu, 10 maddelik kontrol listesi, 6 tuzak, 8-12 ilgili rehber, 6 kategori, 6 ilgili paket ve diğer tüm kullanım alanlarına bağlantılar.
 - **Mobil bölümü:** Gerçek ekran görüntüleri ve atıflarıyla 16 özel ROM, marka ikonları ve filtreleriyle 324 telefon, F-Droid istemci ve türev bilgisiyle 12 kategoride 926 açık kaynak mobil uygulama ve indirilebilir PNG paylaşım kartı ile paylaşılabilir sonuç bağlantısı sunan 15 soruluk ROM seçici.
 - **Tema ayarlayıcı:** üst çubuktaki palet menüsü açık ve koyu mod ile altı renk teması (Turkuaz & Kehribar, Lavanta & Gül, Okyanus & Mercan, Orman & Altın, Gül & Turkuaz, Füme & Bakır) arasında geçiş yapar. Seçim tüm sayfalarda ve iki dilde kayıtlı kalır, sayfa açılışında titreme olmaz.
 - **Eski URL desteği:** `app.html?id=...`, `category.html?k=...` ve `index.html?lang=tr` gibi eski adresler hâlâ çalışıyor. `noindex, follow` bir sayfaya düşüyor oradan temiz adrese gidiyorsun. GitHub Pages sunucu tarafında 301 gönderemediği için yönlendirme tarayıcıda oluyor.
@@ -136,6 +140,8 @@ Rehberler İngilizce ve Türkçe olarak yayınlanıyor ve zamanla yenileri eklen
 | Geliştiriciler | `/developers/` |
 | Rehberler | `/articles/` |
 | Rehber | `/articles/{article-id}/` |
+| Kullanım alanları | `/use-cases/` |
+| Kullanım alanı | `/use-cases/{use-case-id}/` |
 | Mobil ana sayfa | `/mobile/` |
 | Özel ROM'lar | `/mobile/roms/` |
 | Özel ROM | `/mobile/roms/{rom-id}/` |
@@ -166,6 +172,8 @@ Türkçe `/tr/` altında ve tüm parçalar İngilizce:
 | Geliştiriciler | `/tr/developers/` |
 | Rehberler | `/tr/articles/` |
 | Rehber | `/tr/articles/{article-id}/` |
+| Kullanım alanları | `/tr/use-cases/` |
+| Kullanım alanı | `/tr/use-cases/{use-case-id}/` |
 | Mobil ana sayfa | `/tr/mobile/` |
 | Özel ROM'lar | `/tr/mobile/roms/` |
 | Özel ROM | `/tr/mobile/roms/{rom-id}/` |
@@ -176,7 +184,7 @@ Türkçe `/tr/` altında ve tüm parçalar İngilizce:
 | ROM seçici | `/tr/mobile/chooser/` |
 | Mobil görsel kaynakları | `/tr/mobile/credits/` |
 
-Her sayfa iki dilde de var. 2.635 rota çarpı 2 eşittir 5.270 indekslenebilir URL. Üstüne `/404.html` ve 12 eski URL yönlendirme sayfası ekleniyor.
+Her sayfa iki dilde de var. 2.667 rota çarpı 2 eşittir 5.334 indekslenebilir URL. Üstüne `/404.html` ve 12 eski URL yönlendirme sayfası ekleniyor.
 
 ### Yönlendirmeler ve dil davranışı
 
@@ -241,8 +249,9 @@ Her sayfa iki dilde de var. 2.635 rota çarpı 2 eşittir 5.270 indekslenebilir 
 | `assets/js/data/mobile-brands.js` | İkon yolları ve ikon atıflarıyla 25 marka kaydı. |
 | `assets/js/data/mobile-apps.js`, `assets/js/data/mobile-app-categories.js` | F-Droid ve resmî kaynaklardan 926 açık kaynak mobil uygulama ve 12 kategorisi. |
 | `assets/js/data/distro-guides/*.js` | 60 Linux dağıtımının tamamı için kurulum rehberi verileri. |
+| `assets/js/data/use-cases-*.js` | Dağıtım, uygulama, adım, komut ve kontrol listesi verileriyle 32 ayrıntılı iki dilli kullanım alanı. |
 | `assets/img/mobile/` | Mobil bölümünde kullanılan gerçek ROM ekran görüntüleri, telefon görselleri, marka ikonları ve uygulama ikonları. |
-| `assets/js/pages/` | Sayfa modülleri: home, categories, category, app, search, distros, distro, distro-install, chooser, articles, article, why, about, developers, not-found, mobile, mobile-roms, mobile-rom, mobile-devices, mobile-device, mobile-apps, mobile-app, mobile-chooser ve mobile-credits. |
+| `assets/js/pages/` | Sayfa modülleri: home, categories, category, app, search, distros, distro, distro-install, chooser, articles, article, why, about, developers, not-found, mobile, mobile-roms, mobile-rom, mobile-devices, mobile-device, mobile-apps, mobile-app, mobile-chooser, mobile-credits, usecases ve use-case. |
 | `scripts/build.mjs` | JSDOM prerender hattı, sitemap, akışlar, robots.txt ve eski URL sayfaları. |
 | `scripts/verify.mjs` | Bağlantı, meta, şema, akış, sitemap ve varlık denetimi. |
 | `.github/workflows/deploy.yml` | `main` push'ta build, doğrulama ve GitHub Pages yayını. |
@@ -254,10 +263,10 @@ Her sayfa iki dilde de var. 2.635 rota çarpı 2 eşittir 5.270 indekslenebilir 
 
 ## Build hattı nasıl çalışıyor?
 
-1. **Site verisini yükleme.** `build.mjs` içeride JSDOM çalıştırıp `config.js`, `routes.js`, `store.js` ve `data/` dosyalarını okur. Sonra uygulamaları, dağıtımları, kategorileri, rehberleri, dağıtım kurulum rehberlerini ve mobil ROM, telefon, marka ve uygulama verilerini toplar.
+1. **Site verisini yükleme.** `build.mjs` içeride JSDOM çalıştırıp `config.js`, `routes.js`, `store.js` ve `data/` dosyalarını okur. Sonra uygulamaları, dağıtımları, kategorileri, rehberleri, dağıtım kurulum rehberlerini, mobil ROM, telefon, marka ve uygulama verilerini ve kullanım alanlarını toplar.
 2. **Prerender.** Her sayfa türü ve dil için bir JSDOM penceresi açılır. Bu pencerede `history.replaceState` ve `LP.boot.render(page)` her kayıt için gerçek sayfa kodunu çalıştırır. Sonuç `document.documentElement.outerHTML` ile yazılır. Tarayıcının gördüğü işaretlemenin aynısı çıkar.
 3. **Son işlem.** Sayfa içindeki varlık yolları köke göre mutlak hale gelir (`/assets/...`). Script'lere `defer` eklenir. Eski URL yönlendirme betiği `<head>` içine konur. RSS autodiscovery bağlantıları eklenir. Artık gereksiz olan "JavaScript gerekli" `<noscript>` notu kaldırılır.
-4. **Dosyaları yazma.** `dist/` içine tüm HTML sayfaları, 5.270 URL'lik `sitemap.xml` ve `hreflang` alternatifleriyle `lastmod` değerleri, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, gerekiyorsa `CNAME`, `.nojekyll`, eski URL yönlendirme sayfaları, `legacy-redirect.js` ve `assets/` kopyası yazılır.
+4. **Dosyaları yazma.** `dist/` içine tüm HTML sayfaları, 5.334 URL'lik `sitemap.xml` ve `hreflang` alternatifleriyle `lastmod` değerleri, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, gerekiyorsa `CNAME`, `.nojekyll`, eski URL yönlendirme sayfaları, `legacy-redirect.js` ve `assets/` kopyası yazılır.
 5. **Doğrulama.** `verify.mjs` sitemap dosyalarının varlığını, canonical, hreflang, Open Graph, robots ve JSON-LD değerlerinin tutarlılığını, kırık iç bağlantı olup olmadığını, RSS ve sitemap XML'inin geçerliliğini ve statik varlıkların kaynak dosyalarla bayt bayt aynı olduğunu kontrol eder.
 
 ## Yerel geliştirme
@@ -278,7 +287,7 @@ npm run preview
 
 Birkaç not:
 
-- Build yaklaşık bir dakika sürüyor ve 5.271 HTML sayfası üretiyor.
+- Build yaklaşık on dakika sürüyor ve 5.335 HTML sayfası üretiyor.
 - Kökteki `*.html` dosyaları geliştirme şablonu. Depo kökünü sunmak yerine `dist/` çıktısını önizle.
 - Build `CNAME` dosyasını `assets/js/core/config.js` içindeki `LP.config.siteUrl` değerinden alıyor. Şu an `https://pickfoss.org`. Host `.github.io` ise `CNAME` dosyası hiç yazılmıyor. Başka bir alan adına geçersen bu değeri değiştir.
 - Sitemap `lastmod` değerleri rehberlerde `published` ve `updated` tarihlerinden, diğer sayfalarda git geçmişinden geliyor. `fetch-depth: 0` olmadan yapılan shallow clone build tarihine düşer. Workflow tam geçmişi çekiyor.
@@ -324,13 +333,17 @@ GitHub Actions gerisini hallediyor:
 - **Mobil uygulama:** `assets/js/data/mobile-apps.js` içine kayıt ekle; kategori `assets/js/data/mobile-app-categories.js` dosyasından gelir. Uygulamalar açık kaynak olmalı ve lisans ile kaynak bağlantısı içermelidir.
 - **Dağıtım kurulum rehberi:** `assets/js/data/distro-guides/` altındaki ilgili dosyayı düzenle ya da dağıtım için yeni bir rehber nesnesi ekle; build her iki dilde `/distros/{id}/install/` sayfasını üretir.
 
+### Yeni kullanım alanı
+
+`assets/js/data/use-cases-public.js`, `use-cases-society.js`, `use-cases-tech.js` veya `use-cases-creative.js` dosyalarından ilgili grubu düzenle. Her alanda `tr` ve `en` metni bulundur, mevcut uygulama, dağıtım, makale, kategori ve kullanım alanı kimliklerini kullan ve sayıları build öncesi kontrol et. Build yeni kartı `/use-cases/` sayfasına ekler, `/use-cases/{id}/` ve `/tr/use-cases/{id}/` sayfalarını tam meta ve şemayla üretir ve sitemap'i otomatik günceller.
+
 Her değişiklikten sonra `npm run build && npm run verify` çalıştır.
 
 ## Doğrulama ve kalite kontrolleri
 
 `npm run verify` her build'den sonra şunlara bakıyor:
 
-- 5.271 HTML sayfası (5.270 sitemap URL'si ve 404), 238.180 iç bağlantı, 1.958 statik varlık ve 5.271 JSON-LD bloğu.
+- 5.335 HTML sayfası (5.334 sitemap URL'si ve 404), 245.228 iç bağlantı, 1.959 statik varlık ve 5.335 JSON-LD bloğu.
 - Her sayfada doğru `lang`, `<title>`, meta açıklama, `robots`, canonical, `hreflang` (`en`, `tr`, `x-default`), `og:url`, `og:title`, `og:description`, `og:image` ve `twitter:card`.
 - Sayfaya özel JSON-LD: `SoftwareApplication`, `Article`, `CollectionPage` ve `SearchResultsPage` gibi.
 - Sitemap `loc`, `lastmod` ve alternatif değerlerinin tutarlılığı ve dosya eşleşmesi. RSS geçerliliği. `robots.txt`. Yönlendirme sayfalarında `noindex, follow`.
@@ -345,6 +358,7 @@ Geliştirme sırasında görsel kontrol için kaynak sayfaları ve `dist/` sayfa
 - `seo.js` canonical ve şema URL'lerini her zaman `LP.config.siteUrl` üzerinden mutlak üretir. Böylece alt dizinlerde ve önizleme ortamlarında bozulmuyor.
 - Build sırasında JSDOM'un gerçek bir `localStorage`'ı olmuyor. Dil ve tema varsayılan olarak İngilizce ve koyuya düşüyor. Gerçek tarayıcıda ilk açılışta görünen de bu.
 - Arama sayfası Flathub API'sine istek atıyor. Ulaşamazsa 9 saniye sonra çevrimdışı sonuç görünümünü gösteriyor.
+- Kullanım alanı rotaları `/use-cases/` altında temiz URL'lerdir: `/use-cases/` ana sayfa, `/use-cases/{use-case-id}/` ise iki dilde detay sayfasıdır. Her detay sayfası diğer 31 kullanım alanını listeler ve ana sayfaya geri bağlantı verir.
 - Mobil rotalar `/mobile/` altındaki iç içe temiz URL'lerdir (`/mobile/roms/{id}/`, `/mobile/devices/{id}/`, `/mobile/apps/{id}/`). Hepsi `LP.routes.href` ile üretilir ve `LP.routes.parsePath` tarafından çözülür.
 - ROM seçici 15 sorudan oluşur; cevapları oturumda ve paylaşılabilir `?a=` bağlantısında saklar. Paylaşım modalı Linux seçicisiyle aynı arayüzü kullanır ve canvas üzerinde PickFOSS logolu PNG kartı oluşturur.
 - Mobil uygulama verileri F-Droid dizininden gelir; uygulama ikonları geliştiricilerine aittir ve Mobil kaynaklar sayfasında belirtilir. ROM ekran görüntüleri ve telefon görselleri görsel başına kaynak, yazar ve lisans bilgisi taşır.

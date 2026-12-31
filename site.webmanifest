@@ -1,7 +1,7 @@
 {
   "name": "PickFOSS — Open Source & Free Software Guide",
   "short_name": "PickFOSS",
-  "description": "PickFOSS — open-source and free software guide. Explore 1142 apps, 60 Linux distros, 16 custom Android ROMs and 926 mobile apps with verified install commands.",
+  "description": "PickFOSS — open-source and free software guide. Explore 1142 apps, 60 Linux distros, 32 detailed use cases, 16 custom Android ROMs and 926 mobile apps with verified install commands.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",
@@ -57,6 +57,18 @@
       "name": "Find an App",
       "short_name": "Search",
       "url": "/search/",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Use Cases",
+      "short_name": "Use cases",
+      "url": "/use-cases/",
       "icons": [
         {
           "src": "/assets/img/icon-192.png",

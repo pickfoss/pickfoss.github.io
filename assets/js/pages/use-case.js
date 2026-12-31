@@ -161,6 +161,9 @@ LP.pages.usecase = (function () {
     var app = LP.data.app(entry.id);
     if (!app) return "";
     var tags = Array.isArray(app.tags) ? app.tags.slice(0, 3) : [];
+    var summaryText = pick(app.summary);
+    var roleText = pick(entry.role);
+    var sameText = summaryText && roleText && summaryText === roleText;
     return (
       '<article class="uc-app-card">' +
       '<div class="uc-app-head">' +
@@ -178,11 +181,11 @@ LP.pages.usecase = (function () {
       "</div>" +
       "</div>" +
       '<p class="uc-app-summary">' +
-      esc(pick(app.summary)) +
+      esc(sameText ? roleText : summaryText) +
       "</p>" +
-      '<p class="uc-app-role">' +
-      esc(pick(entry.role)) +
-      "</p>" +
+      (sameText || !roleText
+        ? ""
+        : '<p class="uc-app-role">' + esc(roleText) + "</p>") +
       (tags.length
         ? '<div class="uc-app-tags">' +
           tags

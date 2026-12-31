@@ -506,25 +506,23 @@ LP.pages.usecases = (function () {
   function render() {
     var cases = LP.data.useCases || [];
     var groups = ["public", "society", "tech", "creative"];
-    var stats = [
-      { value: String(cases.length), label: t("uc.statAreas") },
-      { value: String((LP.data.distros || []).length), label: t("uc.statDistros") },
-      { value: String(LP.data.totalApps ? LP.data.totalApps() : 0), label: t("uc.statApps") },
-      { value: String((LP.data.articles || []).length), label: t("uc.statGuides") }
-    ]
-      .map(function (stat) {
-        return (
-          '<div class="hero-stat">' +
-          '<div class="stat-value">' +
-          esc(stat.value) +
-          "</div>" +
-          '<div class="stat-label">' +
-          esc(stat.label) +
-          "</div>" +
-          "</div>"
-        );
-      })
-      .join("");
+    var highlight =
+      '<div class="uc-hero-highlight">' +
+      '<span class="uc-hero-highlight-num">' +
+      esc(String(cases.length)) +
+      "</span>" +
+      '<span class="uc-hero-highlight-copy">' +
+      "<strong>" +
+      esc(t("uc.highlightTitle", { n: cases.length })) +
+      "</strong>" +
+      "<span>" +
+      esc(t("uc.highlightText")) +
+      "</span>" +
+      "</span>" +
+      '<span class="uc-hero-highlight-icon" aria-hidden="true">' +
+      LP.icon("layers") +
+      "</span>" +
+      "</div>";
 
     var groupButtons = ['<button type="button" class="uc-chip is-active" data-uc-group="all" aria-pressed="true">' +
       esc(t("uc.explorer.groupAll")) +
@@ -578,9 +576,7 @@ LP.pages.usecases = (function () {
       esc(t("uc.ctaWhy")) +
       "</a>" +
       "</div>" +
-      '<div class="hero-stats uc-hero-stats">' +
-      stats +
-      "</div>" +
+      highlight +
       "</div>" +
       sceneHtml(cases) +
       "</div>" +

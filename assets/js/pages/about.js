@@ -108,6 +108,13 @@ LP.pages.about = (function () {
         text: t("about.feature6Text"),
         cta: t("about.featureMobileAppsLink"),
         href: LP.routes.href("mobileapps", null, LP.i18n.lang)
+      },
+      {
+        icon: "briefcase",
+        title: t("about.feature7Title"),
+        text: t("about.feature7Text"),
+        cta: t("about.featureUseCasesLink"),
+        href: LP.routes.href("usecases", null, LP.i18n.lang)
       }
     ]
       .map(featureCard)

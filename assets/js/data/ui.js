@@ -884,7 +884,7 @@ LP.data.setUi({
         "Eksik bir uygulama, güncelliğini yitirmiş bir komut veya hatalı bir bağlantı fark ettiyseniz proje ekibiyle iletişime geçebilirsiniz. Düzeltmeler yayına alınmadan önce ilgili dağıtımın resmî belgeleriyle karşılaştırılır.",
       feature1Title: "Uygulama rehberi",
       feature1Text:
-        "On sekiz kategoride altı yüz altmış açık kaynak uygulama; her biri için açıklama, lisans, resmî bağlantı, dağıtıma göre kurulum komutu ve kullanım notları.",
+        "On sekiz kategoride 1142 açık kaynak uygulama; her biri için açıklama, lisans, resmî bağlantı, dağıtıma göre kurulum komutu ve kullanım notları.",
       feature2Title: "Dağıtım karşılaştırması",
       feature2Text:
         "Altmış Linux dağıtımının tabanı, paket yöneticisi, masaüstü ortamı, kolaylık düzeyi ve kimlere uygun olduğu tek yerde.",
@@ -900,12 +900,16 @@ LP.data.setUi({
       feature6Title: "Mobil uygulamalar",
       feature6Text:
         "F-Droid dizininden seçilmiş, 12 kategoride açık kaynak Android uygulamaları; lisans, kaynak kodu ve mağaza bağlantılarıyla.",
+      feature7Title: "Kullanım alanları paketleri",
+      feature7Text:
+        "32 meslek, sektör ve amaç için ayrı sayfada hazırlanmış başlangıç paketleri: önerilen dağıtımlar, açık kaynak uygulamalar, komutlar ve adım adım geçiş planı.",
       featureAppsLink: "Kategorilere git",
       featureDistrosLink: "Dağıtımlara git",
       featureChooserLink: "Testi başlat",
       featureSearchLink: "Uygulama ara",
       featureMobileLink: "Mobil bölümüne git",
       featureMobileAppsLink: "Mobil uygulamalara git",
+      featureUseCasesLink: "Kullanım alanlarına git",
       mobileMeta: "16 ROM · 324 telefon · 926 mobil uygulama",
       whyMoreTitle: "Açık kaynak ve Linux daha ayrıntılı",
       whyMoreText:
@@ -2791,12 +2795,16 @@ LP.data.setUi({
       feature6Title: "Mobile apps",
       feature6Text:
         "Open-source Android apps selected from the F-Droid index across 12 categories, with licences, source code links, and store pages.",
+      feature7Title: "Use-case starter packs",
+      feature7Text:
+        "32 starter packs for professions, sectors, and purposes, each on its own page with recommended distributions, open-source apps, commands, and a step-by-step migration plan.",
       featureAppsLink: "Go to categories",
       featureDistrosLink: "Go to distributions",
       featureChooserLink: "Start the quiz",
       featureSearchLink: "Search apps",
       featureMobileLink: "Go to the Mobile section",
       featureMobileAppsLink: "Go to mobile apps",
+      featureUseCasesLink: "Browse use cases",
       mobileMeta: "16 ROMs · 324 phones · 926 mobile apps",
       whyMoreTitle: "Open source and Linux in more depth",
       whyMoreText:
