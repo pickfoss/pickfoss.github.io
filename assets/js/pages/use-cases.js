@@ -372,24 +372,26 @@ LP.pages.usecases = (function () {
 
   function libraryHtml() {
     var topics = [
-      { key: 1, icon: "download", href: route("articles") },
-      { key: 2, icon: "shield-check", href: route("articles") },
-      { key: 3, icon: "server", href: route("articles") },
-      { key: 4, icon: "briefcase", href: route("articles") },
-      { key: 5, icon: "clapperboard", href: route("articles") },
-      { key: 6, icon: "code-xml", href: route("articles") }
+      { key: 1, id: "install-hardware", icon: "download" },
+      { key: 2, id: "terminal-containers", icon: "terminal" },
+      { key: 3, id: "network-server", icon: "server" },
+      { key: 4, id: "privacy-security", icon: "shield-check" },
+      { key: 5, id: "office-public", icon: "briefcase" },
+      { key: 6, id: "gaming", icon: "clapperboard" }
     ]
       .map(function (topic) {
         return (
           '<a class="uc-topic-card" href="' +
-          topic.href +
+          route("articles") +
+          "?category=" +
+          encodeURIComponent(topic.id) +
           '">' +
           '<span class="uc-topic-icon">' +
           LP.icon(topic.icon) +
           "</span>" +
           '<span class="uc-topic-copy">' +
           "<strong>" +
-          esc(t("uc.library.topic" + topic.key)) +
+          esc(LP.ui.articleCategoryLabel(topic.id)) +
           "</strong>" +
           "<span>" +
           esc(t("uc.library.topic" + topic.key + "Text")) +

@@ -903,6 +903,9 @@ LP.data.setUi({
       feature7Title: "Kullanım alanları paketleri",
       feature7Text:
         "32 meslek, sektör ve amaç için ayrı sayfada hazırlanmış başlangıç paketleri: önerilen dağıtımlar, açık kaynak uygulamalar, komutlar ve adım adım geçiş planı.",
+      feature8Title: "Geliştiriciler",
+      feature8Text:
+        "PickFOSS rehberinin içerik düzenini, kurulum notlarını ve arayüzünü hazırlayan proje ekibiyle tanışın.",
       featureAppsLink: "Kategorilere git",
       featureDistrosLink: "Dağıtımlara git",
       featureChooserLink: "Testi başlat",
@@ -910,6 +913,7 @@ LP.data.setUi({
       featureMobileLink: "Mobil bölümüne git",
       featureMobileAppsLink: "Mobil uygulamalara git",
       featureUseCasesLink: "Kullanım alanlarına git",
+      featureDevelopersLink: "Geliştiricilere git",
       mobileMeta: "16 ROM · 324 telefon · 926 mobil uygulama",
       whyMoreTitle: "Açık kaynak ve Linux daha ayrıntılı",
       whyMoreText:
@@ -2798,6 +2802,9 @@ LP.data.setUi({
       feature7Title: "Use-case starter packs",
       feature7Text:
         "32 starter packs for professions, sectors, and purposes, each on its own page with recommended distributions, open-source apps, commands, and a step-by-step migration plan.",
+      feature8Title: "Developers",
+      feature8Text:
+        "Meet the project team behind the PickFOSS guide's content structure, install notes, and interface.",
       featureAppsLink: "Go to categories",
       featureDistrosLink: "Go to distributions",
       featureChooserLink: "Start the quiz",
@@ -2805,6 +2812,7 @@ LP.data.setUi({
       featureMobileLink: "Go to the Mobile section",
       featureMobileAppsLink: "Go to mobile apps",
       featureUseCasesLink: "Browse use cases",
+      featureDevelopersLink: "Meet the developers",
       mobileMeta: "16 ROMs · 324 phones · 926 mobile apps",
       whyMoreTitle: "Open source and Linux in more depth",
       whyMoreText:

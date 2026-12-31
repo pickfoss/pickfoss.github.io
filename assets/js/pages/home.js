@@ -650,11 +650,11 @@ LP.pages.home = {
       hero +
       whyCallout +
       toolsSection +
-      useCasesSection +
       categorySection +
       featuredSection +
       guidesSection +
       mobileSection +
+      useCasesSection +
       principleSection +
       ctaSection
     );

@@ -8,7 +8,7 @@
 
 **Prefer Turkish?** Click the **Türkçe README** button above or open [README.tr.md](README.tr.md).
 
-PickFOSS is an independent guide to open source and free software, covering Linux distributions, custom ROMs and open-source apps. It speaks English and Turkish. Right now it covers 1142 hand picked apps, 60 Linux distros with 60 installation guides, 18 software categories, 56 in-depth guides, 32 detailed use cases (each on its own page), a Linux chooser with a 12 question quick quiz and a 22 question detailed one, and a Mobile section with 16 custom ROMs, 324 supported phones, 926 open-source mobile apps in 12 categories and a 15 question ROM chooser. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
+PickFOSS is an independent guide to open source and free software, covering Linux distributions, custom ROMs and open-source apps. It speaks English and Turkish. Right now it covers 1142 hand picked apps, 60 Linux distros with 60 installation guides, 18 software categories, 68 in-depth guides, 32 detailed use cases (each on its own page), a Linux chooser with a 12 question quick quiz and a 22 question detailed one, and a Mobile section with 16 custom ROMs, 324 supported phones, 926 open-source mobile apps in 12 categories and a 15 question ROM chooser. This repo holds the source and the static site pipeline that turns every page into real HTML at build time.
 
 The site is hosted on GitHub Pages and it's fully static. Every push to `main` rebuilds it, checks the output and deploys. Add a guide, an app, a distro or a use case and it gets its own prerendered page, sitemap entry, RSS item and schema.org data on the next build.
 
@@ -31,8 +31,8 @@ The site is hosted on GitHub Pages and it's fully static. Every push to `main` r
 | ROM chooser questions | 15 |
 | Detailed use cases | 32 (one dedicated bilingual page per use case) |
 | Languages | 2 (English at `/` and Turkish under `/tr/`) |
-| Indexable prerendered URLs | 5.334 (2.667 routes × 2 languages) |
-| Generated HTML pages | 5.335 (5.334 indexable pages plus `/404.html`) |
+| Indexable prerendered URLs | 5.358 (2.679 routes × 2 languages) |
+| Generated HTML pages | 5.359 (5.358 indexable pages plus `/404.html`) |
 | Legacy redirect pages | 12 |
 
 ## Site tour
@@ -111,7 +111,7 @@ Turkish category pages use the same English slug under `/tr/`, for example `/tr/
 
 - **Prerendering:** every URL is written as complete HTML at build time. Search engines see all the content without running JavaScript. It looks the same in the browser. CSS, fonts, theme and markup don't change.
 - **Clean URLs:** normal pages have no query strings (`/apps/firefox/`, `/categories/`). English lives at the root and Turkish under `/tr/`. Every path segment and slug stays English in both languages.
-- **SEO:** unique titles and meta descriptions, self referencing canonicals, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with offers and Article), `robots.txt`, a 5.334 URL `sitemap.xml`, bilingual RSS feeds and `llms.txt`.
+- **SEO:** unique titles and meta descriptions, self referencing canonicals, `hreflang` (`en`, `tr`, `x-default`), Open Graph and Twitter cards, `article:*` meta tags, JSON-LD (WebSite, Organization, WebPage, CollectionPage, BreadcrumbList, ItemList, SoftwareApplication with offers and Article), `robots.txt`, a 5.358 URL `sitemap.xml`, bilingual RSS feeds and `llms.txt`.
 - **Use cases:** 32 detailed bilingual starter packs, each on its own page with 6 recommended distros, 14-18 apps with verified install commands, 6 additional tools, 12 migration steps, 6 quick-start commands, 10 checklist items, 6 pitfalls, 8-12 related guides, 6 categories, 6 related packs and links to every other use case.
 - **Mobile section:** 16 custom ROMs with real screenshots and credits, 324 phones with brand icons and filters, 926 open-source mobile apps from F-Droid and official sources in 12 categories with F-Droid client and derivative information, and a 15-question ROM chooser with a downloadable PNG share card and shareable result link.
 - **Theme customizer:** a header palette menu switches between light and dark modes and six color themes (Turquoise & Amber, Lavender & Rose, Ocean & Coral, Forest & Gold, Rose & Turquoise, Slate & Copper). The choice is saved across pages and both languages with no flash on load.
@@ -184,7 +184,7 @@ Turkish sits under `/tr/` and every segment stays English:
 | ROM chooser | `/tr/mobile/chooser/` |
 | Mobile image credits | `/tr/mobile/credits/` |
 
-Every page exists in both languages. That's 2.667 routes times 2 which gives 5.334 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
+Every page exists in both languages. That's 2.679 routes times 2 which gives 5.358 indexable URLs, plus `/404.html` and 12 legacy redirect pages.
 
 ### Redirects and language behavior
 
@@ -266,7 +266,7 @@ Every page exists in both languages. That's 2.667 routes times 2 which gives 5.3
 1. **Load the site data.** `build.mjs` runs `config.js`, `routes.js`, `store.js` and the `data/` files inside JSDOM. Then it reads the apps, distros, categories, guides, distribution installation guides, mobile ROMs, phones, brands, apps and use cases.
 2. **Prerender.** It opens one JSDOM window per page type and language. Inside that window `history.replaceState` and `LP.boot.render(page)` run the real page code for every entry and the result is written with `document.documentElement.outerHTML`. That's the same markup the browser uses.
 3. **Post process.** Asset paths inside the page become root absolute (`/assets/...`), scripts get `defer`, the old URL redirect script goes into `<head>`, RSS autodiscovery links are added and the old "JavaScript required" `<noscript>` note is removed.
-4. **Write the files.** `dist/` gets every HTML page, `sitemap.xml` with 5.334 URLs and their `hreflang` alternates and `lastmod`, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME` when needed, `.nojekyll`, the legacy redirect pages, `legacy-redirect.js` and a copy of `assets/`.
+4. **Write the files.** `dist/` gets every HTML page, `sitemap.xml` with 5.358 URLs and their `hreflang` alternates and `lastmod`, `robots.txt`, `feed.xml`, `tr/feed.xml`, `llms.txt`, `site.webmanifest`, `CNAME` when needed, `.nojekyll`, the legacy redirect pages, `legacy-redirect.js` and a copy of `assets/`.
 5. **Verify.** `verify.mjs` checks that sitemap files exist, canonical, hreflang, Open Graph, robots and JSON-LD values line up, no internal link is broken, the RSS and sitemap XML are valid and the static assets match their source files byte for byte.
 
 ## Local development
@@ -287,7 +287,7 @@ npm run preview
 
 A few notes:
 
-- A build takes about ten minutes and writes 5.335 HTML pages.
+- A build takes about ten minutes and writes 5.359 HTML pages.
 - The `*.html` files at the repo root are development templates. Preview the generated `dist/` output instead of serving the repo root.
 - The build gets `CNAME` from `LP.config.siteUrl` in `assets/js/core/config.js`. Right now it's `https://pickfoss.org`. If that's a `.github.io` host no `CNAME` file is written. Update the value if you move to another domain.
 - Sitemap `lastmod` values come from `published` and `updated` for guides and from git history for everything else. A shallow clone without `fetch-depth: 0` falls back to the build date. The workflow fetches full history.
@@ -343,7 +343,7 @@ Run `npm run build && npm run verify` after any change.
 
 `npm run verify` runs after every build and checks:
 
-- 5.335 HTML pages (5.334 sitemap URLs plus 404), 245.228 internal links, 1.959 static assets and 5.335 JSON-LD blocks.
+- 5.359 HTML pages (5.358 sitemap URLs plus 404), 246.190 internal links, 1.971 static assets and 5.359 JSON-LD blocks.
 - The right `lang`, `<title>`, meta description, `robots`, canonical, `hreflang` (`en`, `tr`, `x-default`), `og:url`, `og:title`, `og:description`, `og:image` and `twitter:card` on every page.
 - Page specific JSON-LD like `SoftwareApplication`, `Article`, `CollectionPage` and `SearchResultsPage`.
 - Sitemap `loc`, `lastmod` and alternate values plus the file matches. RSS validity. `robots.txt`. `noindex, follow` on redirect pages.
